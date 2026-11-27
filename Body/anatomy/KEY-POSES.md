@@ -79,13 +79,16 @@ each subtype that has its own keyframes, and each variation. For each posture, c
   the handles, feet on the floor or the platform, symmetry where it should be, a natural
   head and spine, equipment in the right place and at the right height.
 - The working muscles are lit (green) and match the family's `muscles`.
-- Each mistake pose (step "Common mistakes") still shows the mistake clearly.
+- Each mistake pose (step "Common mistakes") still shows the mistake clearly. A mistake can
+  name the posture it shows on with `"phase"` (for example a rounded back on the floor,
+  not at lockout). Check them with `FAULTS=1 posture_check.sh ...`.
 
 Measure as well as look. Look at every picture yourself.
 
 ## Build and test
 
-Work in your own git worktree. The Swift package builds in Docker; the daemon is shared,
+Work in your own git worktree. The machine has 4 CPUs, shared by all agents: run one Swift
+build at a time. The Swift package builds in Docker; the daemon is shared,
 so never start a second one:
 
 ```
@@ -102,7 +105,9 @@ your branch. Do not push.
 
 ## Report
 
-Write `/mnt/project-files/accrue-key-poses/<family>/REPORT.md` and copy `postures.png` and
+Write `/mnt/project-files/accrue-key-poses/<family>/REPORT.md` with Bash
+(`cat > ... <<'EOF'`), because the Write tool can be refused there. Also return the full
+report text in your final reply. Copy `postures.png` and
 `quick-move.mp4` of the main exercise (and one sheet per variation) next to it. The folder is
 a network mount: give paths a trailing slash, and do not search the whole folder.
 

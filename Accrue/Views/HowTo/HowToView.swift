@@ -100,7 +100,7 @@ struct HowToView: View {
             .padding(.horizontal, 12)
             .padding(.top, 6)
 
-            ExerciseDemo(guide: guide, window: step.window, speed: Self.speeds[speedIndex].0,
+            ExerciseDemo(guide: guide, window: fault.flatMap { guide.hold(of: $0.phase) } ?? step.window, speed: Self.speeds[speedIndex].0,
                          playing: playing, fault: fault, interactive: true, glass: glass)
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
                 .overlay(alignment: .topTrailing) {
