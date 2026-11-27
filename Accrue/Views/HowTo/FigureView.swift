@@ -48,7 +48,7 @@ struct FigureCanvas: View {
         let working: Set<FigureSegment> = showMuscles && guide.bodyModel == "anatomy"
             ? Set(guide.muscles.primary.flatMap(FigureSegment.segments(for:))) : []
         Canvas { context, size in
-            let pose = Figure.interpolate(guide.keyframes, at: t)
+            let pose = KeyPoses(guide).pose(at: t)
             let fit = bounds.fit(in: size)
             if let ground = Figure.pose(pose, contacts: guide.contacts).groundY {
                 let y = fit.map(FigurePoint(0, ground)).y

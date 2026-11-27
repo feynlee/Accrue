@@ -15,6 +15,9 @@ public struct HowToStep: Hashable, Sendable, Identifiable {
     public var mistakes: [Mistake]
     /// The part of the loop the demo plays on this step; a single point holds that pose.
     public var window: ClosedRange<Double>
+    /// What to check in this step's posture, and its references.
+    public var check: String? = nil
+    public var checkRefs: [String] = []
 }
 
 /// Everything the how-to shows for one exercise: its family's steps with the subtype's motion.
@@ -39,9 +42,38 @@ public struct HowToGuide: Hashable, Sendable {
     public var bodyModel: String
     public var steps: [HowToStep]
 
-    /// The family motion's middle keyframe, where most mistakes show.
+    /// Recommended ways to do it differently, each with a note (Variation).
+    public var variations: [Variation] = []
+    /// The variation the guide shows, if any.
+    public var variationID: String?
+
+    /// The same guide done as one of its variations: its postures, and the words its
+    /// staging reads added to the exercise name.
+    public func with(variation id: String?) -> HowToGuide {
+        guard let id, let v = variations.first(where: { $0.id == id }) else {
+            var g = self
+            g.variationID = nil
+            return g
+        }
+        var g = self
+        g.variationID = id
+        if let keys = v.keyframes, !keys.isEmpty { g.keyframes = keys.sorted { $0.t < $1.t } }
+        if let stage = v.stage, !stage.isEmpty { g.exerciseName += " " + stage }
+        return g
+    }
+
+    /// The family motion's middle keyframe, where most mistakes show. (The how-to's mistakes
+    /// step shows them in the middle posture's hold instead, `middleHold`.)
     public var faultT: Double {
         keyframes.isEmpty ? 0 : keyframes[keyframes.count / 2].t
+    }
+
+    static func middleHold(_ keys: [Keyframe]) -> Double {
+        let k = KeyPoses(keys, blend: 0)
+        guard !k.shots.isEmpty else { return 0 }
+        let i = k.shots.count / 2
+        let end = i + 1 < k.shots.count ? k.shots[i + 1].start : 1
+        return (k.shots[i].start + end) / 2
     }
 }
 
@@ -65,7 +97,8 @@ extension Catalog {
             contacts: Self.contacts(family.motion.contacts, family: family.id, name: exercise.name.lowercased()),
             muscles: muscles(for: exercise),
             bodyModel: family.bodyModel,
-            steps: HowToGuide.steps(for: family, subtype: sub, keyframes: keys))
+            steps: HowToGuide.steps(for: family, subtype: sub, keyframes: keys),
+            variations: sub?.variations ?? family.motion.variations)
     }
 }
 
@@ -91,14 +124,20 @@ extension HowToGuide {
         let setup = subtype?.setup ?? family.setup
         let phaseSteps = subtype?.steps ?? family.steps
         let cues = subtype?.cues ?? family.cues
-        let start: ClosedRange<Double> = (keys.first?.t ?? 0)...(keys.first?.t ?? 0)
+        // The set-up holds the first posture, in the middle of its hold (KeyPoses moves into a
+        // posture at its own `t`).
+        let first = keys.first?.t ?? 0
+        let firstEnd = keys.dropFirst().first { $0.pose != keys.first?.pose }?.t ?? first
+        let start: ClosedRange<Double> = (first + firstEnd) / 2...(first + firstEnd) / 2
         // A step plays from the named keyframe before its own up to its own; keyframes without
         // a name only shape the movement in between.
-        let phases = phaseSteps.map { step -> ClosedRange<Double> in
-            guard let i = keys.firstIndex(where: { $0.phase?.lowercased() == step.phase.lowercased() }) else { return 0...1 }
-            guard i > 0 else { return keys[0].t...keys[0].t }
-            let before = keys[..<i].last { $0.phase != nil } ?? keys[i - 1]
-            return before.t...keys[i].t
+        // A step plays the quick move into its posture and the hold there (KeyPoses): from its
+        // keyframe to the next keyframe with another pose.
+        let found = phaseSteps.map { step in keys.firstIndex { $0.phase?.lowercased() == step.phase.lowercased() } }
+        let phases = found.map { at -> ClosedRange<Double> in
+            guard let i = at else { return 0...1 }
+            let end = keys[(i + 1)...].first { $0.pose != keys[i].pose }?.t ?? keys[i].t
+            return keys[i].t...max(keys[i].t, end)
         }
 
         // Each cue goes with the step it talks about most; the rest stay with the set-up.
@@ -124,10 +163,11 @@ extension HowToGuide {
             steps.append(HowToStep(id: steps.count, kind: .phase, kicker: step.phase.uppercased(), title: step.phase,
                                    body: step.text, breath: family.breathing.isEmpty ? nil : family.breathing,
                                    cues: cuesFor[i + 1] + (setup.isEmpty && i == 0 ? cuesFor[0] : []),
-                                   mistakes: [], window: phases[i]))
+                                   mistakes: [], window: phases[i],
+                                   check: found[i].flatMap { keys[$0].note }, checkRefs: found[i].flatMap { keys[$0].refs } ?? []))
         }
         if !family.mistakes.isEmpty {
-            let t = keys.isEmpty ? 0 : keys[keys.count / 2].t
+            let t = Self.middleHold(keys)
             steps.append(HowToStep(id: steps.count, kind: .mistakes, kicker: "CHECK YOUR FORM", title: "Common mistakes",
                                    body: "If any of these happen, make it easier or lighter and redo the set.",
                                    breath: nil, cues: [], mistakes: family.mistakes, window: t...t))

@@ -383,7 +383,6 @@ struct BodyPropsTests {
             if let keys = ProcessInfo.processInfo.environment["BODY_DUMP_KEYS"] {
                 g.keyframes = try JSONDecoder().decode([Keyframe].self, from: Data(contentsOf: URL(fileURLWithPath: keys)))
             }
-            let plan = PropPlan(guide: g, body: body)
             var frames: [[String: Any]] = []
             // BODY_DUMP_FAULTS=1 adds one frame per common mistake after the loop's frames.
             var shots: [(Double, JointPose?)] = times.map { ($0, nil) }
@@ -391,15 +390,29 @@ struct BodyPropsTests {
                 let mistakes = g.steps.flatMap(\.mistakes)
                 shots += mistakes.compactMap { m in m.pose.map { (g.faultT, $0) } }
             }
-            // BODY_DUMP_KEYPOSES=back,0.05 plays the key poses (KeyPoses) and not the smooth path:
-            // "back" shows the middle poses on the way back, the number is the blend.
+            // BODY_DUMP_KEYPOSES=app plays the postures as the app does (KeyPoses), a number sets
+            // the move time as a part of the loop (0 cuts). BODY_DUMP_VARIATION picks a variation.
+            if let v = ProcessInfo.processInfo.environment["BODY_DUMP_VARIATION"] { g = g.with(variation: v) }
+            let plan = PropPlan(guide: g, body: body)
             let keyPoses = ProcessInfo.processInfo.environment["BODY_DUMP_KEYPOSES"].map { spec in
-                let parts = spec.split(separator: ",").map(String.init)
-                return KeyPoses(g.keyframes, back: parts.contains("back"), blend: parts.compactMap(Double.init).first ?? 0)
+                Double(spec).map { KeyPoses(g.keyframes, blend: $0) } ?? KeyPoses(g)
             }
+            // BODY_DUMP_POSTURES=1 dumps one frame per posture, in the middle of its hold.
+            if ProcessInfo.processInfo.environment["BODY_DUMP_POSTURES"] != nil {
+                let all = KeyPoses(g)
+                shots = all.shots.indices.map { i in
+                    let end = i + 1 < all.shots.count ? all.shots[i + 1].start : 1 + all.shots[0].start
+                    return ((all.shots[i].start + end) / 2, all.shots[i].pose)
+                }
+            }
+            let posturesOnly = ProcessInfo.processInfo.environment["BODY_DUMP_POSTURES"] != nil
             for (t, fault) in shots {
-                let (f, props) = keyPoses.map { plan.frame($0.pose(at: t), at: t) } ?? plan.frame(at: t, fault: fault)
+                let (f, props) = posturesOnly ? plan.frame(fault ?? JointPose(), at: t)
+                    : keyPoses.map { plan.frame($0.pose(at: t), at: t) } ?? plan.frame(at: t, fault: fault)
+                let k = KeyPoses(g).index(at: t.truncatingRemainder(dividingBy: 1)).shot
+                let all = KeyPoses(g).shots, key = all.indices.contains(k) ? all[k].keyframe : nil
                 frames.append([
+                    "phase": key?.phase ?? "", "note": key?.note ?? "",
                     "t": t,
                     "root": f.root,
                     "heads": f.heads,

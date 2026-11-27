@@ -217,7 +217,7 @@
     ],
     "keyframes": [
       {
-        "t": 0.0,
+        "t": 0,
         "phase": "Top",
         "trunk": 75,
         "shoulderFlex": 72,
@@ -227,10 +227,15 @@
         "scapula": {
           "protraction": 0.3,
           "upRot": 14
-        }
+        },
+        "note": "Hands under the shoulders, a little wider; arms straight; head, hips and heels in one line.",
+        "refs": [
+          "suprak2013",
+          "nasm-pushup"
+        ]
       },
       {
-        "t": 0.33,
+        "t": 0.2,
         "phase": "Lower",
         "trunk": 81,
         "shoulderFlex": 35,
@@ -240,10 +245,15 @@
         "scapula": {
           "protraction": -0.2,
           "upRot": 17.5
-        }
+        },
+        "note": "Elbows bending back at about 45° from the sides; body stays in one line.",
+        "refs": [
+          "nasm-pushup",
+          "borreani2015"
+        ]
       },
       {
-        "t": 0.6,
+        "t": 0.4,
         "phase": "Bottom",
         "trunk": 86,
         "shoulderFlex": -20,
@@ -253,10 +263,15 @@
         "scapula": {
           "protraction": -0.6,
           "upRot": 20
-        }
+        },
+        "note": "Chest about a fist's height from the floor; elbows about 45° from the sides; no sag at the hips.",
+        "refs": [
+          "borreani2015",
+          "nasm-pushup"
+        ]
       },
       {
-        "t": 0.8,
+        "t": 0.6,
         "phase": "Press",
         "trunk": 81,
         "shoulderFlex": 35,
@@ -266,10 +281,11 @@
         "scapula": {
           "protraction": -0.2,
           "upRot": 17.5
-        }
+        },
+        "note": "Push the floor away; the body rises as one piece."
       },
       {
-        "t": 1.0,
+        "t": 0.8,
         "phase": "Plus",
         "trunk": 74,
         "shoulderFlex": 78,
@@ -279,6 +295,19 @@
         "scapula": {
           "protraction": 1.0,
           "upRot": 9
+        },
+        "note": "Arms straight, keep pushing so the shoulder blades spread around the ribs."
+      },
+      {
+        "t": 1.0,
+        "trunk": 75,
+        "shoulderFlex": 72,
+        "shoulderAbd": 40,
+        "elbowFlex": 5,
+        "wristExt": 90,
+        "scapula": {
+          "protraction": 0.3,
+          "upRot": 14
         }
       }
     ],

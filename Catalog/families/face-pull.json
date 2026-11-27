@@ -218,11 +218,77 @@
           "protraction": 0.5,
           "elevation": 0.1,
           "upRot": 15
+        },
+        "note": "Arms long toward the pulley at eye height, palms facing, thumbs back; shoulder blades slightly forward.",
+        "refs": [
+          "gravitus-facepull",
+          "breakingmuscle-facepull"
+        ]
+      },
+      {
+        "t": 0.15,
+        "phase": "Pull",
+        "trunk": 0,
+        "hipFlex": 5,
+        "kneeFlex": 10,
+        "shoulderFlex": 45,
+        "shoulderAbd": 80,
+        "shoulderRot": 30,
+        "elbowFlex": 70,
+        "forearm": 0,
+        "scapula": {
+          "protraction": -0.4,
+          "elevation": 0.0,
+          "upRot": 18
+        },
+        "note": "Rope comes straight toward the forehead; elbows high and wide, level with the shoulders.",
+        "refs": [
+          "gravitus-facepull",
+          "breakingmuscle-facepull"
+        ]
+      },
+      {
+        "t": 0.35,
+        "phase": "Rotate",
+        "trunk": 0,
+        "hipFlex": 5,
+        "kneeFlex": 10,
+        "shoulderFlex": 0,
+        "shoulderAbd": 85,
+        "shoulderRot": 75,
+        "elbowFlex": 95,
+        "forearm": -10,
+        "scapula": {
+          "protraction": -0.9,
+          "elevation": -0.1,
+          "upRot": 20
+        },
+        "note": "Ends pulled apart, fists beside the temples, knuckles above the elbows; elbows level with the shoulders, shoulder blades squeezed.",
+        "refs": [
+          "gravitus-facepull",
+          "breakingmuscle-facepull",
+          "reinold2004"
+        ]
+      },
+      {
+        "t": 0.6,
+        "trunk": 0,
+        "hipFlex": 5,
+        "kneeFlex": 10,
+        "shoulderFlex": 0,
+        "shoulderAbd": 85,
+        "shoulderRot": 75,
+        "elbowFlex": 95,
+        "forearm": -10,
+        "scapula": {
+          "protraction": -0.9,
+          "elevation": -0.1,
+          "upRot": 20
         }
       },
       {
-        "t": 0.2,
-        "phase": "Pull",
+        "t": 0.8,
+        "phase": "Return",
         "trunk": 0,
         "hipFlex": 5,
         "kneeFlex": 10,
@@ -238,42 +304,7 @@
         }
       },
       {
-        "t": 0.3,
-        "phase": "Rotate",
-        "trunk": 0,
-        "hipFlex": 5,
-        "kneeFlex": 10,
-        "shoulderFlex": 0,
-        "shoulderAbd": 85,
-        "shoulderRot": 75,
-        "elbowFlex": 95,
-        "forearm": -10,
-        "scapula": {
-          "protraction": -0.9,
-          "elevation": -0.1,
-          "upRot": 20
-        }
-      },
-      {
-        "t": 0.55,
-        "phase": "Rotate",
-        "trunk": 0,
-        "hipFlex": 5,
-        "kneeFlex": 10,
-        "shoulderFlex": 0,
-        "shoulderAbd": 85,
-        "shoulderRot": 75,
-        "elbowFlex": 95,
-        "forearm": -10,
-        "scapula": {
-          "protraction": -0.9,
-          "elevation": -0.1,
-          "upRot": 20
-        }
-      },
-      {
         "t": 1.0,
-        "phase": "Return",
         "trunk": 0,
         "hipFlex": 5,
         "kneeFlex": 10,
@@ -314,7 +345,30 @@
         "good": "below 0.2"
       }
     ],
-    "basis": "End position matches the prone horizontal abduction with external rotation tested in reinold2004 and ekstrom2003; hand position effect from fukunaga2022 (band pull-apart). Scapular upward rotation near 20° at 85° abduction from ludewig2009 rhythm, estimated. Few studies test the face pull itself (zhu2025, model-based), so joint angles are mainly coaching convention."
+    "basis": "End position matches the prone horizontal abduction with external rotation tested in reinold2004 and ekstrom2003; hand position effect from fukunaga2022 (band pull-apart). Scapular upward rotation near 20° at 85° abduction from ludewig2009 rhythm, estimated. Few studies test the face pull itself (zhu2025, model-based), so joint angles are mainly coaching convention.",
+    "variations": [
+      {
+        "id": "overhand",
+        "name": "Overhand grip",
+        "stage": "overhand",
+        "note": "Palms down, knuckles on top, thumbs in toward the rope's middle. The path and finish stay the same.",
+        "why": "Some coaches teach it and it feels natural to many lifters. A thumbs-up grip worked the rear delts and rotator cuff slightly more than palms down in a rear-delt study.",
+        "refs": [
+          "gymshark-facepull",
+          "schoenfeld2013"
+        ]
+      },
+      {
+        "id": "underhand",
+        "name": "Underhand grip",
+        "stage": "underhand",
+        "note": "Palms up, thumbs out toward the knobs. Finish with the hands turned back beside the head.",
+        "why": "Palms-up pulls raised infraspinatus and lower trapezius activity, so it suits shoulder-health work.",
+        "refs": [
+          "fukunaga2022"
+        ]
+      }
+    ]
   },
   "sources": [
     {

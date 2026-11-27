@@ -230,6 +230,7 @@ final class BodyScene {
     private var restPelvis = SIMD3<Float>.zero
 
     private var guide: HowToGuide?
+    private var keyPoses: KeyPoses?
     private var window: ClosedRange<Double> = 0...1
     private var speed = 1.0
     private var playing = true
@@ -312,9 +313,10 @@ final class BodyScene {
 
     func configure(guide: HowToGuide, window: ClosedRange<Double>, speed: Double, playing: Bool, fault: JointPose?,
                    showMuscles: Bool, glass: Bool, size: CGSize) {
-        if self.guide?.name != guide.name || self.guide?.keyframes != guide.keyframes {
+        if self.guide?.name != guide.name || self.guide?.keyframes != guide.keyframes || self.guide?.exerciseName != guide.exerciseName {
             self.guide = guide
             plan = body3D.map { PropPlan(guide: guide, body: $0) }
+            keyPoses = KeyPoses(guide)
             frameCamera(guide)
             look = ""
         }
@@ -400,7 +402,11 @@ final class BodyScene {
 
     func tick() {
         guard let guide, let plan, !skinned.isEmpty else { return }
-        let (frame, equipment) = plan.frame(at: t(at: Date(), guide), fault: fault)
+        // Quick move: the checked postures, held, with a short move between them (KeyPoses).
+        let t = t(at: Date(), guide)
+        var pose = (keyPoses ?? KeyPoses(guide)).pose(at: t)
+        if let fault { pose = Figure.applying(fault, to: pose) }
+        let (frame, equipment) = plan.frame(pose, at: t)
         let root = SIMD3(Float(frame.root[0]), Float(frame.root[1]), Float(frame.root[2]))
         for (entity, rest, bones) in skinned {
             var joints = rest

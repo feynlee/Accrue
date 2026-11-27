@@ -15,6 +15,8 @@ struct HowToView: View {
     @State private var speedIndex = 0
     @State private var faultIndex = 0
     @State private var glass = false
+    /// The variation the demo shows; nil is the standard way.
+    @State private var variation: String?
 
     private static let speeds: [(Double, String)] = [(1, "1×"), (0.5, "0.5×"), (0.25, "0.25×")]
     private static let panelInk = Color(hex: 0x0E0F12)
@@ -28,7 +30,8 @@ struct HowToView: View {
     }
 
     var body: some View {
-        if let exercise = model.exercise(exerciseID), let guide = model.catalog.howTo(for: exercise), !guide.steps.isEmpty {
+        if let exercise = model.exercise(exerciseID), let base = model.catalog.howTo(for: exercise), !base.steps.isEmpty {
+            let guide = base.with(variation: variation)
             let i = min(index, guide.steps.count - 1)
             let step = guide.steps[i]
             VStack(spacing: 0) {
@@ -190,6 +193,27 @@ struct HowToView: View {
                     .fixedSize(horizontal: false, vertical: true)
             }
 
+            if let check = step.check {
+                HStack(alignment: .top, spacing: 10) {
+                    Image(systemName: "scope")
+                        .font(.system(size: 16, weight: .semibold))
+                        .foregroundStyle(palette.accentText)
+                    VStack(alignment: .leading, spacing: 1) {
+                        Text("CHECK THIS POSITION").font(.inter(11, .heavy)).tracking(0.5).foregroundStyle(palette.accentText)
+                        Text(check).font(.inter(14, .semibold)).foregroundStyle(palette.text)
+                            .fixedSize(horizontal: false, vertical: true)
+                    }
+                    Spacer(minLength: 0)
+                }
+                .padding(.horizontal, 12)
+                .padding(.vertical, 10)
+                .background(palette.card, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
+            }
+
+            if !guide.variations.isEmpty {
+                variations(guide)
+            }
+
             if let breath = step.breath {
                 HStack(spacing: 10) {
                     Image(systemName: "wind")
@@ -223,6 +247,43 @@ struct HowToView: View {
             }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
+    }
+
+    /// The standard way and each variation as chips; the chosen one plays in the demo, with
+    /// its note and why.
+    private func variations(_ guide: HowToGuide) -> some View {
+        let chosen = guide.variations.first { $0.id == variation }
+        return VStack(alignment: .leading, spacing: 8) {
+            Text("WAYS TO DO IT").font(.inter(11, .heavy)).tracking(0.5).foregroundStyle(palette.secondary)
+            ScrollView(.horizontal) {
+                HStack(spacing: 6) {
+                    chip("Standard", on: variation == nil) { variation = nil }
+                    ForEach(guide.variations) { v in
+                        chip(v.name, on: variation == v.id) { variation = v.id }
+                    }
+                }
+            }
+            .scrollIndicators(.hidden)
+            if let chosen {
+                (Text(chosen.note).font(.inter(14, .semibold)).foregroundColor(palette.text)
+                 + Text(chosen.why.map { " " + $0 } ?? "").font(.inter(14)).foregroundColor(palette.secondary))
+                    .lineSpacing(2)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+        }
+    }
+
+    private func chip(_ title: String, on: Bool, action: @escaping () -> Void) -> some View {
+        Button(action: action) {
+            Text(title)
+                .font(.inter(13, .bold))
+                .foregroundStyle(on ? palette.onAccent : palette.text)
+                .padding(.horizontal, 12)
+                .frame(height: 32)
+                .background(on ? palette.accentFill : palette.card, in: Capsule())
+        }
+        .buttonStyle(.plain)
+        .accessibilityAddTraits(on ? .isSelected : [])
     }
 
     private func musclesBox(_ muscles: MuscleSet) -> some View {

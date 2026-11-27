@@ -130,15 +130,31 @@ public struct JointPose: Codable, Hashable, Sendable {
     }
 }
 
+/// One posture of the loop. The demo holds each posture from its `t` until the next one and
+/// moves quickly between them (KeyPoses), so each one must be checked against the sources.
 public struct Keyframe: Codable, Hashable, Sendable {
     public var t: Double
     public var phase: String?
     public var pose: JointPose
+    /// What to check in this posture ("Elbows level with the shoulders, fists beside the temples").
+    public var note: String?
+    /// The references (ids in references.json) that support this posture.
+    public var refs: [String]?
+
+    public init(t: Double, phase: String? = nil, pose: JointPose, note: String? = nil, refs: [String]? = nil) {
+        self.t = t
+        self.phase = phase
+        self.pose = pose
+        self.note = note
+        self.refs = refs
+    }
 
     public init(from decoder: Decoder) throws {
         let c = try decoder.container(keyedBy: AnyKey.self)
         t = try c.decode(Double.self, forKey: AnyKey("t"))
         phase = try c.decodeIfPresent(String.self, forKey: AnyKey("phase"))
+        note = try c.decodeIfPresent(String.self, forKey: AnyKey("note"))
+        refs = try c.decodeIfPresent([String].self, forKey: AnyKey("refs"))
         var pose = try JointPose(from: decoder)
         pose.angles["t"] = nil
         self.pose = pose
@@ -149,6 +165,36 @@ public struct Keyframe: Codable, Hashable, Sendable {
         var c = encoder.container(keyedBy: AnyKey.self)
         try c.encode(t, forKey: AnyKey("t"))
         try c.encodeIfPresent(phase, forKey: AnyKey("phase"))
+        try c.encodeIfPresent(note, forKey: AnyKey("note"))
+        try c.encodeIfPresent(refs, forKey: AnyKey("refs"))
+    }
+}
+
+/// A recommended way to do the exercise differently (a grip, a stance, a range), shown as a
+/// chip under the demo with its note.
+public struct Variation: Codable, Hashable, Sendable, Identifiable {
+    public var id: String
+    /// "Overhand grip".
+    public var name: String
+    /// What changes, in one or two short sentences.
+    public var note: String
+    /// Why or when to choose it, with the evidence in short.
+    public var why: String?
+    public var refs: [String]?
+    /// Its own postures, where they differ from the exercise's.
+    public var keyframes: [Keyframe]?
+    /// Words the staging reads from the name ("overhand"), where only the equipment or the hold changes.
+    public var stage: String?
+
+    public init(id: String, name: String, note: String, why: String? = nil, refs: [String]? = nil,
+                keyframes: [Keyframe]? = nil, stage: String? = nil) {
+        self.id = id
+        self.name = name
+        self.note = note
+        self.why = why
+        self.refs = refs
+        self.keyframes = keyframes
+        self.stage = stage
     }
 }
 
@@ -186,6 +232,8 @@ public struct Subtype: Codable, Hashable, Sendable, Identifiable {
     public var loop: String?
     public var seconds: Double?
     public var keyframes: [Keyframe]?
+    /// The subtype's own variations, where the family's do not fit it.
+    public var variations: [Variation]?
     /// The subtype's own set-up, steps and cues, where the family's words do not fit it
     /// (a seated cable row is not set up like a bent-over row).
     public var setup: [String]?
@@ -208,6 +256,19 @@ public struct Motion: Codable, Hashable, Sendable {
     public var contacts: [String]
     public var metrics: [MotionMetric]
     public var basis: String
+    public var variations: [Variation]
+
+    public init(from decoder: Decoder) throws {
+        let c = try decoder.container(keyedBy: CodingKeys.self)
+        loop = try c.decode(String.self, forKey: .loop)
+        seconds = try c.decode(Double.self, forKey: .seconds)
+        views = try c.decodeIfPresent([String].self, forKey: .views) ?? []
+        keyframes = try c.decode([Keyframe].self, forKey: .keyframes)
+        contacts = try c.decodeIfPresent([String].self, forKey: .contacts) ?? []
+        metrics = try c.decodeIfPresent([MotionMetric].self, forKey: .metrics) ?? []
+        basis = try c.decodeIfPresent(String.self, forKey: .basis) ?? ""
+        variations = try c.decodeIfPresent([Variation].self, forKey: .variations) ?? []
+    }
 }
 
 /// One movement family: shared how-to, cues, mistakes and animation for its member exercises.
