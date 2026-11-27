@@ -68,6 +68,15 @@ public struct HowToGuide: Hashable, Sendable {
         keyframes.isEmpty ? 0 : keyframes[keyframes.count / 2].t
     }
 
+    /// The hold of the posture with this phase, as a single point in the middle of it (the
+    /// demo shows a mistake there). Nil when no keyframe has that phase.
+    public func hold(of phase: String?) -> ClosedRange<Double>? {
+        guard let phase, let i = keyframes.firstIndex(where: { $0.phase?.lowercased() == phase.lowercased() }) else { return nil }
+        let start = keyframes[i].t
+        let end = keyframes[(i + 1)...].first { $0.pose != keyframes[i].pose }?.t ?? start
+        return (start + end) / 2...(start + end) / 2
+    }
+
     static func middleHold(_ keys: [Keyframe]) -> Double {
         let k = KeyPoses(keys, blend: 0)
         guard !k.shots.isEmpty else { return 0 }
