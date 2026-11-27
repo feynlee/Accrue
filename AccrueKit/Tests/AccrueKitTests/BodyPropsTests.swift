@@ -376,7 +376,11 @@ struct BodyPropsTests {
                 seen[key] = 1
                 perFamily[fam] = seen
             }
-            guard let g = catalog.howTo(for: ex) else { continue }
+            guard var g = catalog.howTo(for: ex) else { continue }
+            // BODY_DUMP_KEYS=/path.json tries other keyframes (a JSON list, as in the catalog).
+            if let keys = ProcessInfo.processInfo.environment["BODY_DUMP_KEYS"] {
+                g.keyframes = try JSONDecoder().decode([Keyframe].self, from: Data(contentsOf: URL(fileURLWithPath: keys)))
+            }
             let plan = PropPlan(guide: g, body: body)
             var frames: [[String: Any]] = []
             // BODY_DUMP_FAULTS=1 adds one frame per common mistake after the loop's frames.
@@ -385,8 +389,14 @@ struct BodyPropsTests {
                 let mistakes = g.steps.flatMap(\.mistakes)
                 shots += mistakes.compactMap { m in m.pose.map { (g.faultT, $0) } }
             }
+            // BODY_DUMP_KEYPOSES=back,0.05 plays the key poses (KeyPoses) and not the smooth path:
+            // "back" shows the middle poses on the way back, the number is the blend.
+            let keyPoses = ProcessInfo.processInfo.environment["BODY_DUMP_KEYPOSES"].map { spec in
+                let parts = spec.split(separator: ",").map(String.init)
+                return KeyPoses(g.keyframes, back: parts.contains("back"), blend: parts.compactMap(Double.init).first ?? 0)
+            }
             for (t, fault) in shots {
-                let (f, props) = plan.frame(at: t, fault: fault)
+                let (f, props) = keyPoses.map { plan.frame($0.pose(at: t), at: t) } ?? plan.frame(at: t, fault: fault)
                 frames.append([
                     "t": t,
                     "root": f.root,

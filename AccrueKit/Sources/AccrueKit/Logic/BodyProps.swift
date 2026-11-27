@@ -94,14 +94,30 @@ public struct PropPlan: Sendable {
 
     /// The body at `t` with the equipment's lift, and every piece of equipment for that frame.
     public func frame(at t: Double, fault: JointPose? = nil) -> (body: BodyFrame, props: [PropPiece]) {
-        if let staging {
+        if staging != nil {
             var pose = Figure.smooth(guide.keyframes, at: t)
             if let fault { pose = Figure.applying(fault, to: pose) }
+            return frame(pose, at: t)
+        }
+        return frame(at: t, fault: fault, smooth: nil)
+    }
+
+    /// The body in a given pose, with its equipment. Key-pose playback (KeyPoses) uses this to
+    /// show a checked pose and not the pose on the path at `t`.
+    public func frame(_ pose: JointPose, at t: Double) -> (body: BodyFrame, props: [PropPiece]) {
+        if let staging {
             let staged = staging.frame(pose, in: t)
             return (staged.body, fixed + staged.props)
         }
-        guard let hands else { return (Self.raise(body.frame(guide, at: t, fault: fault), by: lift), fixed) }
-        var pose = Figure.interpolate(guide.keyframes, at: t)
+        return frame(at: t, fault: nil, smooth: pose)
+    }
+
+    private func frame(at t: Double, fault: JointPose?, smooth given: JointPose?) -> (body: BodyFrame, props: [PropPiece]) {
+        guard let hands else {
+            if let given { return (Self.raise(body.frame(given, contacts: guide.contacts), by: lift), fixed) }
+            return (Self.raise(body.frame(guide, at: t, fault: fault), by: lift), fixed)
+        }
+        var pose = given ?? Figure.interpolate(guide.keyframes, at: t)
         if let fault { pose = Figure.applying(fault, to: pose) }
         let (f, held) = hands.frame(pose, at: t)
         return (f, fixed + moving(f, held))
