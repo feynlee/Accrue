@@ -26,6 +26,9 @@ struct FreeWeightDeadliftStaging: BodyStaging {
     /// How many degrees further than the keyframes the knees may bend to keep the trunk as
     /// upright as the keyframes have it.
     static let squat = 22.0
+    /// How far below the knee joints the middle of the bar rests for a pull from the rack or
+    /// from blocks: just below the knees.
+    static let belowKnee = 0.03
 
     /// The body fitted to the bar for one pose.
     struct Pull: Sendable {
@@ -137,9 +140,13 @@ struct FreeWeightDeadliftStaging: BodyStaging {
         }
     }
 
+    /// What the bar rests on before the pull: the floor on its plates, the pins of a power
+    /// rack, or a block under each plate.
+    enum Rest: Sendable { case floor, pins, blocks }
+
     let pull: Pull
     let kinds: [PropKind]
-    let fixed: [PropPiece] = []
+    let fixed: [PropPiece]
 
     init?(_ guide: HowToGuide, _ body: Body3D) {
         guard let plan = Self.plan(for: guide, body),
@@ -154,13 +161,40 @@ struct FreeWeightDeadliftStaging: BodyStaging {
         // The top is as high as the legs can take the bar on long arms.
         pull.top = pull.solve(lockout.pose).bar.z
         self.pull = pull
+        fixed = Self.rest(plan.rest, line: pull.line, low: plan.low)
+    }
+
+    /// The pieces the bar rests on, with its middle on the line `line` at height `low`.
+    static func rest(_ rest: Rest, line: Double, low: Double) -> [PropPiece] {
+        typealias Plan = PropPlan
+        var p: [PropPiece] = []
+        switch rest {
+        case .floor: break
+        case .pins:
+            // A power rack round the lifter: an upright at each corner inside the plates, the
+            // front pair well in front of the head and the back pair behind the hips, joined at the
+            // top, and a pin from front to back on each side for the bar to lie on.
+            let front = line - 0.55, back = line + 0.6, high = 2.1, pin = 0.02
+            for x in [-0.55, 0.55] {
+                for y in [front, back] { p.append(Plan.box(V(x, y, high / 2), (0.075, 0.075, high), .metal)) }
+                p.append(Plan.rod(V(x, front, high), V(x, back, high), 0.03, .metal))
+                p.append(Plan.rod(V(x, front - 0.05, low - LegWeights.barRadius - pin),
+                                  V(x, back + 0.05, low - LegWeights.barRadius - pin), pin, .metal))
+            }
+            for y in [front, back] { p.append(Plan.rod(V(-0.55, y, high), V(0.55, y, high), 0.03, .metal)) }
+        case .blocks:
+            // A block under each plate, as high as lifts the bar to `low`.
+            let high = low - LegWeights.plateRadius
+            for x in [-0.73, 0.73] { p.append(Plan.box(V(x, line, high / 2), (0.3, 0.55, high), .wood)) }
+        }
+        return p
     }
 
     /// Which deadlift from the floor this is, or nil for one this staging does not show
     /// honestly: every word of the name must be one it knows the meaning of.
     static func plan(for guide: HowToGuide, _ body: Body3D)
-        -> (tool: FreeWeightTool, stance: Double, turnout: Double, grip: Double, low: Double)? {
-        guard let hip = body.head["femur.l"] else { return nil }
+        -> (tool: FreeWeightTool, stance: Double, turnout: Double, grip: Double, low: Double, rest: Rest)? {
+        guard let hip = body.head["femur.l"], let knee = body.head["shin.l"] else { return nil }
         let words = LegLoad.words(guide)
         let plain: Set<String> = ["deadlift", "back", "front", "side", "pov", "view", "form", "check", "hips", "pause", "paused"]
         func only(_ more: String...) -> Bool { words.isSubset(of: plain.union(more)) }
@@ -168,17 +202,24 @@ struct FreeWeightDeadliftStaging: BodyStaging {
         case (nil, "barbell"):
             guard only("barbell", "hook", "grip", "weighted", "clean", "snatch") else { return nil }
             // Feet under the hips, hands just outside the legs; a snatch grip is much wider.
-            return (.barbell, hip.x + 0.015, 10, words.contains("snatch") ? 0.45 : 0.26, LegWeights.plateRadius)
+            return (.barbell, hip.x + 0.015, 10, words.contains("snatch") ? 0.45 : 0.26, LegWeights.plateRadius, .floor)
         case ("sumo", "barbell"):
             guard only("barbell", "sumo") else { return nil }
             // Feet wide with the toes well out, as the keyframes spread the hips; hands inside the knees.
             let top = guide.keyframes.first?.pose.angles ?? [:]
             return (.barbell, hip.x + 0.47 * sin((top["hipAbd"] ?? 30) * .pi / 180), top["hipRot"] ?? 35, 0.15,
-                    LegWeights.plateRadius)
+                    LegWeights.plateRadius, .floor)
         case (nil, "dumbbell"):
             guard only("dumbbell", "v", "2") else { return nil }
             // Dumbbells go down to the middle of the shins, not to the floor.
-            return (.dumbbells, hip.x + 0.015, 10, 0.2, 0.2)
+            return (.dumbbells, hip.x + 0.015, 10, 0.2, 0.2, .floor)
+        case ("rack-pull", "barbell"):
+            // The bar starts at rest just below the knees: on the pins of a rack, or on blocks.
+            // "2 3 deadlift" does not say where the bar starts, so it is not shown.
+            let low = knee.z - Self.belowKnee
+            if words == ["barbell", "rack", "pull"] { return (.barbell, hip.x + 0.015, 10, 0.26, low, .pins) }
+            if words == ["barbell", "deadlift", "from", "blocks"] { return (.barbell, hip.x + 0.015, 10, 0.26, low, .blocks) }
+            return nil
         default: return nil
         }
     }
@@ -293,5 +334,92 @@ struct FreeWeightHingeStaging: BodyStaging {
     func frame(_ pose: JointPose) -> (body: BodyFrame, props: [PropPiece]) {
         let (frame, bar) = solve(pose)
         return (frame, lifter.tool.props(bar, half: lifter.half))
+    }
+}
+
+// MARK: - Trap bar deadlift
+
+/// A deadlift with a trap (hex) bar: the lifter stands inside the frame with a handle at each
+/// side, so no bar crosses in front of the shins. The handles stand on their plates over the
+/// middle of the feet and go straight up that line. The arms hang straight down from the
+/// shoulders to the handles, so the shoulders are over the middle of the feet too. The trunk
+/// leans and the knees bend as the keyframes have them; the handles leave the floor once the
+/// legs have pushed that far, and the hips are wherever that leaves them with both feet flat.
+struct FreeWeightTrapBarStaging: BodyStaging {
+    typealias V = Body3D.V
+
+    /// Half the distance between the handles.
+    static let half = CarryStaging.trapHalf
+    /// The most a mistake swings the handles forward of the shoulders, in degrees: the frame has
+    /// the legs inside it, so it can not swing far.
+    static let swing = 10.0
+
+    let lifter: FreeWeightLifter
+    let grips: [String: HandGrip]
+    /// From the shoulder to the middle of the handle with the arm long.
+    let arm: Double
+    let course: FreeWeightCourse
+    /// The handles' height on the floor.
+    let low = LegWeights.plateRadius
+    let kinds: [PropKind] = [.trapBar]
+    let fixed: [PropPiece] = []
+
+    init?(_ guide: HowToGuide, _ body: Body3D) {
+        guard guide.subtypeID == "trap-bar", guide.equipment == "trap-bar",
+              LegLoad.words(guide).isSubset(of: ["trap", "bar", "hex", "deadlift"]),
+              let hip = body.head["femur.l"],
+              let lifter = FreeWeightLifter(body, .barbell, stance: hip.x + 0.015, turnout: 10, grip: Self.half),
+              let r = body.grip("r", radius: 0.015), let l = body.grip("l", radius: 0.015)
+        else { return nil }
+        self.lifter = lifter
+        grips = ["r": r, "l": l]
+        arm = (body.reach("r", r, bend: 5) + body.reach("l", l, bend: 5)) / 2
+        course = FreeWeightCourse(guide.keyframes, drivers: ["hipFlex", "kneeFlex"])
+    }
+
+    /// The frame, and the middle of the trap bar.
+    func solve(_ pose: JointPose) -> (frame: BodyFrame, mid: V) {
+        let body = lifter.body
+        var g = body.rotations(pose)
+        let trunk = lifter.trunk(g)
+        // The arms hang down and out to the handles: the reach that is left in the plane the body bends in.
+        let rel = body.place(g, root: V(0, 0, 0))
+        let shoulders = (rel["humerus.r"].flatMap { r in rel["humerus.l"].map { (r - $0).length / 2 } }) ?? 0.18
+        let aside = Self.half - shoulders
+        let down = max(0.2, arm * arm - aside * aside).squareRoot()
+        // The shoulders are over the middle of the feet. A trunk that leans back past upright
+        // (a mistake) takes them only half as far behind it: the hips go forward the other half.
+        let over = lifter.middle + max(0, trunk.mid.y) / 2
+        // A mistake that lets the weight drift swings the handles forward of the shoulders; the
+        // body stays where it was.
+        let a = min(Self.swing, max(-Self.swing / 2, course.off("shoulderFlex", pose))) * .pi / 180
+        // The handles are as high as leaves the knees bent as the keyframes bend them: on the
+        // floor until the legs have pushed that far, and never higher than the legs can stand.
+        func seat(_ z: Double) -> V { V(0, over - trunk.mid.y, z + down * cos(a) - trunk.mid.z) }
+        let want = max(0, pose.angles["kneeFlex"] ?? 0)
+        let highest = lifter.ceiling(trunk, y: seat(low).y)
+        var little = low, much = max(low, highest + trunk.mid.z - down * cos(a))
+        if lifter.knee(trunk, root: seat(little)) > want {
+            for _ in 0..<20 {
+                let between = (little + much) / 2
+                if lifter.knee(trunk, root: seat(between)) > want { little = between } else { much = between }
+            }
+        } else {
+            much = little
+        }
+        let mid = V(0, over - down * sin(a), much)
+        let root = seat(much)
+        var h = lifter.legs(&g, root: root)
+        for (s, m) in FreeWeightLifter.sides {
+            guard let grip = grips[s] else { continue }
+            body.hold(s, grip, at: mid + V(-m * Self.half, 0, 0), across: V(0, 1, 0), pole: V(-m * 0.3, 1, 0), &g, h)
+        }
+        h = body.place(g, root: root)
+        return (body.made(g, h, floor: 0), mid)
+    }
+
+    func frame(_ pose: JointPose) -> (body: BodyFrame, props: [PropPiece]) {
+        let (frame, mid) = solve(pose)
+        return (frame, CarryStaging.trapBar(mid))
     }
 }

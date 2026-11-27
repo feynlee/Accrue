@@ -15,6 +15,9 @@ enum FreeWeightStagings {
         switch guide.familyID {
         case "deadlift":
             if let floor = FreeWeightDeadliftStaging(guide, body) { return floor }
+            if let hex = FreeWeightTrapBarStaging(guide, body) { return hex }
+            // The pull-through is a hinge of the deadlift family on a low cable.
+            if let through = CablePullThroughStaging(guide, body) { return through }
             return FreeWeightHingeStaging(guide, body)
         case "row": return FreeWeightRowStaging(guide, body)
         case "overhead-press": return FreeWeightPressStaging(guide, body)

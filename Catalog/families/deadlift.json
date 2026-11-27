@@ -260,20 +260,20 @@
         {
           "t": 0.0,
           "phase": "Setup",
-          "trunk": 38,
+          "trunk": 62,
           "lumbar": -3,
-          "hipFlex": 85,
+          "hipFlex": 120,
           "hipAbd": 30,
           "hipRot": 35,
-          "kneeFlex": 75,
-          "ankleDorsi": 10,
-          "shoulderFlex": 33,
+          "kneeFlex": 72,
+          "ankleDorsi": 3,
+          "shoulderFlex": 57,
           "elbowFlex": 0,
           "scapula": {
             "protraction": -0.2,
             "elevation": -0.3
           },
-          "note": "Feet wide, toes out; hands inside the knees; knees out over the toes; bar over midfoot; trunk more upright than conventional.",
+          "note": "Feet wide, toes out; hands inside the knees; knees out over the toes; bar over midfoot; trunk 5-10° more upright than conventional.",
           "refs": [
             "escamilla2000",
             "escamilla2002"
@@ -282,14 +282,14 @@
         {
           "t": 0.2,
           "phase": "Pull",
-          "trunk": 25,
+          "trunk": 50,
           "lumbar": -3,
-          "hipFlex": 55,
+          "hipFlex": 85,
           "hipAbd": 30,
           "hipRot": 35,
           "kneeFlex": 30,
-          "ankleDorsi": 5,
-          "shoulderFlex": 22,
+          "ankleDorsi": -4,
+          "shoulderFlex": 45,
           "elbowFlex": 0,
           "scapula": {
             "protraction": -0.2,
@@ -340,14 +340,14 @@
         {
           "t": 0.8,
           "phase": "Lower",
-          "trunk": 25,
+          "trunk": 50,
           "lumbar": -3,
-          "hipFlex": 55,
+          "hipFlex": 85,
           "hipAbd": 30,
           "hipRot": 35,
           "kneeFlex": 30,
-          "ankleDorsi": 5,
-          "shoulderFlex": 22,
+          "ankleDorsi": -4,
+          "shoulderFlex": 45,
           "elbowFlex": 0,
           "scapula": {
             "protraction": -0.2,
@@ -360,14 +360,14 @@
         },
         {
           "t": 1.0,
-          "trunk": 38,
+          "trunk": 62,
           "lumbar": -3,
-          "hipFlex": 85,
+          "hipFlex": 120,
           "hipAbd": 30,
           "hipRot": 35,
-          "kneeFlex": 75,
-          "ankleDorsi": 10,
-          "shoulderFlex": 33,
+          "kneeFlex": 72,
+          "ankleDorsi": 3,
+          "shoulderFlex": 57,
           "elbowFlex": 0,
           "scapula": {
             "protraction": -0.2,
@@ -512,39 +512,42 @@
         {
           "t": 0.0,
           "phase": "Setup",
-          "trunk": 35,
+          "trunk": 60,
           "lumbar": -3,
-          "hipFlex": 95,
-          "kneeFlex": 80,
-          "ankleDorsi": 20,
-          "shoulderFlex": 32,
+          "hipFlex": 130,
+          "kneeFlex": 83,
+          "ankleDorsi": 0,
+          "shoulderFlex": 55,
           "elbowFlex": 0,
           "scapula": {
             "protraction": -0.2,
             "elevation": -0.3
           },
-          "note": "Standing in the middle of the bar, handles at your sides; more knee bend and a more upright trunk than with a straight bar.",
+          "note": "Inside the bar, handles in line with the middle of the feet; shoulders over the handles; more knee bend and a more upright trunk than a straight bar.",
           "refs": [
-            "swinton2011"
+            "strengthlog-trapbar",
+            "swinton2011",
+            "camara2016"
           ]
         },
         {
           "t": 0.2,
           "phase": "Pull",
-          "trunk": 22,
+          "trunk": 40,
           "lumbar": -3,
-          "hipFlex": 55,
-          "kneeFlex": 40,
+          "hipFlex": 95,
+          "kneeFlex": 65,
           "ankleDorsi": 10,
-          "shoulderFlex": 20,
+          "shoulderFlex": 35,
           "elbowFlex": 0,
           "scapula": {
             "protraction": -0.2,
             "elevation": -0.3
           },
-          "note": "Handles at the knees; legs drive, chest rises with the hips; arms long at your sides.",
+          "note": "Handles at the knees; shoulders still over them; legs drive, chest rises with the hips; arms long at your sides.",
           "refs": [
-            "swinton2011"
+            "swinton2011",
+            "strengthlog-trapbar"
           ]
         },
         {
@@ -583,12 +586,12 @@
         {
           "t": 0.8,
           "phase": "Lower",
-          "trunk": 22,
+          "trunk": 40,
           "lumbar": -3,
-          "hipFlex": 55,
-          "kneeFlex": 40,
+          "hipFlex": 95,
+          "kneeFlex": 65,
           "ankleDorsi": 10,
-          "shoulderFlex": 20,
+          "shoulderFlex": 35,
           "elbowFlex": 0,
           "scapula": {
             "protraction": -0.2,
@@ -601,12 +604,12 @@
         },
         {
           "t": 1.0,
-          "trunk": 35,
+          "trunk": 60,
           "lumbar": -3,
-          "hipFlex": 95,
-          "kneeFlex": 80,
-          "ankleDorsi": 20,
-          "shoulderFlex": 32,
+          "hipFlex": 130,
+          "kneeFlex": 83,
+          "ankleDorsi": 0,
+          "shoulderFlex": 55,
           "elbowFlex": 0,
           "scapula": {
             "protraction": -0.2,
@@ -619,23 +622,23 @@
       "id": "rack-pull",
       "name": "Rack pull / block pull",
       "match": "rack pull|from blocks|2 3 deadlift|off pins",
-      "change": "Bar starts at the knee; only the top half of the lift.",
+      "change": "Bar starts on pins or blocks just below the knees; only the top part of the lift.",
       "keyframes": [
         {
           "t": 0.0,
           "phase": "Setup",
-          "trunk": 45,
+          "trunk": 58,
           "lumbar": -3,
-          "hipFlex": 65,
-          "kneeFlex": 25,
-          "ankleDorsi": 5,
-          "shoulderFlex": 42,
+          "hipFlex": 90,
+          "kneeFlex": 32,
+          "ankleDorsi": -2,
+          "shoulderFlex": 51,
           "elbowFlex": 0,
           "scapula": {
             "protraction": -0.2,
             "elevation": -0.3
           },
-          "note": "Bar on pins or blocks at the knees; shoulders over or just in front of the bar; back flat, arms long.",
+          "note": "Bar on the pins or blocks just below the knees, over midfoot, touching the legs; shoulders just in front of the bar; back flat, arms long.",
           "refs": [
             "edington2018",
             "stronglifts-deadlift"
@@ -644,12 +647,12 @@
         {
           "t": 0.25,
           "phase": "Pull",
-          "trunk": 22,
+          "trunk": 35,
           "lumbar": -3,
-          "hipFlex": 30,
-          "kneeFlex": 12,
+          "hipFlex": 50,
+          "kneeFlex": 15,
           "ankleDorsi": 2,
-          "shoulderFlex": 20,
+          "shoulderFlex": 30,
           "elbowFlex": 0,
           "scapula": {
             "protraction": -0.3,
@@ -696,12 +699,12 @@
         {
           "t": 0.8,
           "phase": "Lower",
-          "trunk": 22,
+          "trunk": 35,
           "lumbar": -3,
-          "hipFlex": 30,
-          "kneeFlex": 12,
+          "hipFlex": 50,
+          "kneeFlex": 15,
           "ankleDorsi": 2,
-          "shoulderFlex": 20,
+          "shoulderFlex": 30,
           "elbowFlex": 0,
           "scapula": {
             "protraction": -0.3,
@@ -714,12 +717,12 @@
         },
         {
           "t": 1.0,
-          "trunk": 45,
+          "trunk": 58,
           "lumbar": -3,
-          "hipFlex": 65,
-          "kneeFlex": 25,
-          "ankleDorsi": 5,
-          "shoulderFlex": 42,
+          "hipFlex": 90,
+          "kneeFlex": 32,
+          "ankleDorsi": -2,
+          "shoulderFlex": 51,
           "elbowFlex": 0,
           "scapula": {
             "protraction": -0.2,
@@ -745,7 +748,7 @@
           "ankleDorsi": 0,
           "shoulderFlex": -15,
           "elbowFlex": 0,
-          "note": "Standing tall, back to the low pulley, rope between the thighs; hips straight, glutes squeezed.",
+          "note": "Standing tall, back to the low pulley, rope between the thighs, hands in front of the groin; hips straight, glutes squeezed.",
           "refs": [
             "strengthlog-pullthrough"
           ]
@@ -761,7 +764,7 @@
           "ankleDorsi": 10,
           "shoulderFlex": 40,
           "elbowFlex": 0,
-          "note": "Hips back, knees soft, back flat; the rope pulled back between the thighs.",
+          "note": "Hips back, knees soft, back flat, nearly level; the cable draws the hands back between the knees.",
           "refs": [
             "strengthlog-pullthrough"
           ]

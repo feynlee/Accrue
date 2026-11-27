@@ -217,12 +217,83 @@ struct FreeWeightStagingTests {
     }
 
     @Test func onlyDeadliftsItKnowsAreStaged() throws {
-        // Rack pull, Jefferson, deficit, kettlebell, one arm, band: left to the plain equipment.
-        for id in ["0074", "5706", "5702", "3322", "0066", "4841", "4173", "1544"] {
+        // "2 3 deadlift", Jefferson, deficit, kettlebell, one arm, band, a trap bar from a
+        // deficit or with bands: left to the plain equipment.
+        for id in ["11093", "5706", "5702", "3322", "0066", "4841", "4173", "1544", "4105", "4842"] {
             #expect(FreeWeightStagings.make(try guide(id), body) == nil, "\(id)")
         }
-        for id in ["0966", "7237", "5577", "1543", "0116", "0432", "5119"] {
+        for id in ["0966", "7237", "5577", "1543", "0116", "0432", "5119", "0074", "6034", "0811", "0196", "1206"] {
             #expect(FreeWeightStagings.make(try guide(id), body) != nil, "\(id)")
+        }
+    }
+
+    @Test func trapBarDeadliftStandsInsideTheFrame() throws {
+        let plan = try staged("0811")
+        #expect(plan.staging is FreeWeightTrapBarStaging)
+        let frames = loop(plan)
+        try planted(frames)
+        var lowest = Double.infinity, highest = -Double.infinity
+        for f in frames {
+            // The handles are the first piece of each side; the right hand holds the one at -x.
+            let right = f.props[0], left = f.props[3]
+            lowest = min(lowest, right.center[2])
+            highest = max(highest, right.center[2])
+            for (s, rod) in [("r", right), ("l", left)] {
+                let axis = Body3D.M(rod.rotation) * V(0, 0, 1)
+                for bone in ["f3a", "f3c"] {
+                    let d = try at(f.body, "\(bone).\(s)") - V(rod.center)
+                    #expect((d - axis * d.dot(axis)).length < 0.05, "\(s) \(bone) at \(f.t)")
+                }
+            }
+            // The arms hang straight down: the shoulders are over the handles.
+            let shoulders = (try at(f.body, "humerus.r") + at(f.body, "humerus.l")) * 0.5
+            #expect(abs(shoulders.y - right.center[1]) < 0.03, "shoulders at \(f.t)")
+        }
+        // The plates stand on the floor at the start and leave it.
+        #expect(abs(lowest - LegWeights.plateRadius) < 1e-6)
+        #expect(highest > 0.7)
+        // More knee bend than with a straight bar (Swinton 2011): about 80 degrees at the start.
+        let setup = frames[0].body
+        let hip = try at(setup, "femur.r"), knee = try at(setup, "shin.r"), ankle = try at(setup, "foot.r")
+        let bend = acos((knee - hip).unit.dot((ankle - knee).unit)) * 180 / .pi
+        #expect(bend > 70 && bend < 90, "knee \(bend)")
+    }
+
+    @Test func rackPullStartsOnThePinsJustBelowTheKnees() throws {
+        for id in ["0074", "6034"] {
+            let plan = try staged(id)
+            #expect(!plan.fixed.isEmpty, "\(id)")
+            let frames = loop(plan)
+            try planted(frames)
+            let knee = try at(frames[0].body, "shin.r")
+            let low = frames.map { $0.props[0].center[2] }.min() ?? 0
+            #expect(low < knee.z && low > knee.z - 0.06, "\(id) bar \(low)")
+            // The bar rests on what is drawn under it: the pins, or the blocks under the plates.
+            let rests = plan.fixed.map { $0.center[2] + $0.size[$0.shape == .cylinder ? 0 : 2] / 2 }
+            let under = id == "0074" ? low - LegWeights.barRadius : low - LegWeights.plateRadius
+            #expect(rests.contains { abs($0 - under) < 1e-6 }, "\(id)")
+        }
+    }
+
+    @Test func pullThroughCableRunsBackBetweenTheLegs() throws {
+        let plan = try staged("0196")
+        #expect(plan.staging is CablePullThroughStaging)
+        let frames = loop(plan)
+        try planted(frames)
+        for f in frames {
+            let heel = try at(f.body, "foot.r").y + 0.07
+            let cable = try #require(f.props.first { $0.finish == .cable })
+            let axis = Body3D.M(cable.rotation) * V(0, 0, 1) * (cable.size[2] / 2)
+            let ends = [V(cable.center) - axis, V(cable.center) + axis].sorted { $0.y < $1.y }
+            // From the rope's swivel back to the low pulley behind the heels, down the middle.
+            #expect(ends[1].y > heel + 0.8 && ends[1].z < 0.25, "pulley at \(f.t)")
+            #expect(abs(ends[0].x) < 0.01 && abs(ends[1].x) < 0.01, "cable at \(f.t)")
+        }
+        // At the bottom the hands are between the knees.
+        let bottom = try #require(frames.max { (try? at($0.body, "pelvis").y) ?? 0 < (try? at($1.body, "pelvis").y) ?? 0 }).body
+        for s in ["r", "l"] {
+            let hand = try at(bottom, "hand.\(s)"), knee = try at(bottom, "shin.\(s)")
+            #expect(abs(hand.x) < abs(knee.x) && abs(hand.z - knee.z) < 0.15, "\(s) hand")
         }
     }
 
