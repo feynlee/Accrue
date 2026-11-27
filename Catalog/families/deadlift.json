@@ -501,6 +501,89 @@
           "phase": "Drive",
           "text": "Drive your hips forward to stand tall, bar on your legs. Squeeze your glutes; do not lean back."
         }
+      ],
+      "mistakes": [
+        {
+          "id": "round",
+          "name": "Rounded back",
+          "looks": "At the bottom the lower back curves like a cat to get the bar lower.",
+          "fix": "Stop the hinge where your back stays flat, even above the knees; brace, chest proud.",
+          "why": "A flexed spine under load is a weaker and riskier posture; depth comes from the hips, not the spine.",
+          "pose": {
+            "lumbar": 25,
+            "trunk": 8
+          },
+          "detect": {
+            "metric": "lumbar",
+            "bad": "> 15"
+          },
+          "refs": [
+            "nsca2019rdl",
+            "mcgill2009b"
+          ],
+          "phase": "Bottom"
+        },
+        {
+          "id": "squat",
+          "name": "Squatting it down",
+          "looks": "The knees bend deep and the hips drop instead of going back.",
+          "fix": "Keep the knees soft and nearly still; push the hips straight back.",
+          "why": "It turns the hinge into a squat and takes the stretch off the hamstrings.",
+          "pose": {
+            "kneeFlex": 30,
+            "hipFlex": -15,
+            "trunk": -15
+          },
+          "detect": {
+            "metric": "kneeFlex",
+            "bad": "> 35 at the bottom"
+          },
+          "refs": [
+            "nsca2019rdl",
+            "coratella2022"
+          ],
+          "phase": "Bottom"
+        },
+        {
+          "id": "drift",
+          "name": "Bar drifts forward",
+          "looks": "The bar swings away from the legs, out over the toes.",
+          "fix": "Pull the shoulders back and keep the bar on your thighs all the way down.",
+          "why": "A bar farther forward lengthens the lever on the hips and lower back.",
+          "pose": {
+            "shoulderFlex": 15,
+            "trunk": 5
+          },
+          "detect": {
+            "metric": "barFromMidfoot",
+            "bad": "> 5"
+          },
+          "refs": [
+            "nsca2019rdl",
+            "edington2018"
+          ],
+          "phase": "Bottom"
+        },
+        {
+          "id": "leanback",
+          "name": "Leaning back at the top",
+          "looks": "At the top the hips push forward past the feet and the shoulders fall back behind the heels.",
+          "fix": "Stop when you are standing straight; squeeze your glutes, ribs down.",
+          "why": "Extra arch at the top loads the lumbar joints without adding hip work.",
+          "pose": {
+            "lumbar": -20,
+            "trunk": -10
+          },
+          "detect": {
+            "metric": "lumbar",
+            "bad": "< -12"
+          },
+          "refs": [
+            "nsca2019rdl",
+            "cholewicki1991"
+          ],
+          "phase": "Top"
+        }
       ]
     },
     {
@@ -793,6 +876,68 @@
         {
           "phase": "Bottom",
           "text": "Push your hips back with a flat back and let the rope go back between your thighs, then drive the hips forward."
+        }
+      ],
+      "mistakes": [
+        {
+          "id": "round",
+          "name": "Rounded back",
+          "looks": "At the bottom the lower back curves as the rope goes back between the legs.",
+          "fix": "Push the hips back only as far as your back stays flat; brace.",
+          "why": "The hinge should come from the hips; a flexing spine takes the load instead.",
+          "pose": {
+            "lumbar": 25,
+            "trunk": 8
+          },
+          "detect": {
+            "metric": "lumbar",
+            "bad": "> 15"
+          },
+          "refs": [
+            "strengthlog-pullthrough",
+            "mcgill2009b"
+          ],
+          "phase": "Bottom"
+        },
+        {
+          "id": "squat",
+          "name": "Squatting instead of hinging",
+          "looks": "The knees bend deep and the hips drop straight down.",
+          "fix": "Knees soft; push the hips back toward the pulley.",
+          "why": "Squatting moves the work from the glutes and hamstrings to the quads.",
+          "pose": {
+            "kneeFlex": 30,
+            "hipFlex": -15,
+            "trunk": -15
+          },
+          "detect": {
+            "metric": "kneeFlex",
+            "bad": "> 45 at the bottom"
+          },
+          "refs": [
+            "strengthlog-pullthrough"
+          ],
+          "phase": "Bottom"
+        },
+        {
+          "id": "leanback",
+          "name": "Leaning back at the top",
+          "looks": "At the top the hips push forward past the feet and the trunk leans back against the cable.",
+          "fix": "Stop when you are standing straight; squeeze your glutes, ribs down.",
+          "why": "Extra arch at the top loads the lumbar joints without adding hip work.",
+          "pose": {
+            "lumbar": -20,
+            "trunk": -10
+          },
+          "detect": {
+            "metric": "lumbar",
+            "bad": "< -12"
+          },
+          "refs": [
+            "strengthlog-pullthrough",
+            "cholewicki1991"
+          ],
+          "phase": "Top"
         }
       ]
     }
