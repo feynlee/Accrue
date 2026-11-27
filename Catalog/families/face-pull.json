@@ -32,11 +32,11 @@
   "steps": [
     {
       "phase": "Reach",
-      "text": "Arms straight forward at shoulder height, shoulder blades slightly spread."
+      "text": "Arms straight toward the pulley at eye height, palms facing each other, shoulder blades slightly spread."
     },
     {
       "phase": "Pull",
-      "text": "Pull the rope toward your face, elbows high and wide, shoulder blades squeezing back."
+      "text": "Pull the rope straight toward your forehead, elbows high and wide at shoulder height, shoulder blades squeezing back."
     },
     {
       "phase": "Rotate",
@@ -227,9 +227,9 @@
         "hipFlex": 5,
         "kneeFlex": 10,
         "shoulderFlex": 45,
-        "shoulderAbd": 70,
-        "shoulderRot": 20,
-        "elbowFlex": 80,
+        "shoulderAbd": 80,
+        "shoulderRot": 30,
+        "elbowFlex": 70,
         "forearm": 0,
         "scapula": {
           "protraction": -0.4,

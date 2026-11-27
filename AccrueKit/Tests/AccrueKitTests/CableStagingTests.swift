@@ -559,7 +559,13 @@ struct CableStagingTests {
         let r = try #require(squeeze.hands["r"]), l = try #require(squeeze.hands["l"])
         let neck = try point(squeeze.frame, "neck"), shoulder = try point(squeeze.frame, "humerus.r")
         let elbow = try point(squeeze.frame, "ulna.r")
-        #expect((r - l).length > 0.4 && r.z > neck.z && r.z < neck.z + 0.3)
+        #expect((r - l).length > 0.28 && r.z > neck.z && r.z < neck.z + 0.3)
+        // The rope comes straight to the face: the hands never drop toward the chest on the
+        // way (Gravitus, Breaking Muscle: pull toward the forehead, elbows high).
+        for (i, pose) in poses(g).enumerated() {
+            let hand = try #require(staging.layout(pose).hands["r"])
+            #expect(abs(hand.z - r0.z) < 0.12, "frame \(i): \(hand.z) from \(r0.z)")
+        }
         #expect(r.y > r0.y + 0.4)
         #expect(elbow.z > shoulder.z - 0.08 && abs(elbow.x) > abs(shoulder.x) + 0.15)
         let plan = PropPlan(guide: g, body: body)

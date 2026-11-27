@@ -2,11 +2,11 @@ import Foundation
 
 // MARK: - Face pull
 
-/// A standing face pull: the rope on a pulley at face height, held palms down with the thumbs
-/// toward the pulley. It starts at arm's length with the hands together and comes to the face
-/// with the elbows high and the ends pulled apart, the hands turning back beside the ears. The
-/// keyframes place the arms, so elbows that drop and hands that never turn out show as written;
-/// the rope only brings the hands as near each other as its length asks.
+/// A standing face pull: the rope on a pulley at eye height, held with the palms facing each
+/// other and the thumbs on top, the end knobs under the little fingers. It starts at arm's
+/// length with the hands together and comes straight to the face with the elbows high and
+/// wide. At the face the ends pull apart and the fists finish beside the temples, knuckles
+/// above the elbows. The pull's progress comes from the keyframes; the path is set here.
 struct FacePullStaging: BodyStaging {
     typealias V = Body3D.V
     typealias M = Body3D.M
@@ -16,9 +16,11 @@ struct FacePullStaging: BodyStaging {
     static let top = 2.2, away = 0.62
     /// Half the distance between the hands at arm's length, and the most the rope lets them
     /// spread at the face.
-    static let together = 0.08, apart = 0.24
-    /// How far in front of the face and the chest the rope's swivel stops.
-    static let clear = 0.06
+    static let together = 0.08, apart = 0.16
+    /// Where the hands start to part, as a part of the pull.
+    static let part = 0.55
+    /// The eyes above the neck joint, and the temples ahead of it.
+    static let eyes = 0.11, temple = 0.07
 
     let body: Body3D
     let progress: PullProgress
@@ -53,57 +55,26 @@ struct FacePullStaging: BodyStaging {
     }
 
     /// The body standing on its feet, where each hand holds the rope, and where its elbow goes.
+    /// The hands go in a straight line along the cable, from arm's length at eye height to
+    /// beside the temples. They stay together most of the way and part only as the rope comes
+    /// to the face. The elbows stay high and wide all the way (Gravitus, Breaking Muscle).
     func reach(_ pose: JointPose) -> (g: [String: M], h: [String: V], root: V, hands: [String: V], poles: [String: V]) {
         let (g, h, root) = footing.settle(body, pose)
         let thorax = g["thorax"] ?? .identity
-        let u = progress(pose), ease = u * u * (3 - 2 * u)
-        // Where the keyframes' arms would hold. The upper arm is theirs as it stands. The forearm
-        // is turned about it by the shoulder's rotation as a coach counts it for an arm held
-        // out to the side: pointing forward with none, straight up at 90 degrees.
-        let limit = Self.together + (Self.apart - Self.together) * ease
-        var out = 0.0, y = 0.0, z = 0.0, n = 0.0
-        for (s, side) in [("r", ""), ("l", "L")] {
-            guard let shoulder = h["humerus.\(s)"], let elbow = h["ulna.\(s)"], let grip = grips[s],
-                  let rElbow = body.head["ulna.\(s)"], let rWrist = body.head["hand.\(s)"] else { continue }
-            func angle(_ key: String) -> Double { (pose.angles[key + side] ?? pose.angles[key] ?? 0) * .pi / 180 }
-            let upper = (elbow - shoulder).unit
-            let turn = angle("shoulderRot"), bend = angle("elbowFlex")
-            var toward = thorax * (Body3D.forward * cos(turn) + Body3D.up * sin(turn))
-            toward = toward - upper * toward.dot(upper)
-            if toward.length < 1e-6 { toward = thorax * Body3D.up }
-            let c = grip.centre
-            let length = (rWrist - rElbow).length + (c - grip.across * c.dot(grip.across)).length
-            var d = (upper * cos(bend) + toward.unit * sin(bend)) * length
-            // The rope keeps the hands together at arm's length and lets them spread at the
-            // face: a hand brought in swings about its elbow.
-            let wide = abs(elbow.x + d.x)
-            if wide > limit {
-                let dx = abs(elbow.x) - limit
-                let rest = max(1e-6, (d.y * d.y + d.z * d.z).squareRoot())
-                let k = max(0.01, length * length - dx * dx).squareRoot() / rest
-                d = V(0, d.y * k, d.z * k)
-                out += limit
-            } else {
-                out += wide
-            }
-            y += elbow.y + d.y
-            z += elbow.z + d.z
-            n += 1
-        }
-        guard n > 0 else { return (g, h, root, [:], [:]) }
-        (out, y, z) = (out / n, y / n, z / n)
-        // The swivel hangs ahead of the hands, and stops short of the face and the chest.
-        let front = CableKit.front(h, at: z)
-        let tops = max(0, out - 0.04)
-        let ahead = max(0.0004, CableKit.strand * CableKit.strand - tops * tops).squareRoot()
-        y = min(y, front - Self.clear + ahead)
-
+        let u = progress(pose)
+        let s = min(1, max(0, (u - Self.part) / (1 - Self.part)))
+        let spread = Self.together + (Self.apart - Self.together) * s * s * (3 - 2 * s)
+        let eyes = (h["neck"]?.z ?? 1.45) + Self.eyes
+        let face = (h["neck"]?.y ?? -0.04) - Self.temple
         var hands: [String: V] = [:], poles: [String: V] = [:]
-        for (s, m) in [("r", 1.0), ("l", -1.0)] {
-            guard let shoulder = h["humerus.\(s)"], let elbow = h["ulna.\(s)"], let grip = grips[s] else { continue }
-            hands[s] = CableKit.within(body, s, grip, shoulder: shoulder, V(-m * out, y, z))
-            // The elbow goes where the keyframes carry it: out to the side and high.
-            poles[s] = (elbow - shoulder).unit + thorax * V(-m * 0.5, 0.1, -0.25)
+        for (side, m) in [("r", 1.0), ("l", -1.0)] {
+            guard let shoulder = h["humerus.\(side)"], let grip = grips[side] else { continue }
+            let far = CableKit.within(body, side, grip, shoulder: shoulder, V(-m * Self.together, shoulder.y - 1, eyes - 0.03))
+            let near = V(0, face, eyes + 0.01)
+            let y = far.y + (near.y - far.y) * u, z = far.z + (near.z - far.z) * u
+            hands[side] = CableKit.within(body, side, grip, shoulder: shoulder, V(-m * spread, y, z))
+            // Out to the side and up: the elbow at shoulder height or a little above.
+            poles[side] = thorax * V(-m, 0.15, -0.1)
         }
         return (g, h, root, hands, poles)
     }
@@ -121,7 +92,7 @@ struct FacePullStaging: BodyStaging {
 
     func layout(_ pose: JointPose) -> Layout {
         var (g, h, root, hands, poles) = reach(pose)
-        let held = CableKit.holdRope(body, grips, hands: hands, poles: poles, pulley: pulley, side: V(0, 0, -1), &g, h, root: root)
+        let held = CableKit.holdRope(body, grips, hands: hands, poles: poles, pulley: pulley, side: V(0, 0, -1), lean: V(0, 0, -1.6), &g, h, root: root)
         h = body.place(g, root: root)
         return Layout(frame: body.made(g, h, floor: 0), hands: hands, across: held.across, run: held.run, eye: held.eye, rim: held.rim)
     }
