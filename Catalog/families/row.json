@@ -33,7 +33,7 @@
   ],
   "setup": [
     "Bar over the middle of your feet, feet hip width, knees soft.",
-    "Hinge at the hips until your chest leans well forward, back flat, neck long.",
+    "Hinge at the hips until your chest is just above level with the floor, back flat, neck long.",
     "Let your arms hang straight under your shoulders, grip just wider than shoulder width."
   ],
   "steps": [
@@ -47,7 +47,7 @@
     },
     {
       "phase": "Squeeze",
-      "text": "Touch the bar to your lower ribs or belly, chest still, and hold for a moment."
+      "text": "Touch the bar to your lower ribs or upper belly, elbows above your back, chest still, and hold for a moment."
     },
     {
       "phase": "Lower",
@@ -244,11 +244,56 @@
             "protraction": 0.6,
             "elevation": 0.1,
             "upRot": 8
-          }
+          },
+          "note": "Chest on the 45° pad, feet on the floor; arms hang straight down from the shoulders.",
+          "refs": [
+            "barbend-chestsupported",
+            "coachweb-inclinerow"
+          ]
+        },
+        {
+          "t": 0.12,
+          "phase": "Pull",
+          "trunk": 50,
+          "hipFlex": 50,
+          "kneeFlex": 20,
+          "shoulderFlex": 5,
+          "shoulderAbd": 30,
+          "elbowFlex": 55,
+          "forearm": 60,
+          "scapula": {
+            "protraction": -0.6,
+            "elevation": 0.0,
+            "upRot": 3
+          },
+          "note": "Halfway: shoulder blades pulled back first, elbows rising; chest stays on the pad.",
+          "refs": [
+            "barbend-chestsupported"
+          ]
+        },
+        {
+          "t": 0.25,
+          "phase": "Squeeze",
+          "trunk": 50,
+          "hipFlex": 50,
+          "kneeFlex": 20,
+          "shoulderFlex": -40,
+          "shoulderAbd": 35,
+          "elbowFlex": 100,
+          "forearm": 60,
+          "scapula": {
+            "protraction": -0.9,
+            "elevation": -0.1,
+            "upRot": 0
+          },
+          "note": "Elbows driven up past the back, upper arms level with the torso or a little higher; chest still on the pad.",
+          "refs": [
+            "coachweb-inclinerow",
+            "barbend-chestsupported"
+          ]
         },
         {
           "t": 0.5,
-          "phase": "Squeeze",
           "trunk": 50,
           "hipFlex": 50,
           "kneeFlex": 20,
@@ -263,8 +308,42 @@
           }
         },
         {
+          "t": 0.65,
+          "phase": "Lower",
+          "trunk": 50,
+          "hipFlex": 50,
+          "kneeFlex": 20,
+          "shoulderFlex": 5,
+          "shoulderAbd": 30,
+          "elbowFlex": 55,
+          "forearm": 60,
+          "scapula": {
+            "protraction": -0.6,
+            "elevation": 0.0,
+            "upRot": 3
+          },
+          "note": "Lower through the same halfway position, slowly, chest on the pad.",
+          "refs": [
+            "coachweb-inclinerow"
+          ]
+        },
+        {
+          "t": 0.85,
+          "trunk": 50,
+          "hipFlex": 50,
+          "kneeFlex": 20,
+          "shoulderFlex": 50,
+          "shoulderAbd": 25,
+          "elbowFlex": 5,
+          "forearm": 60,
+          "scapula": {
+            "protraction": 0.6,
+            "elevation": 0.1,
+            "upRot": 8
+          }
+        },
+        {
           "t": 1.0,
-          "phase": "Reach",
           "trunk": 50,
           "hipFlex": 50,
           "kneeFlex": 20,
@@ -301,11 +380,59 @@
             "protraction": 0.6,
             "elevation": 0.1,
             "upRot": 10
-          }
+          },
+          "note": "Hang under the bar, arms straight and a little wider than the shoulders; body straight from heels to head.",
+          "refs": [
+            "snarr2013",
+            "youdas2016"
+          ]
+        },
+        {
+          "t": 0.12,
+          "phase": "Pull",
+          "trunk": -57,
+          "hipFlex": 0,
+          "kneeFlex": 0,
+          "ankleDorsi": -10,
+          "shoulderFlex": 30,
+          "shoulderAbd": 30,
+          "elbowFlex": 55,
+          "forearm": 70,
+          "scapula": {
+            "protraction": -0.5,
+            "elevation": 0.0,
+            "upRot": 5
+          },
+          "note": "Halfway: shoulder blades back, elbows bending; hips stay in line, no sag.",
+          "refs": [
+            "snarr2013",
+            "youdas2020"
+          ]
+        },
+        {
+          "t": 0.25,
+          "phase": "Squeeze",
+          "trunk": -55,
+          "hipFlex": 0,
+          "kneeFlex": 0,
+          "ankleDorsi": -10,
+          "shoulderFlex": -30,
+          "shoulderAbd": 35,
+          "elbowFlex": 100,
+          "forearm": 70,
+          "scapula": {
+            "protraction": -0.9,
+            "elevation": -0.1,
+            "upRot": 0
+          },
+          "note": "Middle of the chest up to the hands; elbows behind the body, shoulder blades squeezed, body still straight.",
+          "refs": [
+            "snarr2013",
+            "youdas2016"
+          ]
         },
         {
           "t": 0.5,
-          "phase": "Squeeze",
           "trunk": -55,
           "hipFlex": 0,
           "kneeFlex": 0,
@@ -321,8 +448,28 @@
           }
         },
         {
-          "t": 1.0,
-          "phase": "Hang",
+          "t": 0.65,
+          "phase": "Lower",
+          "trunk": -57,
+          "hipFlex": 0,
+          "kneeFlex": 0,
+          "ankleDorsi": -10,
+          "shoulderFlex": 30,
+          "shoulderAbd": 30,
+          "elbowFlex": 55,
+          "forearm": 70,
+          "scapula": {
+            "protraction": -0.5,
+            "elevation": 0.0,
+            "upRot": 5
+          },
+          "note": "Lower through the same halfway position until the arms are straight.",
+          "refs": [
+            "snarr2013"
+          ]
+        },
+        {
+          "t": 0.85,
           "trunk": -60,
           "hipFlex": 0,
           "kneeFlex": 0,
@@ -336,6 +483,40 @@
             "elevation": 0.1,
             "upRot": 10
           }
+        },
+        {
+          "t": 1.0,
+          "trunk": -60,
+          "hipFlex": 0,
+          "kneeFlex": 0,
+          "ankleDorsi": -10,
+          "shoulderFlex": 85,
+          "shoulderAbd": 20,
+          "elbowFlex": 5,
+          "forearm": 70,
+          "scapula": {
+            "protraction": 0.6,
+            "elevation": 0.1,
+            "upRot": 10
+          }
+        }
+      ],
+      "steps": [
+        {
+          "phase": "Hang",
+          "text": "Hang under the bar with straight arms, heels on the floor, body straight from heels to head."
+        },
+        {
+          "phase": "Pull",
+          "text": "Squeeze your shoulder blades back, then bend your elbows and pull your chest toward the bar."
+        },
+        {
+          "phase": "Squeeze",
+          "text": "Bring the middle of your chest to your hands and hold for a moment; hips stay up."
+        },
+        {
+          "phase": "Lower",
+          "text": "Lower under control until your arms are straight again."
         }
       ]
     },
@@ -359,11 +540,59 @@
           "scapula": {
             "protraction": 0.4,
             "upRot": 12
-          }
+          },
+          "note": "High plank on two dumbbells, hands under the shoulders, feet wide; body straight, hips level.",
+          "refs": [
+            "ace-renegade",
+            "barbend-renegade"
+          ]
+        },
+        {
+          "t": 0.12,
+          "phase": "Row",
+          "trunk": 78,
+          "hipFlex": 0,
+          "hipAbd": 15,
+          "hipAbdL": 15,
+          "shoulderFlex": 25,
+          "shoulderAbd": 12,
+          "elbowFlex": 55,
+          "shoulderFlexL": 78,
+          "elbowFlexL": 0,
+          "scapula": {
+            "protraction": -0.4,
+            "upRot": 6
+          },
+          "note": "Halfway: one dumbbell leaves the floor, elbow leading, close to the ribs; hips stay square.",
+          "refs": [
+            "ace-renegade",
+            "barbend-renegade"
+          ]
+        },
+        {
+          "t": 0.25,
+          "phase": "Top",
+          "trunk": 78,
+          "hipFlex": 0,
+          "hipAbd": 15,
+          "hipAbdL": 15,
+          "shoulderFlex": -30,
+          "shoulderAbd": 15,
+          "elbowFlex": 95,
+          "shoulderFlexL": 78,
+          "elbowFlexL": 0,
+          "scapula": {
+            "protraction": -0.8,
+            "upRot": 0
+          },
+          "note": "Dumbbell beside the lower ribs, elbow just past the torso; hips and shoulders square, no twist.",
+          "refs": [
+            "barbend-renegade",
+            "ace-renegade"
+          ]
         },
         {
           "t": 0.5,
-          "phase": "Row",
           "trunk": 78,
           "hipFlex": 0,
           "hipAbd": 15,
@@ -379,8 +608,28 @@
           }
         },
         {
-          "t": 1.0,
-          "phase": "Plank",
+          "t": 0.65,
+          "phase": "Lower",
+          "trunk": 78,
+          "hipFlex": 0,
+          "hipAbd": 15,
+          "hipAbdL": 15,
+          "shoulderFlex": 25,
+          "shoulderAbd": 12,
+          "elbowFlex": 55,
+          "shoulderFlexL": 78,
+          "elbowFlexL": 0,
+          "scapula": {
+            "protraction": -0.4,
+            "upRot": 6
+          },
+          "note": "Lower through the same halfway position; the body does not tip toward that side.",
+          "refs": [
+            "barbend-renegade"
+          ]
+        },
+        {
+          "t": 0.85,
           "trunk": 78,
           "hipFlex": 0,
           "hipAbd": 15,
@@ -393,6 +642,39 @@
             "protraction": 0.4,
             "upRot": 12
           }
+        },
+        {
+          "t": 1.0,
+          "trunk": 78,
+          "hipFlex": 0,
+          "hipAbd": 15,
+          "hipAbdL": 15,
+          "shoulderFlex": 78,
+          "shoulderAbd": 10,
+          "elbowFlex": 0,
+          "wristExt": 0,
+          "scapula": {
+            "protraction": 0.4,
+            "upRot": 12
+          }
+        }
+      ],
+      "steps": [
+        {
+          "phase": "Plank",
+          "text": "Hold a high plank on two dumbbells, hands under your shoulders, feet wider than your hips."
+        },
+        {
+          "phase": "Row",
+          "text": "Brace, then row one dumbbell toward your ribs, elbow leading and close to your side."
+        },
+        {
+          "phase": "Top",
+          "text": "Stop when your elbow passes your torso; keep your hips level and your chest facing the floor."
+        },
+        {
+          "phase": "Lower",
+          "text": "Set the dumbbell down under control, then row with the other arm."
         }
       ]
     },
@@ -412,11 +694,33 @@
           "scapula": {
             "protraction": 0.4,
             "upRot": 3
-          }
+          },
+          "note": "Sitting or standing tall, elbows bent at the sides; shoulder blades relaxed forward.",
+          "refs": [
+            "cools2007",
+            "moseley1992"
+          ]
         },
         {
-          "t": 0.5,
+          "t": 0.35,
           "phase": "Squeeze",
+          "trunk": 0,
+          "shoulderFlex": 10,
+          "shoulderAbd": 25,
+          "elbowFlex": 80,
+          "scapula": {
+            "protraction": -0.9,
+            "elevation": -0.2,
+            "upRot": 0
+          },
+          "note": "Shoulder blades pulled back and down toward each other; shoulders stay low, elbows move only a little.",
+          "refs": [
+            "cools2007",
+            "moseley1992"
+          ]
+        },
+        {
+          "t": 0.65,
           "trunk": 0,
           "shoulderFlex": 10,
           "shoulderAbd": 25,
@@ -429,7 +733,6 @@
         },
         {
           "t": 1.0,
-          "phase": "Spread",
           "trunk": 0,
           "shoulderFlex": 30,
           "shoulderAbd": 20,
@@ -438,6 +741,16 @@
             "protraction": 0.4,
             "upRot": 3
           }
+        }
+      ],
+      "steps": [
+        {
+          "phase": "Spread",
+          "text": "Sit or stand tall with your elbows bent at your sides and your shoulder blades relaxed."
+        },
+        {
+          "phase": "Squeeze",
+          "text": "Pull your shoulder blades back and down toward each other, hold, then let them glide forward slowly."
         }
       ]
     },
@@ -450,9 +763,114 @@
         {
           "t": 0.0,
           "phase": "Reach",
-          "trunk": 12,
-          "neck": -3,
-          "hipFlex": 95,
+          "trunk": 3,
+          "neck": 0,
+          "hipFlex": 88,
+          "kneeFlex": 25,
+          "shoulderFlex": 80,
+          "shoulderAbd": 10,
+          "elbowFlex": 5,
+          "forearm": 0,
+          "scapula": {
+            "protraction": 0.7,
+            "elevation": 0.1,
+            "upRot": 10
+          },
+          "note": "Sitting tall, chest over the hips, knees soft; arms long toward the pulley, shoulder blades spread forward.",
+          "refs": [
+            "ace-seatedrow",
+            "unmc-cablerow",
+            "breakingmuscle-seatedrow"
+          ]
+        },
+        {
+          "t": 0.12,
+          "phase": "Pull",
+          "trunk": 3,
+          "neck": 0,
+          "hipFlex": 88,
+          "kneeFlex": 25,
+          "shoulderFlex": 30,
+          "shoulderAbd": 12,
+          "elbowFlex": 55,
+          "forearm": 0,
+          "scapula": {
+            "protraction": -0.5,
+            "elevation": 0.0,
+            "upRot": 4
+          },
+          "note": "Halfway: shoulder blades pulled back first, elbows close to the sides; trunk still upright.",
+          "refs": [
+            "ace-seatedrow",
+            "nsca2016"
+          ]
+        },
+        {
+          "t": 0.25,
+          "phase": "Squeeze",
+          "trunk": 3,
+          "neck": 0,
+          "hipFlex": 88,
+          "kneeFlex": 25,
+          "shoulderFlex": -35,
+          "shoulderAbd": 15,
+          "elbowFlex": 105,
+          "forearm": 0,
+          "scapula": {
+            "protraction": -0.9,
+            "elevation": -0.1,
+            "upRot": 0
+          },
+          "note": "Handle at the belly just above the navel; elbows slightly behind the body, close to the ribs; chest tall, no lean back.",
+          "refs": [
+            "breakingmuscle-seatedrow",
+            "unmc-cablerow",
+            "ace-seatedrow"
+          ]
+        },
+        {
+          "t": 0.5,
+          "trunk": 3,
+          "neck": 0,
+          "hipFlex": 88,
+          "kneeFlex": 25,
+          "shoulderFlex": -35,
+          "shoulderAbd": 15,
+          "elbowFlex": 105,
+          "forearm": 0,
+          "scapula": {
+            "protraction": -0.9,
+            "elevation": -0.1,
+            "upRot": 0
+          }
+        },
+        {
+          "t": 0.65,
+          "phase": "Lower",
+          "trunk": 3,
+          "neck": 0,
+          "hipFlex": 88,
+          "kneeFlex": 25,
+          "shoulderFlex": 30,
+          "shoulderAbd": 12,
+          "elbowFlex": 55,
+          "forearm": 0,
+          "scapula": {
+            "protraction": -0.5,
+            "elevation": 0.0,
+            "upRot": 4
+          },
+          "note": "Same halfway position on the way back; the trunk does not lean forward to follow the handle.",
+          "refs": [
+            "unmc-cablerow",
+            "breakingmuscle-seatedrow"
+          ]
+        },
+        {
+          "t": 0.85,
+          "trunk": 3,
+          "neck": 0,
+          "hipFlex": 88,
           "kneeFlex": 25,
           "shoulderFlex": 80,
           "shoulderAbd": 10,
@@ -465,93 +883,10 @@
           }
         },
         {
-          "t": 0.12,
-          "trunk": 9,
-          "neck": -3,
-          "hipFlex": 94,
-          "kneeFlex": 25,
-          "shoulderFlex": 70,
-          "shoulderAbd": 10,
-          "elbowFlex": 12,
-          "forearm": 0,
-          "scapula": {
-            "protraction": 0.0,
-            "elevation": 0.0,
-            "upRot": 6
-          }
-        },
-        {
-          "t": 0.28,
-          "trunk": 2,
-          "neck": -2,
-          "hipFlex": 91,
-          "kneeFlex": 25,
-          "shoulderFlex": 25,
-          "shoulderAbd": 15,
-          "elbowFlex": 70,
-          "forearm": 0,
-          "scapula": {
-            "protraction": -0.5,
-            "elevation": 0.0,
-            "upRot": 3
-          }
-        },
-        {
-          "t": 0.42,
-          "phase": "Pull",
-          "trunk": -5,
-          "neck": 0,
-          "hipFlex": 88,
-          "kneeFlex": 25,
-          "shoulderFlex": -35,
-          "shoulderAbd": 15,
-          "elbowFlex": 105,
-          "forearm": 0,
-          "scapula": {
-            "protraction": -0.9,
-            "elevation": -0.1,
-            "upRot": 0
-          }
-        },
-        {
-          "t": 0.52,
-          "phase": "Squeeze",
-          "trunk": -5,
-          "neck": 0,
-          "hipFlex": 88,
-          "kneeFlex": 25,
-          "shoulderFlex": -35,
-          "shoulderAbd": 15,
-          "elbowFlex": 105,
-          "forearm": 0,
-          "scapula": {
-            "protraction": -0.9,
-            "elevation": -0.1,
-            "upRot": 0
-          }
-        },
-        {
-          "t": 0.78,
-          "trunk": 5,
-          "neck": -2,
-          "hipFlex": 92,
-          "kneeFlex": 25,
-          "shoulderFlex": 35,
-          "shoulderAbd": 12,
-          "elbowFlex": 55,
-          "forearm": 0,
-          "scapula": {
-            "protraction": -0.2,
-            "elevation": 0.0,
-            "upRot": 4
-          }
-        },
-        {
           "t": 1.0,
-          "phase": "Lower",
-          "trunk": 12,
-          "neck": -3,
-          "hipFlex": 95,
+          "trunk": 3,
+          "neck": 0,
+          "hipFlex": 88,
           "kneeFlex": 25,
           "shoulderFlex": 80,
           "shoulderAbd": 10,
@@ -567,12 +902,12 @@
       "setup": [
         "Brace your feet on the plates with your knees slightly bent.",
         "Hold the handle with straight arms, palms facing each other.",
-        "Sit tall with your chest up and shoulders down, leaning forward a little from the hips."
+        "Sit tall with your chest over your hips and your shoulders down."
       ],
       "steps": [
         {
           "phase": "Reach",
-          "text": "Start with arms long and shoulder blades spread, back flat, leaning forward a little from the hips."
+          "text": "Start with arms long and shoulder blades spread, sitting tall with your chest over your hips."
         },
         {
           "phase": "Pull",
@@ -584,17 +919,18 @@
         },
         {
           "phase": "Lower",
-          "text": "Straighten your arms under control and let the shoulder blades glide forward again."
+          "text": "Straighten your arms under control and let the shoulder blades glide forward, without leaning forward."
         }
       ],
       "cues": [
         {
           "joint": "back",
-          "cue": "Tall, flat back. The trunk rocks only a little, it does not swing.",
-          "why": "A still, braced trunk keeps the work in the back muscles and the load on the lower back low.",
+          "cue": "Sit tall and keep the trunk still: no lean forward at the reach, no lean back at the squeeze.",
+          "why": "Swinging the trunk moves the work from the back to the hips and lower back.",
           "refs": [
-            "fenwick2009",
-            "saeterbakken2015"
+            "ace-seatedrow",
+            "unmc-cablerow",
+            "nsca2016"
           ]
         },
         {
@@ -625,7 +961,7 @@
         },
         {
           "joint": "range",
-          "cue": "Arms fully long at the reach, handle to your belly at the squeeze.",
+          "cue": "Arms fully long at the reach, handle to your belly just above the navel at the squeeze.",
           "why": "Letting the shoulder blades move through their range trains both the pull and the reach; fixing them only changes where the muscles work.",
           "refs": [
             "padovan2025"
@@ -658,49 +994,85 @@
       {
         "t": 0.0,
         "phase": "Reach",
-        "trunk": 60,
+        "trunk": 72,
         "neck": -10,
         "lumbar": 0,
-        "hipFlex": 75,
-        "kneeFlex": 20,
+        "hipFlex": 90,
+        "kneeFlex": 22,
         "ankleDorsi": 10,
-        "shoulderFlex": 60,
-        "shoulderAbd": 20,
-        "elbowFlex": 5,
+        "shoulderFlex": 72,
+        "shoulderAbd": 15,
+        "elbowFlex": 0,
         "forearm": 80,
         "scapula": {
           "protraction": 0.5,
           "elevation": 0.1,
-          "upRot": 10
-        }
+          "upRot": 8
+        },
+        "note": "Hips hinged, chest just above level with the floor, back flat; arms hang straight under the shoulders, bar near the shins.",
+        "refs": [
+          "nsca2016",
+          "wiu-lift",
+          "catalyst-bentrow"
+        ]
       },
       {
-        "t": 0.15,
+        "t": 0.12,
         "phase": "Pull",
-        "trunk": 60,
+        "trunk": 72,
         "neck": -10,
         "lumbar": 0,
-        "hipFlex": 75,
-        "kneeFlex": 20,
+        "hipFlex": 90,
+        "kneeFlex": 22,
         "ankleDorsi": 10,
-        "shoulderFlex": 50,
-        "shoulderAbd": 25,
-        "elbowFlex": 15,
+        "shoulderFlex": 20,
+        "shoulderAbd": 30,
+        "elbowFlex": 55,
         "forearm": 80,
         "scapula": {
-          "protraction": -0.3,
+          "protraction": -0.6,
           "elevation": 0.0,
-          "upRot": 6
-        }
+          "upRot": 3
+        },
+        "note": "Halfway up: shoulder blades already pulled back, elbows bent and rising past the back; chest angle unchanged.",
+        "refs": [
+          "nsca2016",
+          "moseley1992"
+        ]
       },
       {
-        "t": 0.3,
+        "t": 0.25,
         "phase": "Squeeze",
-        "trunk": 60,
+        "trunk": 72,
         "neck": -10,
         "lumbar": 0,
-        "hipFlex": 75,
-        "kneeFlex": 20,
+        "hipFlex": 90,
+        "kneeFlex": 22,
+        "ankleDorsi": 10,
+        "shoulderFlex": -40,
+        "shoulderAbd": 35,
+        "elbowFlex": 100,
+        "forearm": 80,
+        "scapula": {
+          "protraction": -0.9,
+          "elevation": -0.1,
+          "upRot": 0
+        },
+        "note": "Bar touches the lower ribs or upper belly; elbows above the back, shoulder blades squeezed; back still flat.",
+        "refs": [
+          "nsca2016",
+          "wiu-lift",
+          "ace-bentrow",
+          "sussex-bentrow"
+        ]
+      },
+      {
+        "t": 0.5,
+        "trunk": 72,
+        "neck": -10,
+        "lumbar": 0,
+        "hipFlex": 90,
+        "kneeFlex": 22,
         "ankleDorsi": 10,
         "shoulderFlex": -40,
         "shoulderAbd": 35,
@@ -713,41 +1085,63 @@
         }
       },
       {
-        "t": 0.55,
-        "phase": "Squeeze",
-        "trunk": 60,
+        "t": 0.65,
+        "phase": "Lower",
+        "trunk": 72,
         "neck": -10,
         "lumbar": 0,
-        "hipFlex": 75,
-        "kneeFlex": 20,
+        "hipFlex": 90,
+        "kneeFlex": 22,
         "ankleDorsi": 10,
-        "shoulderFlex": -40,
-        "shoulderAbd": 35,
-        "elbowFlex": 100,
+        "shoulderFlex": 20,
+        "shoulderAbd": 30,
+        "elbowFlex": 55,
         "forearm": 80,
         "scapula": {
-          "protraction": -0.9,
-          "elevation": -0.1,
-          "upRot": 0
+          "protraction": -0.6,
+          "elevation": 0.0,
+          "upRot": 3
+        },
+        "note": "Lower through the same halfway position under control; the chest does not rise or drop.",
+        "refs": [
+          "nsca2016",
+          "fenwick2009"
+        ]
+      },
+      {
+        "t": 0.85,
+        "trunk": 72,
+        "neck": -10,
+        "lumbar": 0,
+        "hipFlex": 90,
+        "kneeFlex": 22,
+        "ankleDorsi": 10,
+        "shoulderFlex": 72,
+        "shoulderAbd": 15,
+        "elbowFlex": 0,
+        "forearm": 80,
+        "scapula": {
+          "protraction": 0.5,
+          "elevation": 0.1,
+          "upRot": 8
         }
       },
       {
         "t": 1.0,
-        "phase": "Lower",
-        "trunk": 60,
+        "trunk": 72,
         "neck": -10,
         "lumbar": 0,
-        "hipFlex": 75,
-        "kneeFlex": 20,
+        "hipFlex": 90,
+        "kneeFlex": 22,
         "ankleDorsi": 10,
-        "shoulderFlex": 60,
-        "shoulderAbd": 20,
-        "elbowFlex": 5,
+        "shoulderFlex": 72,
+        "shoulderAbd": 15,
+        "elbowFlex": 0,
         "forearm": 80,
         "scapula": {
           "protraction": 0.5,
           "elevation": 0.1,
-          "upRot": 10
+          "upRot": 8
         }
       }
     ],
@@ -759,7 +1153,7 @@
       {
         "id": "trunk",
         "label": "Chest angle",
-        "good": "45-75 from vertical, steady"
+        "good": "60-80 from vertical (chest just above level), steady"
       },
       {
         "id": "trunkChange",
@@ -787,7 +1181,170 @@
         "good": "below 0.2"
       }
     ],
-    "basis": "Shoulder-blade path (protraction at the reach, full retraction at the squeeze) from moseley1992, lehman2004 and padovan2025; upward rotation values estimated from humeral elevation using scapulohumeral rhythm data (ludewig2009). Trunk and hip angles for the bent-over row are coaching convention (nsca2016); fenwick2009 measured lumbar flexion only. Arm angles estimated."
+    "basis": "Trunk just above level with the floor, bar to the lower chest or upper belly, elbows up: NSCA technique (nsca2016, wiu-lift) and catalyst-bentrow; 45° allowed by catalyst-bentrow, sussex-bentrow and unmc-barbellrow. Shoulder-blade path (protraction at the reach, full retraction at the squeeze) from moseley1992, lehman2004 and padovan2025; upward rotation estimated from ludewig2009. fenwick2009 measured lumbar motion only. Arm angles are placed by the staging from the bar path; measured on the body.",
+    "variations": [
+      {
+        "id": "upright",
+        "name": "More upright torso",
+        "note": "Chest at about 45° instead of just above level. The bar still comes to the lower ribs; back flat.",
+        "why": "Coaches allow from level to about 45°. A higher chest lets you row more weight and spares tight hamstrings, but the range is shorter.",
+        "refs": [
+          "catalyst-bentrow",
+          "sussex-bentrow",
+          "unmc-barbellrow"
+        ],
+        "keyframes": [
+          {
+            "t": 0.0,
+            "phase": "Reach",
+            "trunk": 47,
+            "neck": -10,
+            "lumbar": 0,
+            "hipFlex": 62,
+            "kneeFlex": 22,
+            "ankleDorsi": 10,
+            "shoulderFlex": 47,
+            "shoulderAbd": 15,
+            "elbowFlex": 0,
+            "forearm": 80,
+            "scapula": {
+              "protraction": 0.5,
+              "elevation": 0.1,
+              "upRot": 8
+            },
+            "note": "Chest at about 45°, back flat, knees soft; arms hang straight under the shoulders.",
+            "refs": [
+              "catalyst-bentrow",
+              "sussex-bentrow"
+            ]
+          },
+          {
+            "t": 0.12,
+            "phase": "Pull",
+            "trunk": 47,
+            "neck": -10,
+            "lumbar": 0,
+            "hipFlex": 62,
+            "kneeFlex": 22,
+            "ankleDorsi": 10,
+            "shoulderFlex": 20,
+            "shoulderAbd": 30,
+            "elbowFlex": 55,
+            "forearm": 80,
+            "scapula": {
+              "protraction": -0.6,
+              "elevation": 0.0,
+              "upRot": 3
+            },
+            "note": "Halfway up: shoulder blades back, elbows rising past the back; chest angle unchanged.",
+            "refs": [
+              "sussex-bentrow"
+            ]
+          },
+          {
+            "t": 0.25,
+            "phase": "Squeeze",
+            "trunk": 47,
+            "neck": -10,
+            "lumbar": 0,
+            "hipFlex": 62,
+            "kneeFlex": 22,
+            "ankleDorsi": 10,
+            "shoulderFlex": -40,
+            "shoulderAbd": 35,
+            "elbowFlex": 100,
+            "forearm": 80,
+            "scapula": {
+              "protraction": -0.9,
+              "elevation": -0.1,
+              "upRot": 0
+            },
+            "note": "Bar at the lower ribs or upper belly; elbows behind the back, shoulder blades squeezed.",
+            "refs": [
+              "sussex-bentrow",
+              "unmc-barbellrow"
+            ]
+          },
+          {
+            "t": 0.5,
+            "trunk": 47,
+            "neck": -10,
+            "lumbar": 0,
+            "hipFlex": 62,
+            "kneeFlex": 22,
+            "ankleDorsi": 10,
+            "shoulderFlex": -40,
+            "shoulderAbd": 35,
+            "elbowFlex": 100,
+            "forearm": 80,
+            "scapula": {
+              "protraction": -0.9,
+              "elevation": -0.1,
+              "upRot": 0
+            }
+          },
+          {
+            "t": 0.65,
+            "phase": "Lower",
+            "trunk": 47,
+            "neck": -10,
+            "lumbar": 0,
+            "hipFlex": 62,
+            "kneeFlex": 22,
+            "ankleDorsi": 10,
+            "shoulderFlex": 20,
+            "shoulderAbd": 30,
+            "elbowFlex": 55,
+            "forearm": 80,
+            "scapula": {
+              "protraction": -0.6,
+              "elevation": 0.0,
+              "upRot": 3
+            },
+            "note": "Lower through the same halfway position; the chest angle stays at about 45°.",
+            "refs": [
+              "catalyst-bentrow"
+            ]
+          },
+          {
+            "t": 0.85,
+            "trunk": 47,
+            "neck": -10,
+            "lumbar": 0,
+            "hipFlex": 62,
+            "kneeFlex": 22,
+            "ankleDorsi": 10,
+            "shoulderFlex": 47,
+            "shoulderAbd": 15,
+            "elbowFlex": 0,
+            "forearm": 80,
+            "scapula": {
+              "protraction": 0.5,
+              "elevation": 0.1,
+              "upRot": 8
+            }
+          },
+          {
+            "t": 1.0,
+            "trunk": 47,
+            "neck": -10,
+            "lumbar": 0,
+            "hipFlex": 62,
+            "kneeFlex": 22,
+            "ankleDorsi": 10,
+            "shoulderFlex": 47,
+            "shoulderAbd": 15,
+            "elbowFlex": 0,
+            "forearm": 80,
+            "scapula": {
+              "protraction": 0.5,
+              "elevation": 0.1,
+              "upRot": 8
+            }
+          }
+        ]
+      }
+    ]
   },
   "sources": [
     {
