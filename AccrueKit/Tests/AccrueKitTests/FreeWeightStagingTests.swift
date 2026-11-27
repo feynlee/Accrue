@@ -90,8 +90,8 @@ struct FreeWeightStagingTests {
             try planted(frames)
             let line = try #require(frames.first?.props.first).center[1]
             let ankle = try at(frames[0].body, "foot.l")
-            // The bar's line is over the feet, in front of the ankles and behind the toes.
-            #expect(line < ankle.y - 0.06 && line > ankle.y - 0.13, "\(id) line \(line)")
+            // The bar's line is over the middle of the feet, in front of the ankles and behind the toes.
+            #expect(line < ankle.y - 0.05 && line > ankle.y - 0.13, "\(id) line \(line)")
             var heights: [Double] = []
             for f in frames {
                 let bar = try #require(f.props.first)
@@ -105,9 +105,10 @@ struct FreeWeightStagingTests {
                 for plate in f.props.filter({ $0.finish == .plate }) {
                     #expect(plate.center[2] - plate.size[0] / 2 > -1e-6, "\(id) \(f.t)")
                 }
-                // The bar is against the legs or just in front of them, never in them.
+                // The bar is against the legs or just in front of them, never in them: it may go
+                // into the bulk rods only as far as they are fuller than the skin.
                 let gap = room(V(bar.center), f.body)
-                #expect(gap > -0.003 && gap < 0.06, "\(id) bar \(gap) from the body at \(f.t)")
+                #expect(gap > FreeWeightDeadliftStaging.skin - 0.003 && gap < 0.06, "\(id) bar \(gap) from the body at \(f.t)")
                 // The arms are long.
                 for s in ["r", "l"] {
                     let upper = try at(f.body, "ulna.\(s)") - at(f.body, "humerus.\(s)")
@@ -175,13 +176,16 @@ struct FreeWeightStagingTests {
         for f in frames {
             let bar = try #require(f.props.first)
             for d in try fingers(f.body, on: bar) { #expect(d < 0.05, "fingers \(d) at \(f.t)") }
-            // Against the legs all the way, and never down to the floor.
+            // Against the legs all the way (on the skin, a little into the fuller bulk rods),
+            // and never down to the floor.
             let gap = room(V(bar.center), f.body)
-            #expect(gap > -0.003 && gap < 0.03, "bar \(gap) from the legs at \(f.t)")
+            #expect(gap > -0.03 && gap < 0.03, "bar \(gap) from the legs at \(f.t)")
             #expect(bar.center[2] - LegWeights.plateRadius > 0.03, "\(f.t)")
             let ankle = try at(f.body, "foot.l")
             let over = balance(f.body, bar: V(bar.center), share: FreeWeightHingeStaging.mass)
-            #expect(abs(over - (ankle.y - 0.055)) < 0.03, "weight over \(over) at \(f.t)")
+            // Over the middle of the feet, standing a little back when tall (standBack).
+            let off = over - (ankle.y - 0.055)
+            #expect(off > -0.03 && off < 0.03 + FreeWeightHingeStaging.standBack, "weight over \(over) at \(f.t)")
             lowest = min(lowest, bar.center[2])
         }
         // From the top of the thighs to below the knees, with the knees soft and the hips back.
@@ -207,7 +211,7 @@ struct FreeWeightStagingTests {
                 // Their heads stay off the floor and out of the legs.
                 let mid = (V(handles[0].center) + V(handles[1].center)) * 0.5
                 #expect(mid.z - 0.06 > 0.02, "\(id) \(f.t)")
-                #expect(room(mid, f.body, half: 0.335, radius: 0.06) > -0.003, "\(id) \(f.t)")
+                #expect(room(mid, f.body, half: 0.335, radius: 0.06) > FreeWeightDeadliftStaging.skin - 0.003, "\(id) \(f.t)")
             }
         }
     }

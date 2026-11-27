@@ -77,7 +77,7 @@
     },
     {
       "joint": "hips",
-      "cue": "Hips and shoulders rise at the same speed.",
+      "cue": "Hips and shoulders rise together; the chest never drops.",
       "why": "Hips that shoot up first turn the lift into a stiff-leg pull and put the load on the back.",
       "refs": [
         "escamilla2000",
@@ -132,7 +132,7 @@
       "id": "hipsfirst",
       "name": "Hips shoot up",
       "looks": "The hips rise before the bar moves; the legs straighten and the chest drops.",
-      "fix": "Push with the legs first; keep the chest angle until the bar passes the knees.",
+      "fix": "Push with the legs first; the chest rises with the hips, it never drops.",
       "why": "The back ends up doing the lift the legs should start.",
       "pose": {
         "kneeFlex": -30,
@@ -268,7 +268,12 @@
           "scapula": {
             "protraction": -0.2,
             "elevation": -0.3
-          }
+          },
+          "note": "Feet wide, toes out; hands inside the knees; knees out over the toes; bar over midfoot; trunk more upright than conventional.",
+          "refs": [
+            "escamilla2000",
+            "escamilla2002"
+          ]
         },
         {
           "t": 0.2,
@@ -285,7 +290,11 @@
           "scapula": {
             "protraction": -0.2,
             "elevation": -0.3
-          }
+          },
+          "note": "Bar at the knees, against the legs; knees still out over the toes; chest rises with the hips.",
+          "refs": [
+            "escamilla2000"
+          ]
         },
         {
           "t": 0.4,
@@ -302,11 +311,14 @@
             "elevation": -0.3
           },
           "hipAbd": 30,
-          "hipRot": 35
+          "hipRot": 35,
+          "note": "Standing tall: hips and knees straight, knees still over the toes, bar against the thighs. No lean back.",
+          "refs": [
+            "escamilla2000"
+          ]
         },
         {
           "t": 0.55,
-          "phase": "Lockout",
           "trunk": 0,
           "lumbar": 0,
           "hipFlex": 0,
@@ -336,11 +348,14 @@
           "scapula": {
             "protraction": -0.2,
             "elevation": -0.3
-          }
+          },
+          "note": "On the way down, the same position: hips back, knees out, bar on the legs.",
+          "refs": [
+            "escamilla2000"
+          ]
         },
         {
           "t": 1.0,
-          "phase": "Setup",
           "trunk": 38,
           "lumbar": -3,
           "hipFlex": 85,
@@ -361,7 +376,7 @@
       "id": "romanian",
       "name": "Romanian / stiff-leg deadlift",
       "match": "romanian|rdl|stiff|straight leg|straight legs|hip hinge",
-      "change": "Starts at the top, knees soft and fixed, hips travel back until the bar is near mid-shin.",
+      "change": "Starts standing; knees soft and nearly fixed; hips travel back until the bar is just below the knees.",
       "keyframes": [
         {
           "t": 0.0,
@@ -369,67 +384,88 @@
           "trunk": 0,
           "lumbar": 0,
           "hipFlex": 0,
-          "kneeFlex": 5,
+          "kneeFlex": 10,
           "ankleDorsi": 0,
           "shoulderFlex": 0,
           "elbowFlex": 0,
           "scapula": {
             "protraction": -0.4,
             "elevation": -0.3
-          }
+          },
+          "note": "Standing tall, knees just unlocked, bar against the thighs; shoulders back and down.",
+          "refs": [
+            "nsca2019rdl",
+            "coratella2022"
+          ]
         },
         {
           "t": 0.25,
           "phase": "Hinge",
           "trunk": 40,
           "lumbar": -3,
+          "neck": -10,
           "hipFlex": 50,
           "kneeFlex": 15,
-          "ankleDorsi": 3,
+          "ankleDorsi": 0,
           "shoulderFlex": 37,
           "elbowFlex": 0,
           "scapula": {
             "protraction": -0.2,
             "elevation": -0.3
-          }
+          },
+          "note": "Hips back, shins near vertical, knees soft; bar on the thighs; back flat, chest tipping forward as one piece.",
+          "refs": [
+            "nsca2019rdl",
+            "coratella2022"
+          ]
         },
         {
           "t": 0.5,
           "phase": "Bottom",
           "trunk": 75,
           "lumbar": 0,
+          "neck": -20,
           "hipFlex": 95,
           "kneeFlex": 20,
-          "ankleDorsi": 3,
+          "ankleDorsi": 0,
           "shoulderFlex": 70,
           "elbowFlex": 0,
           "scapula": {
             "protraction": -0.1,
             "elevation": -0.2
-          }
+          },
+          "note": "Bar just below the knees, over midfoot; knees still soft; back flat, nearly level; shoulders in front of the bar.",
+          "refs": [
+            "nsca2019rdl",
+            "lee2018"
+          ]
         },
         {
           "t": 0.75,
           "phase": "Drive",
           "trunk": 40,
           "lumbar": -3,
+          "neck": -10,
           "hipFlex": 50,
           "kneeFlex": 15,
-          "ankleDorsi": 3,
+          "ankleDorsi": 0,
           "shoulderFlex": 37,
           "elbowFlex": 0,
           "scapula": {
             "protraction": -0.2,
             "elevation": -0.3
-          }
+          },
+          "note": "On the way up, the same hinge: hips drive forward, bar slides up the thighs.",
+          "refs": [
+            "nsca2019rdl"
+          ]
         },
         {
           "t": 1.0,
-          "phase": "Top",
           "trunk": 0,
           "lumbar": 0,
           "hipFlex": 0,
-          "kneeFlex": 5,
+          "kneeFlex": 10,
           "ankleDorsi": 0,
           "shoulderFlex": 0,
           "elbowFlex": 0,
@@ -437,6 +473,29 @@
             "protraction": -0.4,
             "elevation": -0.3
           }
+        }
+      ],
+      "setup": [
+        "Stand tall with the bar, feet hip width, the bar over the middle of your feet.",
+        "Hands just outside your thighs, palms facing you, arms long.",
+        "Unlock your knees a little and keep about that bend for the whole rep."
+      ],
+      "steps": [
+        {
+          "phase": "Top",
+          "text": "Stand tall, brace, shoulders back and down, bar against your thighs."
+        },
+        {
+          "phase": "Hinge",
+          "text": "Push your hips straight back. Your chest tips forward and the bar slides down your thighs."
+        },
+        {
+          "phase": "Bottom",
+          "text": "Stop just below the knees, or as soon as your back would start to round."
+        },
+        {
+          "phase": "Drive",
+          "text": "Drive your hips forward to stand tall, bar on your legs. Squeeze your glutes; do not lean back."
         }
       ]
     },
@@ -459,7 +518,11 @@
           "scapula": {
             "protraction": -0.2,
             "elevation": -0.3
-          }
+          },
+          "note": "Standing in the middle of the bar, handles at your sides; more knee bend and a more upright trunk than with a straight bar.",
+          "refs": [
+            "swinton2011"
+          ]
         },
         {
           "t": 0.2,
@@ -474,7 +537,11 @@
           "scapula": {
             "protraction": -0.2,
             "elevation": -0.3
-          }
+          },
+          "note": "Handles at the knees; legs drive, chest rises with the hips; arms long at your sides.",
+          "refs": [
+            "swinton2011"
+          ]
         },
         {
           "t": 0.4,
@@ -489,11 +556,14 @@
           "scapula": {
             "protraction": -0.4,
             "elevation": -0.3
-          }
+          },
+          "note": "Standing tall: hips and knees straight, arms long at your sides. No lean back.",
+          "refs": [
+            "swinton2011"
+          ]
         },
         {
           "t": 0.55,
-          "phase": "Lockout",
           "trunk": 0,
           "lumbar": 0,
           "hipFlex": 0,
@@ -519,11 +589,14 @@
           "scapula": {
             "protraction": -0.2,
             "elevation": -0.3
-          }
+          },
+          "note": "On the way down, the same position: hips back and knees bend together.",
+          "refs": [
+            "swinton2011"
+          ]
         },
         {
           "t": 1.0,
-          "phase": "Setup",
           "trunk": 35,
           "lumbar": -3,
           "hipFlex": 95,
@@ -557,7 +630,12 @@
           "scapula": {
             "protraction": -0.2,
             "elevation": -0.3
-          }
+          },
+          "note": "Bar on pins or blocks at the knees; shoulders over or just in front of the bar; back flat, arms long.",
+          "refs": [
+            "edington2018",
+            "stronglifts-deadlift"
+          ]
         },
         {
           "t": 0.25,
@@ -572,7 +650,11 @@
           "scapula": {
             "protraction": -0.3,
             "elevation": -0.3
-          }
+          },
+          "note": "Bar at mid-thigh, against the legs; hips drive forward, chest rises.",
+          "refs": [
+            "stronglifts-deadlift"
+          ]
         },
         {
           "t": 0.45,
@@ -587,11 +669,14 @@
           "scapula": {
             "protraction": -0.4,
             "elevation": -0.3
-          }
+          },
+          "note": "Standing tall: hips and knees straight, bar against the thighs. No lean back.",
+          "refs": [
+            "stronglifts-deadlift"
+          ]
         },
         {
           "t": 0.6,
-          "phase": "Lockout",
           "trunk": 0,
           "lumbar": 0,
           "hipFlex": 0,
@@ -617,11 +702,14 @@
           "scapula": {
             "protraction": -0.3,
             "elevation": -0.3
-          }
+          },
+          "note": "On the way down, the same position: hips back first, bar slides down the thighs.",
+          "refs": [
+            "stronglifts-deadlift"
+          ]
         },
         {
           "t": 1.0,
-          "phase": "Setup",
           "trunk": 45,
           "lumbar": -3,
           "hipFlex": 65,
@@ -652,7 +740,11 @@
           "kneeFlex": 5,
           "ankleDorsi": 0,
           "shoulderFlex": -15,
-          "elbowFlex": 0
+          "elbowFlex": 0,
+          "note": "Standing tall, back to the low pulley, rope between the thighs; hips straight, glutes squeezed.",
+          "refs": [
+            "strengthlog-pullthrough"
+          ]
         },
         {
           "t": 0.5,
@@ -664,11 +756,14 @@
           "kneeFlex": 30,
           "ankleDorsi": 10,
           "shoulderFlex": 40,
-          "elbowFlex": 0
+          "elbowFlex": 0,
+          "note": "Hips back, knees soft, back flat; the rope pulled back between the thighs.",
+          "refs": [
+            "strengthlog-pullthrough"
+          ]
         },
         {
           "t": 1.0,
-          "phase": "Top",
           "trunk": 0,
           "lumbar": 0,
           "hipFlex": 0,
@@ -677,6 +772,20 @@
           "ankleDorsi": 0,
           "shoulderFlex": -15,
           "elbowFlex": 0
+        }
+      ],
+      "setup": [
+        "Set a rope on a low pulley. Stand with your back to it, the rope between your thighs, and walk a few steps forward.",
+        "Feet a little wider than hips, knees soft, arms long."
+      ],
+      "steps": [
+        {
+          "phase": "Top",
+          "text": "Stand tall and squeeze your glutes; do not lean back."
+        },
+        {
+          "phase": "Bottom",
+          "text": "Push your hips back with a flat back and let the rope go back between your thighs, then drive the hips forward."
         }
       ]
     }
@@ -693,35 +802,49 @@
       {
         "t": 0.0,
         "phase": "Setup",
-        "trunk": 45,
+        "trunk": 72,
         "lumbar": -3,
-        "hipFlex": 95,
-        "kneeFlex": 65,
-        "ankleDorsi": 15,
-        "shoulderFlex": 40,
+        "neck": -10,
+        "hipFlex": 130,
+        "kneeFlex": 68,
+        "ankleDorsi": 6,
+        "shoulderFlex": 67,
         "elbowFlex": 0,
         "scapula": {
           "protraction": -0.2,
           "elevation": -0.3
-        }
+        },
+        "note": "Bar over midfoot, against the shins; shoulders just in front of the bar; hips above the knees, below the shoulders; back flat.",
+        "refs": [
+          "rippetoe2020",
+          "edington2018",
+          "stronglifts-deadlift"
+        ]
       },
       {
         "t": 0.2,
         "phase": "Pull",
-        "trunk": 38,
+        "trunk": 56,
         "lumbar": -3,
-        "hipFlex": 65,
-        "kneeFlex": 25,
-        "ankleDorsi": 5,
-        "shoulderFlex": 35,
+        "neck": -10,
+        "hipFlex": 90,
+        "kneeFlex": 30,
+        "ankleDorsi": -2,
+        "shoulderFlex": 51,
         "elbowFlex": 0,
         "scapula": {
           "protraction": -0.2,
           "elevation": -0.3
-        }
+        },
+        "note": "Bar at the knees, touching the legs; shins about vertical; chest risen a little with the hips; arms long, back flat.",
+        "refs": [
+          "hanen2025",
+          "escamilla2001",
+          "rippetoe2020"
+        ]
       },
       {
-        "t": 0.4,
+        "t": 0.42,
         "phase": "Lockout",
         "trunk": 0,
         "lumbar": 0,
@@ -733,11 +856,16 @@
         "scapula": {
           "protraction": -0.4,
           "elevation": -0.3
-        }
+        },
+        "note": "Standing tall: hips and knees straight, shoulders over the hips, bar against the thighs. No lean back.",
+        "refs": [
+          "hanen2025",
+          "stronglifts-deadlift",
+          "cholewicki1991"
+        ]
       },
       {
         "t": 0.55,
-        "phase": "Lockout",
         "trunk": 0,
         "lumbar": 0,
         "hipFlex": 0,
@@ -753,27 +881,33 @@
       {
         "t": 0.8,
         "phase": "Lower",
-        "trunk": 38,
+        "trunk": 56,
         "lumbar": -3,
-        "hipFlex": 65,
-        "kneeFlex": 25,
-        "ankleDorsi": 5,
-        "shoulderFlex": 35,
+        "neck": -10,
+        "hipFlex": 90,
+        "kneeFlex": 30,
+        "ankleDorsi": -2,
+        "shoulderFlex": 51,
         "elbowFlex": 0,
         "scapula": {
           "protraction": -0.2,
           "elevation": -0.3
-        }
+        },
+        "note": "On the way down, the same knee position: hips went back first, bar slid down the thighs and stays on the legs.",
+        "refs": [
+          "stronglifts-deadlift",
+          "rippetoe2020"
+        ]
       },
       {
         "t": 1.0,
-        "phase": "Setup",
-        "trunk": 45,
+        "trunk": 72,
         "lumbar": -3,
-        "hipFlex": 95,
-        "kneeFlex": 65,
-        "ankleDorsi": 15,
-        "shoulderFlex": 40,
+        "neck": -10,
+        "hipFlex": 130,
+        "kneeFlex": 68,
+        "ankleDorsi": 6,
+        "shoulderFlex": 67,
         "elbowFlex": 0,
         "scapula": {
           "protraction": -0.2,
@@ -798,16 +932,16 @@
       },
       {
         "id": "hipRiseFirst",
-        "label": "Trunk angle change before the bar passes the knee",
-        "good": "under 10"
+        "label": "Extra trunk lean before the bar passes the knee",
+        "good": "none (the chest rises with the hips)"
       },
       {
-        "id": "hipFlex",
-        "label": "Hip bend at setup",
-        "good": "about 85-105 conventional"
+        "id": "kneeFlex",
+        "label": "Knee bend at setup",
+        "good": "about 50-75 conventional"
       }
     ],
-    "basis": "Relative angles from escamilla2000 (sumo trunk 5-10° more upright, thigh 11-16° more horizontal, conventional knees and hips about 12° more extended at lift-off, stance 70 vs 32 cm, toes out 42 vs 14°) and swinton2011 (trap bar more knee, less hip and back moment). Absolute joint angles are estimates built from those differences and the bar-over-midfoot geometry; trunk = hipFlex - thigh angle from vertical. Arms hang vertically, so shoulderFlex is about the trunk angle minus 5."
+    "basis": "Setup from edington2018 (bar over the navicular: tibia 9, knee 51, torso 78 from vertical; bar over the 3rd toe joint: tibia 20, knee 69, torso 69), swinton2011 (knee 72 at the start) and hanen2025 (hip 92 to 53 to 4, knee 59 to 25 to 7 from lift-off to knee passing to lockout). Bar over midfoot with the shins touching and the shoulders just in front of it from rippetoe2020; trunk 11° above horizontal at lift-off in escamilla2001. The staging fits the body to the bar: it sets the hips where the shins touch a bar over midfoot with the shoulders about 13 cm in front of it. This body's trunk does not round like a real spine, so its hips sit a little lower (thigh about 28° below level) than in the studies; the angles in the keyframes are those it shows."
   },
   "sources": [
     {

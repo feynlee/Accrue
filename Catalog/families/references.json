@@ -1571,5 +1571,29 @@
  "gymshark-facepull": {
   "cite": "Gymshark. How to do face pulls. Accessed 2026-11-27.",
   "url": "https://www.gymshark.com/blog/article/how-to-do-face-pulls"
+ },
+ "hanen2025": {
+  "cite": "Hanen NC, Ben Mansour K, Ertel GN, Duchene Y, Gauchard GC. Biomechanical analysis of conventional and sumo deadlift. Front Bioeng Biotechnol. 2025;13:1597209.",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12148905/"
+ },
+ "escamilla2001": {
+  "cite": "Escamilla RF, Lowry TM, Osbahr DC, Speer KP. Biomechanical analysis of the deadlift during the 1999 Special Olympics World Games. Biomechanics Symposia 2001, University of San Francisco: 63-67.",
+  "url": "https://ojs.ub.uni-konstanz.de/cpa/article/view/3819"
+ },
+ "rippetoe2020": {
+  "cite": "Rippetoe M. The primary start position error in the deadlift. Starting Strength, June 2020.",
+  "url": "https://startingstrength.com/training/the-primary-start-position-error-in-the-deadlift"
+ },
+ "stronglifts-deadlift": {
+  "cite": "Mehdi. How to deadlift with proper form: the definitive guide. StrongLifts. Accessed 2026-11-27.",
+  "url": "https://stronglifts.com/deadlift/"
+ },
+ "nsca2019rdl": {
+  "cite": "NSCA. Romanian deadlift (RDL). Excerpt from Exercise Technique Manual for Resistance Training, 3rd ed. Kinetic Select, 2019.",
+  "url": "https://www.nsca.com/education/articles/kinetic-select/romanian-deadlift-rdl/"
+ },
+ "strengthlog-pullthrough": {
+  "cite": "StrengthLog. How to do cable pull-through: muscles worked and proper form. Accessed 2026-11-27.",
+  "url": "https://www.strengthlog.com/cable-pull-through/"
  }
 }

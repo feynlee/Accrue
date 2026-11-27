@@ -12,13 +12,17 @@ struct FreeWeightDeadliftStaging: BodyStaging {
     typealias V = Body3D.V
     typealias M = Body3D.M
 
-    /// How far in front of the ankles the bar's line is: over the laces, where upright thighs
-    /// and shins that lean a little can both touch it.
-    static let ahead = 0.105
+    /// How far in front of the ankles the bar's line is: over the middle of the foot (about
+    /// 5.5 cm in front of the ankle on this body), as coaches teach it.
+    static let ahead = 0.065
+    /// How far the bar may come into the legs' bulk rods. The rods are some 2.5-3 cm fuller
+    /// than the skin at the front of the shin and the thigh, so at this depth the bar just
+    /// touches the skin, as it does when a lifter drags it up the legs.
+    static let skin = -0.02
     /// How far the shoulders are in front of the bar until it is past the knees, as an angle
     /// of the arms in degrees; how far behind it they may be at the top; and the most they are
     /// ever in front of it.
-    static let over = 9.0, behind = 33.0, most = 16.0
+    static let over = 12.0, behind = 33.0, most = 16.0
     /// How many degrees further than the keyframes the knees may bend to keep the trunk as
     /// upright as the keyframes have it.
     static let squat = 22.0
@@ -57,7 +61,7 @@ struct FreeWeightDeadliftStaging: BodyStaging {
         func meet(_ trunk: FreeWeightTrunk, _ want: V) -> Double {
             func free(_ angle: Double) -> Bool {
                 let s = seat(trunk, angle, want)
-                return lifter.room(s.bar, trunk, root: s.root) > FreeWeightLifter.touch
+                return lifter.room(s.bar, trunk, root: s.root) > FreeWeightDeadliftStaging.skin
             }
             var angle = 30.0
             let front = -FreeWeightDeadliftStaging.most
@@ -93,16 +97,25 @@ struct FreeWeightDeadliftStaging: BodyStaging {
                 guard angle <= limit, lifter.knee(trunk, root: seat(trunk, angle, want).root) <= bend else { return nil }
                 return angle
             }
+            // Too much lean fails as well (the legs fold under the hips), so the least lean
+            // that fits is found by steps first, then narrowed down between the last step that
+            // failed and the first that fits. When none fits, the trunk keeps the keyframes' lean.
             var lean = 0.0
             var angle = fits(0) ?? limit
             if fits(0) == nil {
-                var little = 0.0, much = 50.0
-                for _ in 0..<9 {
-                    let between = (little + much) / 2
-                    if fits(between) != nil { much = between } else { little = between }
+                var little = 0.0, much: Double?
+                for step in stride(from: 5.0, through: 50.0, by: 5.0) {
+                    if fits(step) != nil { much = step; break }
+                    little = step
                 }
-                lean = much
-                angle = meet(upright.leaning(lean), want)
+                if var much {
+                    for _ in 0..<6 {
+                        let between = (little + much) / 2
+                        if fits(between) != nil { much = between } else { little = between }
+                    }
+                    lean = much
+                    angle = meet(upright.leaning(lean), want)
+                }
             }
             var leaning = pose
             leaning.angles["trunk", default: 0] += lean
@@ -188,12 +201,21 @@ struct FreeWeightHingeStaging: BodyStaging {
 
     /// How far behind straight down the arms may draw the bar in to the legs, in degrees.
     static let drawn = 38.0
+    /// How much further in the arms draw the bar once it meets the legs' bulk rods, in degrees.
+    /// The rods are some 2.5-3 cm fuller than the skin at the front of the thigh and the shin;
+    /// 2° of a long arm (about 2 cm) puts the bar on the skin, as a lifter keeps it.
+    static let skin = 2.0
+    /// How far behind the middle of the feet the weight of the body and the bar comes down
+    /// when the lifter stands tall, in metres. This body's thighs are fuller than a lifter's,
+    /// so a bar against them hangs further forward than it should; standing this much back
+    /// keeps it near the middle of the feet, as coaches teach. It fades out as the hips go back.
+    static let standBack = 0.035
     /// The bar's weight next to the body's, for the balance.
     static let mass = 0.6
 
     /// How far below the knees the bar goes at the bottom, and the furthest the trunk leans to
     /// take it there, in degrees.
-    static let belowKnee = 0.12, flat = 88.0
+    static let belowKnee = 0.08, flat = 88.0
 
     let lifter: FreeWeightLifter
     let course: FreeWeightCourse
@@ -255,12 +277,13 @@ struct FreeWeightHingeStaging: BodyStaging {
         var root = V(0, 0, 0)
         var bar = load
         for _ in 0..<3 {
-            h = body.stand(&g, on: lifter.feet, knee: knee, kneeTurn: lifter.kneeTurn, load: (load, Self.mass), sitBack: 0.3)
+            h = body.stand(&g, on: lifter.feet, knee: knee, kneeTurn: lifter.kneeTurn, load: (load, Self.mass),
+                           over: lifter.middle + Self.standBack * (1 - depth) * (1 - depth), sitBack: 0.3)
             root = h["pelvis"] ?? root
-            bar = lifter.hang(g, h, back: Self.drawn)
+            bar = lifter.hang(g, h, back: Self.drawn, swing: -Self.skin)
             load = bar - root
         }
-        if drift > 0 { bar = lifter.hang(g, h, back: Self.drawn, swing: drift) }
+        if drift > 0 { bar = lifter.hang(g, h, back: Self.drawn, swing: drift - Self.skin) }
         bar.z = max(bar.z, lifter.tool.lowest)
         lifter.close(&g, h, on: bar) { m in V(-m * 0.3, 1, 0) }
         h = body.place(g, root: root)
