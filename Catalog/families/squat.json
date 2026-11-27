@@ -130,7 +130,8 @@
       },
       "refs": [
         "myer2014"
-      ]
+      ],
+      "phase": "Stand"
     },
     {
       "id": "heels",
@@ -148,7 +149,8 @@
       },
       "refs": [
         "macrum2012"
-      ]
+      ],
+      "phase": "Bottom"
     },
     {
       "id": "round",
@@ -167,7 +169,8 @@
       "refs": [
         "hartmann2013",
         "myer2014"
-      ]
+      ],
+      "phase": "Bottom"
     },
     {
       "id": "goodmorning",
@@ -186,7 +189,8 @@
       "refs": [
         "myer2014",
         "schoenfeld2010"
-      ]
+      ],
+      "phase": "Stand"
     }
   ],
   "safety": [
@@ -763,7 +767,7 @@
           "protraction": -0.6,
           "elevation": -0.2
         },
-        "note": "Stand tall, weight over the middle of the feet; feet about shoulder width, toes out a little; a bar rests on the upper back, elbows down.",
+        "note": "Stand tall, weight over the middle of the feet; feet about shoulder width, toes out a little; the load held tight (a bar on the upper back with the elbows down).",
         "refs": [
           "myer2014",
           "hk-squat",

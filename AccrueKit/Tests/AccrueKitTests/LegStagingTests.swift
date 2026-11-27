@@ -192,6 +192,59 @@ struct LegStagingTests {
         }
     }
 
+    @Test func squatHoldsAndSetupsKeepTheirEquipmentInPlace() throws {
+        // Every new hold stays planted, and nothing round goes through the floor.
+        for id in ["0127", "0533", "4123", "2966", "2323", "4089", "0852", "4128", "0784", "1580", "3194", "7626",
+                   "5304", "4178", "4064", "3530", "3184", "5659", "2431", "5301", "3392", "1566", "5096"] {
+            let plan = try staged(id)
+            let frames = loop(plan)
+            let first = try #require(frames.first).body
+            for (i, f) in frames.enumerated() {
+                for bone in ["foot.r", "foot.l", "toes.r", "toes.l"] {
+                    #expect(far(try at(first, bone), try at(f.body, bone)) < 1e-6, "\(id) \(bone) at \(f.t)")
+                }
+                guard i > 0 else { continue }
+                // Free arms (3392) swing with the depth, and the landmine's deep squat rises fast:
+                // those move further in one step without a break in the motion.
+                let bones = ["pelvis", "neck", "shin.r", "shin.l"] + (id == "3392" ? [] : ["hand.r", "hand.l"])
+                for bone in bones {
+                    #expect(far(try at(frames[i - 1].body, bone), try at(f.body, bone)) < (id == "7626" ? 0.12 : 0.09),
+                            "\(id) \(bone) jumps at \(f.t)")
+                }
+            }
+            for f in frames {
+                for p in f.props where p.shape == .sphere { #expect(p.center[2] - p.size[2] / 2 > -0.002, "\(id) at \(f.t)") }
+            }
+        }
+        // A zercher bar lies in the crooks of the elbows, in front of the body.
+        for f in loop(try staged("0127"), steps: 12) {
+            let bar = try #require(f.props.first)
+            for s in ["r", "l"] {
+                let elbow = try at(f.body, "ulna.\(s)")
+                #expect(far([elbow[1], elbow[2]], [bar.center[1], bar.center[2]]) < 0.09, "elbow \(s) at \(f.t)")
+            }
+            #expect(bar.center[1] < (try at(f.body, "thorax"))[1] - 0.15)
+        }
+        // A trap bar's plates stop on the floor.
+        for f in loop(try staged("5304"), steps: 24) {
+            for p in f.props where p.shape == .cylinder && p.size[0] > 0.4 { #expect(p.center[2] >= LegWeights.plateRadius - 0.001) }
+        }
+        // A landmine bar turns about one point on the floor in front and stays near one length.
+        let mine = try staged("7626")
+        let lengths = loop(mine, steps: 24).compactMap { $0.props.first { $0.shape == .cylinder && $0.size[2] > 1.5 }?.size[2] }
+        #expect(lengths.count == 25)
+        #expect((lengths.max() ?? 0) - (lengths.min() ?? 9) < 0.15)
+        // Heels on small plates: the plates are under the heels and the heels are raised.
+        let heels = try staged("4178")
+        let plates = heels.fixed.filter { $0.shape == .cylinder && $0.size[2] < 0.03 }
+        #expect(plates.count == 2)
+        let first = try #require(loop(heels, steps: 2).first)
+        for s in ["r", "l"] {
+            let ankle = try at(first.body, "foot.\(s)")
+            #expect(plates.contains { far([$0.center[0], $0.center[1]], [ankle[0], ankle[1]]) < 0.09 })
+        }
+    }
+
     // MARK: Good morning
 
     @Test func goodMorningBowsUnderTheBar() throws {
@@ -246,7 +299,20 @@ struct LegStagingTests {
             let plan = try staged(id)
             #expect(plan.staging is SquatStaging)
             let frames = loop(plan)
-            try stays(frames, ["foot.r", "foot.l", "toes.r", "toes.l"])
+            let first = try #require(frames.first).body
+            for (i, f) in frames.enumerated() {
+                for bone in ["foot.r", "foot.l", "toes.r", "toes.l"] {
+                    #expect(far(try at(first, bone), try at(f.body, bone)) < 1e-6, "\(id) \(bone) at \(f.t)")
+                }
+                guard i > 0 else { continue }
+                // Free arms (3392) swing with the depth, and the landmine's deep squat rises fast:
+                // those move further in one step without a break in the motion.
+                let bones = ["pelvis", "neck", "shin.r", "shin.l"] + (id == "3392" ? [] : ["hand.r", "hand.l"])
+                for bone in bones {
+                    #expect(far(try at(frames[i - 1].body, bone), try at(f.body, bone)) < (id == "7626" ? 0.12 : 0.09),
+                            "\(id) \(bone) jumps at \(f.t)")
+                }
+            }
             for f in frames {
                 let handles: [String: [Double]]
                 if bar {
@@ -743,7 +809,7 @@ struct LegStagingTests {
             guard let g = catalog.howTo(for: ex), LegStagings.make(g, body) != nil else { continue }
             counts[g.familyID, default: 0] += 1
         }
-        #expect(counts["squat", default: 0] >= 45)
+        #expect(counts["squat", default: 0] >= 95)
         #expect(counts["calf-raise", default: 0] >= 19)
         #expect(counts["lunge-split-squat", default: 0] >= 25)
         #expect(counts["step-up", default: 0] >= 11)
@@ -753,7 +819,7 @@ struct LegStagingTests {
         #expect(Set(counts.keys).isSubset(of: ["squat", "calf-raise", "lunge-split-squat", "step-up", "back-extension",
                                                "single-leg-squat", "jump-squat-tuck"]))
         // Other bars, machines, one-legged and sideways versions keep the plain equipment.
-        for name in ["smith squat", "barbell zercher squat", "squat to overhead reach", "skater squat", "knee tuck jump",
+        for name in ["smith squat", "barbell hack squat", "squat to overhead reach", "skater squat", "knee tuck jump",
                      "single leg squat with support", "prisoner jump squat", "kettlebell pistol squat", "sled hack squat", "donkey calf raise",
                      "standing single leg calf raise with support", "dumbbell seated one leg calf raise", "lever standing calf raise", "dumbbell lateral lunge with bicep curl",
                      "dumbbell contralateral forward lunge", "kettlebell forward lunge", "barbell zercher bulgarian split squat",
