@@ -198,12 +198,17 @@ enum CableStagings {
         case "face-pull":
             // Square to a pulley at face height with both hands on the rope: standing, sitting
             // on the end of a bench, or on the knees.
-            guard guide.subtypeID == nil, !has("one arm", "single arm", "supinated", "lying") else { return nil }
-            let rest = said.subtracting(["cable", "face", "pull", "with", "rope", "external", "rotation"])
-            if rest == ["seated"] { return FacePullStaging(guide, body, on: .seat(back: false)) }
-            if rest == ["kneeling"] || rest == ["half", "kneeling"] { return FacePullStaging(guide, body, on: .kneel(half: rest.contains("half"))) }
+            guard guide.subtypeID == nil, !has("one arm", "single arm", "lying") else { return nil }
+            // Palms up (supinated) or palms down (overhand, pronated); else palms facing.
+            let grip: FacePullStaging.Grip = has("supinated", "underhand") ? .underhand : has("overhand", "pronated") ? .overhand : .neutral
+            let rest = said.subtracting(["cable", "face", "pull", "with", "rope", "external", "rotation", "supinated",
+                                         "underhand", "overhand", "pronated"])
+            if rest == ["seated"] { return FacePullStaging(guide, body, on: .seat(back: false), grip: grip) }
+            if rest == ["kneeling"] || rest == ["half", "kneeling"] {
+                return FacePullStaging(guide, body, on: .kneel(half: rest.contains("half")), grip: grip)
+            }
             guard has("standing") || rest.isEmpty, !has("seated", "kneeling") else { return nil }
-            return FacePullStaging(guide, body)
+            return FacePullStaging(guide, body, grip: grip)
         default:
             return nil
         }

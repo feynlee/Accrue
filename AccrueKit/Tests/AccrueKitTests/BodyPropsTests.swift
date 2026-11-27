@@ -377,6 +377,8 @@ struct BodyPropsTests {
                 perFamily[fam] = seen
             }
             guard var g = catalog.howTo(for: ex) else { continue }
+            // BODY_DUMP_NAME="cable standing overhand face pull" stages the exercise under another name.
+            if let name = ProcessInfo.processInfo.environment["BODY_DUMP_NAME"] { g.exerciseName = name }
             // BODY_DUMP_KEYS=/path.json tries other keyframes (a JSON list, as in the catalog).
             if let keys = ProcessInfo.processInfo.environment["BODY_DUMP_KEYS"] {
                 g.keyframes = try JSONDecoder().decode([Keyframe].self, from: Data(contentsOf: URL(fileURLWithPath: keys)))

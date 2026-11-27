@@ -16,7 +16,7 @@ struct FacePullStaging: BodyStaging {
     static let top = 2.2, away = 0.62
     /// Half the distance between the hands at arm's length, and the most the rope lets them
     /// spread at the face.
-    static let together = 0.08, apart = 0.16
+    static let together = 0.08, apart = 0.22
     /// Where the hands start to part, as a part of the pull.
     static let part = 0.55
     /// The eyes above the neck joint, and the temples ahead of it.
@@ -27,6 +27,17 @@ struct FacePullStaging: BodyStaging {
     let grips: [String: HandGrip]
     /// Standing, sitting on a bench, or kneeling.
     let footing: CableKit.Footing
+    /// How the hands hold the rope.
+    enum Grip: Sendable {
+        /// Palms facing each other, thumbs on top and pointing back, the knobs under the little
+        /// fingers. Most coaches teach this one.
+        case neutral
+        /// Palms down, knuckles on top, thumbs in toward the swivel.
+        case overhand
+        /// Palms up, thumbs out toward the knobs (a supinated face pull).
+        case underhand
+    }
+    let grip: Grip
     let kinds: [PropKind]
     private(set) var fixed: [PropPiece] = []
     private(set) var pulley = V(0, -1.3, 1.6)
@@ -34,10 +45,11 @@ struct FacePullStaging: BodyStaging {
     /// The cable's length out of the wheel at arm's length, where the stack rests.
     private(set) var slack = 0.0
 
-    init?(_ guide: HowToGuide, _ body: Body3D, on support: PostureStaging.Support? = nil) {
+    init?(_ guide: HowToGuide, _ body: Body3D, on support: PostureStaging.Support? = nil, grip: Grip = .neutral) {
         guard let first = guide.keyframes.first?.pose, let footing = CableKit.Footing(guide, body, on: support),
               let r = body.grip("r", radius: CableKit.rope), let l = body.grip("l", radius: CableKit.rope) else { return nil }
         self.body = body
+        self.grip = grip
         progress = PullProgress(guide.keyframes)
         grips = ["r": r, "l": l]
         self.footing = footing
@@ -92,7 +104,9 @@ struct FacePullStaging: BodyStaging {
 
     func layout(_ pose: JointPose) -> Layout {
         var (g, h, root, hands, poles) = reach(pose)
-        let held = CableKit.holdRope(body, grips, hands: hands, poles: poles, pulley: pulley, side: V(0, 0, -1), lean: V(0, 0, -1.6), &g, h, root: root)
+        let held = CableKit.holdRope(body, grips, hands: hands, poles: poles, pulley: pulley, side: V(0, 0, -1),
+                                   thumbsIn: grip != .underhand, lean: grip == .neutral ? V(0, 0, -1.6) : V(0, 0, 0),
+                                   &g, h, root: root)
         h = body.place(g, root: root)
         return Layout(frame: body.made(g, h, floor: 0), hands: hands, across: held.across, run: held.run, eye: held.eye, rim: held.rim)
     }
