@@ -98,8 +98,9 @@ struct LegStagingTests {
             }
         }
         // The hips go down by a third of a metre and more, to below the knees' height.
-        let top = try #require(frames[0].body.heads["pelvis"]), bottom = try #require(frames[24].body.heads["pelvis"])
-        let knee = try #require(frames[24].body.heads["shin.r"])
+        let deepest = try #require(frames.min { ($0.body.heads["pelvis"]?[2] ?? 0) < ($1.body.heads["pelvis"]?[2] ?? 0) })
+        let top = try #require(frames[0].body.heads["pelvis"]), bottom = try #require(deepest.body.heads["pelvis"])
+        let knee = try #require(deepest.body.heads["shin.r"])
         #expect(top[2] - bottom[2] > 0.33)
         #expect(bottom[2] < knee[2] + 0.03)
     }

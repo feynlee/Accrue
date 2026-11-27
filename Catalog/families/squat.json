@@ -41,11 +41,11 @@
     },
     {
       "phase": "Lower",
-      "text": "Bend hips and knees together, knees moving out over your toes."
+      "text": "Bend hips and knees together; push your knees forward and out over your toes."
     },
     {
       "phase": "Bottom",
-      "text": "Sit down until your hip crease is level with or just below your knees, back still flat."
+      "text": "Sit down until your hip crease is below the top of your knees, or as low as your back stays flat."
     },
     {
       "phase": "Stand",
@@ -277,14 +277,39 @@
           "phase": "Hold",
           "trunk": 0,
           "hipFlex": 90,
-          "hipAbd": 8,
-          "hipRot": 10,
+          "hipAbd": 10,
+          "hipRot": 0,
           "kneeFlex": 90,
           "ankleDorsi": 0,
           "shoulderFlex": 0,
-          "elbowFlex": 5
+          "elbowFlex": 5,
+          "note": "Back flat on the wall; thighs level, knees bent 90 degrees above the ankles; feet flat, hip width.",
+          "refs": [
+            "wiles2017"
+          ]
         }
-      ]
+      ],
+      "setup": [
+        "Stand with your back against a wall, feet about hip width and two foot lengths out from it.",
+        "Slide down the wall until your thighs are level with the floor."
+      ],
+      "steps": [
+        {
+          "phase": "Hold",
+          "text": "Hold still, back flat on the wall, knees over the ankles. Breathe steadily; do not hold your breath."
+        }
+      ],
+      "cues": [
+        {
+          "joint": "knees",
+          "cue": "Knees over the ankles, bent about 90 degrees.",
+          "why": "Knees in front of the toes load the front of the knee more.",
+          "refs": [
+            "wiles2017"
+          ]
+        }
+      ],
+      "variations": []
     },
     {
       "id": "front",
@@ -296,33 +321,86 @@
           "t": 0.0,
           "phase": "Top",
           "trunk": 2,
-          "hipFlex": 2,
+          "lumbar": 0,
+          "neck": 0,
+          "hipFlex": 3,
           "hipAbd": 15,
           "hipRot": 20,
           "kneeFlex": 3,
           "ankleDorsi": 2,
           "shoulderFlex": 35,
           "shoulderAbd": 20,
-          "elbowFlex": 135
+          "elbowFlex": 135,
+          "note": "Stand tall; a bar on the front of the shoulders (elbows high) or a weight held at the chest (elbows down); toes out a little.",
+          "refs": [
+            "hk-squat",
+            "gullett2009"
+          ]
         },
         {
-          "t": 0.5,
+          "t": 0.33,
+          "phase": "Lower",
+          "trunk": 12,
+          "lumbar": 0,
+          "neck": -4,
+          "hipFlex": 55,
+          "hipAbd": 22,
+          "hipRot": 10,
+          "kneeFlex": 66,
+          "ankleDorsi": 18,
+          "shoulderFlex": 35,
+          "shoulderAbd": 20,
+          "elbowFlex": 135,
+          "note": "Hips and knees bend together; chest up, weight close; knees forward and out over the toes.",
+          "refs": [
+            "myer2014"
+          ]
+        },
+        {
+          "t": 0.67,
           "phase": "Bottom",
           "trunk": 25,
-          "hipFlex": 100,
-          "hipAbd": 22,
-          "hipRot": 25,
-          "kneeFlex": 125,
+          "lumbar": 0,
+          "neck": -8,
+          "hipFlex": 125,
+          "hipAbd": 30,
+          "hipRot": 0,
+          "kneeFlex": 130,
           "ankleDorsi": 35,
-          "shoulderFlex": 40,
+          "shoulderFlex": 35,
           "shoulderAbd": 20,
-          "elbowFlex": 135
+          "elbowFlex": 135,
+          "note": "Hip crease below the knees; trunk more upright than in a back squat; knees over the toes, heels down.",
+          "refs": [
+            "gullett2009",
+            "glassbrook2017"
+          ]
+        },
+        {
+          "t": 0.83,
+          "phase": "Stand",
+          "trunk": 14,
+          "lumbar": 0,
+          "neck": -4,
+          "hipFlex": 57,
+          "hipAbd": 22,
+          "hipRot": 10,
+          "kneeFlex": 66,
+          "ankleDorsi": 18,
+          "shoulderFlex": 35,
+          "shoulderAbd": 20,
+          "elbowFlex": 135,
+          "note": "Drive up with the chest up; knees stay out over the toes.",
+          "refs": [
+            "myer2014"
+          ]
         },
         {
           "t": 1.0,
-          "phase": "Top",
           "trunk": 2,
-          "hipFlex": 2,
+          "lumbar": 0,
+          "neck": 0,
+          "hipFlex": 3,
           "hipAbd": 15,
           "hipRot": 20,
           "kneeFlex": 3,
@@ -335,7 +413,8 @@
       "refs": [
         "gullett2009",
         "glassbrook2017"
-      ]
+      ],
+      "variations": []
     },
     {
       "id": "sumo",
@@ -346,32 +425,83 @@
         {
           "t": 0.0,
           "phase": "Top",
-          "trunk": 5,
-          "hipFlex": 5,
+          "trunk": 3,
+          "lumbar": 0,
+          "neck": 0,
+          "hipFlex": 3,
           "hipAbd": 30,
           "hipRot": 40,
           "kneeFlex": 3,
           "ankleDorsi": 2,
           "shoulderFlex": 0,
-          "elbowFlex": 5
+          "elbowFlex": 5,
+          "note": "Legs long; feet wide, toes turned well out (about 30-45 degrees).",
+          "refs": [
+            "lorenzetti2018",
+            "escamilla2001b"
+          ]
         },
         {
-          "t": 0.5,
-          "phase": "Bottom",
-          "trunk": 25,
-          "hipFlex": 90,
-          "hipAbd": 40,
-          "hipRot": 45,
-          "kneeFlex": 100,
-          "ankleDorsi": 20,
+          "t": 0.33,
+          "phase": "Lower",
+          "trunk": 11,
+          "lumbar": 0,
+          "neck": -4,
+          "hipFlex": 56,
+          "hipAbd": 37,
+          "hipRot": 35,
+          "kneeFlex": 59,
+          "ankleDorsi": 12,
           "shoulderFlex": 0,
-          "elbowFlex": 5
+          "elbowFlex": 5,
+          "note": "Hips and knees bend together; knees push out in line with the toes.",
+          "refs": [
+            "escamilla2001b"
+          ]
+        },
+        {
+          "t": 0.67,
+          "phase": "Bottom",
+          "trunk": 20,
+          "lumbar": 0,
+          "neck": -8,
+          "hipFlex": 118,
+          "hipAbd": 45,
+          "hipRot": 30,
+          "kneeFlex": 115,
+          "ankleDorsi": 22,
+          "shoulderFlex": 0,
+          "elbowFlex": 5,
+          "note": "Thighs about level; knees over the toes, heels down; trunk upright.",
+          "refs": [
+            "escamilla2001b",
+            "lorenzetti2018"
+          ]
+        },
+        {
+          "t": 0.83,
+          "phase": "Stand",
+          "trunk": 13,
+          "lumbar": 0,
+          "neck": -4,
+          "hipFlex": 58,
+          "hipAbd": 37,
+          "hipRot": 35,
+          "kneeFlex": 59,
+          "ankleDorsi": 12,
+          "shoulderFlex": 0,
+          "elbowFlex": 5,
+          "note": "Push through the whole foot; knees stay out over the toes.",
+          "refs": [
+            "escamilla2001b"
+          ]
         },
         {
           "t": 1.0,
-          "phase": "Top",
-          "trunk": 5,
-          "hipFlex": 5,
+          "trunk": 3,
+          "lumbar": 0,
+          "neck": 0,
+          "hipFlex": 3,
           "hipAbd": 30,
           "hipRot": 40,
           "kneeFlex": 3,
@@ -379,7 +509,8 @@
           "shoulderFlex": 0,
           "elbowFlex": 5
         }
-      ]
+      ],
+      "variations": []
     },
     {
       "id": "overhead",
@@ -391,33 +522,85 @@
           "t": 0.0,
           "phase": "Top",
           "trunk": 2,
-          "hipFlex": 2,
+          "lumbar": 0,
+          "neck": 0,
+          "hipFlex": 3,
           "hipAbd": 15,
           "hipRot": 20,
           "kneeFlex": 3,
           "ankleDorsi": 2,
           "shoulderFlex": 170,
           "shoulderAbd": 30,
-          "elbowFlex": 0
+          "elbowFlex": 0,
+          "note": "Tall; arms locked straight above the shoulders (wide grip on a bar); feet shoulder width, toes out.",
+          "refs": [
+            "myer2014"
+          ]
         },
         {
-          "t": 0.5,
-          "phase": "Bottom",
-          "trunk": 22,
-          "hipFlex": 105,
+          "t": 0.33,
+          "phase": "Lower",
+          "trunk": 11,
+          "lumbar": 0,
+          "neck": -2,
+          "hipFlex": 55,
           "hipAbd": 22,
-          "hipRot": 25,
-          "kneeFlex": 125,
+          "hipRot": 10,
+          "kneeFlex": 66,
+          "ankleDorsi": 18,
+          "shoulderFlex": 165,
+          "shoulderAbd": 30,
+          "elbowFlex": 0,
+          "note": "Hips and knees bend together; arms stay locked above the middle of the feet.",
+          "refs": [
+            "myer2014"
+          ]
+        },
+        {
+          "t": 0.67,
+          "phase": "Bottom",
+          "trunk": 25,
+          "lumbar": 0,
+          "neck": -5,
+          "hipFlex": 125,
+          "hipAbd": 30,
+          "hipRot": 0,
+          "kneeFlex": 130,
           "ankleDorsi": 35,
           "shoulderFlex": 160,
           "shoulderAbd": 30,
-          "elbowFlex": 0
+          "elbowFlex": 0,
+          "note": "Hip crease below the knees; trunk upright, arms locked overhead; knees over the toes, heels down.",
+          "refs": [
+            "myer2014",
+            "kubo2019"
+          ]
+        },
+        {
+          "t": 0.83,
+          "phase": "Stand",
+          "trunk": 13,
+          "lumbar": 0,
+          "neck": -2,
+          "hipFlex": 57,
+          "hipAbd": 22,
+          "hipRot": 10,
+          "kneeFlex": 66,
+          "ankleDorsi": 18,
+          "shoulderFlex": 165,
+          "shoulderAbd": 30,
+          "elbowFlex": 0,
+          "note": "Stand up with the arms still locked straight above the shoulders.",
+          "refs": [
+            "myer2014"
+          ]
         },
         {
           "t": 1.0,
-          "phase": "Top",
           "trunk": 2,
-          "hipFlex": 2,
+          "lumbar": 0,
+          "neck": 0,
+          "hipFlex": 3,
           "hipAbd": 15,
           "hipRot": 20,
           "kneeFlex": 3,
@@ -426,54 +609,131 @@
           "shoulderAbd": 30,
           "elbowFlex": 0
         }
-      ]
+      ],
+      "variations": []
     },
     {
       "id": "box",
       "name": "Box squat",
       "match": "box|bench|chair|to bench",
-      "change": "Sit back to a box at about knee height, touch without relaxing, stand up; shins stay near vertical.",
+      "change": "Sit back to a box at about knee height, touch without relaxing, stand up. Wider stance and more upright shins than a free squat; the trunk leans further.",
       "keyframes": [
         {
           "t": 0.0,
           "phase": "Top",
           "trunk": 3,
+          "lumbar": 0,
+          "neck": 0,
           "hipFlex": 3,
-          "hipAbd": 18,
-          "hipRot": 22,
+          "hipAbd": 24,
+          "hipRot": 25,
           "kneeFlex": 3,
           "ankleDorsi": 2,
           "shoulderAbd": 70,
           "shoulderRot": 60,
-          "elbowFlex": 110
+          "elbowFlex": 110,
+          "scapula": {
+            "protraction": -0.6,
+            "elevation": -0.2
+          },
+          "note": "Stand tall, a box behind you; feet wider than the shoulders, toes out.",
+          "refs": [
+            "swinton2012"
+          ]
         },
         {
-          "t": 0.5,
+          "t": 0.33,
+          "phase": "Lower",
+          "trunk": 22,
+          "lumbar": 0,
+          "neck": -5,
+          "hipFlex": 67,
+          "hipAbd": 28,
+          "hipRot": 16,
+          "kneeFlex": 54,
+          "ankleDorsi": 6,
+          "shoulderAbd": 70,
+          "shoulderRot": 60,
+          "elbowFlex": 110,
+          "scapula": {
+            "protraction": -0.6,
+            "elevation": -0.2
+          },
+          "note": "Push the hips back toward the box; shins stay near upright, knees out over the toes.",
+          "refs": [
+            "swinton2012"
+          ]
+        },
+        {
+          "t": 0.67,
           "phase": "Bottom",
           "trunk": 45,
-          "hipFlex": 100,
-          "hipAbd": 22,
-          "hipRot": 25,
-          "kneeFlex": 90,
+          "lumbar": 0,
+          "neck": -10,
+          "hipFlex": 140,
+          "hipAbd": 32,
+          "hipRot": 8,
+          "kneeFlex": 105,
           "ankleDorsi": 10,
           "shoulderAbd": 70,
           "shoulderRot": 60,
-          "elbowFlex": 110
+          "elbowFlex": 110,
+          "scapula": {
+            "protraction": -0.6,
+            "elevation": -0.2
+          },
+          "note": "Sit back until the hips touch the box, thighs about level, shins near upright; stay tight, do not relax onto it.",
+          "refs": [
+            "swinton2012",
+            "myer2014"
+          ]
+        },
+        {
+          "t": 0.83,
+          "phase": "Stand",
+          "trunk": 25,
+          "lumbar": 0,
+          "neck": -5,
+          "hipFlex": 70,
+          "hipAbd": 28,
+          "hipRot": 16,
+          "kneeFlex": 54,
+          "ankleDorsi": 6,
+          "shoulderAbd": 70,
+          "shoulderRot": 60,
+          "elbowFlex": 110,
+          "scapula": {
+            "protraction": -0.6,
+            "elevation": -0.2
+          },
+          "note": "Drive up off the box; chest and hips rise together.",
+          "refs": [
+            "myer2014"
+          ]
         },
         {
           "t": 1.0,
-          "phase": "Top",
           "trunk": 3,
+          "lumbar": 0,
+          "neck": 0,
           "hipFlex": 3,
-          "hipAbd": 18,
-          "hipRot": 22,
+          "hipAbd": 24,
+          "hipRot": 25,
           "kneeFlex": 3,
           "ankleDorsi": 2,
           "shoulderAbd": 70,
           "shoulderRot": 60,
-          "elbowFlex": 110
+          "elbowFlex": 110,
+          "scapula": {
+            "protraction": -0.6,
+            "elevation": -0.2
+          }
         }
-      ]
+      ],
+      "refs": [
+        "swinton2012"
+      ],
+      "variations": []
     }
   ],
   "motion": {
@@ -488,8 +748,9 @@
       {
         "t": 0.0,
         "phase": "Top",
-        "trunk": 3,
+        "trunk": 2,
         "lumbar": 0,
+        "neck": 0,
         "hipFlex": 3,
         "hipAbd": 15,
         "hipRot": 20,
@@ -501,67 +762,93 @@
         "scapula": {
           "protraction": -0.6,
           "elevation": -0.2
-        }
+        },
+        "note": "Stand tall, weight over the middle of the feet; feet about shoulder width, toes out a little; a bar rests on the upper back, elbows down.",
+        "refs": [
+          "myer2014",
+          "hk-squat",
+          "jmu-backsquat"
+        ]
       },
       {
-        "t": 0.3,
+        "t": 0.33,
         "phase": "Lower",
-        "trunk": 25,
+        "trunk": 20,
         "lumbar": 0,
-        "hipFlex": 55,
-        "hipAbd": 18,
-        "hipRot": 22,
-        "kneeFlex": 60,
-        "ankleDorsi": 18,
-        "shoulderAbd": 70,
-        "shoulderRot": 60,
-        "elbowFlex": 110,
-        "scapula": {
-          "protraction": -0.6,
-          "elevation": -0.2
-        }
-      },
-      {
-        "t": 0.5,
-        "phase": "Bottom",
-        "trunk": 42,
-        "lumbar": 5,
-        "hipFlex": 105,
+        "neck": -6,
+        "hipFlex": 58,
         "hipAbd": 22,
-        "hipRot": 25,
-        "kneeFlex": 115,
-        "ankleDorsi": 30,
+        "hipRot": 10,
+        "kneeFlex": 65,
+        "ankleDorsi": 17,
         "shoulderAbd": 70,
         "shoulderRot": 60,
         "elbowFlex": 110,
         "scapula": {
           "protraction": -0.6,
           "elevation": -0.2
-        }
+        },
+        "note": "Hips and knees bend together; knees move forward and out over the toes; heels down, chest up.",
+        "refs": [
+          "myer2014",
+          "fry2003"
+        ]
       },
       {
-        "t": 0.75,
-        "phase": "Stand",
-        "trunk": 28,
+        "t": 0.67,
+        "phase": "Bottom",
+        "trunk": 37,
         "lumbar": 0,
-        "hipFlex": 60,
-        "hipAbd": 18,
-        "hipRot": 22,
-        "kneeFlex": 60,
-        "ankleDorsi": 18,
+        "neck": -12,
+        "hipFlex": 137,
+        "hipAbd": 30,
+        "hipRot": 0,
+        "kneeFlex": 130,
+        "ankleDorsi": 33,
         "shoulderAbd": 70,
         "shoulderRot": 60,
         "elbowFlex": 110,
         "scapula": {
           "protraction": -0.6,
           "elevation": -0.2
-        }
+        },
+        "note": "Hip crease below the top of the knees; knees over the toes, heels down; back flat, trunk leaning about as far as the shins.",
+        "refs": [
+          "myer2014",
+          "dai2020",
+          "giustino2024",
+          "kubo2019"
+        ]
+      },
+      {
+        "t": 0.83,
+        "phase": "Stand",
+        "trunk": 23,
+        "lumbar": 0,
+        "neck": -6,
+        "hipFlex": 61,
+        "hipAbd": 22,
+        "hipRot": 10,
+        "kneeFlex": 65,
+        "ankleDorsi": 17,
+        "shoulderAbd": 70,
+        "shoulderRot": 60,
+        "elbowFlex": 110,
+        "scapula": {
+          "protraction": -0.6,
+          "elevation": -0.2
+        },
+        "note": "Chest and hips rise together; knees stay out over the toes; push the floor away with the whole foot.",
+        "refs": [
+          "myer2014",
+          "schoenfeld2010"
+        ]
       },
       {
         "t": 1.0,
-        "phase": "Top",
-        "trunk": 3,
+        "trunk": 2,
         "lumbar": 0,
+        "neck": 0,
         "hipFlex": 3,
         "hipAbd": 15,
         "hipRot": 20,
@@ -584,7 +871,7 @@
       {
         "id": "kneeFlex",
         "label": "Knee bend",
-        "good": "100-130 at the bottom (parallel or below)"
+        "good": "115-140 at the bottom (thighs level or below)"
       },
       {
         "id": "kneeValgus",
@@ -599,7 +886,7 @@
       {
         "id": "trunk",
         "label": "Trunk lean",
-        "good": "20-30 front squat, 35-50 back squat at the bottom"
+        "good": "20-30 front squat, 30-45 high-bar back squat at the bottom"
       },
       {
         "id": "lumbar",
@@ -607,7 +894,133 @@
         "good": "under 10"
       }
     ],
-    "basis": "Depth ranges from schoenfeld2010, hartmann2013 and kubo2019; trunk lean by bar position from glassbrook2017 and gullett2009; stance and toe-out from lorenzetti2018. Exact keyframe angles are estimates for an average adult high-bar squat to just below parallel. Arm angles estimated for a back-squat grip."
+    "basis": "Bottom: knee bend 124-129 in experienced lifters below parallel (giustino2024, glassbrook2017) and 140 in kubo2019's full squat; trunk lean 38 +/- 6 near parallel in a back squat (dai2020) and about parallel to the shins (myer2014). Stance, toe-out, bar and grip from myer2014, lorenzetti2018, hk-squat and jmu-backsquat. The staging plants the feet, keeps the load over the middle of the feet and pushes the knees out over the toes, so hipAbd and hipRot only set the stance at the top; their bottom values are chosen so a body posed from the angles alone keeps its feet in place. Arm angles estimated for a back-squat grip.",
+    "variations": [
+      {
+        "id": "parallel",
+        "name": "Stop at parallel",
+        "note": "Stop when the hip crease is level with the top of the knees. Everything else stays the same.",
+        "why": "Thighs parallel is the usual minimum depth. It suits lifters whose lower back rounds when they go deeper; full depth grows the glutes and adductors more.",
+        "refs": [
+          "myer2014",
+          "kubo2019"
+        ],
+        "keyframes": [
+          {
+            "t": 0.0,
+            "phase": "Top",
+            "trunk": 2,
+            "lumbar": 0,
+            "neck": 0,
+            "hipFlex": 3,
+            "hipAbd": 15,
+            "hipRot": 20,
+            "kneeFlex": 3,
+            "ankleDorsi": 2,
+            "shoulderAbd": 70,
+            "shoulderRot": 60,
+            "elbowFlex": 110,
+            "scapula": {
+              "protraction": -0.6,
+              "elevation": -0.2
+            },
+            "note": "Stand tall, weight over the middle of the feet; feet about shoulder width, toes out a little; a bar rests on the upper back, elbows down.",
+            "refs": [
+              "myer2014",
+              "hk-squat"
+            ]
+          },
+          {
+            "t": 0.33,
+            "phase": "Lower",
+            "trunk": 20,
+            "lumbar": 0,
+            "neck": -6,
+            "hipFlex": 56,
+            "hipAbd": 22,
+            "hipRot": 12,
+            "kneeFlex": 58,
+            "ankleDorsi": 16,
+            "shoulderAbd": 70,
+            "shoulderRot": 60,
+            "elbowFlex": 110,
+            "scapula": {
+              "protraction": -0.6,
+              "elevation": -0.2
+            },
+            "note": "Hips and knees bend together; knees move forward and out over the toes; heels down, chest up.",
+            "refs": [
+              "myer2014"
+            ]
+          },
+          {
+            "t": 0.67,
+            "phase": "Bottom",
+            "trunk": 37,
+            "lumbar": 0,
+            "neck": -12,
+            "hipFlex": 127,
+            "hipAbd": 28,
+            "hipRot": 3,
+            "kneeFlex": 115,
+            "ankleDorsi": 30,
+            "shoulderAbd": 70,
+            "shoulderRot": 60,
+            "elbowFlex": 110,
+            "scapula": {
+              "protraction": -0.6,
+              "elevation": -0.2
+            },
+            "note": "Thighs level: hip crease as high as the top of the knees; knees over the toes, heels down, back flat.",
+            "refs": [
+              "myer2014",
+              "dai2020"
+            ]
+          },
+          {
+            "t": 0.83,
+            "phase": "Stand",
+            "trunk": 23,
+            "lumbar": 0,
+            "neck": -6,
+            "hipFlex": 59,
+            "hipAbd": 22,
+            "hipRot": 12,
+            "kneeFlex": 58,
+            "ankleDorsi": 16,
+            "shoulderAbd": 70,
+            "shoulderRot": 60,
+            "elbowFlex": 110,
+            "scapula": {
+              "protraction": -0.6,
+              "elevation": -0.2
+            },
+            "note": "Chest and hips rise together; knees stay out over the toes; push the floor away with the whole foot.",
+            "refs": [
+              "myer2014"
+            ]
+          },
+          {
+            "t": 1.0,
+            "trunk": 2,
+            "lumbar": 0,
+            "neck": 0,
+            "hipFlex": 3,
+            "hipAbd": 15,
+            "hipRot": 20,
+            "kneeFlex": 3,
+            "ankleDorsi": 2,
+            "shoulderAbd": 70,
+            "shoulderRot": 60,
+            "elbowFlex": 110,
+            "scapula": {
+              "protraction": -0.6,
+              "elevation": -0.2
+            }
+          }
+        ]
+      }
+    ]
   },
   "sources": [
     {
