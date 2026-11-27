@@ -87,7 +87,8 @@ Measure as well as look. Look at every picture yourself.
 
 ## Build and test
 
-Work in your own git worktree. The Swift package builds in Docker; the daemon is shared,
+Work in your own git worktree. The machine has 4 CPUs, shared by all agents: run one Swift
+build at a time. The Swift package builds in Docker; the daemon is shared,
 so never start a second one:
 
 ```
@@ -104,7 +105,9 @@ your branch. Do not push.
 
 ## Report
 
-Write `/mnt/project-files/accrue-key-poses/<family>/REPORT.md` and copy `postures.png` and
+Write `/mnt/project-files/accrue-key-poses/<family>/REPORT.md` with Bash
+(`cat > ... <<'EOF'`), because the Write tool can be refused there. Also return the full
+report text in your final reply. Copy `postures.png` and
 `quick-move.mp4` of the main exercise (and one sheet per variation) next to it. The folder is
 a network mount: give paths a trailing slash, and do not search the whole folder.
 
