@@ -441,6 +441,7 @@
  "0064": {
   "family": "row",
   "name": "barbell one arm bent over row",
+  "subtype": "one-arm",
   "equipment": "barbell",
   "mods": {
    "position": "bent-over",
@@ -1289,6 +1290,7 @@
  "0189": {
   "family": "row",
   "name": "cable one arm bent over row",
+  "subtype": "one-arm",
   "equipment": "cable-stack",
   "mods": {
    "position": "bent-over",
@@ -1608,7 +1610,7 @@
  "0234": {
   "family": "row",
   "name": "cable standing row (v-bar)",
-  "subtype": "seated",
+  "subtype": "standing",
   "equipment": "cable-stack",
   "mods": {
    "position": "standing"
@@ -1625,7 +1627,7 @@
  "0236": {
   "family": "row",
   "name": "cable standing twist row (v-bar)",
-  "subtype": "seated",
+  "subtype": "standing",
   "equipment": "cable-stack",
   "mods": {
    "position": "standing"
@@ -1915,6 +1917,7 @@
  "0292": {
   "family": "row",
   "name": "dumbbell one arm bent-over row",
+  "subtype": "one-arm",
   "equipment": "dumbbell",
   "mods": {
    "position": "bent-over",
@@ -3635,6 +3638,7 @@
  "0541": {
   "family": "row",
   "name": "kettlebell one arm row",
+  "subtype": "one-arm",
   "equipment": "kettlebell",
   "mods": {
    "side": "single"
@@ -3932,6 +3936,7 @@
  "0589": {
   "family": "row",
   "name": "lever one arm bent over row",
+  "subtype": "one-arm",
   "equipment": "barbell",
   "mods": {
    "position": "bent-over",
@@ -5795,7 +5800,7 @@
  "0930": {
   "family": "row",
   "name": "band standing row",
-  "subtype": "seated",
+  "subtype": "standing",
   "equipment": "band",
   "mods": {
    "position": "standing"
@@ -6106,7 +6111,7 @@
  "0988": {
   "family": "row",
   "name": "band one arm standing low row",
-  "subtype": "seated",
+  "subtype": "standing-one-arm",
   "equipment": "band",
   "mods": {
    "position": "standing",
@@ -6902,6 +6907,7 @@
  "10329": {
   "family": "row",
   "name": "dumbbell kroc row",
+  "subtype": "one-arm",
   "equipment": "dumbbell"
  },
  "1033": {
@@ -8346,6 +8352,7 @@
  "10866": {
   "family": "row",
   "name": "lever bent over single arm lats focused row",
+  "subtype": "one-arm",
   "equipment": "machine",
   "mods": {
    "position": "bent-over",
@@ -9260,7 +9267,7 @@
  "11258": {
   "family": "row",
   "name": "cable standing push pull v. 3",
-  "subtype": "seated",
+  "subtype": "standing",
   "equipment": "cable-stack",
   "mods": {
    "position": "standing"
@@ -9313,6 +9320,7 @@
  "11263": {
   "family": "row",
   "name": "cable single arm row with rotation v. 3",
+  "subtype": "one-arm",
   "equipment": "cable-stack",
   "mods": {
    "side": "single"
@@ -9361,6 +9369,7 @@
  "11269": {
   "family": "row",
   "name": "cable bent over single arm row v. 3",
+  "subtype": "one-arm",
   "equipment": "cable-stack",
   "mods": {
    "position": "bent-over",
@@ -10541,7 +10550,7 @@
  "1210": {
   "family": "row",
   "name": "cable twisting standing high row",
-  "subtype": "seated",
+  "subtype": "standing",
   "equipment": "cable-stack",
   "mods": {
    "position": "standing"
@@ -10560,7 +10569,7 @@
  "1212": {
   "family": "row",
   "name": "cable twisting standing row",
-  "subtype": "seated",
+  "subtype": "standing",
   "equipment": "cable-stack",
   "mods": {
    "position": "standing"
@@ -10733,6 +10742,7 @@
  "1236": {
   "family": "row",
   "name": "dumbbell one arm row (rack support)",
+  "subtype": "one-arm",
   "equipment": "dumbbell",
   "mods": {
    "side": "single"
@@ -11609,6 +11619,7 @@
  "1360": {
   "family": "row",
   "name": "smith one arm row",
+  "subtype": "one-arm",
   "equipment": "smith-machine",
   "mods": {
    "side": "single"
@@ -17024,6 +17035,7 @@
  "2393": {
   "family": "row",
   "name": "dumbbell one arm bent over row",
+  "subtype": "one-arm",
   "equipment": "dumbbell",
   "mods": {
    "position": "bent-over",
@@ -23805,6 +23817,7 @@
  "3945": {
   "family": "row",
   "name": "smith single arm bent over row",
+  "subtype": "one-arm",
   "equipment": "smith-machine",
   "mods": {
    "position": "bent-over",
@@ -24335,6 +24348,7 @@
  "4038": {
   "family": "row",
   "name": "landmine one arm bent over row",
+  "subtype": "one-arm",
   "equipment": "landmine",
   "mods": {
    "position": "bent-over",
@@ -24344,6 +24358,7 @@
  "4039": {
   "family": "row",
   "name": "landmine one arm bent over bench row",
+  "subtype": "one-arm",
   "equipment": "landmine",
   "mods": {
    "position": "bent-over",
@@ -25106,7 +25121,7 @@
  "4146": {
   "family": "row",
   "name": "band standing single arm twist row",
-  "subtype": "seated",
+  "subtype": "standing-one-arm",
   "equipment": "band",
   "mods": {
    "position": "standing",
@@ -26859,7 +26874,7 @@
  "4453": {
   "family": "row",
   "name": "band one arm standing wide grip low row",
-  "subtype": "seated",
+  "subtype": "standing-one-arm",
   "equipment": "band",
   "mods": {
    "position": "standing",
@@ -27457,6 +27472,7 @@
  "4569": {
   "family": "row",
   "name": "resistance band one arm bent over row",
+  "subtype": "one-arm",
   "equipment": "band",
   "mods": {
    "position": "bent-over",
@@ -27505,7 +27521,7 @@
  "4575": {
   "family": "row",
   "name": "band standing single arm row",
-  "subtype": "seated",
+  "subtype": "standing-one-arm",
   "equipment": "band",
   "mods": {
    "position": "standing",
@@ -28227,6 +28243,7 @@
  "4730": {
   "family": "row",
   "name": "dumbbell bent over single arm row v. 2",
+  "subtype": "one-arm",
   "equipment": "dumbbell",
   "mods": {
    "position": "bent-over",
@@ -28906,6 +28923,7 @@
  "4837": {
   "family": "row",
   "name": "dumbbell single arm bent over row",
+  "subtype": "one-arm",
   "equipment": "dumbbell",
   "mods": {
    "position": "bent-over",
@@ -30005,6 +30023,7 @@
  "5034": {
   "family": "row",
   "name": "landmine one arm bent over row v. 2",
+  "subtype": "one-arm",
   "equipment": "landmine",
   "mods": {
    "position": "bent-over",
@@ -30324,7 +30343,7 @@
  "5090": {
   "family": "row",
   "name": "cable standing row",
-  "subtype": "seated",
+  "subtype": "standing",
   "equipment": "cable-stack",
   "mods": {
    "position": "standing"
@@ -30749,7 +30768,7 @@
  "5179": {
   "family": "row",
   "name": "cable standing close grip row",
-  "subtype": "seated",
+  "subtype": "standing",
   "equipment": "cable-stack",
   "mods": {
    "position": "standing",
@@ -33375,7 +33394,7 @@
  "6136": {
   "family": "row",
   "name": "dumbbell bent over scapula row",
-  "subtype": "scapular",
+  "subtype": "scapular-bent",
   "equipment": "dumbbell",
   "mods": {
    "position": "bent-over"
@@ -34206,7 +34225,7 @@
  "6511": {
   "family": "row",
   "name": "cable single arm high scapular row",
-  "subtype": "scapular",
+  "subtype": "scapular-cable",
   "equipment": "cable-stack",
   "mods": {
    "side": "single"
@@ -34215,7 +34234,7 @@
  "6512": {
   "family": "row",
   "name": "cable single arm low scapular row",
-  "subtype": "scapular",
+  "subtype": "scapular-cable",
   "equipment": "cable-stack",
   "mods": {
    "side": "single"
@@ -34799,7 +34818,7 @@
  "6776": {
   "family": "row",
   "name": "cable standing single delt row",
-  "subtype": "seated",
+  "subtype": "standing-one-arm",
   "equipment": "cable-stack",
   "mods": {
    "position": "standing",
@@ -35810,7 +35829,7 @@
  "7564": {
   "family": "row",
   "name": "cable split stance single arm row",
-  "subtype": "seated",
+  "subtype": "standing-one-arm",
   "equipment": "cable-stack",
   "mods": {
    "side": "single",

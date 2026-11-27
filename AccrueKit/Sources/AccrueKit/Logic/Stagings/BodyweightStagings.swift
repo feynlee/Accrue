@@ -82,6 +82,10 @@ enum BodyweightStagings {
             let narrow = !said.isDisjoint(with: ["close", "narrow"])
             let half = neutral ? (narrow ? 0.12 : 0.26) : said.contains("wide") ? 0.45 : narrow ? 0.1 : under || said.contains("shoulder") ? 0.2 : 0.3
             return BarHangStaging(guide, body, grip: neutral ? .neutral : under ? .under : .over, halfGrip: half)
+        case "row":
+            // Face up under a bar in a rack, heels on the floor; or sitting on a bench to squeeze
+            // the shoulder blades with empty hands.
+            return InvertedRowStaging(guide, body) ?? ScapularSqueezeStaging(guide, body)
         case "hanging-leg-raise":
             // Hanging from the bar by both hands and lifting both legs together.
             guard guide.equipment == nil, guide.subtypeID == nil,

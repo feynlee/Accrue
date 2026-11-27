@@ -16,11 +16,26 @@ enum FreeWeightStagings {
         case "deadlift":
             if let floor = FreeWeightDeadliftStaging(guide, body) { return floor }
             return FreeWeightHingeStaging(guide, body)
-        case "row": return FreeWeightRowStaging(guide, body)
+        case "row":
+            // Both hands on a bar, one arm on a bench, a plank on two dumbbells, or standing at a
+            // band tied to a post or one arm at a cable pulley, or one arm bent over with the
+            // free hand on the thigh or a rack.
+            return FreeWeightRowStaging(guide, body) ?? OneArmRowStaging(guide, body) ?? RenegadeRowStaging(guide, body)
+                ?? StandingRowStaging(guide, body)
+                ?? OneArmBentRowStaging(guide, body) ?? Self.kneelingCableRow(guide, body)
         case "overhead-press": return FreeWeightPressStaging(guide, body)
         case "kettlebell-swing": return FreeWeightSwingStaging(guide, body)
         default: return nil
         }
+    }
+
+    /// The kneeling one-arm cable row whose name says it leans forward: on both knees at a low
+    /// pulley, one hand on a stirrup, as the other kneeling one-arm cable rows. The keyframes
+    /// keep the trunk upright, as the seated rows do.
+    static func kneelingCableRow(_ guide: HowToGuide, _ body: Body3D) -> (any BodyStaging)? {
+        guard guide.subtypeID == "seated", guide.equipment == "cable-stack",
+              guide.exerciseName == "cable kneeling leaning forward one arm row" else { return nil }
+        return SeatedRowGripStaging(guide, body, handle: .single, seat: .knees)
     }
 }
 
