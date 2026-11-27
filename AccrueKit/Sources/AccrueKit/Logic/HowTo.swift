@@ -133,6 +133,7 @@ extension HowToGuide {
         let setup = subtype?.setup ?? family.setup
         let phaseSteps = subtype?.steps ?? family.steps
         let cues = subtype?.cues ?? family.cues
+        let mistakes = subtype?.mistakes ?? family.mistakes
         // The set-up holds the first posture, in the middle of its hold (KeyPoses moves into a
         // posture at its own `t`).
         let first = keys.first?.t ?? 0
@@ -175,11 +176,11 @@ extension HowToGuide {
                                    mistakes: [], window: phases[i],
                                    check: found[i].flatMap { keys[$0].note }, checkRefs: found[i].flatMap { keys[$0].refs } ?? []))
         }
-        if !family.mistakes.isEmpty {
+        if !mistakes.isEmpty {
             let t = Self.middleHold(keys)
             steps.append(HowToStep(id: steps.count, kind: .mistakes, kicker: "CHECK YOUR FORM", title: "Common mistakes",
                                    body: "If any of these happen, make it easier or lighter and redo the set.",
-                                   breath: nil, cues: [], mistakes: family.mistakes, window: t...t))
+                                   breath: nil, cues: [], mistakes: mistakes, window: t...t))
         }
         return steps
     }

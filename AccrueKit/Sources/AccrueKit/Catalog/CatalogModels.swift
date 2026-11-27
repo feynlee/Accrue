@@ -241,6 +241,8 @@ public struct Subtype: Codable, Hashable, Sendable, Identifiable {
     public var setup: [String]?
     public var steps: [Step]?
     public var cues: [Cue]?
+    /// The subtype's own mistakes, where the family's postures (named by `phase`) differ.
+    public var mistakes: [Mistake]?
 }
 
 public struct MotionMetric: Codable, Hashable, Sendable, Identifiable {

@@ -20,6 +20,14 @@ def pose(k):
     return {key: v for key, v in k.items() if key not in NOT_POSE}
 
 
+def check_mistakes(where, keys, mistakes, problems):
+    phases = {k.get("phase", "").lower() for k in keys if k.get("phase")}
+    for mk in mistakes or []:
+        if mk.get("phase") and mk["phase"].lower() not in phases:
+            problems.append(f"{where}: mistake '{mk.get('name', '?')}' names phase "
+                            f"'{mk['phase']}', which no keyframe has (give the subtype its own mistakes)")
+
+
 def check_keys(where, keys, steps, problems):
     if not keys:
         problems.append(f"{where}: no keyframes")
@@ -51,10 +59,12 @@ def check(fid):
     problems = []
     m = d["motion"]
     check_keys(fid, m["keyframes"], d.get("steps"), problems)
+    check_mistakes(fid, m["keyframes"], d.get("mistakes"), problems)
     for sub in d.get("subtypes", []):
         if sub.get("keyframes"):
-            check_keys(f"{fid}/{sub['id']}", sorted(sub["keyframes"], key=lambda k: k["t"]),
-                       sub.get("steps") or d.get("steps"), problems)
+            keys = sorted(sub["keyframes"], key=lambda k: k["t"])
+            check_keys(f"{fid}/{sub['id']}", keys, sub.get("steps") or d.get("steps"), problems)
+            check_mistakes(f"{fid}/{sub['id']}", keys, sub.get("mistakes") or d.get("mistakes"), problems)
     seen = set()
     for v in m.get("variations", []) + [v for s in d.get("subtypes", []) for v in s.get("variations", [])]:
         if v["id"] in seen:

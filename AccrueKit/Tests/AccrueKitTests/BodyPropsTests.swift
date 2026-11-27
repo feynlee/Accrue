@@ -408,7 +408,8 @@ struct BodyPropsTests {
                 if ProcessInfo.processInfo.environment["BODY_DUMP_FAULTS"] != nil {
                     for m in g.steps.flatMap(\.mistakes) {
                         guard let change = m.pose else { continue }
-                        let t = g.hold(of: m.phase)?.lowerBound ?? g.faultT
+                        // Where the app shows it: the named posture, else the middle posture's hold.
+                        let t = g.hold(of: m.phase)?.lowerBound ?? HowToGuide.middleHold(g.keyframes)
                         shots.append((t, Figure.applying(change, to: all.pose(at: t))))
                     }
                 }
