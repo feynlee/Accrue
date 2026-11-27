@@ -161,12 +161,13 @@ enum CableStagings {
             // A handle in each hand between two pulleys: sitting upright with the wheels at
             // chest height behind, or lying on a bench with them near the floor either side.
             // One arm, a ball and a decline are other pictures.
+            let flat = said.isSubset(of: ["cable", "bench", "press", "lying", "close"]) && has("bench", "lying")
             switch guide.subtypeID {
             case "seated" where said == ["cable", "seated", "chest", "press"]:
                 return CableHandlesStaging(guide, body, on: .seat(back: true), pulleys: .chest)
             case "incline" where said == ["cable", "incline", "bench", "press"]:
                 return CableHandlesStaging(guide, body, on: .supine(tilt: 30), pulleys: .low)
-            case "standing" where said.isSubset(of: ["cable", "bench", "press", "lying", "close"]) && has("bench", "lying"):
+            case nil where flat, "close" where flat:
                 return CableHandlesStaging(guide, body, on: .supine(tilt: 0), pulleys: .low)
             default:
                 return nil

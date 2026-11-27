@@ -1,15 +1,15 @@
 import Foundation
 
-/// A bench press with a barbell or dumbbells: lying on a flat, inclined or declined bench (or
-/// on the floor) with the feet planted, the weight travelling from straight arms over the
-/// shoulders down to the chest.
+/// A bench press with a barbell, dumbbells or kettlebells: lying on a flat, inclined or declined
+/// bench (or on the floor) with the feet planted, the weight travelling from straight arms over
+/// the shoulders down to the chest.
 struct BenchPressStaging: BodyStaging {
     typealias V = Body3D.V
     typealias M = Body3D.M
     typealias Plan = PropPlan
     typealias Skin = BenchStagings.Skin
 
-    enum Load: Sendable, Equatable { case barbell, ezBar, dumbbells }
+    enum Load: Sendable, Equatable { case barbell, ezBar, dumbbells, kettlebells }
 
     static let barRadius = 0.014
     /// How close the elbow joint may come to the floor: the thickness of the arm behind it.
@@ -30,6 +30,8 @@ struct BenchPressStaging: BodyStaging {
     /// Palms turned toward the face; palms turned toward each other; turning from one to the
     /// other on the way up; the dumbbells pressed together all the way.
     let reverse, neutral, twist, squeeze: Bool
+    /// A kettlebell held with its bell up over the fist instead of resting on the forearm.
+    let bottomsUp: Bool
     /// Only the right arm presses.
     let oneArm: Bool
     /// The height on the chest (standing, at rest) where the bar comes down.
@@ -55,14 +57,18 @@ struct BenchPressStaging: BodyStaging {
         case "barbell": load = .barbell
         case "ez-bar": load = .ezBar
         case "dumbbell": load = .dumbbells
+        case "kettlebell": load = .kettlebells
         default: return nil
         }
         oneArm = has("one arm", "single arm")
-        if oneArm && load != .dumbbells { return nil }
+        if oneArm && load == .barbell || oneArm && load == .ezBar { return nil }
+        // Kettlebells press like dumbbells here; each bell's handle lies across the palm.
+        let bells = load == .kettlebells
         let onFloor = guide.subtypeID == "floor"
-        let radius = load == .dumbbells ? BenchStagings.dumbbellHandle : Self.barRadius
-        guard let r = body.grip("r", radius: radius, square: load == .dumbbells ? 0 : 0.5),
-              let l = body.grip("l", radius: radius, square: load == .dumbbells ? 0 : 0.5),
+        let free = load == .dumbbells || bells
+        let radius = free ? BenchStagings.dumbbellHandle : Self.barRadius
+        guard let r = body.grip("r", radius: radius, square: free ? 0 : 0.5),
+              let l = body.grip("l", radius: radius, square: free ? 0 : 0.5),
               let shoulder = body.head["humerus.l"] else { return nil }
         self.body = body
         grips = ["r": r, "l": l]
@@ -74,11 +80,12 @@ struct BenchPressStaging: BodyStaging {
                                         legsOut: has("larsen"))
         reverse = has("reverse")
         squeeze = has("squeeze") || load == .dumbbells && has("close")
+        bottomsUp = bells && has("bottom")
         twist = has("twist", "rotational")
-        neutral = squeeze || has("hammer", "neutral", "palm-in", "palms in", "palm in")
+        neutral = squeeze || bells || has("hammer", "neutral", "palm-in", "palms in", "palm in")
         halfGrip = shoulder.x * (has("wide") ? 2.2 : has("close") ? 1.1 : 1.75)
-        touch = has("guillotine") ? 1.38 : recline.kind == .incline ? 1.33 : recline.kind == .decline ? 1.21 : 1.25
-        var kinds: [PropKind] = [load == .barbell ? .barbell : load == .ezBar ? .ezBar : .dumbbell]
+        touch = has("guillotine") ? 1.38 : recline.kind == .incline ? 1.33 : recline.kind == .decline ? 1.21 : 1.22
+        var kinds: [PropKind] = [load == .barbell ? .barbell : load == .ezBar ? .ezBar : bells ? .kettlebell : .dumbbell]
         if !onFloor { kinds.append(.bench) }
         self.kinds = kinds
 
@@ -128,7 +135,7 @@ struct BenchPressStaging: BodyStaging {
                 for m in [1.0, -1.0] {
                     holds.append((bar + V(-m * halfGrip, 0, 0), V(reverse ? m : -m, 0, 0)))
                 }
-            case .dumbbells:
+            case .dumbbells, .kettlebells:
                 for (s, m, shoulder) in [("r", 1.0, rs), ("l", -1.0, ls)] {
                     let reach = grips[s].map { body.reach(s, $0, bend: 8) } ?? 0.6
                     // Arms straight: the dumbbells side by side over the shoulders.
@@ -149,6 +156,9 @@ struct BenchPressStaging: BodyStaging {
                 }
             }
         }
+        // How far toward the feet the elbows aim: on an incline the bar comes down to the upper
+        // chest, so the elbows need more pull toward the feet to stay under it.
+        let tuck = recline.kind == .incline ? 0.8 : 0.3
         for (i, (s, m)) in [("r", 1.0), ("l", -1.0)].enumerated() where i < holds.count {
             guard let grip = grips[s] else { continue }
             if oneArm, s == "l" {
@@ -156,7 +166,7 @@ struct BenchPressStaging: BodyStaging {
                 continue
             }
             body.hold(s, grip, at: holds[i].at, across: holds[i].across,
-                      pole: thorax * V(-m * (0.6 + 0.8 * wide), 1, -0.5 * (1 - wide)), &g, h)
+                      pole: thorax * V(-m * (0.6 + 0.8 * wide), 1, -tuck * (1 - wide)), &g, h)
         }
         if oneArm { holds.removeLast(max(0, holds.count - 1)) }
         h = body.place(g, root: root)
@@ -192,6 +202,17 @@ struct BenchPressStaging: BodyStaging {
             if holds.count == 2 { p += BenchStagings.barbell((holds[0].at + holds[1].at) * 0.5, length: 1.3, plate: 0.15) }
         case .dumbbells:
             for hold in holds { p += BenchStagings.dumbbell(hold.at, axis: hold.across) }
+        case .kettlebells:
+            for (i, hold) in holds.enumerated() {
+                let s = i == 0 ? "r" : "l"
+                guard let w = frame.heads["hand.\(s)"], let e = frame.heads["ulna.\(s)"] else { continue }
+                // The bell rests on the back of the forearm, out to the side; bottoms up it
+                // stands over the fist.
+                let wrist = V(w[0], w[1], w[2]), elbow = V(e[0], e[1], e[2])
+                let down = (elbow - wrist).unit, outside = V(wrist.x < 0 ? -1 : 1, 0, 0)
+                let toward = bottomsUp ? down * -1 : (outside * 0.85 + down * 0.53).unit
+                p += Plan.kettlebell(handle: hold.at, across: hold.across, half: 0.06, toward: toward)
+            }
         }
         return (frame, p)
     }

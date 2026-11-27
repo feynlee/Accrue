@@ -36,16 +36,16 @@
   ],
   "steps": [
     {
-      "phase": "Unrack",
-      "text": "Take the bar out with straight arms and bring it over your shoulders."
+      "phase": "Top",
+      "text": "Start with straight arms, the bar over your shoulders, shoulder blades pulled back and down."
     },
     {
       "phase": "Lower",
-      "text": "Bend your elbows and lower the bar to your lower chest, elbows about 45-70° from your sides."
+      "text": "Bend your elbows and lower the bar under control to your lower chest, elbows about 45-60° from your sides."
     },
     {
       "phase": "Bottom",
-      "text": "Touch the chest lightly, forearms vertical, without bouncing."
+      "text": "Touch the chest at or just below the nipples, forearms vertical. Do not bounce."
     },
     {
       "phase": "Press",
@@ -73,20 +73,22 @@
     },
     {
       "joint": "elbows",
-      "cue": "Elbows about 45-70° from your sides, under the bar.",
+      "cue": "Elbows about 45-60° from your sides, under the bar.",
       "why": "Less abduction keeps the shoulder out of the end range where pain and injury are reported.",
       "refs": [
         "noteboom2024",
-        "fees1998"
+        "fees1998",
+        "faigenbaum2009"
       ]
     },
     {
       "joint": "bar path",
-      "cue": "Touch the lower chest, press back over your shoulders.",
+      "cue": "Touch the lower chest, press up and back over your shoulders.",
       "why": "This keeps forearms vertical at the bottom and the bar balanced over the shoulder at the top.",
       "refs": [
-        "haff2016",
-        "larsen2021"
+        "larsen2021",
+        "madsen1984",
+        "cscca-bench"
       ]
     },
     {
@@ -110,7 +112,7 @@
       "id": "flare",
       "name": "Elbows flare out",
       "looks": "Upper arms go straight out to the sides, like a T, with the bar near the neck.",
-      "fix": "Tuck elbows to about 45-70° and touch lower on the chest.",
+      "fix": "Tuck elbows to about 45-60° and touch lower on the chest.",
       "why": "Wide elbows load the front of the shoulder and the AC joint.",
       "pose": {
         "shoulderAbd": 30
@@ -233,7 +235,7 @@
           "lumbar": -10,
           "hipFlex": 45,
           "kneeFlex": 90,
-          "shoulderFlex": 112,
+          "shoulderFlex": 120,
           "shoulderAbd": 20,
           "shoulderRot": 0,
           "elbowFlex": 8,
@@ -243,7 +245,35 @@
             "protraction": -0.5,
             "elevation": -0.3,
             "upRot": 22
-          }
+          },
+          "note": "Bench at about 30°; arms straight, the bar over the shoulders and upper chest.",
+          "refs": [
+            "rodriguezridao2020",
+            "cscca-incline"
+          ]
+        },
+        {
+          "t": 0.3,
+          "phase": "Lower",
+          "trunk": -60,
+          "lumbar": -10,
+          "hipFlex": 45,
+          "kneeFlex": 90,
+          "shoulderFlex": 60,
+          "shoulderAbd": 45,
+          "shoulderRot": 0,
+          "elbowFlex": 55,
+          "forearm": 80,
+          "wristExt": 12,
+          "scapula": {
+            "protraction": -0.7,
+            "elevation": -0.3,
+            "upRot": 18
+          },
+          "note": "Halfway down: the bar comes straight down toward the upper chest; elbows move down under the bar.",
+          "refs": [
+            "cscca-incline"
+          ]
         },
         {
           "t": 0.6,
@@ -252,26 +282,53 @@
           "lumbar": -10,
           "hipFlex": 45,
           "kneeFlex": 90,
-          "shoulderFlex": 20,
+          "shoulderFlex": 0,
           "shoulderAbd": 50,
-          "shoulderRot": 5,
-          "elbowFlex": 95,
+          "shoulderRot": -5,
+          "elbowFlex": 90,
           "forearm": 80,
           "wristExt": 15,
           "scapula": {
             "protraction": -0.8,
             "elevation": -0.3,
             "upRot": 14
-          }
+          },
+          "note": "Bar touches the upper chest, just under the collarbones; forearms vertical, elbows about 45-60° out.",
+          "refs": [
+            "cscca-incline",
+            "faigenbaum2009"
+          ]
         },
         {
-          "t": 1.0,
-          "phase": "Top",
+          "t": 0.8,
+          "phase": "Press",
           "trunk": -60,
           "lumbar": -10,
           "hipFlex": 45,
           "kneeFlex": 90,
-          "shoulderFlex": 112,
+          "shoulderFlex": 60,
+          "shoulderAbd": 45,
+          "shoulderRot": 0,
+          "elbowFlex": 55,
+          "forearm": 80,
+          "wristExt": 12,
+          "scapula": {
+            "protraction": -0.7,
+            "elevation": -0.3,
+            "upRot": 18
+          },
+          "note": "Halfway up: press straight up over the shoulders; back and butt stay on the pad.",
+          "refs": [
+            "cscca-incline"
+          ]
+        },
+        {
+          "t": 1.0,
+          "trunk": -60,
+          "lumbar": -10,
+          "hipFlex": 45,
+          "kneeFlex": 90,
+          "shoulderFlex": 120,
           "shoulderAbd": 20,
           "shoulderRot": 0,
           "elbowFlex": 8,
@@ -307,7 +364,33 @@
             "protraction": -0.5,
             "elevation": -0.3,
             "upRot": 12
-          }
+          },
+          "note": "Head lower than the hips, legs hooked under the pads; arms straight, the bar over the shoulders.",
+          "refs": [
+            "barnett1995"
+          ]
+        },
+        {
+          "t": 0.3,
+          "phase": "Lower",
+          "trunk": -105,
+          "hipFlex": 60,
+          "kneeFlex": 100,
+          "shoulderFlex": 30,
+          "shoulderAbd": 45,
+          "shoulderRot": -10,
+          "elbowFlex": 55,
+          "forearm": 80,
+          "wristExt": 12,
+          "scapula": {
+            "protraction": -0.7,
+            "elevation": -0.3,
+            "upRot": 10
+          },
+          "note": "Halfway down: the bar moves down and toward the lower chest; elbows about 45-60° out.",
+          "refs": [
+            "barnett1995"
+          ]
         },
         {
           "t": 0.6,
@@ -315,9 +398,9 @@
           "trunk": -105,
           "hipFlex": 60,
           "kneeFlex": 100,
-          "shoulderFlex": -10,
+          "shoulderFlex": -25,
           "shoulderAbd": 50,
-          "shoulderRot": 0,
+          "shoulderRot": -20,
           "elbowFlex": 90,
           "forearm": 80,
           "wristExt": 15,
@@ -325,11 +408,37 @@
             "protraction": -0.8,
             "elevation": -0.3,
             "upRot": 8
-          }
+          },
+          "note": "Bar touches the lower chest; forearms vertical, elbows about 45-60° out.",
+          "refs": [
+            "barnett1995",
+            "faigenbaum2009"
+          ]
+        },
+        {
+          "t": 0.8,
+          "phase": "Press",
+          "trunk": -105,
+          "hipFlex": 60,
+          "kneeFlex": 100,
+          "shoulderFlex": 30,
+          "shoulderAbd": 45,
+          "shoulderRot": -10,
+          "elbowFlex": 55,
+          "forearm": 80,
+          "wristExt": 12,
+          "scapula": {
+            "protraction": -0.7,
+            "elevation": -0.3,
+            "upRot": 10
+          },
+          "note": "Halfway up: press up and back over the shoulders.",
+          "refs": [
+            "barnett1995"
+          ]
         },
         {
           "t": 1.0,
-          "phase": "Top",
           "trunk": -105,
           "hipFlex": 60,
           "kneeFlex": 100,
@@ -350,7 +459,7 @@
     {
       "id": "floor",
       "name": "Floor press",
-      "match": "floor|board|pin",
+      "match": "floor|board|\\bpin\\b",
       "change": "Lying on the floor (or bar stopped on boards or pins): the upper arms stop at the floor, about 0° shoulder extension, so the range is shorter.",
       "keyframes": [
         {
@@ -371,7 +480,35 @@
             "protraction": -0.4,
             "elevation": -0.2,
             "upRot": 15
-          }
+          },
+          "note": "Lying on the floor, knees bent, feet flat; arms straight, the weight over the shoulders.",
+          "refs": [
+            "fees1998"
+          ]
+        },
+        {
+          "t": 0.3,
+          "phase": "Lower",
+          "trunk": -90,
+          "lumbar": 0,
+          "hipFlex": 45,
+          "kneeFlex": 90,
+          "ankleDorsi": 0,
+          "shoulderFlex": 40,
+          "shoulderAbd": 40,
+          "shoulderRot": -10,
+          "elbowFlex": 50,
+          "forearm": 80,
+          "wristExt": 12,
+          "scapula": {
+            "protraction": -0.5,
+            "elevation": -0.2,
+            "upRot": 12
+          },
+          "note": "Halfway down: lower under control; elbows about 45° out.",
+          "refs": [
+            "fees1998"
+          ]
         },
         {
           "t": 0.6,
@@ -383,7 +520,7 @@
           "ankleDorsi": 0,
           "shoulderFlex": 0,
           "shoulderAbd": 45,
-          "shoulderRot": 0,
+          "shoulderRot": -10,
           "elbowFlex": 80,
           "forearm": 80,
           "wristExt": 15,
@@ -391,11 +528,39 @@
             "protraction": -0.6,
             "elevation": -0.2,
             "upRot": 10
-          }
+          },
+          "note": "Upper arms rest on the floor about 45° from the sides; the weight stops above the chest.",
+          "refs": [
+            "fees1998",
+            "noteboom2024"
+          ]
+        },
+        {
+          "t": 0.8,
+          "phase": "Press",
+          "trunk": -90,
+          "lumbar": 0,
+          "hipFlex": 45,
+          "kneeFlex": 90,
+          "ankleDorsi": 0,
+          "shoulderFlex": 40,
+          "shoulderAbd": 40,
+          "shoulderRot": -10,
+          "elbowFlex": 50,
+          "forearm": 80,
+          "wristExt": 12,
+          "scapula": {
+            "protraction": -0.5,
+            "elevation": -0.2,
+            "upRot": 12
+          },
+          "note": "Halfway up: press up from a dead stop, back over the shoulders.",
+          "refs": [
+            "fees1998"
+          ]
         },
         {
           "t": 1.0,
-          "phase": "Top",
           "trunk": -90,
           "lumbar": 0,
           "hipFlex": 45,
@@ -418,7 +583,7 @@
     {
       "id": "seated",
       "name": "Seated chest press",
-      "match": "seated|lever|machine|chair|hammer chest",
+      "match": "seated|seating|lever|machine|chair|hammer chest",
       "change": "Sitting upright against a back pad, handles at mid-chest, press forward. Same arm angles as the flat press.",
       "keyframes": [
         {
@@ -437,7 +602,12 @@
             "protraction": -0.3,
             "elevation": -0.2,
             "upRot": 15
-          }
+          },
+          "note": "Sitting tall against the pad, arms straight in front at mid-chest height, shoulder blades back.",
+          "refs": [
+            "haff2016",
+            "noteboom2024"
+          ]
         },
         {
           "t": 0.6,
@@ -455,11 +625,15 @@
             "protraction": -0.8,
             "elevation": -0.2,
             "upRot": 10
-          }
+          },
+          "note": "Handles beside the mid-chest, elbows a little behind the body and about 45-60° from the sides.",
+          "refs": [
+            "faigenbaum2009",
+            "noteboom2024"
+          ]
         },
         {
           "t": 1.0,
-          "phase": "Out",
           "trunk": -10,
           "hipFlex": 95,
           "kneeFlex": 90,
@@ -475,13 +649,102 @@
             "upRot": 15
           }
         }
+      ],
+      "steps": [
+        {
+          "phase": "Out",
+          "text": "Sit tall with your back on the pad and press the handles out until your arms are straight."
+        },
+        {
+          "phase": "In",
+          "text": "Let the handles come back under control until they are beside your chest, then press out again."
+        }
       ]
     },
     {
       "id": "standing",
       "name": "Standing cable or band press",
-      "match": "standing|band|suspen|cable",
-      "change": "Standing in a split stance, trunk leaning about 10-20° into the press, same arm path as the seated press; suspension presses tilt the whole body like an incline push-up."
+      "match": "standing|suspender|suspension|spider|\\bhit\\b|band (low|cross|one arm)|cable (low|twisting)",
+      "change": "Standing in a split stance, trunk leaning about 10-20° into the press, same arm path as the seated press; suspension presses tilt the whole body like an incline push-up.",
+      "keyframes": [
+        {
+          "t": 0.0,
+          "phase": "Out",
+          "trunk": 15,
+          "hipFlex": 20,
+          "kneeFlex": 15,
+          "hipFlexL": -10,
+          "kneeFlexL": 5,
+          "shoulderFlex": 95,
+          "shoulderAbd": 15,
+          "shoulderRot": 0,
+          "elbowFlex": 5,
+          "forearm": 70,
+          "wristExt": 5,
+          "scapula": {
+            "protraction": 0.2,
+            "elevation": -0.2,
+            "upRot": 15
+          },
+          "note": "Split stance, trunk leaning slightly into the press; arms straight in front at chest height.",
+          "refs": [
+            "haff2016"
+          ]
+        },
+        {
+          "t": 0.6,
+          "phase": "In",
+          "trunk": 15,
+          "hipFlex": 20,
+          "kneeFlex": 15,
+          "hipFlexL": -10,
+          "kneeFlexL": 5,
+          "shoulderFlex": -5,
+          "shoulderAbd": 50,
+          "shoulderRot": -20,
+          "elbowFlex": 95,
+          "forearm": 70,
+          "wristExt": 10,
+          "scapula": {
+            "protraction": -0.7,
+            "elevation": -0.2,
+            "upRot": 10
+          },
+          "note": "Hands beside the chest, elbows about 45-60° from the sides; trunk stays still.",
+          "refs": [
+            "faigenbaum2009"
+          ]
+        },
+        {
+          "t": 1.0,
+          "trunk": 15,
+          "hipFlex": 20,
+          "kneeFlex": 15,
+          "hipFlexL": -10,
+          "kneeFlexL": 5,
+          "shoulderFlex": 95,
+          "shoulderAbd": 15,
+          "shoulderRot": 0,
+          "elbowFlex": 5,
+          "forearm": 70,
+          "wristExt": 5,
+          "scapula": {
+            "protraction": 0.2,
+            "elevation": -0.2,
+            "upRot": 15
+          }
+        }
+      ],
+      "steps": [
+        {
+          "phase": "Out",
+          "text": "Stand in a split stance, brace, and press the handles forward until your arms are straight."
+        },
+        {
+          "phase": "In",
+          "text": "Let the handles come back under control until they are beside your chest, then press again."
+        }
+      ]
     },
     {
       "id": "close",
@@ -527,7 +790,13 @@
           "protraction": -0.5,
           "elevation": -0.3,
           "upRot": 15
-        }
+        },
+        "note": "Arms straight, bar over the shoulders; shoulder blades back and down; head, upper back, butt and both feet down.",
+        "refs": [
+          "larsen2021",
+          "haff2016",
+          "noteboom2024"
+        ]
       },
       {
         "t": 0.3,
@@ -539,7 +808,7 @@
         "ankleDorsi": 10,
         "shoulderFlex": 40,
         "shoulderAbd": 45,
-        "shoulderRot": 0,
+        "shoulderRot": -10,
         "elbowFlex": 55,
         "forearm": 80,
         "wristExt": 12,
@@ -547,7 +816,12 @@
           "protraction": -0.7,
           "elevation": -0.3,
           "upRot": 12
-        }
+        },
+        "note": "Halfway down: the bar moves down and toward the lower chest; elbows about 45-60° from the sides.",
+        "refs": [
+          "faigenbaum2009",
+          "noteboom2024"
+        ]
       },
       {
         "t": 0.6,
@@ -557,17 +831,24 @@
         "hipFlex": 30,
         "kneeFlex": 95,
         "ankleDorsi": 10,
-        "shoulderFlex": -5,
-        "shoulderAbd": 55,
-        "shoulderRot": 0,
-        "elbowFlex": 95,
+        "shoulderFlex": -20,
+        "shoulderAbd": 50,
+        "shoulderRot": -20,
+        "elbowFlex": 90,
         "forearm": 80,
         "wristExt": 15,
         "scapula": {
           "protraction": -0.8,
           "elevation": -0.3,
           "upRot": 10
-        }
+        },
+        "note": "Bar touches the lower chest, at or just below the nipples; forearms vertical, elbows about 45-60° from the sides.",
+        "refs": [
+          "cscca-bench",
+          "faigenbaum2009",
+          "larsen2021",
+          "williams2007"
+        ]
       },
       {
         "t": 0.8,
@@ -579,7 +860,7 @@
         "ankleDorsi": 10,
         "shoulderFlex": 40,
         "shoulderAbd": 45,
-        "shoulderRot": 0,
+        "shoulderRot": -10,
         "elbowFlex": 55,
         "forearm": 80,
         "wristExt": 12,
@@ -587,11 +868,15 @@
           "protraction": -0.7,
           "elevation": -0.3,
           "upRot": 12
-        }
+        },
+        "note": "Halfway up: the bar travels up and back toward the shoulders; butt and shoulder blades stay down.",
+        "refs": [
+          "madsen1984",
+          "larsen2021"
+        ]
       },
       {
         "t": 1.0,
-        "phase": "Top",
         "trunk": -90,
         "lumbar": -15,
         "hipFlex": 30,
@@ -621,17 +906,17 @@
       {
         "id": "elbowFlare",
         "label": "Elbow angle from body",
-        "good": "45-70 at the bottom"
+        "good": "45-60 at the bottom (seen from above)"
       },
       {
         "id": "gripWidth",
         "label": "Grip width",
-        "good": "1-1.5 shoulder widths"
+        "good": "about 1.4-1.6 shoulder widths"
       },
       {
         "id": "elbowFlex",
-        "label": "Elbow bend",
-        "good": "85-100 at the bottom (chest touch)"
+        "label": "Forearms",
+        "good": "vertical at the chest touch (elbow bend about 115-125)"
       },
       {
         "id": "scapRetraction",
@@ -649,7 +934,273 @@
         "good": "controlled, no rebound"
       }
     ],
-    "basis": "Grip widths, elbow abduction range (45-90 tested) and the effect of scapula retraction from noteboom2024; bench angles from rodriguezridao2020 and barnett1995. Joint angles and scapular values are estimates: elbow 85-100 at chest touch and shoulder about level with the torso from the bar touching the lower chest; scapula held retracted and depressed (no study gave degrees); upward rotation scaled from mcclure2001 ratios for arm elevation; shoulder rotation about neutral because forearms stay vertical."
+    "basis": "Bar over the shoulders at the top and about 13 cm toward the feet at the chest touch from larsen2021 (15 cm in williams2007); touch at or below the nipple line from cscca-bench; forearms vertical and elbows 45-60° from faigenbaum2009; grip 1.4 times shoulder width (larsen2021) to under 1.5 (noteboom2024). The barbell, dumbbell and kettlebell stagings place the weight and solve the arms, so the joint angles there are measured on the model: about 51° elbow angle from the trunk seen from above and about 124° elbow bend at the touch. The keyframe arm angles drive the cable and plain stagings and are tuned so the forearms stand vertical there. Scapula held back and down (no study gave degrees); upward rotation scaled from mcclure2001.",
+    "variations": [
+      {
+        "id": "close-grip",
+        "name": "Close grip",
+        "stage": "close-grip",
+        "note": "Hands about shoulder width, elbows tucked about 30-40° from the sides; the bar still touches the lower chest.",
+        "why": "Grips narrower than 1.5 shoulder widths lower the load on the AC joint and the back of the shoulder, and the triceps work more.",
+        "refs": [
+          "noteboom2024",
+          "barnett1995",
+          "larsen2021"
+        ],
+        "keyframes": [
+          {
+            "t": 0.0,
+            "phase": "Top",
+            "trunk": -90,
+            "lumbar": -15,
+            "hipFlex": 30,
+            "kneeFlex": 95,
+            "ankleDorsi": 10,
+            "shoulderFlex": 85,
+            "shoulderAbd": 20,
+            "shoulderRot": 0,
+            "elbowFlex": 8,
+            "forearm": 80,
+            "wristExt": 10,
+            "scapula": {
+              "protraction": -0.5,
+              "elevation": -0.3,
+              "upRot": 15
+            },
+            "note": "Arms straight, bar over the shoulders; shoulder blades back and down; head, upper back, butt and both feet down.",
+            "refs": [
+              "larsen2021",
+              "haff2016",
+              "noteboom2024"
+            ]
+          },
+          {
+            "t": 0.3,
+            "phase": "Lower",
+            "trunk": -90,
+            "lumbar": -15,
+            "hipFlex": 30,
+            "kneeFlex": 95,
+            "ankleDorsi": 10,
+            "shoulderFlex": 40,
+            "shoulderAbd": 45,
+            "shoulderRot": -10,
+            "elbowFlex": 55,
+            "forearm": 80,
+            "wristExt": 12,
+            "scapula": {
+              "protraction": -0.7,
+              "elevation": -0.3,
+              "upRot": 12
+            },
+            "note": "Halfway down: the bar moves down and toward the lower chest; elbows tucked about 30-40° from the sides.",
+            "refs": [
+              "larsen2021"
+            ]
+          },
+          {
+            "t": 0.6,
+            "phase": "Bottom",
+            "trunk": -90,
+            "lumbar": -15,
+            "hipFlex": 30,
+            "kneeFlex": 95,
+            "ankleDorsi": 10,
+            "shoulderFlex": -20,
+            "shoulderAbd": 50,
+            "shoulderRot": -20,
+            "elbowFlex": 90,
+            "forearm": 80,
+            "wristExt": 15,
+            "scapula": {
+              "protraction": -0.8,
+              "elevation": -0.3,
+              "upRot": 10
+            },
+            "note": "Bar touches the lower chest; hands about shoulder width, elbows tucked about 30-40° from the sides.",
+            "refs": [
+              "larsen2021",
+              "noteboom2024"
+            ]
+          },
+          {
+            "t": 0.8,
+            "phase": "Press",
+            "trunk": -90,
+            "lumbar": -15,
+            "hipFlex": 30,
+            "kneeFlex": 95,
+            "ankleDorsi": 10,
+            "shoulderFlex": 40,
+            "shoulderAbd": 45,
+            "shoulderRot": -10,
+            "elbowFlex": 55,
+            "forearm": 80,
+            "wristExt": 12,
+            "scapula": {
+              "protraction": -0.7,
+              "elevation": -0.3,
+              "upRot": 12
+            },
+            "note": "Halfway up: the bar travels up and back toward the shoulders; butt and shoulder blades stay down.",
+            "refs": [
+              "madsen1984",
+              "larsen2021"
+            ]
+          },
+          {
+            "t": 1.0,
+            "trunk": -90,
+            "lumbar": -15,
+            "hipFlex": 30,
+            "kneeFlex": 95,
+            "ankleDorsi": 10,
+            "shoulderFlex": 85,
+            "shoulderAbd": 20,
+            "shoulderRot": 0,
+            "elbowFlex": 8,
+            "forearm": 80,
+            "wristExt": 10,
+            "scapula": {
+              "protraction": -0.5,
+              "elevation": -0.3,
+              "upRot": 15
+            }
+          }
+        ]
+      },
+      {
+        "id": "pause",
+        "name": "Paused reps",
+        "keyframes": [
+          {
+            "t": 0.0,
+            "phase": "Top",
+            "trunk": -90,
+            "lumbar": -15,
+            "hipFlex": 30,
+            "kneeFlex": 95,
+            "ankleDorsi": 10,
+            "shoulderFlex": 85,
+            "shoulderAbd": 20,
+            "shoulderRot": 0,
+            "elbowFlex": 8,
+            "forearm": 80,
+            "wristExt": 10,
+            "scapula": {
+              "protraction": -0.5,
+              "elevation": -0.3,
+              "upRot": 15
+            },
+            "note": "Arms straight, bar over the shoulders; shoulder blades back and down; head, upper back, butt and both feet down.",
+            "refs": [
+              "larsen2021",
+              "haff2016",
+              "noteboom2024"
+            ]
+          },
+          {
+            "t": 0.25,
+            "phase": "Lower",
+            "trunk": -90,
+            "lumbar": -15,
+            "hipFlex": 30,
+            "kneeFlex": 95,
+            "ankleDorsi": 10,
+            "shoulderFlex": 40,
+            "shoulderAbd": 45,
+            "shoulderRot": -10,
+            "elbowFlex": 55,
+            "forearm": 80,
+            "wristExt": 12,
+            "scapula": {
+              "protraction": -0.7,
+              "elevation": -0.3,
+              "upRot": 12
+            },
+            "note": "Halfway down: the bar moves down and toward the lower chest; elbows about 45-60° from the sides.",
+            "refs": [
+              "faigenbaum2009",
+              "noteboom2024"
+            ]
+          },
+          {
+            "t": 0.5,
+            "phase": "Bottom",
+            "trunk": -90,
+            "lumbar": -15,
+            "hipFlex": 30,
+            "kneeFlex": 95,
+            "ankleDorsi": 10,
+            "shoulderFlex": -20,
+            "shoulderAbd": 50,
+            "shoulderRot": -20,
+            "elbowFlex": 90,
+            "forearm": 80,
+            "wristExt": 15,
+            "scapula": {
+              "protraction": -0.8,
+              "elevation": -0.3,
+              "upRot": 10
+            },
+            "note": "Bar still on the lower chest for 1-2 s, body tight, forearms vertical; then press.",
+            "refs": [
+              "pallares2014",
+              "cscca-bench"
+            ]
+          },
+          {
+            "t": 0.85,
+            "phase": "Press",
+            "trunk": -90,
+            "lumbar": -15,
+            "hipFlex": 30,
+            "kneeFlex": 95,
+            "ankleDorsi": 10,
+            "shoulderFlex": 40,
+            "shoulderAbd": 45,
+            "shoulderRot": -10,
+            "elbowFlex": 55,
+            "forearm": 80,
+            "wristExt": 12,
+            "scapula": {
+              "protraction": -0.7,
+              "elevation": -0.3,
+              "upRot": 12
+            },
+            "note": "Halfway up: the bar travels up and back toward the shoulders; butt and shoulder blades stay down.",
+            "refs": [
+              "madsen1984",
+              "larsen2021"
+            ]
+          },
+          {
+            "t": 1.0,
+            "trunk": -90,
+            "lumbar": -15,
+            "hipFlex": 30,
+            "kneeFlex": 95,
+            "ankleDorsi": 10,
+            "shoulderFlex": 85,
+            "shoulderAbd": 20,
+            "shoulderRot": 0,
+            "elbowFlex": 8,
+            "forearm": 80,
+            "wristExt": 10,
+            "scapula": {
+              "protraction": -0.5,
+              "elevation": -0.3,
+              "upRot": 15
+            }
+          }
+        ],
+        "note": "Stop the bar on the chest for 1-2 s without sinking or bouncing, then press.",
+        "why": "No bounce off the chest: every rep starts from a dead stop, so reps are steadier and more alike. Powerlifting meets require it.",
+        "refs": [
+          "pallares2014"
+        ]
+      }
+    ]
   },
   "sources": [
     {
@@ -691,6 +1242,36 @@
       "key": "haff2016",
       "cite": "Haff GG, Triplett NT, eds. Essentials of Strength Training and Conditioning. 4th ed. National Strength and Conditioning Association. Human Kinetics; 2016.",
       "url": "https://us.humankinetics.com/products/essentials-of-strength-training-and-conditioning-4th-edition"
+    },
+    {
+      "key": "madsen1984",
+      "cite": "Madsen N, McLaughlin T. Kinematic factors influencing performance and injury risk in the bench press exercise. Med Sci Sports Exerc. 1984;16(4):376-381.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/6493018/"
+    },
+    {
+      "key": "williams2007",
+      "cite": "Williams R, Silver T, Fortenbaugh D, Ludwig K. Effects of the bench shirt on sagittal bar path. ISBS Conference Proceedings, 2007.",
+      "url": "https://ojs.ub.uni-konstanz.de/cpa/article/view/467"
+    },
+    {
+      "key": "faigenbaum2009",
+      "cite": "Faigenbaum AD, Westcott WL. Youth Strength Training. Human Kinetics; 2009. Excerpt: A step-by-step guide for a proper bench press.",
+      "url": "https://us.humankinetics.com/blogs/excerpt/a-step-by-step-guide-for-a-proper-bench-press"
+    },
+    {
+      "key": "cscca-bench",
+      "cite": "James Madison University Strength and Conditioning (CSCCa). Exercise technique: bench press.",
+      "url": "https://educ.jmu.edu/~strength/CSCCA/CSCCa_ex_tech_Bench_Press.htm"
+    },
+    {
+      "key": "cscca-incline",
+      "cite": "James Madison University Strength and Conditioning (CSCCa). Exercise technique: incline bench press.",
+      "url": "https://educ.jmu.edu/~strength/CSCCA/CSCCa_ex_tech_Incline_Bench_Press.htm"
+    },
+    {
+      "key": "pallares2014",
+      "cite": "Pallarés JG, Sánchez-Medina L, Pérez CE, De La Cruz-Sánchez E, Mora-Rodríguez R. Imposing a pause between the eccentric and concentric phases increases the reliability of isoinertial strength assessments. J Sports Sci. 2014;32(12):1165-1175.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/24575723/"
     }
   ],
   "confidence": "high"

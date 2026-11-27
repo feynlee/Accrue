@@ -1012,7 +1012,6 @@
  "0151": {
   "family": "bench-press",
   "name": "cable bench press",
-  "subtype": "standing",
   "equipment": "cable-stack"
  },
  "0152": {
@@ -9245,7 +9244,6 @@
  "11256": {
   "family": "bench-press",
   "name": "cable bench press v. 3",
-  "subtype": "standing",
   "equipment": "cable-stack"
  },
  "11257": {
@@ -10108,7 +10106,7 @@
  "11764": {
   "family": "bench-press",
   "name": "cable standing single arm supinated grip chest press",
-  "subtype": "floor",
+  "subtype": "standing",
   "equipment": "cable-stack",
   "mods": {
    "position": "standing",
@@ -10818,7 +10816,6 @@
  "1254": {
   "family": "bench-press",
   "name": "band bench press",
-  "subtype": "standing",
   "equipment": "band"
  },
  "1255": {
@@ -10931,7 +10928,6 @@
  "1267": {
   "family": "bench-press",
   "name": "cable one arm press on exercise ball",
-  "subtype": "standing",
   "equipment": "cable-stack",
   "mods": {
    "side": "single"
@@ -10940,7 +10936,6 @@
  "1268": {
   "family": "bench-press",
   "name": "cable press on exercise ball",
-  "subtype": "standing",
   "equipment": "cable-stack"
  },
  "1269": {
@@ -12481,7 +12476,6 @@
  "1497": {
   "family": "bench-press",
   "name": "barbell reverse band bench press",
-  "subtype": "standing",
   "equipment": "barbell"
  },
  "1498": {
@@ -19718,7 +19712,6 @@
  "3185": {
   "family": "bench-press",
   "name": "barbell bench press (with hanging band technique)",
-  "subtype": "standing",
   "equipment": "barbell",
   "mods": {
    "position": "hanging"
@@ -20626,7 +20619,7 @@
  "3362": {
   "family": "bench-press",
   "name": "cable lying close press",
-  "subtype": "standing",
+  "subtype": "close",
   "equipment": "cable-stack",
   "mods": {
    "position": "lying",
@@ -20646,7 +20639,7 @@
  "3364": {
   "family": "bench-press",
   "name": "cable seating close press",
-  "subtype": "standing",
+  "subtype": "seated",
   "equipment": "cable-stack",
   "mods": {
    "grip": "close"
@@ -25369,7 +25362,6 @@
  "4184": {
   "family": "bench-press",
   "name": "dumbbell banded bench press",
-  "subtype": "standing",
   "equipment": "dumbbell"
  },
  "4185": {
@@ -26592,7 +26584,6 @@
  "4414": {
   "family": "bench-press",
   "name": "barbell bench press with band suspended kettlebell",
-  "subtype": "standing",
   "equipment": "barbell"
  },
  "4415": {
@@ -35955,7 +35946,6 @@
  "7620": {
   "family": "bench-press",
   "name": "barbell banded bench press",
-  "subtype": "standing",
   "equipment": "barbell"
  },
  "7621": {
@@ -38083,7 +38073,6 @@
  "9932": {
   "family": "bench-press",
   "name": "barbell banded weighted plate bench press",
-  "subtype": "standing",
   "equipment": "barbell"
  },
  "9933": {
