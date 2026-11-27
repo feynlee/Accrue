@@ -1,0 +1,116 @@
+# Key poses: how to check and fix one exercise family
+
+The app plays every exercise demo as **quick move** (`KeyPoses`): it holds each checked
+posture and moves to the next one in 0.25 s. It never shows the path between two postures.
+So every posture must be **exactly right**. Li's standard: "each exercise flawlessly
+represented. This is extremely important to the trust of our product."
+
+The unit of work is one **family** (`Catalog/families/<family>.json`). All exercises of a
+family share its motion, unless a subtype has its own keyframes.
+
+## Rules
+
+- Correct before complete. If you cannot back a posture with good sources, or the body
+  model cannot show it correctly, do not guess. Mark the family `needs-work` in the report.
+- Never use openGym or Gym images or clips, and never give them to an AI tool.
+- Muscles are never transparent. Do not change the look of the body.
+- Edit only your family: its JSON file, its entries in `references.json`, and the cases for
+  its exercises in the staging maker files (`AccrueKit/Sources/AccrueKit/Logic/Stagings/`).
+  Do not change shared code (`Body3D`, `BodyHold`, `CableKit`, `KeyPoses`, app views) without
+  asking the lead first. Never edit `project.pbxproj` or `Info.plist`.
+- Use technical English (short sentences, active voice) in notes and code comments.
+
+## Data format
+
+- `motion.keyframes`: the postures, in order, with `t` in 0...1. Each posture holds from
+  its `t` until the next keyframe with a different pose. A keyframe that repeats the pose
+  before it makes the hold longer. The **last keyframe repeats the first at t = 1.0**
+  (without a phase), so the loop closes. If the way back passes a distinct position (a
+  halfway point), list that posture again on the way back.
+- Use the fewest postures that show the movement correctly: start, the key middle
+  position(s), the end, and the way back where it matters. Time them to follow `tempo`.
+- Each posture with a `phase` should have:
+  - `note`: what to check in this position, at most about 140 characters, plain words
+    ("Elbows level with the shoulders; fists beside the temples.").
+  - `refs`: the ids (in `references.json`) that support it.
+- `steps[].phase` must match the phases of the keyframes. Fix `steps`, `cues`, `setup`,
+  and `mistakes` text when it is wrong.
+- `motion.variations` (or `subtypes[].variations`): 0 to 4 recommended ways to do it
+  differently, each a real option a coach would give:
+  `{ "id", "name", "note", "why", "refs", "keyframes"?, "stage"? }`. `keyframes` gives the
+  variation its own postures. `stage` adds words to the exercise name, which the staging
+  maker reads (for example "overhand" in the face pull). Each variation must render
+  correctly, the same as the main version.
+- New sources go into `Catalog/families/references.json` as `"id": {"cite", "url"}`. Keep
+  its indent of 1 space.
+- Joint names and angle conventions: `Catalog/families/README.md`.
+- After a JSON change, run `python3 Catalog/tools/build-app-catalog.py`, then
+  `python3 Catalog/tools/check-key-poses.py <family>` (format checks; it must print OK).
+
+Worked examples: `face-pull.json` (notes, refs, return posture, two variations with
+`stage`) and `push-up.json`.
+
+## Research
+
+For each posture, find what correct form is: joint angles, the positions of the hands, feet
+and equipment, the grip, stance, depth, and timing. Use at least three independent, good
+sources per family. Prefer, in this order:
+
+1. Peer-reviewed biomechanics or EMG studies (PubMed, journal pages).
+2. NSCA, ACSM, ACE, NASM, physiotherapy or university material.
+3. Well-known coaching sources, when they agree with each other.
+
+Where good sources disagree, choose the most common teaching, and add the other way as a
+variation with its reason. Write each finding with its source in the report.
+
+## Check on the body
+
+Use `Body/anatomy/posture_check.sh <exercise id> <out dir> [variation id]`. It renders each
+posture as the app holds it, from six views (app, side, front, back, top, close-up), and
+writes `measures.txt` with the measured joint angles and positions. `MOVIE=1` also writes
+`quick-move.mp4`. `KEYS=/path/keys.json` tries other keyframes without a rebuild.
+`NAME="..."` stages the exercise under another name.
+
+Check at least: the most common exercise of the family, one exercise per equipment type,
+each subtype that has its own keyframes, and each variation. For each posture, check:
+
+- The measured numbers agree with the sources (write both in the report).
+- Every view looks right to a coach: no limb through the body or the equipment, hands on
+  the handles, feet on the floor or the platform, symmetry where it should be, a natural
+  head and spine, equipment in the right place and at the right height.
+- The working muscles are lit (green) and match the family's `muscles`.
+- Each mistake pose (step "Common mistakes") still shows the mistake clearly.
+
+Measure as well as look. Look at every picture yourself.
+
+## Build and test
+
+Work in your own git worktree. The Swift package builds in Docker; the daemon is shared,
+so never start a second one:
+
+```
+git -C /home/user/Accrue worktree add /home/user/wt/<family> -b keypose-<family> claude/project-thread-8cslxj
+cp -r /home/user/Accrue/AccrueKit/.build /home/user/wt/<family>/AccrueKit/
+cd /home/user/wt/<family>
+docker run --rm -v "$PWD/AccrueKit":/pkg -w /pkg swift:6.1-noble swift build --build-tests
+```
+
+`posture_check.sh` runs the dump with `--filter`, which rebuilds as needed. Before you
+finish, run the tests of your staging group and `KeyPosesTests`, `CatalogTests`,
+`FigureTests`, then the full suite (`swift test`, about 4 minutes). All must pass. Commit on
+your branch. Do not push.
+
+## Report
+
+Write `/mnt/project-files/accrue-key-poses/<family>/REPORT.md` and copy `postures.png` and
+`quick-move.mp4` of the main exercise (and one sheet per variation) next to it. The folder is
+a network mount: give paths a trailing slash, and do not search the whole folder.
+
+Report content:
+
+1. Status: `ready` or `needs-work` (with what is missing).
+2. Sources (id, one line each).
+3. Per posture: the note, the source values, and the measured values.
+4. Variations: what, why, sources.
+5. What you changed (keyframes, staging code, text) and why.
+6. Exercises you checked, and any doubts left.
