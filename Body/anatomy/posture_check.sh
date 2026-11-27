@@ -6,7 +6,8 @@
 #   <out>/measures.txt   joint angles and positions per posture, measured on the posed body
 #   <out>/quick-move.mp4 the loop as the app plays it (quick move), with MOVIE=1
 #
-# KEYS=/path/keys.json tries other keyframes without a rebuild (a JSON list, as in the
+# FAULTS=1 adds a row per common mistake (each on the posture its "phase" names, else the
+# middle posture). KEYS=/path/keys.json tries other keyframes without a rebuild (a JSON list, as in the
 # family file). NAME="..." stages the exercise under another name. VIEWS replaces the views
 # ("name:yaw:pitch[:bone:radius]"); the default is the app view, side, front, back, top and
 # a close-up on the thorax. Run it from inside a checkout; it uses that checkout's AccrueKit.
@@ -21,6 +22,7 @@ rm -f "$dump"
 keys=""
 if [ -n "$KEYS" ]; then cp "$KEYS" "$root/AccrueKit/.build/keys-$id.json"; keys="-e BODY_DUMP_KEYS=/pkg/.build/keys-$id.json"; fi
 docker run --rm -e BODY_DUMP=/pkg/.build/posture-$id.json -e BODY_DUMP_IDS="$id" -e BODY_DUMP_POSTURES=1 $keys \
+    ${FAULTS:+-e BODY_DUMP_FAULTS=1} \
     ${NAME:+-e "BODY_DUMP_NAME=$NAME"} ${variation:+-e BODY_DUMP_VARIATION=$variation} \
     -v "$root/AccrueKit":/pkg -w /pkg swift:6.1-noble \
     swift test --filter BodyPropsTests/dumpForRenderer 2>&1 | grep -E "error:|failed|passed after" | tail -20

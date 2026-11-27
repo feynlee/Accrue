@@ -404,6 +404,14 @@ struct BodyPropsTests {
                     let end = i + 1 < all.shots.count ? all.shots[i + 1].start : 1 + all.shots[0].start
                     return ((all.shots[i].start + end) / 2, all.shots[i].pose)
                 }
+                // With BODY_DUMP_FAULTS, each mistake after the postures, on the posture it names.
+                if ProcessInfo.processInfo.environment["BODY_DUMP_FAULTS"] != nil {
+                    for m in g.steps.flatMap(\.mistakes) {
+                        guard let change = m.pose else { continue }
+                        let t = g.hold(of: m.phase)?.lowerBound ?? g.faultT
+                        shots.append((t, Figure.applying(change, to: all.pose(at: t))))
+                    }
+                }
             }
             let posturesOnly = ProcessInfo.processInfo.environment["BODY_DUMP_POSTURES"] != nil
             for (t, fault) in shots {

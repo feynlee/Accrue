@@ -79,7 +79,9 @@ each subtype that has its own keyframes, and each variation. For each posture, c
   the handles, feet on the floor or the platform, symmetry where it should be, a natural
   head and spine, equipment in the right place and at the right height.
 - The working muscles are lit (green) and match the family's `muscles`.
-- Each mistake pose (step "Common mistakes") still shows the mistake clearly.
+- Each mistake pose (step "Common mistakes") still shows the mistake clearly. A mistake can
+  name the posture it shows on with `"phase"` (for example a rounded back on the floor,
+  not at lockout). Check them with `FAULTS=1 posture_check.sh ...`.
 
 Measure as well as look. Look at every picture yourself.
 

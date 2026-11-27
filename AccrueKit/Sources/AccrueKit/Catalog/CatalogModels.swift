@@ -211,6 +211,8 @@ public struct Mistake: Codable, Hashable, Sendable, Identifiable {
     public var why: String
     public var pose: JointPose?
     public var detect: Detect?
+    /// The posture (keyframe phase) the mistake shows on; else the middle posture.
+    public var phase: String?
 }
 
 public struct Variant: Codable, Hashable, Sendable {
