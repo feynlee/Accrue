@@ -490,23 +490,15 @@ enum SquatGear {
         return p
     }
 
-    /// The floor end of a landmine bar: where its pivot is and the bar's length from it to the
-    /// hands, for the hands' place at the top (`a`) and at the bottom (`b`). The bar is long
-    /// enough to reach both from a pivot level with the floor in front.
-    static let landmineLength = 2.05
-    static func pivot(_ a: V, _ b: V) -> (at: V, length: Double) {
-        let l = landmineLength
-        // The pivot in front for which the two hands miss the bar's length by as much as each other.
-        func miss(_ y: Double) -> Double {
-            let p = V(0, y, 0.05)
-            return ((a - p).length - l) + ((b - p).length - l)
-        }
-        var lo = min(a.y, b.y) - l, hi = min(a.y, b.y) - 0.3
-        for _ in 0..<50 {
-            let mid = (lo + hi) / 2
-            if miss(mid) > 0 { lo = mid } else { hi = mid }
-        }
-        return (V((a.x + b.x) / 2, (lo + hi) / 2, 0.05), l)
+    /// A landmine bar from its pivot to the hands: a 2.2 m bar, held just in from its end.
+    static let landmineLength = 2.15
+    /// How far ahead of the middle of the feet the lifter may lean into the bar at the top.
+    static let landmineLean = 0.16
+    /// The floor end of a landmine bar, in front on the floor, one bar length from `low`: where
+    /// the hands hold the bar end at the chest at the bottom of the squat.
+    static func pivot(_ low: V) -> (at: V, length: Double) {
+        let l = landmineLength, rise = low.z - 0.05
+        return (V(low.x, low.y - max(0.5, l * l - rise * rise).squareRoot(), 0.05), l)
     }
 
     /// The landmine's base on the floor, with its sleeve the bar turns in.

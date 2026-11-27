@@ -501,6 +501,10 @@ struct SquatStaging: BodyStaging {
             var pose = pose
             if upright != 1 { pose.angles["trunk"] = (pose.angles["trunk"] ?? 0) * upright }
             carry.ready(&pose, reach: depth(pose))
+            // Free arms reach forward past level as the squat goes down. Near 90 degrees of
+            // shoulder flexion the arm's turn is badly defined with the arms almost parallel, and
+            // the hands flick in during a quick move; arms a little apart pass it smoothly.
+            if carry == .free { pose.angles["shoulderAbd"] = 10 }
             var g = body.rotations(pose)
             var carried = carry.load(g, body.place(g, root: V(0, 0, 0)))
             // A loaded bar outweighs the share LegLoad gives it for lighter work, which keeps the
@@ -509,21 +513,20 @@ struct SquatStaging: BodyStaging {
             let knee = pose.angles["kneeFlex"] ?? 0
             let heel = raise + min(30, max(0, -depth.off("ankleDorsi", pose) - 3) * 1.5)
             // Where along the feet the weight is: their middle, unless the hands must keep to a
-            // landmine's arc. Moving the body moves the hands with it, almost one for one.
+            // landmine's arc. Higher up the arc the bar end is further from the body, and the
+            // lifter leans into the bar from the ankles to keep the hands on it; the bar takes
+            // the part of the weight that is then ahead of the feet.
             var over: Double?
             if let pivot, let c = carried {
                 let middle = feet.map { $0.ankle.y - 0.055 * abs($0.toe.y) }.reduce(0, +) / Double(max(1, feet.count))
                 var shift = 0.0
-                for _ in 0..<4 {
+                for _ in 0..<6 {
                     var t = g
                     let r = body.stand(&t, on: feet, knee: knee, kneeTurn: turnout, heel: heel, load: c,
                                        over: middle + shift, sitBack: sitBack)["pelvis"] ?? V(0, 0, 0)
-                    let hand = r + c.at, d = hand - pivot.at
-                    let miss = d.length - pivot.length
+                    let d = r + c.at - pivot.at
                     let along = max(0.3, abs(d.y) / max(0.01, d.length))
-                    // Past a hand's breadth either way the lifter would fall over; the
-                    // drawn bar takes up the rest as a few centimetres of length.
-                    shift = min(0.12, max(-0.12, shift - miss / along * (d.y > 0 ? 1 : -1)))
+                    shift = min(0.02, max(-SquatGear.landmineLean, shift - (d.length - pivot.length) / along))
                 }
                 over = middle + shift
             }
@@ -551,7 +554,11 @@ struct SquatStaging: BodyStaging {
             var h = body.stand(&g, on: feet, knee: knee, kneeTurn: turn, heel: heel,
                                load: carried, over: over, sitBack: sitBack)
             let root = h["pelvis"] ?? V(0, 0, 0)
-            let held = carry.take(body, grips, at: carried.map { root + $0.at }, &g, h)
+            var at = carried.map { root + $0.at }
+            // A landmine bar is rigid: its end stays on the arc round the pivot. The hands keep to
+            // it, a few centimetres along the bar from where they would hold it at the chest.
+            if let pivot, let a = at { at = pivot.at + (a - pivot.at).unit * pivot.length }
+            let held = carry.take(body, grips, at: at, &g, h)
             h = body.place(g, root: root)
             return (body.made(g, h, floor: 0), held)
         }
@@ -598,9 +605,8 @@ struct SquatStaging: BodyStaging {
         let deepest = guide.keyframes.max { ($0.pose.angles["kneeFlex"] ?? 0) < ($1.pose.angles["kneeFlex"] ?? 0) }
         // A landmine's pivot is on the floor in front, where the hands at the top and at the
         // bottom are both as near the bar's length from it as one point can be.
-        if carry == .landmine, let first = guide.keyframes.first, let deepest,
-           let a = lifter.solve(first.pose).held.first, let b = lifter.solve(deepest.pose).held.first {
-            lifter.pivot = SquatGear.pivot(a, b)
+        if carry == .landmine {
+            if let deepest, let low = lifter.solve(deepest.pose).held.first { lifter.pivot = SquatGear.pivot(low) }
         }
         self.lifter = lifter
 

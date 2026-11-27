@@ -204,12 +204,11 @@ struct LegStagingTests {
                     #expect(far(try at(first, bone), try at(f.body, bone)) < 1e-6, "\(id) \(bone) at \(f.t)")
                 }
                 guard i > 0 else { continue }
-                // Free arms (3392) swing with the depth, and the landmine's deep squat rises fast:
-                // those move further in one step without a break in the motion.
-                let bones = ["pelvis", "neck", "shin.r", "shin.l"] + (id == "3392" ? [] : ["hand.r", "hand.l"])
-                for bone in bones {
-                    #expect(far(try at(frames[i - 1].body, bone), try at(f.body, bone)) < (id == "7626" ? 0.12 : 0.09),
-                            "\(id) \(bone) jumps at \(f.t)")
+                // Free arms (3392) swing up with the fast rise out of the bottom: the hands go
+                // further in one of 48 steps there, without a break in the motion.
+                for bone in ["pelvis", "neck", "hand.r", "hand.l", "shin.r", "shin.l"] {
+                    let jump = id == "3392" && bone.hasPrefix("hand") ? 0.16 : 0.09
+                    #expect(far(try at(frames[i - 1].body, bone), try at(f.body, bone)) < jump, "\(id) \(bone) jumps at \(f.t)")
                 }
             }
             for f in frames {
@@ -229,11 +228,18 @@ struct LegStagingTests {
         for f in loop(try staged("5304"), steps: 24) {
             for p in f.props where p.shape == .cylinder && p.size[0] > 0.4 { #expect(p.center[2] >= LegWeights.plateRadius - 0.001) }
         }
-        // A landmine bar turns about one point on the floor in front and stays near one length.
-        let mine = try staged("7626")
-        let lengths = loop(mine, steps: 24).compactMap { $0.props.first { $0.shape == .cylinder && $0.size[2] > 1.5 }?.size[2] }
-        #expect(lengths.count == 25)
-        #expect((lengths.max() ?? 0) - (lengths.min() ?? 9) < 0.15)
+        // A landmine bar is rigid: it turns about one point on the floor in front and keeps its
+        // length, and the hands hold its end in front of the chest all the way down and up.
+        for id in ["7626", "4246", "4090"] {
+            let frames = loop(try staged(id), steps: 24)
+            let lengths = frames.compactMap { $0.props.first { $0.shape == .cylinder && $0.size[2] > 1.5 }?.size[2] }
+            #expect(lengths.count == 25)
+            #expect((lengths.max() ?? 0) - (lengths.min() ?? 9) < 0.02, "\(id)")
+            for f in frames {
+                let neck = try at(f.body, "neck"), hand = try at(f.body, "hand.r")
+                #expect(neck[1] - hand[1] > 0.1 && neck[1] - hand[1] < 0.4, "\(id) at \(f.t)")
+            }
+        }
         // Heels on small plates: the plates are under the heels and the heels are raised.
         let heels = try staged("4178")
         let plates = heels.fixed.filter { $0.shape == .cylinder && $0.size[2] < 0.03 }
@@ -305,12 +311,11 @@ struct LegStagingTests {
                     #expect(far(try at(first, bone), try at(f.body, bone)) < 1e-6, "\(id) \(bone) at \(f.t)")
                 }
                 guard i > 0 else { continue }
-                // Free arms (3392) swing with the depth, and the landmine's deep squat rises fast:
-                // those move further in one step without a break in the motion.
-                let bones = ["pelvis", "neck", "shin.r", "shin.l"] + (id == "3392" ? [] : ["hand.r", "hand.l"])
-                for bone in bones {
-                    #expect(far(try at(frames[i - 1].body, bone), try at(f.body, bone)) < (id == "7626" ? 0.12 : 0.09),
-                            "\(id) \(bone) jumps at \(f.t)")
+                // Free arms (3392) swing up with the fast rise out of the bottom: the hands go
+                // further in one of 48 steps there, without a break in the motion.
+                for bone in ["pelvis", "neck", "hand.r", "hand.l", "shin.r", "shin.l"] {
+                    let jump = id == "3392" && bone.hasPrefix("hand") ? 0.16 : 0.09
+                    #expect(far(try at(frames[i - 1].body, bone), try at(f.body, bone)) < jump, "\(id) \(bone) jumps at \(f.t)")
                 }
             }
             for f in frames {
