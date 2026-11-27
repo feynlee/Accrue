@@ -126,7 +126,8 @@
       "refs": [
         "cholewicki1991",
         "mcgill2009b"
-      ]
+      ],
+      "phase": "Setup"
     },
     {
       "id": "hipsfirst",
@@ -145,7 +146,8 @@
       },
       "refs": [
         "escamilla2000"
-      ]
+      ],
+      "phase": "Pull"
     },
     {
       "id": "drift",
@@ -163,7 +165,8 @@
       },
       "refs": [
         "edington2018"
-      ]
+      ],
+      "phase": "Pull"
     },
     {
       "id": "leanback",
@@ -181,7 +184,8 @@
       },
       "refs": [
         "cholewicki1991"
-      ]
+      ],
+      "phase": "Lockout"
     }
   ],
   "safety": [
