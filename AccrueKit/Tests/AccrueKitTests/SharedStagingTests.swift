@@ -1,0 +1,296 @@
+import Foundation
+import Testing
+@testable import AccrueKit
+
+/// The shared fallbacks that every family's plain picture goes through: lying bodies with their
+/// feet down, a bar seated on the body, one arm at a time, bands and chains, a face-down incline
+/// pad, and a standing body balanced over its feet.
+struct SharedStagingTests {
+    typealias V = Body3D.V
+
+    let body = Body3D(rig: try! BodyRig.bundled())
+    let catalog = try! Catalog.bundled()
+
+    private func guide(_ name: String) throws -> HowToGuide {
+        let ex = try #require(catalog.exercises.first { $0.name == name }, "\(name)")
+        return try #require(catalog.howTo(for: ex))
+    }
+
+    private func plan(_ name: String) throws -> PropPlan { PropPlan(guide: try guide(name), body: body) }
+
+    private func at(_ f: BodyFrame, _ bone: String) throws -> V { V(try #require(f.heads[bone], "\(bone)")) }
+
+    /// The bend at a joint from three heads, in degrees (0 is straight).
+    private func bend(_ f: BodyFrame, _ a: String, _ b: String, _ c: String) throws -> Double {
+        let u = (try at(f, b) - (try at(f, a))).unit, v = (try at(f, c) - (try at(f, b))).unit
+        return acos(min(1, max(-1, u.dot(v)))) * 180 / .pi
+    }
+
+    /// The postures the app holds.
+    private func postures(_ p: PropPlan) -> [(body: BodyFrame, props: [PropPiece])] {
+        KeyPoses(p.guide).shots.map { p.frame($0.pose, at: $0.start) }
+    }
+
+    private func bar(_ props: [PropPiece]) -> PropPiece? {
+        props.first { $0.shape == .cylinder && $0.finish == .metal && $0.size[2] > 1.2 }
+    }
+
+    @Test func lyingOnABenchPutsTheFeetOnTheFloor() throws {
+        for name in ["barbell bench press (knees at 90 degrees)", "dumbbell around pullover", "dumbbell lying extension (across face)"] {
+            for (f, _) in postures(try plan(name)) {
+                for s in ["r", "l"] {
+                    let ankle = try at(f, "foot.\(s)")
+                    #expect(ankle.z < 0.13, "\(name) ankle \(s) at \(ankle.z)")
+                    let knee = try bend(f, "femur.\(s)", "shin.\(s)", "foot.\(s)")
+                    #expect(knee > 60 && knee < 110, "\(name) knee \(s) \(knee)")
+                }
+            }
+        }
+    }
+
+    @Test func feetOnABenchStayUp() throws {
+        let p = try plan("floor crunch feet on bench")
+        #expect(p.lift == 0)
+        for (f, _) in postures(p) {
+            #expect(try at(f, "pelvis").z < 0.3)
+            #expect(try at(f, "foot.r").z > 0.3)
+        }
+    }
+
+    @Test func barOnTheBackSitsOnTheUpperTraps() throws {
+        for (f, props) in postures(try plan("weighted squat")) {
+            let b = V(try #require(bar(props)).center), neck = try at(f, "neck")
+            // Behind the base of the neck, on the upper trapezius, in the rib cage's own axes:
+            // not up at the head.
+            let thorax = Body3D.M(try #require(f.rotations["thorax"]))
+            let local = thorax.t * (b - neck)
+            #expect(local.y > 0.04 && local.y < 0.13, "bar \(local) from the neck")
+            #expect(abs(local.z) < 0.06, "bar \(local) from the neck")
+        }
+    }
+
+    @Test func frontRackSitsOnTheFrontOfTheShoulders() throws {
+        for (f, props) in postures(try plan("barbell front squat (from blocks)")) {
+            let b = V(try #require(bar(props)).center), neck = try at(f, "neck")
+            let shoulders = (try at(f, "humerus.r") + (try at(f, "humerus.l"))) * 0.5
+            // In front of the throat, about as high as the shoulders.
+            #expect(neck.y - b.y > 0.05 && neck.y - b.y < 0.2, "bar \(b) neck \(neck)")
+            #expect(abs(b.z - shoulders.z) < 0.1, "bar \(b) shoulders \(shoulders)")
+            // Elbows high: up in front, well above the hands' lowest reach.
+            let elbow = try at(f, "ulna.r")
+            #expect(elbow.z > shoulders.z - 0.2, "elbow \(elbow)")
+        }
+    }
+
+    @Test func zercherBarSitsInTheElbows() throws {
+        for (f, props) in postures(try plan("barbell zercher squat")) {
+            let b = V(try #require(bar(props)).center)
+            let elbows = (try at(f, "ulna.r") + (try at(f, "ulna.l"))) * 0.5
+            #expect((b - elbows).length < 0.15, "bar \(b) elbows \(elbows)")
+        }
+    }
+
+    @Test func oneArmWorksWithOneHand() throws {
+        let p = try plan("barbell one arm bent over row")
+        let hands = try #require(p.hands)
+        #expect(hands.stance.oneArm == "r")
+        #expect(hands.stance.free == .thigh)
+        for (f, props) in postures(p) {
+            let b = V(try #require(bar(props)).center)
+            #expect((b - (try at(f, "f3a.r"))).length < 0.12)
+            #expect((b - (try at(f, "f3a.l"))).length > 0.3)
+            // The feet are staggered: the free side's foot in front.
+            #expect(try at(f, "foot.l").y < (try at(f, "foot.r")).y - 0.2)
+        }
+    }
+
+    @Test func oneArmOnASupportHoldsOneDumbbell() throws {
+        let p = try plan("dumbbell single arm chest supported row")
+        for (f, props) in postures(p) {
+            let bells = props.filter { $0.finish == .plate || $0.finish == .metal && $0.shape == .cylinder }
+            let near = { (s: String) throws -> Bool in
+                let hand = try at(f, "f3a.\(s)")
+                return bells.contains { (V($0.center) - hand).length < 0.2 }
+            }
+            #expect(try near("r"))
+            #expect(try !near("l"))
+        }
+    }
+
+    @Test func benchBandsTieToTheBenchNotTheFeet() throws {
+        let p = try plan("band bench press")
+        let (f, props) = p.frame(at: 0)
+        let bands = props.filter { $0.finish == .accent && $0.shape == .cylinder }
+        #expect(!bands.isEmpty)
+        let feet = [try at(f, "foot.r"), try at(f, "foot.l")]
+        for s in ["r", "l"] {
+            let anchor = try #require(p.bandTo[s])
+            #expect(anchor.z < 0.15)
+            #expect(feet.allSatisfy { ($0 - anchor).length > 0.4 }, "anchor \(anchor)")
+        }
+    }
+
+    @Test func chainsAndBandsHangFromTheSleeves() throws {
+        let chains = try plan("barbell squat with chains")
+        #expect(chains.accommodation == .chains)
+        let (_, props) = chains.frame(at: 0)
+        // A heap of chain on the floor under each sleeve.
+        #expect(props.filter { $0.shape == .box && $0.finish == .metal && abs($0.size[0] - 0.22) < 1e-6 }.count == 2)
+        let banded = try plan("barbell banded bench press")
+        #expect(banded.accommodation == .bands)
+        let (_, bandProps) = banded.frame(at: 0)
+        let b = V(try #require(bar(bandProps)).center)
+        // A band from each sleeve down to the floor, outside the hands.
+        let ends = bandProps.filter { $0.finish == .accent }.map { V($0.center) }
+        #expect(ends.count >= 4)
+        #expect(ends.allSatisfy { abs($0.x - b.x) > 0.6 })
+    }
+
+    @Test func inclinePadComesUpUnderTheChestAndTheArmsHang() throws {
+        let g = try guide("barbell incline row")
+        let s = try #require(Stagings.make(g, body) as? PostureStaging)
+        let pad = try #require(s.fixed.first { $0.finish == .pad })
+        let (f, _) = s.frame(g.keyframes[0].pose)
+        let shoulders = (try at(f, "humerus.r") + (try at(f, "humerus.l"))) * 0.5
+        // The pad's top edge: its far end up the trunk.
+        let along = Body3D.M(pad.rotation) * V(0, 1, 0)
+        let top = [V(pad.center) + along * (pad.size[1] / 2), V(pad.center) - along * (pad.size[1] / 2)].max { $0.z < $1.z }!
+        let trunk = (try at(f, "neck") - (try at(f, "pelvis"))).unit
+        #expect((shoulders - top).dot(trunk) < 0.08, "pad top \(top) shoulders \(shoulders)")
+        // The arms hang straight at the reach.
+        #expect(try bend(f, "humerus.r", "ulna.r", "hand.r") < 15)
+    }
+
+    @Test func plainStandingBodyStandsOverItsFeet() throws {
+        for name in ["lateral raise arms (form check)", "dumbbell biceps curl", "dumbbell standing overhead press"] {
+            for (f, _) in postures(try plan(name)) {
+                let ankles = (try at(f, "foot.r") + (try at(f, "foot.l"))) * 0.5
+                let neck = try at(f, "neck")
+                // The neck straight over the feet, a little ahead of the ankles (Lakie & Loram).
+                let ahead = ankles.y - neck.y
+                #expect(ahead > -0.03 && ahead < 0.1, "\(name) neck ahead \(ahead)")
+            }
+        }
+    }
+
+    @Test func squatFeetStayPlanted() throws {
+        for (f, _) in postures(try plan("weighted squat")) {
+            let apart = (try at(f, "foot.r") - (try at(f, "foot.l"))).flat.length
+            #expect(apart > 0.2, "feet \(apart) apart")
+            #expect(try at(f, "foot.r").z < 0.12)
+        }
+    }
+
+    @Test func landmineIsARigidBarFromAFloorPivot() throws {
+        for name in ["landmine one arm bent over row", "landmine squat", "landmine banded press"] {
+            let p = try plan(name)
+            guard p.staging == nil else { continue }
+            var lengths: [Double] = []
+            for (f, props) in postures(p) {
+                // The shaft starts at the pivot on the floor; the plate is on the pivot's side of the hands.
+                let shaft = try #require(props.first { $0.shape == .cylinder && $0.finish == .metal && abs($0.size[0] / 2 - 0.014) < 0.001 })
+                let axis = Body3D.M(shaft.rotation) * V(0, 0, 1), c = V(shaft.center)
+                let ends = [c - axis * (shaft.size[2] / 2), c + axis * (shaft.size[2] / 2)]
+                let pivot = try #require(ends.min { $0.z < $1.z })
+                #expect(pivot.z < 0.12, "\(name) pivot at \(pivot.z)")
+                let plate = try #require(props.first { $0.shape == .cylinder && $0.finish == .plate })
+                let near = try at(f, "f3a.r")
+                lengths.append((near - pivot).length)
+                #expect((V(plate.center) - pivot).length < (near - pivot).length, "\(name) plate past the hands")
+                // Not in the face or through the trunk.
+                let fromHead = (V(plate.center) - (try at(f, "head"))).length
+                #expect(fromHead > 0.22, "\(name) plate at the head \(fromHead)")
+                // A banded press stands on its band: the band's low end is under a foot.
+                if name.contains("banded") {
+                    let bands = props.filter { $0.finish == .accent && $0.shape == .cylinder && abs($0.size[0] / 2 - 0.006) < 0.001 }
+                    #expect(!bands.isEmpty, "\(name) no band")
+                    for band in bands {
+                        let a = Body3D.M(band.rotation) * V(0, 0, 1), m = V(band.center)
+                        let low = [m - a * (band.size[2] / 2), m + a * (band.size[2] / 2)].min { $0.z < $1.z }!
+                        let foot = min((low - (try at(f, "foot.r"))).length, (low - (try at(f, "foot.l"))).length)
+                        #expect(low.z < 0.06 && foot < 0.15, "\(name) band end \(low) not under a foot")
+                    }
+                }
+            }
+            if name.contains("banded") {
+                #expect(p.accommodation == .bands)
+                #expect(p.cableTop.count == 2, "the band's foot end")
+            }
+        }
+    }
+
+    @Test func framingTakesInASledOnItsStrapsButNotABarsSleeves() throws {
+        let p = try plan("barbell deadlift")
+        let samples = (0...12).map { p.frame(at: Double($0) / 12).body }
+        let plain = BodyFraming(guide: p.guide, samples: samples, pieces: p.fixed, forward: Body3D.forward)
+        // A sled 2.6 m in front on the floor, and a bar 2.2 m long across the body at the shins.
+        let sled = PropPlan.box(V(0, -2.6, 0.1), (0.7, 0.9, 0.2), .metal)
+        let bar = PropPlan.rod(V(-1.1, -0.1, 0.2), V(1.1, -0.1, 0.2), 0.014, .metal)
+        let withSled = BodyFraming(guide: p.guide, samples: samples, pieces: p.fixed + [sled], forward: Body3D.forward)
+        let withBar = BodyFraming(guide: p.guide, samples: samples, pieces: p.fixed + [bar], forward: Body3D.forward)
+        // The sled's far edge is inside the view; the bar changes the view no more than its margin did.
+        #expect(withSled.center[1] - plain.center[1] < -0.9, "the view moves toward the sled")
+        #expect(abs(-3.05 - withSled.center[1]) < withSled.radius, "sled out of frame")
+        #expect(withSled.radius > plain.radius + 0.6)
+        #expect(abs(withBar.radius - plain.radius) < 0.3)
+        #expect(withBar.center == plain.center || abs(withBar.center[1] - plain.center[1]) < 0.01)
+    }
+
+    @Test func neutralGripTurnsTheHandlesFrontToBack() throws {
+        for name in ["dumbbell hammer curl", "dumbbell standing palms in press"] {
+            let p = try plan(name)
+            guard p.staging == nil else { continue }
+            for (f, props) in postures(p) {
+                // The handle runs front to back across a thumbs-up hand: square to the line between the shoulders.
+                let across = (try at(f, "humerus.l") - (try at(f, "humerus.r"))).unit
+                for piece in props where piece.shape == .cylinder && abs(piece.size[2] - 0.26) < 0.01 {
+                    let axis = Body3D.M(piece.rotation) * V(0, 0, 1)
+                    #expect(abs(axis.dot(across)) < 0.5, "\(name) handle along the shoulders \(axis)")
+                }
+            }
+        }
+    }
+
+    @Test func heldSquatSitsBackOnItsSupport() throws {
+        for name in ["suspender squat", "suspension sumo squat"] {
+            let p = try plan(name)
+            guard p.staging == nil, let stance = p.hands?.stance else { continue }
+            #expect(stance.supported, "\(name)")
+            for (f, _) in postures(p) {
+                // Both feet flat on the floor, the knees bent as the keyframes have them.
+                for s in ["r", "l"] { #expect(try at(f, "foot.\(s)").z < 0.13, "\(name) foot \(s)") }
+            }
+        }
+    }
+
+    @Test func bosuSquatStandsTiltedOnTheDome() throws {
+        let p = try plan("bosu ball squat")
+        guard p.staging == nil, let stance = p.hands?.stance else { return }
+        let dome = try #require(stance.dome)
+        for (f, _) in postures(p) {
+            for s in ["r", "l"] {
+                let ankle = try at(f, "foot.\(s)")
+                #expect(ankle.z > 0.2, "ankle \(s) on the dome at \(ankle.z)")
+                // The sole lies on the dome's slope: tilted away from the middle.
+                let sole = Body3D.M(try #require(f.rotations["foot.\(s)"])) * V(0, 0, 1)
+                let away = (ankle - dome).flat.unit
+                #expect(sole.dot(away) > 0.1, "foot \(s) not tilted with the dome")
+            }
+        }
+    }
+
+    @Test func safetyBarRidesOnTheBackWithHandlesInFront() throws {
+        let p = try plan("safety bar good morning")
+        guard p.staging == nil else { return }
+        #expect(p.hands?.seat == .safety)
+        for (f, props) in postures(p) {
+            let neck = try at(f, "neck"), ribs = Body3D.M(try #require(f.rotations["thorax"]))
+            #expect(props.contains { $0.finish == .pad }, "the yoke's pad")
+            for s in ["r", "l"] {
+                // The hand holds the handle's end in front of the chest, below the neck.
+                let hand = ribs.t * (try at(f, "f3a.\(s)") - neck)
+                #expect(hand.y < -0.2 && hand.z < 0 && hand.z > -0.3, "\(s) hand at \(hand)")
+            }
+        }
+    }
+}
