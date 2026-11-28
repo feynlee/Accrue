@@ -24,6 +24,8 @@ struct PostureAsideStaging: BodyStaging {
         guard quick.contains(where: Self.strays.contains) else { return nil }
         let plan = PropPlan(guide: guide, body: body, plain: true)
         guard let hands = plan.hands, plan.lift == 0, plan.kinds.contains(where: Self.strays.contains) else { return nil }
+        // A free hand braced on the bench: the plain picture puts the bench under that hand.
+        if case .bench = hands.stance.free { return nil }
         // The same moments the plain picture places its equipment from.
         let frames = (0...12).map { i -> BodyFrame in
             let t = Double(i) / 12
