@@ -1643,5 +1643,61 @@
  "rehabhero-tiptoe": {
   "cite": "Rehab Hero. Tip toe squat. Exercise library.",
   "url": "https://www.rehabhero.ca/exercise/tip-toe-squat"
+ },
+ "ace-squatrow": {
+  "cite": "American Council on Exercise. Squat to row. ACE Exercise Library.",
+  "url": "https://www.acefitness.org/education-and-resources/lifestyle/exercise-library/344/squat-to-row"
+ },
+ "ace-uprightrow": {
+  "cite": "American Council on Exercise. Upright row. ACE Exercise Library.",
+  "url": "https://www.acefitness.org/education-and-resources/lifestyle/exercise-library/"
+ },
+ "nasm-goblet": {
+  "cite": "National Academy of Sports Medicine. Goblet squat. NASM Exercise Library.",
+  "url": "https://www.nasm.org/resource-center/exercise-library/goblet-squat"
+ },
+ "ace-kbswing": {
+  "cite": "American Council on Exercise. Kettlebell swing. ACE Exercise Library.",
+  "url": "https://www.acefitness.org/education-and-resources/lifestyle/exercise-library/391/swing/"
+ },
+ "sweat-landminepress": {
+  "cite": "Sweat. Landmine squat and press.",
+  "url": "https://sweat.com/exercises/landmine-squat-press"
+ },
+ "ucalgary-squatrot": {
+  "cite": "University of Calgary SHRed Injuries. Squat hold with rotation.",
+  "url": "https://www.ucalgary.ca/shred-injuries/all-sports/field-hockey/squat-hold-rotation"
+ },
+ "tg-frogsquat": {
+  "cite": "Tom's Guide. Frog squats: how to do them.",
+  "url": "https://www.tomsguide.com/features/i-did-50-frog-squats-every-day-for-a-week-heres-what-happened"
+ },
+ "hinge-kneel": {
+  "cite": "Hinge Health. How to do a kneeling squat.",
+  "url": "https://www.hingehealth.com/resources/articles/kneeling-squat/"
+ },
+ "liftmanual-deck": {
+  "cite": "Lift Manual. Kettlebell deck squat: roll-to-stand squat.",
+  "url": "https://liftmanual.com/kettlebell-deck-squat/"
+ },
+ "liftmanual-duck": {
+  "cite": "Lift Manual. Duck walk: deep squat walking drill.",
+  "url": "https://liftmanual.com/duck-walk/"
+ },
+ "greenphysique-stepout": {
+  "cite": "Green Physique. Banded step out squat.",
+  "url": "https://greenphysique.com/workout-anywhere/banded-step-out-squat"
+ },
+ "f24-stepout": {
+  "cite": "Fitness 24 Xpress. How to do a lateral step out squat.",
+  "url": "https://fitness24xpress.com/how-to-perform-a-step-out-lateral-squat.html"
+ },
+ "ace-ballwall": {
+  "cite": "American Council on Exercise. Stability ball wall squats. ACE Exercise Library.",
+  "url": "https://www.acefitness.org/resources/everyone/exercise-library/69/stability-ball-wall-squats/"
+ },
+ "ace-wallsquat": {
+  "cite": "American Council on Exercise. Wall squat. ACE Exercise Library.",
+  "url": "https://www.acefitness.org/resources/everyone/exercise-library/69/wall-squat/"
  }
 }
