@@ -101,7 +101,7 @@ struct SeatedRowGripStaging: BodyStaging {
             for s in ["r", "l"] {
                 guard let at = ankles[s] else { continue }
                 let centre = at + foot * sole, normal = foot * V(0, 0, 1), along = foot * V(0, -1, 0)
-                pieces.append(Plan.box(centre - normal * 0.012 + along * 0.02, (0.15, 0.3, 0.024), x: V(1, 0, 0), z: normal, .dark))
+                pieces.append(Plan.box(centre - normal * 0.012 + along * 0.04, (0.15, 0.26, 0.024), x: V(1, 0, 0), z: normal, .dark))
                 pieces.append(Plan.rod(centre - normal * 0.024, V(centre.x * 0.4, centre.y - 0.16, 0.05), 0.02, .metal))
             }
         case .knees:
@@ -150,7 +150,12 @@ struct SeatedRowGripStaging: BodyStaging {
     }
 
     func layout(_ pose: JointPose) -> Layout {
-        let pose = handle == .single ? CableKit.oneArmed(pose) : pose
+        var pose = handle == .single ? CableKit.oneArmed(pose) : pose
+        if handle == .single && seat == .floor {
+            // Sitting on the floor, the free arm hangs with the elbow a little bent so the hand
+            // rests just off the floor beside the hip.
+            pose.angles["elbowFlexL"] = 30
+        }
         var g: [String: M], h: [String: V], root = hip
         if let posture {
             (g, h, root) = posture.settle(pose)

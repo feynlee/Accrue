@@ -17,5 +17,7 @@
  "11093": "deadlift: '2 3 deadlift', no source (Li)",
  "11058": "deadlift: hip support not described (Li)",
  "2563": "row: sled moves out of the app camera frame (shared BodyFraming fix)",
- "2904": "row: sled moves out of the app camera frame (shared BodyFraming fix)"
+ "2904": "row: sled moves out of the app camera frame (shared BodyFraming fix)",
+ "3828": "row: the towel stretches as the hands pull; a towel row needs the legs to give with it (staging)",
+ "3848": "row: the towel stretches as the hands pull; a towel row needs the legs to give with it (staging)"
 }

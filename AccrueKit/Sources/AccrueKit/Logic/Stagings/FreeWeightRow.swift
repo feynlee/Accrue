@@ -156,7 +156,7 @@ struct OneArmRowStaging: BodyStaging {
         // The knee under the left hip; the trunk leaned until the left hand reaches the bench.
         let knee = V(relHip.x, 0, benchTop + Self.kneePad)
         self.knee = knee
-        let want = benchTop + hand.wristLift + body.armSpan("l", bend: 6)
+        let want = benchTop + hand.wristLift + body.armSpan("l", bend: 16)
         func shoulder(_ extra: Double) -> V {
             var pose = first
             pose.angles["trunk"] = (pose.angles["trunk"] ?? 0) + extra
@@ -203,7 +203,8 @@ struct OneArmRowStaging: BodyStaging {
         body.plant("r", ankle: ankle, foot: footTurn, pole: V(-0.3, -1, 0.2), &g, h)
         h = body.place(g, root: root)
         let thorax = g["thorax"] ?? .identity
-        // The free hand flat on the bench, fingers forward, elbow all but straight.
+        // The free hand flat on the bench, fingers forward, the elbow a little soft so the hand
+        // stays put as the shoulder moves.
         body.press("l", hand, at: palm, fingers: Body3D.forward, pole: V(0.5, 1, 0), &g, h)
         // The dumbbell from hanging under the shoulder to beside the lower ribs.
         let shoulder = h["humerus.r"] ?? root
@@ -1279,8 +1280,8 @@ struct OneArmBentRowStaging: BodyStaging {
         }
         if words.contains("bench"), let shoulder = stood.h["humerus.l"] {
             // A flat bench in front of the left foot; the free hand flat on it under the shoulder,
-            // the arm all but straight.
-            let top = shoulder.z - hand.wristLift - body.armSpan("l", bend: 8)
+            // the elbow a little soft so the hand stays put.
+            let top = shoulder.z - hand.wristLift - body.armSpan("l", bend: 18)
             let palm = V(shoulder.x + 0.02, shoulder.y - 0.03, top)
             benchPalm = palm
             let cy = palm.y - 0.05, length = 0.9

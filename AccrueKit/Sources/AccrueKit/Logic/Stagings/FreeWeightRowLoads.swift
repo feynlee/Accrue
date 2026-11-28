@@ -352,7 +352,7 @@ struct BentRowStaging: BodyStaging {
             // Stood on under the middle of each foot; each end comes up to a hand.
             for f in lifter.feet {
                 guard let at = s.hands[f.side] else { continue }
-                let under = V(f.ankle.x, f.ankle.y - 0.05, 0.012)
+                let under = V(f.ankle.x, f.ankle.y - 0.05, load == .band ? 0.012 : 0.019)
                 if load == .band {
                     let line = s.across[f.side] ?? V(1, 0, 0)
                     p.append(Plan.rod(at - line * 0.065, at + line * 0.065, 0.015, .dark))
@@ -362,7 +362,8 @@ struct BentRowStaging: BodyStaging {
                 }
             }
             if let r = lifter.feet.first, let l = lifter.feet.last {
-                p.append(Plan.rod(V(r.ankle.x, r.ankle.y - 0.05, 0.012), V(l.ankle.x, l.ankle.y - 0.05, 0.012),
+                let z = load == .band ? 0.012 : 0.019
+                p.append(Plan.rod(V(r.ankle.x, r.ankle.y - 0.05, z), V(l.ankle.x, l.ankle.y - 0.05, z),
                                   load == .band ? 0.007 : 0.018, .accent))
             }
         case .cable:
@@ -891,8 +892,9 @@ struct ChestCableRowStaging: BodyStaging {
         }
         self.pulleys = pulleys
         if oneArm, let shoulder = h["humerus.l"] {
-            // A grip on a post under the left shoulder, where the arm hangs.
-            let at = shoulder + V(0.02, 0, -body.reach("l", l, bend: 6))
+            // A grip on a post under the left shoulder, where the arm hangs with the elbow a
+            // little soft, so the hand stays on it as the shoulder blades move.
+            let at = shoulder + V(0.02, 0, -body.reach("l", l, bend: 18))
             rest = at
             p.append(Plan.rod(at - V(0, 0.07, 0), at + V(0, 0.07, 0), 0.016, .dark))
             p.append(Plan.rod(at + V(0.03, 0, 0), V(at.x + 0.03, at.y, 0), 0.02, .metal))
