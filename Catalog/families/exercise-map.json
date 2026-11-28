@@ -24866,7 +24866,7 @@
  "4113": {
   "family": "deadlift",
   "name": "landmine romanian deadlift",
-  "subtype": "romanian",
+  "subtype": "landmine-rdl",
   "equipment": "landmine"
  },
  "4114": {
@@ -25814,7 +25814,7 @@
  "4247": {
   "family": "deadlift",
   "name": "landmine romanian deadlift v. 2",
-  "subtype": "romanian",
+  "subtype": "landmine-rdl",
   "equipment": "landmine"
  },
  "4248": {
@@ -36117,6 +36117,7 @@
  "7883": {
   "family": "deadlift",
   "name": "landmine deadlift",
+  "subtype": "landmine",
   "equipment": "landmine"
  },
  "7884": {

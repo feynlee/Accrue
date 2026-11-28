@@ -397,7 +397,7 @@ struct FreeWeightStagingTests {
     }
 
     @Test func staggeredStanceStandsOnTheFrontFootWithTheBackHeelUp() throws {
-        for id in ["10047", "11789", "4757", "8800"] {
+        for id in ["10047", "11789", "4757", "8800", "8892"] {
             let plan = try staged(id)
             let frames = loop(plan)
             try planted(frames)
@@ -448,6 +448,11 @@ struct FreeWeightStagingTests {
                 // Handles along the feet, outside the legs; never below the floor.
                 let handles = f.props.filter { $0.shape == .cylinder && abs((Body3D.M($0.rotation) * V(0, 0, 1)).y) > 0.9 }
                 #expect(Set(handles.map { $0.center[0] > 0 }).count == count, "\(id) sides at \(f.t)")
+                if id == "4133" {
+                    // The free arm out to the side (masterclass-suitcase), clear of the body.
+                    let free = try at(f.body, "f3a.l"), hip = try at(f.body, "femur.l")
+                    #expect(free.x > hip.x + 0.3, "free arm out at \(f.t)")
+                }
                 for p in f.props {
                     #expect(abs(p.center[0]) > knee + 0.05, "\(id) beside the legs at \(f.t)")
                     #expect(p.center[2] - (p.shape == .sphere ? p.size[0] / 2 : 0) > -0.005, "\(id) above the floor at \(f.t)")

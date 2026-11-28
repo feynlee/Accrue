@@ -427,12 +427,8 @@ struct FreeWeightHingeStaging: BodyStaging {
         else { return nil }
         self.lifter = lifter
         if guide.subtypeID == "staggered", let front = lifter.feet.first(where: { $0.side == "r" }),
-           let flat = body.footprint("l", x: stance, y: 0, turnout: turnout) {
-            // The back foot's ball goes just behind the front heel, then the heel comes up on it.
-            let shift = V(0, front.ankle.y + Self.heel - flat.ball.y, 0)
-            let back = LegFootprint(side: "l", ankle: flat.ankle + shift, ball: flat.ball + shift, turn: flat.turn, toe: flat.toe)
-            let up = body.lifted(back, heel: Self.backHeel)
-            feet = [front, LegFootprint(side: "l", ankle: up.ankle, ball: back.ball, turn: up.foot, toe: back.toe)]
+           let back = Self.backFoot(body, lifter, stance: stance, turnout: turnout) {
+            feet = [front, back]
             let middle = front.ankle.y - 0.055 * abs(front.toe.y)
             over = middle + Self.backShare * (back.ball.y - middle)
         } else {
@@ -459,6 +455,25 @@ struct FreeWeightHingeStaging: BodyStaging {
         // Bands pull down to anchors under where the bar is at the bottom.
         anchor = solve(bottom).bar.y
         fixed = dress.platform(ankle: lifter.feet[0].ankle.y) + dress.anchors(y: anchor)
+    }
+
+    /// A staggered stance's back (left) foot: its ball just behind the right foot's heel, the
+    /// heel up on it.
+    static func backFoot(_ body: Body3D, _ lifter: FreeWeightLifter, stance: Double, turnout: Double) -> LegFootprint? {
+        guard let front = lifter.feet.first(where: { $0.side == "r" }),
+              let flat = body.footprint("l", x: stance, y: 0, turnout: turnout) else { return nil }
+        let shift = V(0, front.ankle.y + Self.heel - flat.ball.y, 0)
+        let back = LegFootprint(side: "l", ankle: flat.ankle + shift, ball: flat.ball + shift, turn: flat.turn, toe: flat.toe)
+        let up = body.lifted(back, heel: Self.backHeel)
+        return LegFootprint(side: "l", ankle: up.ankle, ball: back.ball, turn: up.foot, toe: back.toe)
+    }
+
+    /// Plants the left leg on a staggered stance's back foot, the rest of the body as it is.
+    static func plantBack(_ body: Body3D, _ back: LegFootprint, kneeTurn: Double, _ g: inout [String: M], _ h: [String: V], root: V) -> [String: V] {
+        let a = kneeTurn * .pi / 180
+        body.plant("l", ankle: back.ankle, foot: back.turn, pole: V(sin(a), -cos(a), 0), &g, h)
+        g["toes.l"] = back.turn
+        return body.place(g, root: root)
     }
 
     static func tool(for guide: HowToGuide) -> FreeWeightTool? {
@@ -641,7 +656,9 @@ struct FreeWeightTrapBarStaging: BodyStaging {
         var h = lifter.legs(&g, root: root)
         for (s, m) in FreeWeightLifter.sides {
             guard let grip = grips[s] else { continue }
-            // The suitcase's free hand hangs as low as the other, a fist by the left leg.
+            // The suitcase's free arm is out to the side, a fist, as the keyframes put it
+            // (masterclass-suitcase): only the right hand holds.
+            if look == .suitcase, s == "l" { continue }
             body.hold(s, grip, at: mid + V(-m * half, 0, 0), across: V(0, 1, 0), pole: V(-m * 0.3, 1, 0), &g, h)
         }
         h = body.place(g, root: root)
@@ -845,6 +862,9 @@ struct DeadliftBellStaging: BodyStaging {
     /// end, facing the pivot, hands just behind the plates, arms straight). The end goes round
     /// the pivot, so the hands are wherever on that circle the hinge takes them down to.
     private(set) var landmine = false
+    /// A staggered stance's back foot, and where the weight comes down along the feet.
+    private(set) var back: LegFootprint?
+    private(set) var over: Double?
     private(set) var pivot = V(0, 0, 0)
     private(set) var length = 0.0
     /// The bar from the pivot to the end the hands hold, the pivot's height, the plate's radius
@@ -880,10 +900,15 @@ struct DeadliftBellStaging: BodyStaging {
             weight = .kettlebell
             through = false
             hinge = true
-        case ("romanian", "landmine"):
+        case ("staggered", "kettlebell"):
+            // One bell in both hands in front of the thighs, as in the kettlebell Romanian
+            // deadlift, on a staggered stance (nfpt-kickstand-rdl).
+            guard words == ["kettlebell", "staggered", "stance", "deadlift"] else { return nil }
+            weight = .kettlebell; through = false; hinge = true
+        case ("landmine-rdl", "landmine"):
             guard words == ["landmine", "romanian", "deadlift"] else { return nil }
             weight = .kettlebell; through = false; hinge = true; landmine = true
-        case (nil, "landmine"):
+        case ("landmine", "landmine"):
             // From the floor: the plate comes down onto it (yourhouse-landmine).
             guard words == ["landmine", "deadlift"] else { return nil }
             weight = .kettlebell; through = false; landmine = true
@@ -898,6 +923,11 @@ struct DeadliftBellStaging: BodyStaging {
               let bottom = guide.keyframes.max(by: { ($0.pose.angles["hipFlex"] ?? 0) < ($1.pose.angles["hipFlex"] ?? 0) })?.pose
         else { return nil }
         self.lifter = lifter
+        if guide.subtypeID == "staggered", let foot = FreeWeightHingeStaging.backFoot(body, lifter, stance: stance, turnout: turnout) {
+            back = foot
+            let middle = lifter.feet[0].ankle.y - 0.055 * abs(lifter.feet[0].toe.y)
+            over = middle + FreeWeightHingeStaging.backShare * (foot.ball.y - middle)
+        }
         hips = FreeWeightRange(guide.keyframes, "hipFlex")
         kinds = landmine ? [.landmine] : weight == .kettlebell ? [.kettlebell] : [.dumbbell]
         // A kettlebell rests on its ball; a dumbbell across goes as low as the arms take it, as in
@@ -933,9 +963,10 @@ struct DeadliftBellStaging: BodyStaging {
         let a = (through ? Self.drawn * depth : 0) * .pi / 180
         let (mid, reach) = lifter.shoulders(rel)
         let down = V(0, sin(a), -cos(a))
-        var h = body.stand(&g, on: lifter.feet, knee: max(3, pose.angles["kneeFlex"] ?? 0), kneeTurn: lifter.kneeTurn,
-                           load: (mid + down * reach, Self.mass), over: lifter.middle, sitBack: 0.3)
+        var h = body.stand(&g, on: back == nil ? lifter.feet : [lifter.feet[0]], knee: max(3, pose.angles["kneeFlex"] ?? 0),
+                           kneeTurn: lifter.kneeTurn, load: (mid + down * reach, Self.mass), over: over ?? lifter.middle, sitBack: 0.3)
         let root = h["pelvis"] ?? V(0, 0, 0)
+        if let back { h = FreeWeightHingeStaging.plantBack(body, back, kneeTurn: lifter.kneeTurn, &g, h, root: root) }
         var handle = lifter.shoulders(h).mid + down * reach
         handle.x = 0
         handle.z = max(handle.z, rest)
