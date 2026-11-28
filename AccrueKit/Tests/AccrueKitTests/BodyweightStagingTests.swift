@@ -274,4 +274,22 @@ struct BodyweightStagingTests {
         // The knees come up to the hips or higher.
         #expect(kneeTop > hips[2])
     }
+
+    @Test func handstandAndBodyweightPressHoldNothing() throws {
+        // Upside down on the hands: no bar on the floor, the hands on the floor, the feet up.
+        for id in ["3302", "6545"] {
+            let plan = try staged(id)
+            #expect(plan.staging is EmptyHandsStaging && plan.kinds.isEmpty && plan.fixed.isEmpty, "\(id)")
+            for i in 0...8 {
+                let (f, props) = plan.frame(at: Double(i) / 8)
+                #expect(props.isEmpty)
+                let hand = try #require(f.heads["hand.r"]), foot = try #require(f.heads["foot.r"])
+                #expect(hand[2] < 0.1 && foot[2] > 1.3, "\(id) at \(i)")
+            }
+        }
+        // Standing with nothing in the hands.
+        let plan = try staged("4346")
+        #expect(plan.staging is EmptyHandsStaging)
+        #expect(plan.frame(at: 0).props.isEmpty)
+    }
 }

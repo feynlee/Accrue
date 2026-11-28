@@ -31,26 +31,27 @@
     "cable-stack"
   ],
   "setup": [
-    "Stand with feet hip width, bar on the front of your shoulders.",
-    "Hands just outside the shoulders, wrists stacked over the elbows, forearms vertical.",
+    "Stand with heels about hip width, toes turned out a little.",
+    "Grip just outside the shoulders, bar low in the palm over the forearm, wrists nearly straight.",
+    "Bar on the front of the shoulders under the chin; forearms vertical, elbows slightly in front of the bar.",
     "Squeeze glutes and brace, ribs down: no big lean back."
   ],
   "steps": [
     {
       "phase": "Rack",
-      "text": "Start with the bar at your collarbones, elbows slightly in front of the bar."
+      "text": "Start with the bar on the front of your shoulders under your chin, forearms vertical, elbows slightly in front of the bar."
     },
     {
       "phase": "Press",
-      "text": "Move your head back a little and press the bar straight up past your face."
+      "text": "Pull your chin back and press the bar straight up, close past your chin and nose."
     },
     {
       "phase": "Lockout",
-      "text": "Finish with arms straight, bar over your mid-foot, head through between the arms."
+      "text": "Once the bar passes your forehead, move your head through. Finish with arms straight by your ears, bar over your shoulders and mid-foot, shoulders shrugged up."
     },
     {
       "phase": "Lower",
-      "text": "Bring the bar back down the same line to the collarbones."
+      "text": "Pull your chin back again and lower the bar the same straight line to your shoulders."
     }
   ],
   "cues": [
@@ -65,28 +66,33 @@
     },
     {
       "joint": "bar path",
-      "cue": "Bar in front of your face, finish over the back of your head.",
-      "why": "Pressing in front avoids the end-range externally rotated position linked to shoulder instability.",
+      "cue": "Bar straight up over your mid-foot: chin back on the way up, head through at the top.",
+      "why": "A vertical bar path over the middle of the foot keeps the lifter balanced; moving the head lets the bar travel straight instead of around the face.",
       "refs": [
-        "kolber2010",
-        "mckean2015"
+        "lewis2022press",
+        "flagg-hk",
+        "stronglifts-ohp"
       ]
     },
     {
       "joint": "shoulder blades",
-      "cue": "Let them rotate up; at lockout reach tall.",
-      "why": "At full arm elevation the shoulder blade rotates up about 50° and tilts back; that clears room for the rotator cuff.",
+      "cue": "Shrug up at the top and reach tall.",
+      "why": "At full arm elevation the shoulder blade rotates up about 50° and tilts back; the shrug finishes that and clears room for the rotator cuff.",
       "refs": [
         "mcclure2001",
-        "ludewig2009"
+        "ludewig2009",
+        "lewis2022press",
+        "rippetoe2017press"
       ]
     },
     {
       "joint": "elbows",
-      "cue": "Elbows a little in front of the bar, forearms vertical.",
-      "why": "Vertical forearms push the load straight up through the arm.",
+      "cue": "Elbows slightly in front of the bar, under it; forearms vertical.",
+      "why": "Vertical forearms push the load straight up through the arm; the grip width that gives them is just outside the shoulders.",
       "refs": [
-        "haff2016"
+        "cscca-military",
+        "lewis2022press",
+        "nsca-proficiency"
       ]
     },
     {
@@ -94,6 +100,7 @@
       "cue": "Bar low in the palm, wrists only slightly bent.",
       "why": "Bent-back wrists move the bar behind the forearm and strain the wrist.",
       "refs": [
+        "stronglifts-ohp",
         "haff2016"
       ]
     }
@@ -122,7 +129,8 @@
       },
       "refs": [
         "mckean2015"
-      ]
+      ],
+      "phase": "Press"
     },
     {
       "id": "short-lockout",
@@ -140,7 +148,8 @@
       "refs": [
         "mcclure2001",
         "haff2016"
-      ]
+      ],
+      "phase": "Lockout"
     },
     {
       "id": "elbows-back",
@@ -159,7 +168,8 @@
       },
       "refs": [
         "kolber2010"
-      ]
+      ],
+      "phase": "Rack"
     },
     {
       "id": "wrist",
@@ -176,11 +186,12 @@
       },
       "refs": [
         "haff2016"
-      ]
+      ],
+      "phase": "Rack"
     }
   ],
   "safety": [
-    "Behind-the-neck pressing needs full shoulder external rotation; press in front if you lack it.",
+    "Behind-the-neck pressing puts the shoulder in about 90° abduction with near-end-range external rotation; many lifters lack that range and it has been linked to shoulder injury. Press in front unless your shoulders move freely and without pain.",
     "Shoulder pain overhead: use a landmine press or a neutral-grip dumbbell press.",
     "Lower-back pain: sit with back support or kneel."
   ],
@@ -195,7 +206,7 @@
     },
     {
       "when": "behind|back of head",
-      "change": "Behind the neck: needs full external rotation and a straight upper back."
+      "change": "Behind the neck: bar on the upper back, wider grip, elbows out to the sides. Needs full shoulder external rotation; more medial and rear delt work, more shoulder risk."
     },
     {
       "when": "neutral|palms in|hammer|parallel",
@@ -224,35 +235,217 @@
   ],
   "subtypes": [
     {
+      "id": "behind-neck",
+      "name": "Behind-the-neck press",
+      "match": "behind (the )?(neck|head)",
+      "change": "The bar starts on the upper back below the skull, with a wider grip and the elbows out to the sides. It needs full shoulder external rotation: higher shoulder risk than pressing in front.",
+      "keyframes": [
+        {
+          "t": 0.0,
+          "phase": "Rack",
+          "trunk": 0,
+          "lumbar": -5,
+          "neck": 10,
+          "shoulderFlex": 0,
+          "shoulderAbd": 60,
+          "shoulderRot": 70,
+          "elbowFlex": 100,
+          "forearm": 85,
+          "wristExt": 15,
+          "scapula": {
+            "protraction": 0,
+            "elevation": 0.05,
+            "upRot": 12
+          },
+          "note": "Bar on the upper traps below the skull; grip wider than the shoulders, forearms vertical, elbows out to the sides under the bar.",
+          "refs": [
+            "coratella2022ohp",
+            "mckean2015"
+          ]
+        },
+        {
+          "t": 0.15,
+          "phase": "Press",
+          "trunk": 0,
+          "lumbar": -5,
+          "neck": 15,
+          "shoulderFlex": 0,
+          "shoulderAbd": 80,
+          "shoulderRot": 40,
+          "elbowFlex": 85,
+          "forearm": 85,
+          "wristExt": 15,
+          "scapula": {
+            "protraction": 0,
+            "elevation": 0.15,
+            "upRot": 25
+          },
+          "note": "Head slightly forward: press the bar straight up behind the head; keep the trunk upright.",
+          "refs": [
+            "mckean2015",
+            "coratella2022ohp"
+          ]
+        },
+        {
+          "t": 0.45,
+          "phase": "Lockout",
+          "trunk": 0,
+          "lumbar": -5,
+          "neck": 0,
+          "shoulderFlex": 185,
+          "shoulderAbd": 15,
+          "shoulderRot": 40,
+          "elbowFlex": 0,
+          "forearm": 85,
+          "wristExt": 10,
+          "scapula": {
+            "protraction": 0.1,
+            "elevation": 0.4,
+            "upRot": 48
+          },
+          "note": "Arms straight by the ears, bar over the back of the head, shoulders and midfoot; shoulders shrugged up.",
+          "refs": [
+            "mckean2015",
+            "mcclure2001"
+          ]
+        },
+        {
+          "t": 0.78,
+          "phase": "Lower",
+          "trunk": 0,
+          "lumbar": -5,
+          "neck": 15,
+          "shoulderFlex": 0,
+          "shoulderAbd": 80,
+          "shoulderRot": 40,
+          "elbowFlex": 85,
+          "forearm": 85,
+          "wristExt": 15,
+          "scapula": {
+            "protraction": 0,
+            "elevation": 0.15,
+            "upRot": 25
+          },
+          "note": "Lower slowly straight down behind the head; stop at ear height if the shoulders feel pinched.",
+          "refs": [
+            "mckean2015",
+            "kolber2010"
+          ]
+        },
+        {
+          "t": 1.0,
+          "trunk": 0,
+          "lumbar": -5,
+          "neck": 10,
+          "shoulderFlex": 0,
+          "shoulderAbd": 60,
+          "shoulderRot": 70,
+          "elbowFlex": 100,
+          "forearm": 85,
+          "wristExt": 15,
+          "scapula": {
+            "protraction": 0,
+            "elevation": 0.05,
+            "upRot": 12
+          }
+        }
+      ],
+      "setup": [
+        "Bar on the upper traps, grip wider than the shoulders.",
+        "Only press behind the neck if you can turn the arm fully back without pain.",
+        "Brace, ribs down, glutes tight."
+      ],
+      "steps": [
+        {
+          "phase": "Rack",
+          "text": "Start with the bar on your upper back, elbows out to the sides under the bar."
+        },
+        {
+          "phase": "Press",
+          "text": "Push your head slightly forward and press the bar straight up."
+        },
+        {
+          "phase": "Lockout",
+          "text": "Finish with arms straight, bar over the back of your head and your mid-foot."
+        },
+        {
+          "phase": "Lower",
+          "text": "Lower slowly behind your head; stop at ear height if your shoulders feel pinched."
+        }
+      ],
+      "mistakes": [
+        {
+          "id": "lean-back",
+          "name": "Leaning back",
+          "looks": "The lower back arches and the chest points up as you press.",
+          "fix": "Squeeze glutes, ribs down; use less weight.",
+          "why": "It loads the lower back and moves the bar off the line over the feet.",
+          "pose": {
+            "trunk": -15,
+            "lumbar": -20
+          },
+          "detect": {
+            "metric": "lumbar",
+            "bad": "< -15"
+          },
+          "refs": [
+            "mckean2015"
+          ],
+          "phase": "Press"
+        },
+        {
+          "id": "short-lockout",
+          "name": "Bar finishes in front",
+          "looks": "At the top the bar has drifted in front of the head, arms angled forward.",
+          "fix": "Press straight up and finish with the arms by your ears.",
+          "why": "The load sits forward of the shoulder and the arms never reach full elevation.",
+          "pose": {
+            "shoulderFlex": -25
+          },
+          "detect": {
+            "metric": "armElevation",
+            "bad": "< 150"
+          },
+          "refs": [
+            "mcclure2001"
+          ],
+          "phase": "Lockout"
+        }
+      ]
+    },
+    {
       "id": "arnold",
       "name": "Arnold press",
       "match": "arnold",
-      "change": "Start with palms facing you in front of the shoulders, open the elbows to the sides and turn the palms forward as you press.",
+      "change": "Dumbbells start in front of the shoulders, palms facing you; open the elbows to the sides and turn the palms forward while you press. Standing, seated or kneeling.",
       "keyframes": [
         {
           "t": 0.0,
           "phase": "Start",
-          "trunk": -5,
-          "hipFlex": 90,
-          "kneeFlex": 90,
-          "shoulderFlex": 75,
-          "shoulderAbd": 10,
-          "shoulderRot": 0,
-          "elbowFlex": 135,
+          "trunk": -3,
+          "lumbar": -5,
+          "shoulderFlex": 70,
+          "shoulderAbd": 0,
+          "shoulderRot": -10,
+          "elbowFlex": 140,
           "forearm": -80,
           "wristExt": 5,
           "scapula": {
             "protraction": 0.2,
             "elevation": 0,
-            "upRot": 15
-          }
+            "upRot": 12
+          },
+          "note": "Dumbbells in front of the shoulders at chin height, palms facing you, elbows in front of the body.",
+          "refs": [
+            "barbend-arnold",
+            "saeterbakken2013"
+          ]
         },
         {
           "t": 0.25,
           "phase": "Turn",
-          "trunk": -5,
-          "hipFlex": 90,
-          "kneeFlex": 90,
+          "trunk": -3,
+          "lumbar": -5,
           "shoulderFlex": 45,
           "shoulderAbd": 60,
           "shoulderRot": 50,
@@ -263,32 +456,39 @@
             "protraction": 0,
             "elevation": 0,
             "upRot": 20
-          }
+          },
+          "note": "Open the elbows out to the sides while the palms turn forward; rotate and press at the same time.",
+          "refs": [
+            "barbend-arnold"
+          ]
         },
         {
           "t": 0.5,
           "phase": "Lockout",
-          "trunk": -5,
-          "hipFlex": 90,
-          "kneeFlex": 90,
-          "shoulderFlex": 160,
-          "shoulderAbd": 25,
+          "trunk": -3,
+          "lumbar": -5,
+          "shoulderFlex": 175,
+          "shoulderAbd": 12,
           "shoulderRot": 40,
-          "elbowFlex": 5,
+          "elbowFlex": 0,
           "forearm": 80,
           "wristExt": 10,
           "scapula": {
             "protraction": 0.1,
             "elevation": 0.4,
             "upRot": 48
-          }
+          },
+          "note": "Arms straight overhead by the ears, palms forward, dumbbells over the shoulders; shoulders shrugged up.",
+          "refs": [
+            "barbend-arnold",
+            "mcclure2001"
+          ]
         },
         {
           "t": 0.75,
-          "phase": "Turn",
-          "trunk": -5,
-          "hipFlex": 90,
-          "kneeFlex": 90,
+          "phase": "Lower",
+          "trunk": -3,
+          "lumbar": -5,
           "shoulderFlex": 45,
           "shoulderAbd": 60,
           "shoulderRot": 50,
@@ -299,25 +499,85 @@
             "protraction": 0,
             "elevation": 0,
             "upRot": 20
-          }
+          },
+          "note": "Lower with the elbows out, then bring them in front and turn the palms back to face you.",
+          "refs": [
+            "barbend-arnold"
+          ]
         },
         {
           "t": 1.0,
-          "phase": "Start",
-          "trunk": -5,
-          "hipFlex": 90,
-          "kneeFlex": 90,
-          "shoulderFlex": 75,
-          "shoulderAbd": 10,
-          "shoulderRot": 0,
-          "elbowFlex": 135,
+          "trunk": -3,
+          "lumbar": -5,
+          "shoulderFlex": 70,
+          "shoulderAbd": 0,
+          "shoulderRot": -10,
+          "elbowFlex": 140,
           "forearm": -80,
           "wristExt": 5,
           "scapula": {
             "protraction": 0.2,
             "elevation": 0,
-            "upRot": 15
+            "upRot": 12
           }
+        }
+      ],
+      "steps": [
+        {
+          "phase": "Start",
+          "text": "Hold the dumbbells in front of your shoulders at chin height, palms facing you, elbows in front."
+        },
+        {
+          "phase": "Turn",
+          "text": "Press and at the same time open your elbows to the sides and turn your palms forward."
+        },
+        {
+          "phase": "Lockout",
+          "text": "Finish with arms straight overhead, palms forward."
+        },
+        {
+          "phase": "Lower",
+          "text": "Lower the same way: elbows out, then in front, palms turning back to you."
+        }
+      ],
+      "mistakes": [
+        {
+          "id": "lean-back",
+          "name": "Leaning back",
+          "looks": "The lower back arches and the chest points up as you press.",
+          "fix": "Squeeze glutes, ribs down; use lighter dumbbells.",
+          "why": "It turns the press into an incline press and loads the lower back.",
+          "pose": {
+            "trunk": -15,
+            "lumbar": -20
+          },
+          "detect": {
+            "metric": "lumbar",
+            "bad": "< -15"
+          },
+          "refs": [
+            "mckean2015"
+          ],
+          "phase": "Turn"
+        },
+        {
+          "id": "short-lockout",
+          "name": "Dumbbells stay in front",
+          "looks": "At the top the dumbbells are in front of the head, arms angled forward.",
+          "fix": "Finish with the arms by your ears.",
+          "why": "The load sits forward of the shoulder and the arms never reach full elevation.",
+          "pose": {
+            "shoulderFlex": -25
+          },
+          "detect": {
+            "metric": "armElevation",
+            "bad": "< 150"
+          },
+          "refs": [
+            "mcclure2001",
+            "haff2016"
+          ],
+          "phase": "Lockout"
         }
       ]
     },
@@ -332,60 +592,100 @@
           "phase": "Start",
           "trunk": 10,
           "hipFlex": 0,
-          "hipFlexL": 90,
+          "hipFlexL": 105,
           "kneeFlex": 90,
-          "kneeFlexL": 90,
-          "shoulderFlex": 30,
-          "shoulderAbd": 15,
-          "shoulderRot": 20,
-          "elbowFlex": 125,
-          "forearm": 30,
+          "kneeFlexL": 105,
+          "shoulderFlex": 55,
+          "shoulderAbd": -30,
+          "shoulderRot": -85,
+          "elbowFlex": 108,
+          "forearm": 0,
           "wristExt": 15,
           "scapula": {
             "protraction": 0,
             "elevation": 0,
             "upRot": 10
-          }
+          },
+          "note": "Bar end in front of the upper chest, hand(s) at the midline; tall half-kneeling, glute of the down leg squeezed.",
+          "refs": [
+            "wellman-landmine",
+            "szelog2016"
+          ]
         },
         {
           "t": 0.4,
           "phase": "Press",
-          "trunk": 15,
+          "trunk": 10,
           "hipFlex": 0,
-          "hipFlexL": 90,
+          "hipFlexL": 105,
           "kneeFlex": 90,
-          "kneeFlexL": 90,
-          "shoulderFlex": 125,
-          "shoulderAbd": 15,
-          "shoulderRot": 10,
+          "kneeFlexL": 105,
+          "shoulderFlex": 145,
+          "shoulderAbd": -35,
+          "shoulderRot": -85,
           "elbowFlex": 5,
-          "forearm": 30,
+          "forearm": 0,
           "wristExt": 10,
           "scapula": {
             "protraction": 0.6,
             "elevation": 0.1,
             "upRot": 38
-          }
+          },
+          "note": "Press up and forward along the bar's arc until the arm is straight; reach the shoulder blade forward; trunk stays braced.",
+          "refs": [
+            "wellman-landmine",
+            "szelog2016"
+          ]
         },
         {
           "t": 1.0,
-          "phase": "Start",
           "trunk": 10,
           "hipFlex": 0,
-          "hipFlexL": 90,
+          "hipFlexL": 105,
           "kneeFlex": 90,
-          "kneeFlexL": 90,
-          "shoulderFlex": 30,
-          "shoulderAbd": 15,
-          "shoulderRot": 20,
-          "elbowFlex": 125,
-          "forearm": 30,
+          "kneeFlexL": 105,
+          "shoulderFlex": 55,
+          "shoulderAbd": -30,
+          "shoulderRot": -85,
+          "elbowFlex": 108,
+          "forearm": 0,
           "wristExt": 15,
           "scapula": {
             "protraction": 0,
             "elevation": 0,
             "upRot": 10
           }
+        }
+      ],
+      "steps": [
+        {
+          "phase": "Start",
+          "text": "Kneel tall, hold the end of the bar in front of your chest; brace and squeeze the glute of the down leg."
+        },
+        {
+          "phase": "Press",
+          "text": "Press the bar up and forward until the arm is straight; do not twist or lean back, then lower under control."
+        }
+      ],
+      "mistakes": [
+        {
+          "id": "lean-back",
+          "name": "Leaning back",
+          "looks": "The lower back arches and the chest points up as you press.",
+          "fix": "Squeeze the glute of the down leg, ribs down.",
+          "why": "It turns the press into an incline press and loads the lower back.",
+          "pose": {
+            "trunk": -15,
+            "lumbar": -20
+          },
+          "detect": {
+            "metric": "lumbar",
+            "bad": "< -15"
+          },
+          "refs": [
+            "wellman-landmine"
+          ],
+          "phase": "Press"
         }
       ]
     },
@@ -411,7 +711,11 @@
             "protraction": 0.3,
             "elevation": 0.4,
             "upRot": 45
-          }
+          },
+          "note": "Hips high in an upside-down V, hands about shoulder width or a bit wider, arms straight, head in line with the arms.",
+          "refs": [
+            "nasm-pike"
+          ]
         },
         {
           "t": 0.6,
@@ -429,11 +733,14 @@
             "protraction": 0.1,
             "elevation": 0.2,
             "upRot": 32
-          }
+          },
+          "note": "Bend the elbows out and lower the top of the head toward a point in front of the hands, until it is just off the floor.",
+          "refs": [
+            "nasm-pike"
+          ]
         },
         {
           "t": 1.0,
-          "phase": "Top",
           "trunk": 145,
           "hipFlex": 100,
           "kneeFlex": 0,
@@ -448,6 +755,54 @@
             "elevation": 0.4,
             "upRot": 45
           }
+        }
+      ],
+      "steps": [
+        {
+          "phase": "Top",
+          "text": "Hands on the floor, hips high, arms straight, push the floor away."
+        },
+        {
+          "phase": "Bottom",
+          "text": "Bend the elbows and lower the top of your head toward the floor in front of your hands, then press back up."
+        }
+      ],
+      "mistakes": [
+        {
+          "id": "flare",
+          "name": "Elbows flare straight out",
+          "looks": "At the bottom the elbows point straight out to the sides, upper arms level with the shoulders.",
+          "fix": "Keep the elbows about 45° out from the body as you lower.",
+          "why": "Flared elbows load the front of the shoulder and leave the head behind the hands.",
+          "pose": {
+            "shoulderAbd": 35
+          },
+          "detect": {
+            "metric": "shoulderAbd",
+            "bad": "> 70"
+          },
+          "refs": [
+            "nasm-pike"
+          ],
+          "phase": "Bottom"
+        },
+        {
+          "id": "hips-drop",
+          "name": "Hips drop",
+          "looks": "The hips sink and the body looks like a sloped push-up.",
+          "fix": "Walk the feet in and keep the hips high over the hands.",
+          "why": "The press turns into a chest press and the shoulders do less of the work.",
+          "pose": {
+            "hipFlex": -40
+          },
+          "detect": {
+            "metric": "hipFlex",
+            "bad": "< 60"
+          },
+          "refs": [
+            "nasm-pike"
+          ],
+          "phase": "Bottom"
         }
       ]
     },
@@ -474,7 +829,11 @@
             "protraction": 0.2,
             "elevation": 0.6,
             "upRot": 50
-          }
+          },
+          "note": "Body in one line over the hands, arms straight by the ears, shoulders pushed tall; balance at the wrists.",
+          "refs": [
+            "mcdonald2025"
+          ]
         },
         {
           "t": 0.6,
@@ -493,11 +852,14 @@
             "protraction": 0,
             "elevation": 0.3,
             "upRot": 36
-          }
+          },
+          "note": "Handstand push-up: elbows bend and the head lowers toward the floor; trunk stays straight over the hands.",
+          "refs": [
+            "mcdonald2025"
+          ]
         },
         {
           "t": 1.0,
-          "phase": "Top",
           "trunk": 180,
           "lumbar": 0,
           "hipFlex": 0,
@@ -513,6 +875,54 @@
             "elevation": 0.6,
             "upRot": 50
           }
+        }
+      ],
+      "steps": [
+        {
+          "phase": "Top",
+          "text": "Kick up against a wall: arms straight, body in one line, push tall through the shoulders."
+        },
+        {
+          "phase": "Bottom",
+          "text": "For push-ups, bend the elbows and lower the head toward the floor, then press back to straight arms."
+        }
+      ],
+      "mistakes": [
+        {
+          "id": "banana",
+          "name": "Arched back",
+          "looks": "The lower back arches and the legs hang behind the hands like a banana.",
+          "fix": "Ribs in, glutes tight, push tall through the shoulders.",
+          "why": "An arched line moves the load off the hands and strains the lower back.",
+          "pose": {
+            "lumbar": -25
+          },
+          "detect": {
+            "metric": "lumbar",
+            "bad": "< -15"
+          },
+          "refs": [
+            "mcdonald2025"
+          ],
+          "phase": "Top"
+        },
+        {
+          "id": "short-arms",
+          "name": "Shoulders not open",
+          "looks": "The arms are angled in front of the head; the body is not stacked over the hands.",
+          "fix": "Push the floor away and bring the arms by the ears.",
+          "why": "Closed shoulders move the body off the base of support and make balance much harder.",
+          "pose": {
+            "shoulderFlex": -25
+          },
+          "detect": {
+            "metric": "armElevation",
+            "bad": "< 150"
+          },
+          "refs": [
+            "mcdonald2025"
+          ],
+          "phase": "Top"
         }
       ]
     },
@@ -560,88 +970,110 @@
         "trunk": -3,
         "lumbar": -5,
         "neck": 0,
-        "shoulderFlex": 45,
-        "shoulderAbd": 55,
-        "shoulderRot": 60,
-        "elbowFlex": 115,
-        "forearm": 80,
+        "shoulderFlex": 30,
+        "shoulderAbd": 15,
+        "shoulderRot": 65,
+        "elbowFlex": 148,
+        "forearm": 85,
         "wristExt": 20,
         "scapula": {
           "protraction": 0,
           "elevation": 0,
-          "upRot": 12
-        }
+          "upRot": 8
+        },
+        "note": "Bar on the front delts under the chin; hands just outside the shoulders; forearms near vertical, elbows under the bar.",
+        "refs": [
+          "stronglifts-ohp",
+          "lewis2022press",
+          "nsca-proficiency"
+        ]
       },
       {
-        "t": 0.2,
+        "t": 0.15,
         "phase": "Press",
         "trunk": -6,
         "lumbar": -8,
-        "neck": -10,
-        "shoulderFlex": 95,
-        "shoulderAbd": 50,
-        "shoulderRot": 50,
-        "elbowFlex": 70,
-        "forearm": 80,
+        "neck": -12,
+        "shoulderFlex": 70,
+        "shoulderAbd": 40,
+        "shoulderRot": 70,
+        "elbowFlex": 110,
+        "forearm": 85,
         "wristExt": 15,
         "scapula": {
           "protraction": 0.1,
-          "elevation": 0.1,
-          "upRot": 28
-        }
+          "elevation": 0.15,
+          "upRot": 25
+        },
+        "note": "Chin back: the bar goes straight up close past the chin and nose; elbows under the bar; hips stay over the feet.",
+        "refs": [
+          "flagg-hk",
+          "lewis2022press",
+          "stronglifts-ohp"
+        ]
       },
       {
-        "t": 0.35,
+        "t": 0.45,
         "phase": "Lockout",
-        "trunk": 0,
-        "lumbar": -5,
+        "trunk": 2,
+        "lumbar": -4,
         "neck": 0,
-        "shoulderFlex": 165,
-        "shoulderAbd": 25,
+        "shoulderFlex": 180,
+        "shoulderAbd": 10,
         "shoulderRot": 40,
-        "elbowFlex": 3,
-        "forearm": 80,
+        "elbowFlex": 0,
+        "forearm": 85,
         "wristExt": 10,
         "scapula": {
           "protraction": 0.1,
           "elevation": 0.4,
           "upRot": 48
-        }
+        },
+        "note": "Arms straight by the ears, bar over the shoulders and midfoot; head through, shoulders shrugged up; ribs down, glutes tight.",
+        "refs": [
+          "lewis2022press",
+          "cscca-military",
+          "mcclure2001"
+        ]
       },
       {
-        "t": 0.65,
+        "t": 0.78,
         "phase": "Lower",
         "trunk": -6,
         "lumbar": -8,
-        "neck": -10,
-        "shoulderFlex": 95,
-        "shoulderAbd": 50,
-        "shoulderRot": 50,
-        "elbowFlex": 70,
-        "forearm": 80,
+        "neck": -12,
+        "shoulderFlex": 70,
+        "shoulderAbd": 40,
+        "shoulderRot": 70,
+        "elbowFlex": 110,
+        "forearm": 85,
         "wristExt": 15,
         "scapula": {
           "protraction": 0.1,
-          "elevation": 0.1,
-          "upRot": 28
-        }
+          "elevation": 0.15,
+          "upRot": 25
+        },
+        "note": "Chin back again and lower the bar the same straight line past the face to the shoulders.",
+        "refs": [
+          "flagg-hk",
+          "nsca-proficiency"
+        ]
       },
       {
         "t": 1.0,
-        "phase": "Rack",
         "trunk": -3,
         "lumbar": -5,
         "neck": 0,
-        "shoulderFlex": 45,
-        "shoulderAbd": 55,
-        "shoulderRot": 60,
-        "elbowFlex": 115,
-        "forearm": 80,
+        "shoulderFlex": 30,
+        "shoulderAbd": 15,
+        "shoulderRot": 65,
+        "elbowFlex": 148,
+        "forearm": 85,
         "wristExt": 20,
         "scapula": {
           "protraction": 0,
           "elevation": 0,
-          "upRot": 12
+          "upRot": 8
         }
       }
     ],
@@ -676,7 +1108,31 @@
         "good": "40-55"
       }
     ],
-    "basis": "Scapular upward rotation at full elevation (about 46-50°, posterior tilt about 30°, glenohumeral to scapular ratio 1.7-2:1) from mcclure2001 and ludewig2009, scaled to arm angle at each keyframe. Spine movement of 12-15° from mckean2015. Rack, mid-press and lockout shoulder and elbow angles, shoulder rotation (forearm vertical at the rack gives about 60° external rotation) and the inverted subtypes are estimates from the bar path; no study measured them directly. Handstand balance mostly at the wrists from mcdonald2025."
+    "basis": "Scapular upward rotation at full elevation (about 46-50°, posterior tilt about 30°, glenohumeral to scapular ratio 1.7-2:1) from mcclure2001 and ludewig2009, scaled to arm angle at each keyframe. Spine movement of 12-15° from mckean2015. Rack, mid-press and lockout shoulder and elbow angles, shoulder rotation (forearm vertical at the rack gives about 60° external rotation) and the inverted subtypes are estimates from the bar path; no study measured them directly. Handstand balance mostly at the wrists from mcdonald2025.",
+    "variations": [
+      {
+        "id": "close-grip",
+        "name": "Close grip",
+        "stage": "close grip",
+        "note": "Hands at shoulder width, elbows more in front. The bar still starts on the front delts and finishes over midfoot.",
+        "why": "A narrower grip let lifters press more load with more shoulder and elbow range of motion; some coaches use it for more triceps.",
+        "refs": [
+          "gundersen2025ohp",
+          "stronglifts-ohp"
+        ]
+      },
+      {
+        "id": "wide-grip",
+        "name": "Wide grip",
+        "stage": "wide grip",
+        "note": "Hands well outside the shoulders, elbows more out to the sides; shorter press, bar still over midfoot at lockout.",
+        "why": "A wider grip lowered the elbow moment and the range of motion, which some lifters with sore elbows prefer, at a lower 1RM.",
+        "refs": [
+          "gundersen2025ohp",
+          "coratella2022ohp"
+        ]
+      }
+    ]
   },
   "sources": [
     {
@@ -713,7 +1169,67 @@
       "key": "haff2016",
       "cite": "Haff GG, Triplett NT, eds. Essentials of Strength Training and Conditioning. 4th ed. National Strength and Conditioning Association. Human Kinetics; 2016.",
       "url": "https://us.humankinetics.com/products/essentials-of-strength-training-and-conditioning-4th-edition"
+    },
+    {
+      "key": "lewis2022press",
+      "cite": "Lewis A. Critical technique elements, part 2: the press. Starting Strength, December 21, 2022.",
+      "url": "https://startingstrength.com/article/critical-technique-elements-part-2-the-press"
+    },
+    {
+      "key": "flagg-hk",
+      "cite": "Flagg J. What is the overhead press? Excerpt from Foundational Strength. Human Kinetics.",
+      "url": "https://us.humankinetics.com/blogs/excerpt/what-is-the-overhead-press"
+    },
+    {
+      "key": "stronglifts-ohp",
+      "cite": "Laurent M. How to overhead press with proper form: the definitive guide. StrongLifts. Accessed 2026-11-27.",
+      "url": "https://stronglifts.com/overhead-press/"
+    },
+    {
+      "key": "cscca-military",
+      "cite": "Collegiate Strength and Conditioning Coaches association. Exercise technique: military press (hosted by James Madison University).",
+      "url": "https://educ.jmu.edu/~strength/CSCCA/CSCCa_ex_tech_Military_Press.htm"
+    },
+    {
+      "key": "nsca-proficiency",
+      "cite": "National Strength and Conditioning Association. NSCA lifting proficiencies for various strength movements: seated shoulder press (hosted by Western Illinois University).",
+      "url": "https://wiu.edu/coehs/healthwellness/documents/exercise_science/lift.pdf"
+    },
+    {
+      "key": "coratella2022ohp",
+      "cite": "Coratella G, Tornatore G, Longo S, Esposito F, Cè E. Front vs back and barbell vs machine overhead press: an electromyographic analysis and implications for resistance training. Front Physiol. 2022;13:825880.",
+      "url": "https://doi.org/10.3389/fphys.2022.825880"
+    },
+    {
+      "key": "barbend-arnold",
+      "cite": "Dewar M, Dickson J. How to do the Arnold press for bigger shoulders. BarBend, May 7, 2022 (updated Dec 15, 2023).",
+      "url": "https://barbend.com/arnold-press/"
+    },
+    {
+      "key": "wellman-landmine",
+      "cite": "Wellman A. Half-kneeling landmine one-arm press. Excerpt from Complete Conditioning for Football. Human Kinetics.",
+      "url": "https://us.humankinetics.com/blogs/excerpt/half-kneeling-landmine-one-arm-press"
+    },
+    {
+      "key": "szelog2016",
+      "cite": "Szelog MM. The landmine press: implementation and variation. NSCA Coach. 2016;4(2).",
+      "url": "https://www.nsca.com/education/articles/nsca-coach/the-landmine-pressimplementation-and-variation"
+    },
+    {
+      "key": "nasm-pike",
+      "cite": "National Academy of Sports Medicine. Exercise library: pike push-up. Accessed 2026-11-27.",
+      "url": "https://www.nasm.org/exercise-library/pike-push-up"
+    },
+    {
+      "key": "gundersen2025ohp",
+      "cite": "Gundersen AH, Krosshaug T, Mausehund L, van den Tillaar R, Larsen S. The impact of grip width on kinetics and kinematics in the shoulder press among resistance-trained men. Sports Biomech. 2025. PMID 41335596.",
+      "url": "https://doi.org/10.1080/14763141.2025.2590028"
+    },
+    {
+      "key": "rippetoe2017press",
+      "cite": "Rippetoe M. The standing overhead press. Starting Strength, June 9, 2017.",
+      "url": "https://startingstrength.com/article/the-standing-overhead-press"
     }
   ],
-  "confidence": "medium"
+  "confidence": "high"
 }

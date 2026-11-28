@@ -87,6 +87,12 @@ enum BodyweightStagings {
             guard guide.equipment == nil, guide.subtypeID == nil,
                   words(name).isSubset(of: ["hanging", "leg", "hip", "raise", "knee", "straight"]) else { return nil }
             return BarHangStaging(guide, body, grip: .over, halfGrip: 0.28)
+        case "overhead-press":
+            // A press or handstand with nothing in the hands: no bar is drawn. On the hands for
+            // a handstand, on the feet for the rest. Between benches and seated are staged elsewhere.
+            guard guide.equipment == nil, guide.subtypeID == nil || guide.subtypeID == "handstand",
+                  !has("bench", "chair", "lying", "suspender") else { return nil }
+            return EmptyHandsStaging(body, contacts: guide.subtypeID == "handstand" ? ["hands"] : ["feet"])
         default:
             return nil
         }
@@ -109,5 +115,22 @@ enum BodyweightStagings {
     /// The words of an exercise name: "push-up (on knees)" is push, up, on, knees.
     static func words(_ name: String) -> Set<String> {
         Set(name.split { !$0.isLetter && !$0.isNumber }.map(String.init))
+    }
+}
+
+/// The body alone, on its hands or feet, with nothing to hold or stand on.
+struct EmptyHandsStaging: BodyStaging {
+    let body: Body3D
+    let contacts: [String]
+    let kinds: [PropKind] = []
+    let fixed: [PropPiece] = []
+
+    init(_ body: Body3D, contacts: [String]) {
+        self.body = body
+        self.contacts = contacts
+    }
+
+    func frame(_ pose: JointPose) -> (body: BodyFrame, props: [PropPiece]) {
+        (body.frame(pose, contacts: contacts), [])
     }
 }

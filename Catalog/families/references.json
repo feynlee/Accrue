@@ -1571,5 +1571,53 @@
  "gymshark-facepull": {
   "cite": "Gymshark. How to do face pulls. Accessed 2026-11-27.",
   "url": "https://www.gymshark.com/blog/article/how-to-do-face-pulls"
+ },
+ "stronglifts-ohp": {
+  "cite": "Laurent M. How to overhead press with proper form: the definitive guide. StrongLifts. Accessed 2026-11-27.",
+  "url": "https://stronglifts.com/overhead-press/"
+ },
+ "lewis2022press": {
+  "cite": "Lewis A. Critical technique elements, part 2: the press. Starting Strength, December 21, 2022.",
+  "url": "https://startingstrength.com/article/critical-technique-elements-part-2-the-press"
+ },
+ "rippetoe2017press": {
+  "cite": "Rippetoe M. The standing overhead press. Starting Strength, June 9, 2017.",
+  "url": "https://startingstrength.com/article/the-standing-overhead-press"
+ },
+ "flagg-hk": {
+  "cite": "Flagg J. What is the overhead press? Excerpt from Foundational Strength. Human Kinetics.",
+  "url": "https://us.humankinetics.com/blogs/excerpt/what-is-the-overhead-press"
+ },
+ "nsca-proficiency": {
+  "cite": "National Strength and Conditioning Association. NSCA lifting proficiencies for various strength movements: seated shoulder press (hosted by Western Illinois University).",
+  "url": "https://wiu.edu/coehs/healthwellness/documents/exercise_science/lift.pdf"
+ },
+ "cscca-military": {
+  "cite": "Collegiate Strength and Conditioning Coaches association. Exercise technique: military press (hosted by James Madison University).",
+  "url": "https://educ.jmu.edu/~strength/CSCCA/CSCCa_ex_tech_Military_Press.htm"
+ },
+ "coratella2022ohp": {
+  "cite": "Coratella G, Tornatore G, Longo S, Esposito F, Cè E. Front vs back and barbell vs machine overhead press: an electromyographic analysis and implications for resistance training. Front Physiol. 2022;13:825880.",
+  "url": "https://doi.org/10.3389/fphys.2022.825880"
+ },
+ "gundersen2025ohp": {
+  "cite": "Gundersen AH, Krosshaug T, Mausehund L, van den Tillaar R, Larsen S. The impact of grip width on kinetics and kinematics in the shoulder press among resistance-trained men. Sports Biomech. 2025. PMID 41335596.",
+  "url": "https://doi.org/10.1080/14763141.2025.2590028"
+ },
+ "barbend-arnold": {
+  "cite": "Dewar M, Dickson J. How to do the Arnold press for bigger shoulders. BarBend, May 7, 2022 (updated Dec 15, 2023).",
+  "url": "https://barbend.com/arnold-press/"
+ },
+ "wellman-landmine": {
+  "cite": "Wellman A. Half-kneeling landmine one-arm press. Excerpt from Complete Conditioning for Football. Human Kinetics.",
+  "url": "https://us.humankinetics.com/blogs/excerpt/half-kneeling-landmine-one-arm-press"
+ },
+ "szelog2016": {
+  "cite": "Szelog MM. The landmine press: implementation and variation. NSCA Coach. 2016;4(2).",
+  "url": "https://www.nsca.com/education/articles/nsca-coach/the-landmine-pressimplementation-and-variation"
+ },
+ "nasm-pike": {
+  "cite": "National Academy of Sports Medicine. Exercise library: pike push-up. Accessed 2026-11-27.",
+  "url": "https://www.nasm.org/exercise-library/pike-push-up"
  }
 }

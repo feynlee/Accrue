@@ -583,7 +583,7 @@
  "0086": {
   "family": "overhead-press",
   "name": "barbell seated behind head military press",
-  "subtype": "seated",
+  "subtype": "behind-neck",
   "equipment": "barbell",
   "mods": {
    "position": "seated"
@@ -4816,6 +4816,7 @@
  "0747": {
   "family": "overhead-press",
   "name": "smith behind neck press",
+  "subtype": "behind-neck",
   "equipment": "smith-machine"
  },
  "0748": {
@@ -4989,6 +4990,7 @@
  "0772": {
   "family": "overhead-press",
   "name": "smith standing behind head military press",
+  "subtype": "behind-neck",
   "equipment": "smith-machine",
   "mods": {
    "position": "standing"
@@ -5065,6 +5067,7 @@
  "0788": {
   "family": "overhead-press",
   "name": "standing behind neck press",
+  "subtype": "behind-neck",
   "equipment": "barbell",
   "mods": {
    "position": "standing"
@@ -12496,6 +12499,7 @@
  "1499": {
   "family": "overhead-press",
   "name": "band behind neck shoulder press",
+  "subtype": "behind-neck",
   "equipment": "band"
  },
  "1500": {
@@ -27977,6 +27981,7 @@
  "4686": {
   "family": "overhead-press",
   "name": "band standing behind head military press",
+  "subtype": "behind-neck",
   "equipment": "band",
   "mods": {
    "position": "standing"

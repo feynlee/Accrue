@@ -844,9 +844,9 @@ struct MachineStagingTests {
 
     @Test func smithBarStaysOnItsRails() throws {
         // Squat, front squat, box squat, calf raise, deadlifts, step-up, standing press,
-        // bench presses, rows.
+        // bench presses, rows, and the seated and behind-the-neck presses.
         for id in ["0770", "1595", "0750", "0773", "0752", "1597", "11879", "0774", "0748", "0757", "0753",
-                   "1359", "11762", "3110"] {
+                   "1359", "11762", "3110", "0765", "0747", "0772"] {
             let g = try guide(id)
             let staging = try #require(MachineSmithStaging(g, body), "\(id)")
             #expect(PropPlan(guide: g, body: body).staging is MachineSmithStaging, "\(id)")
@@ -909,7 +909,7 @@ struct MachineStagingTests {
             counts[g.familyID, default: 0] += 1
         }
         #expect(counts == ["shrug": 4, "upright-row": 1, "overhead-press": 2, "biceps-curl": 2])
-        for (id, travel) in [("0767", 0.02), ("5223", 0.02), ("0746", 0.02), ("0775", 0.3), ("0747", 0.25), ("0772", 0.25),
+        for (id, travel) in [("0767", 0.02), ("5223", 0.02), ("0746", 0.02), ("0775", 0.3),
                              ("1683", 0.3), ("4546", 0.3)] {
             let g = try guide(id)
             let plan = PropPlan(guide: g, body: body)
@@ -989,16 +989,16 @@ struct MachineStagingTests {
             guard let g = catalog.howTo(for: ex), g.equipment == "smith-machine", MachineSmithStaging(g, body) != nil else { continue }
             counts[g.familyID, default: 0] += 1
         }
-        #expect(counts == ["bench-press": 13, "squat": 9, "row": 6, "overhead-press": 3, "calf-raise": 4, "deadlift": 3,
+        #expect(counts == ["bench-press": 13, "squat": 9, "row": 6, "overhead-press": 6, "calf-raise": 4, "deadlift": 3,
                            "step-up": 1, "lunge-split-squat": 3, "hip-thrust-bridge": 1])
-        for name in ["smith hip raise", "smith seated shoulder press", "smith one arm row", "smith behind neck press", "smith zercher squat", "smith shrug",
+        for name in ["smith hip raise", "smith one arm row", "smith zercher squat", "smith shrug",
                      "resistance band smith squat", "smith seated single arm neutral grip shoulders press"] {
             let ex = try #require(catalog.exercises.first { $0.name == name }, "\(name)")
             let g = try #require(catalog.howTo(for: ex))
             #expect(MachineSmithStaging(g, body) == nil, "\(name)")
         }
         // Lifts neither Smith staging would show believably.
-        for name in ["smith hip raise", "smith seated shoulder press", "smith bent knee good morning", "smith rear lunge v. 2", "smith sprint lunge",
+        for name in ["smith hip raise", "smith bent knee good morning", "smith rear lunge v. 2", "smith sprint lunge",
                      "smith one leg deadlift", "smith hang clean"] {
             let ex = try #require(catalog.exercises.first { $0.name == name }, "\(name)")
             let g = try #require(catalog.howTo(for: ex))

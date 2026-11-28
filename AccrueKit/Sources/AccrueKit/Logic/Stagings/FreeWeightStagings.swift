@@ -17,7 +17,7 @@ enum FreeWeightStagings {
             if let floor = FreeWeightDeadliftStaging(guide, body) { return floor }
             return FreeWeightHingeStaging(guide, body)
         case "row": return FreeWeightRowStaging(guide, body)
-        case "overhead-press": return FreeWeightPressStaging(guide, body)
+        case "overhead-press": return FreeWeightPressStaging(guide, body) ?? FreeWeightLandmineStaging(guide, body)
         case "kettlebell-swing": return FreeWeightSwingStaging(guide, body)
         default: return nil
         }
