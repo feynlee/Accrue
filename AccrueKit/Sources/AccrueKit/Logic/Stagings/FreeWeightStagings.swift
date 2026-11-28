@@ -20,6 +20,7 @@ enum FreeWeightStagings {
             if let through = CablePullThroughStaging(guide, body) { return through }
             if let standIn = DeadliftStandInStaging(guide, body) { return standIn }
             if let bell = DeadliftBellStaging(guide, body) { return bell }
+            if let hold = DeadliftIsometricStaging(guide, body) { return hold }
             return FreeWeightHingeStaging(guide, body)
         case "row": return FreeWeightRowStaging(guide, body)
         case "overhead-press": return FreeWeightPressStaging(guide, body)

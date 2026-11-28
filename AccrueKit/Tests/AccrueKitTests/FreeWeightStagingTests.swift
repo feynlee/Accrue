@@ -412,6 +412,50 @@ struct FreeWeightStagingTests {
         }
     }
 
+    @Test func isometricMidThighPullHoldsAFixedBarAtMidThigh() throws {
+        let plan = try staged("9607")
+        #expect(plan.staging is DeadliftIsometricStaging)
+        let frames = loop(plan, steps: 12)
+        try planted(frames)
+        let bar = try #require(frames.first?.props.first { $0.shape == .cylinder && $0.size[2] > 1.2 })
+        for f in frames {
+            let now = try #require(f.props.first { $0.shape == .cylinder && $0.size[2] > 1.2 })
+            #expect((V(now.center) - V(bar.center)).length < 1e-6, "the bar does not move at \(f.t)")
+            let hip = try at(f.body, "femur.l"), knee = try at(f.body, "shin.l"), ankle = try at(f.body, "foot.l")
+            // Mid-thigh: between the knee and the hip; knees about 140 deg (miller2021imtp: 125-145).
+            #expect(now.center[2] > knee.z + 0.1 && now.center[2] < hip.z, "bar at mid-thigh")
+            let a = (hip - knee).unit, b = (ankle - knee).unit
+            let angle = acos(a.dot(b)) * 180 / .pi
+            #expect(angle > 125 && angle < 150, "knee angle \(angle)")
+            for s in ["r", "l"] {
+                let hand = try at(f.body, "f3a.\(s)")
+                #expect(abs(hand.y - now.center[1]) < 0.06 && abs(hand.z - now.center[2]) < 0.06, "\(s) hand on the bar")
+            }
+        }
+        // Pins under the bar.
+        #expect(plan.fixed.contains { $0.shape == .cylinder && $0.center[2] < bar.center[2] && $0.center[2] > bar.center[2] - 0.08 })
+    }
+
+    @Test func weightsAtTheSidesHangBesideTheLegs() throws {
+        for (id, kind, count) in [("4914", PropKind.dumbbell, 2), ("4133", .kettlebell, 1)] {
+            let plan = try staged(id)
+            #expect(plan.staging is FreeWeightTrapBarStaging, "\(id)")
+            #expect(plan.kinds == [kind], "\(id)")
+            let frames = loop(plan)
+            try planted(frames)
+            for f in frames {
+                let knee = abs(try at(f.body, "shin.r").x)
+                // Handles along the feet, outside the legs; never below the floor.
+                let handles = f.props.filter { $0.shape == .cylinder && abs((Body3D.M($0.rotation) * V(0, 0, 1)).y) > 0.9 }
+                #expect(Set(handles.map { $0.center[0] > 0 }).count == count, "\(id) sides at \(f.t)")
+                for p in f.props {
+                    #expect(abs(p.center[0]) > knee + 0.05, "\(id) beside the legs at \(f.t)")
+                    #expect(p.center[2] - (p.shape == .sphere ? p.size[0] / 2 : 0) > -0.005, "\(id) above the floor at \(f.t)")
+                }
+            }
+        }
+    }
+
     @Test func kneelingPullThroughStaysOnTheKnees() throws {
         let plan = try staged("3352")
         #expect(plan.staging is CablePullThroughStaging)

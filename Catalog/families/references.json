@@ -1619,5 +1619,25 @@
  "robertson-kickstand-rdl": {
   "cite": "Robertson M. How to kickstand RDL. Robertson Training Systems. Accessed 2026-11-28.",
   "url": "https://robertsontrainingsystems.com/?p=4889"
+ },
+ "miller2021imtp": {
+  "cite": "Miller BA, Arroyo E, Tagesen EC, Jajtner AR. Relationships between hex bar deadlift one-repetition maximum and maximal isometric pulls. Int J Exerc Sci. 2021;15(4):45-57.",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9987429/"
+ },
+ "montano2021": {
+  "cite": "Montano J, Torossian E, Martinez VGF, et al. Different barbell height positions affect maximal isometric deadlift force and subsequent squat jump performance in recreationally-trained men. Int J Exerc Sci. 2021;14(4):1247-1255.",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8758167/"
+ },
+ "masterclass-db-deadlift": {
+  "cite": "MasterClass. Dumbbell deadlift guide: how to master the dumbbell deadlift. Accessed 2026-11-28.",
+  "url": "https://www.masterclass.com/articles/dumbbell-deadlift-guide"
+ },
+ "masterclass-suitcase": {
+  "cite": "MasterClass. Suitcase deadlift guide. Accessed 2026-11-28.",
+  "url": "https://www.masterclass.com/articles/suitcase-deadlift-guide"
+ },
+ "garagegym-suitcase": {
+  "cite": "Garage Gym Reviews. Suitcase deadlift: how to do it, muscles worked and benefits. Accessed 2026-11-28.",
+  "url": "https://www.garagegymreviews.com/suitcase-deadlift"
  }
 }

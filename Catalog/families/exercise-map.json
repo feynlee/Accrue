@@ -25009,6 +25009,7 @@
  "4133": {
   "family": "deadlift",
   "name": "kettlebell suitcase deadlift",
+  "subtype": "beside",
   "equipment": "kettlebell"
  },
  "4134": {
@@ -29390,6 +29391,7 @@
  "4914": {
   "family": "deadlift",
   "name": "dumbbell deadlift (neutral grip)",
+  "subtype": "beside",
   "equipment": "dumbbell",
   "mods": {
    "grip": "neutral"
@@ -37696,6 +37698,7 @@
  "9607": {
   "family": "deadlift",
   "name": "isometric mid thighs pull",
+  "subtype": "isometric-pull",
   "equipment": "barbell",
   "mods": {
    "tempo": "isometric"

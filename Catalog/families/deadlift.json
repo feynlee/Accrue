@@ -445,6 +445,103 @@
       ]
     },
     {
+      "id": "isometric-pull",
+      "name": "Isometric mid-thigh pull",
+      "match": "isometric|mid thighs? pull",
+      "change": "A hold, not a lift: the bar is fixed in a rack at mid-thigh and the lifter pulls on it as hard as possible for a few seconds.",
+      "keyframes": [
+        {
+          "t": 0.0,
+          "phase": "Pull",
+          "trunk": 10,
+          "lumbar": -3,
+          "neck": -5,
+          "hipFlex": 35,
+          "kneeFlex": 40,
+          "ankleDorsi": 15,
+          "shoulderFlex": 15,
+          "elbowFlex": 0,
+          "scapula": {
+            "protraction": 0.1,
+            "elevation": -0.5
+          },
+          "note": "Bar fixed at mid-thigh against the thighs; knees about 40 deg bent; trunk leaning a little; arms long; push the floor away.",
+          "refs": [
+            "miller2021imtp",
+            "montano2021"
+          ]
+        },
+        {
+          "t": 1.0,
+          "trunk": 10,
+          "lumbar": -3,
+          "neck": -5,
+          "hipFlex": 35,
+          "kneeFlex": 40,
+          "ankleDorsi": 15,
+          "shoulderFlex": 15,
+          "elbowFlex": 0,
+          "scapula": {
+            "protraction": 0.1,
+            "elevation": -0.5
+          }
+        }
+      ],
+      "setup": [
+        "Set the bar in a rack (or fixed rig) at mid-thigh: halfway between your kneecap and the top of your hip bone.",
+        "Stand with the feet hip width apart under the bar, the bar against your thighs. Grip it just outside the legs; straps are common.",
+        "Bend the knees about 35-55 deg and the hips about 30-40 deg, trunk near upright, arms long, as in the second pull of a clean."
+      ],
+      "steps": [
+        {
+          "phase": "Pull",
+          "text": "Take the slack out, then push your feet into the floor as hard and fast as you can for about 5 seconds. The bar does not move. Keep the back flat; do not lean back or bend the arms."
+        }
+      ],
+      "mistakes": [
+        {
+          "id": "round",
+          "name": "Rounded back",
+          "looks": "The lower back curves as you pull against the fixed bar.",
+          "fix": "Brace before you pull; chest up, back flat, and push through the legs.",
+          "why": "A flexed spine under a maximal pull is a weaker and riskier position.",
+          "pose": {
+            "lumbar": 22,
+            "trunk": 6
+          },
+          "detect": {
+            "metric": "lumbar",
+            "bad": "> 12"
+          },
+          "refs": [
+            "miller2021imtp",
+            "mcgill2009b"
+          ],
+          "phase": "Pull"
+        },
+        {
+          "id": "squat",
+          "name": "Knees too bent",
+          "looks": "The hips sit low and the knees bend far past the mid-thigh position.",
+          "fix": "Set the bar at mid-thigh and keep the knees at about 35-55 deg and the hips at 30-40 deg.",
+          "why": "Outside those angles the force you produce is not comparable from test to test.",
+          "pose": {
+            "kneeFlex": 25,
+            "hipFlex": 20,
+            "trunk": -5
+          },
+          "detect": {
+            "metric": "kneeFlex",
+            "bad": "> 55"
+          },
+          "refs": [
+            "miller2021imtp"
+          ],
+          "phase": "Pull"
+        }
+      ]
+    },
+    {
       "id": "sumo",
       "name": "Sumo deadlift",
       "match": "^(?!.*romanian).*(sumo|frog stance|jefferson)",
@@ -1229,6 +1326,187 @@
             "protraction": -0.2,
             "elevation": -0.3
           }
+        }
+      ]
+    },
+    {
+      "id": "beside",
+      "name": "Deadlift with weights at the sides",
+      "match": "suitcase|deadlift \\(neutral grip\\)",
+      "change": "The weight is held beside the legs, palms in, like a trap bar's handles: a dumbbell in each hand, or one kettlebell in one hand (suitcase).",
+      "keyframes": [
+        {
+          "t": 0.0,
+          "phase": "Setup",
+          "trunk": 60,
+          "lumbar": -3,
+          "hipFlex": 130,
+          "kneeFlex": 83,
+          "ankleDorsi": 0,
+          "shoulderFlex": 55,
+          "elbowFlex": 0,
+          "scapula": {
+            "protraction": -0.2,
+            "elevation": -0.3
+          },
+          "note": "Weights beside the feet, handles in line with the middle of the feet; shoulders over them; back flat; arms long at your sides.",
+          "refs": [
+            "masterclass-db-deadlift",
+            "masterclass-suitcase",
+            "garagegym-suitcase"
+          ]
+        },
+        {
+          "t": 0.2,
+          "phase": "Pull",
+          "trunk": 40,
+          "lumbar": -3,
+          "hipFlex": 95,
+          "kneeFlex": 65,
+          "ankleDorsi": 10,
+          "shoulderFlex": 35,
+          "elbowFlex": 0,
+          "scapula": {
+            "protraction": -0.2,
+            "elevation": -0.3
+          },
+          "note": "Weights just above the knees, beside the legs; legs drive, chest rises with the hips; shoulders level, no twist.",
+          "refs": [
+            "masterclass-db-deadlift",
+            "swinton2011"
+          ]
+        },
+        {
+          "t": 0.4,
+          "phase": "Lockout",
+          "trunk": 0,
+          "lumbar": 0,
+          "hipFlex": 0,
+          "kneeFlex": 0,
+          "ankleDorsi": 0,
+          "shoulderFlex": 0,
+          "elbowFlex": 0,
+          "scapula": {
+            "protraction": -0.4,
+            "elevation": -0.3
+          },
+          "note": "Standing tall, hips and knees straight, arms long at your sides, shoulders level. No lean back or to the side.",
+          "refs": [
+            "masterclass-db-deadlift",
+            "swinton2011"
+          ]
+        },
+        {
+          "t": 0.55,
+          "trunk": 0,
+          "lumbar": 0,
+          "hipFlex": 0,
+          "kneeFlex": 0,
+          "ankleDorsi": 0,
+          "shoulderFlex": 0,
+          "elbowFlex": 0,
+          "scapula": {
+            "protraction": -0.4,
+            "elevation": -0.3
+          }
+        },
+        {
+          "t": 0.8,
+          "phase": "Lower",
+          "trunk": 40,
+          "lumbar": -3,
+          "hipFlex": 95,
+          "kneeFlex": 65,
+          "ankleDorsi": 10,
+          "shoulderFlex": 35,
+          "elbowFlex": 0,
+          "scapula": {
+            "protraction": -0.2,
+            "elevation": -0.3
+          },
+          "note": "On the way down, the same position: hips back and knees bend together; the weights stay beside the legs.",
+          "refs": [
+            "masterclass-db-deadlift",
+            "swinton2011"
+          ]
+        },
+        {
+          "t": 1.0,
+          "trunk": 60,
+          "lumbar": -3,
+          "hipFlex": 130,
+          "kneeFlex": 83,
+          "ankleDorsi": 0,
+          "shoulderFlex": 55,
+          "elbowFlex": 0,
+          "scapula": {
+            "protraction": -0.2,
+            "elevation": -0.3
+          }
+        }
+      ],
+      "setup": [
+        "Stand with the feet hip to shoulder width apart. Put the weight on the floor beside your foot, the handle in line with the middle of the foot: one dumbbell beside each foot, or one kettlebell beside one foot for a suitcase deadlift.",
+        "Hinge and bend the knees to take the handle with the palm facing in. In a suitcase deadlift the other hand makes a fist at your side.",
+        "Back flat, shoulders down and level, arms long."
+      ],
+      "steps": [
+        {
+          "phase": "Setup",
+          "text": "Shoulders over the handles, back flat, arms long at your sides. Brace."
+        },
+        {
+          "phase": "Pull",
+          "text": "Push the floor away; hips and chest rise together, the weight close beside your legs. Do not twist or lean toward the weight."
+        },
+        {
+          "phase": "Lockout",
+          "text": "Stand tall with hips and knees straight, shoulders level."
+        },
+        {
+          "phase": "Lower",
+          "text": "Hips back and knees bend together to set the weight down beside your foot, or to mid-shin with dumbbells."
+        }
+      ],
+      "mistakes": [
+        {
+          "id": "lean",
+          "name": "Leaning toward the weight",
+          "looks": "In a suitcase deadlift the trunk bends to the side of the weight and the shoulders tilt.",
+          "fix": "Keep the shoulders level and brace the side away from the weight, as if carrying a suitcase.",
+          "why": "The one-sided load is meant to train the trunk not to bend; letting it bend loses that and strains the low back.",
+          "pose": {
+            "trunkSide": 15
+          },
+          "detect": {
+            "metric": "trunkSide",
+            "bad": "> 6"
+          },
+          "refs": [
+            "masterclass-suitcase",
+            "garagegym-suitcase"
+          ],
+          "phase": "Lockout"
+        },
+        {
+          "id": "round",
+          "name": "Rounded back",
+          "looks": "The lower back curves like a cat as the bar leaves the floor.",
+          "fix": "Lower the weight, chest up, brace harder, start with the bar closer.",
+          "why": "A flexed spine under a heavy load is a weaker and riskier posture.",
+          "pose": {
+            "lumbar": 25,
+            "trunk": 8
+          },
+          "detect": {
+            "metric": "lumbar",
+            "bad": "> 15"
+          },
+          "refs": [
+            "cholewicki1991",
+            "mcgill2009b"
+          ],
+          "phase": "Setup"
         }
       ]
     },
