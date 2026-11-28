@@ -1,9 +1,9 @@
 {
  "_about": "Exercises whose 3D demo is not verified yet. The app shows no demo for them. Remove an id when its demo passes the independent review (Body/anatomy/KEY-POSES.md).",
- "3124": "bench-press: band anchor behind the body (shared fix)",
- "3780": "bench-press: band anchor behind the body (shared fix)",
- "4079": "bench-press: band anchor behind the body (shared fix)",
- "5608": "bench-press: band anchor behind the body (shared fix)",
+ "3124": "bench-press: band now tied to posts behind (bench staging), awaiting review",
+ "3780": "bench-press: band now tied to posts behind (bench staging), awaiting review",
+ "4079": "bench-press: band now tied to posts behind (bench staging), awaiting review",
+ "5608": "bench-press: band now tied to posts behind (bench staging), awaiting review",
  "7620": "bench-press: bands or chains on the bar (shared fix)",
  "9932": "bench-press: bands or chains on the bar (shared fix)",
  "1497": "bench-press: bands or chains on the bar (shared fix)",
@@ -15,5 +15,10 @@
  "1157": "deadlift: suspension hip hinge, no clear source (Li)",
  "2729": "deadlift: strongman implement not named (Li)",
  "11093": "deadlift: '2 3 deadlift', no source (Li)",
- "11058": "deadlift: hip support not described (Li)"
+ "11058": "deadlift: hip support not described (Li)",
+ "10560": "bench-press: 'bench press catch' has no source; shown as a plain press (Li)",
+ "5284": "bench-press: 'sprinter thrust chest press' has no form source; most likely reading staged (Li)",
+ "2919": "bench-press: smith hex press shows a plain Smith press, the hex grip is not drawn",
+ "0989": "bench-press: band one-arm twisting press, the trunk twist is not shown",
+ "11285": "bench-press: band anchor parts 5-6 cm under the floor"
 }

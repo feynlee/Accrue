@@ -135,8 +135,8 @@
       "why": "Losing retraction raises shear on the shoulder joint and rotator cuff demand.",
       "pose": {
         "scapula": {
-          "protraction": 1.0,
-          "elevation": 1.0
+          "protraction": 2.0,
+          "elevation": 1.2
         }
       },
       "detect": {
@@ -677,8 +677,8 @@
           "why": "Losing retraction raises shear on the shoulder joint and rotator cuff demand.",
           "pose": {
             "scapula": {
-              "protraction": 1.0,
-              "elevation": 1.0
+              "protraction": 2.0,
+              "elevation": 1.2
             }
           },
           "detect": {
@@ -893,8 +893,8 @@
           "why": "Losing retraction raises shear on the shoulder joint and rotator cuff demand.",
           "pose": {
             "scapula": {
-              "protraction": 1.0,
-              "elevation": 1.0
+              "protraction": 2.0,
+              "elevation": 1.2
             }
           },
           "detect": {
@@ -2423,8 +2423,8 @@
           "why": "Losing retraction raises shear on the shoulder joint and rotator cuff demand.",
           "pose": {
             "scapula": {
-              "protraction": 1.0,
-              "elevation": 1.0
+              "protraction": 2.0,
+              "elevation": 1.2
             }
           },
           "detect": {
@@ -3398,8 +3398,8 @@
           "why": "Losing retraction raises shear on the shoulder joint and rotator cuff demand.",
           "pose": {
             "scapula": {
-              "protraction": 1.0,
-              "elevation": 1.0
+              "protraction": 2.0,
+              "elevation": 1.2
             }
           },
           "detect": {
@@ -3822,8 +3822,8 @@
           "why": "Losing retraction raises shear on the shoulder joint and rotator cuff demand.",
           "pose": {
             "scapula": {
-              "protraction": 1.0,
-              "elevation": 1.0
+              "protraction": 2.0,
+              "elevation": 1.2
             }
           },
           "detect": {
