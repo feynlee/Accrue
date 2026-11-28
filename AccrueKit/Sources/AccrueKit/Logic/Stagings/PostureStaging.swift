@@ -30,6 +30,10 @@ struct PostureStaging: BodyStaging {
     static let seatedRound = 28.0
     /// How far out the arms are held so dumbbells pass outside the thighs of someone sitting.
     static let clearAbd = 15.0
+    /// Arms raised forward past this are clear of the thighs.
+    static let clearFlex = 100.0
+    /// How far back the seat of an overhead press leans, in degrees.
+    static let pressBack = 2.0
     static let ballRadius = 0.3, ballSink = 0.03
     static let padWidth = 0.28, padThick = 0.07
     /// The hip joints' height on an incline bench lain on face down, and the top of the tall
@@ -100,7 +104,9 @@ struct PostureStaging: BodyStaging {
             let out = apart + 0.04
             ankles = ["r": V(-out, -thigh + 0.01, body.ankleHeight), "l": V(out, -thigh + 0.01, body.ankleHeight)]
             let top = hip.z - MachineFit.seat
-            if back, let upright = MachineChair(body, lean: 8) {
+            // A seat for pressing overhead stands upright (the NSCA's vertical bench); others
+            // lean back a little.
+            if back, let upright = MachineChair(body, lean: guide.familyID == "overhead-press" ? Self.pressBack : 8) {
                 chair = upright
                 pieces = upright.pieces(top: 0.6)
                 // The chair's own post stands on a foot, and its back on a leg.
@@ -248,7 +254,7 @@ struct PostureStaging: BodyStaging {
 
     /// The posed body on its support with the legs planted, and where its pelvis is.
     func settle(_ pose: JointPose) -> (g: [String: M], h: [String: V], root: V) {
-        var pose = pose
+        var pose = plan.hands?.each == true ? Handhold.gripped(pose, plan.guide) : pose
         // One arm at a time: the other arm hangs, and is then put where it rests.
         if let side = plan.hands?.stance.oneArm {
             pose = PlainStance.freed(pose, working: side, tilt: PlainStance.tilt(body.rotations(pose)), sway: false)
@@ -272,10 +278,14 @@ struct PostureStaging: BodyStaging {
             }
         case .seat, .ball:
             if clears, plan.hands?.each == true {
-                for key in ["shoulderAbd", "shoulderAbdL"] {
-                    if let abd = pose.angles[key], abd < Self.clearAbd { pose.angles[key] = Self.clearAbd }
+                // Arms that hang or curl are held out to pass the thighs; arms raised overhead
+                // are clear of them and keep the keyframes' line.
+                for side in ["", "L"] {
+                    let flex = pose.angles["shoulderFlex" + side] ?? pose.angles["shoulderFlex"] ?? 0
+                    let key = "shoulderAbd" + side
+                    let abd = pose.angles[key] ?? pose.angles["shoulderAbd"] ?? 0
+                    if flex < Self.clearFlex, abd < Self.clearAbd { pose.angles[key] = Self.clearAbd }
                 }
-                if pose.angles["shoulderAbd"] == nil { pose.angles["shoulderAbd"] = Self.clearAbd }
             }
             if let chair {
                 let sat = chair.sit(pose)

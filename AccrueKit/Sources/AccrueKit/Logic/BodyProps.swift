@@ -99,6 +99,13 @@ public struct PropPlan: Sendable {
         var builder = Builder(kinds: free == nil ? kinds : kinds.filter { $0 != .bench }, guide: guide, samples: lifted)
         builder.oneArm = hands.stance.oneArm
         builder.legsDown = !hands.stance.ankles.isEmpty
+        builder.dome = hands.stance.dome
+        if let post = hands.stance.post {
+            // A post to hold on to, from the floor to above the hands.
+            let top = max(1.4, builder.highest("hand.r") + 0.3)
+            builder.add(Self.box(V(post.x, post.y, 0.015), (0.3, 0.3, 0.03), .metal))
+            builder.add(Self.rod(post, V(post.x, post.y, top), 0.025, .metal))
+        }
         builder.buildFixed()
         if let free { builder.support(under: free) }
         fixed = builder.pieces
@@ -137,7 +144,9 @@ public struct PropPlan: Sendable {
         if let fault { pose = Figure.applying(fault, to: pose) }
         let (f, held) = hands.frame(pose, at: t)
         let held3D = moving(f, held)
-        return (f, fixed + held3D + (accommodation?.pieces(held3D) ?? []))
+        // A landmine's band is drawn with the landmine.
+        let extra = kinds.contains(.landmine) ? [] : (accommodation?.pieces(held3D) ?? [])
+        return (f, fixed + held3D + extra)
     }
 
     /// Hips at chair height over thighs that stay level, with the trunk up, all loop long.
@@ -269,6 +278,20 @@ public struct PropPlan: Sendable {
         // A machine replaces a bench, and a cable tower that is a pulldown is not drawn twice.
         if out.contains(.machine) || out.contains(.smith) && g.familyID != "bench-press" { out.removeAll { $0 == .bench } }
         return out
+    }
+
+    /// A landmine bar: an Olympic bar (2.2 m) held a little in from the end of its sleeve, with
+    /// one plate on the sleeve this far from the hands toward the pivot.
+    static let landmineLength = 2.0, landmineToPlate = 0.38
+
+    /// The landmine bar from its pivot to the hands at `hands`: the shaft, then the sleeve that
+    /// the hands hold, running 12 cm past them, and the plate on the sleeve.
+    static func landmine(pivot: V, hands: V) -> [PropPiece] {
+        let axis = (hands - pivot).unit
+        let collar = hands - axis * (landmineToPlate + 0.12), tip = hands + axis * 0.12
+        return [rod(pivot + V(0, 0, 0.08), collar, 0.014, .metal),
+                rod(collar, tip, 0.025, .metal),
+                disc(hands - axis * landmineToPlate, axis: axis, radius: 0.17, thickness: 0.05, .plate)]
     }
 
     /// Lying and seated presses, flies, pullovers and the like use a bench unless they say otherwise.
@@ -453,7 +476,12 @@ extension PropPlan {
 
         for kind in kinds {
             switch kind {
-            case .barbell: barbell(length: 2.0, plateRadius: 0.225)
+            case .barbell:
+                if hands?.seat == .safety, let neck = f.heads["neck"] {
+                    out += Handhold.safetyBar(neck: V(neck), thorax: M(f.rotations["thorax"] ?? .identity))
+                } else {
+                    barbell(length: 2.0, plateRadius: 0.225)
+                }
             case .ezBar: barbell(length: 1.3, plateRadius: 0.15)
             case .dowel: out.append(Self.rod(mid - barAxis * 0.7, mid + barAxis * 0.7, 0.012, .wood))
             case .trapBar:
@@ -595,9 +623,31 @@ extension PropPlan {
                     out.append(Self.disc(mid + levelAxis * (side * 0.6), axis: levelAxis, radius: 0.2, thickness: 0.06, .plate))
                 }
             case .landmine:
+                // A rigid bar from the pivot on the floor to the hands, which hold the end of its
+                // sleeve; the plate sits on the sleeve on the pivot's side of the hands.
                 if let pivot = cableTop.first {
-                    out.append(Self.rod(pivot, mid + (mid - pivot).unit * 0.3, 0.025, .metal))
-                    out.append(Self.disc(mid + (mid - pivot).unit * 0.25, axis: mid - pivot, radius: 0.2, thickness: 0.06, .plate))
+                    out += Self.landmine(pivot: pivot, hands: mid)
+                    if accommodation == .bands, cableTop.count > 1 {
+                        // A band looped over the collar, by the plate, and stood on under the
+                        // middle of the working side's foot (the right foot when both hands press),
+                        // or of the other foot when that one kneels with its heel up.
+                        let working = r == nil ? "l" : "r", other = working == "r" ? "l" : "r"
+                        let axis = (mid - pivot).unit, on = mid - axis * (Self.landmineToPlate + 0.1)
+                        func sole(_ s: String) -> V? {
+                            guard let ankle = f.heads["foot.\(s)"], let toes = f.heads["toes.\(s)"] else { return nil }
+                            let a = V(ankle), t = V(toes)
+                            return V((a.x + t.x) / 2, (a.y + t.y) / 2, (a.z + t.z) / 2)
+                        }
+                        var under = cableTop[1]
+                        if let mine = sole(working) {
+                            let theirs = sole(other)
+                            let foot = theirs.map { $0.z + 0.03 < mine.z ? $0 : mine } ?? mine
+                            under = V(foot.x, foot.y, max(0, foot.z - 0.06))
+                        }
+                        for dx in [-0.012, 0.012] {
+                            out.append(Self.rod(on + V(dx, 0, 0), under + V(dx, 0, 0), 0.006, .accent))
+                        }
+                    }
                 }
             case .battleRope:
                 for (i, g) in grips.enumerated() where i < cableTop.count {
@@ -672,6 +722,8 @@ struct Builder {
     var oneArm: String?
     /// The feet of a body lying on the bench are down on the floor.
     var legsDown = false
+    /// The middle of a BOSU the feet stand on.
+    var dome: V?
 
     init(kinds: [PropKind], guide: HowToGuide, samples: [BodyFrame]) {
         self.kinds = kinds
@@ -725,15 +777,35 @@ struct Builder {
             case .step: step()
             case .stabilityBall: stabilityBall()
             case .bosu:
-                let feet = (mean("foot.r") + mean("foot.l")) * 0.5
-                add(Plan.ball(V(feet.x, feet.y, 0), 0.32, .accent, squash: 0.4))
+                if let dome {
+                    // Stood on: the dome on its platform under the feet.
+                    let a = PlainStance.domeBase
+                    add(Plan.ball(V(dome.x, dome.y, 0), a, .accent, squash: PlainStance.domeHeight / a))
+                    add(Plan.disc(V(dome.x, dome.y, 0.015), axis: V(0, 0, 1), radius: a + 0.01, thickness: 0.03, .dark))
+                } else {
+                    let feet = (mean("foot.r") + mean("foot.l")) * 0.5
+                    add(Plan.ball(V(feet.x, feet.y, 0), 0.32, .accent, squash: 0.4))
+                }
             case .mat: mat()
             case .foamRoller: foamRoller()
             case .pullUpBar: pullUpBar()
             case .dipBars: dipBars()
             case .parallettes: parallettes()
             case .rings, .suspension: overheadStraps(kind)
-            case .landmine: cableTop = [V(hands.x, hands.y, 0) + forward * 1.5]
+            case .landmine:
+                // The pivot on the floor in front, a bar's length from the hands; for a banded
+                // press the band's foot end, where the plate starts (moved under the foot as drawn).
+                let h = hands, along = PropPlan.landmineLength
+                let pivot = V(h.x, h.y, 0) + forward * max(0.8, along * along - h.z * h.z).squareRoot()
+                cableTop = [pivot]
+                add(Plan.box(pivot + V(0, 0, 0.03), (0.22, 0.22, 0.06), .dark))
+                add(Plan.rod(pivot + V(0, 0, 0.03), pivot + V(0, 0, 0.1), 0.035, .metal))
+                if BarAccommodation(guide) == .bands {
+                    let first = (oneArm.map { [$0] } ?? ["r", "l"]).compactMap { PropPlan.grip(samples[0], $0)?.point }
+                    let start = first.isEmpty ? h : first.reduce(V(0, 0, 0), +) * (1 / Double(first.count))
+                    let peg = V(start.x, start.y, 0) + (pivot - V(start.x, start.y, 0)).unit * PropPlan.landmineToPlate
+                    cableTop.append(peg)
+                }
             case .treadmill: treadmill()
             case .bike: bike()
             case .rower: rower()
@@ -888,6 +960,19 @@ struct Builder {
         add(Plan.rod(base, base + V(0, 0, max(z + 0.15, 1.0)), 0.03, .metal))
         add(Plan.box(V(base.x, base.y, 0.015), (0.4, 0.4, 0.03), x: side, .metal))
         let tie = V(base.x, base.y, z) - away * 0.04
+        if push && !lateral && !high && !low {
+            // A press: the band runs from each hand back past the outside of that shoulder to a
+            // bar across the post behind, at chest height, so it stays clear of the body.
+            let shoulders = (mean("humerus.l") - mean("humerus.r")).length / 2
+            let half = max(0.3, shoulders + 0.14)
+            add(Plan.rod(tie - side * half, tie + side * half, 0.02, .metal))
+            for (s, m) in [("r", -1.0), ("l", 1.0)] {
+                let end = tie + side * (m * half)
+                add(Plan.ball(end, 0.03, .dark))
+                bandTo[s] = end
+            }
+            return
+        }
         add(Plan.ball(tie, 0.035, .dark))
         for s in sides { bandTo[s] = tie }
     }
@@ -1277,6 +1362,11 @@ public struct BodyFraming: Sendable {
     /// The first of the family's views: "side", "front", "angle" or "back".
     public var view: String
 
+    /// Equipment whose top is under this height (over the floor) lies on the floor; how far past
+    /// the body it may stretch the view along the forward line (a sled on 3 m straps), when it
+    /// runs out further than `floorOut`.
+    static let floorHeight = 0.6, floorReach = 3.4, floorOut = 1.0
+
     /// `margin` is how far past the body the equipment may stretch the view; `tight` measures
     /// each piece as it lies rather than by its longest side.
     init(guide: HowToGuide, samples: [BodyFrame], pieces: [PropPiece], forward f: Body3D.V, margin: Double = 0.35,
@@ -1301,11 +1391,46 @@ public struct BodyFraming: Sendable {
                 hi[i] = max(hi[i], piece.center[i] + half)
             }
         }
-        for i in 0..<3 { lo[i] = max(lo[i], bodyLo[i] - margin); hi[i] = min(hi[i], bodyHi[i] + margin) }
+        // Equipment low on the floor in front of or behind the body (a sled on its straps, a
+        // rower's rail) is framed whole along the body's forward line, up to a sled's strap
+        // length; across the body (a bar's sleeves) and upward (a tower) the margin holds.
+        // (A machine's or a tower's foot is not: the machine stands on it, and keeps its margin.)
+        var floorLo = bodyLo, floorHi = bodyHi, stretched = 0.0
+        let boxes = pieces.map { piece -> (lo: [Double], hi: [Double]) in
+            let q = piece.rotation
+            let rows = [[1 - 2 * (q.y * q.y + q.z * q.z), 2 * (q.x * q.y - q.w * q.z), 2 * (q.x * q.z + q.w * q.y)],
+                        [2 * (q.x * q.y + q.w * q.z), 1 - 2 * (q.x * q.x + q.z * q.z), 2 * (q.y * q.z - q.w * q.x)],
+                        [2 * (q.x * q.z - q.w * q.y), 2 * (q.y * q.z + q.w * q.x), 1 - 2 * (q.x * q.x + q.y * q.y)]]
+            let half = (0..<3).map { i in (0..<3).reduce(0.0) { $0 + abs(rows[i][$1]) * piece.size[$1] / 2 } }
+            return ((0..<3).map { piece.center[$0] - half[$0] }, (0..<3).map { piece.center[$0] + half[$0] })
+        }
+        let floorTop = Self.floorHeight + max(0, bodyLo[2] + 0.14)
+        let tall = boxes.filter { $0.hi[2] >= floorTop }
+        for box in boxes where box.hi[2] < floorTop {
+            let under = tall.contains { t in (0..<2).allSatisfy { t.lo[$0] < box.hi[$0] + 0.05 && box.lo[$0] - 0.05 < t.hi[$0] } }
+            // Only what runs well out (a sled, a rope's anchor, a landmine's pivot): a bench
+            // a little longer than the body keeps the usual margin.
+            let out = (0..<2).contains { box.lo[$0] < bodyLo[$0] - Self.floorOut || box.hi[$0] > bodyHi[$0] + Self.floorOut }
+            if under || !out { continue }
+            for i in 0..<2 { floorLo[i] = min(floorLo[i], box.lo[i]); floorHi[i] = max(floorHi[i], box.hi[i]) }
+        }
+        let axis = [f.x, f.y, f.z].map { $0 * $0 / max(1e-9, f.x * f.x + f.y * f.y + f.z * f.z) }
+        for i in 0..<3 {
+            let reach = margin + (Self.floorReach - margin) * axis[i]
+            lo[i] = max(lo[i], bodyLo[i] - margin)
+            hi[i] = min(hi[i], bodyHi[i] + margin)
+            if i < 2 {
+                lo[i] = min(lo[i], max(floorLo[i], bodyLo[i] - reach))
+                hi[i] = max(hi[i], min(floorHi[i], bodyHi[i] + reach))
+                if lo[i] < bodyLo[i] - margin - 0.01 || hi[i] > bodyHi[i] + margin + 0.01 { stretched = max(stretched, hi[i] - lo[i]) }
+            }
+        }
         lo[2] = max(lo[2], -0.02) - 0.12  // room for the floor disc seen from above
         center = (0..<3).map { (lo[$0] + hi[$0]) / 2 }
         let span = (0..<3).map { hi[$0] - lo[$0] }
-        radius = max(0.45, (span[0] * span[0] + span[1] * span[1] + span[2] * span[2]).squareRoot() * (tight ? 0.46 : 0.42))
+        // A long run of floor equipment is seen whole end to end.
+        radius = max(0.45, (span[0] * span[0] + span[1] * span[1] + span[2] * span[2]).squareRoot() * (tight ? 0.46 : 0.42),
+                     stretched > 0 ? stretched * 0.5 + 0.15 : 0)
         view = guide.views.first ?? "side"
         // The app's axes are Blender's turned upright: (x, y, z) -> (x, z, -y).
         let front = atan2(f.x, -f.y)
@@ -1344,6 +1469,7 @@ enum BarAccommodation: Sendable, Equatable {
         else if has("hanging band", "band suspended", "suspended kettlebell") { self = .hangingWeights }
         else if has("reverse band") { self = .reverseBands }
         else if has("banded", "with band", "band resisted", "against band", "with resistance band") { self = .bands }
+        else if guide.equipment == "landmine", has("band") { self = .bands }
         else { return nil }
     }
 

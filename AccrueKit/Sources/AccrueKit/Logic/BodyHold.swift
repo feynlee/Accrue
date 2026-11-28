@@ -438,6 +438,34 @@ struct Handhold: Sendable {
     /// the crooks of the elbows (Zercher), or locked out overhead.
     enum Seat: Sendable, Equatable {
         case back(low: Bool), front, zercher, overhead
+        /// A safety squat bar: its yoke where a high bar sits, its handles forward over the
+        /// shoulders to the hands in front of the chest.
+        case safety
+    }
+
+    /// A safety squat bar in the rib cage's axes from the base of the neck: the yoke either side
+    /// of the middle, the cambered ends dropping forward and down to the sleeves, and each
+    /// handle from beside the pad forward over the shoulder to the hand.
+    static let ssbYoke = 0.27, ssbDrop = V(0, -0.07, -0.2), ssbSleeve = 0.45
+    static func ssbHandle(_ m: Double) -> (start: V, end: V) {
+        (LegLoad.onBack + V(-m * 0.1, 0, 0.03), V(-m * 0.15, -0.32, -0.14))
+    }
+
+    /// The pieces of a safety squat bar seated at `neck` in the rib cage's axes `thorax`.
+    static func safetyBar(neck: V, thorax: M) -> [PropPiece] {
+        func at(_ p: V) -> V { neck + thorax * p }
+        let mid = LegLoad.onBack, x = thorax * V(1, 0, 0)
+        var p = [PropPlan.rod(at(mid - V(ssbYoke, 0, 0)), at(mid + V(ssbYoke, 0, 0)), 0.017, .metal),
+                 PropPlan.rod(at(mid + V(-0.13, 0.01, 0.02)), at(mid + V(0.13, 0.01, 0.02)), 0.05, .pad)]
+        for m in [1.0, -1.0] {
+            let corner = mid + V(-m * ssbYoke, 0, 0), sleeve = corner + ssbDrop + V(-m * 0.05, 0, 0)
+            p.append(PropPlan.rod(at(corner), at(sleeve), 0.017, .metal))
+            p.append(PropPlan.rod(at(sleeve), at(sleeve + V(-m * ssbSleeve, 0, 0)), 0.025, .metal))
+            p.append(PropPlan.disc(at(sleeve + V(-m * 0.3, 0, 0)), axis: x, radius: 0.225, thickness: 0.07, .plate))
+            let handle = ssbHandle(m)
+            p.append(PropPlan.rod(at(handle.start), at(handle.end), 0.017, .dark))
+        }
+        return p
     }
 
     /// The families whose bar can ride on the body.
@@ -557,6 +585,7 @@ struct Handhold: Sendable {
         }
         if let seat = Self.seat(guide, kinds: kinds, loop: loop) {
             let load: LegLoad = seat == .front ? .front : seat == .overhead ? .overhead(.bar) : .back
+            if seat == .safety { bar.radius = 0.017 }
             if let held = load.grips(body) {
                 self.seat = seat
                 seatGrips = held
@@ -610,7 +639,20 @@ struct Handhold: Sendable {
     /// The body for one pose, raised onto its equipment, its legs and free arm put where they
     /// go, and balanced on its feet when it stands (see PlainStance).
     func placed(_ pose: JointPose) -> (g: [String: M], h: [String: V], floor: Double?) {
-        stance.place(pose, body, contacts: guide.contacts)
+        stance.place(each ? Self.gripped(pose, guide) : pose, body, contacts: guide.contacts)
+    }
+
+    /// A weight in each hand held as the name says: thumbs up (a neutral grip, the forearm half
+    /// way between palm forward and palm back) for a hammer, neutral, palms-in or parallel grip,
+    /// whatever the family's keyframes turn the forearms to.
+    static func gripped(_ pose: JointPose, _ guide: HowToGuide) -> JointPose {
+        let name = guide.exerciseName
+        guard ["hammer", "neutral", "palms in", "palm in", "parallel grip", "palms facing"].contains(where: name.contains),
+              !["to neutral", "pronated to", "supinated to", "rotation", "twist"].contains(where: name.contains) else { return pose }
+        var p = pose
+        p.angles["forearm"] = 0
+        p.angles["forearmL"] = 0
+        return p
     }
 
     /// Where a bar rides on the body, when the keyframes carry it there: the hands stay at the
@@ -628,6 +670,8 @@ struct Handhold: Sendable {
         guard let low = ups.min(), let high = ups.max(), high - low < 0.15 else { return nil }
         let up = ups.sorted()[ups.count / 2]
         if has("zercher") { return .zercher }
+        // "Front" in the name of a safety bar lift is not a front rack: the bar stays on the back.
+        if has("safety bar", "safety squat bar", "ssb ") { return .safety }
         if up > 0.3 { return .overhead }
         guard up > -0.25 else { return nil }
         if guide.familyID == "jerk-push-press"
@@ -679,6 +723,16 @@ struct Handhold: Sendable {
             }
             h = body.place(g, root: root)
             return (at, across)
+        case .safety:
+            // The hands hold the handles' ends in front of the chest, elbows down.
+            for (s, m) in Self.sides {
+                guard let grip = seatGrips[s] else { continue }
+                let end = neck + thorax * Self.ssbHandle(m).end
+                body.hold(s, grip, at: end, across: thorax * V(-m * 0.05, -0.401, -0.17).unit,
+                          pole: thorax * V(-m * 0.25, 0.1, -1), &g, h)
+            }
+            h = body.place(g, root: root)
+            return (neck + thorax * LegLoad.onBack, across)
         case .overhead:
             guard let r = h["humerus.r"], let l = h["humerus.l"] else { return nil }
             let held = LegLoad.overhead(.bar).take(body, seatGrips, at: (r + l) * 0.5 + V(0, 0.02, 0.5), &g, h)
@@ -942,8 +996,17 @@ struct Handhold: Sendable {
             if bar.rest == nil { mid = mid + miss }
             held.bar = (mid, line.axis)
         } else if each {
+            // A neutral grip pressed overhead keeps its handles front to back, palms in, however
+            // the keyframes turn the upper arms.
+            let neutral = Self.gripped(pose, guide) != pose && guide.exerciseName.contains("press"),
+                thorax = g["thorax"] ?? .identity
             for (s, _) in Self.sides where s != free {
-                guard let grip = grips[s], let hand = g["hand.\(s)"] else { continue }
+                guard let grip = grips[s] else { continue }
+                if neutral, let c = centre(s, g, h), let shoulder = h["humerus.\(s)"], c.z > shoulder.z {
+                    let hinge = (g["humerus.\(s)"] ?? .identity) * body.hingeAxis(s)
+                    _ = body.hold(s, grip, at: c, across: thorax * Body3D.forward, pole: (c - shoulder).cross(hinge), &g, h)
+                }
+                guard let hand = g["hand.\(s)"] else { continue }
                 for (bone, turn) in grip.turns { g[bone] = hand * turn }
             }
             h = body.place(g, root: root)
@@ -1006,6 +1069,29 @@ struct PlainStance: Sendable {
                                       .stabilityBall, .reformer, .treadmill, .bike, .elliptical, .stairs, .climber,
                                       .parallettes, .landmine]
 
+    /// A BOSU: a dome 25 cm high on a base 66 cm across, drawn as half of a flattened ball.
+    static let domeHeight = 0.25, domeBase = 0.33
+    /// How far from the dome's middle each foot stands, at most.
+    static let domeStance = 0.15
+    /// The dome's surface over the point `p` (its distance from the middle kept inside the
+    /// base), and its outward normal there.
+    static func dome(_ centre: V, at p: V) -> (point: V, normal: V) {
+        let a = domeBase, h = domeHeight
+        var flat = (p - centre).flat
+        if flat.length > a * 0.95 { flat = flat.unit * (a * 0.95) }
+        let d = flat.length
+        let z = h * max(0, 1 - d * d / (a * a)).squareRoot()
+        let point = V(centre.x + flat.x, centre.y + flat.y, z)
+        return (point, V(flat.x / (a * a), flat.y / (a * a), z / (h * h)).unit)
+    }
+
+    /// What the hands can hold on to while the feet stand: it takes part of the weight.
+    static let holds: Set<PropKind> = [.suspension, .rings, .cable, .band]
+    /// The families whose standing body may sit back against what the hands hold.
+    static let supportFamilies: Set<String> = ["squat", "single-leg-squat", "lunge-split-squat", "squat-hold", "wall-sit"]
+    /// How far behind the middle of the feet a body held by its hands may have its weight.
+    static let sitBackHeld = 0.4
+
     /// What a body hangs or pushes up from: a one-arm exercise on these is another picture.
     static let hanging: Set<PropKind> = [.pullUpBar, .rings, .suspension, .dipBars, .parallettes]
 
@@ -1023,6 +1109,13 @@ struct PlainStance: Sendable {
     private(set) var level = false
     /// A standing body is balanced over its feet.
     private(set) var balance = false
+    /// The post that hands holding on to "a support" grip, on the floor in front of them.
+    private(set) var post: V?
+    /// Standing on the dome of a BOSU: its middle on the floor, between where the feet stand.
+    private(set) var dome: V?
+    /// The hands hold on to something that takes part of the weight (straps, a cable, a band, a
+    /// post): the weight may sit behind the feet, as far back as the keyframes lean it.
+    private(set) var supported = false
     /// The working side of a one-arm exercise, and where the other hand goes.
     private(set) var oneArm: String?
     private(set) var free = Free.hang
@@ -1077,8 +1170,38 @@ struct PlainStance: Sendable {
 
         // Standing on the feet alone, with nothing that holds or pulls the body.
         let feetOnly = guide.contacts.isEmpty || words.allSatisfy { w in Self.standingWords.contains { w.contains($0) } }
-        balance = lift == 0 && feetOnly && ankles.isEmpty && kinds.allSatisfy { !Self.held.contains($0) }
+        let steady = lift == 0 && feetOnly && ankles.isEmpty
             && !["wall", "lean", "leaning", "against", "jump", "hop", "kick"].contains { name.contains($0) }
+        balance = steady && kinds.allSatisfy { !Self.held.contains($0) }
+        // Held on by the hands: a squat on suspension straps, a cable or a band, or one that
+        // holds on to a support.
+        let toward = Self.facing(first.g)
+        let reaching = ["r", "l"].allSatisfy { s in
+            guard let hand = first.h["hand.\(s)"], let shoulder = first.h["humerus.\(s)"] else { return false }
+            return (hand - shoulder).dot(toward) > 0.3
+        }
+        let byName = ["supported", "with support", "assisted", "holding"].contains(where: name.contains)
+            && kinds.allSatisfy { $0 == .mat } && reaching
+        let holding = kinds.contains(where: Self.holds.contains) && kinds.allSatisfy { !Self.held.contains($0) || Self.holds.contains($0) }
+            || byName
+        if steady, holding, Self.supportFamilies.contains(guide.familyID) {
+            balance = true
+            supported = true
+            if byName, let r = first.h["hand.r"], let l = first.h["hand.l"] {
+                // Nothing in the hands: they hold a post in front of them.
+                let mid = (r + l) * 0.5
+                post = V(mid.x, mid.y, 0) + toward * 0.05
+            }
+        }
+        // Both feet on the dome of a BOSU: balanced over the feet, each foot tilted to the dome.
+        // (Not one that sits or kneels on it: the family's standing keyframes do not show that.)
+        if steady, kinds.contains(.bosu), kinds.allSatisfy({ !Self.held.contains($0) || $0 == .bosu }),
+           !["sit", "seated", "kneel", "lying", "plank", "push"].contains(where: name.contains),
+           let floor = first.floor, let r = first.h["foot.r"], let l = first.h["foot.l"],
+           max(r.z, l.z) - floor < body.ankleHeight + 0.03, (r - l).flat.length < 0.6 {
+            balance = true
+            dome = (r + l) * 0.5 + toward * 0.055
+        }
         if balance, let floor = first.floor {
             for s in ["r", "l"] {
                 guard let ankle = first.h["foot.\(s)"], let toe = body.tip("toes.\(s)", first.g, first.h),
@@ -1279,7 +1402,8 @@ struct PlainStance: Sendable {
                 }
             }
             if let moved = stagger[s] { ankle = moved }
-            guard let print = body.footprint(s, x: ankle.x, y: ankle.y, turnout: turnout, floor: floor) else { return }
+            guard var print = body.footprint(s, x: ankle.x, y: ankle.y, turnout: turnout, floor: floor) else { return }
+            if let dome { print = Self.onDome(print, dome, floor: floor) }
             prints.append(print)
         }
         guard let pelvis = h["pelvis"], h["thorax"].map({ $0.z - floor > 0.6 }) ?? false, pelvis.z - floor > 0.4 else { return }
@@ -1292,7 +1416,31 @@ struct PlainStance: Sendable {
         // In a staggered stance the weight goes over the front foot, which takes the bent knee;
         // the back leg reaches back long.
         let front = oneArm.flatMap { stagger[$0 == "r" ? "l" : "r"] }
-        h = body.stand(&g, on: prints, knee: max(2, knee), kneeTurn: turn, load: load, over: front.map { $0.y }, sitBack: 0.35)
+        var over = front.map { $0.y }
+        if supported {
+            // The weight goes where the keyframes have it, between the middle of the feet and
+            // as far back as the hands' hold allows; never in front of the feet's middle.
+            let middle = prints.map { $0.ankle.y - 0.055 * abs($0.toe.y) }.reduce(0, +) / Double(prints.count)
+            let weight = (body.balance(g, h) + arms * load.mass) * (1 / (1 + load.mass))
+            over = min(middle + Self.sitBackHeld, max(middle, weight.y))
+        }
+        h = body.stand(&g, on: prints, knee: max(2, knee), kneeTurn: turn, load: load, over: over,
+                       sitBack: supported ? Self.sitBackHeld + 0.2 : 0.35)
+    }
+
+    /// A footprint moved from the floor onto the dome: the middle of the sole on the dome's
+    /// surface and the foot tilted with it, as a foot standing on a curved surface lies.
+    static func onDome(_ f: LegFootprint, _ centre: V, floor: Double) -> LegFootprint {
+        var sole = V(f.ankle.x, f.ankle.y, floor) + f.toe * 0.055
+        // On the dome the feet stand about hip width apart, either side of its middle.
+        let out = V(sole.x - centre.x, sole.y - centre.y, 0)
+        if out.length > domeStance { sole = sole - out + out.unit * domeStance }
+        let shift = sole - (V(f.ankle.x, f.ankle.y, floor) + f.toe * 0.055)
+        let f = LegFootprint(side: f.side, ankle: f.ankle + shift, ball: f.ball + shift, turn: f.turn, toe: f.toe)
+        let (point, normal) = dome(centre, at: sole)
+        let tilt = M.between(V(0, 0, 1), normal)
+        func moved(_ p: V) -> V { point + tilt * (p - sole) }
+        return LegFootprint(side: f.side, ankle: moved(f.ankle), ball: moved(f.ball), turn: tilt * f.turn, toe: f.toe)
     }
 
     /// The toes' turn out from straight ahead, in degrees (the body faces -y, as the footprint
