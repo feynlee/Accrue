@@ -394,9 +394,127 @@
       ]
     },
     {
+      "id": "floor-supine",
+      "name": "Lying floor row (back press)",
+      "match": "lying floor row",
+      "change": "Lying face up with the knees bent and the feet flat, arms on the floor by the sides: the elbows and forearms press into the floor and lift the upper back, the hips staying down.",
+      "keyframes": [
+        {
+          "t": 0,
+          "trunk": -90,
+          "hipFlex": 50,
+          "kneeFlex": 95,
+          "ankleDorsi": 5,
+          "shoulderFlex": 0,
+          "shoulderAbd": 30,
+          "elbowFlex": 20,
+          "forearm": 0,
+          "scapula": {
+            "protraction": 0.2,
+            "elevation": 0,
+            "upRot": 0
+          },
+          "phase": "Down",
+          "note": "Lying on the back, knees bent, feet flat; arms on the floor by the sides, shoulder blades relaxed.",
+          "refs": [
+            "yahoo-lyingbackpress",
+            "cools2007"
+          ]
+        },
+        {
+          "t": 0.35,
+          "trunk": -72,
+          "hipFlex": 32,
+          "kneeFlex": 95,
+          "ankleDorsi": 5,
+          "shoulderFlex": 0,
+          "shoulderAbd": 30,
+          "elbowFlex": 20,
+          "forearm": 0,
+          "scapula": {
+            "protraction": -0.9,
+            "elevation": 0,
+            "upRot": 0
+          },
+          "phase": "Press",
+          "note": "Elbows and forearms pressed into the floor: the upper back lifts, shoulder blades squeezed; hips and head in line, neck long.",
+          "refs": [
+            "yahoo-lyingbackpress",
+            "cools2007"
+          ]
+        },
+        {
+          "t": 0.65,
+          "trunk": -72,
+          "hipFlex": 32,
+          "kneeFlex": 95,
+          "ankleDorsi": 5,
+          "shoulderFlex": 0,
+          "shoulderAbd": 30,
+          "elbowFlex": 20,
+          "forearm": 0,
+          "scapula": {
+            "protraction": -0.9,
+            "elevation": 0,
+            "upRot": 0
+          }
+        },
+        {
+          "t": 1.0,
+          "trunk": -90,
+          "hipFlex": 50,
+          "kneeFlex": 95,
+          "ankleDorsi": 5,
+          "shoulderFlex": 0,
+          "shoulderAbd": 30,
+          "elbowFlex": 20,
+          "forearm": 0,
+          "scapula": {
+            "protraction": 0.2,
+            "elevation": 0,
+            "upRot": 0
+          }
+        }
+      ],
+      "steps": [
+        {
+          "phase": "Down",
+          "text": "Lie on your back with the knees bent and the feet flat, arms on the floor beside your body."
+        },
+        {
+          "phase": "Press",
+          "text": "Press your elbows and forearms into the floor to lift your upper back; squeeze the shoulder blades, hold 2 to 3 seconds, then lower slowly."
+        }
+      ],
+      "mistakes": [
+        {
+          "id": "shrug",
+          "name": "Shoulders shrug",
+          "looks": "Shoulders ride up toward the ears at the top instead of squeezing back.",
+          "fix": "Pull your shoulder blades back and down, elbows toward your hips.",
+          "why": "Upper-trapezius dominance is the imbalance scapular training aims to avoid.",
+          "pose": {
+            "scapula": {
+              "elevation": 0.6,
+              "protraction": 0.3
+            }
+          },
+          "detect": {
+            "metric": "scapElevation",
+            "bad": "> 0.3"
+          },
+          "refs": [
+            "cools2007",
+            "youdas2020"
+          ],
+          "phase": "Press"
+        }
+      ]
+    },
+    {
       "id": "chest-supported",
       "name": "Chest-supported row",
-      "match": "chest support|incline.*row|prone.*row|lying.*row|head supported|lying t bar|lying banded",
+      "match": "chest support|incline.*row|prone.*row|lying.*row|incline head supported|lying t bar|lying banded",
       "change": "Chest on an incline bench or pad (about 30-45°), feet on the floor, legs and back passive; same arm and shoulder-blade path as the bent-over row.",
       "keyframes": [
         {
@@ -2006,6 +2124,142 @@
       ]
     },
     {
+      "id": "scapular-raise",
+      "name": "Seated behind-back raise",
+      "match": "behind back raise",
+      "change": "Sitting tall with the straight arms reaching down and back behind the body, palms down; the arms lift backward a little as the shoulder blades squeeze together.",
+      "keyframes": [
+        {
+          "t": 0.0,
+          "trunk": 0,
+          "hipFlex": 90,
+          "kneeFlex": 90,
+          "shoulderAbd": 12,
+          "elbowFlex": 5,
+          "forearm": 70,
+          "shoulderFlex": -20,
+          "scapula": {
+            "protraction": 0.3,
+            "elevation": 0.0,
+            "upRot": 0
+          },
+          "phase": "Down",
+          "note": "Sitting tall on the bench; straight arms reach down and back past the hips, palms down; shoulder blades relaxed.",
+          "refs": [
+            "loadmuscle-behindbackraise",
+            "cools2007"
+          ]
+        },
+        {
+          "t": 0.35,
+          "trunk": 0,
+          "hipFlex": 90,
+          "kneeFlex": 90,
+          "shoulderAbd": 12,
+          "elbowFlex": 5,
+          "forearm": 70,
+          "shoulderFlex": -50,
+          "scapula": {
+            "protraction": -0.9,
+            "elevation": -0.2,
+            "upRot": 0
+          },
+          "phase": "Raise",
+          "note": "Straight arms lifted back and up behind the body; shoulder blades squeezed together and down, chest up.",
+          "refs": [
+            "loadmuscle-behindbackraise",
+            "cools2007"
+          ]
+        },
+        {
+          "t": 0.65,
+          "trunk": 0,
+          "hipFlex": 90,
+          "kneeFlex": 90,
+          "shoulderAbd": 12,
+          "elbowFlex": 5,
+          "forearm": 70,
+          "shoulderFlex": -50,
+          "scapula": {
+            "protraction": -0.9,
+            "elevation": -0.2,
+            "upRot": 0
+          }
+        },
+        {
+          "t": 1.0,
+          "trunk": 0,
+          "hipFlex": 90,
+          "kneeFlex": 90,
+          "shoulderAbd": 12,
+          "elbowFlex": 5,
+          "forearm": 70,
+          "shoulderFlex": -20,
+          "scapula": {
+            "protraction": 0.3,
+            "elevation": 0.0,
+            "upRot": 0
+          }
+        }
+      ],
+      "steps": [
+        {
+          "phase": "Down",
+          "text": "Sit tall on a bench, feet flat; let your straight arms reach down and back behind you, palms down."
+        },
+        {
+          "phase": "Raise",
+          "text": "Squeeze your shoulder blades together and lift the arms back and up a little; hold, then lower under control."
+        }
+      ],
+      "mistakes": [
+        {
+          "id": "shrug",
+          "name": "Shoulders shrug",
+          "looks": "Shoulders ride up toward the ears at the top instead of squeezing back.",
+          "fix": "Pull your shoulder blades back and down, elbows toward your hips.",
+          "why": "Upper-trapezius dominance is the imbalance scapular training aims to avoid.",
+          "pose": {
+            "scapula": {
+              "elevation": 0.6,
+              "protraction": 0.3
+            }
+          },
+          "detect": {
+            "metric": "scapElevation",
+            "bad": "> 0.3"
+          },
+          "refs": [
+            "cools2007",
+            "youdas2020"
+          ],
+          "phase": "Raise"
+        },
+        {
+          "id": "bend",
+          "name": "Arms bend",
+          "looks": "The elbows bend and the hands come up behind the back; the shoulder blades hardly move.",
+          "fix": "Keep the arms long and still; move only the shoulder blades, a few centimetres.",
+          "why": "Bending the elbows turns the drill into a short row and takes the work off the mid trapezius and rhomboids.",
+          "pose": {
+            "elbowFlex": 45,
+            "scapula": {
+              "protraction": 0.3
+            }
+          },
+          "phase": "Raise",
+          "detect": {
+            "metric": "elbowFlex",
+            "bad": "> 20"
+          },
+          "refs": [
+            "cools2007",
+            "moseley1992"
+          ]
+        }
+      ]
+    },
+    {
       "id": "scapular",
       "name": "Shoulder-blade squeeze (seated)",
       "match": "scapula|scapular|back squeeze|elbow squeeze|scapular adduction",
@@ -2867,6 +3121,247 @@
         {
           "phase": "Lower",
           "text": "Let the arm reach forward and the waist turn back toward the anchor, under control."
+        }
+      ],
+      "cues": [
+        {
+          "joint": "back",
+          "cue": "Sit tall and keep the trunk still: no lean forward at the reach, no lean back at the squeeze.",
+          "why": "Swinging the trunk moves the work from the back to the hips and lower back.",
+          "refs": [
+            "ace-seatedrow",
+            "unmc-cablerow",
+            "nsca2016"
+          ]
+        },
+        {
+          "joint": "shoulder blades",
+          "cue": "Start each pull by squeezing your shoulder blades together.",
+          "why": "Rowing is one of the core exercises for the mid trapezius and rhomboids, which pull the shoulder blades back.",
+          "refs": [
+            "moseley1992",
+            "lehman2004"
+          ]
+        },
+        {
+          "joint": "elbows",
+          "cue": "The working elbow brushes your side and travels straight back.",
+          "why": "Thinking about the back, not the arms, raises lat activity and lowers rear-delt takeover.",
+          "refs": [
+            "fujita2020"
+          ]
+        },
+        {
+          "joint": "shoulders",
+          "cue": "Shoulders down, away from your ears.",
+          "why": "Shrugging shifts work to the upper trapezius instead of the mid and lower trapezius.",
+          "refs": [
+            "cools2007",
+            "youdas2020"
+          ]
+        },
+        {
+          "joint": "range",
+          "cue": "Arm fully long at the reach, handle to the side of the waist at the squeeze.",
+          "why": "Letting the shoulder blades move through their range trains both the pull and the reach; fixing them only changes where the muscles work.",
+          "refs": [
+            "padovan2025"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "kneeling-lean",
+      "name": "Kneeling one-arm row, leaning forward",
+      "match": "kneeling leaning forward",
+      "change": "On both knees with the hips back and the trunk leaning forward about 35 degrees, flat back; one arm rows a stirrup from a low pulley to the side of the waist.",
+      "keyframes": [
+        {
+          "t": 0.0,
+          "phase": "Reach",
+          "trunk": 35,
+          "neck": 0,
+          "hipFlex": 88,
+          "kneeFlex": 25,
+          "shoulderFlex": 80,
+          "shoulderAbd": 10,
+          "elbowFlex": 5,
+          "forearm": 0,
+          "scapula": {
+            "protraction": 0.7,
+            "elevation": 0.1,
+            "upRot": 10
+          },
+          "shoulderFlexL": 0,
+          "shoulderAbdL": 8,
+          "elbowFlexL": 10,
+          "forearmL": 0,
+          "note": "Kneeling, hips back, trunk leaned forward about 35 degrees, back flat; the working arm long toward the low pulley.",
+          "refs": [
+            "ace-singlerow",
+            "ace-seatedrow"
+          ]
+        },
+        {
+          "t": 0.12,
+          "phase": "Pull",
+          "trunk": 35,
+          "neck": 0,
+          "hipFlex": 88,
+          "kneeFlex": 25,
+          "shoulderFlex": 30,
+          "shoulderAbd": 12,
+          "elbowFlex": 55,
+          "forearm": 0,
+          "scapula": {
+            "protraction": -0.5,
+            "elevation": 0.0,
+            "upRot": 4
+          },
+          "shoulderFlexL": 0,
+          "shoulderAbdL": 8,
+          "elbowFlexL": 10,
+          "forearmL": 0,
+          "note": "Halfway: shoulder blade pulled back first, elbow close to the side; the trunk keeps its forward lean.",
+          "refs": [
+            "ace-singlerow",
+            "ace-seatedrow"
+          ]
+        },
+        {
+          "t": 0.25,
+          "phase": "Squeeze",
+          "trunk": 35,
+          "neck": 0,
+          "hipFlex": 88,
+          "kneeFlex": 25,
+          "shoulderFlex": -35,
+          "shoulderAbd": 15,
+          "elbowFlex": 105,
+          "forearm": 0,
+          "scapula": {
+            "protraction": -0.9,
+            "elevation": -0.1,
+            "upRot": 0
+          },
+          "shoulderFlexL": 0,
+          "shoulderAbdL": 8,
+          "elbowFlexL": 10,
+          "forearmL": 0,
+          "note": "Handle at the side of the waist, elbow behind the body; the trunk still leaned forward, no twist.",
+          "refs": [
+            "ace-singlerow",
+            "ace-seatedrow"
+          ]
+        },
+        {
+          "t": 0.5,
+          "trunk": 35,
+          "neck": 0,
+          "hipFlex": 88,
+          "kneeFlex": 25,
+          "shoulderFlex": -35,
+          "shoulderAbd": 15,
+          "elbowFlex": 105,
+          "forearm": 0,
+          "scapula": {
+            "protraction": -0.9,
+            "elevation": -0.1,
+            "upRot": 0
+          },
+          "shoulderFlexL": 0,
+          "shoulderAbdL": 8,
+          "elbowFlexL": 10,
+          "forearmL": 0
+        },
+        {
+          "t": 0.65,
+          "phase": "Lower",
+          "trunk": 35,
+          "neck": 0,
+          "hipFlex": 88,
+          "kneeFlex": 25,
+          "shoulderFlex": 30,
+          "shoulderAbd": 12,
+          "elbowFlex": 55,
+          "forearm": 0,
+          "scapula": {
+            "protraction": -0.5,
+            "elevation": 0.0,
+            "upRot": 4
+          },
+          "shoulderFlexL": 0,
+          "shoulderAbdL": 8,
+          "elbowFlexL": 10,
+          "forearmL": 0,
+          "note": "Same halfway position on the way back; the trunk angle does not change.",
+          "refs": [
+            "ace-singlerow",
+            "ace-seatedrow"
+          ]
+        },
+        {
+          "t": 0.85,
+          "trunk": 35,
+          "neck": 0,
+          "hipFlex": 88,
+          "kneeFlex": 25,
+          "shoulderFlex": 80,
+          "shoulderAbd": 10,
+          "elbowFlex": 5,
+          "forearm": 0,
+          "scapula": {
+            "protraction": 0.7,
+            "elevation": 0.1,
+            "upRot": 10
+          },
+          "shoulderFlexL": 0,
+          "shoulderAbdL": 8,
+          "elbowFlexL": 10,
+          "forearmL": 0
+        },
+        {
+          "t": 1.0,
+          "trunk": 35,
+          "neck": 0,
+          "hipFlex": 88,
+          "kneeFlex": 25,
+          "shoulderFlex": 80,
+          "shoulderAbd": 10,
+          "elbowFlex": 5,
+          "forearm": 0,
+          "scapula": {
+            "protraction": 0.7,
+            "elevation": 0.1,
+            "upRot": 10
+          },
+          "shoulderFlexL": 0,
+          "shoulderAbdL": 8,
+          "elbowFlexL": 10,
+          "forearmL": 0
+        }
+      ],
+      "setup": [
+        "Sit on the bench with the feet braced, or kneel tall facing the pulley or band anchor.",
+        "Hold the single handle in one hand with the arm straight; let the other arm rest at your side.",
+        "Sit or kneel tall with your chest over your hips and your shoulders down."
+      ],
+      "steps": [
+        {
+          "phase": "Reach",
+          "text": "Kneel facing a low pulley, sit the hips back a little and lean your trunk forward with a flat back; reach the working arm to the handle."
+        },
+        {
+          "phase": "Pull",
+          "text": "Squeeze the shoulder blade back first, then drive the elbow back, close to your side."
+        },
+        {
+          "phase": "Squeeze",
+          "text": "Bring the handle to the side of your waist and hold for a moment, back still flat and leaned forward."
+        },
+        {
+          "phase": "Lower",
+          "text": "Straighten the arm under control and let the shoulder blade glide forward; keep the same trunk angle."
         }
       ],
       "cues": [

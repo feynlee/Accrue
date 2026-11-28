@@ -85,7 +85,7 @@ enum BodyweightStagings {
         case "row":
             // Face up under a bar in a rack, heels on the floor; or sitting on a bench to squeeze
             // the shoulder blades with empty hands.
-            return InvertedRowStaging(guide, body) ?? ScapularSqueezeStaging(guide, body)
+            return InvertedRowStaging(guide, body) ?? ScapularSqueezeStaging(guide, body) ?? SupineFloorRowStaging(guide, body)
         case "hanging-leg-raise":
             // Hanging from the bar by both hands and lifting both legs together.
             guard guide.equipment == nil, guide.subtypeID == nil,

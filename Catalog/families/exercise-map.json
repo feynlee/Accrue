@@ -21375,7 +21375,7 @@
  "3495": {
   "family": "row",
   "name": "lying floor row with bent knee",
-  "subtype": "chest-supported",
+  "subtype": "floor-supine",
   "mods": {
    "position": "lying"
   }
@@ -28329,7 +28329,6 @@
  "4741": {
   "family": "row",
   "name": "dumbbell head supported row",
-  "subtype": "chest-supported",
   "equipment": "dumbbell"
  },
  "4742": {
@@ -30566,7 +30565,7 @@
  "5133": {
   "family": "row",
   "name": "seated behind back raise",
-  "subtype": "seated",
+  "subtype": "scapular-raise",
   "mods": {
    "position": "seated"
   }
@@ -31816,7 +31815,7 @@
  "5518": {
   "family": "row",
   "name": "cable kneeling leaning forward one arm row",
-  "subtype": "seated-one-arm",
+  "subtype": "kneeling-lean",
   "equipment": "cable-stack",
   "mods": {
    "position": "kneeling",

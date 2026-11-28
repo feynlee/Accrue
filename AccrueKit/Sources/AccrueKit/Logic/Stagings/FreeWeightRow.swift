@@ -946,7 +946,7 @@ struct StandingRowStaging: BodyStaging {
     static let gripRadius = 0.015, halfHandle = 0.065
     /// How far in front of the hands at full reach the anchor is, and how far below the hands
     /// the band is tied for a low row.
-    static let ahead = 0.9, lowDrop = 0.35
+    static let ahead = 0.9, lowDrop = 0.35, highRise = 0.45
     /// How far a high (or low) scapular row turns the straight arm up (or down) to point
     /// along the cable at its pulley, in degrees: about 20 degrees above or below level.
     static let scapularSwing = (high: 35.0, low: -25.0)
@@ -968,14 +968,23 @@ struct StandingRowStaging: BodyStaging {
     let vBar: Bool
     /// The turn added to the working arm's flexion for a high or low scapular row.
     let swing: Double
+    /// The left arm copies the right.
+    let mirror: Bool
+    /// The rear-delt row: the elbow comes up and out to the side at shoulder height.
+    let delt: Bool
+    /// Where the rear-delt row's hand ends, from the shoulder in the rib cage's axes, for the
+    /// right hand: level with the shoulder, the upper arm out to the side, the forearm forward.
+    static let deltTop = V(-0.3, -0.24, -0.02)
     let kinds: [PropKind]
     let fixed: [PropPiece]
 
     /// The pose with the working arm turned up or down toward the pulley.
     func swung(_ pose: JointPose) -> JointPose {
-        guard swing != 0 else { return pose }
         var pose = pose
-        pose.angles["shoulderFlex"] = (pose.angles["shoulderFlex"] ?? 0) + swing
+        if swing != 0 { pose.angles["shoulderFlex"] = (pose.angles["shoulderFlex"] ?? 0) + swing }
+        if mirror {
+            for k in ["shoulderFlex", "shoulderAbd", "elbowFlex", "forearm"] { pose.angles[k + "L"] = pose.angles[k] }
+        }
         return pose
     }
 
@@ -984,21 +993,27 @@ struct StandingRowStaging: BodyStaging {
         let scapular = guide.subtypeID == "scapular-cable"
         // A band row on both knees comes under the seated (or seated one-arm) keyframes, which sit tall too.
         let kneeling = (guide.subtypeID == "seated" || guide.subtypeID == "seated-one-arm") && guide.equipment == "band" && words.contains("kneeling")
+        let twist = guide.subtypeID == "standing-twist"
         let one = guide.subtypeID == "standing-one-arm" || scapular || (kneeling && !words.isDisjoint(with: ["one", "single"]))
+            || (twist && !words.contains("v"))
         let cable = guide.equipment == "cable-stack"
         // Two hands on a cable: one V-bar handle from a single pulley at chest height.
-        let vBar = cable && !one && guide.subtypeID == "standing" && !words.contains("twist")
-        guard guide.subtypeID == "standing" || one || kneeling, guide.equipment == "band" || (cable && (one || vBar)) else { return nil }
+        let vBar = cable && !one && ((guide.subtypeID == "standing" && !words.contains("twist")) || twist)
+        guard guide.subtypeID == "standing" || one || kneeling || vBar,
+              guide.equipment == "band" || (cable && (one || vBar)) else { return nil }
         guard words.contains("row"), scapular || kneeling || !words.isDisjoint(with: ["standing", "stance"]),
               words.isSubset(of: ["band", "resistance", "cable", "standing", "split", "stance", "row", "one", "single",
                                   "arm", "low", "high", "wide", "grip", "twist", "close", "neutral", "delt", "scapular",
-                                  "kneeling", "horizontal", "v", "bar"]),
+                                  "kneeling", "horizontal", "v", "bar", "twisting"]),
               let first = guide.keyframes.first?.pose,
               let r = body.grip("r", radius: Self.gripRadius), let l = body.grip("l", radius: Self.gripRadius),
               let ar = body.head["foot.r"], let al = body.head["foot.l"] else { return nil }
         self.body = body
         self.cable = cable
         self.vBar = vBar
+        // The twisting V-bar row: both arms row together, as the right arm's keyframes do.
+        mirror = vBar && twist
+        delt = words.contains("delt")
         let swing = scapular ? (words.contains("high") ? Self.scapularSwing.high : words.contains("low") ? Self.scapularSwing.low : 0) : 0
         self.swing = swing
         kinds = [cable ? .cable : .band]
@@ -1017,12 +1032,16 @@ struct StandingRowStaging: BodyStaging {
         // The anchor in front of the hands at full reach, in line with each hand.
         var turned = first
         turned.angles["shoulderFlex"] = (first.angles["shoulderFlex"] ?? 0) + swing
+        if vBar && twist {
+            for k in ["shoulderFlex", "shoulderAbd", "elbowFlex", "forearm"] { turned.angles[k + "L"] = turned.angles[k] }
+        }
         let stood = Self.place(turned, body: body, ankles: ankles, knelt: knelt)
         var reach: [String: V] = [:]
         for (s, _) in sides { reach[s] = CardioSkiErgStaging.carried(s, stood.g, stood.h, grips) }
         guard let front = reach.values.map(\.y).min() else { return nil }
         // A low row from a lower anchor; a scapular row from a pulley straight along the arm.
-        let drop = words.contains("low") && !scapular ? Self.lowDrop : 0
+        // A high row from a pulley above the head.
+        let drop = scapular ? 0 : words.contains("low") ? Self.lowDrop : words.contains("high") ? -Self.highRise : 0
         var post = front - Self.ahead
         var t: [String: V] = [:]
         for (s, _) in sides {
@@ -1095,6 +1114,13 @@ struct StandingRowStaging: BodyStaging {
                   let carried = CardioSkiErgStaging.carried(s, g, h, grips) else { continue }
             let bend = pose.angles[s == "r" ? "elbowFlex" : "elbowFlexL"] ?? pose.angles["elbowFlex"] ?? 0
             ats[s] = shoulder + (carried - shoulder).unit * body.reach(s, grip, bend: bend)
+            if delt, let at = ats[s] {
+                // The hand comes back level with the shoulder, the elbow out wide.
+                var top = Self.deltTop
+                top.x *= s == "r" ? 1 : -1
+                let u = min(1, max(0, (bend - 5) / 100))
+                ats[s] = mix(at, shoulder + thorax * top, u)
+            }
         }
         if vBar, let r = ats["r"], let l = ats["l"] {
             // Both hands close together on the V-bar's two grips, in front of the body's middle.
@@ -1112,7 +1138,8 @@ struct StandingRowStaging: BodyStaging {
             // Palms facing: the handle stands upright across the band's or cable's line.
             let line = (tie - at).unit
             let across = (V(0, 0, 1) - line * line.z).unit
-            body.hold(s, grip, at: at, across: across, pole: thorax * V(-m * 0.3, 1, -0.6), &g, h)
+            let pole = delt ? thorax * V(-m, 0.25, 0.35) : thorax * V(-m * 0.3, 1, -0.6)
+            body.hold(s, grip, at: at, across: across, pole: pole, &g, h)
             let a = at - across * Self.halfHandle, b = at + across * Self.halfHandle
             p.append(Plan.rod(a, b, Self.gripRadius, .dark))
             if vBar { continue }
@@ -1149,6 +1176,8 @@ struct OneArmBentRowStaging: BodyStaging {
     /// How far down the thigh, from hip to knee, the free hand rests, and the thigh's half
     /// thickness there.
     static let onThigh = 0.75, thighSkin = 0.065
+    /// The landmine's plate: its radius, and how far in front of the hand it sits on the sleeve.
+    static let plate = 0.13, plateOn = 0.14
     /// How far a landmine's pivot is from the hand: most of a 2.2 m bar.
     static let mine = 1.9
     /// The low pulley's height, and how far in front of the hanging hand it is.
@@ -1300,13 +1329,16 @@ struct OneArmBentRowStaging: BodyStaging {
         default: break
         }
         if load == .landmine, let pivot = pulleyAt {
-            // The hand closes round the end of the bar, which runs forward and down to the
-            // pivot. No plates are drawn: on a bar held at the end they would pass through the
-            // trunk at the top, where the hand comes up under the chest.
+            // The hand closes round the end of the bar's sleeve, which runs forward and down to
+            // the pivot. One small plate sits on the sleeve just in front of the hand, small
+            // enough to pass under the chest at the top; a collar holds it.
             let along = (at - pivot).unit
             across = along
             p.append(Plan.rod(pivot, at + along * 0.05, 0.014, .metal))
             p.append(Plan.ball(at + along * 0.05, 0.02, .metal))
+            p.append(Plan.rod(at - along * 0.32, at - along * 0.07, 0.025, .metal))
+            p.append(Plan.disc(at - along * Self.plateOn, axis: along, radius: Self.plate, thickness: 0.035, .plate))
+            p.append(Plan.disc(at - along * (Self.plateOn + 0.035), axis: along, radius: 0.04, thickness: 0.025, .metal))
         } else if let anchor {
             // The handle square across its line, front to back.
             let line = (anchor - at).unit
@@ -1347,8 +1379,9 @@ struct ScapularSqueezeStaging: BodyStaging {
     let fixed: [PropPiece]
 
     init?(_ guide: HowToGuide, _ body: Body3D) {
-        guard guide.subtypeID == "scapular", guide.equipment == nil,
-              LegLoad.words(guide).isSubset(of: ["seated", "sitting", "back", "mid", "elbow", "squeeze", "scapular", "adduction"]),
+        guard guide.subtypeID == "scapular" || guide.subtypeID == "scapular-raise", guide.equipment == nil,
+              LegLoad.words(guide).isSubset(of: ["seated", "sitting", "back", "mid", "elbow", "squeeze", "scapular", "adduction",
+                                                 "pulse", "behind", "raise"]),
               let rHip = body.head["femur.r"], let lHip = body.head["femur.l"], let rKnee = body.head["shin.r"],
               let rAnkle = body.head["foot.r"] else { return nil }
         self.body = body

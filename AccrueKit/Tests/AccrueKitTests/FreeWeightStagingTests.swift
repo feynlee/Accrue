@@ -266,10 +266,13 @@ struct FreeWeightStagingTests {
         let thumbUnder = try at(under, "f1a.r").x, littleUnder = try at(under, "f5a.r").x
         let thumbOver = try at(over, "f1a.r").x, littleOver = try at(over, "f5a.r").x
         #expect(thumbUnder < littleUnder && thumbOver > littleOver)
-        // Rows on a bench, a machine or a cable, and other bars, are not this staging's.
+        // Rows on a bench, a machine or a cable, and other bars, are not this staging's: the
+        // other bars and loads have their own (BentRowStaging, RowProxyStaging), and the seated
+        // cable row is the cable group's.
         for id in ["3017", "0064", "4126", "1344", "0293", "0861"] {
-            #expect(FreeWeightStagings.make(try guide(id), body) == nil, "\(id)")
+            #expect(!(FreeWeightStagings.make(try guide(id), body) is FreeWeightRowStaging), "\(id)")
         }
+        #expect(FreeWeightStagings.make(try guide("0861"), body) == nil)
     }
 
     @Test func rowMistakesShow() throws {
