@@ -70,6 +70,49 @@ enum HoldFit {
         return x
     }
 
+    /// The three unknowns `u` that best meet `count` residuals, by damped least squares.
+    static func solve(_ start: V, count: Int, _ f: (V) -> [Double]) -> V {
+        var x = start
+        var lambda = 1e-3
+        func cost(_ r: [Double]) -> Double { r.reduce(0) { $0 + $1 * $1 } }
+        var r = f(x)
+        var c = cost(r)
+        let e = 1e-5
+        for _ in 0..<60 where c > 1e-14 {
+            let fx = f(x + V(e, 0, 0)), fy = f(x + V(0, e, 0)), fz = f(x + V(0, 0, e))
+            let jac = (0..<r.count).map { i in V((fx[i] - r[i]) / e, (fy[i] - r[i]) / e, (fz[i] - r[i]) / e) }
+            var a0 = V(0, 0, 0), a1 = V(0, 0, 0), a2 = V(0, 0, 0), b = V(0, 0, 0)
+            for (j, ri) in zip(jac, r) {
+                a0 = a0 + j * j.x
+                a1 = a1 + j * j.y
+                a2 = a2 + j * j.z
+                b = b - j * ri
+            }
+            var improved = false
+            for _ in 0..<8 {
+                let r0 = a0 + V(lambda * (a0.x + 1e-9), 0, 0)
+                let r1 = a1 + V(0, lambda * (a1.y + 1e-9), 0)
+                let r2 = a2 + V(0, 0, lambda * (a2.z + 1e-9))
+                let det = r0.dot(r1.cross(r2))
+                guard abs(det) > 1e-18 else { lambda *= 10; continue }
+                let d = (r1.cross(r2) * b.x + r2.cross(r0) * b.y + r0.cross(r1) * b.z) * (1 / det)
+                let rn = f(x + d)
+                let cn = cost(rn)
+                if cn < c {
+                    x = x + d
+                    r = rn
+                    c = cn
+                    lambda = max(1e-9, lambda * 0.3)
+                    improved = true
+                    break
+                }
+                lambda *= 10
+            }
+            if !improved { break }
+        }
+        return x
+    }
+
     /// How deep the body's bulk goes into the rods, at most (metres; 0 or less when clear).
     static func depth(_ rods: [Rod], in bulk: [BulkRod], clear: Double) -> Double {
         var worst = -1.0
@@ -95,7 +138,7 @@ enum HoldFit {
     /// Returns the root and the placed bone heads (before the arms are fitted).
     static func place(_ body: Body3D, _ g: [String: M], holds: [Hold], grips: [String: HandGrip],
                       bends: [String: Double], balance: [V], rods: [Rod], away: V,
-                      loose: Set<String> = [], centre: V? = nil) -> V {
+                      loose: Set<String> = [], centre: V? = nil, hanging: Bool = false) -> V {
         let rel = body.place(g, root: V(0, 0, 0))
         // The weight without the arms; each working arm adds a twentieth halfway to its hold.
         let w = body.balance(g, rel)
@@ -110,6 +153,16 @@ enum HoldFit {
             n += 1
         }
         guess = n > 0 ? guess * (1 / n) : V(0, 0, 0)
+        // A body that hangs starts with the shoulders well under the holds, so the fit finds
+        // the hanging solution, not the one over the bar.
+        var under: [(V) -> Double] = []
+        if hanging {
+            for hold in holds {
+                guard let shoulder = rel["humerus.\(hold.side)"] else { continue }
+                guess.z = min(guess.z, hold.at.z - 0.3 - shoulder.z)
+                under.append { r in max(0, shoulder.z + r.z - hold.at.z) * 3 }
+            }
+        }
 
         func reach(_ hold: Hold) -> ((V) -> Double)? {
             guard let shoulder = rel["humerus.\(hold.side)"], let grip = grips[hold.side] else { return nil }
@@ -118,7 +171,7 @@ enum HoldFit {
             if loose.contains(hold.side) { return { r in max(0, (shoulder + r - hold.at).length - d) } }
             return { r in (shoulder + r - hold.at).length - d }
         }
-        let reaches = holds.compactMap(reach)
+        let reaches = holds.compactMap(reach) + under
         func weight(_ r: V) -> V {
             var sum = (w + r) * 0.9, mass = 0.9
             for hold in holds {

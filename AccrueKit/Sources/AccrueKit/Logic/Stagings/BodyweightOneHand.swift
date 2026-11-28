@@ -1,0 +1,274 @@
+import Foundation
+
+// MARK: - Hangs and pulls on uneven holds
+
+/// The pull-ups and hangs whose two hands do not do the same: one arm (the free hand at the
+/// side, on the working wrist, or on a towel lower down), an archer or a side-to-side pull
+/// (one arm bends more), a commando pull (the bar runs front to back over the head), and
+/// hangs that change hands or hang from a finger board. The keyframes give the body's shape and
+/// each arm's bend; HoldFit puts the body under the hands that hold, with its weight under them.
+struct HangHoldStaging: BodyStaging {
+    typealias V = Body3D.V
+    typealias M = Body3D.M
+    typealias Plan = PropPlan
+    typealias Grip = BarHangStaging.Grip
+
+    /// What the hands hold.
+    enum Gear: Sendable, Equatable {
+        /// The fixed bar.
+        case bar
+        /// Two rings on straps.
+        case rings
+        /// A finger board's rail, round as `radius`: a thin edge, or a broad sloper.
+        case board(radius: Double)
+        /// The fixed bar, running front to back over the head.
+        case lengthwise
+    }
+
+    /// Which hands hold, and where the other one goes.
+    enum Hands: Sendable {
+        /// Both hands, at `halfGrip` each side.
+        case both
+        /// The right hand alone, over the middle of the body; the left hangs as its keyframe
+        /// puts it.
+        case right
+        /// The right hand on the bar; the left holds the right forearm just below the wrist.
+        case wrist
+        /// The right hand on the bar; the left on a towel over the bar, lower down.
+        case towel
+        /// Each hand holds when its keyframe raises the arm, and hangs free when it does not.
+        case either
+    }
+
+    static let barRadius = PullUpStaging.barRadius
+    /// How far below the bar the hand holds the towel: eye level or lower.
+    static let towelDrop = 0.3
+    /// The towel hangs over the bar this far to the left of the bar hand.
+    static let towelOut = 0.3
+    /// A raised arm holds: keyframe shoulder flexion at least this, degrees.
+    static let raised = 110.0
+    /// An arm bent less than this (degrees) while the other bends far more only helps.
+    static let helpBend = 25.0
+
+    let body: Body3D
+    let gear: Gear
+    let hands: Hands
+    let grip: Grip
+    let halfGrip: Double
+    let band: BarHangStaging.Band?
+    let loaded: Bool
+    let kinds: [PropKind]
+    let grips: [String: HandGrip]
+    /// The hand round a towel or a forearm.
+    let soft: HandGrip?
+    private(set) var barHeight = PullUpStaging.barHeight
+    private(set) var fixed: [PropPiece] = []
+
+    init?(_ guide: HowToGuide, _ body: Body3D, gear: Gear = .bar, hands: Hands, grip: Grip = .over,
+          halfGrip: Double = 0.3, band: BarHangStaging.Band? = nil) {
+        let radius: Double
+        switch gear {
+        case .board(let r): radius = r
+        default: radius = Self.barRadius
+        }
+        let square = grip == .neutral ? 0.0 : grip == .under ? 0.3 : halfGrip > 0.15 ? 0.6 : 0.3
+        guard let r = body.grip("r", radius: radius, square: square),
+              let l = body.grip("l", radius: radius, square: square) else { return nil }
+        self.body = body
+        self.gear = gear
+        self.hands = hands
+        self.grip = grip
+        self.halfGrip = halfGrip
+        self.band = band
+        grips = ["r": r, "l": l]
+        soft = body.grip("l", radius: hands == .towel ? 0.022 : 0.032, square: 0.3)
+        loaded = guide.equipment == "weighted" || guide.exerciseName.contains("weighted")
+        switch gear {
+        case .rings: kinds = band != nil ? [.rings, .band] : [.rings]
+        default: kinds = band != nil ? [.pullUpBar, .band] : [.pullUpBar]
+        }
+        var low = Double.infinity
+        for key in guide.keyframes { low = min(low, BarHoldKit.toes(body, frame(key.pose).body)) }
+        if low < BarHangStaging.toesClear { barHeight += BarHangStaging.toesClear - low }
+        fixed = pieces()
+    }
+
+    // MARK: Equipment
+
+    func pieces() -> [PropPiece] {
+        let z = barHeight
+        switch gear {
+        case .bar:
+            var p = BarHoldKit.bar(z: z)
+            if hands == .towel { p += towel() }
+            return p
+        case .lengthwise:
+            var p = [Plan.rod(V(0, -0.66, z), V(0, 0.66, z), Self.barRadius, .metal)]
+            for y in [-0.62, 0.62] {
+                p.append(Plan.rod(V(0, y, 0), V(0, y, z + 0.04), 0.03, .metal))
+                p.append(Plan.box(V(0, y, 0.02), (1.0, 0.09, 0.04), .metal))
+            }
+            return p
+        case .rings:
+            let top = z + BarHangStaging.strapTop, rr = BarHangStaging.ringRadius
+            var p = [Plan.rod(V(-0.66, 0, top), V(0.66, 0, top), 0.03, .metal)]
+            for x in [-0.62, 0.62] {
+                p.append(Plan.rod(V(x, 0, 0), V(x, 0, top + 0.04), 0.03, .metal))
+                p.append(Plan.box(V(x, 0, 0.02), (0.09, 1.0, 0.04), .metal))
+            }
+            for x in ringXs() {
+                p += Plan.ring(V(x, 0, z + rr), axis: V(1, 0, 0), radius: rr, .wood)
+                p.append(Plan.rod(V(x, 0, z + 2 * rr), V(x, 0, top), 0.012, .dark))
+            }
+            return p
+        case .board(let radius):
+            // A wooden rail along the front of a board, the board on a frame above it.
+            var p = [Plan.rod(V(-0.32, 0, z), V(0.32, 0, z), radius, .wood)]
+            let back = -radius - 0.03
+            p.append(Plan.box(V(0, back - 0.02, z + 0.12), (0.7, 0.04, 0.3), .wood))
+            p.append(Plan.box(V(0, (back - 0.02) / 2, z - radius * 0.3), (0.64, abs(back) + 0.02, radius * 1.2), .wood))
+            for x in [-0.45, 0.45] {
+                p.append(Plan.rod(V(x, back - 0.02, 0), V(x, back - 0.02, z + 0.3), 0.03, .metal))
+                p.append(Plan.box(V(x, back - 0.02, 0.02), (0.09, 1.0, 0.04), .metal))
+                p.append(Plan.rod(V(x, back - 0.02, z + 0.12), V(x * 0.75, back - 0.02, z + 0.12), 0.015, .metal))
+            }
+            return p
+        }
+    }
+
+    /// The rings' places: one each side; with one hand, the right ring over the body.
+    func ringXs() -> [Double] {
+        switch hands {
+        case .right, .wrist, .towel: return [0, 2 * halfGrip]
+        default: return [-halfGrip, halfGrip]
+        }
+    }
+
+    /// A towel over the bar, both ends down to the left hand and a little past it.
+    func towel() -> [PropPiece] {
+        let z = barHeight, x = towelHold().x
+        var p: [PropPiece] = []
+        for y in [-0.022, 0.022] {
+            let top = V(x, y, z), end = V(x, y * 0.4, z - Self.towelDrop - 0.16)
+            p.append(Plan.box(mix(top, end, 0.5), (0.07, 0.008, (end - top).length), z: end - top, .pad))
+        }
+        p.append(Plan.rod(V(x - 0.035, 0, z), V(x + 0.035, 0, z), Self.barRadius + 0.006, .pad))
+        return p
+    }
+
+    func towelHold() -> V { V(barHold("r").x + Self.towelOut, 0, barHeight - Self.towelDrop) }
+
+    /// Where the hand of side `s` holds the gear (the centre under the palm).
+    func barHold(_ s: String) -> V {
+        let z = barHeight
+        switch (gear, hands) {
+        case (.lengthwise, _): return V(0, s == "r" ? -0.05 : 0.05, z)
+        case (.rings, .right), (.rings, .wrist), (.rings, .towel): return V(0, 0, z)
+        case (_, .right), (_, .wrist): return V(0, 0, z)
+        case (_, .towel): return V(-Self.towelOut / 2, 0, z)
+        default: return V(s == "r" ? -halfGrip : halfGrip, 0, z)
+        }
+    }
+
+    /// The line the gear runs along under the hand, thumb side to little finger.
+    func across(_ s: String) -> V {
+        let m = s == "r" ? 1.0 : -1.0
+        switch gear {
+        case .rings: return V(0, -1, 0)
+        case .lengthwise: return V(0, 1, 0)
+        default: return grip == .under ? V(m, 0, 0) : grip == .neutral ? V(0, -1, 0) : V(-m, 0, 0)
+        }
+    }
+
+    /// The holds of one posture: the hands that hold and where.
+    func holds(_ pose: JointPose) -> [HoldFit.Hold] {
+        func hold(_ s: String) -> HoldFit.Hold { HoldFit.Hold(side: s, at: barHold(s), across: across(s)) }
+        switch hands {
+        case .both: return [hold("r"), hold("l")]
+        case .right, .wrist: return [hold("r")]
+        case .towel: return [hold("r"), HoldFit.Hold(side: "l", at: towelHold(), across: V(0, 0, -1))]
+        case .either:
+            let flex = pose.angles["shoulderFlex"] ?? 0
+            let up = ["r": flex, "l": pose.angles["shoulderFlexL"] ?? flex]
+            let held = ["r", "l"].filter { (up[$0] ?? 0) >= Self.raised }.map(hold)
+            return held.isEmpty ? [hold("r"), hold("l")] : held
+        }
+    }
+
+    // MARK: The body
+
+    func frame(_ pose: JointPose) -> (body: BodyFrame, props: [PropPiece]) {
+        var g = body.rotations(pose)
+        let holds = holds(pose)
+        let bends = BarHoldKit.bends(pose)
+        var grips = self.grips
+        if hands == .towel, let soft { grips["l"] = soft }
+        // The weight hangs straight under one hand; under two, it lies under the line between them.
+        let balance: [V]
+        if holds.count == 1 {
+            balance = [V(1, 0, 0), V(0, 1, 0)]
+        } else {
+            var line = holds[1].at - holds[0].at
+            line.z = 0
+            // Hands close together (a commando grip) hold the weight under them both ways.
+            balance = line.length < 0.3 ? [V(1, 0, 0), V(0, 1, 0)] : [V(0, 0, 1).cross(line).unit]
+        }
+        // The face passes behind the bar or the rail; on a bar overhead from front to back,
+        // the head goes to the side it leans to.
+        var rods: [HoldFit.Rod] = []
+        var away = V(0, 1, 0)
+        let z = barHeight
+        switch gear {
+        case .bar:
+            rods = [HoldFit.Rod(a: V(-0.66, 0, z), b: V(0.66, 0, z), radius: Self.barRadius)]
+        case .board(let radius):
+            rods = [HoldFit.Rod(a: V(-0.32, 0, z), b: V(0.32, 0, z), radius: radius)]
+        case .lengthwise:
+            rods = [HoldFit.Rod(a: V(0, -0.66, z), b: V(0, 0.66, z), radius: Self.barRadius)]
+            let tilt = (pose.angles["trunkSide"] ?? 0) + (pose.angles["neckSide"] ?? 0)
+            away = V(tilt < 0 ? 1 : -1, 0, 0)
+        case .rings:
+            break
+        }
+        // An arm much straighter than the other only helps: the bent arm sets the height.
+        var loose: Set<String> = hands == .towel ? ["l"] : []
+        if holds.count == 2, let r = bends["r"], let l = bends["l"] {
+            if r < Self.helpBend && l > r + 30 { loose.insert("r") }
+            if l < Self.helpBend && r > l + 30 { loose.insert("l") }
+        }
+        // With a towel, the bar hand carries most of the weight.
+        let centre: V? = hands == .towel ? mix(barHold("r"), towelHold(), 0.3) : nil
+        let root = HoldFit.place(body, g, holds: holds, grips: grips, bends: bends,
+                                 balance: hands == .towel ? [V(1, 0, 0), V(0, 1, 0)] : balance,
+                                 rods: rods, away: away, loose: loose, centre: centre, hanging: true)
+        var h = body.place(g, root: root)
+        let thorax = g["thorax"] ?? .identity
+        for hold in holds {
+            guard let hand = grips[hold.side] else { continue }
+            let m = hold.side == "r" ? 1.0 : -1.0
+            let fallback: V
+            switch gear {
+            case .lengthwise: fallback = thorax * V(-m, -0.3, -0.7)
+            case .rings: fallback = thorax * V(-m * 0.3, -0.5, -1)
+            default: fallback = grip == .under ? thorax * V(-m * 0.12, -0.7, -1) : thorax * V(-m * 0.5, -0.15, -1)
+            }
+            let pole = HoldFit.pole(hold.side, h, hold: hold.at, fallback: fallback)
+            body.hold(hold.side, hand, at: hold.at, across: hold.across, pole: pole, &g, h)
+        }
+        h = body.place(g, root: root)
+        if hands == .wrist, let soft, let wrist = h["hand.r"], let elbow = h["ulna.r"] {
+            // The free hand round the working forearm, just below the wrist, thumb up.
+            let along = (elbow - wrist).unit
+            let at = wrist + along * 0.07
+            body.hold("l", soft, at: at, across: along * -1, pole: thorax * V(0.6, -0.4, -1), &g, h)
+            h = body.place(g, root: root)
+        }
+        var props = loaded ? BarHoldKit.beltPlate(body, g, h) : []
+        if let band {
+            let at: V? = gear == .rings ? barHold("r") + V(0, 0, 2 * BarHangStaging.ringRadius + 0.05) : nil
+            props += BarHangStaging.bandPieces(band, body: body, barHeight: barHeight, g, h, at: at,
+                                               axis: gear == .rings ? V(0, 1, 0) : V(1, 0, 0))
+        }
+        return (body.made(g, h, floor: 0), props)
+    }
+}

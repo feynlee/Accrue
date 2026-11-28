@@ -877,6 +877,2943 @@
       ]
     },
     {
+      "id": "seated-raised",
+      "name": "Seated pull-up, legs elevated",
+      "match": "seated.*elevated|elevated.*seated",
+      "change": "The seated pull-up with the heels up on a box about 30 cm high, the seat on the floor. The legs make a steeper line, so the arms lift more of the body.",
+      "keyframes": [
+        {
+          "t": 0,
+          "trunk": 0,
+          "neck": 0,
+          "hipFlex": 110,
+          "kneeFlex": 0,
+          "ankleDorsi": 0,
+          "forearm": 80,
+          "wristExt": 0,
+          "shoulderFlex": 165,
+          "shoulderAbd": 25,
+          "elbowFlex": 3,
+          "scapula": {
+            "protraction": 0.1,
+            "elevation": 0.3,
+            "upRot": 45
+          },
+          "phase": "Sit",
+          "note": "Seated under the bar, arms straight, torso upright, legs straight, heels on the box.",
+          "refs": [
+            "puregym-seated",
+            "fitnessvolt-seatedpike",
+            "atg-pullscale"
+          ]
+        },
+        {
+          "t": 0.15,
+          "trunk": 0,
+          "neck": 0,
+          "hipFlex": 95,
+          "kneeFlex": 0,
+          "ankleDorsi": 0,
+          "forearm": 80,
+          "wristExt": 5,
+          "shoulderFlex": 95,
+          "shoulderAbd": 35,
+          "elbowFlex": 90,
+          "scapula": {
+            "protraction": -0.5,
+            "elevation": -0.4,
+            "upRot": 25
+          },
+          "phase": "Pull",
+          "note": "Elbows drive down toward the floor; the hips lift, the heels stay on the box. Legs do not push.",
+          "refs": [
+            "puregym-seated",
+            "fitnessvolt-seatedpike",
+            "atg-pullscale"
+          ]
+        },
+        {
+          "t": 0.3,
+          "trunk": -5,
+          "neck": 0,
+          "hipFlex": 75,
+          "kneeFlex": 0,
+          "ankleDorsi": 0,
+          "forearm": 80,
+          "wristExt": 5,
+          "shoulderFlex": 20,
+          "shoulderAbd": 30,
+          "elbowFlex": 135,
+          "scapula": {
+            "protraction": -0.7,
+            "elevation": -0.5,
+            "upRot": 10
+          },
+          "phase": "Top",
+          "note": "Chin over the bar, chest up, elbows down by the ribs; heels still on the box.",
+          "refs": [
+            "puregym-seated",
+            "fitnessvolt-seatedpike",
+            "atg-pullscale"
+          ]
+        },
+        {
+          "t": 0.5,
+          "trunk": -5,
+          "neck": 0,
+          "hipFlex": 75,
+          "kneeFlex": 0,
+          "ankleDorsi": 0,
+          "forearm": 80,
+          "wristExt": 5,
+          "shoulderFlex": 20,
+          "shoulderAbd": 30,
+          "elbowFlex": 135,
+          "scapula": {
+            "protraction": -0.7,
+            "elevation": -0.5,
+            "upRot": 10
+          }
+        },
+        {
+          "t": 0.7,
+          "trunk": 0,
+          "neck": 0,
+          "hipFlex": 95,
+          "kneeFlex": 0,
+          "ankleDorsi": 0,
+          "forearm": 80,
+          "wristExt": 5,
+          "shoulderFlex": 95,
+          "shoulderAbd": 35,
+          "elbowFlex": 90,
+          "scapula": {
+            "protraction": -0.5,
+            "elevation": -0.4,
+            "upRot": 25
+          },
+          "phase": "Lower",
+          "note": "Lower under control through the same halfway point.",
+          "refs": [
+            "puregym-seated",
+            "fitnessvolt-seatedpike"
+          ]
+        },
+        {
+          "t": 1.0,
+          "trunk": 0,
+          "neck": 0,
+          "hipFlex": 110,
+          "kneeFlex": 0,
+          "ankleDorsi": 0,
+          "forearm": 80,
+          "wristExt": 0,
+          "shoulderFlex": 165,
+          "shoulderAbd": 25,
+          "elbowFlex": 3,
+          "scapula": {
+            "protraction": 0.1,
+            "elevation": 0.3,
+            "upRot": 45
+          }
+        }
+      ],
+      "steps": [
+        {
+          "phase": "Sit",
+          "text": "Sit under the bar with the legs straight and the heels up on a box."
+        },
+        {
+          "phase": "Pull",
+          "text": "Drive the elbows down toward the floor and pull yourself up."
+        },
+        {
+          "phase": "Top",
+          "text": "Pause with the chin over the bar, heels on the box."
+        },
+        {
+          "phase": "Lower",
+          "text": "Lower until your seat lightly touches the floor."
+        }
+      ],
+      "mistakes": [
+        {
+          "id": "push",
+          "name": "Legs push",
+          "looks": "The knees bend and the feet push the body up.",
+          "fix": "Keep the legs straight and the heels light on the box.",
+          "why": "The seated pull-up trains the back and arms, not the legs.",
+          "pose": {
+            "kneeFlex": 50,
+            "hipFlex": 20
+          },
+          "refs": [
+            "puregym-seated",
+            "fitnessvolt-seatedpike"
+          ],
+          "phase": "Pull"
+        },
+        {
+          "id": "half",
+          "name": "Half rep",
+          "looks": "The chin stops below the bar.",
+          "fix": "Pull until the chin is over the bar.",
+          "why": "Full range trains the top of the pull.",
+          "pose": {
+            "elbowFlex": -50,
+            "shoulderFlex": 50
+          },
+          "refs": [
+            "puregym-seated"
+          ],
+          "phase": "Top"
+        }
+      ]
+    },
+    {
+      "id": "seated-hold",
+      "name": "Seated pull-up hold",
+      "match": "seated isometric",
+      "change": "The seated pull-up held at the top: chin over the bar, heels on the floor, for the time set.",
+      "keyframes": [
+        {
+          "t": 0,
+          "trunk": -5,
+          "neck": 0,
+          "hipFlex": 55,
+          "kneeFlex": 0,
+          "ankleDorsi": 0,
+          "forearm": 80,
+          "wristExt": 5,
+          "shoulderFlex": 20,
+          "shoulderAbd": 30,
+          "elbowFlex": 135,
+          "scapula": {
+            "protraction": -0.7,
+            "elevation": -0.5,
+            "upRot": 10
+          },
+          "phase": "Top",
+          "note": "Hold the chin over the bar, chest up, elbows down by the ribs; heels on the floor, legs straight.",
+          "refs": [
+            "puregym-seated",
+            "fitnessvolt-seatedpike",
+            "atg-pullscale"
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "phase": "Top",
+          "text": "Pull up to the top and hold the chin over the bar for the time set."
+        }
+      ],
+      "mistakes": [
+        {
+          "id": "sag",
+          "name": "Sagging",
+          "looks": "The chin sinks below the bar during the hold.",
+          "fix": "End the hold when the chin drops.",
+          "why": "The hold trains the top position.",
+          "pose": {
+            "elbowFlex": -45,
+            "shoulderFlex": 45
+          },
+          "refs": [
+            "puregym-seated"
+          ],
+          "phase": "Top"
+        }
+      ],
+      "loop": "hold"
+    },
+    {
+      "id": "seated",
+      "name": "Seated pull-up",
+      "match": "seated.*pull|seated.*chin",
+      "change": "Sit on the floor under a low bar, legs straight out, heels on the floor, torso upright. Pull until the chin is over the bar; the heels stay down and the hips lift. Lower until the seat lightly touches the floor.",
+      "keyframes": [
+        {
+          "t": 0,
+          "trunk": 0,
+          "neck": 0,
+          "hipFlex": 90,
+          "kneeFlex": 0,
+          "ankleDorsi": 0,
+          "forearm": 80,
+          "wristExt": 0,
+          "shoulderFlex": 165,
+          "shoulderAbd": 25,
+          "elbowFlex": 3,
+          "scapula": {
+            "protraction": 0.1,
+            "elevation": 0.3,
+            "upRot": 45
+          },
+          "phase": "Sit",
+          "note": "Seated under the bar, arms straight, torso upright, legs straight, heels on the floor.",
+          "refs": [
+            "puregym-seated",
+            "fitnessvolt-seatedpike",
+            "atg-pullscale"
+          ]
+        },
+        {
+          "t": 0.15,
+          "trunk": 0,
+          "neck": 0,
+          "hipFlex": 75,
+          "kneeFlex": 0,
+          "ankleDorsi": 0,
+          "forearm": 80,
+          "wristExt": 5,
+          "shoulderFlex": 95,
+          "shoulderAbd": 35,
+          "elbowFlex": 90,
+          "scapula": {
+            "protraction": -0.5,
+            "elevation": -0.4,
+            "upRot": 25
+          },
+          "phase": "Pull",
+          "note": "Elbows drive down toward the floor; the hips lift, the heels stay down. Legs do not push.",
+          "refs": [
+            "puregym-seated",
+            "fitnessvolt-seatedpike",
+            "atg-pullscale"
+          ]
+        },
+        {
+          "t": 0.3,
+          "trunk": -5,
+          "neck": 0,
+          "hipFlex": 55,
+          "kneeFlex": 0,
+          "ankleDorsi": 0,
+          "forearm": 80,
+          "wristExt": 5,
+          "shoulderFlex": 20,
+          "shoulderAbd": 30,
+          "elbowFlex": 135,
+          "scapula": {
+            "protraction": -0.7,
+            "elevation": -0.5,
+            "upRot": 10
+          },
+          "phase": "Top",
+          "note": "Chin over the bar, chest up, elbows down by the ribs; heels still on the floor.",
+          "refs": [
+            "puregym-seated",
+            "fitnessvolt-seatedpike",
+            "atg-pullscale"
+          ]
+        },
+        {
+          "t": 0.5,
+          "trunk": -5,
+          "neck": 0,
+          "hipFlex": 55,
+          "kneeFlex": 0,
+          "ankleDorsi": 0,
+          "forearm": 80,
+          "wristExt": 5,
+          "shoulderFlex": 20,
+          "shoulderAbd": 30,
+          "elbowFlex": 135,
+          "scapula": {
+            "protraction": -0.7,
+            "elevation": -0.5,
+            "upRot": 10
+          }
+        },
+        {
+          "t": 0.7,
+          "trunk": 0,
+          "neck": 0,
+          "hipFlex": 75,
+          "kneeFlex": 0,
+          "ankleDorsi": 0,
+          "forearm": 80,
+          "wristExt": 5,
+          "shoulderFlex": 95,
+          "shoulderAbd": 35,
+          "elbowFlex": 90,
+          "scapula": {
+            "protraction": -0.5,
+            "elevation": -0.4,
+            "upRot": 25
+          },
+          "phase": "Lower",
+          "note": "Lower under control through the same halfway point.",
+          "refs": [
+            "puregym-seated",
+            "fitnessvolt-seatedpike"
+          ]
+        },
+        {
+          "t": 1.0,
+          "trunk": 0,
+          "neck": 0,
+          "hipFlex": 90,
+          "kneeFlex": 0,
+          "ankleDorsi": 0,
+          "forearm": 80,
+          "wristExt": 0,
+          "shoulderFlex": 165,
+          "shoulderAbd": 25,
+          "elbowFlex": 3,
+          "scapula": {
+            "protraction": 0.1,
+            "elevation": 0.3,
+            "upRot": 45
+          }
+        }
+      ],
+      "steps": [
+        {
+          "phase": "Sit",
+          "text": "Sit under a bar you can reach seated; legs straight, heels on the floor."
+        },
+        {
+          "phase": "Pull",
+          "text": "Drive the elbows down toward the floor and pull yourself up."
+        },
+        {
+          "phase": "Top",
+          "text": "Pause with the chin over the bar."
+        },
+        {
+          "phase": "Lower",
+          "text": "Lower until your seat lightly touches the floor."
+        }
+      ],
+      "mistakes": [
+        {
+          "id": "push",
+          "name": "Legs push",
+          "looks": "The knees bend and the feet push the body up.",
+          "fix": "Keep the legs straight and the heels light on the floor.",
+          "why": "The seated pull-up trains the back and arms, not the legs.",
+          "pose": {
+            "kneeFlex": 50,
+            "hipFlex": 20
+          },
+          "refs": [
+            "puregym-seated",
+            "fitnessvolt-seatedpike"
+          ],
+          "phase": "Pull"
+        },
+        {
+          "id": "half",
+          "name": "Half rep",
+          "looks": "The chin stops below the bar.",
+          "fix": "Pull until the chin is over the bar.",
+          "why": "Full range trains the top of the pull.",
+          "pose": {
+            "elbowFlex": -50,
+            "shoulderFlex": 50
+          },
+          "refs": [
+            "puregym-seated"
+          ],
+          "phase": "Top"
+        }
+      ]
+    },
+    {
+      "id": "squat-supported",
+      "name": "Feet-supported pull-up",
+      "match": "squatting position|squat position|low bar position",
+      "change": "A bar at about chest height; squat under it with the hips under the bar and the feet a little in front. The legs help only as much as needed.",
+      "keyframes": [
+        {
+          "t": 0,
+          "trunk": 10,
+          "neck": 0,
+          "hipFlex": 105,
+          "kneeFlex": 115,
+          "ankleDorsi": 25,
+          "forearm": 80,
+          "wristExt": 0,
+          "shoulderFlex": 160,
+          "shoulderAbd": 25,
+          "elbowFlex": 3,
+          "scapula": {
+            "protraction": 0.1,
+            "elevation": 0.3,
+            "upRot": 45
+          },
+          "phase": "Squat",
+          "note": "Squat under the bar, hips under it, torso upright, arms straight up, feet flat a little forward.",
+          "refs": [
+            "evofitness-supported",
+            "atg-pullscale"
+          ]
+        },
+        {
+          "t": 0.15,
+          "trunk": 0,
+          "neck": 0,
+          "hipFlex": 80,
+          "kneeFlex": 90,
+          "ankleDorsi": 20,
+          "forearm": 80,
+          "wristExt": 5,
+          "shoulderFlex": 95,
+          "shoulderAbd": 35,
+          "elbowFlex": 90,
+          "scapula": {
+            "protraction": -0.5,
+            "elevation": -0.4,
+            "upRot": 25
+          },
+          "phase": "Pull",
+          "note": "Pull the chest toward the bar, torso under it; the feet push only as much as needed.",
+          "refs": [
+            "evofitness-supported",
+            "atg-pullscale"
+          ]
+        },
+        {
+          "t": 0.3,
+          "trunk": -5,
+          "neck": 0,
+          "hipFlex": 55,
+          "kneeFlex": 65,
+          "ankleDorsi": 15,
+          "forearm": 80,
+          "wristExt": 5,
+          "shoulderFlex": 20,
+          "shoulderAbd": 30,
+          "elbowFlex": 135,
+          "scapula": {
+            "protraction": -0.7,
+            "elevation": -0.5,
+            "upRot": 10
+          },
+          "phase": "Top",
+          "note": "Chin just over the bar, elbows down by the ribs, feet still on the floor.",
+          "refs": [
+            "evofitness-supported",
+            "atg-pullscale"
+          ]
+        },
+        {
+          "t": 0.5,
+          "trunk": -5,
+          "neck": 0,
+          "hipFlex": 55,
+          "kneeFlex": 65,
+          "ankleDorsi": 15,
+          "forearm": 80,
+          "wristExt": 5,
+          "shoulderFlex": 20,
+          "shoulderAbd": 30,
+          "elbowFlex": 135,
+          "scapula": {
+            "protraction": -0.7,
+            "elevation": -0.5,
+            "upRot": 10
+          }
+        },
+        {
+          "t": 0.7,
+          "trunk": 0,
+          "neck": 0,
+          "hipFlex": 80,
+          "kneeFlex": 90,
+          "ankleDorsi": 20,
+          "forearm": 80,
+          "wristExt": 5,
+          "shoulderFlex": 95,
+          "shoulderAbd": 35,
+          "elbowFlex": 90,
+          "scapula": {
+            "protraction": -0.5,
+            "elevation": -0.4,
+            "upRot": 25
+          },
+          "phase": "Lower",
+          "note": "Lower slowly back to the squat with straight arms.",
+          "refs": [
+            "evofitness-supported",
+            "atg-pullscale"
+          ]
+        },
+        {
+          "t": 1.0,
+          "trunk": 10,
+          "neck": 0,
+          "hipFlex": 105,
+          "kneeFlex": 115,
+          "ankleDorsi": 25,
+          "forearm": 80,
+          "wristExt": 0,
+          "shoulderFlex": 160,
+          "shoulderAbd": 25,
+          "elbowFlex": 3,
+          "scapula": {
+            "protraction": 0.1,
+            "elevation": 0.3,
+            "upRot": 45
+          }
+        }
+      ],
+      "steps": [
+        {
+          "phase": "Squat",
+          "text": "Squat under a chest-high bar, hips under it, feet a little in front."
+        },
+        {
+          "phase": "Pull",
+          "text": "Pull your chest toward the bar; use the legs only as much as you must."
+        },
+        {
+          "phase": "Top",
+          "text": "Get the chin just over the bar."
+        },
+        {
+          "phase": "Lower",
+          "text": "Lower slowly back to the squat."
+        }
+      ],
+      "mistakes": [
+        {
+          "id": "legs",
+          "name": "Legs do the work",
+          "looks": "The legs stand you up and the arms barely bend.",
+          "fix": "Move the feet further forward so the legs can help less.",
+          "why": "The arms and back should do most of the pull.",
+          "pose": {
+            "elbowFlex": -60,
+            "shoulderFlex": 60,
+            "kneeFlex": -40,
+            "hipFlex": -30
+          },
+          "refs": [
+            "evofitness-supported"
+          ],
+          "phase": "Top"
+        }
+      ]
+    },
+    {
+      "id": "box-single",
+      "name": "Box-assisted pull-up, one leg",
+      "match": "box.*single|single leg.*box",
+      "change": "The box-assisted pull-up with only the right foot on the box; the left knee bends and the left foot stays up behind, off the box. Switch legs between sets.",
+      "keyframes": [
+        {
+          "t": 0,
+          "trunk": 0,
+          "neck": 0,
+          "hipFlex": 35,
+          "kneeFlex": 90,
+          "ankleDorsi": -20,
+          "forearm": 80,
+          "wristExt": 0,
+          "shoulderFlex": 165,
+          "shoulderAbd": 30,
+          "elbowFlex": 3,
+          "scapula": {
+            "protraction": 0.1,
+            "elevation": 0.3,
+            "upRot": 45
+          },
+          "phase": "Hang",
+          "note": "Arms straight, right toes on the box, left foot up behind, knees bent; shoulders start the pull.",
+          "refs": [
+            "boxrox-scale",
+            "healthline-assisted",
+            "atg-pullscale"
+          ],
+          "hipFlexL": 10,
+          "kneeFlexL": 95,
+          "ankleDorsiL": -20
+        },
+        {
+          "t": 0.15,
+          "trunk": -5,
+          "neck": 0,
+          "hipFlex": 20,
+          "kneeFlex": 50,
+          "ankleDorsi": -25,
+          "forearm": 80,
+          "wristExt": 5,
+          "shoulderFlex": 95,
+          "shoulderAbd": 40,
+          "elbowFlex": 90,
+          "scapula": {
+            "protraction": -0.5,
+            "elevation": -0.4,
+            "upRot": 25
+          },
+          "phase": "Pull",
+          "note": "Pull with the arms and back; the legs press only as much as needed.",
+          "refs": [
+            "boxrox-scale",
+            "healthline-assisted",
+            "atg-pullscale"
+          ],
+          "hipFlexL": 10,
+          "kneeFlexL": 95,
+          "ankleDorsiL": -20
+        },
+        {
+          "t": 0.3,
+          "trunk": -10,
+          "neck": 0,
+          "hipFlex": 8,
+          "kneeFlex": 15,
+          "ankleDorsi": -30,
+          "forearm": 80,
+          "wristExt": 5,
+          "shoulderFlex": 20,
+          "shoulderAbd": 30,
+          "elbowFlex": 135,
+          "scapula": {
+            "protraction": -0.7,
+            "elevation": -0.5,
+            "upRot": 10
+          },
+          "phase": "Top",
+          "note": "Chin over the bar, elbows down by the ribs, right toes still on the box.",
+          "refs": [
+            "boxrox-scale",
+            "healthline-assisted",
+            "atg-pullscale"
+          ],
+          "hipFlexL": 10,
+          "kneeFlexL": 95,
+          "ankleDorsiL": -20
+        },
+        {
+          "t": 0.5,
+          "trunk": -10,
+          "neck": 0,
+          "hipFlex": 8,
+          "kneeFlex": 15,
+          "ankleDorsi": -30,
+          "forearm": 80,
+          "wristExt": 5,
+          "shoulderFlex": 20,
+          "shoulderAbd": 30,
+          "elbowFlex": 135,
+          "scapula": {
+            "protraction": -0.7,
+            "elevation": -0.5,
+            "upRot": 10
+          },
+          "hipFlexL": 10,
+          "kneeFlexL": 95,
+          "ankleDorsiL": -20
+        },
+        {
+          "t": 0.7,
+          "trunk": -5,
+          "neck": 0,
+          "hipFlex": 20,
+          "kneeFlex": 50,
+          "ankleDorsi": -25,
+          "forearm": 80,
+          "wristExt": 5,
+          "shoulderFlex": 95,
+          "shoulderAbd": 40,
+          "elbowFlex": 90,
+          "scapula": {
+            "protraction": -0.5,
+            "elevation": -0.4,
+            "upRot": 25
+          },
+          "phase": "Lower",
+          "note": "Lower slowly with as little leg help as you can.",
+          "refs": [
+            "boxrox-scale",
+            "healthline-assisted",
+            "atg-pullscale"
+          ],
+          "hipFlexL": 10,
+          "kneeFlexL": 95,
+          "ankleDorsiL": -20
+        },
+        {
+          "t": 1.0,
+          "trunk": 0,
+          "neck": 0,
+          "hipFlex": 35,
+          "kneeFlex": 90,
+          "ankleDorsi": -20,
+          "forearm": 80,
+          "wristExt": 0,
+          "shoulderFlex": 165,
+          "shoulderAbd": 30,
+          "elbowFlex": 3,
+          "scapula": {
+            "protraction": 0.1,
+            "elevation": 0.3,
+            "upRot": 45
+          },
+          "hipFlexL": 10,
+          "kneeFlexL": 95,
+          "ankleDorsiL": -20
+        }
+      ],
+      "steps": [
+        {
+          "phase": "Hang",
+          "text": "Stand with your toes on a box under the bar and hang with straight arms, knees bent."
+        },
+        {
+          "phase": "Pull",
+          "text": "Pull up; let the legs press only as much as needed."
+        },
+        {
+          "phase": "Top",
+          "text": "Get the chin over the bar."
+        },
+        {
+          "phase": "Lower",
+          "text": "Lower slowly; reduce the leg help over time."
+        }
+      ],
+      "mistakes": [
+        {
+          "id": "legs",
+          "name": "Legs do the work",
+          "looks": "The legs stand you up and the arms barely bend.",
+          "fix": "Use less leg; put less weight on the box.",
+          "why": "Use only the minimum leg strength to complete the rep.",
+          "pose": {
+            "elbowFlex": -60,
+            "shoulderFlex": 60
+          },
+          "refs": [
+            "healthline-assisted"
+          ],
+          "phase": "Top"
+        }
+      ]
+    },
+    {
+      "id": "box-assisted",
+      "name": "Box-assisted pull-up",
+      "match": "box.*assisted|box assisted",
+      "change": "Toes on a box under the bar, knees bent at the bottom. The legs press only as much as needed to get the chin over the bar; lower slowly. One-leg: only one foot on the box.",
+      "keyframes": [
+        {
+          "t": 0,
+          "trunk": 0,
+          "neck": 0,
+          "hipFlex": 35,
+          "kneeFlex": 90,
+          "ankleDorsi": -20,
+          "forearm": 80,
+          "wristExt": 0,
+          "shoulderFlex": 165,
+          "shoulderAbd": 30,
+          "elbowFlex": 3,
+          "scapula": {
+            "protraction": 0.1,
+            "elevation": 0.3,
+            "upRot": 45
+          },
+          "phase": "Hang",
+          "note": "Arms straight, toes on the box, knees bent; shoulders start the pull.",
+          "refs": [
+            "boxrox-scale",
+            "healthline-assisted",
+            "atg-pullscale"
+          ]
+        },
+        {
+          "t": 0.15,
+          "trunk": -5,
+          "neck": 0,
+          "hipFlex": 20,
+          "kneeFlex": 50,
+          "ankleDorsi": -25,
+          "forearm": 80,
+          "wristExt": 5,
+          "shoulderFlex": 95,
+          "shoulderAbd": 40,
+          "elbowFlex": 90,
+          "scapula": {
+            "protraction": -0.5,
+            "elevation": -0.4,
+            "upRot": 25
+          },
+          "phase": "Pull",
+          "note": "Pull with the arms and back; the legs press only as much as needed.",
+          "refs": [
+            "boxrox-scale",
+            "healthline-assisted",
+            "atg-pullscale"
+          ]
+        },
+        {
+          "t": 0.3,
+          "trunk": -10,
+          "neck": 0,
+          "hipFlex": 8,
+          "kneeFlex": 15,
+          "ankleDorsi": -30,
+          "forearm": 80,
+          "wristExt": 5,
+          "shoulderFlex": 20,
+          "shoulderAbd": 30,
+          "elbowFlex": 135,
+          "scapula": {
+            "protraction": -0.7,
+            "elevation": -0.5,
+            "upRot": 10
+          },
+          "phase": "Top",
+          "note": "Chin over the bar, elbows down by the ribs, toes still on the box.",
+          "refs": [
+            "boxrox-scale",
+            "healthline-assisted",
+            "atg-pullscale"
+          ]
+        },
+        {
+          "t": 0.5,
+          "trunk": -10,
+          "neck": 0,
+          "hipFlex": 8,
+          "kneeFlex": 15,
+          "ankleDorsi": -30,
+          "forearm": 80,
+          "wristExt": 5,
+          "shoulderFlex": 20,
+          "shoulderAbd": 30,
+          "elbowFlex": 135,
+          "scapula": {
+            "protraction": -0.7,
+            "elevation": -0.5,
+            "upRot": 10
+          }
+        },
+        {
+          "t": 0.7,
+          "trunk": -5,
+          "neck": 0,
+          "hipFlex": 20,
+          "kneeFlex": 50,
+          "ankleDorsi": -25,
+          "forearm": 80,
+          "wristExt": 5,
+          "shoulderFlex": 95,
+          "shoulderAbd": 40,
+          "elbowFlex": 90,
+          "scapula": {
+            "protraction": -0.5,
+            "elevation": -0.4,
+            "upRot": 25
+          },
+          "phase": "Lower",
+          "note": "Lower slowly with as little leg help as you can.",
+          "refs": [
+            "boxrox-scale",
+            "healthline-assisted",
+            "atg-pullscale"
+          ]
+        },
+        {
+          "t": 1.0,
+          "trunk": 0,
+          "neck": 0,
+          "hipFlex": 35,
+          "kneeFlex": 90,
+          "ankleDorsi": -20,
+          "forearm": 80,
+          "wristExt": 0,
+          "shoulderFlex": 165,
+          "shoulderAbd": 30,
+          "elbowFlex": 3,
+          "scapula": {
+            "protraction": 0.1,
+            "elevation": 0.3,
+            "upRot": 45
+          }
+        }
+      ],
+      "steps": [
+        {
+          "phase": "Hang",
+          "text": "Stand with your toes on a box under the bar and hang with straight arms, knees bent."
+        },
+        {
+          "phase": "Pull",
+          "text": "Pull up; let the legs press only as much as needed."
+        },
+        {
+          "phase": "Top",
+          "text": "Get the chin over the bar."
+        },
+        {
+          "phase": "Lower",
+          "text": "Lower slowly; reduce the leg help over time."
+        }
+      ],
+      "mistakes": [
+        {
+          "id": "legs",
+          "name": "Legs do the work",
+          "looks": "The legs stand you up and the arms barely bend.",
+          "fix": "Use less leg; put less weight on the box.",
+          "why": "Use only the minimum leg strength to complete the rep.",
+          "pose": {
+            "elbowFlex": -60,
+            "shoulderFlex": 60
+          },
+          "refs": [
+            "healthline-assisted"
+          ],
+          "phase": "Top"
+        }
+      ]
+    },
+    {
+      "id": "jumping",
+      "name": "Jumping pull-up",
+      "match": "jumping",
+      "change": "A bar slightly above head height. Bend the knees until the arms are straight, jump and pull at the same time to get the chin over the bar, then lower under control and land softly.",
+      "keyframes": [
+        {
+          "t": 0,
+          "trunk": 5,
+          "neck": 0,
+          "hipFlex": 40,
+          "kneeFlex": 55,
+          "ankleDorsi": 20,
+          "forearm": 80,
+          "wristExt": 0,
+          "shoulderFlex": 170,
+          "shoulderAbd": 25,
+          "elbowFlex": 3,
+          "scapula": {
+            "protraction": 0.1,
+            "elevation": 0.3,
+            "upRot": 45
+          },
+          "phase": "Dip",
+          "note": "Hold the bar overhand at shoulder width; bend the knees until the arms are straight.",
+          "refs": [
+            "fitnessvolt-jumping",
+            "boxrox-scale"
+          ]
+        },
+        {
+          "t": 0.15,
+          "trunk": -10,
+          "neck": 0,
+          "hipFlex": 8,
+          "kneeFlex": 10,
+          "ankleDorsi": -30,
+          "forearm": 80,
+          "wristExt": 5,
+          "shoulderFlex": 20,
+          "shoulderAbd": 30,
+          "elbowFlex": 135,
+          "scapula": {
+            "protraction": -0.7,
+            "elevation": -0.5,
+            "upRot": 10
+          },
+          "phase": "Top",
+          "note": "Jump and pull together: chin over the bar, elbows down by the ribs.",
+          "refs": [
+            "fitnessvolt-jumping",
+            "boxrox-scale"
+          ]
+        },
+        {
+          "t": 0.3,
+          "trunk": -10,
+          "neck": 0,
+          "hipFlex": 8,
+          "kneeFlex": 10,
+          "ankleDorsi": -30,
+          "forearm": 80,
+          "wristExt": 5,
+          "shoulderFlex": 20,
+          "shoulderAbd": 30,
+          "elbowFlex": 135,
+          "scapula": {
+            "protraction": -0.7,
+            "elevation": -0.5,
+            "upRot": 10
+          }
+        },
+        {
+          "t": 0.6,
+          "trunk": -6,
+          "neck": 0,
+          "hipFlex": 8,
+          "kneeFlex": 10,
+          "ankleDorsi": -30,
+          "forearm": 80,
+          "wristExt": 5,
+          "shoulderFlex": 95,
+          "shoulderAbd": 40,
+          "elbowFlex": 90,
+          "scapula": {
+            "protraction": -0.5,
+            "elevation": -0.4,
+            "upRot": 25
+          },
+          "phase": "Lower",
+          "note": "Lower slowly with the arms and back, not a drop.",
+          "refs": [
+            "fitnessvolt-jumping",
+            "boxrox-scale"
+          ]
+        },
+        {
+          "t": 0.85,
+          "trunk": 5,
+          "neck": 0,
+          "hipFlex": 40,
+          "kneeFlex": 55,
+          "ankleDorsi": 20,
+          "forearm": 80,
+          "wristExt": 0,
+          "shoulderFlex": 170,
+          "shoulderAbd": 25,
+          "elbowFlex": 3,
+          "scapula": {
+            "protraction": 0.1,
+            "elevation": 0.3,
+            "upRot": 45
+          },
+          "phase": "Land",
+          "note": "Land softly on bent knees, arms straight on the bar.",
+          "refs": [
+            "fitnessvolt-jumping"
+          ]
+        },
+        {
+          "t": 1.0,
+          "trunk": 5,
+          "neck": 0,
+          "hipFlex": 40,
+          "kneeFlex": 55,
+          "ankleDorsi": 20,
+          "forearm": 80,
+          "wristExt": 0,
+          "shoulderFlex": 170,
+          "shoulderAbd": 25,
+          "elbowFlex": 3,
+          "scapula": {
+            "protraction": 0.1,
+            "elevation": 0.3,
+            "upRot": 45
+          }
+        }
+      ],
+      "steps": [
+        {
+          "phase": "Dip",
+          "text": "Hold the bar and bend your knees until the arms are straight."
+        },
+        {
+          "phase": "Top",
+          "text": "Jump and pull at the same time to get the chin over the bar."
+        },
+        {
+          "phase": "Lower",
+          "text": "Lower slowly with your arms and back."
+        },
+        {
+          "phase": "Land",
+          "text": "Land softly on bent knees."
+        }
+      ],
+      "mistakes": [
+        {
+          "id": "drop",
+          "name": "Dropping",
+          "looks": "The body drops from the top straight to the floor.",
+          "fix": "Brake with the arms and back all the way down.",
+          "why": "The slow lowering is where the strength comes from.",
+          "pose": {
+            "elbowFlex": -60,
+            "shoulderFlex": 60
+          },
+          "refs": [
+            "fitnessvolt-jumping",
+            "boxrox-scale"
+          ],
+          "phase": "Lower"
+        }
+      ]
+    },
+    {
+      "id": "one-arm-negative",
+      "name": "One-arm negative pull-up",
+      "match": "eccentric single arm|single arm negative|one arm negative",
+      "change": "Start at the top with the chin over the bar (both hands or a step), let go with one hand, and lower slowly on the other arm. About 10 seconds down.",
+      "seconds": 10.0,
+      "keyframes": [
+        {
+          "t": 0,
+          "trunk": -15,
+          "neck": 0,
+          "hipFlex": 5,
+          "kneeFlex": 0,
+          "ankleDorsi": -30,
+          "forearm": 80,
+          "wristExt": 5,
+          "shoulderFlex": 25,
+          "shoulderAbd": 10,
+          "elbowFlex": 140,
+          "scapula": {
+            "protraction": -0.6,
+            "elevation": -0.4,
+            "upRot": 10
+          },
+          "shoulderFlexL": 10,
+          "shoulderAbdL": 25,
+          "elbowFlexL": 15,
+          "forearmL": 80,
+          "phase": "Top",
+          "note": "Chin over the bar on one arm, upper arm tight to the side, free arm out to the side.",
+          "refs": [
+            "fitnessvolt-onearm",
+            "kavadlo-onearm",
+            "dummies-onearm"
+          ]
+        },
+        {
+          "t": 0.15,
+          "trunk": -15,
+          "neck": 0,
+          "hipFlex": 5,
+          "kneeFlex": 0,
+          "ankleDorsi": -30,
+          "forearm": 80,
+          "wristExt": 5,
+          "shoulderFlex": 25,
+          "shoulderAbd": 10,
+          "elbowFlex": 140,
+          "scapula": {
+            "protraction": -0.6,
+            "elevation": -0.4,
+            "upRot": 10
+          },
+          "shoulderFlexL": 10,
+          "shoulderAbdL": 25,
+          "elbowFlexL": 15,
+          "forearmL": 80
+        },
+        {
+          "t": 0.45,
+          "trunk": -8,
+          "neck": 0,
+          "hipFlex": 5,
+          "kneeFlex": 0,
+          "ankleDorsi": -30,
+          "forearm": 80,
+          "wristExt": 5,
+          "shoulderFlex": 100,
+          "shoulderAbd": 15,
+          "elbowFlex": 90,
+          "scapula": {
+            "protraction": -0.4,
+            "elevation": -0.3,
+            "upRot": 25
+          },
+          "shoulderFlexL": 10,
+          "shoulderAbdL": 25,
+          "elbowFlexL": 15,
+          "forearmL": 80,
+          "phase": "Lower",
+          "note": "Lower slowly and evenly; the elbow stays close to the ribs. Stop before you drop.",
+          "refs": [
+            "fitnessvolt-onearm",
+            "kavadlo-onearm"
+          ]
+        },
+        {
+          "t": 0.75,
+          "trunk": 0,
+          "neck": 0,
+          "hipFlex": 5,
+          "kneeFlex": 0,
+          "ankleDorsi": -30,
+          "forearm": 80,
+          "wristExt": 0,
+          "shoulderFlex": 170,
+          "shoulderAbd": 10,
+          "elbowFlex": 3,
+          "scapula": {
+            "protraction": 0.0,
+            "elevation": 0.2,
+            "upRot": 45
+          },
+          "shoulderFlexL": 10,
+          "shoulderAbdL": 25,
+          "elbowFlexL": 15,
+          "forearmL": 80,
+          "phase": "Hang",
+          "note": "Reach a straight arm under control, then step or pull back up to the top.",
+          "refs": [
+            "fitnessvolt-onearm",
+            "dummies-onearm"
+          ]
+        },
+        {
+          "t": 1.0,
+          "trunk": -15,
+          "neck": 0,
+          "hipFlex": 5,
+          "kneeFlex": 0,
+          "ankleDorsi": -30,
+          "forearm": 80,
+          "wristExt": 5,
+          "shoulderFlex": 25,
+          "shoulderAbd": 10,
+          "elbowFlex": 140,
+          "scapula": {
+            "protraction": -0.6,
+            "elevation": -0.4,
+            "upRot": 10
+          },
+          "shoulderFlexL": 10,
+          "shoulderAbdL": 25,
+          "elbowFlexL": 15,
+          "forearmL": 80
+        }
+      ],
+      "steps": [
+        {
+          "phase": "Top",
+          "text": "Get the chin over the bar, then let go with one hand."
+        },
+        {
+          "phase": "Lower",
+          "text": "Lower slowly on one arm, about 10 seconds."
+        },
+        {
+          "phase": "Hang",
+          "text": "Reach a straight arm, then return to the top for the next rep."
+        }
+      ],
+      "mistakes": [
+        {
+          "id": "drop",
+          "name": "Dropping",
+          "looks": "The body drops fast through the bottom half.",
+          "fix": "Lower only as far as you control; use a towel or band for the rest.",
+          "why": "A drop on one arm jerks the elbow and shoulder.",
+          "pose": {
+            "elbowFlex": -50,
+            "shoulderFlex": 40
+          },
+          "refs": [
+            "fitnessvolt-onearm"
+          ],
+          "phase": "Lower"
+        }
+      ]
+    },
+    {
+      "id": "one-arm",
+      "name": "One-arm pull-up",
+      "match": "one arm|one-arm|one hand pull|single arm pull",
+      "change": "One hand on the bar over the middle of the body; the free arm hangs or reaches out to the side. Some twist toward the bar is normal. Switch arms between sets.",
+      "keyframes": [
+        {
+          "t": 0,
+          "trunk": 0,
+          "neck": 0,
+          "hipFlex": 5,
+          "kneeFlex": 0,
+          "ankleDorsi": -30,
+          "forearm": 80,
+          "wristExt": 0,
+          "shoulderFlex": 170,
+          "shoulderAbd": 10,
+          "elbowFlex": 3,
+          "scapula": {
+            "protraction": 0.0,
+            "elevation": 0.2,
+            "upRot": 45
+          },
+          "shoulderFlexL": 10,
+          "shoulderAbdL": 25,
+          "elbowFlexL": 15,
+          "forearmL": 80,
+          "phase": "Hang",
+          "note": "Hang from one straight arm, shoulder pulled down a little, body long and braced, free arm out to the side.",
+          "refs": [
+            "fitnessvolt-onearm",
+            "kavadlo-onearm",
+            "dummies-onearm"
+          ]
+        },
+        {
+          "t": 0.15,
+          "trunk": -8,
+          "neck": 0,
+          "hipFlex": 5,
+          "kneeFlex": 0,
+          "ankleDorsi": -30,
+          "forearm": 80,
+          "wristExt": 5,
+          "shoulderFlex": 100,
+          "shoulderAbd": 15,
+          "elbowFlex": 90,
+          "scapula": {
+            "protraction": -0.4,
+            "elevation": -0.3,
+            "upRot": 25
+          },
+          "shoulderFlexL": 10,
+          "shoulderAbdL": 25,
+          "elbowFlexL": 15,
+          "forearmL": 80,
+          "phase": "Pull",
+          "note": "Pull the working shoulder down, then the elbow down to the ribs. Body still: no kick, no swing.",
+          "refs": [
+            "fitnessvolt-onearm",
+            "kavadlo-onearm",
+            "dummies-onearm"
+          ]
+        },
+        {
+          "t": 0.3,
+          "trunk": -15,
+          "neck": 0,
+          "hipFlex": 5,
+          "kneeFlex": 0,
+          "ankleDorsi": -30,
+          "forearm": 80,
+          "wristExt": 5,
+          "shoulderFlex": 25,
+          "shoulderAbd": 10,
+          "elbowFlex": 140,
+          "scapula": {
+            "protraction": -0.6,
+            "elevation": -0.4,
+            "upRot": 10
+          },
+          "shoulderFlexL": 10,
+          "shoulderAbdL": 25,
+          "elbowFlexL": 15,
+          "forearmL": 80,
+          "phase": "Top",
+          "note": "Chin or throat to the bar, upper arm tight to the side. Hold the top for a moment.",
+          "refs": [
+            "fitnessvolt-onearm",
+            "kavadlo-onearm",
+            "dummies-onearm"
+          ]
+        },
+        {
+          "t": 0.5,
+          "trunk": -15,
+          "neck": 0,
+          "hipFlex": 5,
+          "kneeFlex": 0,
+          "ankleDorsi": -30,
+          "forearm": 80,
+          "wristExt": 5,
+          "shoulderFlex": 25,
+          "shoulderAbd": 10,
+          "elbowFlex": 140,
+          "scapula": {
+            "protraction": -0.6,
+            "elevation": -0.4,
+            "upRot": 10
+          },
+          "shoulderFlexL": 10,
+          "shoulderAbdL": 25,
+          "elbowFlexL": 15,
+          "forearmL": 80
+        },
+        {
+          "t": 0.7,
+          "trunk": -8,
+          "neck": 0,
+          "hipFlex": 5,
+          "kneeFlex": 0,
+          "ankleDorsi": -30,
+          "forearm": 80,
+          "wristExt": 5,
+          "shoulderFlex": 100,
+          "shoulderAbd": 15,
+          "elbowFlex": 90,
+          "scapula": {
+            "protraction": -0.4,
+            "elevation": -0.3,
+            "upRot": 25
+          },
+          "shoulderFlexL": 10,
+          "shoulderAbdL": 25,
+          "elbowFlexL": 15,
+          "forearmL": 80,
+          "phase": "Lower",
+          "note": "Lower slowly, through the same halfway point, to a straight arm.",
+          "refs": [
+            "fitnessvolt-onearm",
+            "kavadlo-onearm"
+          ]
+        },
+        {
+          "t": 1.0,
+          "trunk": 0,
+          "neck": 0,
+          "hipFlex": 5,
+          "kneeFlex": 0,
+          "ankleDorsi": -30,
+          "forearm": 80,
+          "wristExt": 0,
+          "shoulderFlex": 170,
+          "shoulderAbd": 10,
+          "elbowFlex": 3,
+          "scapula": {
+            "protraction": 0.0,
+            "elevation": 0.2,
+            "upRot": 45
+          },
+          "shoulderFlexL": 10,
+          "shoulderAbdL": 25,
+          "elbowFlexL": 15,
+          "forearmL": 80
+        }
+      ],
+      "steps": [
+        {
+          "phase": "Hang",
+          "text": "Hang from one hand, arm straight, the free arm out to the side."
+        },
+        {
+          "phase": "Pull",
+          "text": "Pull the shoulder down first, then drive the elbow down to your ribs."
+        },
+        {
+          "phase": "Top",
+          "text": "Bring your chin or throat to the bar with the upper arm tight to your side."
+        },
+        {
+          "phase": "Lower",
+          "text": "Lower slowly to a straight arm. Switch arms between sets."
+        }
+      ],
+      "mistakes": [
+        {
+          "id": "kick",
+          "name": "Kicking up",
+          "looks": "The legs kick and swing to get the chin up.",
+          "fix": "Brace the body and pull from a still hang; use a lighter assist if needed.",
+          "why": "A kick turns the lift into a swing and jerks the elbow and shoulder.",
+          "pose": {
+            "hipFlex": 50,
+            "kneeFlex": 60
+          },
+          "refs": [
+            "fitnessvolt-onearm"
+          ],
+          "phase": "Pull"
+        },
+        {
+          "id": "half",
+          "name": "Half rep",
+          "looks": "The chin stops well below the bar.",
+          "fix": "Pull until the throat reaches the bar, or use an assist.",
+          "why": "The top is the hardest and most useful part.",
+          "pose": {
+            "elbowFlex": -55,
+            "shoulderFlex": 45
+          },
+          "refs": [
+            "dummies-onearm"
+          ],
+          "phase": "Top"
+        }
+      ],
+      "variations": [
+        {
+          "id": "wrist-assist",
+          "name": "Free hand on the wrist",
+          "stage": "wrist",
+          "note": "The free hand holds the working wrist; move it down toward the elbow as you get stronger.",
+          "why": "A step between the archer pull-up and the full one-arm pull-up.",
+          "refs": [
+            "kavadlo-onearm",
+            "fitnessvolt-onearm"
+          ]
+        },
+        {
+          "id": "towel-assist",
+          "name": "Free hand on a towel",
+          "stage": "towel",
+          "note": "The free hand holds a towel over the bar, at eye level or lower, and helps only as much as needed.",
+          "why": "The lower the towel hand, the less it helps.",
+          "refs": [
+            "fitnessvolt-onearm"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "one-hand-hang",
+      "name": "One-hand hang",
+      "match": "one handed hang|one hand hang|one arm hang|one-arm hang",
+      "change": "Hang from one straight arm, the shoulder pulled down a little, the free arm at the side. Some turning is normal. Learn it with toes on a box first.",
+      "loop": "hold",
+      "keyframes": [
+        {
+          "t": 0,
+          "trunk": 0,
+          "neck": 0,
+          "hipFlex": 0,
+          "kneeFlex": 0,
+          "ankleDorsi": -30,
+          "forearm": 80,
+          "wristExt": 0,
+          "shoulderFlex": 170,
+          "shoulderAbd": 10,
+          "elbowFlex": 3,
+          "scapula": {
+            "protraction": 0.0,
+            "elevation": 0.0,
+            "upRot": 45
+          },
+          "shoulderFlexL": 10,
+          "shoulderAbdL": 25,
+          "elbowFlexL": 15,
+          "forearmL": 80,
+          "phase": "Hang",
+          "note": "One straight arm, shoulder pulled a little down from the ear, body long and still, free arm at the side.",
+          "refs": [
+            "gmb-hanging",
+            "fitnessvolt-onearm",
+            "kavadlo-onearm"
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "phase": "Hang",
+          "text": "Hang from one hand for the time set, then switch hands."
+        }
+      ],
+      "mistakes": [
+        {
+          "id": "shrug",
+          "name": "Shoulder hangs at the ear",
+          "looks": "The working shoulder rises right up to the ear.",
+          "fix": "Pull the shoulder blade down a little and keep it there.",
+          "why": "A fully relaxed one-arm hang loads the shoulder joint, not the muscles.",
+          "pose": {
+            "scapula": {
+              "elevation": 0.9
+            }
+          },
+          "refs": [
+            "gmb-hanging"
+          ],
+          "phase": "Hang"
+        }
+      ]
+    },
+    {
+      "id": "alternating-hang",
+      "name": "Alternating hang",
+      "match": "alternating dead hang|alternating hang",
+      "change": "Hang from both hands, then let go with one hand for a few seconds, then the other. Shoulders stay a little pulled down.",
+      "keyframes": [
+        {
+          "t": 0,
+          "trunk": 0,
+          "neck": 0,
+          "hipFlex": 0,
+          "kneeFlex": 0,
+          "ankleDorsi": -30,
+          "forearm": 80,
+          "wristExt": 0,
+          "shoulderFlex": 165,
+          "shoulderAbd": 25,
+          "elbowFlex": 3,
+          "scapula": {
+            "protraction": 0.1,
+            "elevation": 0.2,
+            "upRot": 48
+          },
+          "phase": "Hang",
+          "note": "Both hands, arms straight, body still.",
+          "refs": [
+            "gmb-hanging",
+            "fitnessvolt-onearm",
+            "kavadlo-onearm"
+          ]
+        },
+        {
+          "t": 0.25,
+          "trunk": 0,
+          "neck": 0,
+          "hipFlex": 0,
+          "kneeFlex": 0,
+          "ankleDorsi": -30,
+          "forearm": 80,
+          "wristExt": 0,
+          "shoulderFlex": 170,
+          "shoulderAbd": 10,
+          "elbowFlex": 3,
+          "scapula": {
+            "protraction": 0.0,
+            "elevation": 0.0,
+            "upRot": 45
+          },
+          "shoulderFlexL": 10,
+          "shoulderAbdL": 25,
+          "elbowFlexL": 15,
+          "forearmL": 80,
+          "phase": "One hand",
+          "note": "Let go with the left hand: hang from the right, shoulder pulled a little down, body still.",
+          "refs": [
+            "gmb-hanging",
+            "fitnessvolt-onearm",
+            "kavadlo-onearm"
+          ]
+        },
+        {
+          "t": 0.5,
+          "trunk": 0,
+          "neck": 0,
+          "hipFlex": 0,
+          "kneeFlex": 0,
+          "ankleDorsi": -30,
+          "forearm": 80,
+          "wristExt": 0,
+          "shoulderFlex": 165,
+          "shoulderAbd": 25,
+          "elbowFlex": 3,
+          "scapula": {
+            "protraction": 0.1,
+            "elevation": 0.2,
+            "upRot": 48
+          }
+        },
+        {
+          "t": 0.75,
+          "trunk": 0,
+          "neck": 0,
+          "hipFlex": 0,
+          "kneeFlex": 0,
+          "ankleDorsi": -30,
+          "forearm": 80,
+          "wristExt": 0,
+          "shoulderFlex": 10,
+          "shoulderAbd": 25,
+          "elbowFlex": 15,
+          "scapula": {
+            "protraction": 0.0,
+            "elevation": 0.0,
+            "upRot": 45
+          },
+          "shoulderFlexL": 170,
+          "shoulderAbdL": 10,
+          "elbowFlexL": 3,
+          "forearmL": 80,
+          "phase": "One hand",
+          "note": "Then the other side: hang from the left hand.",
+          "refs": [
+            "gmb-hanging",
+            "fitnessvolt-onearm",
+            "kavadlo-onearm"
+          ]
+        },
+        {
+          "t": 1.0,
+          "trunk": 0,
+          "neck": 0,
+          "hipFlex": 0,
+          "kneeFlex": 0,
+          "ankleDorsi": -30,
+          "forearm": 80,
+          "wristExt": 0,
+          "shoulderFlex": 165,
+          "shoulderAbd": 25,
+          "elbowFlex": 3,
+          "scapula": {
+            "protraction": 0.1,
+            "elevation": 0.2,
+            "upRot": 48
+          }
+        }
+      ],
+      "steps": [
+        {
+          "phase": "Hang",
+          "text": "Hang from both hands with straight arms."
+        },
+        {
+          "phase": "One hand",
+          "text": "Let go with one hand for a few seconds, regrip, then let go with the other."
+        }
+      ],
+      "mistakes": [
+        {
+          "id": "swing",
+          "name": "Swinging",
+          "looks": "The body swings as the hands change.",
+          "fix": "Change hands slowly with the legs together and the body braced.",
+          "why": "A swing adds jerks on the hand that holds.",
+          "pose": {
+            "hipFlex": 30,
+            "kneeFlex": 40
+          },
+          "refs": [
+            "gmb-hanging"
+          ],
+          "phase": "One hand"
+        }
+      ]
+    },
+    {
+      "id": "board-hang",
+      "name": "Finger board hang",
+      "match": "slope hang|handboard hang$|hangboard hang$",
+      "change": "Hang from a finger board's sloper with open hands: elbows slightly bent, shoulders down. Feet on a chair take weight off if needed.",
+      "loop": "hold",
+      "keyframes": [
+        {
+          "t": 0,
+          "trunk": 0,
+          "neck": 0,
+          "hipFlex": 0,
+          "kneeFlex": 0,
+          "ankleDorsi": -30,
+          "forearm": 80,
+          "wristExt": 0,
+          "shoulderFlex": 165,
+          "shoulderAbd": 20,
+          "elbowFlex": 10,
+          "scapula": {
+            "protraction": 0.0,
+            "elevation": -0.1,
+            "upRot": 45
+          },
+          "phase": "Hang",
+          "note": "Open hands on the sloper, elbows slightly bent, shoulders away from the ears, body still.",
+          "refs": [
+            "rei-hangboard",
+            "exel2023",
+            "gmb-hanging"
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "phase": "Hang",
+          "text": "Hang for the time set with open hands, slightly bent elbows, shoulders down."
+        }
+      ],
+      "mistakes": [
+        {
+          "id": "lock",
+          "name": "Locked elbows and shrugged shoulders",
+          "looks": "The arms lock straight and the shoulders rise to the ears.",
+          "fix": "Keep a slight bend and pull the shoulders down.",
+          "why": "Locked, shrugged arms load the elbows and shoulder joints.",
+          "pose": {
+            "elbowFlex": -8,
+            "scapula": {
+              "elevation": 0.9
+            }
+          },
+          "refs": [
+            "rei-hangboard"
+          ],
+          "phase": "Hang"
+        }
+      ]
+    },
+    {
+      "id": "board-90",
+      "name": "Finger board hang, elbows at 90 degrees",
+      "match": "90 degree elbow",
+      "change": "Hang from the board's edges with both elbows held at 90 degrees (inside angle), forearms about vertical, shoulders down.",
+      "loop": "hold",
+      "keyframes": [
+        {
+          "t": 0,
+          "trunk": -5,
+          "neck": 0,
+          "hipFlex": 0,
+          "kneeFlex": 0,
+          "ankleDorsi": -30,
+          "forearm": 80,
+          "wristExt": 5,
+          "shoulderFlex": 105,
+          "shoulderAbd": 25,
+          "elbowFlex": 90,
+          "scapula": {
+            "protraction": -0.4,
+            "elevation": -0.3,
+            "upRot": 30
+          },
+          "phase": "Hang",
+          "note": "Both elbows held at 90 degrees inside, forearms near vertical, shoulders down, body still.",
+          "refs": [
+            "exel2023",
+            "rei-hangboard",
+            "gmb-hanging"
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "phase": "Hang",
+          "text": "Pull up until the elbows are at 90 degrees and hold for the time set."
+        }
+      ],
+      "mistakes": [
+        {
+          "id": "sag",
+          "name": "Elbows open",
+          "looks": "The elbows slowly straighten during the hold.",
+          "fix": "Stop the hold when you cannot keep the angle.",
+          "why": "The training effect is at the set elbow angle.",
+          "pose": {
+            "elbowFlex": -35,
+            "shoulderFlex": 30
+          },
+          "refs": [
+            "exel2023"
+          ],
+          "phase": "Hang"
+        }
+      ]
+    },
+    {
+      "id": "board-135",
+      "name": "Finger board hang, elbows at 135 degrees",
+      "match": "135 degree elbow",
+      "change": "Hang from the board's edges with both elbows held at 135 degrees (inside angle), forearms about vertical, shoulders down.",
+      "loop": "hold",
+      "keyframes": [
+        {
+          "t": 0,
+          "trunk": -5,
+          "neck": 0,
+          "hipFlex": 0,
+          "kneeFlex": 0,
+          "ankleDorsi": -30,
+          "forearm": 80,
+          "wristExt": 5,
+          "shoulderFlex": 140,
+          "shoulderAbd": 25,
+          "elbowFlex": 45,
+          "scapula": {
+            "protraction": -0.4,
+            "elevation": -0.3,
+            "upRot": 40
+          },
+          "phase": "Hang",
+          "note": "Both elbows held at 135 degrees inside, forearms near vertical, shoulders down, body still.",
+          "refs": [
+            "exel2023",
+            "rei-hangboard",
+            "gmb-hanging"
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "phase": "Hang",
+          "text": "Pull up until the elbows are at 135 degrees and hold for the time set."
+        }
+      ],
+      "mistakes": [
+        {
+          "id": "sag",
+          "name": "Elbows open",
+          "looks": "The elbows slowly straighten during the hold.",
+          "fix": "Stop the hold when you cannot keep the angle.",
+          "why": "The training effect is at the set elbow angle.",
+          "pose": {
+            "elbowFlex": -35,
+            "shoulderFlex": 30
+          },
+          "refs": [
+            "exel2023"
+          ],
+          "phase": "Hang"
+        }
+      ]
+    },
+    {
+      "id": "archer",
+      "name": "Archer pull-up",
+      "match": "archer",
+      "change": "A wide overhand grip; pull the body toward one hand while the other arm stays straight, then the other side. A step toward the one-arm pull-up.",
+      "keyframes": [
+        {
+          "t": 0,
+          "trunk": 0,
+          "neck": 0,
+          "hipFlex": 5,
+          "kneeFlex": 0,
+          "ankleDorsi": -30,
+          "forearm": 80,
+          "wristExt": 0,
+          "shoulderFlex": 160,
+          "shoulderAbd": 50,
+          "elbowFlex": 3,
+          "scapula": {
+            "protraction": 0.1,
+            "elevation": 0.3,
+            "upRot": 48
+          },
+          "phase": "Hang",
+          "note": "Wide overhand grip, about twice shoulder width, arms straight, body still.",
+          "refs": [
+            "kavadlo-onearm",
+            "ggr-pullvariations",
+            "fitnessvolt-onearm"
+          ]
+        },
+        {
+          "t": 0.12,
+          "trunk": -5,
+          "neck": 0,
+          "hipFlex": 5,
+          "kneeFlex": 0,
+          "ankleDorsi": -30,
+          "forearm": 80,
+          "wristExt": 5,
+          "shoulderFlex": 110,
+          "shoulderAbd": 45,
+          "elbowFlex": 90,
+          "shoulderFlexL": 150,
+          "shoulderAbdL": 75,
+          "elbowFlexL": 5,
+          "scapula": {
+            "protraction": -0.4,
+            "elevation": -0.3,
+            "upRot": 25
+          },
+          "phase": "Pull",
+          "note": "Pull toward the right hand; the left arm stays straight and slides out along the bar.",
+          "refs": [
+            "kavadlo-onearm",
+            "ggr-pullvariations",
+            "fitnessvolt-onearm"
+          ]
+        },
+        {
+          "t": 0.24,
+          "trunk": -8,
+          "neck": 0,
+          "hipFlex": 5,
+          "kneeFlex": 0,
+          "ankleDorsi": -30,
+          "forearm": 80,
+          "wristExt": 5,
+          "shoulderFlex": 40,
+          "shoulderAbd": 45,
+          "elbowFlex": 135,
+          "shoulderFlexL": 110,
+          "shoulderAbdL": 85,
+          "elbowFlexL": 5,
+          "scapula": {
+            "protraction": -0.6,
+            "elevation": -0.4,
+            "upRot": 15
+          },
+          "phase": "Top",
+          "note": "Chin to or over the bar beside the right hand; the left arm is straight.",
+          "refs": [
+            "kavadlo-onearm",
+            "ggr-pullvariations",
+            "fitnessvolt-onearm"
+          ]
+        },
+        {
+          "t": 0.36,
+          "trunk": -5,
+          "neck": 0,
+          "hipFlex": 5,
+          "kneeFlex": 0,
+          "ankleDorsi": -30,
+          "forearm": 80,
+          "wristExt": 5,
+          "shoulderFlex": 110,
+          "shoulderAbd": 45,
+          "elbowFlex": 90,
+          "shoulderFlexL": 150,
+          "shoulderAbdL": 75,
+          "elbowFlexL": 5,
+          "scapula": {
+            "protraction": -0.4,
+            "elevation": -0.3,
+            "upRot": 25
+          },
+          "phase": "Lower",
+          "note": "Lower under control to the wide hang before you pull to the other side.",
+          "refs": [
+            "kavadlo-onearm",
+            "ggr-pullvariations"
+          ]
+        },
+        {
+          "t": 0.5,
+          "trunk": 0,
+          "neck": 0,
+          "hipFlex": 5,
+          "kneeFlex": 0,
+          "ankleDorsi": -30,
+          "forearm": 80,
+          "wristExt": 0,
+          "shoulderFlex": 160,
+          "shoulderAbd": 50,
+          "elbowFlex": 3,
+          "scapula": {
+            "protraction": 0.1,
+            "elevation": 0.3,
+            "upRot": 48
+          }
+        },
+        {
+          "t": 0.62,
+          "trunk": -5,
+          "neck": 0,
+          "hipFlex": 5,
+          "kneeFlex": 0,
+          "ankleDorsi": -30,
+          "forearm": 80,
+          "wristExt": 5,
+          "shoulderFlex": 150,
+          "shoulderAbd": 75,
+          "elbowFlex": 5,
+          "shoulderFlexL": 110,
+          "shoulderAbdL": 45,
+          "elbowFlexL": 90,
+          "scapula": {
+            "protraction": -0.4,
+            "elevation": -0.3,
+            "upRot": 25
+          }
+        },
+        {
+          "t": 0.74,
+          "trunk": -8,
+          "neck": 0,
+          "hipFlex": 5,
+          "kneeFlex": 0,
+          "ankleDorsi": -30,
+          "forearm": 80,
+          "wristExt": 5,
+          "shoulderFlex": 110,
+          "shoulderAbd": 85,
+          "elbowFlex": 5,
+          "shoulderFlexL": 40,
+          "shoulderAbdL": 45,
+          "elbowFlexL": 135,
+          "scapula": {
+            "protraction": -0.6,
+            "elevation": -0.4,
+            "upRot": 15
+          },
+          "phase": "Top",
+          "note": "The other side: chin beside the left hand, the right arm straight.",
+          "refs": [
+            "kavadlo-onearm",
+            "ggr-pullvariations",
+            "fitnessvolt-onearm"
+          ]
+        },
+        {
+          "t": 0.86,
+          "trunk": -5,
+          "neck": 0,
+          "hipFlex": 5,
+          "kneeFlex": 0,
+          "ankleDorsi": -30,
+          "forearm": 80,
+          "wristExt": 5,
+          "shoulderFlex": 150,
+          "shoulderAbd": 75,
+          "elbowFlex": 5,
+          "shoulderFlexL": 110,
+          "shoulderAbdL": 45,
+          "elbowFlexL": 90,
+          "scapula": {
+            "protraction": -0.4,
+            "elevation": -0.3,
+            "upRot": 25
+          }
+        },
+        {
+          "t": 1.0,
+          "trunk": 0,
+          "neck": 0,
+          "hipFlex": 5,
+          "kneeFlex": 0,
+          "ankleDorsi": -30,
+          "forearm": 80,
+          "wristExt": 0,
+          "shoulderFlex": 160,
+          "shoulderAbd": 50,
+          "elbowFlex": 3,
+          "scapula": {
+            "protraction": 0.1,
+            "elevation": 0.3,
+            "upRot": 48
+          }
+        }
+      ],
+      "steps": [
+        {
+          "phase": "Hang",
+          "text": "Hang from a wide overhand grip with straight arms."
+        },
+        {
+          "phase": "Pull",
+          "text": "Pull your body toward one hand, keeping the other arm straight."
+        },
+        {
+          "phase": "Top",
+          "text": "Bring the chin to the bar beside the pulling hand."
+        },
+        {
+          "phase": "Lower",
+          "text": "Lower to the hang and pull to the other side."
+        }
+      ],
+      "mistakes": [
+        {
+          "id": "bent",
+          "name": "The straight arm bends",
+          "looks": "Both elbows bend, so it is a wide pull-up, not an archer.",
+          "fix": "Keep the helping arm straight; it only pushes along the bar.",
+          "why": "The straight arm is what moves the load to one side.",
+          "pose": {
+            "elbowFlexL": 60,
+            "shoulderAbdL": -30
+          },
+          "refs": [
+            "kavadlo-onearm"
+          ],
+          "phase": "Top"
+        }
+      ]
+    },
+    {
+      "id": "side-to-side",
+      "name": "Side-to-side pull-up",
+      "match": "side-to-side|side to side",
+      "change": "A wide overhand grip; each rep pulls the upper chest toward one hand, the next toward the other. Body leaned back about 30 degrees.",
+      "keyframes": [
+        {
+          "t": 0,
+          "trunk": 0,
+          "neck": 0,
+          "hipFlex": 5,
+          "kneeFlex": 0,
+          "ankleDorsi": -30,
+          "forearm": 80,
+          "wristExt": 0,
+          "shoulderFlex": 160,
+          "shoulderAbd": 45,
+          "elbowFlex": 3,
+          "scapula": {
+            "protraction": 0.1,
+            "elevation": 0.3,
+            "upRot": 48
+          },
+          "phase": "Hang",
+          "note": "Wide overhand grip, arms straight, body still.",
+          "refs": [
+            "bb-sidetoside",
+            "gornation-typewriter",
+            "kavadlo-onearm"
+          ]
+        },
+        {
+          "t": 0.15,
+          "trunk": -25,
+          "neck": 0,
+          "hipFlex": 10,
+          "kneeFlex": 0,
+          "ankleDorsi": -30,
+          "forearm": 80,
+          "wristExt": 5,
+          "shoulderFlex": 30,
+          "shoulderAbd": 45,
+          "elbowFlex": 125,
+          "shoulderFlexL": 80,
+          "shoulderAbdL": 70,
+          "elbowFlexL": 65,
+          "scapula": {
+            "protraction": -0.7,
+            "elevation": -0.5,
+            "upRot": 15
+          },
+          "phase": "Top",
+          "note": "Lean back and pull toward the right hand until the bar almost touches the upper chest.",
+          "refs": [
+            "bb-sidetoside",
+            "gornation-typewriter",
+            "kavadlo-onearm"
+          ]
+        },
+        {
+          "t": 0.3,
+          "trunk": -25,
+          "neck": 0,
+          "hipFlex": 10,
+          "kneeFlex": 0,
+          "ankleDorsi": -30,
+          "forearm": 80,
+          "wristExt": 5,
+          "shoulderFlex": 30,
+          "shoulderAbd": 45,
+          "elbowFlex": 125,
+          "shoulderFlexL": 80,
+          "shoulderAbdL": 70,
+          "elbowFlexL": 65,
+          "scapula": {
+            "protraction": -0.7,
+            "elevation": -0.5,
+            "upRot": 15
+          }
+        },
+        {
+          "t": 0.4,
+          "trunk": -15,
+          "neck": 0,
+          "hipFlex": 5,
+          "kneeFlex": 0,
+          "ankleDorsi": -30,
+          "forearm": 80,
+          "wristExt": 5,
+          "shoulderFlex": 100,
+          "shoulderAbd": 45,
+          "elbowFlex": 80,
+          "shoulderFlexL": 130,
+          "shoulderAbdL": 60,
+          "elbowFlexL": 35,
+          "scapula": {
+            "protraction": -0.5,
+            "elevation": -0.4,
+            "upRot": 25
+          },
+          "phase": "Lower",
+          "note": "Lower under control to the straight-arm hang, then pull to the other side.",
+          "refs": [
+            "bb-sidetoside",
+            "gornation-typewriter",
+            "kavadlo-onearm"
+          ]
+        },
+        {
+          "t": 0.5,
+          "trunk": 0,
+          "neck": 0,
+          "hipFlex": 5,
+          "kneeFlex": 0,
+          "ankleDorsi": -30,
+          "forearm": 80,
+          "wristExt": 0,
+          "shoulderFlex": 160,
+          "shoulderAbd": 45,
+          "elbowFlex": 3,
+          "scapula": {
+            "protraction": 0.1,
+            "elevation": 0.3,
+            "upRot": 48
+          }
+        },
+        {
+          "t": 0.65,
+          "trunk": -25,
+          "neck": 0,
+          "hipFlex": 10,
+          "kneeFlex": 0,
+          "ankleDorsi": -30,
+          "forearm": 80,
+          "wristExt": 5,
+          "shoulderFlex": 80,
+          "shoulderAbd": 70,
+          "elbowFlex": 65,
+          "shoulderFlexL": 30,
+          "shoulderAbdL": 45,
+          "elbowFlexL": 125,
+          "scapula": {
+            "protraction": -0.7,
+            "elevation": -0.5,
+            "upRot": 15
+          },
+          "phase": "Top",
+          "note": "The other side: upper chest toward the left hand.",
+          "refs": [
+            "bb-sidetoside",
+            "gornation-typewriter",
+            "kavadlo-onearm"
+          ]
+        },
+        {
+          "t": 0.8,
+          "trunk": -25,
+          "neck": 0,
+          "hipFlex": 10,
+          "kneeFlex": 0,
+          "ankleDorsi": -30,
+          "forearm": 80,
+          "wristExt": 5,
+          "shoulderFlex": 80,
+          "shoulderAbd": 70,
+          "elbowFlex": 65,
+          "shoulderFlexL": 30,
+          "shoulderAbdL": 45,
+          "elbowFlexL": 125,
+          "scapula": {
+            "protraction": -0.7,
+            "elevation": -0.5,
+            "upRot": 15
+          }
+        },
+        {
+          "t": 0.9,
+          "trunk": -15,
+          "neck": 0,
+          "hipFlex": 5,
+          "kneeFlex": 0,
+          "ankleDorsi": -30,
+          "forearm": 80,
+          "wristExt": 5,
+          "shoulderFlex": 130,
+          "shoulderAbd": 60,
+          "elbowFlex": 35,
+          "shoulderFlexL": 100,
+          "shoulderAbdL": 45,
+          "elbowFlexL": 80,
+          "scapula": {
+            "protraction": -0.5,
+            "elevation": -0.4,
+            "upRot": 25
+          }
+        },
+        {
+          "t": 1.0,
+          "trunk": 0,
+          "neck": 0,
+          "hipFlex": 5,
+          "kneeFlex": 0,
+          "ankleDorsi": -30,
+          "forearm": 80,
+          "wristExt": 0,
+          "shoulderFlex": 160,
+          "shoulderAbd": 45,
+          "elbowFlex": 3,
+          "scapula": {
+            "protraction": 0.1,
+            "elevation": 0.3,
+            "upRot": 48
+          }
+        }
+      ],
+      "steps": [
+        {
+          "phase": "Hang",
+          "text": "Hang from a wide overhand grip."
+        },
+        {
+          "phase": "Top",
+          "text": "Lean back and pull toward one hand until the bar almost touches the upper chest."
+        },
+        {
+          "phase": "Lower",
+          "text": "Lower to the hang; the next rep goes to the other side."
+        }
+      ],
+      "mistakes": [
+        {
+          "id": "half",
+          "name": "Half rep",
+          "looks": "The pull stops with the chin below the bar.",
+          "fix": "Pull until the bar almost touches the upper chest.",
+          "why": "The top is where the pulling side does its work.",
+          "pose": {
+            "elbowFlex": -50,
+            "shoulderFlex": 50
+          },
+          "refs": [
+            "bb-sidetoside"
+          ],
+          "phase": "Top"
+        }
+      ]
+    },
+    {
+      "id": "uneven",
+      "name": "Uneven pull-up",
+      "match": "uneven",
+      "change": "One hand on the bar, the other on a towel over the bar, at eye level or lower. The bar arm does most of the work. Switch sides halfway through the set.",
+      "keyframes": [
+        {
+          "t": 0,
+          "trunk": 0,
+          "neck": 0,
+          "hipFlex": 5,
+          "kneeFlex": 0,
+          "ankleDorsi": -30,
+          "forearm": 80,
+          "wristExt": 0,
+          "shoulderFlex": 170,
+          "shoulderAbd": 15,
+          "elbowFlex": 3,
+          "shoulderFlexL": 150,
+          "shoulderAbdL": 25,
+          "elbowFlexL": 30,
+          "scapula": {
+            "protraction": 0.1,
+            "elevation": 0.3,
+            "upRot": 45
+          },
+          "phase": "Hang",
+          "note": "Bar hand straight; the other hand holds the towel lower down. Body still.",
+          "refs": [
+            "fitnessvolt-onearm",
+            "exercisecom-uneven",
+            "kavadlo-onearm"
+          ]
+        },
+        {
+          "t": 0.15,
+          "trunk": -5,
+          "neck": 0,
+          "hipFlex": 5,
+          "kneeFlex": 0,
+          "ankleDorsi": -30,
+          "forearm": 80,
+          "wristExt": 5,
+          "shoulderFlex": 100,
+          "shoulderAbd": 15,
+          "elbowFlex": 90,
+          "shoulderFlexL": 90,
+          "shoulderAbdL": 30,
+          "elbowFlexL": 110,
+          "scapula": {
+            "protraction": -0.4,
+            "elevation": -0.3,
+            "upRot": 25
+          },
+          "phase": "Pull",
+          "note": "Pull with the bar arm; the towel hand helps only as much as it must.",
+          "refs": [
+            "fitnessvolt-onearm",
+            "exercisecom-uneven",
+            "kavadlo-onearm"
+          ]
+        },
+        {
+          "t": 0.3,
+          "trunk": -8,
+          "neck": 0,
+          "hipFlex": 5,
+          "kneeFlex": 0,
+          "ankleDorsi": -30,
+          "forearm": 80,
+          "wristExt": 5,
+          "shoulderFlex": 25,
+          "shoulderAbd": 10,
+          "elbowFlex": 140,
+          "shoulderFlexL": 10,
+          "shoulderAbdL": 30,
+          "elbowFlexL": 130,
+          "scapula": {
+            "protraction": -0.6,
+            "elevation": -0.4,
+            "upRot": 10
+          },
+          "phase": "Top",
+          "note": "Chest up toward the bar, chin over it, bar-arm elbow by the ribs.",
+          "refs": [
+            "fitnessvolt-onearm",
+            "exercisecom-uneven",
+            "kavadlo-onearm"
+          ]
+        },
+        {
+          "t": 0.5,
+          "trunk": -8,
+          "neck": 0,
+          "hipFlex": 5,
+          "kneeFlex": 0,
+          "ankleDorsi": -30,
+          "forearm": 80,
+          "wristExt": 5,
+          "shoulderFlex": 25,
+          "shoulderAbd": 10,
+          "elbowFlex": 140,
+          "shoulderFlexL": 10,
+          "shoulderAbdL": 30,
+          "elbowFlexL": 130,
+          "scapula": {
+            "protraction": -0.6,
+            "elevation": -0.4,
+            "upRot": 10
+          }
+        },
+        {
+          "t": 0.7,
+          "trunk": -5,
+          "neck": 0,
+          "hipFlex": 5,
+          "kneeFlex": 0,
+          "ankleDorsi": -30,
+          "forearm": 80,
+          "wristExt": 5,
+          "shoulderFlex": 100,
+          "shoulderAbd": 15,
+          "elbowFlex": 90,
+          "shoulderFlexL": 90,
+          "shoulderAbdL": 30,
+          "elbowFlexL": 110,
+          "scapula": {
+            "protraction": -0.4,
+            "elevation": -0.3,
+            "upRot": 25
+          },
+          "phase": "Lower",
+          "note": "Lower under control to the hang.",
+          "refs": [
+            "exercisecom-uneven",
+            "fitnessvolt-onearm"
+          ]
+        },
+        {
+          "t": 1.0,
+          "trunk": 0,
+          "neck": 0,
+          "hipFlex": 5,
+          "kneeFlex": 0,
+          "ankleDorsi": -30,
+          "forearm": 80,
+          "wristExt": 0,
+          "shoulderFlex": 170,
+          "shoulderAbd": 15,
+          "elbowFlex": 3,
+          "shoulderFlexL": 150,
+          "shoulderAbdL": 25,
+          "elbowFlexL": 30,
+          "scapula": {
+            "protraction": 0.1,
+            "elevation": 0.3,
+            "upRot": 45
+          }
+        }
+      ],
+      "steps": [
+        {
+          "phase": "Hang",
+          "text": "One hand on the bar, the other on a towel over the bar, lower down."
+        },
+        {
+          "phase": "Pull",
+          "text": "Pull mostly with the bar arm."
+        },
+        {
+          "phase": "Top",
+          "text": "Bring the chest up to the bar."
+        },
+        {
+          "phase": "Lower",
+          "text": "Lower under control; switch sides halfway through the set."
+        }
+      ],
+      "mistakes": [
+        {
+          "id": "towel",
+          "name": "The towel arm does the work",
+          "looks": "The body twists toward the towel and its arm pulls hard.",
+          "fix": "Lower the towel hand or loosen it until the bar arm leads.",
+          "why": "The point is to load the bar arm more.",
+          "pose": {
+            "roll": -25
+          },
+          "refs": [
+            "fitnessvolt-onearm"
+          ],
+          "phase": "Top"
+        }
+      ]
+    },
+    {
+      "id": "commando",
+      "name": "Commando pull-up",
+      "match": "commando",
+      "change": "The bar runs front to back over the head; the hands are next to each other, one in front of the other, palms facing. The head passes the bar on alternate sides.",
+      "keyframes": [
+        {
+          "t": 0,
+          "trunk": 0,
+          "neck": 0,
+          "hipFlex": 5,
+          "kneeFlex": 0,
+          "ankleDorsi": -30,
+          "forearm": 80,
+          "wristExt": 0,
+          "shoulderFlex": 170,
+          "shoulderAbd": 5,
+          "elbowFlex": 3,
+          "scapula": {
+            "protraction": 0.1,
+            "elevation": 0.3,
+            "upRot": 48
+          },
+          "phase": "Hang",
+          "note": "Hands next to each other on a bar that runs front to back, arms long, legs together.",
+          "refs": [
+            "masterclass-commando",
+            "gornation-commando"
+          ]
+        },
+        {
+          "t": 0.12,
+          "trunk": -3,
+          "neck": 0,
+          "hipFlex": 5,
+          "kneeFlex": 0,
+          "ankleDorsi": -30,
+          "forearm": 80,
+          "wristExt": 5,
+          "trunkSide": -6,
+          "neckSide": -8,
+          "shoulderFlex": 110,
+          "shoulderAbd": 30,
+          "elbowFlex": 85,
+          "shoulderFlexL": 100,
+          "shoulderAbdL": 30,
+          "elbowFlexL": 95,
+          "scapula": {
+            "protraction": -0.4,
+            "elevation": -0.3,
+            "upRot": 25
+          },
+          "phase": "Pull",
+          "note": "Shoulder blades down, elbows toward the body; pull one side of the upper body toward the bar.",
+          "refs": [
+            "masterclass-commando",
+            "gornation-commando"
+          ]
+        },
+        {
+          "t": 0.22,
+          "trunk": -5,
+          "neck": 0,
+          "hipFlex": 5,
+          "kneeFlex": 0,
+          "ankleDorsi": -30,
+          "forearm": 80,
+          "wristExt": 5,
+          "trunkSide": -8,
+          "neckSide": -12,
+          "shoulderFlex": 40,
+          "shoulderAbd": 40,
+          "elbowFlex": 125,
+          "shoulderFlexL": 30,
+          "shoulderAbdL": 40,
+          "elbowFlexL": 140,
+          "scapula": {
+            "protraction": -0.6,
+            "elevation": -0.4,
+            "upRot": 12
+          },
+          "phase": "Top",
+          "note": "The head passes to the left of the bar; the chin clears it and the shoulder nears the bar.",
+          "refs": [
+            "masterclass-commando",
+            "gornation-commando"
+          ]
+        },
+        {
+          "t": 0.36,
+          "trunk": -3,
+          "neck": 0,
+          "hipFlex": 5,
+          "kneeFlex": 0,
+          "ankleDorsi": -30,
+          "forearm": 80,
+          "wristExt": 5,
+          "trunkSide": -6,
+          "neckSide": -8,
+          "shoulderFlex": 110,
+          "shoulderAbd": 30,
+          "elbowFlex": 85,
+          "shoulderFlexL": 100,
+          "shoulderAbdL": 30,
+          "elbowFlexL": 95,
+          "scapula": {
+            "protraction": -0.4,
+            "elevation": -0.3,
+            "upRot": 25
+          },
+          "phase": "Lower",
+          "note": "Lower under control to long arms.",
+          "refs": [
+            "masterclass-commando",
+            "gornation-commando"
+          ]
+        },
+        {
+          "t": 0.5,
+          "trunk": 0,
+          "neck": 0,
+          "hipFlex": 5,
+          "kneeFlex": 0,
+          "ankleDorsi": -30,
+          "forearm": 80,
+          "wristExt": 0,
+          "shoulderFlex": 170,
+          "shoulderAbd": 5,
+          "elbowFlex": 3,
+          "scapula": {
+            "protraction": 0.1,
+            "elevation": 0.3,
+            "upRot": 48
+          }
+        },
+        {
+          "t": 0.62,
+          "trunk": -3,
+          "neck": 0,
+          "hipFlex": 5,
+          "kneeFlex": 0,
+          "ankleDorsi": -30,
+          "forearm": 80,
+          "wristExt": 5,
+          "trunkSide": 6,
+          "neckSide": 8,
+          "shoulderFlex": 100,
+          "shoulderAbd": 30,
+          "elbowFlex": 95,
+          "shoulderFlexL": 110,
+          "shoulderAbdL": 30,
+          "elbowFlexL": 85,
+          "scapula": {
+            "protraction": -0.4,
+            "elevation": -0.3,
+            "upRot": 25
+          }
+        },
+        {
+          "t": 0.72,
+          "trunk": -5,
+          "neck": 0,
+          "hipFlex": 5,
+          "kneeFlex": 0,
+          "ankleDorsi": -30,
+          "forearm": 80,
+          "wristExt": 5,
+          "trunkSide": 8,
+          "neckSide": 12,
+          "shoulderFlex": 30,
+          "shoulderAbd": 40,
+          "elbowFlex": 140,
+          "shoulderFlexL": 40,
+          "shoulderAbdL": 40,
+          "elbowFlexL": 125,
+          "scapula": {
+            "protraction": -0.6,
+            "elevation": -0.4,
+            "upRot": 12
+          },
+          "phase": "Top",
+          "note": "Next rep, the other side: the head passes to the right of the bar.",
+          "refs": [
+            "masterclass-commando",
+            "gornation-commando"
+          ]
+        },
+        {
+          "t": 0.86,
+          "trunk": -3,
+          "neck": 0,
+          "hipFlex": 5,
+          "kneeFlex": 0,
+          "ankleDorsi": -30,
+          "forearm": 80,
+          "wristExt": 5,
+          "trunkSide": 6,
+          "neckSide": 8,
+          "shoulderFlex": 100,
+          "shoulderAbd": 30,
+          "elbowFlex": 95,
+          "shoulderFlexL": 110,
+          "shoulderAbdL": 30,
+          "elbowFlexL": 85,
+          "scapula": {
+            "protraction": -0.4,
+            "elevation": -0.3,
+            "upRot": 25
+          }
+        },
+        {
+          "t": 1.0,
+          "trunk": 0,
+          "neck": 0,
+          "hipFlex": 5,
+          "kneeFlex": 0,
+          "ankleDorsi": -30,
+          "forearm": 80,
+          "wristExt": 0,
+          "shoulderFlex": 170,
+          "shoulderAbd": 5,
+          "elbowFlex": 3,
+          "scapula": {
+            "protraction": 0.1,
+            "elevation": 0.3,
+            "upRot": 48
+          }
+        }
+      ],
+      "steps": [
+        {
+          "phase": "Hang",
+          "text": "Stand alongside the bar so it runs front to back; hands next to each other."
+        },
+        {
+          "phase": "Pull",
+          "text": "Pull one side of the upper body toward the bar."
+        },
+        {
+          "phase": "Top",
+          "text": "Bring the head beside the bar until the chin clears it."
+        },
+        {
+          "phase": "Lower",
+          "text": "Lower to long arms; the next rep goes to the other side."
+        }
+      ],
+      "mistakes": [
+        {
+          "id": "half",
+          "name": "Chin does not clear",
+          "looks": "The head stops beside the bar with the chin below it.",
+          "fix": "Pull until the chin clearly passes the bar.",
+          "why": "Full range on each side.",
+          "pose": {
+            "elbowFlex": -45,
+            "elbowFlexL": -45,
+            "shoulderFlex": 45,
+            "shoulderFlexL": 45
+          },
+          "refs": [
+            "gornation-commando"
+          ],
+          "phase": "Top"
+        }
+      ]
+    },
+    {
       "id": "assisted",
       "name": "Assisted pull-up",
       "match": "assist|band assisted|seated.*pull|seated.*chin|between chairs|bench pull|box|partner|jumping|sliding",

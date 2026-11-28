@@ -64,15 +64,23 @@ struct BodyweightStagingTests {
         #expect(try kind("scapular pull-up") is BarHangStaging)
         #expect(try kind("ring pull up") is BarHangStaging)
         #expect(try kind("top pull up hold") is BarHangStaging)
+        // Over the bar, one hand, feet down: their own stagings.
+        #expect(try kind("muscle up") is OverBarStaging)
+        #expect(try kind("kipping muscle up") is OverBarStaging)
+        #expect(try kind("one arm chin-up") is HangHoldStaging)
+        #expect(try kind("archer pull up") is HangHoldStaging)
+        #expect(try kind("ring archer pull up") is HangHoldStaging)
+        #expect(try kind("commando pull up") is HangHoldStaging)
+        #expect(try kind("box assisted pull up") is FeetDownStaging)
+        #expect(try kind("seated pull up") is FeetDownStaging)
         // The starter pull-up keeps its own staging.
         #expect(try kind("pull-up") is PullUpStaging)
         // Rings, balls, one arm, jumps and climbs are other pictures.
         for name in ["ring dips", "one arm dip", "korean dips", "triceps dips floor",
                      "push-up (on stability ball)", "clap push up", "single arm push-up", "push-up (wall)", "pike push up",
-                     "muscle up", "rope climb", "one arm chin-up",
-                     "rear pull-up", "archer pull up", "hanging toes to bar", "captains chair leg raise",
-                     "suspension pull up", "band resisted chin up", "box assisted pull up", "seated pull up",
-                     "scapular pull up swing", "ring archer pull up", "commando pull up"] {
+                     "rope climb", "rear pull-up", "hanging toes to bar", "captains chair leg raise",
+                     "suspension pull up", "band resisted chin up", "scapular pull up swing",
+                     "seated pull up between chairs", "assisted commando pull up"] {
             #expect(try kind(name) == nil, "\(name)")
         }
         // How many of the catalog each family's staging covers.
@@ -85,7 +93,7 @@ struct BodyweightStagingTests {
         #expect(count["dip", default: 0] >= 15)
         #expect(count["push-up", default: 0] >= 20)
         #expect(count["plank", default: 0] >= 3)
-        #expect(count["pull-up", default: 0] >= 20)
+        #expect(count["pull-up", default: 0] >= 60)
         #expect(count["hanging-leg-raise", default: 0] >= 5)
     }
 
@@ -372,6 +380,124 @@ struct BodyweightStagingTests {
                 #expect(abs(ankle[2] - hip[2]) < 0.2, "ankle \(ankle) hip \(hip)")
                 #expect(hip[1] - ankle[1] > 0.6)
                 #expect(ankle[2] > 0.1)
+            }
+        }
+    }
+
+    // MARK: Over the bar, one hand, feet down
+
+    @Test func muscleUpGoesOverTheBar() throws {
+        // Strict, kipping, weighted, band assisted.
+        for id in ["0631", "0558", "3312", "5801"] {
+            let plan = try staged(id)
+            let staging = try #require(plan.staging as? OverBarStaging)
+            let bar = staging.barHeight
+            var hipsTop = -Double.infinity, neckLow = Double.infinity
+            for f in try frames(plan, id) {
+                for s in ["r", "l"] {
+                    // The hands stay on the bar at the grip's width.
+                    let k = try point(f, "f3a.\(s)"), at = staging.hold(s)
+                    #expect(hypot(k[1] - at.y, k[2] - at.z) < 0.08, "\(id) knuckle \(k)")
+                    #expect(abs(k[0] - at.x) < 0.07, "\(id) knuckle \(k)")
+                    #expect(try point(f, "toes.\(s)")[2] > 0.09)
+                }
+                hipsTop = max(hipsTop, try point(f, "pelvis")[2])
+                neckLow = min(neckLow, try point(f, "neck")[2])
+            }
+            // In the support the hips come up near the bar; in the hang the neck is an arm under it.
+            #expect(hipsTop > bar - 0.25, "\(id) hips \(hipsTop) bar \(bar)")
+            #expect(neckLow < bar - 0.45, "\(id) neck \(neckLow)")
+        }
+    }
+
+    @Test func muscleUpSupportsOverTheBar() throws {
+        // At the lockout the shoulders are over the bar and the elbows straight.
+        let id = "0631"
+        let plan = try staged(id)
+        let bar = try #require(plan.staging as? OverBarStaging).barHeight
+        let g = try guide(id)
+        let lock = try #require(g.keyframes.first { $0.phase == "Lockout" })
+        let f = plan.frame(at: lock.t).body
+        for s in ["r", "l"] {
+            #expect(try point(f, "humerus.\(s)")[2] > bar + 0.3)
+            #expect(try point(f, "ulna.\(s)")[2] > bar + 0.15)
+        }
+    }
+
+    @Test func oneHandHangsUnderTheWorkingHand() throws {
+        // One arm (bar, weighted, rings, negative), one-hand hang, wrist assist via the name.
+        for id in ["0638", "3290", "7517", "10902", "1357"] {
+            let plan = try staged(id)
+            let staging = try #require(plan.staging as? HangHoldStaging)
+            let at = staging.barHold("r")
+            var top = -Double.infinity
+            for f in try frames(plan, id) {
+                let k = try point(f, "f3a.r")
+                #expect(hypot(k[0] - at.x, k[2] - at.z) < 0.08, "\(id) knuckle \(k)")
+                // The weight hangs under the working hand, and the free hand is off the bar.
+                let pelvis = try point(f, "pelvis")
+                #expect(abs(pelvis[0] - at.x) < 0.15, "\(id) pelvis \(pelvis)")
+                #expect(try point(f, "f3a.l")[2] < at.z - 0.1, "\(id) free hand")
+                #expect(try point(f, "toes.r")[2] > 0.09)
+                top = max(top, try point(f, "neck")[2])
+            }
+            if id != "1357" { #expect(top > at.z - 0.15, "\(id) top \(top)") }
+        }
+    }
+
+    @Test func archerAndTowelHoldTwoPlaces() throws {
+        // Archer on the bar: both hands on it, wide. Uneven: the free hand on a towel lower down.
+        let archer = try staged("3293")
+        let a = try #require(archer.staging as? HangHoldStaging)
+        #expect(a.halfGrip == 0.4)
+        for f in try frames(archer, "3293") {
+            for s in ["r", "l"] {
+                let k = try point(f, "f3a.\(s)"), at = a.barHold(s)
+                #expect(hypot(k[0] - at.x, k[2] - at.z) < 0.08, "archer \(s) \(k)")
+            }
+        }
+        let uneven = try staged("6961")
+        let u = try #require(uneven.staging as? HangHoldStaging)
+        #expect(u.hands == .towel)
+        for f in try frames(uneven, "6961", mistakes: false) {
+            let k = try point(f, "f3a.l"), at = u.towelHold()
+            #expect(hypot(k[0] - at.x, k[2] - at.z) < 0.1, "towel hand \(k)")
+        }
+    }
+
+    @Test func commandoTurnsTheHeadToEachSide() throws {
+        let plan = try staged("4726")
+        let staging = try #require(plan.staging as? HangHoldStaging)
+        #expect(staging.gear == .lengthwise)
+        var sides: Set<Bool> = []
+        for f in try frames(plan, "4726", mistakes: false) {
+            for s in ["r", "l"] {
+                let k = try point(f, "f3a.\(s)"), at = staging.barHold(s)
+                #expect(hypot(k[0] - at.x, k[2] - at.z) < 0.08, "\(s) knuckle \(k)")
+            }
+            // The head is off to one side of the bar when the neck is high.
+            let head = try point(f, "head"), neck = try point(f, "neck")
+            if neck[2] > staging.barHeight - 0.3 && abs(head[0]) > 0.05 { sides.insert(head[0] > 0) }
+        }
+        // Near the top the head passes the bar on one side, then on the other.
+        #expect(sides.count == 2)
+    }
+
+    @Test func feetStayDownUnderALowBar() throws {
+        for (id, feet) in [("4785", FeetDownStaging.Feet.seated), ("4783", .raised), ("4724", .squat),
+                           ("9511", .box), ("9512", .boxOneLeg), ("4782", .seated)] {
+            let plan = try staged(id)
+            let staging = try #require(plan.staging as? FeetDownStaging)
+            #expect(staging.feet == feet, "\(id)")
+            if feet == .raised || feet == .box || feet == .boxOneLeg { #expect(plan.kinds.contains(.box)) }
+            for f in try frames(plan, id, mistakes: false) {
+                for s in ["r", "l"] {
+                    let k = try point(f, "f3a.\(s)"), at = staging.hold(s)
+                    #expect(hypot(hypot(k[0] - at.x, k[1] - at.y), k[2] - at.z) < 0.09, "\(id) knuckle \(k)")
+                }
+                // The feet stay on their support: on the floor, or on the box.
+                let low = try ["foot.r", "toes.r"].map { try point(f, $0)[2] }.min() ?? 0
+                #expect(abs(low - staging.support) < 0.1, "\(id) foot \(low) support \(staging.support)")
             }
         }
     }

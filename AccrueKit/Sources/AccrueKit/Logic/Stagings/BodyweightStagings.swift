@@ -74,6 +74,7 @@ enum BodyweightStagings {
                 else { return nil }
                 return OverBarStaging(guide, body, band: band ? .feet : nil)
             }
+            if let staged = unevenHands(guide, body, name: name, plain: plain) { return staged }
             guard plain || band || rings else { return nil }
             let said = words(name)
             let grips: Set<String> = ["grip", "wide", "close", "narrow", "reverse", "supinated", "biceps", "neutral",
@@ -127,6 +128,80 @@ enum BodyweightStagings {
             guard guide.equipment == nil, guide.subtypeID == nil,
                   words(name).isSubset(of: ["hanging", "leg", "hip", "raise", "knee", "straight"]) else { return nil }
             return BarHangStaging(guide, body, grip: .over, halfGrip: 0.28)
+        default:
+            return nil
+        }
+    }
+
+    /// The pull-up subtypes whose hands do not do the same (one arm, archer, side to side, a
+    /// towel, a commando bar), and the hangs that change hands or hang from a finger board.
+    /// Nil for the other subtypes, and for a name that asks for more than these show.
+    static func unevenHands(_ guide: HowToGuide, _ body: Body3D, name: String, plain: Bool) -> (any BodyStaging)? {
+        let said = words(name)
+        let ring = guide.equipment == "suspension" && said.contains("ring")
+        func only(_ extra: Set<String>) -> Bool { said.isSubset(of: extra.union(["pull", "up", "ups", "chin"])) }
+        switch guide.subtypeID {
+        case "one-arm", "one-arm-negative":
+            // One hand on the bar or a ring; a band from the bar may carry the feet; the free
+            // hand may hold the working wrist or a towel (the variations).
+            let banded = said.contains("band")
+            guard plain || ring || guide.equipment == "band",
+                  only(["one", "arm", "hand", "single", "weighted", "ring", "resistance", "band", "assisted", "v", "2",
+                        "eccentric", "negative", "wrist", "towel"]) else { return nil }
+            let hands: HangHoldStaging.Hands = ring ? .right : said.contains("wrist") ? .wrist
+                : said.contains("towel") ? .towel : .right
+            return HangHoldStaging(guide, body, gear: ring ? .rings : .bar, hands: hands,
+                                   grip: said.contains("chin") ? .under : .over, halfGrip: 0.25,
+                                   band: banded ? .feet : nil)
+        case "archer":
+            // Hands about twice shoulder width (80 cm on the bar, 70 cm between rings).
+            guard plain || ring, only(["archer", "ring"]) else { return nil }
+            return HangHoldStaging(guide, body, gear: ring ? .rings : .bar, hands: .both, halfGrip: ring ? 0.35 : 0.4)
+        case "side-to-side":
+            guard plain, only(["side", "to"]) else { return nil }
+            return HangHoldStaging(guide, body, hands: .both, halfGrip: 0.36)
+        case "uneven":
+            guard plain, only(["uneven"]) else { return nil }
+            return HangHoldStaging(guide, body, hands: .towel)
+        case "one-hand-hang":
+            guard plain, only(["one", "handed", "hand", "arm", "hang"]) else { return nil }
+            return HangHoldStaging(guide, body, hands: .right)
+        case "alternating-hang":
+            guard plain, only(["alternating", "dead", "hang"]) else { return nil }
+            return HangHoldStaging(guide, body, hands: .either, halfGrip: 0.25)
+        case "board-hang":
+            guard plain, only(["handboard", "hangboard", "slope", "hang"]) else { return nil }
+            return HangHoldStaging(guide, body, gear: .board(radius: 0.035), hands: .both, halfGrip: 0.2)
+        case "board-90", "board-135":
+            guard plain, only(["handboard", "hangboard", "hang", "with", "90", "135", "degree", "elbow"]) else { return nil }
+            return HangHoldStaging(guide, body, gear: .board(radius: 0.012), hands: .both, halfGrip: 0.2)
+        case "seated", "seated-hold", "seated-raised":
+            // On the floor under a low bar; the heels up on a box with the legs elevated.
+            guard plain, only(["seated", "narrow", "wide", "low", "bar", "position", "legs", "elevated", "commando",
+                               "isometric", "hold"]) else { return nil }
+            let narrow = said.contains("narrow"), wide = said.contains("wide")
+            if said.contains("commando") {
+                return FeetDownStaging(guide, body, feet: .seated, grip: .neutral, halfGrip: 0.05, lengthwise: true)
+            }
+            let under = said.contains("chin")
+            return FeetDownStaging(guide, body, feet: said.contains("elevated") ? .raised : .seated,
+                                   grip: under ? .under : .over,
+                                   halfGrip: wide ? 0.36 : narrow ? 0.12 : under ? 0.2 : 0.3)
+        case "squat-supported":
+            guard plain || guide.equipment == "assisted",
+                  only(["assisted", "in", "squatting", "squat", "position", "low", "bar"]) else { return nil }
+            return FeetDownStaging(guide, body, feet: .squat, grip: said.contains("chin") ? .under : .over,
+                                   halfGrip: said.contains("chin") ? 0.2 : 0.3)
+        case "box-assisted", "box-single":
+            guard plain, only(["box", "assisted", "single", "leg"]) else { return nil }
+            return FeetDownStaging(guide, body, feet: said.contains("single") ? .boxOneLeg : .box)
+        case "jumping":
+            guard plain, only(["jumping"]) else { return nil }
+            return FeetDownStaging(guide, body, feet: .jump)
+        case "commando":
+            // The seated and assisted ones keep the feet down: another picture.
+            guard plain, only(["commando"]) else { return nil }
+            return HangHoldStaging(guide, body, gear: .lengthwise, hands: .both, grip: .neutral, halfGrip: 0.05)
         default:
             return nil
         }
