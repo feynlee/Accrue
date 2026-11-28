@@ -480,6 +480,34 @@ struct FreeWeightStagingTests {
         }
     }
 
+    @Test func landmineEndGoesRoundItsPivot() throws {
+        for id in ["4113", "7883"] {
+            let plan = try staged(id)
+            #expect(plan.staging is DeadliftBellStaging, "\(id)")
+            #expect(plan.kinds == [.landmine], "\(id)")
+            let frames = loop(plan)
+            try planted(frames)
+            var lengths: [Double] = [], lowest = Double.infinity
+            for f in frames {
+                // The pivot ball, the bar from it, and the plate.
+                let pivot = try #require(f.props.first { $0.shape == .sphere })
+                let bar = try #require(f.props.first { $0.shape == .cylinder && $0.size[0] < 0.03 && $0.size[2] > 1.5 })
+                let axis = Body3D.M(bar.rotation) * V(0, 0, 1)
+                let end = V(bar.center) + axis * (bar.size[2] / 2 * (axis.dot(V(bar.center) - V(pivot.center)) > 0 ? 1 : -1))
+                let plate = try #require(f.props.first { $0.finish == .plate })
+                lengths.append((end - V(pivot.center)).length)
+                lowest = min(lowest, plate.center[2] - plate.size[0] / 2)
+                // The hands at the far end of the bar, the plate in front of them.
+                let hand = try at(f.body, "f3a.r")
+                #expect(plate.center[1] < hand.y, "\(id) plate in front at \(f.t)")
+            }
+            let spread = (lengths.max() ?? 0) - (lengths.min() ?? 0)
+            #expect(spread < 0.01, "\(id) bar length changes by \(spread)")
+            #expect(lowest > -0.005, "\(id) plate above the floor")
+            if id == "7883" { #expect(lowest < 0.04, "plate down to the floor \(lowest)") }
+        }
+    }
+
     @Test func kneelingPullThroughStaysOnTheKnees() throws {
         let plan = try staged("3352")
         #expect(plan.staging is CablePullThroughStaging)

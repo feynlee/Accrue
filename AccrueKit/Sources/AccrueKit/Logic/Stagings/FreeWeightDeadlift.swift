@@ -811,12 +811,24 @@ struct DeadliftBellStaging: BodyStaging {
     static let flat = 80.0
     /// Hip or knee centre to the handle, forward: thigh half-depth plus the ball's (or a head's) radius.
     static let clear = 0.17
+    /// The same for the landmine's sleeve, which is thin: thigh half-depth plus the sleeve.
+    static let sleeveClear = 0.11
 
     let lifter: FreeWeightLifter
     let weight: Weight
     let through: Bool
     /// A Romanian or straight-leg hinge: the bell is not taken down to the floor.
     private(set) var hinge = false
+    /// A landmine Romanian deadlift: the hands cup the end of a bar whose other end turns in a
+    /// pivot on the floor in front (fitnessvolt-landmine-rdl, yourhouse-landmine: stand at the
+    /// end, facing the pivot, hands just behind the plates, arms straight). The end goes round
+    /// the pivot, so the hands are wherever on that circle the hinge takes them down to.
+    private(set) var landmine = false
+    private(set) var pivot = V(0, 0, 0)
+    private(set) var length = 0.0
+    /// The bar from the pivot to the end the hands hold, the pivot's height, the plate's radius
+    /// and how far the plate is from the hands.
+    static let landmineBar = 2.1, pivotHeight = 0.1, landminePlate = 0.17, plateIn = 0.2
     let hips: FreeWeightRange
     /// The handle's height with the weight on the floor (kettlebell), or the lowest it goes.
     let rest: Double
@@ -847,6 +859,13 @@ struct DeadliftBellStaging: BodyStaging {
             weight = .kettlebell
             through = false
             hinge = true
+        case ("romanian", "landmine"):
+            guard words == ["landmine", "romanian", "deadlift"] else { return nil }
+            weight = .kettlebell; through = false; hinge = true; landmine = true
+        case (nil, "landmine"):
+            // From the floor: the plate comes down onto it (yourhouse-landmine).
+            guard words == ["landmine", "deadlift"] else { return nil }
+            weight = .kettlebell; through = false; landmine = true
         case ("sumo", "dumbbell"):
             guard words == ["dumbbell", "sumo", "deadlift"] || words == ["dumbbell", "sumo", "pull", "through"] else { return nil }
             weight = .dumbbell
@@ -859,10 +878,19 @@ struct DeadliftBellStaging: BodyStaging {
         else { return nil }
         self.lifter = lifter
         hips = FreeWeightRange(guide.keyframes, "hipFlex")
-        kinds = weight == .kettlebell ? [.kettlebell] : [.dumbbell]
+        kinds = landmine ? [.landmine] : weight == .kettlebell ? [.kettlebell] : [.dumbbell]
         // A kettlebell rests on its ball; a dumbbell across goes as low as the arms take it, as in
         // the dumbbell deadlift (mid-shin), never through the floor.
-        rest = weight == .kettlebell ? 0.145 + 0.1 : 0.2
+        // A landmine's end, with the plate just in front of the hands, rests where the plate is on the floor.
+        rest = landmine ? Self.landminePlate + 0.03 : weight == .kettlebell ? 0.145 + 0.1 : 0.2
+        if landmine {
+            // The pivot is where the bar reaches from the hands standing tall, the end just in
+            // front of the thighs. Lower down the end comes back toward the shins, on its circle.
+            let tall = guide.keyframes.min(by: { ($0.pose.angles["hipFlex"] ?? 0) < ($1.pose.angles["hipFlex"] ?? 0) })?.pose ?? bottom
+            let high = solve(tall).handle, rise = high.z - Self.pivotHeight
+            pivot = V(0, high.y - (Self.landmineBar * Self.landmineBar - rise * rise).squareRoot(), Self.pivotHeight)
+            length = Self.landmineBar
+        }
         guard weight == .kettlebell, !through, !hinge else { return }
         var little = 0.0, much = max(0, Self.flat - (bottom.angles["trunk"] ?? 0))
         if solve(bottom).handle.z > rest + 0.005 {
@@ -893,7 +921,12 @@ struct DeadliftBellStaging: BodyStaging {
         if let hip = h["femur.l"], let knee = h["shin.l"] {
             // The ball or the heads hang in front of the thighs, never between them: near the top the arms
             // angle forward a little to carry it clear.
-            handle.y = min(handle.y, min(hip.y, knee.y) - Self.clear)
+            handle.y = min(handle.y, min(hip.y, knee.y) - (landmine ? Self.sleeveClear : Self.clear))
+        }
+        if length > 0 {
+            // On the landmine's circle at that height: higher up, the end is further from the body.
+            let rise = handle.z - pivot.z
+            handle.y = pivot.y + max(0, length * length - rise * rise).squareRoot()
         }
         lifter.close(&g, h, on: handle) { m in V(-m, 0.3, 0) }
         h = body.place(g, root: root)
@@ -902,6 +935,15 @@ struct DeadliftBellStaging: BodyStaging {
 
     func frame(_ pose: JointPose) -> (body: BodyFrame, props: [PropPiece]) {
         let (frame, handle) = solve(pose)
+        if landmine {
+            // The bar from the pivot to the hands, a thicker sleeve with a plate on it just in front of them.
+            let along = (handle - pivot).unit, sleeve = handle - along * (Self.plateIn + 0.15)
+            return (frame, [PropPlan.box(pivot - V(0, 0, Self.pivotHeight / 2), (0.25, 0.25, Self.pivotHeight), .metal),
+                            PropPlan.ball(pivot, 0.04, .metal),
+                            PropPlan.rod(pivot, sleeve, LegWeights.barRadius, .metal),
+                            PropPlan.rod(sleeve, handle + along * 0.03, 0.025, .metal),
+                            PropPlan.disc(handle - along * Self.plateIn, axis: along, radius: Self.landminePlate, thickness: 0.05, .plate)])
+        }
         switch weight {
         case .kettlebell:
             return (frame, PropPlan.kettlebell(handle: handle, across: V(1, 0, 0), half: 0.11, toward: V(0, 0, -1)))
