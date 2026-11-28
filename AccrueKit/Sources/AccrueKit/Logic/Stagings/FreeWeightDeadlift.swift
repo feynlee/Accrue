@@ -22,13 +22,14 @@ struct FreeWeightDeadliftStaging: BodyStaging {
     /// How far the shoulders are in front of the bar until it is past the knees, as an angle
     /// of the arms in degrees; how far behind it they may be at the top; and the most they are
     /// ever in front of it.
-    static let over = 12.0, behind = 33.0, most = 16.0
+    static let over = 7.0, behind = 33.0, most = 16.0
     /// How many degrees further than the keyframes the knees may bend to keep the trunk as
     /// upright as the keyframes have it.
     static let squat = 22.0
-    /// How far below the knee joints the middle of the bar rests for a pull from the rack or
-    /// from blocks: just below the knees.
+    /// How far below the knee joints the middle of the bar rests on the pins for a rack pull.
     static let belowKnee = 0.03
+    /// How high the blocks are for a pull from blocks.
+    static let block = 0.1
 
     /// The body fitted to the bar for one pose.
     struct Pull: Sendable {
@@ -214,11 +215,14 @@ struct FreeWeightDeadliftStaging: BodyStaging {
             // Dumbbells go down to the middle of the shins, not to the floor.
             return (.dumbbells, hip.x + 0.015, 10, 0.2, 0.2, .floor)
         case ("rack-pull", "barbell"):
-            // The bar starts at rest just below the knees: on the pins of a rack, or on blocks.
+            // The bar starts at rest: on the pins of a rack just below the knees, or with the
+            // plates on blocks 10 cm high, the bar at mid-shin (StrengthLog: 10 cm up to the knee).
             // "2 3 deadlift" does not say where the bar starts, so it is not shown.
             let low = knee.z - Self.belowKnee
             if words == ["barbell", "rack", "pull"] { return (.barbell, hip.x + 0.015, 10, 0.26, low, .pins) }
-            if words == ["barbell", "deadlift", "from", "blocks"] { return (.barbell, hip.x + 0.015, 10, 0.26, low, .blocks) }
+            if words == ["barbell", "deadlift", "from", "blocks"] {
+                return (.barbell, hip.x + 0.015, 10, 0.26, LegWeights.plateRadius + Self.block, .blocks)
+            }
             return nil
         default: return nil
         }
@@ -256,7 +260,7 @@ struct FreeWeightHingeStaging: BodyStaging {
 
     /// How far below the knees the bar goes at the bottom, and the furthest the trunk leans to
     /// take it there, in degrees.
-    static let belowKnee = 0.08, flat = 88.0
+    static let belowKnee = 0.05, flat = 88.0
 
     let lifter: FreeWeightLifter
     let course: FreeWeightCourse

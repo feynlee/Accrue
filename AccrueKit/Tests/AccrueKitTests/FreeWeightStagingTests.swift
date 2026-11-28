@@ -222,7 +222,7 @@ struct FreeWeightStagingTests {
         for id in ["11093", "5706", "5702", "3322", "0066", "4841", "4173", "1544", "4105", "4842"] {
             #expect(FreeWeightStagings.make(try guide(id), body) == nil, "\(id)")
         }
-        for id in ["0966", "7237", "5577", "1543", "0116", "0432", "5119", "0074", "6034", "0811", "0196", "1206"] {
+        for id in ["0966", "7237", "5577", "1543", "0116", "0432", "5119", "0074", "6034", "0811", "0196", "1206", "0991", "5837"] {
             #expect(FreeWeightStagings.make(try guide(id), body) != nil, "\(id)")
         }
     }
@@ -267,7 +267,12 @@ struct FreeWeightStagingTests {
             try planted(frames)
             let knee = try at(frames[0].body, "shin.r")
             let low = frames.map { $0.props[0].center[2] }.min() ?? 0
-            #expect(low < knee.z && low > knee.z - 0.06, "\(id) bar \(low)")
+            if id == "0074" {
+                #expect(low < knee.z && low > knee.z - 0.06, "\(id) bar \(low)")
+            } else {
+                // From blocks: the plates sit on 10 cm blocks, the bar at mid-shin.
+                #expect(abs(low - (LegWeights.plateRadius + 0.1)) < 1e-6, "\(id) bar \(low)")
+            }
             // The bar rests on what is drawn under it: the pins, or the blocks under the plates.
             let rests = plan.fixed.map { $0.center[2] + $0.size[$0.shape == .cylinder ? 0 : 2] / 2 }
             let under = id == "0074" ? low - LegWeights.barRadius : low - LegWeights.plateRadius
@@ -289,11 +294,26 @@ struct FreeWeightStagingTests {
             #expect(ends[1].y > heel + 0.8 && ends[1].z < 0.25, "pulley at \(f.t)")
             #expect(abs(ends[0].x) < 0.01 && abs(ends[1].x) < 0.01, "cable at \(f.t)")
         }
-        // At the bottom the hands are between the knees.
+        // At the bottom the hands are drawn back between the knees and thighs.
         let bottom = try #require(frames.max { (try? at($0.body, "pelvis").y) ?? 0 < (try? at($1.body, "pelvis").y) ?? 0 }).body
         for s in ["r", "l"] {
             let hand = try at(bottom, "hand.\(s)"), knee = try at(bottom, "shin.\(s)")
-            #expect(abs(hand.x) < abs(knee.x) && abs(hand.z - knee.z) < 0.15, "\(s) hand")
+            #expect(abs(hand.x) < abs(knee.x) && hand.z > knee.z - 0.05 && hand.z < knee.z + 0.25, "\(s) hand")
+            #expect(hand.y > knee.y - 0.05, "\(s) hand behind the knee line")
+        }
+    }
+
+    @Test func bandPullThroughIsAnchoredBehindTheHeels() throws {
+        for id in ["0991", "5837"] {
+            let plan = try staged(id)
+            #expect(plan.staging is CablePullThroughStaging, "\(id)")
+            #expect(!plan.fixed.isEmpty, "\(id) anchor post")
+            let frames = loop(plan)
+            try planted(frames)
+            for f in frames {
+                #expect(f.props.contains { $0.finish == .accent }, "\(id) band at \(f.t)")
+                #expect(!f.props.contains { $0.finish == .cable }, "\(id) no cable")
+            }
         }
     }
 

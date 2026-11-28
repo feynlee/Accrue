@@ -260,12 +260,12 @@
         {
           "t": 0.0,
           "phase": "Setup",
-          "trunk": 62,
+          "trunk": 55,
           "lumbar": -3,
           "hipFlex": 120,
           "hipAbd": 30,
           "hipRot": 35,
-          "kneeFlex": 72,
+          "kneeFlex": 80,
           "ankleDorsi": 3,
           "shoulderFlex": 57,
           "elbowFlex": 0,
@@ -282,12 +282,12 @@
         {
           "t": 0.2,
           "phase": "Pull",
-          "trunk": 50,
+          "trunk": 49,
           "lumbar": -3,
-          "hipFlex": 85,
+          "hipFlex": 88,
           "hipAbd": 30,
           "hipRot": 35,
-          "kneeFlex": 30,
+          "kneeFlex": 38,
           "ankleDorsi": -4,
           "shoulderFlex": 45,
           "elbowFlex": 0,
@@ -340,12 +340,12 @@
         {
           "t": 0.8,
           "phase": "Lower",
-          "trunk": 50,
+          "trunk": 49,
           "lumbar": -3,
-          "hipFlex": 85,
+          "hipFlex": 88,
           "hipAbd": 30,
           "hipRot": 35,
-          "kneeFlex": 30,
+          "kneeFlex": 38,
           "ankleDorsi": -4,
           "shoulderFlex": 45,
           "elbowFlex": 0,
@@ -360,12 +360,12 @@
         },
         {
           "t": 1.0,
-          "trunk": 62,
+          "trunk": 55,
           "lumbar": -3,
           "hipFlex": 120,
           "hipAbd": 30,
           "hipRot": 35,
-          "kneeFlex": 72,
+          "kneeFlex": 80,
           "ankleDorsi": 3,
           "shoulderFlex": 57,
           "elbowFlex": 0,
@@ -380,7 +380,7 @@
       "id": "romanian",
       "name": "Romanian / stiff-leg deadlift",
       "match": "romanian|rdl|stiff|straight leg|straight legs|hip hinge",
-      "change": "Starts standing; knees soft and nearly fixed; hips travel back until the bar is just below the knees.",
+      "change": "Starts standing; knees soft and nearly fixed; hips travel back until the weight is just below the knees.",
       "keyframes": [
         {
           "t": 0.0,
@@ -396,7 +396,7 @@
             "protraction": -0.4,
             "elevation": -0.3
           },
-          "note": "Standing tall, knees just unlocked, bar against the thighs; shoulders back and down.",
+          "note": "Standing tall, knees just unlocked, the weight against the thighs; shoulders back and down.",
           "refs": [
             "nsca2019rdl",
             "coratella2022"
@@ -417,7 +417,7 @@
             "protraction": -0.2,
             "elevation": -0.3
           },
-          "note": "Hips back, shins near vertical, knees soft; bar on the thighs; back flat, chest tipping forward as one piece.",
+          "note": "Hips back, shins near vertical, knees soft; the weight on the thighs; back flat, chest tipping forward as one piece.",
           "refs": [
             "nsca2019rdl",
             "coratella2022"
@@ -426,11 +426,11 @@
         {
           "t": 0.5,
           "phase": "Bottom",
-          "trunk": 75,
+          "trunk": 70,
           "lumbar": 0,
           "neck": -20,
           "hipFlex": 95,
-          "kneeFlex": 20,
+          "kneeFlex": 28,
           "ankleDorsi": 0,
           "shoulderFlex": 70,
           "elbowFlex": 0,
@@ -438,7 +438,7 @@
             "protraction": -0.1,
             "elevation": -0.2
           },
-          "note": "Bar just below the knees, over midfoot; knees still soft; back flat, nearly level; shoulders in front of the bar.",
+          "note": "Hands just below the knees, over midfoot, close to the shins; knees still soft; hips far back; back flat; shoulders in front of the hands.",
           "refs": [
             "nsca2019rdl",
             "lee2018"
@@ -459,7 +459,7 @@
             "protraction": -0.2,
             "elevation": -0.3
           },
-          "note": "On the way up, the same hinge: hips drive forward, bar slides up the thighs.",
+          "note": "On the way up, the same hinge: hips drive forward, the weight slides up the thighs.",
           "refs": [
             "nsca2019rdl"
           ]
@@ -480,18 +480,18 @@
         }
       ],
       "setup": [
-        "Stand tall with the bar, feet hip width, the bar over the middle of your feet.",
-        "Hands just outside your thighs, palms facing you, arms long.",
+        "Stand tall with the weight in your hands, feet hip width, the weight over the middle of your feet.",
+        "Hands just outside your thighs, arms long.",
         "Unlock your knees a little and keep about that bend for the whole rep."
       ],
       "steps": [
         {
           "phase": "Top",
-          "text": "Stand tall, brace, shoulders back and down, bar against your thighs."
+          "text": "Stand tall, brace, shoulders back and down, the weight against your thighs."
         },
         {
           "phase": "Hinge",
-          "text": "Push your hips straight back. Your chest tips forward and the bar slides down your thighs."
+          "text": "Push your hips straight back. Your chest tips forward and the weight slides down your thighs."
         },
         {
           "phase": "Bottom",
@@ -499,14 +499,14 @@
         },
         {
           "phase": "Drive",
-          "text": "Drive your hips forward to stand tall, bar on your legs. Squeeze your glutes; do not lean back."
+          "text": "Drive your hips forward to stand tall, the weight close to your legs. Squeeze your glutes; do not lean back."
         }
       ],
       "mistakes": [
         {
           "id": "round",
           "name": "Rounded back",
-          "looks": "At the bottom the lower back curves like a cat to get the bar lower.",
+          "looks": "At the bottom the lower back curves like a cat to get the weight lower.",
           "fix": "Stop the hinge where your back stays flat, even above the knees; brace, chest proud.",
           "why": "A flexed spine under load is a weaker and riskier posture; depth comes from the hips, not the spine.",
           "pose": {
@@ -547,8 +547,8 @@
         {
           "id": "drift",
           "name": "Bar drifts forward",
-          "looks": "The bar swings away from the legs, out over the toes.",
-          "fix": "Pull the shoulders back and keep the bar on your thighs all the way down.",
+          "looks": "The weight swings away from the legs, out over the toes.",
+          "fix": "Pull the shoulders back and keep the weight close to your legs all the way down.",
           "why": "A bar farther forward lengthens the lever on the hips and lower back.",
           "pose": {
             "shoulderFlex": 15,
@@ -627,7 +627,7 @@
             "protraction": -0.2,
             "elevation": -0.3
           },
-          "note": "Handles at the knees; shoulders still over them; legs drive, chest rises with the hips; arms long at your sides.",
+          "note": "Handles just above the knees; shoulders still over them; legs drive, chest rises with the hips; arms long at your sides.",
           "refs": [
             "swinton2011",
             "strengthlog-trapbar"
@@ -705,15 +705,15 @@
       "id": "rack-pull",
       "name": "Rack pull / block pull",
       "match": "rack pull|from blocks|2 3 deadlift|off pins",
-      "change": "Bar starts on pins or blocks just below the knees; only the top part of the lift.",
+      "change": "Bar starts on pins just below the knees, or with the plates on blocks; only the top part of the lift.",
       "keyframes": [
         {
           "t": 0.0,
           "phase": "Setup",
-          "trunk": 58,
+          "trunk": 56,
           "lumbar": -3,
-          "hipFlex": 90,
-          "kneeFlex": 32,
+          "hipFlex": 95,
+          "kneeFlex": 42,
           "ankleDorsi": -2,
           "shoulderFlex": 51,
           "elbowFlex": 0,
@@ -721,7 +721,7 @@
             "protraction": -0.2,
             "elevation": -0.3
           },
-          "note": "Bar on the pins or blocks just below the knees, over midfoot, touching the legs; shoulders just in front of the bar; back flat, arms long.",
+          "note": "Bar on the pins just below the knees (or on blocks), over midfoot, touching the legs; shoulders just in front of the bar; back flat, arms long.",
           "refs": [
             "edington2018",
             "stronglifts-deadlift"
@@ -800,10 +800,10 @@
         },
         {
           "t": 1.0,
-          "trunk": 58,
+          "trunk": 56,
           "lumbar": -3,
-          "hipFlex": 90,
-          "kneeFlex": 32,
+          "hipFlex": 95,
+          "kneeFlex": 42,
           "ankleDorsi": -2,
           "shoulderFlex": 51,
           "elbowFlex": 0,
@@ -818,7 +818,7 @@
       "id": "pull-through",
       "name": "Cable pull-through",
       "match": "pull through|pull-through|standing hip thrust",
-      "change": "Facing away from a low cable, rope between the legs; hinge back, then drive the hips forward. Load pulls backward, not down.",
+      "change": "Facing away from a low anchor (cable or band), rope or band between the legs; hinge back, then drive the hips forward. Load pulls backward, not down.",
       "keyframes": [
         {
           "t": 0.0,
@@ -831,7 +831,7 @@
           "ankleDorsi": 0,
           "shoulderFlex": -15,
           "elbowFlex": 0,
-          "note": "Standing tall, back to the low pulley, rope between the thighs, hands in front of the groin; hips straight, glutes squeezed.",
+          "note": "Standing tall, back to the low anchor, rope or band between the thighs, hands in front of the groin; hips straight, glutes squeezed.",
           "refs": [
             "strengthlog-pullthrough"
           ]
@@ -847,7 +847,7 @@
           "ankleDorsi": 10,
           "shoulderFlex": 40,
           "elbowFlex": 0,
-          "note": "Hips back, knees soft, back flat, nearly level; the cable draws the hands back between the knees.",
+          "note": "Hips back, knees soft, back flat, nearly level; the rope or band draws the hands back between the thighs.",
           "refs": [
             "strengthlog-pullthrough"
           ]
@@ -865,7 +865,7 @@
         }
       ],
       "setup": [
-        "Set a rope on a low pulley. Stand with your back to it, the rope between your thighs, and walk a few steps forward.",
+        "Set a rope on a low pulley, or loop a band round a low post. Stand with your back to it, the rope or band between your thighs, and walk a few steps forward.",
         "Feet a little wider than hips, knees soft, arms long."
       ],
       "steps": [
@@ -875,14 +875,14 @@
         },
         {
           "phase": "Bottom",
-          "text": "Push your hips back with a flat back and let the rope go back between your thighs, then drive the hips forward."
+          "text": "Push your hips back with a flat back and let the rope or band draw your hands back between your thighs, then drive the hips forward."
         }
       ],
       "mistakes": [
         {
           "id": "round",
           "name": "Rounded back",
-          "looks": "At the bottom the lower back curves as the rope goes back between the legs.",
+          "looks": "At the bottom the lower back curves as the hands go back between the legs.",
           "fix": "Push the hips back only as far as your back stays flat; brace.",
           "why": "The hinge should come from the hips; a flexing spine takes the load instead.",
           "pose": {
@@ -903,7 +903,7 @@
           "id": "squat",
           "name": "Squatting instead of hinging",
           "looks": "The knees bend deep and the hips drop straight down.",
-          "fix": "Knees soft; push the hips back toward the pulley.",
+          "fix": "Knees soft; push the hips back toward the anchor.",
           "why": "Squatting moves the work from the glutes and hamstrings to the quads.",
           "pose": {
             "kneeFlex": 30,
@@ -922,7 +922,7 @@
         {
           "id": "leanback",
           "name": "Leaning back at the top",
-          "looks": "At the top the hips push forward past the feet and the trunk leans back against the cable.",
+          "looks": "At the top the hips push forward past the feet and the trunk leans back against the pull.",
           "fix": "Stop when you are standing straight; squeeze your glutes, ribs down.",
           "why": "Extra arch at the top loads the lumbar joints without adding hip work.",
           "pose": {
@@ -954,13 +954,13 @@
       {
         "t": 0.0,
         "phase": "Setup",
-        "trunk": 72,
+        "trunk": 60,
         "lumbar": -3,
         "neck": -10,
-        "hipFlex": 130,
-        "kneeFlex": 68,
+        "hipFlex": 125,
+        "kneeFlex": 77,
         "ankleDorsi": 6,
-        "shoulderFlex": 67,
+        "shoulderFlex": 57,
         "elbowFlex": 0,
         "scapula": {
           "protraction": -0.2,
@@ -976,11 +976,11 @@
       {
         "t": 0.2,
         "phase": "Pull",
-        "trunk": 56,
+        "trunk": 53,
         "lumbar": -3,
         "neck": -10,
-        "hipFlex": 90,
-        "kneeFlex": 30,
+        "hipFlex": 92,
+        "kneeFlex": 35,
         "ankleDorsi": -2,
         "shoulderFlex": 51,
         "elbowFlex": 0,
@@ -1033,11 +1033,11 @@
       {
         "t": 0.8,
         "phase": "Lower",
-        "trunk": 56,
+        "trunk": 53,
         "lumbar": -3,
         "neck": -10,
-        "hipFlex": 90,
-        "kneeFlex": 30,
+        "hipFlex": 92,
+        "kneeFlex": 35,
         "ankleDorsi": -2,
         "shoulderFlex": 51,
         "elbowFlex": 0,
@@ -1053,13 +1053,13 @@
       },
       {
         "t": 1.0,
-        "trunk": 72,
+        "trunk": 60,
         "lumbar": -3,
         "neck": -10,
-        "hipFlex": 130,
-        "kneeFlex": 68,
+        "hipFlex": 125,
+        "kneeFlex": 77,
         "ankleDorsi": 6,
-        "shoulderFlex": 67,
+        "shoulderFlex": 57,
         "elbowFlex": 0,
         "scapula": {
           "protraction": -0.2,

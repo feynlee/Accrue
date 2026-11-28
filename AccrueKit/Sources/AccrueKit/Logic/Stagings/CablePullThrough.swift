@@ -4,7 +4,8 @@ import Foundation
 
 /// A cable pull-through: the rope on a low pulley behind the lifter, who stands facing away
 /// from the station a step or two in front of it, the rope between the thighs and an end in
-/// each hand. The lifter hinges at the hips with the knees soft and the back flat; the cable
+/// each hand. The band pull-through is the same lift with a band looped round a low post
+/// behind the lifter in place of the cable. The lifter hinges at the hips with the knees soft and the back flat; the cable
 /// draws the hands back between the legs. Driving the hips forward brings the body up tall
 /// with the hands in front of the groin (StrengthLog). The legs and the trunk come from the
 /// keyframes; the hands, the rope and the station are set here.
@@ -19,7 +20,7 @@ struct CablePullThroughStaging: BodyStaging {
     static let spread = 0.05
     /// How far back from straight down the cable draws the arms at the bottom, in degrees:
     /// enough to bring the hands in between the knees.
-    static let drawn = 20.0
+    static let drawn = 38.0
     /// How far in front of the hip joints the hands stay while they are as high as the groin.
     static let groin = 0.13
 
@@ -30,14 +31,18 @@ struct CablePullThroughStaging: BodyStaging {
     let kinds: [PropKind]
     private(set) var fixed: [PropPiece] = []
     let pulley: V
+    /// A band round a low post in place of the cable and its rope.
+    let band: Bool
     private(set) var column = 1.6
     /// The cable's length out of the wheel when the stack rests: at the bottom, where the
     /// hands are nearest the pulley.
     private(set) var slack = 0.0
 
     init?(_ guide: HowToGuide, _ body: Body3D) {
-        guard guide.subtypeID == "pull-through", guide.equipment == "cable-stack",
-              CableStagings.words(guide.exerciseName).isSubset(of: ["cable", "pull", "through", "with", "rope"]),
+        let words = CableStagings.words(guide.exerciseName)
+        guard guide.subtypeID == "pull-through",
+              guide.equipment == "cable-stack" && words.isSubset(of: ["cable", "pull", "through", "with", "rope"])
+                || guide.equipment == "band" && words.isSubset(of: ["band", "resistance", "pull", "through"]),
               let first = guide.keyframes.first?.pose,
               let bottom = guide.keyframes.max(by: { ($0.pose.angles["hipFlex"] ?? 0) < ($1.pose.angles["hipFlex"] ?? 0) })?.pose,
               let r = body.grip("r", radius: CableKit.rope), let l = body.grip("l", radius: CableKit.rope) else { return nil }
@@ -45,9 +50,16 @@ struct CablePullThroughStaging: BodyStaging {
         footing = CableKit.Footing(body, first: first)
         grips = ["r": r, "l": l]
         hips = FreeWeightRange(guide.keyframes, "hipFlex")
-        kinds = footing.kinds
-        // The station is built as if in front of the body and turned round to stand behind it.
+        band = guide.equipment == "band"
+        kinds = band ? [.band] : footing.kinds
         pulley = V(0, Self.behind, Self.low)
+        if band {
+            // A short post with the band looped round it at the pulley's height.
+            fixed = [Plan.box(V(0, Self.behind + 0.05, 0.2), (0.08, 0.08, 0.4), .metal),
+                     Plan.box(V(0, Self.behind + 0.05, 0.015), (0.4, 0.4, 0.03), .metal)]
+            return
+        }
+        // The station is built as if in front of the body and turned round to stand behind it.
         let station = CableKit.mastStation(pulley: V(0, -Self.behind, Self.low), top: Self.top)
         fixed = CableKit.moved(station.pieces, turn: M.z(180), by: V(0, 0, 0))
         column = -station.column
@@ -91,6 +103,17 @@ struct CablePullThroughStaging: BodyStaging {
 
     func frame(_ pose: JointPose) -> (body: BodyFrame, props: [PropPiece]) {
         let at = layout(pose)
+        if band {
+            // Each end of the band from the post through its fist.
+            var p: [PropPiece] = []
+            for s in ["r", "l"] {
+                guard let hand = at.hands[s], let run = at.run[s] else { continue }
+                let edge = hand - run * CableKit.fist
+                p.append(Plan.rod(pulley, edge, 0.007, .accent))
+                p.append(Plan.rod(edge, hand + run * CableKit.fist, 0.007, .accent))
+            }
+            return (at.frame, p)
+        }
         var p = CableKit.ropePieces(eye: at.eye, hands: at.hands, run: at.run)
         p.append(Plan.rod(at.eye, at.rim, CableKit.cable, .cable))
         p += liftedPlates(y: column, height: Self.top, travel: max(0, (at.eye - pulley).length - slack))
