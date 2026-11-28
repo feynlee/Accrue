@@ -12746,6 +12746,7 @@
  "1540": {
   "family": "squat",
   "name": "barbell squat to shoulder press",
+  "subtype": "press",
   "equipment": "barbell"
  },
  "1541": {
@@ -13575,6 +13576,7 @@
  "1655": {
   "family": "squat",
   "name": "dumbbell biceps curl squat",
+  "subtype": "curl",
   "equipment": "dumbbell"
  },
  "1656": {
@@ -13833,12 +13835,12 @@
  "1685": {
   "family": "squat",
   "name": "squat to overhead reach",
-  "subtype": "overhead"
+  "subtype": "reach"
  },
  "1686": {
   "family": "squat",
   "name": "squat to overhead reach with twist",
-  "subtype": "overhead"
+  "subtype": "reach-twist"
  },
  "1687": {
   "family": "mobility-flow",
@@ -18211,11 +18213,13 @@
  "2803": {
   "family": "squat",
   "name": "dumbbell supported squat",
+  "subtype": "supported",
   "equipment": "dumbbell"
  },
  "2804": {
   "family": "squat",
   "name": "dumbbell supported squat v. 2",
+  "subtype": "supported",
   "equipment": "dumbbell"
  },
  "2805": {
@@ -19470,7 +19474,8 @@
  },
  "3119": {
   "family": "squat",
-  "name": "potty squat"
+  "name": "potty squat",
+  "subtype": "hold"
  },
  "3120": {
   "family": "calf-raise",
@@ -19546,7 +19551,8 @@
  },
  "3132": {
   "family": "squat",
-  "name": "potty squat with support"
+  "name": "potty squat with support",
+  "subtype": "hold"
  },
  "3141": {
   "family": "dead-bug-bird-dog",
@@ -19867,6 +19873,7 @@
  "3221": {
   "family": "squat",
   "name": "half knee bends (male)",
+  "subtype": "half",
   "mods": {
    "position": "kneeling"
   }
@@ -23744,7 +23751,8 @@
  },
  "3927": {
   "family": "squat",
-  "name": "squat tip toe"
+  "name": "squat tip toe",
+  "subtype": "tiptoe"
  },
  "3928": {
   "family": "single-leg-rdl",
@@ -27126,7 +27134,7 @@
  "4499": {
   "family": "squat",
   "name": "bodyweight full squat with overhead press",
-  "subtype": "overhead"
+  "subtype": "press"
  },
  "4500": {
   "family": "mobility-flow",
@@ -28095,7 +28103,7 @@
  "4703": {
   "family": "squat",
   "name": "bodyweight full squat with overhead press (version 2)",
-  "subtype": "overhead"
+  "subtype": "press"
  },
  "4706": {
   "family": "box-jump",
@@ -28691,7 +28699,8 @@
  },
  "4797": {
   "family": "squat",
-  "name": "supported squat"
+  "name": "supported squat",
+  "subtype": "supported"
  },
  "4798": {
   "family": "back-extension",
@@ -30199,7 +30208,7 @@
  "5066": {
   "family": "squat",
   "name": "dumbbell squat to overhead press",
-  "subtype": "overhead",
+  "subtype": "press",
   "equipment": "dumbbell"
  },
  "5067": {
@@ -31837,7 +31846,7 @@
  "5529": {
   "family": "squat",
   "name": "weighted full squat with overhead press",
-  "subtype": "overhead",
+  "subtype": "press",
   "equipment": "weighted"
  },
  "5537": {
@@ -33928,7 +33937,8 @@
  },
  "6344": {
   "family": "squat",
-  "name": "holding squat"
+  "name": "holding squat",
+  "subtype": "hold"
  },
  "6350": {
   "family": "rear-delt-fly",
@@ -34433,7 +34443,8 @@
  },
  "6600": {
   "family": "squat",
-  "name": "bodyweight supported squat"
+  "name": "bodyweight supported squat",
+  "subtype": "supported"
  },
  "6601": {
   "family": "glute-kickback",
@@ -37645,6 +37656,7 @@
  "9516": {
   "family": "squat",
   "name": "barbell elevated heel clean grip squat",
+  "subtype": "front",
   "equipment": "barbell"
  },
  "9517": {

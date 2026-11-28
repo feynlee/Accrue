@@ -245,6 +245,14 @@ enum LegLoad: Sendable, Equatable {
     /// safety squat bar on the upper back held by its handles in front.
     case zercher, racked(kettlebell: Bool, single: Bool), hang(kettlebell: Bool), plate(reach: Bool), band, prisoner,
          landmine, frankenstein, trapBar, safetyBar
+    /// Holds that fit the arms as another hold does (`proxy`) but draw their own weight: a
+    /// water bottle (at the chest or hanging), a sandbag in the crooks of the elbows, and a
+    /// handle (or a bar in the elbows) on a low cable in front.
+    case bottle(hang: Bool), sandbag, cable(zercher: Bool)
+    /// Arms that move as the keyframes say, for a squat combined with an arm movement (a press,
+    /// a curl, a reach), with a dumbbell closed in each hand or empty hands; and both hands on
+    /// a fixed support in front (the two sides of a door frame) for balance.
+    case keyframed(dumbbells: Bool), support
 
     typealias V = Body3D.V
     typealias M = Body3D.M
@@ -462,9 +470,18 @@ struct SquatStaging: BodyStaging {
         var upright = 1.0
         /// How low the weight may go: a trap bar's plates stop on the floor.
         var lowest: Double?
+        /// How low the hips may go: on a bench behind, they stop where they touch it.
+        var seated: Double?
+        /// How far behind the middle of the feet the weight is balanced, for a lifter who leans
+        /// back against a cable that pulls forward.
+        var leanBack = 0.0
+        /// The low pulley (or band anchor) in front that a cable runs from to the hands.
+        var pulley: V?
         /// Degrees of knee and hip bend added at the bottom, for a squat that goes deeper than
         /// its keyframes (fading in with the depth).
         var deeper = 0.0
+        /// The middle between the hands on a fixed support in front, which they keep to.
+        var support: V?
 
         /// How far outside the line of its foot (from the ankle through the ball) each knee is,
         /// in metres, on average.
@@ -482,14 +499,20 @@ struct SquatStaging: BodyStaging {
 
         /// The body for one pose, and where its weights are (see `LegLoad.take`).
         func solve(_ pose: JointPose) -> (frame: BodyFrame, held: [V]) {
+            // Too deep for the weight or the seat: the squat stops where the weight reaches its
+            // lowest, or where the hips sit on a bench.
+            func fits(_ made: (frame: BodyFrame, held: [V])) -> Bool {
+                if let lowest, let z = made.held.first?.z, z < lowest { return false }
+                if let seated, let z = made.frame.heads["pelvis"]?[2], z < seated { return false }
+                return true
+            }
             let made = posed(pose)
-            guard let lowest, let z = made.held.first?.z, z < lowest else { return made }
-            // Too deep for the weight: the squat stops where the weight reaches its lowest.
+            guard !fits(made) else { return made }
             var lo = 0.0, hi = 1.0
             var best = posed(Self.shallower(pose, 0))
             for _ in 0..<8 {
                 let mid = (lo + hi) / 2, tried = posed(Self.shallower(pose, mid))
-                if (tried.held.first?.z ?? lowest) >= lowest { (lo, best) = (mid, tried) } else { hi = mid }
+                if fits(tried) { (lo, best) = (mid, tried) } else { hi = mid }
             }
             return best
         }
@@ -526,7 +549,8 @@ struct SquatStaging: BodyStaging {
             // landmine's arc. Higher up the arc the bar end is further from the body, and the
             // lifter leans into the bar from the ankles to keep the hands on it; the bar takes
             // the part of the weight that is then ahead of the feet.
-            var over: Double?
+            var over: Double? = leanBack != 0
+                ? feet.map { $0.ankle.y - 0.055 * abs($0.toe.y) }.reduce(0, +) / Double(max(1, feet.count)) + leanBack : nil
             if let pivot, let c = carried {
                 let middle = feet.map { $0.ankle.y - 0.055 * abs($0.toe.y) }.reduce(0, +) / Double(max(1, feet.count))
                 var shift = 0.0
@@ -568,6 +592,7 @@ struct SquatStaging: BodyStaging {
             // A landmine bar is rigid: its end stays on the arc round the pivot. The hands keep to
             // it, a few centimetres along the bar from where they would hold it at the chest.
             if let pivot, let a = at { at = pivot.at + (a - pivot.at).unit * pivot.length }
+            if let support { at = support }
             let held = carry.take(body, grips, at: at, &g, h)
             h = body.place(g, root: root)
             return (body.made(g, h, floor: 0), held)
@@ -609,6 +634,8 @@ struct SquatStaging: BodyStaging {
         // front keeps it as upright as a front squat.
         if guide.subtypeID == nil || guide.subtypeID == "box", carry.inFront { lifter.upright = LegLoad.uprightTrunk }
         if carry == .trapBar { lifter.lowest = LegWeights.plateRadius + 0.005 }
+        // A bottle held by its neck between the legs stops just off the floor.
+        if carry == .bottle(hang: true) { lifter.lowest = 0.29 }
         // Raised heels let the knees travel further forward and the trunk stand more upright
         // (Monteiro et al. 2022: less trunk inclination on a 25 mm wedge than barefoot).
         if setup.heels { lifter.upright *= 0.85 }
@@ -622,18 +649,35 @@ struct SquatStaging: BodyStaging {
             lifter.deeper = 25
             lifter.lowest = kettlebell ? 0.31 : 0.245
         }
+        // A front squat to a bench sits down onto a bench of the usual height.
+        if guide.subtypeID == "front", setup.seat == .bench { lifter.seated = SquatGear.benchTop + 0.105 }
+        // A low cable in front pulls the weight forward: the lifter sits back against it.
+        if setup.cable { lifter.leanBack = 0.04 }
+        // Hands on a support in front at about chest height let the hips sit further back.
+        if carry == .support {
+            var grip = SquatGear.supportGrip
+            if guide.subtypeID == "hold" { grip.z = SquatGear.lowGrip }
+            lifter.support = grip
+            lifter.leanBack = 0.08
+        }
+        // On tiptoe: the heels high off the floor all the way down and up.
+        if setup.tiptoe { lifter.raise = SquatGear.tiptoe }
         let deepest = guide.keyframes.max { ($0.pose.angles["kneeFlex"] ?? 0) < ($1.pose.angles["kneeFlex"] ?? 0) }
         // A landmine's pivot is on the floor in front, where the hands at the top and at the
         // bottom are both as near the bar's length from it as one point can be.
         if carry == .landmine {
             if let deepest, let low = lifter.solve(deepest.pose).held.first { lifter.pivot = SquatGear.pivot(low) }
         }
+        if setup.cable, let first = guide.keyframes.first, let top = lifter.solve(first.pose).held.first {
+            lifter.pulley = SquatGear.pulley(in: top)
+        }
         self.lifter = lifter
 
         var kinds = carry.kinds
         var pieces: [PropPiece] = []
         // A box squat goes down until the hips touch the box or bench behind.
-        if let seat = setup.seat, let deepest, let at = lifter.solve(deepest.pose).frame.heads["pelvis"] {
+        if let seat = setup.seat, let deepest, var at = lifter.solve(deepest.pose).frame.heads["pelvis"] {
+            if lifter.seated != nil { at[1] += 0.02 }
             let top = at[2] - 0.105
             if seat == .bench {
                 kinds.append(.bench)
@@ -673,6 +717,9 @@ struct SquatStaging: BodyStaging {
             pieces += LegWeights.rack(y: back, height: top.z - 0.07)
         }
         if carry == .landmine, let pivot = lifter.pivot { pieces += SquatGear.landmineBase(pivot.at) }
+        // A cable tower in front with its pulley low, or the post a band is tied to.
+        if let pulley = lifter.pulley { pieces += SquatGear.tower(pulley, band: guide.equipment == "band") }
+        if carry == .support { pieces += SquatGear.uprights() }
         if let extra = setup.bar { kinds += extra.kinds }
         self.kinds = kinds
         fixed = pieces

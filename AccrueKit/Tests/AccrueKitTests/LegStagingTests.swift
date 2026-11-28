@@ -192,26 +192,36 @@ struct LegStagingTests {
         }
     }
 
+    static let armsMove: Set<String> = ["1655", "1685", "1686", "4499", "4703", "5066"]
+
     @Test func squatHoldsAndSetupsKeepTheirEquipmentInPlace() throws {
         // Every new hold stays planted, and nothing round goes through the floor.
         for id in ["0127", "0533", "4123", "2966", "2323", "4089", "0852", "4128", "0784", "1580", "3194", "7626",
-                   "5304", "4178", "4064", "3530", "3184", "5659", "2431", "5301", "3392", "1566", "5096", "4218", "4219"] {
+                   "5304", "4178", "4064", "3530", "3184", "5659", "2431", "5301", "3392", "1566", "5096", "4218", "4219",
+                   "9516", "0024", "3727", "10384", "10868", "1705", "2728", "2751", "3311", "3349", "3857", "4186", "6044", "6045", "6544", "7578", "9878",
+                   "1655", "1685", "1686", "3001", "3119", "3132", "3221", "3927", "4499", "4703", "4797", "5066", "6344", "6600"] {
             let plan = try staged(id)
-            let frames = loop(plan)
+            // Two squats in one loop (a twist to each side) take twice the steps.
+            let frames = loop(plan, steps: id == "1686" ? 96 : 48)
             let first = try #require(frames.first).body
             for (i, f) in frames.enumerated() {
                 for bone in ["foot.r", "foot.l", "toes.r", "toes.l"] {
                     #expect(far(try at(first, bone), try at(f.body, bone)) < 1e-6, "\(id) \(bone) at \(f.t)")
                 }
                 guard i > 0 else { continue }
-                // Free arms (3392) swing up with the fast rise out of the bottom: the hands go
+                // Free arms (3392, 3001, 3927, 3221, and on the bosu 10868, 1705) swing up with the fast rise out of the bottom: the hands go
                 // further in one of 48 steps there, without a break in the motion.
                 for bone in ["pelvis", "neck", "hand.r", "hand.l", "shin.r", "shin.l"] {
                     // Off steps or benches the squat goes deeper than its keyframes, so the
                     // rise out of the bottom covers more ground in each step.
                     let deep = ["2431", "5301"].contains(id) ? 0.12 : 0.09
-                    let jump = id == "3392" && bone.hasPrefix("hand") ? 0.16 : deep
-                    #expect(far(try at(frames[i - 1].body, bone), try at(f.body, bone)) < jump, "\(id) \(bone) jumps at \(f.t)")
+                    var jump = ["3392", "10868", "1705", "3001", "3927", "3221"].contains(id) && bone.hasPrefix("hand") ? 0.16 : deep
+                    // Arms that press, curl or reach sweep the hands through a wide arc (about 0.6 m
+                    // from the shoulder) in a part of the rep: up to a quarter metre in one of 48
+                    // steps, in a smooth run of steps of about that size, never a single break.
+                    if Self.armsMove.contains(id), bone.hasPrefix("hand") { jump = 0.25 }
+                    let step = far(try at(frames[i - 1].body, bone), try at(f.body, bone))
+                    #expect(step < jump, "\(id) \(bone) jumps \(step) at \(f.t)")
                 }
             }
             for f in frames {
@@ -314,13 +324,13 @@ struct LegStagingTests {
                     #expect(far(try at(first, bone), try at(f.body, bone)) < 1e-6, "\(id) \(bone) at \(f.t)")
                 }
                 guard i > 0 else { continue }
-                // Free arms (3392) swing up with the fast rise out of the bottom: the hands go
+                // Free arms (3392, 3001, 3927, 3221, and on the bosu 10868, 1705) swing up with the fast rise out of the bottom: the hands go
                 // further in one of 48 steps there, without a break in the motion.
                 for bone in ["pelvis", "neck", "hand.r", "hand.l", "shin.r", "shin.l"] {
                     // Off steps or benches the squat goes deeper than its keyframes, so the
                     // rise out of the bottom covers more ground in each step.
                     let deep = ["2431", "5301"].contains(id) ? 0.12 : 0.09
-                    let jump = id == "3392" && bone.hasPrefix("hand") ? 0.16 : deep
+                    let jump = ["3392", "10868", "1705"].contains(id) && bone.hasPrefix("hand") ? 0.16 : deep
                     #expect(far(try at(frames[i - 1].body, bone), try at(f.body, bone)) < jump, "\(id) \(bone) jumps at \(f.t)")
                 }
             }
@@ -830,11 +840,11 @@ struct LegStagingTests {
         #expect(Set(counts.keys).isSubset(of: ["squat", "calf-raise", "lunge-split-squat", "step-up", "back-extension",
                                                "single-leg-squat", "jump-squat-tuck"]))
         // Other bars, machines, one-legged and sideways versions keep the plain equipment.
-        for name in ["smith squat", "barbell hack squat", "squat to overhead reach", "skater squat", "knee tuck jump",
+        for name in ["smith squat", "barbell hack squat", "skater squat", "knee tuck jump",
                      "single leg squat with support", "prisoner jump squat", "kettlebell pistol squat", "sled hack squat", "donkey calf raise",
                      "standing single leg calf raise with support", "dumbbell seated one leg calf raise", "lever standing calf raise", "dumbbell lateral lunge with bicep curl",
                      "dumbbell contralateral forward lunge", "kettlebell forward lunge", "barbell zercher bulgarian split squat",
-                     "lateral step up with knee drive", "lever seated calf raise", "barbell seated good morning", "barbell bench front squat",
+                     "lateral step up with knee drive", "lever seated calf raise", "barbell seated good morning",
                      "45 degree hyperextension (arms in front of chest)"] {
             let ex = try #require(catalog.exercises.first { $0.name == name }, "\(name)")
             let g = try #require(catalog.howTo(for: ex))
