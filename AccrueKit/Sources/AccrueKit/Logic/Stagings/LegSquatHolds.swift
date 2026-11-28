@@ -45,6 +45,8 @@ struct SquatSetup: Sendable {
     var bandTied = false
     /// Up on the balls of the feet, heels high.
     var tiptoe = false
+    /// A loop band round the thighs just above the knees.
+    var kneeBand = false
 
     init(carry: LegLoad) { self.carry = carry }
 
@@ -52,7 +54,10 @@ struct SquatSetup: Sendable {
     init?(_ guide: HowToGuide) {
         var words = LegLoad.words(guide)
         let subtype = guide.subtypeID
-        guard [nil, "sumo", "box", "front", "overhead", "press", "curl", "reach", "reach-twist", "hold", "supported", "half", "tiptoe"]
+        guard [nil, "sumo", "box", "front", "overhead", "press", "curl", "reach", "reach-twist", "hold", "supported", "half", "tiptoe",
+               "row", "row-single", "upright-row", "goblet-curl", "swing-clean", "swing-clean-press", "landmine-press", "twist",
+               "band-twist", "side-reach", "floor-touch", "pulse", "frog", "waves", "extension", "explosive",
+               "kneel-stand", "kneel", "deck", "duck-walk", "side-to-wide", "step-out", "lateral-step", "side-bench", "power-pull"]
             .contains(subtype) else { return nil }
         func take(_ all: String...) -> Bool {
             guard Set(all).isSubset(of: words) else { return false }
@@ -60,9 +65,9 @@ struct SquatSetup: Sendable {
             return true
         }
         // What the feet stand on.
-        let heels = take("elevated", "heel") || take("heel", "elevated")
+        let heels = take("elevated", "heel") || take("heel", "elevated") || take("elevated")
         var deficit: Deficit?
-        if take("from", "deficit") || take("deficit") { deficit = Deficit(height: 0.1, support: .platform) }
+        if take("from", "deficit") || take("deficit") || take("with", "platform") { deficit = Deficit(height: 0.1, support: .platform) }
         if take("off", "benches") { deficit = Deficit(height: SquatGear.benchTop, support: .benches) }
         if take("off", "stepbox") { deficit = Deficit(height: 0.3, support: .steps) }
         // A BOSU turned flat side up: both feet on its platform, the dome on the floor.
@@ -90,7 +95,7 @@ struct SquatSetup: Sendable {
         }
         self.deficit = deficit
         // A box or bench to sit to: the box squat's own, or a low box under a full squat.
-        if subtype == "box" || words.contains("box") || words.contains("bench") {
+        if subtype == "box" || words.contains("box") || (words.contains("bench") && subtype != "side-bench") || words == ["sit", "squat"] {
             seat = words.contains("bench") ? .bench : .box
         }
         // Only a bar has ends to load with chains or bands, or to rest on pins.
@@ -99,6 +104,8 @@ struct SquatSetup: Sendable {
         cable = guide.equipment == "cable-stack" || (guide.equipment == "band" && words.contains("cable"))
         bandUnder = guide.equipment == "band" && carry == .overhead(.hands)
         bandTied = cable && guide.equipment == "band"
+        kneeBand = guide.equipment == "band" && ["step-out", "lateral-step"].contains(subtype)
+        if case .keyframed(let hands) = carry, hands.line, guide.equipment == "band" { bandTied = true }
     }
 
     /// What the lifter holds, from the rest of the name's words.
@@ -108,19 +115,70 @@ struct SquatSetup: Sendable {
         switch subtype {
         // Arms that press, curl or reach as the keyframes move them.
         case "press":
-            if guide.equipment == "dumbbell" { return exactly("dumbbell", "squat", "to", "overhead", "press") ? .keyframed(dumbbells: true) : nil }
-            return guide.equipment == nil && exactly("bodyweight", "full", "squat", "with", "overhead", "press", "version", "2")
-                ? .keyframed(dumbbells: false) : nil
+            switch guide.equipment {
+            case "dumbbell": return exactly("dumbbell", "squat", "to", "overhead", "press", "thighs") ? .keyframed(.dumbbells) : nil
+            // A barbell from the front of the shoulders round the face to overhead.
+            case "barbell": return exactly("barbell", "squat", "to", "shoulder", "press") ? .path(.barPress) : nil
+            // The weight is not named: a plate in both hands, from the chest to overhead.
+            case "weighted": return exactly("weighted", "full", "squat", "with", "overhead", "press") ? .path(.platePress) : nil
+            case nil: return exactly("bodyweight", "full", "squat", "with", "overhead", "press", "version", "2") ? .keyframed(.empty) : nil
+            default: return nil
+            }
+        // A row as you stand up: a band's two handles or one, a rope from a cable at waist
+        // height, or a towel round a post.
+        case "row", "row-single":
+            switch guide.equipment {
+            case "band": return exactly("band", "resistance", "squat", "row", "with", "single", "arm") ? .keyframed(.handles(single: subtype == "row-single")) : nil
+            case "cable-stack": return exactly("cable", "squat", "row", "with", "rope", "attachment") ? .keyframed(.rope) : nil
+            case nil: return exactly("bodyweight", "squatting", "row", "with", "towel") ? .straps(.towel) : nil
+            default: return nil
+            }
+        case "upright-row":
+            return guide.equipment == "barbell" && exactly("barbell", "squat", "to", "upright", "row", "thighs") ? .path(.uprightRow) : nil
+        case "goblet-curl":
+            return guide.equipment == "dumbbell" && exactly("dumbbell", "goblet", "squat", "and", "biceps", "curl") ? .path(.gobletCurl) : nil
+        case "swing-clean", "swing-clean-press":
+            return guide.equipment == "kettlebell" && exactly("kettlebell", "swing", "clean", "grip", "front", "squat", "overhead", "press", "v", "2")
+                ? .path(.swingClean(press: subtype == "swing-clean-press")) : nil
+        case "landmine-press":
+            return guide.equipment == "landmine" && exactly("landmine", "squat", "and", "press") ? .landmine : nil
+        // Bodyweight squats with their own arm and trunk movement in the keyframes.
+        case "twist", "side-reach", "floor-touch", "pulse", "frog", "extension", "explosive":
+            return guide.equipment == nil ? .keyframed(.empty) : nil
+        // Both hands on one band handle, the band tied at the side at chest height.
+        case "band-twist":
+            return guide.equipment == "band" && exactly("band", "squat", "twist") ? .keyframed(.handles(single: false)) : nil
+        // Kneeling, sitting down and rolling back, or stepping: the feet and knees move as the
+        // keyframes say (LegSquatMoves.swift).
+        case "kneel":
+            if guide.equipment == "barbell" { return exactly("barbell", "squat", "on", "knees") ? .back : nil }
+            return guide.equipment == "weighted" && exactly("bottle", "weighted", "kneeling", "squat") ? .bottle(hang: false) : nil
+        case "kneel-stand":
+            return guide.equipment == nil && exactly("kneeling", "to", "standing", "squat") ? .free : nil
+        case "deck":
+            return guide.equipment == "kettlebell" && exactly("kettlebell", "deck", "squat") ? .goblet(kettlebell: true) : nil
+        case "duck-walk":
+            return guide.equipment == nil && exactly("duck", "walk") ? .free : nil
+        case "side-to-wide", "step-out", "lateral-step":
+            guard guide.equipment == nil || guide.equipment == "band" else { return nil }
+            return exactly("side", "to", "wide", "squat", "resistance", "band", "step", "out", "lateral", "and", "from") ? .free : nil
+        case "side-bench":
+            if guide.equipment == "dumbbell" { return exactly("dumbbell", "side", "bench", "squat") ? .goblet(kettlebell: false) : nil }
+            return guide.equipment == nil && exactly("side", "bench", "squat") ? .free : nil
+        case "waves":
+            return guide.equipment == "weighted" && exactly("bottle", "weighted", "squatting", "alternate", "waves") ? .keyframed(.bottles) : nil
         case "curl":
-            return guide.equipment == "dumbbell" && exactly("dumbbell", "biceps", "curl", "squat") ? .keyframed(dumbbells: true) : nil
+            return guide.equipment == "dumbbell" && exactly("dumbbell", "biceps", "curl", "squat") ? .keyframed(.dumbbells) : nil
         case "reach", "reach-twist":
-            return guide.equipment == nil && exactly("squat", "to", "overhead", "reach", "with", "twist") ? .keyframed(dumbbells: false) : nil
+            return guide.equipment == nil && exactly("squat", "to", "overhead", "reach", "with", "twist") ? .keyframed(.empty) : nil
         // A deep squat held still, arms out in front, or holding a support.
         case "hold":
             guard guide.equipment == nil else { return nil }
             if exactly("potty", "squat", "with", "support"), words.contains("support") { return .support }
-            return exactly("potty", "holding", "squat") ? .keyframed(dumbbells: false) : nil
+            return exactly("potty", "holding", "squat") ? .keyframed(.empty) : nil
         case "supported":
+            // The dumbbell's part in a supported squat is not clear: a dumbbell at each side.
+            if guide.equipment == "dumbbell" { return exactly("dumbbell", "supported", "squat") ? .sides : nil }
             return guide.equipment == nil && exactly("bodyweight", "supported", "squat") ? .support : nil
         case "half":
             return guide.equipment == nil && exactly("half", "knee", "bends", "male") ? .free : nil
@@ -139,12 +197,14 @@ struct SquatSetup: Sendable {
             case nil: return words.isSubset(of: ["bodyweight", "overhead", "squat", "arms"]) ? .overhead(.hands) : nil
             // The hands hold the ends of a band that runs up from under the feet.
             case "band": return words.isSubset(of: ["resistance", "band", "overhead", "squat"]) ? .overhead(.hands) : nil
+            // Suspension straps held overhead.
+            case "suspension": return words == ["suspender", "squat", "arms", "overhead"] ? .straps(.overhead) : nil
             default: return nil
             }
         }
         // A box or bench is only drawn under the box squat's own, shallower movement, or as a
         // low box under a goblet squat.
-        if subtype != "box", words.contains("bench"), !(subtype == "front" && guide.equipment == "barbell") { return nil }
+        if subtype != "box", subtype != "sumo", words.contains("bench"), !(subtype == "front" && guide.equipment == "barbell") { return nil }
         if subtype != "box", words.contains("box"), !(guide.equipment == "dumbbell" && words.contains("goblet")) { return nil }
         let front = subtype == "front", sumo = subtype == "sumo"
         let plain: Set<String> = ["squat", "squats", "full", "narrow", "stance", "wide", "sumo", "box", "bench", "quarter",
@@ -156,19 +216,26 @@ struct SquatSetup: Sendable {
             // a name of one is not a front squat: the bar cannot be held on the front.)
             if words.isSuperset(of: ["safety", "bar"]) { return only("barbell", "safety", "bar", "front") ? .safetyBar : nil }
             if words.contains("zercher") { return only("barbell", "zercher") ? .zercher : nil }
+            // A hack squat with a free bar: held behind the legs on straight arms.
+            if words.contains("hack") { return only("barbell", "hack") ? .path(.behind(bar: true)) : nil }
             if words.subtracting(["barbell"]) == ["frankenstein", "squat"] { return .frankenstein }
             if front {
                 let named = words.contains("front") || words.isSuperset(of: ["clean", "grip"])
                 return named && only("barbell", "front", "clean", "grip", "chest", "weighted") ? .front : nil
             }
-            return only("barbell", "speed", "olympic", "high", "low", "bar", "with", "rack", "back", "side", "pov", "form",
+            return only("barbell", "speed", "olympic", "high", "low", "bar", "with", "rack", "back", "side", "pov", "form", "core",
                         "check", "knees", "hips", "end", "middle", "position") ? .back : nil
         case "dumbbell":
-            if words.contains("goblet") { return only("dumbbell", "goblet") ? .goblet(kettlebell: false) : nil }
+            if words.contains("goblet") { return only("dumbbell", "goblet", "clock") ? .goblet(kettlebell: false) : nil }
             if front { return only("dumbbell", "front") && words.contains("front") ? .racked(kettlebell: false, single: false) : nil }
             if sumo { return only("dumbbell", "dumbbells", "bar", "grip") ? .hang(kettlebell: false) : nil }
+            // A dumbbell in each hand, held behind the legs: a hack squat with free weights.
+            if words.contains("hack") { return only("dumbbell", "hack") ? .path(.behind(bar: false)) : nil }
             return only("dumbbell", "dumbbells") ? .sides : nil
         case "kettlebell":
+            if words == ["kettlebell", "back", "squat"] { return .path(.bellBehind) }
+            // A kettlebell hanging between the feet from a band under them.
+            if words.isSuperset(of: ["resistance", "band"]) { return only("kettlebell", "resistance", "band") ? .hang(kettlebell: true) : nil }
             if words.contains("goblet") { return only("kettlebell", "goblet") ? .goblet(kettlebell: true) : nil }
             if front {
                 guard only("kettlebell", "front", "single"), words.contains("front") else { return nil }
@@ -191,6 +258,7 @@ struct SquatSetup: Sendable {
             return nil
         case "plate":
             // A plate hugged to the chest.
+            if !front { return words.isSubset(of: ["strongman", "squats", "squat", "weighted", "plate", "side", "up"]) ? .plate(reach: false) : nil }
             return front && words.isSubset(of: ["strongman", "front", "chest", "squat", "plate"]) ? .plate(reach: false) : nil
         case "sandbag":
             // A sandbag hugged in the crooks of the elbows.
@@ -198,7 +266,7 @@ struct SquatSetup: Sendable {
         case "cable-stack":
             // A handle from a low pulley held at the chest, or a bar in the crooks of the elbows.
             if words.contains("zercher") { return only("cable", "zercher") ? .cable(zercher: true) : nil }
-            return only("cable", "front", "goblet", "with", "v", "bar") ? .cable(zercher: false) : nil
+            return only("cable", "front", "goblet", "with", "v", "bar", "chair", "stand", "up") ? .cable(zercher: false) : nil
         case "bosu":
             return only("air", "bodyweight") ? .free : nil
         case "weighted":
@@ -207,10 +275,17 @@ struct SquatSetup: Sendable {
             return only("weighted") && !front && !sumo ? .plate(reach: false) : nil
         case "landmine":
             return only("landmine", "front") ? .landmine : nil
+        case "macebell":
+            return words.isSubset(of: ["steel", "mace", "squat", "weighted"]) ? .path(.mace) : nil
         case "trap-bar":
             return words == ["trap", "bar", "squat"] ? .trapBar : nil
+        case "suspension":
+            // Both straps' handles held in front, the straps taking a little of the weight.
+            if subtype == "power-pull" { return only("suspension", "trainer", "power", "pull") ? .straps(.pull) : nil }
+            return only("suspender", "suspension") ? .straps(.both) : nil
         case nil:
             if words == ["prisoner", "squat"] { return .prisoner }
+            if words == ["sit", "squat"] || words == ["quads"] { return .free }
             // Without a weight a front squat holds the arms out in front, as a plain squat does.
             return only("air", "bodyweight", "deep", "knee", "bend", "slow", "to", "explosive", "front", "position")
                 && (!front || words.contains("front")) ? .free : nil
@@ -290,7 +365,15 @@ extension LegLoad {
     var squatKinds: [PropKind] {
         switch self {
         case .sandbag: return [.sandbag]
-        case .keyframed(let dumbbells): return dumbbells ? [.dumbbell] : []
+        case .keyframed(let what):
+            switch what {
+            case .dumbbells: return [.dumbbell]
+            case .handles: return [.band]
+            case .rope: return [.cable]
+            default: return []
+            }
+        case .path(let path): return path.kinds
+        case .straps(let strap): return strap == .towel ? [] : [.suspension]
         case .cable: return [.cable]
         case .zercher, .frankenstein, .safetyBar: return [.barbell]
         case .racked(let kettlebell, _), .hang(let kettlebell): return [kettlebell ? .kettlebell : .dumbbell]
@@ -311,6 +394,9 @@ extension LegLoad {
         case .landmine: return (0.025, 0)
         case .safetyBar: return (0.017, 0)
         case .support: return (SquatGear.postRadius, 0)
+        case .path(let path): return path.grip
+        case .keyframed(.handles), .keyframed(.rope), .straps: return (0.016, 0)
+        case .keyframed(.bottles): return (Self.bottleRadius * 0.75, 0)
         case .trapBar: return (0.015, 0)
         default: return (LegWeights.dumbbellGrip, 0)
         }
@@ -334,8 +420,17 @@ extension LegLoad {
                 pose.angles.merge(["shoulderFlexL": 0.9 * trunk, "shoulderAbdL": 18, "shoulderRotL": 0, "elbowFlexL": 12,
                                    "forearmL": 0]) { $1 }
             }
+        case .straps(let strap) where strap != .towel && strap != .pull:
+            // The arms point up the straps: forward and up, or overhead; the free arm hangs.
+            pose.scapula = nil
+            let flex = strap == .overhead ? 150 + 0.5 * trunk : 70 + trunk
+            pose.angles.merge(["shoulderFlex": flex, "shoulderAbd": 8, "shoulderRot": 0, "elbowFlex": 8, "forearm": 0]) { $1 }
+            if strap == .single {
+                pose.angles.merge(["shoulderFlexL": 0.9 * trunk, "shoulderAbdL": 12, "shoulderRotL": 0, "elbowFlexL": 10,
+                                   "forearmL": 0]) { $1 }
+            }
         case .prisoner: pose.scapula = Scapula(protraction: -0.5, elevation: 0.1, upRot: 25)
-        case .zercher, .plate, .band, .landmine, .hang, .trapBar, .safetyBar, .support: pose.scapula = nil
+        case .zercher, .plate, .band, .landmine, .hang, .trapBar, .safetyBar, .support, .path, .straps: pose.scapula = nil
         default: break
         }
     }
@@ -355,9 +450,9 @@ extension LegLoad {
         case .landmine: return (neck + thorax * Self.headAtChest, 0.25)
         case .safetyBar: return (neck + thorax * Self.onBack, 1.0)
         case .trapBar: return (shoulders + V(0, 0, -0.6), 1.0)
-        case .keyframed(dumbbells: true):
+        case .keyframed(.dumbbells), .keyframed(.bottles):
             guard let r = rel["hand.r"], let l = rel["hand.l"] else { return nil }
-            return ((r + l) * 0.5, 0.2)
+            return ((r + l) * 0.5, self == .keyframed(.dumbbells) ? 0.2 : 0.06)
         default: return nil
         }
     }
@@ -391,18 +486,11 @@ extension LegLoad {
             return [V(h["pelvis"]?.x ?? 0, mid.y, mid.z)]
         case .frankenstein:
             return [at]
-        case .keyframed(let dumbbells):
-            // The arms are where the keyframes put them; each hand closes on its dumbbell's
-            // handle. For each: the handle's middle, and a point along it.
-            guard dumbbells else { return [] }
-            var held: [V] = []
-            for (s, _) in sides {
-                guard let grip = grips[s], let hand = g["hand.\(s)"], let wrist = h["hand.\(s)"] else { continue }
-                for (bone, turn) in grip.turns { g[bone] = hand * turn }
-                let point = wrist + hand * grip.centre
-                held += [point, point + hand * grip.across]
-            }
-            return held
+        case .keyframed(let what):
+            // The arms are where the keyframes put them; the hands close on what they hold.
+            return keyframedTake(what, grips, &g, h)
+        case .straps(let strap):
+            return strapTake(strap, body, grips, at: at, &g, h)
         case .support:
             // A hand round each side of the frame, thumbs up, elbows down and a little out.
             for (s, m) in sides {
@@ -553,8 +641,9 @@ extension LegLoad {
             return zercher ? [PropPlan.rod(at - V(0.3, 0, 0), at + V(0.3, 0, 0), LegWeights.barRadius, .metal)]
                 : [PropPlan.rod(at - V(0.07, 0, 0), at + V(0.07, 0, 0), 0.016, .dark)]
         case .zercher, .frankenstein: return held.first.map { LegWeights.barbell($0) } ?? []
-        case .keyframed(dumbbells: true):
-            return stride(from: 0, to: held.count - 1, by: 2).flatMap { LegWeights.dumbbell(held[$0], along: held[$0 + 1] - held[$0]) }
+        case .keyframed(let what): return keyframedProps(what, held)
+        case .path(let path): return path.props(held)
+        case .straps(let strap): return strapProps(strap, held)
         case .racked(let kettlebell, _):
             let n = kettlebell ? 3 : 2
             return stride(from: 0, to: held.count - n + 1, by: n).flatMap { i -> [PropPiece] in
@@ -702,17 +791,63 @@ enum SquatGear {
     static func pulley(in hands: V) -> V { V(0, hands.y - 1.1, 0.12) }
 
     /// A cable tower (or, for a band, a short post) behind the low pulley.
+    /// The post or tower stands just beyond the pulley, away from the lifter.
     static func tower(_ pulley: V, band: Bool) -> [PropPiece] {
-        if band { return [Plan.box(V(0, pulley.y - 0.05, 0.3), (0.08, 0.08, 0.6), .metal)] }
-        return [Plan.box(V(0, pulley.y - 0.12, 1.1), (0.25, 0.18, 2.2), .metal),
-                Plan.box(V(0, pulley.y - 0.12, 0.02), (0.6, 0.5, 0.04), .metal),
-                Plan.disc(pulley, axis: V(1, 0, 0), radius: 0.05, thickness: 0.03, .dark)]
+        let away = V(pulley.x, pulley.y, 0).unit
+        if band {
+            let post = pulley + away * 0.05, high = max(0.6, pulley.z + 0.1)
+            return [Plan.box(V(post.x, post.y, high / 2), (0.08, 0.08, high), .metal)]
+        }
+        let post = pulley + away * 0.12, foot = pulley + away * 0.12
+        let wide = abs(away.x) > 0.7 ? (0.18, 0.25) : (0.25, 0.18)
+        return [Plan.box(V(post.x, post.y, 1.1), (wide.0, wide.1, 2.2), .metal),
+                Plan.box(V(foot.x, foot.y, 0.02), (0.6, 0.5, 0.04), .metal),
+                Plan.disc(pulley, axis: V(away.y, -away.x, 0), radius: 0.05, thickness: 0.03, .dark)]
+    }
+
+    /// A low pulley line to keyframed handles: the waist-high anchor for a row in front, or
+    /// beside the lifter at chest height for a twist.
+    static func line(_ subtype: String?, top: V) -> V {
+        subtype == "band-twist" ? V(-1.25, top.y, top.z) : V(0, top.y - 1.3, 0.95)
+    }
+
+    /// A frame the suspension straps hang from: two uprights and a bar across at the anchor.
+    static func strapFrame(_ strap: LegStrap) -> [PropPiece] {
+        let a = strap.anchor.at
+        if strap == .towel { return [Plan.rod(V(a.x, a.y, 0), V(a.x, a.y, 2.0), 0.03, .metal)] }
+        var p = [Plan.rod(V(-0.6, a.y, a.z + 0.03), V(0.6, a.y, a.z + 0.03), 0.025, .metal)]
+        for x in [-0.6, 0.6] { p.append(Plan.rod(V(x, a.y, 0), V(x, a.y, a.z + 0.05), 0.03, .metal)) }
+        return p
     }
 
     static func moving(_ setup: SquatSetup, _ lifter: SquatStaging.Lifter, _ frame: BodyFrame, _ held: [V]) -> [PropPiece] {
         var p: [PropPiece] = []
         if let pulley = lifter.pulley, let at = held.first {
-            p.append(Plan.rod(pulley, at, setup.bandTied ? 0.008 : 0.005, setup.bandTied ? .accent : .cable))
+            switch lifter.carry {
+            case .keyframed(.handles):
+                // A line to each handle (one band through both, or one cable split in two).
+                let band = setup.bandTied
+                for i in stride(from: 0, to: held.count - 1, by: 2) {
+                    p.append(Plan.rod(pulley, held[i], band ? 0.008 : 0.005, band ? .accent : .cable))
+                }
+            case .keyframed(.rope):
+                // The cable to the rope's knot, between the fists.
+                let knot = held.count == 2 ? (held[0] + held[1]) * 0.5 + (pulley - (held[0] + held[1]) * 0.5).unit * 0.08 : at
+                p.append(Plan.rod(pulley, knot, 0.005, .cable))
+                for h in held { p.append(Plan.rod(knot, h, 0.012, .dark)) }
+            default:
+                p.append(Plan.rod(pulley, at, setup.bandTied ? 0.008 : 0.005, setup.bandTied ? .accent : .cable))
+            }
+        }
+        if setup.kneeBand, let r = frame.heads["shin.r"], let l = frame.heads["shin.l"],
+           let fr = frame.heads["femur.r"], let fl = frame.heads["femur.l"] {
+            // A loop band round both thighs a hand's width above the knees.
+            func above(_ knee: [Double], _ hip: [Double]) -> V {
+                let k = V(knee[0], knee[1], knee[2]), h = V(hip[0], hip[1], hip[2])
+                return k + (h - k).unit * 0.08
+            }
+            let a = above(r, fr), b = above(l, fl), out = (a - b).unit * 0.065
+            p.append(Plan.rod(a + out, b - out, 0.01, .accent))
         }
         if setup.bandUnder {
             // A band from under each foot straight up to the hand above it.

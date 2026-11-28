@@ -86,6 +86,10 @@ struct MachineSmithStaging: LoopStaging {
         "smith single leg split squat": "barbell split squat",
 
         "smith elevated split squat": "barbell bulgarian split squat", "smith curtsey lunge": "barbell curtsey lunge",
+        // Squats with a band from each end of the bar down to the floor, and a sumo squat down
+        // to a bench behind.
+        "resistance band smith squat": "barbell squat with resistance band", "smith banded full squat": "barbell banded full squat",
+        "smith sumo chair squat": "barbell sumo bench squat",
     ]
 
     /// The same lift with a free bar, as another group stages it, and how the body follows

@@ -192,17 +192,29 @@ struct LegStagingTests {
         }
     }
 
-    static let armsMove: Set<String> = ["1655", "1685", "1686", "4499", "4703", "5066"]
+    static let armsMove: Set<String> = ["1655", "1685", "1686", "4499", "4703", "5066",
+                                        // Round 4: rows, presses, curls, swings, twists and reaches.
+                                        "1540", "1541", "5529", "4738", "5335", "7563", "7751", "2976", "0822", "4137", "6006",
+                                        "4417", "9702", "0461", "6056", "4560", "11784", "1003", "1717", "3167", "3168", "3770",
+                                        "3786", "7279", "3707"]
+    /// Round 4 members whose feet stay planted.
+    static let round4: [String] = ["1540", "1541", "5529", "4738", "5335", "7563", "7751", "2976", "0822", "4137", "6006",
+                                   "4417", "9702", "0461", "6056", "4560", "11784", "1003", "1717", "3167", "3168", "3770",
+                                   "3786", "1143", "1141", "5004", "7279", "0046", "7566", "10410", "10674", "10092", "10097",
+                                   "10191", "1593", "2720", "2753", "2803", "2835", "3533", "3707", "5496", "9323"]
 
     @Test func squatHoldsAndSetupsKeepTheirEquipmentInPlace() throws {
         // Every new hold stays planted, and nothing round goes through the floor.
         for id in ["0127", "0533", "4123", "2966", "2323", "4089", "0852", "4128", "0784", "1580", "3194", "7626",
                    "5304", "4178", "4064", "3530", "3184", "5659", "2431", "5301", "3392", "1566", "5096", "4218", "4219",
                    "9516", "0024", "3727", "10384", "10868", "1705", "2728", "2751", "3311", "3349", "3857", "4186", "6044", "6045", "6544", "7578", "9878",
-                   "1655", "1685", "1686", "3001", "3119", "3132", "3221", "3927", "4499", "4703", "4797", "5066", "6344", "6600"] {
+                   "1655", "1685", "1686", "3001", "3119", "3132", "3221", "3927", "4499", "4703", "4797", "5066", "6344", "6600"]
+                   + Self.round4 {
             let plan = try staged(id)
             // Two squats in one loop (a twist to each side) take twice the steps.
-            let frames = loop(plan, steps: id == "1686" ? 96 : 48)
+            // A swing, a pulse or a twist is quick for its loop: it is looked at in twice the steps.
+            let quick = ["1686", "0822", "4137", "5335", "7563", "7751", "9702", "4560", "6006", "1540", "1141"].contains(id)
+            let frames = loop(plan, steps: quick ? 96 : 48)
             let first = try #require(frames.first).body
             for (i, f) in frames.enumerated() {
                 for bone in ["foot.r", "foot.l", "toes.r", "toes.l"] {
@@ -214,12 +226,15 @@ struct LegStagingTests {
                 for bone in ["pelvis", "neck", "hand.r", "hand.l", "shin.r", "shin.l"] {
                     // Off steps or benches the squat goes deeper than its keyframes, so the
                     // rise out of the bottom covers more ground in each step.
-                    let deep = ["2431", "5301"].contains(id) ? 0.12 : 0.09
-                    var jump = ["3392", "10868", "1705", "3001", "3927", "3221"].contains(id) && bone.hasPrefix("hand") ? 0.16 : deep
+                    let deep = ["2431", "5301", "2753"].contains(id) ? 0.12 : 0.09
+                    var jump = ["3392", "10868", "1705", "3001", "3927", "3221", "1593", "3533"].contains(id) && bone.hasPrefix("hand") ? 0.16 : deep
                     // Arms that press, curl or reach sweep the hands through a wide arc (about 0.6 m
                     // from the shoulder) in a part of the rep: up to a quarter metre in one of 48
                     // steps, in a smooth run of steps of about that size, never a single break.
                     if Self.armsMove.contains(id), bone.hasPrefix("hand") { jump = 0.25 }
+                    // A kettlebell swing is thrown: the hips snap through and the bell flies up
+                    // in about half a second, and the side reach throws the arm overhead.
+                    if ["5335", "7563", "7751", "6006"].contains(id) { jump = bone.hasPrefix("hand") ? 0.3 : 0.15 }
                     let step = far(try at(frames[i - 1].body, bone), try at(f.body, bone))
                     #expect(step < jump, "\(id) \(bone) jumps \(step) at \(f.t)")
                 }
@@ -824,6 +839,28 @@ struct LegStagingTests {
 
     // MARK: Which exercises
 
+    @Test func squatsThatKneelStepOrSlideKeepTheirFeetAndKnees() throws {
+        // Kneeling: both knees down on the floor at the start, the insteps behind them.
+        for id in ["0102", "6051", "8533"] {
+            let first = try #require(loop(try staged(id), steps: 24).first).body
+            for s in ["r", "l"] { #expect(try at(first, "shin.\(s)")[2] < 0.12, "\(id) knee \(s)") }
+        }
+        // A step out moves one foot at a time; the other stays where it was.
+        let steps = loop(try staged("7203"), steps: 48)
+        for (a, b) in zip(steps, steps.dropFirst()) {
+            let r = far(try at(a.body, "foot.r"), try at(b.body, "foot.r")), l = far(try at(a.body, "foot.l"), try at(b.body, "foot.l"))
+            #expect(min(r, l) < 0.02, "both feet move at \(b.t)")
+        }
+        // Up the wall and down it with the feet planted, the back (or the ball) on the wall.
+        for id in ["11316", "1562"] {
+            let frames = loop(try staged(id), steps: 24)
+            let first = try #require(frames.first).body
+            for f in frames { #expect(far(try at(first, "foot.r"), try at(f.body, "foot.r")) < 1e-6, "\(id) at \(f.t)") }
+        }
+        // The side bench squat keeps the near foot on the bench.
+        for f in loop(try staged("4786"), steps: 12) { #expect(try at(f.body, "foot.l")[2] > 0.42, "at \(f.t)") }
+    }
+
     @Test func stagesOnlyWhatItKnows() throws {
         var counts: [String: Int] = [:]
         for ex in catalog.exercises {
@@ -840,7 +877,7 @@ struct LegStagingTests {
         #expect(Set(counts.keys).isSubset(of: ["squat", "calf-raise", "lunge-split-squat", "step-up", "back-extension",
                                                "single-leg-squat", "jump-squat-tuck"]))
         // Other bars, machines, one-legged and sideways versions keep the plain equipment.
-        for name in ["smith squat", "barbell hack squat", "skater squat", "knee tuck jump",
+        for name in ["smith squat", "skater squat", "knee tuck jump",
                      "single leg squat with support", "prisoner jump squat", "kettlebell pistol squat", "sled hack squat", "donkey calf raise",
                      "standing single leg calf raise with support", "dumbbell seated one leg calf raise", "lever standing calf raise", "dumbbell lateral lunge with bicep curl",
                      "dumbbell contralateral forward lunge", "kettlebell forward lunge", "barbell zercher bulgarian split squat",

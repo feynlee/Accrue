@@ -1,0 +1,116 @@
+import Foundation
+
+// MARK: - Squats whose feet move, that kneel, or that sit down
+
+/// Keyframe values that move the feet and the hips beyond a squat on two planted feet. All
+/// are 0 when not given:
+/// - `stepR`, `stepL`: the foot out to its side (metres; less than 0 is in toward the other foot).
+/// - `fwdR`, `fwdL`: the foot forward (metres; less than 0 is back).
+/// - `liftR`, `liftL`: the foot up off the floor (metres), for a step.
+/// - `kneelR`, `kneelL`: 1 with the knee down on the floor and the shin and instep along it
+///   behind; between 0 and 1 the leg is on its way between kneeling and standing.
+/// - `sit`: 1 with the hips down on the floor behind the heels, as in the roll back of a deck squat.
+enum LegMoves {
+    typealias V = Body3D.V
+    typealias M = Body3D.M
+
+    static func value(_ pose: JointPose, _ key: String) -> Double { pose.angles[key] ?? 0 }
+
+    /// Whether the pose kneels or sits, and needs `SquatStaging.Lifter.kneeling`.
+    static func lowered(_ pose: JointPose) -> Bool {
+        value(pose, "kneelR") > 0 || value(pose, "kneelL") > 0 || value(pose, "sit") > 0
+    }
+
+    /// The feet where the keyframes move them, on the floor, and how high each is lifted.
+    static func moved(_ feet: [LegFootprint], _ pose: JointPose) -> (prints: [LegFootprint], lift: [String: Double]) {
+        var lift: [String: Double] = [:]
+        let prints = feet.map { f -> LegFootprint in
+            let side = f.side == "r" ? "R" : "L", m = f.side == "r" ? -1.0 : 1.0
+            lift[f.side] = max(0, value(pose, "lift" + side))
+            return f.moved(by: V(m * value(pose, "step" + side), -value(pose, "fwd" + side), 0))
+        }
+        return (prints, lift)
+    }
+
+    /// How high the middle of the hip joints is when sitting on the floor, and how far behind
+    /// the ankles they are.
+    static let sitHip = 0.1, sitBehind = 0.3
+}
+
+extension LegFootprint {
+    func moved(by d: Body3D.V) -> LegFootprint {
+        LegFootprint(side: side, ankle: ankle + d, ball: ball + d, turn: turn, toe: toe)
+    }
+}
+
+extension SquatStaging.Lifter {
+    typealias V = Body3D.V
+    typealias M = Body3D.M
+
+    /// A lifted foot taken back up off the floor after the body has stood on both.
+    func lifting(_ prints: [LegFootprint], _ lift: [String: Double], _ g: inout [String: M], _ h: [String: V]) {
+        for f in prints {
+            guard let up = lift[f.side], up > 0 else { continue }
+            let m = f.side == "r" ? 1.0 : -1.0, a = turnout * .pi / 180
+            body.plant(f.side, ankle: f.ankle + V(0, 0, up), foot: f.turn, pole: V(-m * sin(a), -cos(a), 0), &g, h)
+            g["toes.\(f.side)"] = f.turn
+        }
+    }
+
+    /// The body kneeling on one or both knees, on its way between kneeling and standing, or
+    /// sitting down on the floor. The hips go where the kneeling knees (or the floor) put them,
+    /// blended with where they stand; each leg then reaches its knee, foot or instep from there.
+    func kneeling(_ pose: JointPose) -> (frame: BodyFrame, held: [V]) {
+        var pose = pose
+        carry.ready(&pose, reach: depth(pose))
+        if carry == .free { pose.angles["shoulderAbd"] = 10 }
+        var g = body.rotations(pose)
+        let rel = body.place(g, root: V(0, 0, 0))
+        let (prints, lift) = LegMoves.moved(feet, pose)
+        let carried = carry.load(g, rel)
+        var stood = g
+        let knee = min(120, pose.angles["kneeFlex"] ?? 0)
+        let rootS = body.stand(&stood, on: prints, knee: knee, kneeTurn: turnout, load: carried, sitBack: sitBack)["pelvis"] ?? V(0, 0, 0)
+
+        let shin = (body.head["foot.r"].flatMap { a in body.head["shin.r"].map { (a - $0).length } }) ?? 0.42
+        let pad = PostureStaging.kneePad, instep = PostureStaging.instep
+        let back = max(0.05, shin * shin - pow(pad - instep, 2)).squareRoot()
+        // The hips over the kneeling knees, as far as the legs kneel.
+        var sum = V(0, 0, 0), weight = 0.0, most = 0.0
+        for f in prints {
+            let k = min(1, max(0, LegMoves.value(pose, f.side == "r" ? "kneelR" : "kneelL")))
+            guard k > 0, let kneeRel = rel["shin.\(f.side)"] else { continue }
+            sum = sum + (V(f.ankle.x, f.ankle.y, pad) - kneeRel) * k
+            weight += k
+            most = max(most, k)
+        }
+        var root = rootS
+        if weight > 0 { root = rootS + (sum * (1 / weight) - rootS) * most }
+        // Sitting: the hip joints down on the floor behind the heels.
+        let sit = min(1, max(0, LegMoves.value(pose, "sit")))
+        if sit > 0, let hr = rel["femur.r"], let hl = rel["femur.l"] {
+            let hips = (hr + hl) * 0.5
+            let heel = prints.map(\.ankle.y).reduce(0, +) / Double(max(1, prints.count))
+            let floor = V(0, heel + LegMoves.sitBehind - hips.y, LegMoves.sitHip - hips.z)
+            root = root + (floor - root) * sit
+        }
+        var h = body.place(g, root: root)
+        for f in prints {
+            let k = min(1, max(0, LegMoves.value(pose, f.side == "r" ? "kneelR" : "kneelL")))
+            let m = f.side == "r" ? 1.0 : -1.0, a = turnout * .pi / 180
+            let stand = f.ankle + V(0, 0, lift[f.side] ?? 0)
+            let kneel = V(f.ankle.x, f.ankle.y + back, instep)
+            // On its way the foot comes up off the floor, clear of it.
+            let ankle = stand + (kneel - stand) * k + V(0, 0, 4 * k * (1 - k) * 0.2)
+            let foot = M.x(PostureStaging.footOver * k) * f.turn
+            let pole = V(-m * sin(a) * (1 - k), -cos(a) * (1 - k) - k, -k).unit
+            body.plant(f.side, ankle: ankle, foot: foot, pole: pole, &g, h)
+            g["toes.\(f.side)"] = foot
+        }
+        h = body.place(g, root: root)
+        let at = carried.map { root + $0.at }
+        let held = carry.take(body, grips, at: at, &g, h)
+        h = body.place(g, root: root)
+        return (body.made(g, h, floor: 0), held)
+    }
+}
