@@ -28,6 +28,20 @@ struct FeetDownStaging: BodyStaging {
         case jump
     }
 
+    /// What the hands hold.
+    enum Rig: Sendable, Equatable {
+        /// A low bar across, on two uprights.
+        case bar
+        /// A low bar front to back over the head.
+        case lengthwise
+        /// The handles of a suspension trainer, on straps from one anchor overhead.
+        case handles
+        /// Two rings on straps.
+        case rings
+        /// A wooden bar laid across the tops of two chair backs.
+        case chairs
+    }
+
     static let barRadius = PullUpStaging.barRadius
     /// The box under the heels of a seated pull with the legs up, metres.
     static let heelBox = 0.3
@@ -38,7 +52,8 @@ struct FeetDownStaging: BodyStaging {
     let feet: Feet
     let grip: Grip
     let halfGrip: Double
-    let lengthwise: Bool
+    let rig: Rig
+    var lengthwise: Bool { rig == .lengthwise }
     let grips: [String: HandGrip]
     let kinds: [PropKind]
     /// The middle of the bar, and where the feet touch their support.
@@ -50,7 +65,7 @@ struct FeetDownStaging: BodyStaging {
     private(set) var fixed: [PropPiece] = []
 
     init?(_ guide: HowToGuide, _ body: Body3D, feet: Feet, grip: Grip = .over, halfGrip: Double = 0.3,
-          lengthwise: Bool = false) {
+          lengthwise: Bool = false, rig: Rig = .bar) {
         let square = grip == .neutral ? 0.0 : grip == .under ? 0.3 : halfGrip > 0.15 ? 0.6 : 0.3
         guard let r = body.grip("r", radius: Self.barRadius, square: square),
               let l = body.grip("l", radius: Self.barRadius, square: square),
@@ -60,11 +75,12 @@ struct FeetDownStaging: BodyStaging {
         self.feet = feet
         self.grip = grip
         self.halfGrip = halfGrip
-        self.lengthwise = lengthwise
+        self.rig = lengthwise ? .lengthwise : rig
         grips = ["r": r, "l": l]
+        let gear: PropKind = rig == .handles ? .suspension : rig == .rings ? .rings : rig == .chairs ? .dowel : .pullUpBar
         switch feet {
-        case .raised, .box, .boxOneLeg: kinds = [.pullUpBar, .box]
-        default: kinds = [.pullUpBar]
+        case .raised, .box, .boxOneLeg: kinds = [gear, .box]
+        default: kinds = [gear]
         }
         // The lowest posture (the longest arms) sets the bar and the support.
         let pose = first.pose
@@ -105,13 +121,58 @@ struct FeetDownStaging: BodyStaging {
     func pieces() -> [PropPiece] {
         var p: [PropPiece] = []
         let z = bar.z, y = bar.y
-        if lengthwise {
+        switch rig {
+        case .handles:
+            let top = z + HangHoldStaging.strapRise
+            p.append(Plan.rod(V(-0.66, y, top), V(0.66, y, top), 0.03, .metal))
+            for x in [-0.62, 0.62] {
+                p.append(Plan.rod(V(x, y, 0), V(x, y, top + 0.04), 0.03, .metal))
+                p.append(Plan.box(V(x, y, 0.02), (0.09, 1.0, 0.04), .metal))
+            }
+            let anchor = V(0, y, top - 0.03)
+            p.append(Plan.ball(anchor, 0.025, .dark))
+            for s in ["r", "l"] {
+                let c = hold(s), half = 0.065
+                let a = c + V(-half, 0, 0), b = c + V(half, 0, 0)
+                p.append(Plan.rod(a, b, 0.017, .rubber))
+                let apex = mix(c, anchor, 0.12)
+                p.append(Plan.rod(a - V(0.01, 0, 0), apex, 0.006, .dark))
+                p.append(Plan.rod(b + V(0.01, 0, 0), apex, 0.006, .dark))
+                p.append(Plan.rod(apex, anchor, 0.012, .dark))
+            }
+        case .rings:
+            let top = z + BarHangStaging.strapTop, rr = BarHangStaging.ringRadius
+            p.append(Plan.rod(V(-0.66, y, top), V(0.66, y, top), 0.03, .metal))
+            for x in [-0.62, 0.62] {
+                p.append(Plan.rod(V(x, y, 0), V(x, y, top + 0.04), 0.03, .metal))
+                p.append(Plan.box(V(x, y, 0.02), (0.09, 1.0, 0.04), .metal))
+            }
+            for s in ["r", "l"] {
+                let x = hold(s).x
+                p += Plan.ring(V(x, y, z + rr), axis: V(1, 0, 0), radius: rr, .wood)
+                p.append(Plan.rod(V(x, y, z + 2 * rr), V(x, y, top), 0.012, .dark))
+            }
+        case .chairs:
+            // Each chair faces out, its back under one end of the bar.
+            let rail = z - Self.barRadius - 0.015
+            p.append(Plan.rod(V(-0.78, y, z), V(0.78, y, z), Self.barRadius, .wood))
+            for m in [-1.0, 1.0] {
+                let back = m * (halfGrip + 0.25), front = back + m * 0.42
+                for dy in [-0.19, 0.19] {
+                    p.append(Plan.rod(V(back, y + dy, 0), V(back, y + dy, rail), 0.018, .wood))
+                    p.append(Plan.rod(V(front, y + dy, 0), V(front, y + dy, 0.45), 0.018, .wood))
+                }
+                p.append(Plan.box(V(back, y, rail), (0.04, 0.44, 0.03), .wood))
+                p.append(Plan.box(V(back, y, rail - 0.25), (0.03, 0.4, 0.02), .wood))
+                p.append(Plan.box(V((back + front) / 2, y, 0.46), (0.46, 0.44, 0.035), .wood))
+            }
+        case .lengthwise:
             p.append(Plan.rod(V(0, y - 0.66, z), V(0, y + 0.66, z), Self.barRadius, .metal))
             for dy in [-0.62, 0.62] {
                 p.append(Plan.rod(V(0, y + dy, 0), V(0, y + dy, z + 0.04), 0.03, .metal))
                 p.append(Plan.box(V(0, y + dy, 0.02), (1.0, 0.09, 0.04), .metal))
             }
-        } else {
+        case .bar:
             p.append(Plan.rod(V(-0.66, y, z), V(0.66, y, z), Self.barRadius, .metal))
             for x in [-0.62, 0.62] {
                 p.append(Plan.rod(V(x, y, 0), V(x, y, z + 0.04), 0.03, .metal))
@@ -161,6 +222,7 @@ struct FeetDownStaging: BodyStaging {
     func across(_ s: String) -> V {
         let m = s == "r" ? 1.0 : -1.0
         if lengthwise { return V(0, 1, 0) }
+        if rig == .rings { return V(0, -1, 0) }
         return grip == .under ? V(m, 0, 0) : grip == .neutral ? V(0, -1, 0) : V(-m, 0, 0)
     }
 
@@ -174,8 +236,7 @@ struct FeetDownStaging: BodyStaging {
             g = body.rotations(pose)
             let holds = ["r", "l"].map { HoldFit.Hold(side: $0, at: hold($0), across: across($0)) }
             root = HoldFit.place(body, g, holds: holds, grips: grips, bends: bends, balance: [V(0, 1, 0)],
-                                 rods: [HoldFit.Rod(a: bar - V(0.66, 0, 0), b: bar + V(0.66, 0, 0), radius: Self.barRadius)],
-                                 away: V(0, 1, 0), hanging: true)
+                                 rods: barRods(), away: V(0, 1, 0), hanging: true)
         } else {
             (g, root) = turn(pose, bends)
         }
@@ -185,6 +246,7 @@ struct FeetDownStaging: BodyStaging {
             guard let hand = grips[s] else { continue }
             let m = s == "r" ? 1.0 : -1.0
             let fallback = lengthwise ? thorax * V(-m, -0.3, -0.7)
+                : rig == .rings || rig == .handles ? thorax * V(-m * 0.3, -0.5, -1)
                 : grip == .under ? thorax * V(-m * 0.12, -0.7, -1) : thorax * V(-m * 0.5, -0.15, -1)
             let pole = HoldFit.pole(s, h, hold: hold(s), fallback: fallback)
             body.hold(s, hand, at: hold(s), across: across(s), pole: pole, &g, h)
@@ -203,9 +265,7 @@ struct FeetDownStaging: BodyStaging {
             let g = body.rotations(p)
             return (g, body.place(g, root: V(0, 0, 0)))
         }
-        let barRod = lengthwise
-            ? HoldFit.Rod(a: bar - V(0, 0.66, 0), b: bar + V(0, 0.66, 0), radius: Self.barRadius)
-            : HoldFit.Rod(a: bar - V(0.66, 0, 0), b: bar + V(0.66, 0, 0), radius: Self.barRadius)
+        let rods = barRods()
         func residuals(_ u: V) -> [Double] {
             let (g, rel) = posed(u.x)
             let root = V(0, u.y, u.z)
@@ -219,11 +279,20 @@ struct FeetDownStaging: BodyStaging {
                 r.append((shoulder + root - hold(s)).length - d)
             }
             let h = body.place(g, root: root)
-            r.append(max(0, HoldFit.depth([barRod], in: body.bulk(g, h, walls: false), clear: 0.004)) * 4)
+            r.append(rods.isEmpty ? 0 : max(0, HoldFit.depth(rods, in: body.bulk(g, h, walls: false), clear: 0.004)) * 4)
             return r
         }
         let u = HoldFit.solve(V(0, start.y, start.z), count: 5, residuals)
         let (g, _) = posed(u.x)
         return (g, V(0, u.y, u.z))
+    }
+
+    /// The bar the face must pass behind; none for handles and rings, which hang on straps.
+    func barRods() -> [HoldFit.Rod] {
+        switch rig {
+        case .lengthwise: return [HoldFit.Rod(a: bar - V(0, 0.66, 0), b: bar + V(0, 0.66, 0), radius: Self.barRadius)]
+        case .bar, .chairs: return [HoldFit.Rod(a: bar - V(0.66, 0, 0), b: bar + V(0.66, 0, 0), radius: Self.barRadius)]
+        case .handles, .rings: return []
+        }
     }
 }

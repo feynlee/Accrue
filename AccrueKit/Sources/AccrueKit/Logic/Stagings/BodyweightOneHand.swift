@@ -23,6 +23,20 @@ struct HangHoldStaging: BodyStaging {
         case board(radius: Double)
         /// The fixed bar, running front to back over the head.
         case lengthwise
+        /// A suspension trainer: two handles on straps from one anchor overhead, arms in a V.
+        case handles
+        /// A rope hanging straight down; the right hand above the left on it.
+        case rope
+    }
+
+    /// Where the head passes the bar at the top.
+    enum Neck: Sendable, Equatable {
+        /// The face behind the bar: the chin or the chest comes to it.
+        case front
+        /// The head in front of the bar: the bar comes behind the neck.
+        case behind
+        /// Each posture by its neck: a head bent forward goes in front of the bar.
+        case either
     }
 
     /// Which hands hold, and where the other one goes.
@@ -49,6 +63,15 @@ struct HangHoldStaging: BodyStaging {
     static let raised = 110.0
     /// An arm bent less than this (degrees) while the other bends far more only helps.
     static let helpBend = 25.0
+    /// A neck bent forward this far (degrees) takes the head in front of the bar.
+    static let headForward = 15.0
+    /// On a rope, the left hand holds this far under the right.
+    static let ropeGap = 0.17
+    static let ropeRadius = 0.019
+    /// The straps of a suspension trainer meet this far over the handles.
+    static let strapRise = 1.0
+    /// The bands from the floor to the belt: their anchors this far each side of the body.
+    static let anchorOut = 0.4
 
     let body: Body3D
     let gear: Gear
@@ -56,6 +79,9 @@ struct HangHoldStaging: BodyStaging {
     let grip: Grip
     let halfGrip: Double
     let band: BarHangStaging.Band?
+    let neck: Neck
+    /// Bands from the floor each side to a belt: they add load as the body rises.
+    let resisted: Bool
     let loaded: Bool
     let kinds: [PropKind]
     let grips: [String: HandGrip]
@@ -65,13 +91,14 @@ struct HangHoldStaging: BodyStaging {
     private(set) var fixed: [PropPiece] = []
 
     init?(_ guide: HowToGuide, _ body: Body3D, gear: Gear = .bar, hands: Hands, grip: Grip = .over,
-          halfGrip: Double = 0.3, band: BarHangStaging.Band? = nil) {
+          halfGrip: Double = 0.3, band: BarHangStaging.Band? = nil, neck: Neck = .front, resisted: Bool = false) {
         let radius: Double
         switch gear {
         case .board(let r): radius = r
+        case .rope: radius = Self.ropeRadius
         default: radius = Self.barRadius
         }
-        let square = grip == .neutral ? 0.0 : grip == .under ? 0.3 : halfGrip > 0.15 ? 0.6 : 0.3
+        let square = grip == .neutral || gear == .rope ? 0.0 : grip == .under ? 0.3 : halfGrip > 0.15 ? 0.6 : 0.3
         guard let r = body.grip("r", radius: radius, square: square),
               let l = body.grip("l", radius: radius, square: square) else { return nil }
         self.body = body
@@ -80,12 +107,15 @@ struct HangHoldStaging: BodyStaging {
         self.grip = grip
         self.halfGrip = halfGrip
         self.band = band
+        self.neck = neck
+        self.resisted = resisted
         grips = ["r": r, "l": l]
         soft = body.grip("l", radius: hands == .towel ? 0.022 : 0.032, square: 0.3)
         loaded = guide.equipment == "weighted" || guide.exerciseName.contains("weighted")
         switch gear {
         case .rings: kinds = band != nil ? [.rings, .band] : [.rings]
-        default: kinds = band != nil ? [.pullUpBar, .band] : [.pullUpBar]
+        case .handles: kinds = [.suspension]
+        default: kinds = band != nil || resisted ? [.pullUpBar, .band] : [.pullUpBar]
         }
         var low = Double.infinity
         for key in guide.keyframes { low = min(low, BarHoldKit.toes(body, frame(key.pose).body)) }
@@ -120,6 +150,36 @@ struct HangHoldStaging: BodyStaging {
                 p += Plan.ring(V(x, 0, z + rr), axis: V(1, 0, 0), radius: rr, .wood)
                 p.append(Plan.rod(V(x, 0, z + 2 * rr), V(x, 0, top), 0.012, .dark))
             }
+            return p
+        case .handles:
+            // One anchor on a beam overhead; a strap from it down to each end of each handle.
+            let top = z + Self.strapRise
+            var p = [Plan.rod(V(-0.66, 0, top), V(0.66, 0, top), 0.03, .metal)]
+            for x in [-0.62, 0.62] {
+                p.append(Plan.rod(V(x, 0, 0), V(x, 0, top + 0.04), 0.03, .metal))
+                p.append(Plan.box(V(x, 0, 0.02), (0.09, 1.0, 0.04), .metal))
+            }
+            let anchor = V(0, 0, top - 0.03)
+            p.append(Plan.ball(anchor, 0.025, .dark))
+            for s in ["r", "l"] {
+                let c = barHold(s), half = 0.065
+                let a = c + V(-half, 0, 0), b = c + V(half, 0, 0)
+                p.append(Plan.rod(a, b, 0.017, .rubber))
+                let apex = mix(c, anchor, 0.12)
+                p.append(Plan.rod(a - V(0.01, 0, 0), apex, 0.006, .dark))
+                p.append(Plan.rod(b + V(0.01, 0, 0), apex, 0.006, .dark))
+                p.append(Plan.rod(apex, anchor, 0.012, .dark))
+            }
+            return p
+        case .rope:
+            // A rope from a beam overhead straight down to the floor.
+            let top = z + 0.9
+            var p = [Plan.rod(V(-0.66, 0, top), V(0.66, 0, top), 0.04, .metal)]
+            for x in [-0.62, 0.62] {
+                p.append(Plan.rod(V(x, 0, 0), V(x, 0, top + 0.04), 0.03, .metal))
+                p.append(Plan.box(V(x, 0, 0.02), (0.09, 1.0, 0.04), .metal))
+            }
+            p.append(Plan.rod(V(0, 0, top), V(0, 0, 0.01), Self.ropeRadius, .wood))
             return p
         case .board(let radius):
             // A wooden rail along the front of a board, the board on a frame above it.
@@ -163,6 +223,7 @@ struct HangHoldStaging: BodyStaging {
         let z = barHeight
         switch (gear, hands) {
         case (.lengthwise, _): return V(0, s == "r" ? -0.05 : 0.05, z)
+        case (.rope, _): return V(0, 0, s == "r" ? z : z - Self.ropeGap)
         case (.rings, .right), (.rings, .wrist), (.rings, .towel): return V(0, 0, z)
         case (_, .right), (_, .wrist): return V(0, 0, z)
         case (_, .towel): return V(-Self.towelOut / 2, 0, z)
@@ -176,6 +237,7 @@ struct HangHoldStaging: BodyStaging {
         switch gear {
         case .rings: return V(0, -1, 0)
         case .lengthwise: return V(0, 1, 0)
+        case .rope: return V(0, 0, -1)
         default: return grip == .under ? V(m, 0, 0) : grip == .neutral ? V(0, -1, 0) : V(-m, 0, 0)
         }
     }
@@ -227,9 +289,14 @@ struct HangHoldStaging: BodyStaging {
             rods = [HoldFit.Rod(a: V(0, -0.66, z), b: V(0, 0.66, z), radius: Self.barRadius)]
             let tilt = (pose.angles["trunkSide"] ?? 0) + (pose.angles["neckSide"] ?? 0)
             away = V(tilt < 0 ? 1 : -1, 0, 0)
-        case .rings:
+        case .rope:
+            rods = [HoldFit.Rod(a: V(0, 0, z + 0.9), b: V(0, 0, 0), radius: Self.ropeRadius)]
+        case .rings, .handles:
             break
         }
+        // A behind-the-neck pull keeps the body in front of the bar.
+        let forward = (pose.angles["neck"] ?? 0) >= Self.headForward
+        if neck == .behind || neck == .either && forward { away = V(0, -1, 0) }
         // An arm much straighter than the other only helps: the bent arm sets the height.
         var loose: Set<String> = hands == .towel ? ["l"] : []
         if holds.count == 2, let r = bends["r"], let l = bends["l"] {
@@ -249,7 +316,8 @@ struct HangHoldStaging: BodyStaging {
             let fallback: V
             switch gear {
             case .lengthwise: fallback = thorax * V(-m, -0.3, -0.7)
-            case .rings: fallback = thorax * V(-m * 0.3, -0.5, -1)
+            case .rings, .handles: fallback = thorax * V(-m * 0.3, -0.5, -1)
+            case .rope: fallback = thorax * V(-m * 0.6, -0.4, -1)
             default: fallback = grip == .under ? thorax * V(-m * 0.12, -0.7, -1) : thorax * V(-m * 0.5, -0.15, -1)
             }
             let pole = HoldFit.pole(hold.side, h, hold: hold.at, fallback: fallback)
@@ -264,11 +332,37 @@ struct HangHoldStaging: BodyStaging {
             h = body.place(g, root: root)
         }
         var props = loaded ? BarHoldKit.beltPlate(body, g, h) : []
+        if resisted { props += floorBands(g, h) }
         if let band {
             let at: V? = gear == .rings ? barHold("r") + V(0, 0, 2 * BarHangStaging.ringRadius + 0.05) : nil
             props += BarHangStaging.bandPieces(band, body: body, barHeight: barHeight, g, h, at: at,
                                                axis: gear == .rings ? V(0, 1, 0) : V(1, 0, 0))
         }
         return (body.made(g, h, floor: 0), props)
+    }
+
+    /// Two bands, each from a kettlebell on the floor beside the body up to a belt at the hips:
+    /// they stretch, and pull harder, as the body rises.
+    func floorBands(_ g: [String: M], _ h: [String: V]) -> [PropPiece] {
+        guard let pelvis = h["pelvis"] else { return [] }
+        let turn = g["pelvis"] ?? .identity
+        var p: [PropPiece] = []
+        // The belt round the hips.
+        for (a, b) in [(V(-0.17, -0.02, 0.05), V(0, -0.125, 0.05)), (V(0.17, -0.02, 0.05), V(0, -0.125, 0.05)),
+                       (V(-0.17, -0.02, 0.05), V(0, 0.12, 0.05)), (V(0.17, -0.02, 0.05), V(0, 0.12, 0.05))] {
+            p.append(Plan.rod(pelvis + turn * a, pelvis + turn * b, 0.012, .dark))
+        }
+        let rods = body.bulk(g, h, walls: false)
+        for m in [-1.0, 1.0] {
+            let bell = V(m * Self.anchorOut, 0.08, 0.11)
+            p.append(Plan.ball(bell, 0.11, .dark))
+            p += Plan.ring(bell + V(0, 0, 0.14), axis: V(0, 1, 0), radius: 0.05, .dark)
+            let hip = pelvis + turn * V(m * 0.17, -0.02, 0.05)
+            for dy in [-0.015, 0.015] {
+                let path = BarHangStaging.wrap(from: bell + V(0, dy, 0.19), to: hip + V(0, dy, 0), over: rods, clear: 0.016)
+                for (a, b) in zip(path, path.dropFirst()) { p.append(Plan.rod(a, b, 0.009, .accent)) }
+            }
+        }
+        return p
     }
 }

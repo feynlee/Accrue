@@ -671,7 +671,7 @@
  },
  "kolber2010": {
   "cite": "Kolber MJ, Beekhuizen KS, Cheng MS, Hellman MA. Shoulder injuries attributed to resistance training: a brief review. J Strength Cond Res. 2010;24(6):1696-1704.",
-  "url": "https://lida.sport-iat.de/ta/Record/4018858"
+  "url": "https://doi.org/10.1519/JSC.0b013e3181dc4330"
  },
  "kossow2018": {
   "cite": "Kossow AJ, DeChiara TG, Neahous SM, Ebben WP. Kinetic analysis of horizontal plyometric exercise intensity. J Strength Cond Res. 2018;32(5):1222-1229.",
@@ -1723,5 +1723,81 @@
  "fitnessvolt-jumping": {
   "cite": "Fitness Volt. Jumping pull-ups: how to do them. Accessed 2026-11-28.",
   "url": "https://fitnessvolt.com/jumping-pull-ups/"
+ },
+ "trx-advanced": {
+  "cite": "TRX Training. 6 advanced TRX moves that aren't rows (TRX pull-up). Accessed 2026-11-28.",
+  "url": "https://www.trxtraining.com/blogs/news/6-advanced-trx-moves-that-arent-rows"
+ },
+ "lifetime-trxpullup": {
+  "cite": "Experience Life (Life Time). Break it down: the TRX pull-up. Accessed 2026-11-28.",
+  "url": "https://experiencelife.lifetime.life/article/break-it-down-the-trx-pull-up/"
+ },
+ "bb-gironda": {
+  "cite": "Bodybuilding.com exercise database. Gironda sternum chins. Accessed 2026-11-28.",
+  "url": "https://www.bodybuilding.com/exercises/gironda-sternum-chins"
+ },
+ "hevy-gironda": {
+  "cite": "Hevy. What is the Gironda sternum pull-up? Accessed 2026-11-28.",
+  "url": "https://www.hevyapp.com/?p=7834"
+ },
+ "bb-gorilla": {
+  "cite": "Bodybuilding.com exercise database. Gorilla chin/crunch. Accessed 2026-11-28.",
+  "url": "https://bodybuilding.com/exercises/gorilla-chincrunch"
+ },
+ "wtg-gorilla": {
+  "cite": "WeightTraining.guide. Gorilla chin crunch. Accessed 2026-11-28.",
+  "url": "https://weighttraining.guide/exercises/gorilla-chin-crunch"
+ },
+ "bb-rearpullup": {
+  "cite": "Bodybuilding.com exercise database. Wide-grip rear pull-up (with rotator cuff caution). Accessed 2026-11-28.",
+  "url": "https://bodybuilding.com/exercises/wide-grip-rear-pull-up"
+ },
+ "bb-rocky": {
+  "cite": "Bodybuilding.com exercise database. Rocky pull-ups/pulldowns. Accessed 2026-11-28.",
+  "url": "https://www.bodybuilding.com/exercises/rocky-pull-upspulldowns"
+ },
+ "exercisecom-rocky": {
+  "cite": "Exercise.com exercise library. Rocky pull-up. Accessed 2026-11-28.",
+  "url": "https://www.exercise.com/exercises/rocky-pull-up/"
+ },
+ "elitefts-bandresisted": {
+  "cite": "EliteFTS exercise index. Band resisted pull-ups. Accessed 2026-11-28.",
+  "url": "https://elitefts.com/education/exercise-index/band-resisted-pull-ups"
+ },
+ "breakingmuscle-banded": {
+  "cite": "Breaking Muscle. Resistance, not assistance: the case for banded pull-ups. Accessed 2026-11-28.",
+  "url": "https://breakingmuscle.com/resistance-not-assistance-the-case-for-banded-pull-ups/"
+ },
+ "sportskeeda-nobar": {
+  "cite": "Sportskeeda. How to do pull-ups without a bar (a broomstick across two chairs). Accessed 2026-11-28.",
+  "url": "https://sportskeeda.com/us/olympics/how-to-do-pull-ups-without-a-bar"
+ },
+ "fitnessvolt-ropeclimb": {
+  "cite": "Fitness Volt. Rope climbs: technique (J-hook clamp, stand, hand over hand), rope pull-up and L-climb. Accessed 2026-11-28.",
+  "url": "https://fitnessvolt.com/rope-climbs/"
+ },
+ "boxrox-footlocks": {
+  "cite": "BOXROX. Rope climb technique tips: 3 foot locks (S wrap, fast J wrap, secure J wrap). Accessed 2026-11-28.",
+  "url": "https://www.boxrox.com/?p=48716"
+ },
+ "aom-ropeclimb": {
+  "cite": "Art of Manliness. How to climb a rope like a Navy SEAL (brake and squat). Accessed 2026-11-28.",
+  "url": "https://www.artofmanliness.com/strength/fitness/how-to-climb-a-rope-like-a-navy-seal/"
+ },
+ "stack-rope": {
+  "cite": "STACK. How to exercise with a climbing rope (rope pull-ups, hanging L-sit). Accessed 2026-11-28.",
+  "url": "https://www.stack.com/?p=305308"
+ },
+ "exercisecom-doublerope": {
+  "cite": "Exercise.com exercise library. Double rope climb. Accessed 2026-11-28.",
+  "url": "https://www.exercise.com/exercises/double-rope-climb/"
+ },
+ "aom-monkeybars": {
+  "cite": "Art of Manliness. How to do the monkey bars. Accessed 2026-11-28.",
+  "url": "https://www.artofmanliness.com/strength/fitness/how-to-do-the-monkey-bars/"
+ },
+ "spartan-monkeybars": {
+  "cite": "Spartan Race. Monkey bars tutorial (alternate hands, reach far, the feet swing like a pendulum). Accessed 2026-11-28.",
+  "url": "https://shop.spartan.com/blogs/unbreakable-training/monkey-bars-tutorial"
  }
 }

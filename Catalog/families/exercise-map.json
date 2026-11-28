@@ -3208,11 +3208,13 @@
  },
  "0466": {
   "family": "pull-up",
-  "name": "gironda sternum chin"
+  "name": "gironda sternum chin",
+  "subtype": "gironda"
  },
  "0467": {
   "family": "pull-up",
-  "name": "gorilla chin"
+  "name": "gorilla chin",
+  "subtype": "gorilla"
  },
  "0468": {
   "family": "push-up",
@@ -4430,7 +4432,8 @@
  },
  "0670": {
   "family": "pull-up",
-  "name": "rear pull-up"
+  "name": "rear pull-up",
+  "subtype": "behind-neck"
  },
  "0672": {
   "family": "dip",
@@ -4468,7 +4471,8 @@
  },
  "0678": {
   "family": "pull-up",
-  "name": "rocky pull-up pulldown"
+  "name": "rocky pull-up pulldown",
+  "subtype": "rocky"
  },
  "0679": {
   "family": "pilates-mat",
@@ -7096,7 +7100,7 @@
  "10439": {
   "family": "pull-up",
   "name": "two ropes climb",
-  "subtype": "rope-climb",
+  "subtype": "two-rope-climb",
   "equipment": "battle-rope"
  },
  "1044": {
@@ -7677,6 +7681,7 @@
  "10662": {
   "family": "pull-up",
   "name": "ring rocky pull up pulldown",
+  "subtype": "rocky",
   "equipment": "suspension"
  },
  "10663": {
@@ -7846,7 +7851,7 @@
  "10731": {
   "family": "pull-up",
   "name": "l sit rope climb",
-  "subtype": "rope-climb",
+  "subtype": "l-sit-rope-climb",
   "equipment": "battle-rope"
  },
  "10732": {
@@ -8418,6 +8423,7 @@
  "1088": {
   "family": "pull-up",
   "name": "suspension pull up",
+  "subtype": "suspension",
   "equipment": "suspension"
  },
  "10882": {
@@ -8730,7 +8736,7 @@
  "1094": {
   "family": "pull-up",
   "name": "suspension self assisted pull up",
-  "subtype": "assisted",
+  "subtype": "suspension-assisted",
   "equipment": "suspension"
  },
  "10948": {
@@ -9375,6 +9381,7 @@
  "1127": {
   "family": "pull-up",
   "name": "suspender pull up v. 2",
+  "subtype": "suspension",
   "equipment": "suspension"
  },
  "11270": {
@@ -10024,6 +10031,7 @@
  "11714": {
   "family": "pull-up",
   "name": "bodyweight rope pull up",
+  "subtype": "rope-pull-up",
   "equipment": "battle-rope"
  },
  "11715": {
@@ -11659,6 +11667,7 @@
  "1367": {
   "family": "pull-up",
   "name": "wide grip rear pull-up",
+  "subtype": "behind-neck",
   "mods": {
    "grip": "wide"
   }
@@ -21310,7 +21319,7 @@
  "3487": {
   "family": "pull-up",
   "name": "pull up with bent knee between chairs",
-  "subtype": "assisted",
+  "subtype": "chairs-bent-knee",
   "mods": {
    "position": "kneeling"
   }
@@ -21704,7 +21713,7 @@
  "3550": {
   "family": "pull-up",
   "name": "seated pull up between chairs",
-  "subtype": "seated",
+  "subtype": "chairs-seated",
   "mods": {
    "position": "seated"
   }
@@ -25592,7 +25601,7 @@
  "4216": {
   "family": "pull-up",
   "name": "climbing monkey bars",
-  "subtype": "rope-climb"
+  "subtype": "monkey-bars"
  },
  "4217": {
   "family": "lat-pulldown",
@@ -26606,6 +26615,7 @@
  "4415": {
   "family": "pull-up",
   "name": "band resisted chin up",
+  "subtype": "band-resisted",
   "equipment": "band",
   "mods": {
    "grip": "underhand"
@@ -29435,7 +29445,7 @@
  "4920": {
   "family": "pull-up",
   "name": "leg assisted ring pull up",
-  "subtype": "assisted",
+  "subtype": "ring-leg-assisted",
   "equipment": "suspension"
  },
  "4921": {
@@ -29885,6 +29895,7 @@
  "5008": {
   "family": "pull-up",
   "name": "suspension chin up",
+  "subtype": "suspension",
   "equipment": "suspension",
   "mods": {
    "grip": "underhand"
@@ -37620,7 +37631,7 @@
  "9510": {
   "family": "pull-up",
   "name": "partner assisted pull up",
-  "subtype": "assisted",
+  "subtype": "partner",
   "equipment": "assisted"
  },
  "9511": {

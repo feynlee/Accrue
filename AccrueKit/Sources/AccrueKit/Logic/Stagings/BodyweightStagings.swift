@@ -75,6 +75,7 @@ enum BodyweightStagings {
                 return OverBarStaging(guide, body, band: band ? .feet : nil)
             }
             if let staged = unevenHands(guide, body, name: name, plain: plain) { return staged }
+            if let staged = ropesAndMore(guide, body, name: name, plain: plain) { return staged }
             guard plain || band || rings else { return nil }
             let said = words(name)
             let grips: Set<String> = ["grip", "wide", "close", "narrow", "reverse", "supinated", "biceps", "neutral",
@@ -88,7 +89,7 @@ enum BodyweightStagings {
             case "assisted":
                 // Only the band: a box, a chair, a partner or a jump is another picture.
                 guard band else { return nil }
-                known.formUnion(["band", "assisted", "from", "knee", "resistance"])
+                known.formUnion(["band", "assisted", "from", "knee", "resistance", "v", "3"])
             case "l-sit":
                 known.formUnion(["l", "sit"])
             case "scapular":
@@ -222,6 +223,81 @@ enum BodyweightStagings {
     }
 
     /// The words of an exercise name: "push-up (on knees)" is push, up, on, knees.
+    /// Ropes, suspension handles, a bar on two chairs, floor bands that add load, the leaning,
+    /// knees-up and behind-the-neck pulls, and the assisted machine where the catalog says only
+    /// "assisted". Nil for anything else.
+    static func ropesAndMore(_ guide: HowToGuide, _ body: Body3D, name: String, plain: Bool) -> (any BodyStaging)? {
+        let said = words(name)
+        func only(_ extra: Set<String>) -> Bool { said.isSubset(of: extra.union(["pull", "up", "ups", "chin"])) }
+        let chin = said.contains("chin")
+        switch guide.subtypeID {
+        case "rope-climb":
+            guard only(["rope", "climb"]) else { return nil }
+            return RopeClimbStaging(guide, body, ropes: 1, legs: .lock)
+        case "l-sit-rope-climb":
+            guard only(["l", "sit", "rope", "climb"]) else { return nil }
+            return RopeClimbStaging(guide, body, ropes: 1, legs: .lSit)
+        case "two-rope-climb":
+            guard only(["two", "ropes", "rope", "climb"]) else { return nil }
+            return RopeClimbStaging(guide, body, ropes: 2, legs: .hang)
+        case "monkey-bars":
+            guard only(["climbing", "monkey", "bars"]) else { return nil }
+            return MonkeyBarsStaging(guide, body)
+        case "rope-pull-up":
+            guard only(["bodyweight", "rope"]) else { return nil }
+            return HangHoldStaging(guide, body, gear: .rope, hands: .both, grip: .neutral)
+        case "suspension":
+            // Handles on straps from one anchor, the arms in a V; legs crossed off the floor.
+            guard only(["suspension", "suspender", "v", "2"]) else { return nil }
+            return HangHoldStaging(guide, body, gear: .handles, hands: .both, grip: chin ? .under : .over,
+                                   halfGrip: chin ? 0.2 : 0.3)
+        case "suspension-assisted":
+            guard only(["suspension", "self", "assisted"]) else { return nil }
+            return FeetDownStaging(guide, body, feet: .seated, halfGrip: 0.3, rig: .handles)
+        case "ring-leg-assisted":
+            guard only(["leg", "assisted", "ring"]) else { return nil }
+            return FeetDownStaging(guide, body, feet: .squat, grip: .neutral, halfGrip: 0.25, rig: .rings)
+        case "gironda":
+            guard plain, only(["gironda", "sternum"]) else { return nil }
+            return HangHoldStaging(guide, body, hands: .both, grip: .under, halfGrip: 0.2)
+        case "gorilla":
+            guard plain, only(["gorilla"]) else { return nil }
+            return HangHoldStaging(guide, body, hands: .both, grip: .under, halfGrip: 0.2)
+        case "behind-neck":
+            guard plain, only(["rear", "wide", "grip", "behind", "the", "neck"]) else { return nil }
+            return HangHoldStaging(guide, body, hands: .both, halfGrip: said.contains("wide") ? 0.4 : 0.36, neck: .behind)
+        case "rocky":
+            let ring = guide.equipment == "suspension" && said.contains("ring")
+            guard plain || ring, only(["rocky", "pulldown", "ring"]) else { return nil }
+            return HangHoldStaging(guide, body, gear: ring ? .rings : .bar, hands: .both, grip: ring ? .neutral : .over,
+                                   halfGrip: ring ? 0.3 : 0.36, neck: .either)
+        case "band-resisted":
+            guard guide.equipment == "band", only(["band", "resisted"]) else { return nil }
+            return HangHoldStaging(guide, body, hands: .both, grip: chin ? .under : .over, halfGrip: chin ? 0.2 : 0.3,
+                                   resisted: true)
+        case "chairs-seated":
+            guard only(["seated", "between", "chairs"]) else { return nil }
+            return FeetDownStaging(guide, body, feet: .seated, rig: .chairs)
+        case "chairs-bent-knee":
+            guard only(["with", "bent", "knee", "between", "chairs"]) else { return nil }
+            return FeetDownStaging(guide, body, feet: .seated, rig: .chairs)
+        case "partner":
+            // The partner is not drawn: the knees bend back where the partner holds the feet.
+            guard only(["partner", "assisted"]) else { return nil }
+            return HangHoldStaging(guide, body, hands: .both, halfGrip: 0.3)
+        case "assisted":
+            // "Assisted" alone (no band) names the assisted machine, kneeling on its pad.
+            guard guide.equipment == "assisted" || said.contains("kneeling"), !said.contains("band"),
+                  only(["assisted", "close", "grip", "underhand", "kneeling", "sliding"]) else { return nil }
+            var machine = guide
+            machine.equipment = "machine"
+            machine.exerciseName = said.contains("close") ? "assisted close grip chin-up" : "assisted chin-up"
+            return MachineAssistStaging(machine, body)
+        default:
+            return nil
+        }
+    }
+
     static func words(_ name: String) -> Set<String> {
         Set(name.split { !$0.isLetter && !$0.isNumber }.map(String.init))
     }
