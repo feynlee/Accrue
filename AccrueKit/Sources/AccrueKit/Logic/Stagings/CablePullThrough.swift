@@ -7,7 +7,9 @@ import Foundation
 /// each hand. The band pull-through is the same lift with a band looped round a low post
 /// behind the lifter in place of the cable. The lifter hinges at the hips with the knees soft and the back flat; the cable
 /// draws the hands back between the legs. Driving the hips forward brings the body up tall
-/// with the hands in front of the groin (StrengthLog). The legs and the trunk come from the
+/// with the hands in front of the groin (StrengthLog). The kneeling pull-through is the same
+/// lift on both knees, the shins and insteps along the floor behind them: the hips sit back
+/// toward the heels and drive forward to tall kneeling. The legs and the trunk come from the
 /// keyframes; the hands, the rope and the station are set here.
 struct CablePullThroughStaging: BodyStaging {
     typealias V = Body3D.V
@@ -23,6 +25,8 @@ struct CablePullThroughStaging: BodyStaging {
     static let drawn = 38.0
     /// How far in front of the hip joints the hands stay while they are as high as the groin.
     static let groin = 0.13
+    /// The lowest the hands go between the knees of someone kneeling.
+    static let kneelLow = 0.2
 
     let body: Body3D
     let footing: CableKit.Footing
@@ -33,6 +37,8 @@ struct CablePullThroughStaging: BodyStaging {
     let pulley: V
     /// A band round a low post in place of the cable and its rope.
     let band: Bool
+    /// On both knees instead of on the feet.
+    let kneel: Bool
     private(set) var column = 1.6
     /// The cable's length out of the wheel when the stack rests: at the bottom, where the
     /// hands are nearest the pulley.
@@ -40,9 +46,11 @@ struct CablePullThroughStaging: BodyStaging {
 
     init?(_ guide: HowToGuide, _ body: Body3D) {
         let words = CableStagings.words(guide.exerciseName)
-        guard guide.subtypeID == "pull-through",
-              guide.equipment == "cable-stack" && words.isSubset(of: ["cable", "pull", "through", "with", "rope"])
-                || guide.equipment == "band" && words.isSubset(of: ["band", "resistance", "pull", "through"]),
+        let kneel = guide.subtypeID == "kneeling-pull-through"
+        guard guide.subtypeID == "pull-through"
+                && (guide.equipment == "cable-stack" && words.isSubset(of: ["cable", "pull", "through", "with", "rope"])
+                    || guide.equipment == "band" && words.isSubset(of: ["band", "resistance", "pull", "through"]))
+                || kneel && guide.equipment == "cable-stack" && words == ["cable", "kneeling", "pull", "through"],
               let first = guide.keyframes.first?.pose,
               let bottom = guide.keyframes.max(by: { ($0.pose.angles["hipFlex"] ?? 0) < ($1.pose.angles["hipFlex"] ?? 0) })?.pose,
               let r = body.grip("r", radius: CableKit.rope), let l = body.grip("l", radius: CableKit.rope) else { return nil }
@@ -51,6 +59,7 @@ struct CablePullThroughStaging: BodyStaging {
         grips = ["r": r, "l": l]
         hips = FreeWeightRange(guide.keyframes, "hipFlex")
         band = guide.equipment == "band"
+        self.kneel = kneel
         kinds = band ? [.band] : footing.kinds
         pulley = V(0, Self.behind, Self.low)
         if band {
@@ -66,6 +75,44 @@ struct CablePullThroughStaging: BodyStaging {
         slack = (layout(bottom).eye - pulley).length
     }
 
+    /// The posed body on its feet, or on its knees with the shins and insteps on the floor
+    /// behind them: the knees stay where they are while the hips sit back and come forward.
+    func settle(_ pose: JointPose) -> (g: [String: M], h: [String: V], root: V) {
+        guard kneel else {
+            // A trunk leaning back at the top (a mistake) hangs on the cable: the hips stay
+            // where the upright trunk has them, the legs straight, and only the trunk goes back.
+            let lean = pose.angles["trunk"] ?? 0
+            guard lean < 0, let stance = footing.stance else { return footing.settle(body, pose) }
+            var upright = pose
+            upright.angles["trunk"] = 0
+            upright.angles["lumbar"] = 0
+            upright.angles["hipFlex"] = (pose.angles["hipFlex"] ?? 0) - lean
+            let root = footing.settle(body, upright).root
+            var g = body.rotations(pose)
+            let h = body.place(g, root: root)
+            for s in ["r", "l"] {
+                guard let ankle = stance.ankles[s], let foot = stance.feet[s] else { continue }
+                body.plant(s, ankle: ankle, foot: foot, pole: V(0, -1, 0.3), &g, h)
+            }
+            return (g, body.place(g, root: root), root)
+        }
+        var g = body.rotations(pose)
+        let rel = body.place(g, root: V(0, 0, 0))
+        guard let kr = rel["shin.r"], let kl = rel["shin.l"], let rKnee = body.head["shin.r"],
+              let rAnkle = body.head["foot.r"] else { return footing.settle(body, pose) }
+        let knees = (kr + kl) * 0.5
+        let root = V(0, 0, PostureStaging.kneePad) - knees
+        let h = body.place(g, root: root)
+        let shin = (rAnkle - rKnee).length
+        let back = max(0.05, shin * shin - pow(PostureStaging.kneePad - PostureStaging.instep, 2)).squareRoot()
+        for s in ["r", "l"] {
+            guard let knee = h["shin.\(s)"] else { continue }
+            let ankle = V(knee.x, knee.y + back, PostureStaging.instep)
+            body.plant(s, ankle: ankle, foot: M.x(PostureStaging.footOver), pole: V(0, -1, -1), &g, h)
+        }
+        return (g, body.place(g, root: root), root)
+    }
+
     struct Layout {
         var frame: BodyFrame
         var hands: [String: V]
@@ -77,7 +124,7 @@ struct CablePullThroughStaging: BodyStaging {
     /// hang from the shoulders, drawn back by the cable as the hips go back; while the hands
     /// are as high as the groin they stay in front of it.
     func layout(_ pose: JointPose) -> Layout {
-        var (g, h, root) = footing.settle(body, pose)
+        var (g, h, root) = settle(pose)
         let depth = hips(pose)
         var hands: [String: V] = [:], poles: [String: V] = [:]
         if let rs = h["humerus.r"], let ls = h["humerus.l"], let hr = h["femur.r"], let hl = h["femur.l"],
@@ -86,7 +133,12 @@ struct CablePullThroughStaging: BodyStaging {
             let reach = (body.reach("r", r, bend: 6) + body.reach("l", l, bend: 6)) / 2
             let a = Self.drawn * depth * .pi / 180
             var mid = shoulders + V(0, sin(a), -cos(a)) * reach
-            if mid.z > joints.z - 0.15 { mid.y = min(mid.y, joints.y - Self.groin) }
+            // On the knees the thighs slope down and forward from the hips as they sit back, so
+            // the hands may pass under the groin as the hips go back; they stop short of the
+            // floor between the knees.
+            let groin = kneel ? Self.groin * (1 - depth) : Self.groin
+            if mid.z > joints.z - 0.15 { mid.y = min(mid.y, joints.y - groin) }
+            if kneel { mid.z = max(mid.z, Self.kneelLow) }
             for (s, m) in [("r", 1.0), ("l", -1.0)] {
                 guard let shoulder = h["humerus.\(s)"], let grip = grips[s] else { continue }
                 hands[s] = CableKit.within(body, s, grip, shoulder: shoulder, mid + V(-m * Self.spread, 0, 0))

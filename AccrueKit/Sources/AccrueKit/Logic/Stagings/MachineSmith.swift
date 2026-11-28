@@ -59,7 +59,15 @@ struct MachineSmithStaging: LoopStaging {
         grips = ["r": r, "l": l]
 
         // A free bar's rack would stand where the rails do: only what the body rests on stays.
-        fixed = inner.fixed.filter { abs($0.center[0]) < 0.42 } + Self.rails(x: railX, y: railY)
+        var stops: [PropPiece] = []
+        if guide.familyID == "deadlift", guide.subtypeID == "rack-pull" {
+            // A rack pull starts from rest: the bar sits on a safety stop on each rail.
+            let top = low.z - radius
+            for m in [-1.0, 1.0] {
+                stops.append(Plan.box(V(m * railX, railY, top - 0.025), (0.07, 0.09, 0.05), .metal))
+            }
+        }
+        fixed = inner.fixed.filter { abs($0.center[0]) < 0.42 } + Self.rails(x: railX, y: railY) + stops
     }
 
     /// The two rails, the posts behind them and the frame that joins them.

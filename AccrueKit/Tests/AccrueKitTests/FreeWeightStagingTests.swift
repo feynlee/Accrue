@@ -303,6 +303,62 @@ struct FreeWeightStagingTests {
         }
     }
 
+    @Test func kneelingPullThroughStaysOnTheKnees() throws {
+        let plan = try staged("3352")
+        #expect(plan.staging is CablePullThroughStaging)
+        let frames = loop(plan)
+        var lowest = Double.infinity, highest = -Double.infinity
+        for f in frames {
+            for s in ["r", "l"] {
+                // The knees on the floor, the shins and insteps along it behind them.
+                let knee = try at(f.body, "shin.\(s)"), ankle = try at(f.body, "foot.\(s)")
+                #expect(knee.z < 0.09 && ankle.z < 0.09, "\(s) at \(f.t)")
+                #expect(ankle.y > knee.y + 0.3, "\(s) shin along the floor at \(f.t)")
+                #expect(try at(f.body, "hand.\(s)").z > 0.15, "\(s) hand off the floor at \(f.t)")
+            }
+            #expect(f.props.contains { $0.finish == .cable }, "cable at \(f.t)")
+            let pelvis = try at(f.body, "pelvis")
+            lowest = min(lowest, pelvis.z)
+            highest = max(highest, pelvis.z)
+        }
+        // The hips sit back toward the heels and come up to tall kneeling.
+        #expect(highest - lowest > 0.04)
+    }
+
+    @Test func stiffLegDeadliftKeepsTheKneesNearlyStraight() throws {
+        for id in ["1543", "0432", "0116"] {
+            let plan = try staged(id)
+            #expect(plan.staging is FreeWeightHingeStaging, "\(id)")
+            let frames = loop(plan)
+            try planted(frames)
+            var lowest = Double.infinity
+            for f in frames {
+                let hip = try at(f.body, "femur.r"), knee = try at(f.body, "shin.r"), ankle = try at(f.body, "foot.r")
+                let bend = acos(max(-1, min(1, (knee - hip).unit.dot((ankle - knee).unit)))) * 180 / .pi
+                #expect(bend < 17, "\(id) knee \(bend) at \(f.t)")
+                lowest = min(lowest, try #require(f.props.first).center[2])
+            }
+            // Further down than a Romanian deadlift: below the knees, down the shins.
+            let knee = try at(frames[0].body, "shin.r")
+            #expect(lowest < knee.z - 0.06, "\(id) bar \(lowest)")
+        }
+    }
+
+    @Test func smithRackPullRestsOnStops() throws {
+        let plan = try staged("4171")
+        let frames = loop(plan)
+        let low = frames.compactMap { MachineSmithStaging.bar($0.props)?.center[2] }.min() ?? 0
+        let radius = try #require(MachineSmithStaging.bar(frames[0].props)).size[0] / 2
+        let tops = plan.fixed.filter { $0.shape == .box && $0.size[0] < 0.1 && $0.size[2] < 0.1 && abs($0.center[0]) > 0.3 }
+            .map { $0.center[2] + $0.size[2] / 2 }
+        #expect(tops.filter { abs($0 - (low - radius)) < 1e-6 }.count == 2, "stops \(tops), bar \(low)")
+    }
+
+    @Test func suspensionPullThroughClaimsNoPullThroughDemo() throws {
+        let g = try guide("1087")
+        #expect(g.subtypeID == nil)
+    }
+
     @Test func bandPullThroughIsAnchoredBehindTheHeels() throws {
         for id in ["0991", "5837"] {
             let plan = try staged(id)

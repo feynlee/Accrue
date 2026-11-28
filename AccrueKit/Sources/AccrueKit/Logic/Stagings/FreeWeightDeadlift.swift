@@ -85,7 +85,11 @@ struct FreeWeightDeadliftStaging: BodyStaging {
         func solve(_ pose: JointPose) -> (frame: BodyFrame, bar: V, angle: Double) {
             let body = lifter.body
             let u = rise(pose)
-            let want = V(0, line, low + (top - low) * u)
+            var want = V(0, line, low + (top - low) * u)
+            // Leaning back at the top (a mistake): the legs stay straight and the hips as high
+            // as they go, and the bar comes down with the hands as the shoulders fall back
+            // behind it, instead of the knees bending to keep it at the top's height.
+            if u > 0.9, (pose.angles["trunk"] ?? 0) < -1 { want.z += 0.3 }
             let upright = lifter.trunk(body.rotations(pose))
 
             // With the trunk as the keyframes lean it, this body's arms may not reach a bar on
@@ -239,7 +243,8 @@ struct FreeWeightDeadliftStaging: BodyStaging {
 /// A Romanian or stiff-leg deadlift: the lifter stands balanced on flat feet with the knees
 /// soft, as the keyframes bend them, and bows from the hips. The bar hangs from long arms and
 /// is kept against the legs, so it slides down the thighs and past the knees as the trunk
-/// goes over, and never reaches the floor.
+/// goes over. A Romanian deadlift stops below the knees; a stiff-leg deadlift, with straighter
+/// knees, takes the weight further down the shins. Neither is shown reaching the floor.
 struct FreeWeightHingeStaging: BodyStaging {
     typealias V = Body3D.V
     typealias M = Body3D.M
@@ -261,6 +266,9 @@ struct FreeWeightHingeStaging: BodyStaging {
     /// How far below the knees the bar goes at the bottom, and the furthest the trunk leans to
     /// take it there, in degrees.
     static let belowKnee = 0.05, flat = 88.0
+    /// How far below the knees the bar goes in a stiff-leg deadlift: to the middle of the shins
+    /// where the trunk can lean that far.
+    static let stiffBelowKnee = 0.18
 
     let lifter: FreeWeightLifter
     let course: FreeWeightCourse
@@ -282,7 +290,9 @@ struct FreeWeightHingeStaging: BodyStaging {
         // The keyframes' bow may leave the bar at the knees: the trunk goes over as much
         // further as brings it down the shins, short of level.
         var little = 0.0, much = max(0, Self.flat - (bottom.angles["trunk"] ?? 0))
-        let want = knee.z - Self.belowKnee
+        // With nearly straight knees the weight goes lower: down the shins, as far as the
+        // trunk can go short of level (StrengthLog: to the floor if the back stays flat).
+        let want = knee.z - (guide.subtypeID == "stiff-leg" ? Self.stiffBelowKnee : Self.belowKnee)
         if solve(bottom).bar.z > want {
             for _ in 0..<8 {
                 sink = (little + much) / 2
@@ -293,7 +303,7 @@ struct FreeWeightHingeStaging: BodyStaging {
     }
 
     static func tool(for guide: HowToGuide) -> FreeWeightTool? {
-        guard guide.subtypeID == "romanian" else { return nil }
+        guard guide.subtypeID == "romanian" || guide.subtypeID == "stiff-leg" else { return nil }
         let words = LegLoad.words(guide)
         let plain: Set<String> = ["romanian", "rdl", "deadlift", "stiff", "straight", "leg", "legs", "legged"]
         switch guide.equipment {

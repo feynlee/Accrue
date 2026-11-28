@@ -176,7 +176,8 @@
       "why": "Extra arch at the top loads the lumbar joints without adding hip work.",
       "pose": {
         "lumbar": -20,
-        "trunk": -10
+        "trunk": -10,
+        "hipFlex": -14
       },
       "detect": {
         "metric": "lumbar",
@@ -377,9 +378,218 @@
       ]
     },
     {
+      "id": "stiff-leg",
+      "name": "Stiff-leg deadlift",
+      "match": "stiff|straight legs? deadlift",
+      "change": "Legs nearly straight (knees bent only 5-15°) for the whole rep, so the hips stay high and the trunk goes nearly level; the weight goes lower than in a Romanian deadlift, down the shins, or to the floor if the back stays flat.",
+      "keyframes": [
+        {
+          "t": 0.0,
+          "phase": "Top",
+          "trunk": 0,
+          "lumbar": 0,
+          "hipFlex": 0,
+          "kneeFlex": 5,
+          "ankleDorsi": 0,
+          "shoulderFlex": 0,
+          "elbowFlex": 0,
+          "scapula": {
+            "protraction": -0.4,
+            "elevation": -0.3
+          },
+          "note": "Standing tall, knees straight but not snapped back, the weight against the thighs; no lean back.",
+          "refs": [
+            "strengthlog-sldl"
+          ]
+        },
+        {
+          "t": 0.25,
+          "phase": "Lower",
+          "trunk": 45,
+          "lumbar": -3,
+          "neck": -10,
+          "hipFlex": 52,
+          "kneeFlex": 10,
+          "ankleDorsi": 0,
+          "shoulderFlex": 42,
+          "elbowFlex": 0,
+          "scapula": {
+            "protraction": -0.2,
+            "elevation": -0.3
+          },
+          "note": "The knees stay nearly straight; the hips go back and the weight slides down the legs; back flat.",
+          "refs": [
+            "strengthlog-sldl"
+          ]
+        },
+        {
+          "t": 0.5,
+          "phase": "Bottom",
+          "trunk": 80,
+          "lumbar": 0,
+          "neck": -20,
+          "hipFlex": 92,
+          "kneeFlex": 15,
+          "ankleDorsi": 0,
+          "shoulderFlex": 78,
+          "elbowFlex": 0,
+          "scapula": {
+            "protraction": -0.1,
+            "elevation": -0.2
+          },
+          "note": "Weight below the knees, down the shins, close to the shins; knees only slightly bent; hips high; back flat, nearly level; shoulders in front of the hands.",
+          "refs": [
+            "strengthlog-sldl",
+            "coratella2022"
+          ]
+        },
+        {
+          "t": 0.75,
+          "phase": "Lift",
+          "trunk": 45,
+          "lumbar": -3,
+          "neck": -10,
+          "hipFlex": 52,
+          "kneeFlex": 10,
+          "ankleDorsi": 0,
+          "shoulderFlex": 42,
+          "elbowFlex": 0,
+          "scapula": {
+            "protraction": -0.2,
+            "elevation": -0.3
+          },
+          "note": "Legs stay nearly straight; the hips drive forward and the weight slides up close to the legs; back flat.",
+          "refs": [
+            "strengthlog-sldl",
+            "coratella2022"
+          ]
+        },
+        {
+          "t": 1.0,
+          "trunk": 0,
+          "lumbar": 0,
+          "hipFlex": 0,
+          "kneeFlex": 5,
+          "ankleDorsi": 0,
+          "shoulderFlex": 0,
+          "elbowFlex": 0,
+          "scapula": {
+            "protraction": -0.4,
+            "elevation": -0.3
+          }
+        }
+      ],
+      "setup": [
+        "Stand tall with the weight in your hands, feet about hip width, the weight over the middle of your feet.",
+        "Bend your knees only a little and keep about that bend for the whole rep."
+      ],
+      "steps": [
+        {
+          "phase": "Top",
+          "text": "Stand tall, brace, shoulders back and down, the weight against your thighs."
+        },
+        {
+          "phase": "Lower",
+          "text": "Push your hips back with the knees nearly straight; the weight slides down your legs."
+        },
+        {
+          "phase": "Bottom",
+          "text": "Go as low as your back stays flat: down the shins, or to the floor if your hamstrings allow it (lift from the floor or blocks for a dead stop)."
+        },
+        {
+          "phase": "Lift",
+          "text": "Drive your hips forward with nearly straight legs to stand tall; squeeze your glutes; do not lean back."
+        }
+      ],
+      "mistakes": [
+        {
+          "id": "round",
+          "name": "Rounded back",
+          "looks": "At the bottom the lower back curves like a cat to get the weight lower.",
+          "fix": "Stop where your back stays flat; lift from blocks if the floor is too far.",
+          "why": "A flexed spine under load is a weaker and riskier posture; depth comes from the hips, not the spine.",
+          "pose": {
+            "lumbar": 25,
+            "trunk": 8
+          },
+          "detect": {
+            "metric": "lumbar",
+            "bad": "> 15"
+          },
+          "refs": [
+            "strengthlog-sldl",
+            "mcgill2009b"
+          ],
+          "phase": "Bottom"
+        },
+        {
+          "id": "squat",
+          "name": "Bending the knees",
+          "looks": "The knees bend deep and the hips drop, so it becomes a conventional deadlift.",
+          "fix": "Keep the knees only slightly bent and still; reach the floor by pushing the hips back.",
+          "why": "It turns the hinge into a squat and takes the stretch off the hamstrings.",
+          "pose": {
+            "kneeFlex": 30,
+            "hipFlex": -15,
+            "trunk": -15
+          },
+          "detect": {
+            "metric": "kneeFlex",
+            "bad": "> 35 at the bottom"
+          },
+          "refs": [
+            "strengthlog-sldl",
+            "coratella2022"
+          ],
+          "phase": "Bottom"
+        },
+        {
+          "id": "drift",
+          "name": "Bar drifts forward",
+          "looks": "The weight swings away from the legs, out over the toes.",
+          "fix": "Pull the shoulders back and keep the weight close to your legs all the way down.",
+          "why": "A bar farther forward lengthens the lever on the hips and lower back.",
+          "pose": {
+            "shoulderFlex": 15,
+            "trunk": 5
+          },
+          "detect": {
+            "metric": "barFromMidfoot",
+            "bad": "> 5"
+          },
+          "refs": [
+            "strengthlog-sldl",
+            "edington2018"
+          ],
+          "phase": "Bottom"
+        },
+        {
+          "id": "leanback",
+          "name": "Leaning back at the top",
+          "looks": "At the top the hips push forward past the feet and the shoulders fall back behind the heels.",
+          "fix": "Stop when you are standing straight; squeeze your glutes, ribs down.",
+          "why": "Extra arch at the top loads the lumbar joints without adding hip work.",
+          "pose": {
+            "lumbar": -20,
+            "trunk": -10,
+            "hipFlex": -14
+          },
+          "detect": {
+            "metric": "lumbar",
+            "bad": "< -12"
+          },
+          "refs": [
+            "strengthlog-sldl",
+            "cholewicki1991"
+          ],
+          "phase": "Top"
+        }
+      ]
+    },
+    {
       "id": "romanian",
-      "name": "Romanian / stiff-leg deadlift",
-      "match": "romanian|rdl|stiff|straight leg|straight legs|hip hinge",
+      "name": "Romanian deadlift",
+      "match": "romanian|rdl|straight leg|straight legs|hip hinge",
       "change": "Starts standing; knees soft and nearly fixed; hips travel back until the weight is just below the knees.",
       "keyframes": [
         {
@@ -572,7 +782,8 @@
           "why": "Extra arch at the top loads the lumbar joints without adding hip work.",
           "pose": {
             "lumbar": -20,
-            "trunk": -10
+            "trunk": -10,
+            "hipFlex": -14
           },
           "detect": {
             "metric": "lumbar",
@@ -815,9 +1026,138 @@
       ]
     },
     {
+      "id": "kneeling-pull-through",
+      "name": "Kneeling cable pull-through",
+      "match": "kneeling pull through",
+      "change": "On both knees with the back to a low pulley, the rope between the thighs; the hips sit back toward the heels, then drive forward to tall kneeling.",
+      "keyframes": [
+        {
+          "t": 0.0,
+          "phase": "Top",
+          "trunk": 0,
+          "lumbar": 0,
+          "hipFlex": 0,
+          "hipAbd": 12,
+          "kneeFlex": 90,
+          "ankleDorsi": 0,
+          "shoulderFlex": -15,
+          "elbowFlex": 0,
+          "note": "Kneeling tall, back to the low pulley, rope between the thighs, hands in front of the groin; hips straight, glutes squeezed.",
+          "refs": [
+            "strengthlog-pullthrough"
+          ]
+        },
+        {
+          "t": 0.5,
+          "phase": "Bottom",
+          "trunk": 50,
+          "lumbar": 0,
+          "neck": -10,
+          "hipFlex": 85,
+          "hipAbd": 12,
+          "kneeFlex": 125,
+          "ankleDorsi": 0,
+          "shoulderFlex": 30,
+          "elbowFlex": 0,
+          "note": "Knees stay on the floor; hips sit back toward the heels; back flat; the cable draws the hands back between the thighs.",
+          "refs": [
+            "strengthlog-pullthrough"
+          ]
+        },
+        {
+          "t": 1.0,
+          "trunk": 0,
+          "lumbar": 0,
+          "hipFlex": 0,
+          "hipAbd": 12,
+          "kneeFlex": 90,
+          "ankleDorsi": 0,
+          "shoulderFlex": -15,
+          "elbowFlex": 0
+        }
+      ],
+      "setup": [
+        "Set a rope on a low pulley. Kneel with your back to it, knees about hip width, the rope between your thighs, a little way forward of the stack.",
+        "Kneel tall, an end of the rope in each hand, arms long."
+      ],
+      "steps": [
+        {
+          "phase": "Top",
+          "text": "Kneel tall and squeeze your glutes; do not lean back."
+        },
+        {
+          "phase": "Bottom",
+          "text": "Sit your hips back toward your heels with a flat back and let the cable draw your hands back between your thighs, then drive the hips forward to kneel tall."
+        }
+      ],
+      "mistakes": [
+        {
+          "id": "round",
+          "name": "Rounded back",
+          "looks": "At the bottom the lower back curves as the hands go back between the legs.",
+          "fix": "Push the hips back only as far as your back stays flat; brace.",
+          "why": "The hinge should come from the hips; a flexing spine takes the load instead.",
+          "pose": {
+            "lumbar": 25,
+            "trunk": 8
+          },
+          "detect": {
+            "metric": "lumbar",
+            "bad": "> 15"
+          },
+          "refs": [
+            "strengthlog-pullthrough",
+            "mcgill2009b"
+          ],
+          "phase": "Bottom"
+        },
+        {
+          "id": "squat",
+          "name": "Sitting down instead of hinging",
+          "looks": "The trunk stays upright and the hips just drop onto the heels.",
+          "fix": "Tip the chest forward as the hips go back; keep the back flat.",
+          "why": "Squatting moves the work from the glutes and hamstrings to the quads.",
+          "pose": {
+            "hipFlex": -20,
+            "trunk": -35,
+            "kneeFlex": 25
+          },
+          "detect": {
+            "metric": "kneeFlex",
+            "bad": "> 45 at the bottom"
+          },
+          "refs": [
+            "strengthlog-pullthrough"
+          ],
+          "phase": "Bottom"
+        },
+        {
+          "id": "leanback",
+          "name": "Leaning back at the top",
+          "looks": "At the top the hips push forward past the knees and the trunk leans back against the pull.",
+          "fix": "Stop when you are kneeling straight; squeeze your glutes, ribs down.",
+          "why": "Extra arch at the top loads the lumbar joints without adding hip work.",
+          "pose": {
+            "lumbar": -20,
+            "trunk": -10,
+            "hipFlex": -14
+          },
+          "detect": {
+            "metric": "lumbar",
+            "bad": "< -12"
+          },
+          "refs": [
+            "strengthlog-pullthrough",
+            "cholewicki1991"
+          ],
+          "phase": "Top"
+        }
+      ]
+    },
+    {
       "id": "pull-through",
       "name": "Cable pull-through",
-      "match": "pull through|pull-through|standing hip thrust",
+      "match": "^(?!suspension).*pull through|pull-through|standing hip thrust",
       "change": "Facing away from a low anchor (cable or band), rope or band between the legs; hinge back, then drive the hips forward. Load pulls backward, not down.",
       "keyframes": [
         {
@@ -926,8 +1266,9 @@
           "fix": "Stop when you are standing straight; squeeze your glutes, ribs down.",
           "why": "Extra arch at the top loads the lumbar joints without adding hip work.",
           "pose": {
-            "lumbar": -20,
-            "trunk": -10
+            "lumbar": -15,
+            "trunk": -6,
+            "hipFlex": -6
           },
           "detect": {
             "metric": "lumbar",
@@ -1155,6 +1496,11 @@
       "key": "mcgill2009b",
       "cite": "McGill SM, McDermott A, Fenwick CM. Comparison of different strongman events: trunk muscle activation and lumbar spine motion, load, and stiffness. J Strength Cond Res. 2009;23(4):1148-1161.",
       "url": "https://pubmed.ncbi.nlm.nih.gov/19528856/"
+    },
+    {
+      "key": "strengthlog-sldl",
+      "cite": "StrengthLog. How to do stiff-legged deadlifts: muscles worked and proper form. Accessed 2026-11-28.",
+      "url": "https://www.strengthlog.com/stiff-legged-deadlift/"
     }
   ],
   "confidence": "high"

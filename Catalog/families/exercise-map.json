@@ -827,7 +827,7 @@
  "0116": {
   "family": "deadlift",
   "name": "barbell straight leg deadlift",
-  "subtype": "romanian",
+  "subtype": "stiff-leg",
   "equipment": "barbell"
  },
  "0117": {
@@ -3034,7 +3034,7 @@
  "0432": {
   "family": "deadlift",
   "name": "dumbbell stiff leg deadlift",
-  "subtype": "romanian",
+  "subtype": "stiff-leg",
   "equipment": "dumbbell"
  },
  "0433": {
@@ -3045,7 +3045,7 @@
  "0434": {
   "family": "deadlift",
   "name": "dumbbell straight leg deadlift",
-  "subtype": "romanian",
+  "subtype": "stiff-leg",
   "equipment": "dumbbell"
  },
  "0435": {
@@ -6424,7 +6424,7 @@
  "1009": {
   "family": "deadlift",
   "name": "band stiff leg deadlift",
-  "subtype": "romanian",
+  "subtype": "stiff-leg",
   "equipment": "band"
  },
  "10092": {
@@ -6473,7 +6473,7 @@
  "1010": {
   "family": "deadlift",
   "name": "band straight leg deadlift",
-  "subtype": "romanian",
+  "subtype": "stiff-leg",
   "equipment": "band"
  },
  "10106": {
@@ -6824,7 +6824,7 @@
  "1023": {
   "family": "deadlift",
   "name": "band straight back stiff leg deadlift",
-  "subtype": "romanian",
+  "subtype": "stiff-leg",
   "equipment": "band"
  },
  "1027": {
@@ -8378,7 +8378,6 @@
  "1087": {
   "family": "deadlift",
   "name": "suspension pull through",
-  "subtype": "pull-through",
   "equipment": "suspension"
  },
  "10870": {
@@ -10195,7 +10194,7 @@
  "11789": {
   "family": "deadlift",
   "name": "barbell staggered stance stiff legged deadlift",
-  "subtype": "romanian",
+  "subtype": "stiff-leg",
   "equipment": "barbell",
   "mods": {
    "stance": "split"
@@ -12756,19 +12755,19 @@
  "1542": {
   "family": "deadlift",
   "name": "barbell stiff leg deadlift on bench",
-  "subtype": "romanian",
+  "subtype": "stiff-leg",
   "equipment": "barbell"
  },
  "1543": {
   "family": "deadlift",
   "name": "barbell stiff legged deadlift",
-  "subtype": "romanian",
+  "subtype": "stiff-leg",
   "equipment": "barbell"
  },
  "1544": {
   "family": "deadlift",
   "name": "barbell wide stance stiff leg deadlift",
-  "subtype": "romanian",
+  "subtype": "stiff-leg",
   "equipment": "barbell",
   "mods": {
    "grip": "wide",
@@ -12852,7 +12851,7 @@
  "1556": {
   "family": "deadlift",
   "name": "dumbbell stiff leg deadlift on bench",
-  "subtype": "romanian",
+  "subtype": "stiff-leg",
   "equipment": "dumbbell"
  },
  "1557": {
@@ -13138,7 +13137,7 @@
  "1597": {
   "family": "deadlift",
   "name": "smith stiff legged deadlift",
-  "subtype": "romanian",
+  "subtype": "stiff-leg",
   "equipment": "smith-machine"
  },
  "1598": {
@@ -18333,7 +18332,7 @@
  "2836": {
   "family": "deadlift",
   "name": "cable stiff leg deadlift from stepbox",
-  "subtype": "romanian",
+  "subtype": "stiff-leg",
   "equipment": "cable-stack"
  },
  "2837": {
@@ -20494,7 +20493,7 @@
  "3340": {
   "family": "deadlift",
   "name": "dumbbell stiff leg deadlift v. 2",
-  "subtype": "romanian",
+  "subtype": "stiff-leg",
   "equipment": "dumbbell"
  },
  "3341": {
@@ -20560,7 +20559,7 @@
  "3352": {
   "family": "deadlift",
   "name": "cable kneeling pull through",
-  "subtype": "pull-through",
+  "subtype": "kneeling-pull-through",
   "equipment": "cable-stack",
   "mods": {
    "position": "kneeling"
@@ -22696,7 +22695,7 @@
  "3733": {
   "family": "deadlift",
   "name": "kettlebell straight leg deadlift",
-  "subtype": "romanian",
+  "subtype": "stiff-leg",
   "equipment": "kettlebell"
  },
  "3734": {
@@ -23574,7 +23573,7 @@
  "3894": {
   "family": "deadlift",
   "name": "dumbbell stiff leg deadlift v. 3",
-  "subtype": "romanian",
+  "subtype": "stiff-leg",
   "equipment": "dumbbell"
  },
  "3896": {
@@ -25955,7 +25954,7 @@
  "4293": {
   "family": "deadlift",
   "name": "dumbbell straight legs deadlift",
-  "subtype": "romanian",
+  "subtype": "stiff-leg",
   "equipment": "dumbbell"
  },
  "4294": {
@@ -33141,7 +33140,7 @@
  "6049": {
   "family": "deadlift",
   "name": "bottle weighted straight legs deadlift",
-  "subtype": "romanian",
+  "subtype": "stiff-leg",
   "equipment": "weighted"
  },
  "6050": {
