@@ -46,6 +46,8 @@ public struct HowToGuide: Hashable, Sendable {
     public var variations: [Variation] = []
     /// The variation the guide shows, if any.
     public var variationID: String?
+    /// The exercise's demo is not verified yet: show no demo (Exercise.demoPending).
+    public var demoPending = false
 
     /// The same guide done as one of its variations: its postures, and the words its
     /// staging reads added to the exercise name.
@@ -107,7 +109,8 @@ extension Catalog {
             muscles: muscles(for: exercise),
             bodyModel: family.bodyModel,
             steps: HowToGuide.steps(for: family, subtype: sub, keyframes: keys),
-            variations: sub?.variations ?? family.motion.variations)
+            variations: sub?.variations ?? family.motion.variations,
+            demoPending: exercise.demoPending)
     }
 }
 
