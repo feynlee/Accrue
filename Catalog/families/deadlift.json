@@ -253,6 +253,198 @@
   ],
   "subtypes": [
     {
+      "id": "staggered",
+      "name": "Staggered-stance deadlift",
+      "match": "staggered|split stance|kickstand|b stance",
+      "change": "One foot half a step back on its toes, beside the front heel; the front leg does the work in a Romanian hinge.",
+      "keyframes": [
+        {
+          "t": 0.0,
+          "phase": "Top",
+          "trunk": 0,
+          "lumbar": 0,
+          "hipFlex": 0,
+          "kneeFlex": 10,
+          "ankleDorsi": 0,
+          "shoulderFlex": 0,
+          "elbowFlex": 0,
+          "scapula": {
+            "protraction": -0.4,
+            "elevation": -0.3
+          },
+          "note": "Front foot flat, back toes level with the front heel, back heel up; hips square; weight on the front leg.",
+          "refs": [
+            "catalyst-staggered-rdl",
+            "nfpt-kickstand-rdl",
+            "robertson-kickstand-rdl"
+          ]
+        },
+        {
+          "t": 0.25,
+          "phase": "Hinge",
+          "trunk": 40,
+          "lumbar": -3,
+          "neck": -10,
+          "hipFlex": 50,
+          "kneeFlex": 15,
+          "ankleDorsi": 0,
+          "shoulderFlex": 37,
+          "elbowFlex": 0,
+          "scapula": {
+            "protraction": -0.2,
+            "elevation": -0.3
+          },
+          "note": "Hips back over the front heel; front shin near vertical, knee soft; back leg along for balance; weight on the thighs.",
+          "refs": [
+            "catalyst-staggered-rdl",
+            "nfpt-kickstand-rdl"
+          ]
+        },
+        {
+          "t": 0.5,
+          "phase": "Bottom",
+          "trunk": 70,
+          "lumbar": 0,
+          "neck": -20,
+          "hipFlex": 95,
+          "kneeFlex": 20,
+          "ankleDorsi": 0,
+          "shoulderFlex": 70,
+          "elbowFlex": 0,
+          "scapula": {
+            "protraction": -0.1,
+            "elevation": -0.2
+          },
+          "note": "Weight just below the front knee, close to the shin; back flat; hips square; back heel still up.",
+          "refs": [
+            "catalyst-staggered-rdl",
+            "nfpt-kickstand-rdl"
+          ]
+        },
+        {
+          "t": 0.75,
+          "phase": "Drive",
+          "trunk": 40,
+          "lumbar": -3,
+          "neck": -10,
+          "hipFlex": 50,
+          "kneeFlex": 15,
+          "ankleDorsi": 0,
+          "shoulderFlex": 37,
+          "elbowFlex": 0,
+          "scapula": {
+            "protraction": -0.2,
+            "elevation": -0.3
+          },
+          "note": "Drive the front hip forward; the weight slides up the thighs; back toes only steady you.",
+          "refs": [
+            "catalyst-staggered-rdl",
+            "nfpt-kickstand-rdl"
+          ]
+        },
+        {
+          "t": 1.0,
+          "trunk": 0,
+          "lumbar": 0,
+          "hipFlex": 0,
+          "kneeFlex": 10,
+          "ankleDorsi": 0,
+          "shoulderFlex": 0,
+          "elbowFlex": 0,
+          "scapula": {
+            "protraction": -0.4,
+            "elevation": -0.3
+          }
+        }
+      ],
+      "setup": [
+        "Stand with the feet hip width apart. Step one foot back so its toes are level with the front heel.",
+        "Lift the back heel and keep it up; the back toes only steady you. Most of your weight is on the front foot.",
+        "Hold the weight in front of your thighs, hips square to the front, front knee soft."
+      ],
+      "steps": [
+        {
+          "phase": "Top",
+          "text": "Stand tall on the front foot, back heel up, hips square, the weight against your thighs."
+        },
+        {
+          "phase": "Hinge",
+          "text": "Push your hips back over the front heel. Keep the front shin near vertical and the knee soft."
+        },
+        {
+          "phase": "Bottom",
+          "text": "Stop just below the front knee, or as soon as your back would round. Keep the hips level and square."
+        },
+        {
+          "phase": "Drive",
+          "text": "Drive the front hip forward to stand tall, the weight close to your legs. Do not push off the back foot."
+        }
+      ],
+      "mistakes": [
+        {
+          "id": "round",
+          "name": "Rounded back",
+          "looks": "At the bottom the lower back curves like a cat to get the weight lower.",
+          "fix": "Stop the hinge where your back stays flat, even above the knees; brace, chest proud.",
+          "why": "A flexed spine under load is a weaker and riskier posture; depth comes from the hips, not the spine.",
+          "pose": {
+            "lumbar": 25,
+            "trunk": 8
+          },
+          "detect": {
+            "metric": "lumbar",
+            "bad": "> 15"
+          },
+          "refs": [
+            "nsca2019rdl",
+            "mcgill2009b"
+          ],
+          "phase": "Bottom"
+        },
+        {
+          "id": "squat",
+          "name": "Squatting it down",
+          "looks": "The front knee bends deep and the hips drop instead of going back.",
+          "fix": "Keep the front knee soft and nearly still; push the hips straight back over the front heel.",
+          "why": "It turns the hinge into a squat and takes the stretch off the hamstrings.",
+          "pose": {
+            "kneeFlex": 30,
+            "hipFlex": -15,
+            "trunk": -15
+          },
+          "detect": {
+            "metric": "kneeFlex",
+            "bad": "> 35 at the bottom"
+          },
+          "refs": [
+            "nsca2019rdl",
+            "coratella2022"
+          ],
+          "phase": "Bottom"
+        },
+        {
+          "id": "drift",
+          "name": "Bar drifts forward",
+          "looks": "The weight swings away from the legs, out over the toes.",
+          "fix": "Pull the shoulders back and keep the weight close to your legs all the way down.",
+          "why": "A bar farther forward lengthens the lever on the hips and lower back.",
+          "pose": {
+            "shoulderFlex": 15,
+            "trunk": 5
+          },
+          "detect": {
+            "metric": "barFromMidfoot",
+            "bad": "> 5"
+          },
+          "refs": [
+            "nsca2019rdl",
+            "edington2018"
+          ],
+          "phase": "Bottom"
+        }
+      ]
+    },
+    {
       "id": "sumo",
       "name": "Sumo deadlift",
       "match": "^(?!.*romanian).*(sumo|frog stance|jefferson)",

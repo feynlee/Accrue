@@ -6309,7 +6309,7 @@
  "10047": {
   "family": "deadlift",
   "name": "barbell split stance rdl",
-  "subtype": "romanian",
+  "subtype": "staggered",
   "equipment": "barbell",
   "mods": {
    "stance": "split"
@@ -10194,7 +10194,7 @@
  "11789": {
   "family": "deadlift",
   "name": "barbell staggered stance stiff legged deadlift",
-  "subtype": "stiff-leg",
+  "subtype": "staggered",
   "equipment": "barbell",
   "mods": {
    "stance": "split"
@@ -22127,7 +22127,7 @@
  "3652": {
   "family": "deadlift",
   "name": "trap bar split stance rdl",
-  "subtype": "romanian",
+  "subtype": "staggered",
   "equipment": "trap-bar",
   "mods": {
    "stance": "split"
@@ -28419,7 +28419,7 @@
  "4757": {
   "family": "deadlift",
   "name": "dumbbell staggered stance romanian deadlift",
-  "subtype": "romanian",
+  "subtype": "staggered",
   "equipment": "dumbbell",
   "mods": {
    "stance": "split"
@@ -36916,7 +36916,7 @@
  "8800": {
   "family": "deadlift",
   "name": "smith staggered stance romanian deadlift",
-  "subtype": "romanian",
+  "subtype": "staggered",
   "equipment": "smith-machine",
   "mods": {
    "stance": "split"
@@ -37019,6 +37019,7 @@
  "8892": {
   "family": "deadlift",
   "name": "kettlebell staggered stance deadlift",
+  "subtype": "staggered",
   "equipment": "kettlebell",
   "mods": {
    "stance": "split"

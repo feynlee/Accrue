@@ -366,8 +366,20 @@ struct FreeWeightHingeStaging: BodyStaging {
     /// How far below the knees the bar goes in a stiff-leg deadlift: to the middle of the shins
     /// where the trunk can lean that far.
     static let stiffBelowKnee = 0.18
+    /// A staggered stance: how high the back heel is lifted, in degrees, and the share of the
+    /// weight on the back foot's ball (catalyst-staggered-rdl, nfpt-kickstand-rdl: the back
+    /// toes level with the front heel, the heel up, nearly all the weight on the front foot).
+    static let backHeel = 60.0, backShare = 0.15
+    /// How far behind the ankle the back foot's ball goes: to the front heel (6 cm behind the
+    /// ankle on this body) and a little past it, which nfpt-kickstand-rdl allows, so the back
+    /// knee is not folded under the hips.
+    static let heel = 0.14
 
     let lifter: FreeWeightLifter
+    /// The planted feet: the lifter's, or for a staggered stance the left foot half a step back on its toes.
+    let feet: [LegFootprint]
+    /// Where along the feet the weight comes down, for a staggered stance.
+    let over: Double?
     let course: FreeWeightCourse
     let hips: FreeWeightRange
     /// The trunk's extra lean at the bottom, in degrees: what this body's arms need.
@@ -391,6 +403,19 @@ struct FreeWeightHingeStaging: BodyStaging {
               let bottom = guide.keyframes.max(by: { ($0.pose.angles["hipFlex"] ?? 0) < ($1.pose.angles["hipFlex"] ?? 0) })?.pose
         else { return nil }
         self.lifter = lifter
+        if guide.subtypeID == "staggered", let front = lifter.feet.first(where: { $0.side == "r" }),
+           let flat = body.footprint("l", x: stance, y: 0, turnout: turnout) {
+            // The back foot's ball goes just behind the front heel, then the heel comes up on it.
+            let shift = V(0, front.ankle.y + Self.heel - flat.ball.y, 0)
+            let back = LegFootprint(side: "l", ankle: flat.ankle + shift, ball: flat.ball + shift, turn: flat.turn, toe: flat.toe)
+            let up = body.lifted(back, heel: Self.backHeel)
+            feet = [front, LegFootprint(side: "l", ankle: up.ankle, ball: back.ball, turn: up.foot, toe: back.toe)]
+            let middle = front.ankle.y - 0.055 * abs(front.toe.y)
+            over = middle + Self.backShare * (back.ball.y - middle)
+        } else {
+            feet = lifter.feet
+            over = nil
+        }
         course = FreeWeightCourse(guide.keyframes, drivers: ["hipFlex", "kneeFlex"])
         hips = FreeWeightRange(guide.keyframes, "hipFlex")
         kinds = tool.kinds
@@ -414,9 +439,10 @@ struct FreeWeightHingeStaging: BodyStaging {
     }
 
     static func tool(for guide: HowToGuide) -> FreeWeightTool? {
-        guard guide.subtypeID == "romanian" || guide.subtypeID == "stiff-leg" else { return nil }
+        guard ["romanian", "stiff-leg", "staggered"].contains(guide.subtypeID ?? "") else { return nil }
         let words = LegLoad.words(guide)
-        let plain: Set<String> = ["romanian", "rdl", "deadlift", "stiff", "straight", "leg", "legs", "legged"]
+        var plain: Set<String> = ["romanian", "rdl", "deadlift", "stiff", "straight", "leg", "legs", "legged"]
+        if guide.subtypeID == "staggered" { plain.formUnion(["staggered", "split", "stance"]) }
         switch guide.equipment {
         case "barbell":
             // From a deficit, with bands, or with the feet and hands wide.
@@ -445,9 +471,17 @@ struct FreeWeightHingeStaging: BodyStaging {
         var root = V(0, 0, 0)
         var bar = load
         for _ in 0..<3 {
-            h = body.stand(&g, on: lifter.feet, knee: knee, kneeTurn: lifter.kneeTurn, load: (load, Self.mass),
-                           over: lifter.middle + Self.standBack * (1 - depth) * (1 - depth), sitBack: 0.3)
+            // A staggered stance stands on the front leg, as the keyframes bend it; the back leg
+            // then reaches its foot, wherever that bends its knee.
+            h = body.stand(&g, on: over == nil ? feet : [feet[0]], knee: knee, kneeTurn: lifter.kneeTurn, load: (load, Self.mass),
+                           over: (over ?? lifter.middle) + Self.standBack * (1 - depth) * (1 - depth), sitBack: 0.3)
             root = h["pelvis"] ?? root
+            if over != nil {
+                let a = lifter.kneeTurn * .pi / 180
+                body.plant("l", ankle: feet[1].ankle, foot: feet[1].turn, pole: V(sin(a), -cos(a), 0), &g, h)
+                g["toes.l"] = feet[1].turn
+                h = body.place(g, root: root)
+            }
             bar = lifter.hang(g, h, back: Self.drawn, swing: -Self.skin)
             load = bar - root
         }

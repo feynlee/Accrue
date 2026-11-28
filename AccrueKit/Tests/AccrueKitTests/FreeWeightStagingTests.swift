@@ -396,6 +396,22 @@ struct FreeWeightStagingTests {
         }
     }
 
+    @Test func staggeredStanceStandsOnTheFrontFootWithTheBackHeelUp() throws {
+        for id in ["10047", "11789", "4757", "8800"] {
+            let plan = try staged(id)
+            let frames = loop(plan)
+            try planted(frames)
+            for f in frames {
+                // The right foot flat in front; the left foot's ball just behind the front heel, its heel up.
+                let front = try at(f.body, "foot.r"), back = try at(f.body, "foot.l"), ball = try at(f.body, "toes.l")
+                #expect(abs(front.z - body.ankleHeight) < 1e-6, "\(id) front foot flat at \(f.t)")
+                #expect(back.z > front.z + 0.04, "\(id) back heel up at \(f.t)")
+                #expect(ball.y > front.y + 0.03 && ball.y < front.y + 0.15, "\(id) back toes by the front heel at \(f.t)")
+                #expect(ball.z < 0.03, "\(id) back toes on the floor at \(f.t)")
+            }
+        }
+    }
+
     @Test func kneelingPullThroughStaysOnTheKnees() throws {
         let plan = try staged("3352")
         #expect(plan.staging is CablePullThroughStaging)
