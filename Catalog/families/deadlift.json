@@ -253,6 +253,941 @@
   ],
   "subtypes": [
     {
+      "id": "straddle",
+      "name": "Jefferson (straddle) deadlift",
+      "match": "jefferson",
+      "change": "The bar runs between the legs: one foot on each side of it, feet staggered and turned out, one hand in front of the body and one behind. Closer to a squat than a hinge.",
+      "keyframes": [
+        {
+          "t": 0.0,
+          "phase": "Setup",
+          "trunk": 40,
+          "lumbar": -3,
+          "neck": -5,
+          "hipFlex": 112,
+          "hipAbd": 25,
+          "hipRot": 30,
+          "kneeFlex": 118,
+          "ankleDorsi": 25,
+          "shoulderFlex": 0,
+          "elbowFlex": 0,
+          "scapula": {
+            "protraction": -0.2,
+            "elevation": -0.3
+          },
+          "note": "Bar between the feet; front foot a little ahead, back foot turned out more; squat down, chest up, back flat; one hand in front, one behind.",
+          "refs": [
+            "barbend-jefferson",
+            "garagegym-jefferson",
+            "masterclass-jefferson",
+            "usawa-jefferson"
+          ]
+        },
+        {
+          "t": 0.2,
+          "phase": "Pull",
+          "trunk": 25,
+          "lumbar": -3,
+          "neck": -5,
+          "hipFlex": 60,
+          "hipAbd": 25,
+          "hipRot": 30,
+          "kneeFlex": 55,
+          "ankleDorsi": 8,
+          "shoulderFlex": 0,
+          "elbowFlex": 0,
+          "scapula": {
+            "protraction": -0.2,
+            "elevation": -0.3
+          },
+          "note": "Bar at the knees between the legs; knees out over the toes; hips and chest rise together; hips square.",
+          "refs": [
+            "barbend-jefferson",
+            "masterclass-jefferson"
+          ]
+        },
+        {
+          "t": 0.42,
+          "phase": "Lockout",
+          "trunk": 0,
+          "lumbar": 0,
+          "neck": 0,
+          "hipFlex": 0,
+          "hipAbd": 25,
+          "hipRot": 30,
+          "kneeFlex": 0,
+          "ankleDorsi": 0,
+          "shoulderFlex": 0,
+          "elbowFlex": 0,
+          "scapula": {
+            "protraction": -0.4,
+            "elevation": -0.3
+          },
+          "note": "Standing tall, hips and knees straight, bar under the hips between the thighs; chest faces forward, no twist.",
+          "refs": [
+            "barbend-jefferson",
+            "usawa-jefferson"
+          ]
+        },
+        {
+          "t": 0.55,
+          "trunk": 0,
+          "lumbar": 0,
+          "neck": 0,
+          "hipFlex": 0,
+          "hipAbd": 25,
+          "hipRot": 30,
+          "kneeFlex": 0,
+          "ankleDorsi": 0,
+          "shoulderFlex": 0,
+          "elbowFlex": 0,
+          "scapula": {
+            "protraction": -0.4,
+            "elevation": -0.3
+          }
+        },
+        {
+          "t": 0.8,
+          "phase": "Lower",
+          "trunk": 25,
+          "lumbar": -3,
+          "neck": -5,
+          "hipFlex": 60,
+          "hipAbd": 25,
+          "hipRot": 30,
+          "kneeFlex": 55,
+          "ankleDorsi": 8,
+          "shoulderFlex": 0,
+          "elbowFlex": 0,
+          "scapula": {
+            "protraction": -0.2,
+            "elevation": -0.3
+          },
+          "note": "Squat straight down between the feet, chest up; the same knee position on the way down.",
+          "refs": [
+            "garagegym-jefferson",
+            "masterclass-jefferson"
+          ]
+        },
+        {
+          "t": 1.0,
+          "trunk": 40,
+          "lumbar": -3,
+          "neck": -5,
+          "hipFlex": 112,
+          "hipAbd": 25,
+          "hipRot": 30,
+          "kneeFlex": 118,
+          "ankleDorsi": 25,
+          "shoulderFlex": 0,
+          "elbowFlex": 0,
+          "scapula": {
+            "protraction": -0.2,
+            "elevation": -0.3
+          }
+        }
+      ],
+      "setup": [
+        "Stand astride the bar so it runs between your feet: one foot on each side of it, a little wider than the shoulders, the front foot a little ahead.",
+        "Turn the toes out, the back foot more. Keep the hips square and the chest facing forward.",
+        "Squat down and take the bar between your legs with one hand in front of you and one behind, close together (mixed grip)."
+      ],
+      "steps": [
+        {
+          "phase": "Setup",
+          "text": "Chest up, back flat, arms long; the bar on the floor between your feet, your weight centred between them."
+        },
+        {
+          "phase": "Pull",
+          "text": "Push through both feet; knees out over the toes; hips and chest rise together."
+        },
+        {
+          "phase": "Lockout",
+          "text": "Stand tall with hips and knees straight, the bar between your thighs. Do not twist toward the front foot."
+        },
+        {
+          "phase": "Lower",
+          "text": "Squat straight down between your feet, chest up, until the plates touch the floor. Change the front foot next set."
+        }
+      ],
+      "mistakes": [
+        {
+          "id": "round",
+          "name": "Rounded back",
+          "looks": "The lower back curves like a cat as you reach down to the bar.",
+          "fix": "Squat lower with the chest up instead of reaching down with the back.",
+          "why": "A flexed spine under a heavy load is a weaker and riskier posture.",
+          "pose": {
+            "lumbar": 35,
+            "trunk": 10
+          },
+          "detect": {
+            "metric": "lumbar",
+            "bad": "> 15"
+          },
+          "refs": [
+            "garagegym-jefferson",
+            "mcgill2009b"
+          ],
+          "phase": "Setup"
+        },
+        {
+          "id": "kneesin",
+          "name": "Knees cave in",
+          "looks": "As the bar leaves the floor the knees fall in, inside the feet.",
+          "fix": "Push the knees out over the toes all the way up.",
+          "why": "Knees that collapse inward load the knee badly and lose drive from the hips.",
+          "pose": {
+            "hipRot": -60
+          },
+          "detect": {
+            "metric": "hipRot",
+            "bad": "< 10"
+          },
+          "refs": [
+            "barbend-jefferson"
+          ],
+          "phase": "Pull"
+        },
+        {
+          "id": "twist",
+          "name": "Twisting toward the front foot",
+          "looks": "The chest turns toward the front leg as you stand up.",
+          "fix": "Brace and keep the chest facing forward, hips square.",
+          "why": "The lift trains the trunk to resist the turn; twisting under load strains the low back.",
+          "pose": {
+            "trunkRot": 25
+          },
+          "detect": {
+            "metric": "trunkRot",
+            "bad": "> 10"
+          },
+          "refs": [
+            "barbend-jefferson",
+            "usawa-jefferson"
+          ],
+          "phase": "Pull"
+        }
+      ]
+    },
+    {
+      "id": "behind",
+      "name": "Behind-the-back deadlift (hack lift)",
+      "match": "behind the back deadlift",
+      "change": "The bar starts behind the heels and is held behind the body, hands outside the feet: a squat with a tall trunk, the bar sliding up the back of the legs.",
+      "keyframes": [
+        {
+          "t": 0.0,
+          "phase": "Setup",
+          "trunk": 20,
+          "lumbar": -3,
+          "neck": -5,
+          "hipFlex": 115,
+          "kneeFlex": 125,
+          "ankleDorsi": 30,
+          "shoulderFlex": -10,
+          "elbowFlex": 0,
+          "scapula": {
+            "protraction": -0.4,
+            "elevation": -0.3
+          },
+          "note": "Bar on the floor just behind the heels; hands outside the feet, overhand; hips above the knees, shoulders above the hips; back flat.",
+          "refs": [
+            "masterclass-hack-squat",
+            "mikolo-behind-back-deadlift",
+            "loadmuscle-behind-back-deadlift"
+          ]
+        },
+        {
+          "t": 0.2,
+          "phase": "Pull",
+          "trunk": 18,
+          "lumbar": -3,
+          "neck": -5,
+          "hipFlex": 50,
+          "kneeFlex": 55,
+          "ankleDorsi": 10,
+          "shoulderFlex": -10,
+          "elbowFlex": 0,
+          "scapula": {
+            "protraction": -0.4,
+            "elevation": -0.3
+          },
+          "note": "Bar behind the knees, close to the calves; push through the heels; chest up, trunk tall.",
+          "refs": [
+            "masterclass-hack-squat",
+            "mikolo-behind-back-deadlift"
+          ]
+        },
+        {
+          "t": 0.42,
+          "phase": "Lockout",
+          "trunk": 0,
+          "lumbar": 0,
+          "neck": 0,
+          "hipFlex": 0,
+          "kneeFlex": 0,
+          "ankleDorsi": 0,
+          "shoulderFlex": -10,
+          "elbowFlex": 0,
+          "scapula": {
+            "protraction": -0.4,
+            "elevation": -0.3
+          },
+          "note": "Standing tall, shoulders over the hips, bar against the back of the thighs; arms long. No lean back.",
+          "refs": [
+            "masterclass-hack-squat",
+            "mikolo-behind-back-deadlift"
+          ]
+        },
+        {
+          "t": 0.55,
+          "trunk": 0,
+          "lumbar": 0,
+          "neck": 0,
+          "hipFlex": 0,
+          "kneeFlex": 0,
+          "ankleDorsi": 0,
+          "shoulderFlex": -10,
+          "elbowFlex": 0,
+          "scapula": {
+            "protraction": -0.4,
+            "elevation": -0.3
+          }
+        },
+        {
+          "t": 0.8,
+          "phase": "Lower",
+          "trunk": 18,
+          "lumbar": -3,
+          "neck": -5,
+          "hipFlex": 50,
+          "kneeFlex": 55,
+          "ankleDorsi": 10,
+          "shoulderFlex": -10,
+          "elbowFlex": 0,
+          "scapula": {
+            "protraction": -0.4,
+            "elevation": -0.3
+          },
+          "note": "Bend the knees and sit straight down, the bar close behind the legs.",
+          "refs": [
+            "masterclass-hack-squat",
+            "mikolo-behind-back-deadlift"
+          ]
+        },
+        {
+          "t": 1.0,
+          "trunk": 20,
+          "lumbar": -3,
+          "neck": -5,
+          "hipFlex": 115,
+          "kneeFlex": 125,
+          "ankleDorsi": 30,
+          "shoulderFlex": -10,
+          "elbowFlex": 0,
+          "scapula": {
+            "protraction": -0.4,
+            "elevation": -0.3
+          }
+        }
+      ],
+      "setup": [
+        "Stand with the feet hip to shoulder width apart and the bar on the floor just behind your heels.",
+        "Squat down with the chest up and take the bar behind you, overhand, hands just outside the feet.",
+        "Back flat, shoulders down, arms long."
+      ],
+      "steps": [
+        {
+          "phase": "Setup",
+          "text": "Hips above the knees, shoulders above the hips, back flat. Brace."
+        },
+        {
+          "phase": "Pull",
+          "text": "Push through your heels; the bar slides up the back of your legs; chest stays up."
+        },
+        {
+          "phase": "Lockout",
+          "text": "Stand tall with the shoulders over the hips; squeeze the glutes. Do not lean back."
+        },
+        {
+          "phase": "Lower",
+          "text": "Bend the knees and sit straight down until the plates touch the floor."
+        }
+      ],
+      "mistakes": [
+        {
+          "id": "round",
+          "name": "Rounded back",
+          "looks": "The lower back curves like a cat as you reach back for the bar.",
+          "fix": "Squat lower with the chest up; reach with long arms, not a round back.",
+          "why": "A flexed spine under a heavy load is a weaker and riskier posture.",
+          "pose": {
+            "lumbar": 25,
+            "trunk": 8
+          },
+          "detect": {
+            "metric": "lumbar",
+            "bad": "> 15"
+          },
+          "refs": [
+            "masterclass-hack-squat",
+            "mcgill2009b"
+          ],
+          "phase": "Setup"
+        },
+        {
+          "id": "hipsfirst",
+          "name": "Hips shoot up",
+          "looks": "The knees straighten first and the chest drops forward over the feet.",
+          "fix": "Drive through the heels with the chest up; hips and shoulders rise together.",
+          "why": "It takes the legs out of the lift and puts the load on the back.",
+          "pose": {
+            "kneeFlex": -30,
+            "hipFlex": 10,
+            "trunk": 15
+          },
+          "detect": {
+            "metric": "hipRiseFirst",
+            "bad": "> 10"
+          },
+          "refs": [
+            "masterclass-hack-squat"
+          ],
+          "phase": "Pull"
+        }
+      ]
+    },
+    {
+      "id": "trap-bar-staggered",
+      "name": "Trap bar split-stance RDL",
+      "match": "trap bar split stance",
+      "change": "A Romanian deadlift with a trap bar on a staggered stance: the handles hang at the sides, the back foot on its toes.",
+      "keyframes": [
+        {
+          "t": 0.0,
+          "phase": "Top",
+          "trunk": 0,
+          "lumbar": 0,
+          "hipFlex": 0,
+          "kneeFlex": 10,
+          "ankleDorsi": 0,
+          "shoulderFlex": 0,
+          "elbowFlex": 0,
+          "scapula": {
+            "protraction": -0.4,
+            "elevation": -0.3
+          },
+          "note": "Inside the trap bar, handles at your sides in line with the front foot; front foot flat, back toes by the front heel, heel up; hips square.",
+          "refs": [
+            "strengthlog-trapbar",
+            "nfpt-kickstand-rdl",
+            "catalyst-staggered-rdl"
+          ]
+        },
+        {
+          "t": 0.25,
+          "phase": "Hinge",
+          "trunk": 40,
+          "lumbar": -3,
+          "neck": -10,
+          "hipFlex": 50,
+          "kneeFlex": 15,
+          "ankleDorsi": 0,
+          "shoulderFlex": 37,
+          "elbowFlex": 0,
+          "scapula": {
+            "protraction": -0.2,
+            "elevation": -0.3
+          },
+          "note": "Hips back over the front heel; front knee soft, shin near vertical; handles go straight down at your sides.",
+          "refs": [
+            "strengthlog-trapbar",
+            "nfpt-kickstand-rdl",
+            "catalyst-staggered-rdl"
+          ]
+        },
+        {
+          "t": 0.5,
+          "phase": "Bottom",
+          "trunk": 70,
+          "lumbar": 0,
+          "neck": -20,
+          "hipFlex": 95,
+          "kneeFlex": 20,
+          "ankleDorsi": 0,
+          "shoulderFlex": 70,
+          "elbowFlex": 0,
+          "scapula": {
+            "protraction": -0.1,
+            "elevation": -0.2
+          },
+          "note": "Handles just below the front knee, beside the legs; back flat; hips square; back heel still up.",
+          "refs": [
+            "strengthlog-trapbar",
+            "nfpt-kickstand-rdl",
+            "catalyst-staggered-rdl"
+          ]
+        },
+        {
+          "t": 0.75,
+          "phase": "Drive",
+          "trunk": 40,
+          "lumbar": -3,
+          "neck": -10,
+          "hipFlex": 50,
+          "kneeFlex": 15,
+          "ankleDorsi": 0,
+          "shoulderFlex": 37,
+          "elbowFlex": 0,
+          "scapula": {
+            "protraction": -0.2,
+            "elevation": -0.3
+          },
+          "note": "Drive the front hip forward to stand; arms long at your sides; back toes only steady you.",
+          "refs": [
+            "strengthlog-trapbar",
+            "nfpt-kickstand-rdl",
+            "catalyst-staggered-rdl"
+          ]
+        },
+        {
+          "t": 1.0,
+          "trunk": 0,
+          "lumbar": 0,
+          "hipFlex": 0,
+          "kneeFlex": 10,
+          "ankleDorsi": 0,
+          "shoulderFlex": 0,
+          "elbowFlex": 0,
+          "scapula": {
+            "protraction": -0.4,
+            "elevation": -0.3
+          }
+        }
+      ],
+      "setup": [
+        "Stand inside the trap bar with the handles in line with the middle of the front foot.",
+        "Step one foot back so its toes are level with the front heel; lift that heel. Most of your weight is on the front foot.",
+        "Take the handles palms in and stand tall, front knee soft, hips square."
+      ],
+      "steps": [
+        {
+          "phase": "Top",
+          "text": "Stand tall on the front foot, back heel up, arms long at your sides holding the handles."
+        },
+        {
+          "phase": "Hinge",
+          "text": "Push your hips back over the front heel. Keep the front shin near vertical and the knee soft."
+        },
+        {
+          "phase": "Bottom",
+          "text": "Stop with the handles just below the front knee, or as soon as your back would round. Hips level and square."
+        },
+        {
+          "phase": "Drive",
+          "text": "Drive the front hip forward to stand tall. Do not push off the back foot."
+        }
+      ],
+      "mistakes": [
+        {
+          "id": "round",
+          "name": "Rounded back",
+          "looks": "At the bottom the lower back curves like a cat to get the weight lower.",
+          "fix": "Stop the hinge where your back stays flat, even above the knees; brace, chest proud.",
+          "why": "A flexed spine under load is a weaker and riskier posture; depth comes from the hips, not the spine.",
+          "pose": {
+            "lumbar": 25,
+            "trunk": 8
+          },
+          "detect": {
+            "metric": "lumbar",
+            "bad": "> 15"
+          },
+          "refs": [
+            "nsca2019rdl",
+            "mcgill2009b"
+          ],
+          "phase": "Bottom"
+        },
+        {
+          "id": "squat",
+          "name": "Squatting it down",
+          "looks": "The front knee bends deep and the hips drop, as in a trap bar deadlift.",
+          "fix": "Keep the front knee soft and nearly still; push the hips straight back over the front heel.",
+          "why": "It turns the hinge into a squat and takes the stretch off the hamstrings.",
+          "pose": {
+            "kneeFlex": 30,
+            "hipFlex": -15,
+            "trunk": -15
+          },
+          "detect": {
+            "metric": "kneeFlex",
+            "bad": "> 35 at the bottom"
+          },
+          "refs": [
+            "nsca2019rdl",
+            "coratella2022"
+          ],
+          "phase": "Bottom"
+        },
+        {
+          "id": "drift",
+          "name": "Handles drift forward",
+          "looks": "The handles swing forward of the shoulders, out over the toes.",
+          "fix": "Keep the arms long and straight under the shoulders all the way down.",
+          "why": "A bar farther forward lengthens the lever on the hips and lower back.",
+          "pose": {
+            "shoulderFlex": 15,
+            "trunk": 5
+          },
+          "detect": {
+            "metric": "barFromMidfoot",
+            "bad": "> 5"
+          },
+          "refs": [
+            "nsca2019rdl",
+            "edington2018"
+          ],
+          "phase": "Bottom"
+        }
+      ]
+    },
+    {
+      "id": "deadlift-arm-row",
+      "name": "Band deadlift with single-arm row",
+      "match": "deadlift with single arm row",
+      "change": "A band deadlift with a one-arm row at the top: standing tall, one hand pulls its handle to the side of the waist while the other holds; the arms change each rep.",
+      "keyframes": [
+        {
+          "t": 0.0,
+          "phase": "Setup",
+          "trunk": 60,
+          "lumbar": -3,
+          "neck": -10,
+          "hipFlex": 125,
+          "kneeFlex": 77,
+          "ankleDorsi": 6,
+          "shoulderFlex": 57,
+          "elbowFlex": 0,
+          "scapula": {
+            "protraction": -0.2,
+            "elevation": -0.3
+          },
+          "shoulderFlexL": 57,
+          "elbowFlexL": 0,
+          "note": "Band under the middle of both feet, a handle in each hand; hips back, back flat, arms long.",
+          "refs": [
+            "loadmuscle-band-deadlift-row",
+            "loadmuscle-resistance-band-deadlift-row"
+          ]
+        },
+        {
+          "t": 0.1,
+          "phase": "Pull",
+          "trunk": 53,
+          "lumbar": -3,
+          "neck": -10,
+          "hipFlex": 92,
+          "kneeFlex": 35,
+          "ankleDorsi": -2,
+          "shoulderFlex": 51,
+          "elbowFlex": 0,
+          "scapula": {
+            "protraction": -0.2,
+            "elevation": -0.3
+          },
+          "shoulderFlexL": 51,
+          "elbowFlexL": 0,
+          "note": "Push the floor away; hips and chest rise together; handles close to the legs.",
+          "refs": [
+            "loadmuscle-band-deadlift-row",
+            "loadmuscle-resistance-band-deadlift-row"
+          ]
+        },
+        {
+          "t": 0.2,
+          "phase": "Lockout",
+          "trunk": 0,
+          "lumbar": 0,
+          "hipFlex": 0,
+          "kneeFlex": 0,
+          "ankleDorsi": 0,
+          "shoulderFlex": 0,
+          "elbowFlex": 0,
+          "scapula": {
+            "protraction": -0.4,
+            "elevation": -0.3
+          },
+          "shoulderFlexL": 0,
+          "elbowFlexL": 0,
+          "note": "Standing tall, hips and knees straight, arms long, shoulders level.",
+          "refs": [
+            "loadmuscle-band-deadlift-row",
+            "loadmuscle-resistance-band-deadlift-row"
+          ]
+        },
+        {
+          "t": 0.28,
+          "phase": "Row",
+          "trunk": 0,
+          "lumbar": 0,
+          "hipFlex": 0,
+          "kneeFlex": 0,
+          "ankleDorsi": 0,
+          "shoulderFlex": -35,
+          "elbowFlex": 95,
+          "scapula": {
+            "protraction": -0.4,
+            "elevation": -0.3
+          },
+          "shoulderFlexL": 0,
+          "elbowFlexL": 0,
+          "shoulderAbd": 5,
+          "note": "At the top one arm rows: elbow back close to the side, handle to the waist; the other hand holds; trunk square.",
+          "refs": [
+            "loadmuscle-band-deadlift-row",
+            "loadmuscle-resistance-band-deadlift-row"
+          ]
+        },
+        {
+          "t": 0.36,
+          "trunk": 0,
+          "lumbar": 0,
+          "hipFlex": 0,
+          "kneeFlex": 0,
+          "ankleDorsi": 0,
+          "shoulderFlex": 0,
+          "elbowFlex": 0,
+          "scapula": {
+            "protraction": -0.4,
+            "elevation": -0.3
+          },
+          "shoulderFlexL": 0,
+          "elbowFlexL": 0
+        },
+        {
+          "t": 0.44,
+          "phase": "Lower",
+          "trunk": 53,
+          "lumbar": -3,
+          "neck": -10,
+          "hipFlex": 92,
+          "kneeFlex": 35,
+          "ankleDorsi": -2,
+          "shoulderFlex": 51,
+          "elbowFlex": 0,
+          "scapula": {
+            "protraction": -0.2,
+            "elevation": -0.3
+          },
+          "shoulderFlexL": 51,
+          "elbowFlexL": 0,
+          "note": "Hips back, knees bend; the handles slide down the legs to the setup.",
+          "refs": [
+            "loadmuscle-band-deadlift-row",
+            "loadmuscle-resistance-band-deadlift-row"
+          ]
+        },
+        {
+          "t": 0.5,
+          "trunk": 60,
+          "lumbar": -3,
+          "neck": -10,
+          "hipFlex": 125,
+          "kneeFlex": 77,
+          "ankleDorsi": 6,
+          "shoulderFlex": 57,
+          "elbowFlex": 0,
+          "scapula": {
+            "protraction": -0.2,
+            "elevation": -0.3
+          },
+          "shoulderFlexL": 57,
+          "elbowFlexL": 0
+        },
+        {
+          "t": 0.6,
+          "trunk": 53,
+          "lumbar": -3,
+          "neck": -10,
+          "hipFlex": 92,
+          "kneeFlex": 35,
+          "ankleDorsi": -2,
+          "shoulderFlex": 51,
+          "elbowFlex": 0,
+          "scapula": {
+            "protraction": -0.2,
+            "elevation": -0.3
+          },
+          "shoulderFlexL": 51,
+          "elbowFlexL": 0
+        },
+        {
+          "t": 0.7,
+          "trunk": 0,
+          "lumbar": 0,
+          "hipFlex": 0,
+          "kneeFlex": 0,
+          "ankleDorsi": 0,
+          "shoulderFlex": 0,
+          "elbowFlex": 0,
+          "scapula": {
+            "protraction": -0.4,
+            "elevation": -0.3
+          },
+          "shoulderFlexL": 0,
+          "elbowFlexL": 0
+        },
+        {
+          "t": 0.78,
+          "phase": "Other side",
+          "trunk": 0,
+          "lumbar": 0,
+          "hipFlex": 0,
+          "kneeFlex": 0,
+          "ankleDorsi": 0,
+          "shoulderFlex": 0,
+          "elbowFlex": 0,
+          "scapula": {
+            "protraction": -0.4,
+            "elevation": -0.3
+          },
+          "shoulderFlexL": -35,
+          "elbowFlexL": 95,
+          "shoulderAbdL": 5,
+          "shoulderAbd": 0,
+          "note": "Next rep, row with the other arm the same way; trunk stays square, no lean.",
+          "refs": [
+            "loadmuscle-band-deadlift-row",
+            "loadmuscle-resistance-band-deadlift-row"
+          ]
+        },
+        {
+          "t": 0.86,
+          "trunk": 0,
+          "lumbar": 0,
+          "hipFlex": 0,
+          "kneeFlex": 0,
+          "ankleDorsi": 0,
+          "shoulderFlex": 0,
+          "elbowFlex": 0,
+          "scapula": {
+            "protraction": -0.4,
+            "elevation": -0.3
+          },
+          "shoulderFlexL": 0,
+          "elbowFlexL": 0
+        },
+        {
+          "t": 0.94,
+          "trunk": 53,
+          "lumbar": -3,
+          "neck": -10,
+          "hipFlex": 92,
+          "kneeFlex": 35,
+          "ankleDorsi": -2,
+          "shoulderFlex": 51,
+          "elbowFlex": 0,
+          "scapula": {
+            "protraction": -0.2,
+            "elevation": -0.3
+          },
+          "shoulderFlexL": 51,
+          "elbowFlexL": 0
+        },
+        {
+          "t": 1.0,
+          "trunk": 60,
+          "lumbar": -3,
+          "neck": -10,
+          "hipFlex": 125,
+          "kneeFlex": 77,
+          "ankleDorsi": 6,
+          "shoulderFlex": 57,
+          "elbowFlex": 0,
+          "scapula": {
+            "protraction": -0.2,
+            "elevation": -0.3
+          },
+          "shoulderFlexL": 57,
+          "elbowFlexL": 0
+        }
+      ],
+      "setup": [
+        "Stand on the middle of the band with the feet hip to shoulder width apart, a handle in each hand.",
+        "Hinge and bend the knees until the handles are by your shins; back flat, arms long."
+      ],
+      "steps": [
+        {
+          "phase": "Setup",
+          "text": "Brace, flat back, handles by your shins, palms toward you."
+        },
+        {
+          "phase": "Pull",
+          "text": "Push the floor away; hips and chest rise together, the handles close to your legs."
+        },
+        {
+          "phase": "Lockout",
+          "text": "Stand tall with hips and knees straight."
+        },
+        {
+          "phase": "Row",
+          "text": "Pull one handle up to the side of your waist, elbow close to your body, shoulder blade back. Lower it."
+        },
+        {
+          "phase": "Lower",
+          "text": "Hips back first, then bend the knees to bring the handles back down."
+        },
+        {
+          "phase": "Other side",
+          "text": "Next rep, row with the other arm."
+        }
+      ],
+      "mistakes": [
+        {
+          "id": "round",
+          "name": "Rounded back",
+          "looks": "The lower back curves like a cat at the bottom.",
+          "fix": "Hinge only as far as your back stays flat; brace.",
+          "why": "A flexed spine under load is a weaker and riskier posture.",
+          "pose": {
+            "lumbar": 25,
+            "trunk": 8
+          },
+          "detect": {
+            "metric": "lumbar",
+            "bad": "> 15"
+          },
+          "refs": [
+            "cholewicki1991",
+            "mcgill2009b"
+          ],
+          "phase": "Setup"
+        },
+        {
+          "id": "lean",
+          "name": "Leaning to row",
+          "looks": "During the row the trunk bends to the side or twists toward the rowing arm.",
+          "fix": "Keep the shoulders level and the chest facing forward; only the arm moves.",
+          "why": "The row should come from the back and arm, not from swinging the trunk.",
+          "pose": {
+            "trunkSide": -12,
+            "trunkRot": 15
+          },
+          "detect": {
+            "metric": "trunkSide",
+            "bad": "> 6"
+          },
+          "refs": [
+            "loadmuscle-band-deadlift-row",
+            "loadmuscle-resistance-band-deadlift-row"
+          ],
+          "phase": "Row"
+        }
+      ]
+    },
+    {
       "id": "landmine-rdl",
       "name": "Landmine Romanian deadlift",
       "match": "landmine.*(romanian|rdl)",
@@ -1122,8 +2057,8 @@
     {
       "id": "sumo",
       "name": "Sumo deadlift",
-      "match": "^(?!.*romanian).*(sumo|frog stance|jefferson)",
-      "change": "Wide stance, toes out, more upright trunk, hands inside knees. Jefferson is an asymmetric straddle version.",
+      "match": "^(?!.*romanian).*(sumo|frog stance)",
+      "change": "Wide stance, toes out, more upright trunk, hands inside knees.",
       "keyframes": [
         {
           "t": 0.0,
@@ -1910,8 +2845,8 @@
     {
       "id": "beside",
       "name": "Deadlift with weights at the sides",
-      "match": "suitcase|deadlift \\(neutral grip\\)",
-      "change": "The weight is held beside the legs, palms in, like a trap bar's handles: a dumbbell in each hand, or one kettlebell in one hand (suitcase).",
+      "match": "suitcase|deadlift \\(neutral grip\\)|one arm side deadlift",
+      "change": "The weight is held beside the legs, palms in, like a trap bar's handles: a dumbbell in each hand, or one kettlebell or one barbell (held at its middle) in one hand (suitcase).",
       "keyframes": [
         {
           "t": 0.0,
@@ -1931,7 +2866,8 @@
           "refs": [
             "masterclass-db-deadlift",
             "masterclass-suitcase",
-            "garagegym-suitcase"
+            "garagegym-suitcase",
+            "bodybuilding-one-arm-side-deadlift"
           ],
           "shoulderFlexL": 55,
           "shoulderAbdL": 60,
@@ -2042,7 +2978,7 @@
         }
       ],
       "setup": [
-        "Stand with the feet hip to shoulder width apart. Put the weight on the floor beside your foot, the handle in line with the middle of the foot: one dumbbell beside each foot, or one kettlebell beside one foot for a suitcase deadlift.",
+        "Stand with the feet hip to shoulder width apart. Put the weight on the floor beside your foot, the handle in line with the middle of the foot: one dumbbell beside each foot, one kettlebell beside one foot, or a barbell beside one foot running front to back, held at its middle.",
         "Hinge and bend the knees to take the handle with the palm facing in. In a suitcase deadlift lift the other arm out to the side and make a fist.",
         "Back flat, shoulders down and level, arms long."
       ],

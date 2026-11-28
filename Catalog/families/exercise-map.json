@@ -335,7 +335,7 @@
  "0051": {
   "family": "deadlift",
   "name": "barbell jefferson squat",
-  "subtype": "sumo",
+  "subtype": "straddle",
   "equipment": "barbell"
  },
  "0052": {
@@ -459,6 +459,7 @@
  "0066": {
   "family": "deadlift",
   "name": "barbell one arm side deadlift",
+  "subtype": "beside",
   "equipment": "barbell",
   "mods": {
    "side": "single"
@@ -22127,7 +22128,7 @@
  "3652": {
   "family": "deadlift",
   "name": "trap bar split stance rdl",
-  "subtype": "staggered",
+  "subtype": "trap-bar-staggered",
   "equipment": "trap-bar",
   "mods": {
    "stance": "split"
@@ -22907,6 +22908,7 @@
  "3771": {
   "family": "deadlift",
   "name": "band deadlift with single arm row",
+  "subtype": "deadlift-arm-row",
   "equipment": "band",
   "mods": {
    "side": "single"
@@ -23035,6 +23037,7 @@
  "3787": {
   "family": "deadlift",
   "name": "resistance band deadlift with single arm row",
+  "subtype": "deadlift-arm-row",
   "equipment": "band",
   "mods": {
    "side": "single"
@@ -32098,6 +32101,7 @@
  "5663": {
   "family": "deadlift",
   "name": "barbell behind the back deadlift",
+  "subtype": "behind",
   "equipment": "barbell"
  },
  "5664": {
@@ -32235,7 +32239,7 @@
  "5706": {
   "family": "deadlift",
   "name": "barbell jefferson deadlift",
-  "subtype": "sumo",
+  "subtype": "straddle",
   "equipment": "barbell"
  },
  "5737": {
