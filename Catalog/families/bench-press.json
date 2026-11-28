@@ -29,27 +29,27 @@
     "kettlebell"
   ],
   "setup": [
-    "Lie with your eyes under the bar, feet flat and planted.",
-    "Hands a little wider than your shoulders, bar low in the palm over the wrist.",
+    "Lie with your eyes under the bar (or the weights over your shoulders), feet flat and planted.",
+    "Hands a little wider than your shoulders, the handle low in the palm over the wrist.",
     "Pull your shoulder blades back and down into the bench, small arch in your lower back.",
     "Head, upper back and butt stay on the bench the whole set."
   ],
   "steps": [
     {
       "phase": "Top",
-      "text": "Start with straight arms, the bar over your shoulders, shoulder blades pulled back and down."
+      "text": "Start with straight arms, the weight over your shoulders, shoulder blades pulled back and down."
     },
     {
       "phase": "Lower",
-      "text": "Bend your elbows and lower the bar under control to your lower chest, elbows about 45-60° from your sides."
+      "text": "Bend your elbows and lower the weight under control to your lower chest, elbows about 45-60° from your sides."
     },
     {
       "phase": "Bottom",
-      "text": "Touch the chest at or just below the nipples, forearms vertical. Do not bounce."
+      "text": "Bring the weight to the chest at or just below the nipples (a bar touches it), forearms vertical. Do not bounce."
     },
     {
       "phase": "Press",
-      "text": "Drive your feet into the floor and press the bar up and slightly back over your shoulders."
+      "text": "Drive your feet into the floor and press the weight up and slightly back over your shoulders."
     }
   ],
   "cues": [
@@ -73,7 +73,7 @@
     },
     {
       "joint": "elbows",
-      "cue": "Elbows about 45-60° from your sides, under the bar.",
+      "cue": "Elbows about 45-60° from your sides, under the weight.",
       "why": "Less abduction keeps the shoulder out of the end range where pain and injury are reported.",
       "refs": [
         "noteboom2024",
@@ -111,7 +111,7 @@
     {
       "id": "flare",
       "name": "Elbows flare out",
-      "looks": "Upper arms go straight out to the sides, like a T, with the bar near the neck.",
+      "looks": "Upper arms go straight out to the sides, like a T, with the weight near the neck.",
       "fix": "Tuck elbows to about 45-60° and touch lower on the chest.",
       "why": "Wide elbows load the front of the shoulder and the AC joint.",
       "pose": {
@@ -150,10 +150,10 @@
     },
     {
       "id": "butt-lift",
-      "name": "Butt lifts off the bench",
-      "looks": "The hips rise and the lower back arches hard as you press.",
-      "fix": "Drive the feet down and back, keep your butt on the bench.",
-      "why": "It makes the lift easier by turning it into a decline and stresses the lower back.",
+      "name": "Hips leave their place",
+      "looks": "On a bench or the floor the butt lifts and the lower back arches as you press; on a ball or in a bridge the hips sag.",
+      "fix": "Keep the butt on the bench, or the hips up on a ball or in a bridge; use a lighter weight.",
+      "why": "Lifting the butt turns the lift into a decline and stresses the lower back; sagging hips lose the stable base.",
       "pose": {
         "hipFlex": -25,
         "lumbar": -15
@@ -170,7 +170,7 @@
     {
       "id": "bounce",
       "name": "Bouncing off the chest",
-      "looks": "The bar drops fast and rebounds off the ribs.",
+      "looks": "The weight drops fast and bounces at the bottom.",
       "fix": "Lower under control and touch lightly.",
       "why": "The fast drop at the bottom is the phase linked to pec tears and AC joint pain.",
       "pose": {
@@ -230,7 +230,7 @@
       "id": "incline",
       "name": "Incline press",
       "match": "incline",
-      "change": "Bench raised about 30°, bar touches the upper chest, press straight up over the shoulders.",
+      "change": "Bench raised about 30°, the weight comes to the upper chest, press straight up over the shoulders.",
       "keyframes": [
         {
           "t": 0.0,
@@ -250,7 +250,7 @@
             "elevation": -0.3,
             "upRot": 22
           },
-          "note": "Bench at about 30°; arms straight, the bar over the shoulders and upper chest.",
+          "note": "Bench at about 30°; arms straight, the weight over the shoulders and upper chest.",
           "refs": [
             "rodriguezridao2020",
             "cscca-incline"
@@ -274,7 +274,7 @@
             "elevation": -0.3,
             "upRot": 18
           },
-          "note": "Halfway down: the bar comes straight down toward the upper chest; elbows move down under the bar.",
+          "note": "Halfway down: the weight comes straight down toward the upper chest; elbows move down under it.",
           "refs": [
             "cscca-incline"
           ]
@@ -297,7 +297,7 @@
             "elevation": -0.3,
             "upRot": 14
           },
-          "note": "Bar touches the upper chest, just under the collarbones; forearms vertical, elbows about 45-60° out.",
+          "note": "Weight at the upper chest, under the collarbones (a bar touches it); forearms vertical, elbows 45-60° out.",
           "refs": [
             "cscca-incline",
             "faigenbaum2009"
@@ -369,7 +369,7 @@
             "elevation": -0.3,
             "upRot": 12
           },
-          "note": "Head lower than the hips, legs hooked under the pads; arms straight, the bar over the shoulders.",
+          "note": "Head lower than the hips, legs hooked under the pads; arms straight, the weight over the shoulders.",
           "refs": [
             "barnett1995"
           ]
@@ -391,7 +391,7 @@
             "elevation": -0.3,
             "upRot": 10
           },
-          "note": "Halfway down: the bar moves down and toward the lower chest; elbows about 45-60° out.",
+          "note": "Halfway down: the weight moves down and toward the lower chest; elbows about 45-60° out.",
           "refs": [
             "barnett1995"
           ]
@@ -413,7 +413,7 @@
             "elevation": -0.3,
             "upRot": 8
           },
-          "note": "Bar touches the lower chest; forearms vertical, elbows about 45-60° out.",
+          "note": "Weight at the lower chest (a bar touches it); forearms vertical, elbows about 45-60° out.",
           "refs": [
             "barnett1995",
             "faigenbaum2009"
@@ -888,7 +888,7 @@
       "id": "floor",
       "name": "Floor press",
       "match": "floor",
-      "change": "Lying on the floor (or bar stopped on boards or pins): the upper arms stop at the floor, about 0° shoulder extension, so the range is shorter.",
+      "change": "Lying on the floor: the upper arms stop at the floor, about 0° shoulder extension, so the range is shorter.",
       "keyframes": [
         {
           "t": 0.0,
@@ -1033,7 +1033,7 @@
             "elevation": -0.3,
             "upRot": 15
           },
-          "note": "Arms straight, bar over the shoulders; the boards lie along the breastbone, held on the lower chest.",
+          "note": "Arms straight, the weight over the shoulders; the boards lie along the breastbone, held on the lower chest.",
           "refs": [
             "ptech-boards",
             "elitefts-board"
@@ -1058,7 +1058,7 @@
             "elevation": -0.3,
             "upRot": 12
           },
-          "note": "Halfway down: the bar moves down and toward the boards on the lower chest; elbows about 45-60° from the sides.",
+          "note": "Halfway down: the weight moves down and toward the boards on the lower chest; elbows about 45-60° from the sides.",
           "refs": [
             "ptech-boards"
           ]
@@ -1147,7 +1147,7 @@
         },
         {
           "phase": "Press",
-          "text": "Drive your feet into the floor and press the bar up and slightly back over your shoulders."
+          "text": "Drive your feet into the floor and press the weight up and slightly back over your shoulders."
         }
       ]
     },
@@ -1155,7 +1155,7 @@
       "id": "pin",
       "name": "Pin press",
       "match": "\\bpins?\\b",
-      "change": "The bar starts and stops on pins in a power rack, set a few inches above the chest, about where the elbows are at a right angle.",
+      "change": "The bar starts and stops on pins in a power rack, set where the elbows are bent about 90°, a few inches above the chest.",
       "keyframes": [
         {
           "t": 0.0,
@@ -1201,7 +1201,7 @@
             "elevation": -0.3,
             "upRot": 12
           },
-          "note": "Halfway down: the bar moves down toward the pins over the lower chest; elbows about 45-60° from the sides.",
+          "note": "Halfway down: the bar moves down toward the pins; elbows 45-60° from the sides (tucked 30-40° with a close grip).",
           "refs": [
             "barbend-pin"
           ]
@@ -1225,7 +1225,7 @@
             "elevation": -0.3,
             "upRot": 10
           },
-          "note": "Bar rests on the pins above the lower chest, elbows near a right angle; forearms vertical, elbows 45-60° out.",
+          "note": "Bar rests on the pins above the lower chest, elbows bent about 90°, forearms vertical; elbows 45-60° out, tucked if close.",
           "refs": [
             "barbend-pin",
             "westside-pin"
@@ -1282,7 +1282,7 @@
         },
         {
           "phase": "Lower",
-          "text": "Bend your elbows and lower the bar under control onto the pins, elbows about 45-60° from your sides."
+          "text": "Bend your elbows and lower the bar under control onto the pins, elbows about 45-60° from your sides (30-40° with a close grip)."
         },
         {
           "phase": "Bottom",
@@ -1291,6 +1291,671 @@
         {
           "phase": "Press",
           "text": "Press the bar off the pins without a bounce, up and slightly back over your shoulders."
+        }
+      ]
+    },
+    {
+      "id": "lever-lying",
+      "name": "Lying lever chest press",
+      "match": "lever lying|lying lever",
+      "change": "Lying on the machine's flat bench, handles over the lower chest; the lever arms swing the handles on an arc up over the shoulders."
+    },
+    {
+      "id": "chair-incline",
+      "name": "Incline chest press on a chair",
+      "match": "incline .*chair",
+      "change": "Sitting tall on a chair, palms pressed together; the hands press forward and up, about 30° above level, to arms' length.",
+      "keyframes": [
+        {
+          "t": 0.0,
+          "phase": "Out",
+          "trunk": -10,
+          "hipFlex": 95,
+          "kneeFlex": 90,
+          "shoulderFlex": 115,
+          "shoulderAbd": 10,
+          "shoulderRot": 0,
+          "elbowFlex": 8,
+          "forearm": 0,
+          "wristExt": 30,
+          "scapula": {
+            "protraction": 0.2,
+            "elevation": -0.2,
+            "upRot": 15
+          },
+          "note": "Sitting tall on a chair, palms pressed together, arms straight forward and up about 30° above level.",
+          "refs": [
+            "kovo-chairpress",
+            "loadmuscle-chairpress"
+          ]
+        },
+        {
+          "t": 0.6,
+          "phase": "In",
+          "trunk": -10,
+          "hipFlex": 95,
+          "kneeFlex": 90,
+          "shoulderFlex": 40,
+          "shoulderAbd": 55,
+          "shoulderRot": 0,
+          "elbowFlex": 115,
+          "forearm": 0,
+          "wristExt": 30,
+          "scapula": {
+            "protraction": -0.4,
+            "elevation": -0.2,
+            "upRot": 10
+          },
+          "note": "Palms still pressed together in front of the breastbone, elbows bent and out to the sides.",
+          "refs": [
+            "kovo-chairpress",
+            "loadmuscle-chairpress"
+          ]
+        },
+        {
+          "t": 1.0,
+          "trunk": -10,
+          "hipFlex": 95,
+          "kneeFlex": 90,
+          "shoulderFlex": 115,
+          "shoulderAbd": 10,
+          "shoulderRot": 0,
+          "elbowFlex": 8,
+          "forearm": 0,
+          "wristExt": 30,
+          "scapula": {
+            "protraction": 0.2,
+            "elevation": -0.2,
+            "upRot": 15
+          }
+        }
+      ],
+      "steps": [
+        {
+          "phase": "Out",
+          "text": "Sit tall on the front half of a chair, feet flat, palms pressed together in front of your chest. Press your hands forward and up until your arms are straight."
+        },
+        {
+          "phase": "In",
+          "text": "Bring your hands back to your chest, palms still pressed together, then press again."
+        }
+      ]
+    },
+    {
+      "id": "chair-decline",
+      "name": "Decline chest press on a chair",
+      "match": "decline .*chair",
+      "change": "Sitting tall on a chair, palms pressed together; the hands press forward and down, about 25° below level, to arms' length.",
+      "keyframes": [
+        {
+          "t": 0.0,
+          "phase": "Out",
+          "trunk": -10,
+          "hipFlex": 95,
+          "kneeFlex": 90,
+          "shoulderFlex": 60,
+          "shoulderAbd": 10,
+          "shoulderRot": 0,
+          "elbowFlex": 8,
+          "forearm": 0,
+          "wristExt": 30,
+          "scapula": {
+            "protraction": 0.2,
+            "elevation": -0.2,
+            "upRot": 15
+          },
+          "note": "Sitting tall on a chair, palms pressed together, arms straight forward and down about 25° below level.",
+          "refs": [
+            "kovo-chairpress",
+            "loadmuscle-chairpress"
+          ]
+        },
+        {
+          "t": 0.6,
+          "phase": "In",
+          "trunk": -10,
+          "hipFlex": 95,
+          "kneeFlex": 90,
+          "shoulderFlex": 40,
+          "shoulderAbd": 55,
+          "shoulderRot": 0,
+          "elbowFlex": 115,
+          "forearm": 0,
+          "wristExt": 30,
+          "scapula": {
+            "protraction": -0.4,
+            "elevation": -0.2,
+            "upRot": 10
+          },
+          "note": "Palms still pressed together in front of the breastbone, elbows bent and out to the sides.",
+          "refs": [
+            "kovo-chairpress",
+            "loadmuscle-chairpress"
+          ]
+        },
+        {
+          "t": 1.0,
+          "trunk": -10,
+          "hipFlex": 95,
+          "kneeFlex": 90,
+          "shoulderFlex": 60,
+          "shoulderAbd": 10,
+          "shoulderRot": 0,
+          "elbowFlex": 8,
+          "forearm": 0,
+          "wristExt": 30,
+          "scapula": {
+            "protraction": 0.2,
+            "elevation": -0.2,
+            "upRot": 15
+          }
+        }
+      ],
+      "steps": [
+        {
+          "phase": "Out",
+          "text": "Sit tall on the front half of a chair, feet flat, palms pressed together in front of your chest. Press your hands forward and down until your arms are straight."
+        },
+        {
+          "phase": "In",
+          "text": "Bring your hands back to your chest, palms still pressed together, then press again."
+        }
+      ]
+    },
+    {
+      "id": "chair",
+      "name": "Chest press on a chair",
+      "match": "chair",
+      "change": "Sitting tall on a chair with no load, palms pressed together in front of the chest; the hands press straight forward at chest height.",
+      "keyframes": [
+        {
+          "t": 0.0,
+          "phase": "Out",
+          "trunk": -10,
+          "hipFlex": 95,
+          "kneeFlex": 90,
+          "shoulderFlex": 85,
+          "shoulderAbd": 10,
+          "shoulderRot": 0,
+          "elbowFlex": 8,
+          "forearm": 0,
+          "wristExt": 30,
+          "scapula": {
+            "protraction": 0.2,
+            "elevation": -0.2,
+            "upRot": 15
+          },
+          "note": "Sitting tall on a chair, feet flat, palms pressed together, arms straight forward at chest height.",
+          "refs": [
+            "kovo-chairpress",
+            "loadmuscle-chairpress"
+          ]
+        },
+        {
+          "t": 0.6,
+          "phase": "In",
+          "trunk": -10,
+          "hipFlex": 95,
+          "kneeFlex": 90,
+          "shoulderFlex": 40,
+          "shoulderAbd": 55,
+          "shoulderRot": 0,
+          "elbowFlex": 115,
+          "forearm": 0,
+          "wristExt": 30,
+          "scapula": {
+            "protraction": -0.4,
+            "elevation": -0.2,
+            "upRot": 10
+          },
+          "note": "Palms pressed together in front of the breastbone, elbows bent and out to the sides; back tall.",
+          "refs": [
+            "kovo-chairpress",
+            "loadmuscle-chairpress"
+          ]
+        },
+        {
+          "t": 1.0,
+          "trunk": -10,
+          "hipFlex": 95,
+          "kneeFlex": 90,
+          "shoulderFlex": 85,
+          "shoulderAbd": 10,
+          "shoulderRot": 0,
+          "elbowFlex": 8,
+          "forearm": 0,
+          "wristExt": 30,
+          "scapula": {
+            "protraction": 0.2,
+            "elevation": -0.2,
+            "upRot": 15
+          }
+        }
+      ],
+      "steps": [
+        {
+          "phase": "Out",
+          "text": "Sit tall on the front half of a chair, feet flat, palms pressed together in front of your chest. Press your hands straight forward until your arms are straight."
+        },
+        {
+          "phase": "In",
+          "text": "Bring your hands back to your chest, palms still pressed together, then press again."
+        }
+      ]
+    },
+    {
+      "id": "push-pull",
+      "name": "Push and pull, bodyweight",
+      "match": "push and pull",
+      "change": "Standing tall, feet shoulder-width apart; one hand pushes forward at chest height while the other pulls back to the chest, then they swap.",
+      "keyframes": [
+        {
+          "t": 0.0,
+          "phase": "Out",
+          "trunk": 0,
+          "hipFlex": 0,
+          "kneeFlex": 5,
+          "shoulderFlex": 90,
+          "shoulderAbd": 10,
+          "shoulderRot": 0,
+          "elbowFlex": 5,
+          "shoulderFlexL": 0,
+          "shoulderAbdL": 55,
+          "shoulderRotL": 0,
+          "elbowFlexL": 100,
+          "forearm": 0,
+          "wristExt": 20,
+          "scapula": {
+            "protraction": -0.3,
+            "elevation": -0.2,
+            "upRot": 15
+          },
+          "note": "Standing tall; the right arm pushes straight forward at chest height while the left pulls back beside the chest.",
+          "refs": [
+            "fitnesskar-pushpull",
+            "drmuscle-pushpull"
+          ]
+        },
+        {
+          "t": 0.5,
+          "phase": "In",
+          "trunk": 0,
+          "hipFlex": 0,
+          "kneeFlex": 5,
+          "shoulderFlex": 0,
+          "shoulderAbd": 55,
+          "shoulderRot": 0,
+          "elbowFlex": 100,
+          "shoulderFlexL": 90,
+          "shoulderAbdL": 10,
+          "shoulderRotL": 0,
+          "elbowFlexL": 5,
+          "forearm": 0,
+          "wristExt": 20,
+          "scapula": {
+            "protraction": -0.3,
+            "elevation": -0.2,
+            "upRot": 15
+          },
+          "note": "The arms swap: the right hand pulls back beside the chest while the left pushes straight forward.",
+          "refs": [
+            "fitnesskar-pushpull",
+            "drmuscle-pushpull"
+          ]
+        },
+        {
+          "t": 1.0,
+          "trunk": 0,
+          "hipFlex": 0,
+          "kneeFlex": 5,
+          "shoulderFlex": 90,
+          "shoulderAbd": 10,
+          "shoulderRot": 0,
+          "elbowFlex": 5,
+          "shoulderFlexL": 0,
+          "shoulderAbdL": 55,
+          "shoulderRotL": 0,
+          "elbowFlexL": 100,
+          "forearm": 0,
+          "wristExt": 20,
+          "scapula": {
+            "protraction": -0.3,
+            "elevation": -0.2,
+            "upRot": 15
+          }
+        }
+      ],
+      "steps": [
+        {
+          "phase": "Out",
+          "text": "Stand tall, feet shoulder-width apart, arms in front at chest height. Push the right hand forward as you pull the left hand back to your chest."
+        },
+        {
+          "phase": "In",
+          "text": "Swap: pull the right hand back to your chest as you push the left hand forward. Keep the trunk still and square."
+        }
+      ]
+    },
+    {
+      "id": "landmine",
+      "name": "Landmine press",
+      "match": "landmine",
+      "change": "Standing in a split stance facing the anchor, the bar's end in both hands at the upper chest; press it up and forward on its arc to arms' length.",
+      "keyframes": [
+        {
+          "t": 0.0,
+          "phase": "Out",
+          "trunk": 15,
+          "hipFlex": 20,
+          "kneeFlex": 15,
+          "hipFlexL": -10,
+          "kneeFlexL": 5,
+          "shoulderFlex": 130,
+          "shoulderAbd": 10,
+          "shoulderRot": 0,
+          "elbowFlex": 5,
+          "forearm": 0,
+          "wristExt": 10,
+          "scapula": {
+            "protraction": 0.3,
+            "elevation": 0.1,
+            "upRot": 30
+          },
+          "note": "Arms straight up and forward on the bar's arc, trunk leaning slightly in, split stance braced.",
+          "refs": [
+            "ggr-landmine",
+            "gymshark-landmine"
+          ]
+        },
+        {
+          "t": 0.6,
+          "phase": "In",
+          "trunk": 15,
+          "hipFlex": 20,
+          "kneeFlex": 15,
+          "hipFlexL": -10,
+          "kneeFlexL": 5,
+          "shoulderFlex": 25,
+          "shoulderAbd": 30,
+          "shoulderRot": 0,
+          "elbowFlex": 120,
+          "forearm": 0,
+          "wristExt": 20,
+          "scapula": {
+            "protraction": -0.3,
+            "elevation": -0.2,
+            "upRot": 10
+          },
+          "note": "Bar end in both hands, fingers laced, at the upper chest; elbows down and in front of the body.",
+          "refs": [
+            "ggr-landmine",
+            "gymshark-landmine"
+          ]
+        },
+        {
+          "t": 1.0,
+          "trunk": 15,
+          "hipFlex": 20,
+          "kneeFlex": 15,
+          "hipFlexL": -10,
+          "kneeFlexL": 5,
+          "shoulderFlex": 130,
+          "shoulderAbd": 10,
+          "shoulderRot": 0,
+          "elbowFlex": 5,
+          "forearm": 0,
+          "wristExt": 10,
+          "scapula": {
+            "protraction": 0.3,
+            "elevation": 0.1,
+            "upRot": 30
+          }
+        }
+      ],
+      "steps": [
+        {
+          "phase": "Out",
+          "text": "Stand facing the anchor in a split stance, the bar's end in both hands at your upper chest. Press it up and forward until your arms are straight."
+        },
+        {
+          "phase": "In",
+          "text": "Lower the bar's end under control to your upper chest, elbows in front of your body, then press again."
+        }
+      ]
+    },
+    {
+      "id": "sprinter",
+      "name": "Sprinter thrust chest press",
+      "match": "sprinter",
+      "change": "Upper back across a bench, hips up level with the shoulders, one foot planted and the other knee driven up to 90°; press the dumbbells over the chest.",
+      "keyframes": [
+        {
+          "t": 0.0,
+          "phase": "Top",
+          "trunk": -90,
+          "lumbar": 0,
+          "hipFlex": 0,
+          "kneeFlex": 90,
+          "ankleDorsi": 0,
+          "hipFlexL": 90,
+          "kneeFlexL": 90,
+          "shoulderFlex": 85,
+          "shoulderAbd": 20,
+          "shoulderRot": 0,
+          "elbowFlex": 8,
+          "forearm": 80,
+          "wristExt": 10,
+          "scapula": {
+            "protraction": -0.5,
+            "elevation": -0.3,
+            "upRot": 15
+          },
+          "note": "Upper back across a bench, hips up level, left knee driven up to 90°; dumbbells straight over the shoulders.",
+          "refs": [
+            "budy-sprinter",
+            "contreras-2015-hip-thrust"
+          ]
+        },
+        {
+          "t": 0.3,
+          "phase": "Lower",
+          "trunk": -90,
+          "lumbar": 0,
+          "hipFlex": 0,
+          "kneeFlex": 90,
+          "ankleDorsi": 0,
+          "hipFlexL": 90,
+          "kneeFlexL": 90,
+          "shoulderFlex": 40,
+          "shoulderAbd": 45,
+          "shoulderRot": -10,
+          "elbowFlex": 55,
+          "forearm": 80,
+          "wristExt": 12,
+          "scapula": {
+            "protraction": -0.7,
+            "elevation": -0.3,
+            "upRot": 12
+          },
+          "note": "Halfway down: lower under control, elbows about 45-60° from the sides; hips stay level, the left knee stays up.",
+          "refs": [
+            "budy-sprinter",
+            "contreras-2015-hip-thrust"
+          ]
+        },
+        {
+          "t": 0.6,
+          "phase": "Bottom",
+          "trunk": -90,
+          "lumbar": 0,
+          "hipFlex": 0,
+          "kneeFlex": 90,
+          "ankleDorsi": 0,
+          "hipFlexL": 90,
+          "kneeFlexL": 90,
+          "shoulderFlex": -20,
+          "shoulderAbd": 50,
+          "shoulderRot": -20,
+          "elbowFlex": 90,
+          "forearm": 80,
+          "wristExt": 15,
+          "scapula": {
+            "protraction": -0.8,
+            "elevation": -0.3,
+            "upRot": 10
+          },
+          "note": "Dumbbells just above the chest, forearms vertical; hips level on one planted foot.",
+          "refs": [
+            "budy-sprinter",
+            "contreras-2015-hip-thrust"
+          ]
+        },
+        {
+          "t": 0.8,
+          "phase": "Press",
+          "trunk": -90,
+          "lumbar": 0,
+          "hipFlex": 0,
+          "kneeFlex": 90,
+          "ankleDorsi": 0,
+          "hipFlexL": 90,
+          "kneeFlexL": 90,
+          "shoulderFlex": 40,
+          "shoulderAbd": 45,
+          "shoulderRot": -10,
+          "elbowFlex": 55,
+          "forearm": 80,
+          "wristExt": 12,
+          "scapula": {
+            "protraction": -0.7,
+            "elevation": -0.3,
+            "upRot": 12
+          },
+          "note": "Halfway up: press over the shoulders; the hips do not drop or twist.",
+          "refs": [
+            "budy-sprinter",
+            "contreras-2015-hip-thrust"
+          ]
+        },
+        {
+          "t": 1.0,
+          "trunk": -90,
+          "lumbar": 0,
+          "hipFlex": 0,
+          "kneeFlex": 90,
+          "ankleDorsi": 0,
+          "hipFlexL": 90,
+          "kneeFlexL": 90,
+          "shoulderFlex": 85,
+          "shoulderAbd": 20,
+          "shoulderRot": 0,
+          "elbowFlex": 8,
+          "forearm": 80,
+          "wristExt": 10,
+          "scapula": {
+            "protraction": -0.5,
+            "elevation": -0.3,
+            "upRot": 15
+          }
+        }
+      ],
+      "steps": [
+        {
+          "phase": "Top",
+          "text": "Sit in front of a bench placed across, roll back until your upper back rests on it, lift your hips level and drive your left knee up to 90°. Start with straight arms."
+        },
+        {
+          "phase": "Lower",
+          "text": "Lower the dumbbells under control toward your chest, elbows about 45-60° from your sides. Keep the hips up and level."
+        },
+        {
+          "phase": "Bottom",
+          "text": "Stop with the dumbbells just above your chest, forearms vertical. Do not let the hips drop or twist."
+        },
+        {
+          "phase": "Press",
+          "text": "Press the dumbbells up over your shoulders, the knee still up."
+        }
+      ]
+    },
+    {
+      "id": "side-lying",
+      "name": "Side-lying one-arm press",
+      "match": "side lying",
+      "change": "Lying on one side, hips and shoulders stacked, knees slightly bent; the top arm presses the dumbbell from the chest straight up above the shoulder.",
+      "keyframes": [
+        {
+          "t": 0.0,
+          "phase": "Top",
+          "trunk": 0,
+          "hipFlex": 20,
+          "kneeFlex": 30,
+          "shoulderFlex": 15,
+          "shoulderAbd": 85,
+          "shoulderRot": 0,
+          "elbowFlex": 5,
+          "forearm": 0,
+          "wristExt": 5,
+          "scapula": {
+            "protraction": -0.3,
+            "elevation": -0.2,
+            "upRot": 15
+          },
+          "note": "On the left side, hips stacked, knees slightly bent; the top arm straight, the dumbbell above the shoulder.",
+          "refs": [
+            "justgains-sidelying",
+            "kovo-sidelying"
+          ]
+        },
+        {
+          "t": 0.6,
+          "phase": "Bottom",
+          "trunk": 0,
+          "hipFlex": 20,
+          "kneeFlex": 30,
+          "shoulderFlex": 35,
+          "shoulderAbd": 20,
+          "shoulderRot": 0,
+          "elbowFlex": 100,
+          "forearm": 0,
+          "wristExt": 10,
+          "scapula": {
+            "protraction": -0.5,
+            "elevation": -0.2,
+            "upRot": 10
+          },
+          "note": "Dumbbell lowered to the front of the chest, elbow bent about 90°; the trunk does not roll.",
+          "refs": [
+            "justgains-sidelying",
+            "kovo-sidelying"
+          ]
+        },
+        {
+          "t": 1.0,
+          "trunk": 0,
+          "hipFlex": 20,
+          "kneeFlex": 30,
+          "shoulderFlex": 15,
+          "shoulderAbd": 85,
+          "shoulderRot": 0,
+          "elbowFlex": 5,
+          "forearm": 0,
+          "wristExt": 5,
+          "scapula": {
+            "protraction": -0.3,
+            "elevation": -0.2,
+            "upRot": 15
+          }
+        }
+      ],
+      "steps": [
+        {
+          "phase": "Top",
+          "text": "Lie on your side, hips and shoulders stacked, knees slightly bent, the dumbbell in your top hand straight above your shoulder."
+        },
+        {
+          "phase": "Bottom",
+          "text": "Lower the dumbbell to the front of your chest, elbow bent about 90°, then press it straight up again. Do not let the trunk roll."
         }
       ]
     },
@@ -1317,7 +1982,7 @@
             "elevation": -0.2,
             "upRot": 15
           },
-          "note": "Sitting tall against the pad, arms straight in front at mid-chest height, shoulder blades back.",
+          "note": "Sitting tall against the back rest, arms straight in front at mid-chest height, shoulder blades back.",
           "refs": [
             "haff2016",
             "noteboom2024"
@@ -1340,7 +2005,7 @@
             "elevation": -0.2,
             "upRot": 10
           },
-          "note": "Handles beside the mid-chest, elbows a little behind the body and about 45-60° from the sides.",
+          "note": "Hands beside the mid-chest, elbows a little behind the body and about 45-60° from the sides.",
           "refs": [
             "faigenbaum2009",
             "noteboom2024"
@@ -1367,11 +2032,11 @@
       "steps": [
         {
           "phase": "Out",
-          "text": "Sit tall with your back on the pad and press the handles out until your arms are straight."
+          "text": "Sit tall with your back against the back rest and press your hands out until your arms are straight."
         },
         {
           "phase": "In",
-          "text": "Let the handles come back under control until they are beside your chest, then press out again."
+          "text": "Let your hands come back under control until they are beside your chest, then press out again."
         }
       ]
     },
@@ -1452,11 +2117,11 @@
       "steps": [
         {
           "phase": "Out",
-          "text": "Stand in a split stance, brace, and press the handles forward until your arms are straight."
+          "text": "Stand in a split stance, brace, and press your hands forward until your arms are straight."
         },
         {
           "phase": "In",
-          "text": "Let the handles come back under control until they are beside your chest, then press again."
+          "text": "Let your hands come back under control until they are beside your chest, then press again."
         }
       ]
     },
@@ -1741,7 +2406,7 @@
         },
         {
           "phase": "Lower",
-          "text": "Keep your lower back flat on the pad and lower the bar under control to your lower chest, elbows about 45-60° from your sides."
+          "text": "Keep your lower back flat on the pad and lower the weight under control to your lower chest, elbows about 45-60° from your sides."
         },
         {
           "phase": "Bottom",
@@ -1792,7 +2457,7 @@
           "elevation": -0.3,
           "upRot": 15
         },
-        "note": "Arms straight, bar over the shoulders; shoulder blades back and down; head, upper back, butt and both feet down.",
+        "note": "Arms straight, the weight over the shoulders; shoulder blades back and down; head, upper back, butt and both feet down.",
         "refs": [
           "larsen2021",
           "haff2016",
@@ -1818,7 +2483,7 @@
           "elevation": -0.3,
           "upRot": 12
         },
-        "note": "Halfway down: the bar moves down and toward the lower chest; elbows about 45-60° from the sides.",
+        "note": "Halfway down: the weight moves down and toward the lower chest; elbows about 45-60° from the sides.",
         "refs": [
           "faigenbaum2009",
           "noteboom2024"
@@ -1843,7 +2508,7 @@
           "elevation": -0.3,
           "upRot": 10
         },
-        "note": "Bar touches the lower chest, at or just below the nipples; forearms vertical, elbows about 45-60° from the sides.",
+        "note": "Weight at the lower chest, at or just below the nipples (a bar touches it); forearms vertical, elbows 45-60° out.",
         "refs": [
           "cscca-bench",
           "faigenbaum2009",
@@ -1870,7 +2535,7 @@
           "elevation": -0.3,
           "upRot": 12
         },
-        "note": "Halfway up: the bar travels up and back toward the shoulders; butt and shoulder blades stay down.",
+        "note": "Halfway up: the weight travels up and back toward the shoulders; butt and shoulder blades stay down.",
         "refs": [
           "madsen1984",
           "larsen2021"
@@ -1968,7 +2633,7 @@
               "elevation": -0.3,
               "upRot": 15
             },
-            "note": "Arms straight, bar over the shoulders; shoulder blades back and down; head, upper back, butt and both feet down.",
+            "note": "Arms straight, the weight over the shoulders; shoulder blades back and down; head, upper back, butt and both feet down.",
             "refs": [
               "larsen2021",
               "haff2016",
@@ -1994,7 +2659,7 @@
               "elevation": -0.3,
               "upRot": 12
             },
-            "note": "Halfway down: the bar moves down and toward the lower chest; elbows tucked about 30-40° from the sides.",
+            "note": "Halfway down: the weight moves down and toward the lower chest; elbows tucked about 30-40° from the sides.",
             "refs": [
               "larsen2021"
             ]
@@ -2018,7 +2683,7 @@
               "elevation": -0.3,
               "upRot": 10
             },
-            "note": "Bar touches the lower chest; hands about shoulder width, elbows tucked about 30-40° from the sides.",
+            "note": "Weight at the lower chest (a bar touches it); hands about shoulder width, elbows tucked about 30-40° from the sides.",
             "refs": [
               "larsen2021",
               "noteboom2024"
@@ -2043,7 +2708,7 @@
               "elevation": -0.3,
               "upRot": 12
             },
-            "note": "Halfway up: the bar travels up and back toward the shoulders; butt and shoulder blades stay down.",
+            "note": "Halfway up: the weight travels up and back toward the shoulders; butt and shoulder blades stay down.",
             "refs": [
               "madsen1984",
               "larsen2021"
@@ -2093,7 +2758,7 @@
               "elevation": -0.3,
               "upRot": 15
             },
-            "note": "Arms straight, bar over the shoulders; shoulder blades back and down; head, upper back, butt and both feet down.",
+            "note": "Arms straight, the weight over the shoulders; shoulder blades back and down; head, upper back, butt and both feet down.",
             "refs": [
               "larsen2021",
               "haff2016",
@@ -2119,7 +2784,7 @@
               "elevation": -0.3,
               "upRot": 12
             },
-            "note": "Halfway down: the bar moves down and toward the lower chest; elbows about 45-60° from the sides.",
+            "note": "Halfway down: the weight moves down and toward the lower chest; elbows about 45-60° from the sides.",
             "refs": [
               "faigenbaum2009",
               "noteboom2024"
@@ -2144,7 +2809,7 @@
               "elevation": -0.3,
               "upRot": 10
             },
-            "note": "Bar still on the lower chest for 1-2 s, body tight, forearms vertical; then press.",
+            "note": "Weight held still at the lower chest for 1-2 s, body tight, forearms vertical; then press.",
             "refs": [
               "pallares2014",
               "cscca-bench"
@@ -2169,7 +2834,7 @@
               "elevation": -0.3,
               "upRot": 12
             },
-            "note": "Halfway up: the bar travels up and back toward the shoulders; butt and shoulder blades stay down.",
+            "note": "Halfway up: the weight travels up and back toward the shoulders; butt and shoulder blades stay down.",
             "refs": [
               "madsen1984",
               "larsen2021"
@@ -2333,6 +2998,56 @@
       "key": "nike-bridge",
       "cite": "Nike. How to do a glute bridge, with proper form.",
       "url": "https://www.nike.com/a/glute-bridges-exercise"
+    },
+    {
+      "key": "kovo-chairpress",
+      "cite": "Kovo Fitness. Seated chest press on a chair. Exercise library.",
+      "url": "https://www.kovofitness.com/exercises/seated-chest-press-on-a-chair"
+    },
+    {
+      "key": "loadmuscle-chairpress",
+      "cite": "LoadMuscle. Seated chest press on a chair.",
+      "url": "https://loadmuscle.com/exercises/seated-chest-press-on-a-chair"
+    },
+    {
+      "key": "fitnesskar-pushpull",
+      "cite": "Fitnesskar. Push and pull bodyweight chest exercise.",
+      "url": "https://fitnesskar.com/en/exercises/1845-push-and-pull-bodyweight-chest-exercise"
+    },
+    {
+      "key": "drmuscle-pushpull",
+      "cite": "Dr. Muscle. Cable push-pull: a functional exercise for strength and stability.",
+      "url": "https://dr-muscle.com/cable-push-pull-a-functional-exercise-for-strength-stability/"
+    },
+    {
+      "key": "ggr-landmine",
+      "cite": "Garage Gym Reviews. How to do the landmine press.",
+      "url": "https://www.garagegymreviews.com/landmine-press"
+    },
+    {
+      "key": "gymshark-landmine",
+      "cite": "Gymshark. How to landmine press.",
+      "url": "https://row.gymshark.com/blog/article/how-to-landmine-press"
+    },
+    {
+      "key": "budy-sprinter",
+      "cite": "Budy. Dumbbell sprinter thrust chest press.",
+      "url": "https://budy.fit/exercises/dumbbell-sprinter-thrust-chest-press"
+    },
+    {
+      "key": "contreras-2015-hip-thrust",
+      "cite": "Contreras B, et al. A comparison of gluteus maximus, biceps femoris, and vastus lateralis EMG activity in the back squat and barbell hip thrust exercises. J Appl Biomech. 2015;31(6):452-458.",
+      "url": "https://doi.org/10.1123/jab.2014-0301"
+    },
+    {
+      "key": "justgains-sidelying",
+      "cite": "JustGains. Dumbbell side-lying single-arm bench press.",
+      "url": "https://justgains.com/e/dumbbell-one-arm-side-lying-bench-press"
+    },
+    {
+      "key": "kovo-sidelying",
+      "cite": "Kovo Fitness. One-arm side-lying bench press.",
+      "url": "https://www.kovofitness.com/exercises/dumbell-one-arm-side-lying-bench-press"
     }
   ],
   "confidence": "high"

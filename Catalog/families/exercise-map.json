@@ -7032,11 +7032,11 @@
  "1041": {
   "family": "bench-press",
   "name": "lever lying chest press (plate loaded)",
-  "subtype": "seated",
   "equipment": "machine",
   "mods": {
    "position": "lying"
-  }
+  },
+  "subtype": "lever-lying"
  },
  "10410": {
   "family": "squat",
@@ -13850,7 +13850,8 @@
  },
  "1689": {
   "family": "bench-press",
-  "name": "push and pull bodyweight"
+  "name": "push and pull bodyweight",
+  "subtype": "push-pull"
  },
  "1692": {
   "family": "lunge-split-squat",
@@ -22827,7 +22828,7 @@
  "3758": {
   "family": "bench-press",
   "name": "lever standing chest press",
-  "subtype": "seated",
+  "subtype": "standing",
   "equipment": "machine",
   "mods": {
    "position": "standing"
@@ -26061,7 +26062,7 @@
  "4329": {
   "family": "bench-press",
   "name": "push with chair",
-  "subtype": "seated"
+  "subtype": "chair"
  },
  "4330": {
   "family": "lying-leg-raise",
@@ -30258,7 +30259,8 @@
  "5074": {
   "family": "bench-press",
   "name": "landmine press",
-  "equipment": "landmine"
+  "equipment": "landmine",
+  "subtype": "landmine"
  },
  "5075": {
   "family": "clean",
@@ -31051,7 +31053,8 @@
  "5284": {
   "family": "bench-press",
   "name": "dumbbell sprinter thrust chest press",
-  "equipment": "dumbbell"
+  "equipment": "dumbbell",
+  "subtype": "sprinter"
  },
  "5286": {
   "family": "mobility-flow",
@@ -32337,7 +32340,8 @@
   "mods": {
    "position": "lying",
    "side": "single"
-  }
+  },
+  "subtype": "side-lying"
  },
  "5817": {
   "family": "shoulder-rotation",
@@ -33193,7 +33197,8 @@
   "equipment": "weighted",
   "mods": {
    "position": "lying"
-  }
+  },
+  "subtype": "floor"
  },
  "6058": {
   "family": "chest-fly",
@@ -36727,7 +36732,7 @@
  "8618": {
   "family": "bench-press",
   "name": "seated chest press on a chair",
-  "subtype": "seated",
+  "subtype": "chair",
   "mods": {
    "position": "seated"
   }
@@ -36742,7 +36747,7 @@
  "8620": {
   "family": "bench-press",
   "name": "seated decline chest press on a chair",
-  "subtype": "decline",
+  "subtype": "chair-decline",
   "mods": {
    "position": "decline"
   }
@@ -36758,7 +36763,7 @@
  "8622": {
   "family": "bench-press",
   "name": "seated incline chest press on a chair",
-  "subtype": "incline",
+  "subtype": "chair-incline",
   "mods": {
    "position": "incline"
   }
