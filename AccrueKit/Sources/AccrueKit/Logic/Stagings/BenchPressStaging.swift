@@ -153,7 +153,7 @@ struct BenchPressStaging: BodyStaging {
         twist = has("twist", "rotational")
         neutral = squeeze || bells || has("hammer", "neutral", "palm-in", "palms in", "palm in")
         halfGrip = shoulder.x * (has("wide") ? 2.2 : has("close") || jm ? 1.1 : 1.75)
-        touch = jm ? 1.45 : has("guillotine") ? 1.38 : recline.kind == .incline ? 1.33 : recline.kind == .decline ? 1.21 : 1.22
+        touch = jm ? 1.48 : has("guillotine") ? 1.38 : recline.kind == .incline ? 1.33 : recline.kind == .decline ? 1.21 : 1.22
         var kinds: [PropKind]
         switch load {
         case .barbell: kinds = [.barbell]
@@ -296,7 +296,7 @@ struct BenchPressStaging: BodyStaging {
                 // The bottom: the bar just on the chest (or on the boards or pins above it, or
                 // over the throat with the forearms folded in a JM press), its plates clear of
                 // the floor.
-                var low = onChest(Self.barRadius + 0.006 + stop + (jm ? 0.13 : 0))
+                var low = onChest(Self.barRadius + 0.006 + stop + (jm ? 0.12 : 0))
                 low = V(0, low.y, max(low.z, Self.plate + 0.01))
                 if stop > 0, !pins { board = (onChest(stop / 2), outOfChest) }
                 var bar = mix(top, mix(top, low, depth), u)
