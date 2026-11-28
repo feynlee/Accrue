@@ -207,11 +207,15 @@ struct BodyPropsTests {
                     #expect(off(knuckle, from: handle).along < 0.03, "\(id) \(t) \(s)")
                     #expect(off(tip, from: handle).aside < 0.045, "\(id) \(t) \(s)")
                 }
-                // Closing the hand leaves the arm where the keyframes put it.
+                // Closing the hand leaves the arm where the keyframes put it on the body (a body
+                // that stands is moved over its feet as a whole).
                 let own = body.frame(guide, at: t)
                 for bone in ["humerus.r", "ulna.l", "hand.r", "hand.l"] { #expect(f.local[bone] == own.local[bone]) }
-                let wrist = try #require(f.heads["hand.r"]), ownWrist = try #require(PropPlan.raise(own, by: plan.lift).heads["hand.r"])
-                #expect(zip(wrist, ownWrist).allSatisfy { abs($0 - $1) < 1e-9 })
+                func fromHips(_ frame: BodyFrame) throws -> [Double] {
+                    let w = try #require(frame.heads["hand.r"]), p = try #require(frame.heads["pelvis"])
+                    return zip(w, p).map { $0 - $1 }
+                }
+                #expect(zip(try fromHips(f), try fromHips(own)).allSatisfy { abs($0 - $1) < 1e-9 })
             }
         }
     }

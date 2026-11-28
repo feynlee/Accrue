@@ -431,11 +431,15 @@ struct FreeWeightStagingTests {
             let first = frames[0].body
             var travelled = 0.0
             for f in frames {
-                // The idle arm hangs at the side and stays there, with nothing near its hand.
+                // The idle arm hangs at the side (or, sitting, rests its hand on the thigh) and
+                // stays there, with nothing near its hand.
                 let hung = try wrist(f.body, idle), was = try wrist(first, idle)
                 #expect((hung - was).length < 0.03, "\(id) idle arm moves at \(f.t)")
                 let hand = try at(f.body, "hand.\(idle)"), shoulder = try at(f.body, "humerus.\(idle)")
-                #expect(hand.z < shoulder.z - 0.45, "\(id) idle arm not hanging at \(f.t)")
+                let hip = try at(f.body, "femur.\(idle)"), knee = try at(f.body, "shin.\(idle)")
+                let along = max(0, min(1, (hand - hip).dot(knee - hip) / (knee - hip).dot(knee - hip)))
+                let onThigh = (hand - (hip + (knee - hip) * along)).length < 0.15 && abs(knee.z - hip.z) < 0.2
+                #expect(hand.z < shoulder.z - 0.45 || onThigh, "\(id) idle arm not hanging or resting at \(f.t)")
                 #expect(!f.props.isEmpty, "\(id) no weight at \(f.t)")
                 let working = try at(f.body, "hand.\(side)")
                 for piece in f.props {

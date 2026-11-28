@@ -37,6 +37,11 @@ struct PostureStaging: BodyStaging {
     static let proneHip = 0.68, proneTop = 0.92
     /// How far the heels are off the floor for someone lying face down on an incline.
     static let proneHeel = 55.0
+    /// How far below the shoulder joints, along the trunk, an incline pad's top edge is; and
+    /// where its posts meet it, along the trunk from the hips (back of the hips is negative), well
+    /// behind where the hanging arms and the bar go.
+    static let proneUnderArm = 0.05
+    static let pronePosts = (front: 0.04, back: -0.1)
     /// How high the middle of a knee is above the floor it kneels on, and the ankle of a foot
     /// that lies behind it on its instep; and how far that foot is turned over (degrees).
     static let kneePad = 0.055, instep = 0.05, footOver = 172.0
@@ -147,7 +152,9 @@ struct PostureStaging: BodyStaging {
             let t = lean * .pi / 180
             // Up the trunk toward the head, and out of the chest toward the pad.
             let along = V(0, -sin(t), cos(t)), front = V(0, -cos(t), -sin(t))
-            let chest = (rShoulder.z - rHip.z) - 0.13
+            // An incline pad's top edge comes up under the top of the chest, just below the
+            // armpits, so the arms hang free past it; a flat bench stops lower, under the chest.
+            let chest = (rShoulder.z - rHip.z) - (flat ? 0.13 : Self.proneUnderArm)
             let from = flat ? -(thigh + shin * 0.55) : 0.0
             func under(_ s: Double, _ depth: Double) -> V { joint + along * s + front * (MachineFit.front + depth) }
             let thick = Self.padThick
@@ -156,7 +163,7 @@ struct PostureStaging: BodyStaging {
             blocks.append(BulkRod(a: under(from + 0.05, 0.05), b: under(chest - 0.05, 0.05), ra: 0.075, rb: 0.075))
             // Posts under the belly and the hips (or the shins), clear of where the arms hang.
             let posts = flat ? [under(chest - 0.3, thick + 0.04), under(from + 0.15, thick + 0.04)]
-                : [under(0.16, thick + 0.04), under(0.02, thick + 0.04)]
+                : [under(Self.pronePosts.front, thick + 0.04), under(Self.pronePosts.back, thick + 0.04)]
             for post in posts {
                 pieces.append(Plan.box(V(0, post.y, post.z / 2), (0.06, 0.06, post.z), .metal))
                 blocks.append(BulkRod(a: V(0, post.y, 0), b: post, ra: 0.04, rb: 0.04))
@@ -242,6 +249,10 @@ struct PostureStaging: BodyStaging {
     /// The posed body on its support with the legs planted, and where its pelvis is.
     func settle(_ pose: JointPose) -> (g: [String: M], h: [String: V], root: V) {
         var pose = pose
+        // One arm at a time: the other arm hangs, and is then put where it rests.
+        if let side = plan.hands?.stance.oneArm {
+            pose = PlainStance.freed(pose, working: side, tilt: PlainStance.tilt(body.rotations(pose)), sway: false)
+        }
         var g: [String: M], h: [String: V]
         func seated(_ pose: JointPose) -> ([String: M], [String: V]) {
             let g = body.rotations(pose)
@@ -318,6 +329,7 @@ struct PostureStaging: BodyStaging {
     func fit(_ g: inout [String: M], _ h: inout [String: V], root: V) -> Held {
         var held = Held()
         guard let hands = plan.hands else { return held }
+        let free = hands.stance.oneArm.map { $0 == "r" ? "l" : "r" }
         if hands.bar != nil, !clears {
             // Forearms that rest on the thighs keep the hands where the keyframes have them, just
             // past the knees, and the bar lies in them: fitting the arms to a bar kept clear of
@@ -348,6 +360,7 @@ struct PostureStaging: BodyStaging {
                 goal = reached
             }
             var mid = hands.settle(goal, axis: line.axis, front: line.front, rods: body.bulk(g, h, behind: bar.behind), h, bar, floor: 0)
+            mid = reaching(mid, line: line, bar: bar, hands: hands, g, h)
             for (s, m) in Handhold.sides {
                 guard let grip = hands.grips[s], let shoulder = h["humerus.\(s)"] else { continue }
                 let point = hands.target(s, m, mid: mid, axis: line.axis, bar)
@@ -369,13 +382,19 @@ struct PostureStaging: BodyStaging {
             mid = mid + miss
             held.bar = (mid, line.axis)
         } else if hands.each {
-            for (s, _) in Handhold.sides {
+            for (s, _) in Handhold.sides where s != free {
                 guard let grip = hands.grips[s], let hand = g["hand.\(s)"] else { continue }
                 for (bone, turn) in grip.turns { g[bone] = hand * turn }
             }
             h = body.place(g, root: root)
         }
+        if let side = hands.stance.oneArm {
+            hands.stance.rest(side, body, &g, &h, place: rests)
+            h = body.place(g, root: root)
+        }
         for (s, _) in Handhold.sides {
+            // The free hand of a one-arm exercise holds nothing.
+            if s == free { continue }
             if let grip = hands.grips[s], let c = hands.centre(s, g, h), let hand = g["hand.\(s)"] {
                 held.grips[s] = PropPlan.Grip(point: c, across: hand * grip.across, palm: hand * grip.palm, fingers: hand * grip.along)
             } else if let open = PropPlan.grip(g, h, s) {
@@ -383,6 +402,52 @@ struct PostureStaging: BodyStaging {
             }
         }
         return held
+    }
+
+    /// `mid` moved on, away from the shoulders, until the arms reach as far as the keyframes
+    /// have them: a bar gripped nearer the middle than the keyframes' hands would otherwise
+    /// bend the elbows of an arm that hangs straight. It stops short of the floor, the body and
+    /// the support.
+    func reaching(_ mid: V, line: (mid: V, axis: V, front: V), bar: Handhold.Bar, hands: Handhold, _ g: [String: M], _ h: [String: V]) -> V {
+        var want = 0.0, shoulders = V(0, 0, 0)
+        for (s, _) in Handhold.sides {
+            guard let shoulder = h["humerus.\(s)"], let elbow = h["ulna.\(s)"], let wrist = h["hand.\(s)"],
+                  let grip = hands.grips[s] else { return mid }
+            // The elbow's bend in the keyframes, and how far that arm reaches holding a bar.
+            let upper = (elbow - shoulder).unit, lower = (wrist - elbow).unit
+            let bend = acos(min(1, max(-1, upper.dot(lower)))) * 180 / .pi
+            want += body.reach(s, grip, bend: max(5, bend)) / 2
+            shoulders = shoulders + shoulder * 0.5
+        }
+        func span(_ c: V) -> Double {
+            Handhold.sides.reduce(0.0) { sum, side in
+                sum + (hands.target(side.0, side.1, mid: c, axis: line.axis, bar) - (h["humerus.\(side.0)"] ?? shoulders)).length / 2
+            }
+        }
+        let away = mid - shoulders
+        guard away.length > 0.1, span(mid) < want - 0.005 else { return mid }
+        let rods = blocks + body.bulk(g, h, behind: bar.behind)
+        func fits(_ c: V) -> Bool {
+            (bar.lowest <= 0 || c.z >= bar.lowest)
+                && Body3D.wayOut(c, axis: line.axis, half: bar.length, radius: bar.radius + 0.006, of: rods, front: line.front) == nil
+        }
+        var best = mid
+        for i in 1...30 {
+            let c = mid + away.unit * (0.005 * Double(i))
+            guard span(c) <= want, fits(c) else { break }
+            best = c
+        }
+        return best
+    }
+
+    /// Where the free hand of a one-arm exercise rests on this support: on the thigh of someone
+    /// sitting, on the belly of someone lying back, and hanging otherwise.
+    var rests: PlainStance.Free {
+        switch support {
+        case .seat, .ball: return .lap
+        case .supine: return .belly
+        case .prone, .kneel: return .hang
+        }
     }
 
     /// The body for one pose, and what its hands hold.
