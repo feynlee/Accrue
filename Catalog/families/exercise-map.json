@@ -37636,8 +37636,9 @@
   }
  },
  "9515": {
-  "family": "deadlift",
+  "family": "back-extension",
   "name": "dumbbell sitting good morning",
+  "subtype": "good-morning",
   "equipment": "dumbbell",
   "mods": {
    "position": "seated"
