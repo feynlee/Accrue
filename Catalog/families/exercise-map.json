@@ -5754,7 +5754,7 @@
  "0923": {
   "family": "bench-press",
   "name": "band standing incline chest press",
-  "subtype": "incline",
+  "subtype": "standing",
   "equipment": "band",
   "mods": {
    "position": "incline"
@@ -7334,9 +7334,8 @@
   }
  },
  "10553": {
-  "family": "bench-press",
+  "family": "punch",
   "name": "resistance band overhead hit",
-  "subtype": "standing",
   "equipment": "band"
  },
  "10554": {
@@ -7506,9 +7505,9 @@
   }
  },
  "10594": {
-  "family": "bench-press",
+  "family": "punch",
   "name": "resistance band lateral hit",
-  "subtype": "standing",
+  "subtype": "hook",
   "equipment": "band"
  },
  "10595": {
@@ -7830,7 +7829,7 @@
  "1073": {
   "family": "bench-press",
   "name": "suspender chest press",
-  "subtype": "standing",
+  "subtype": "suspension",
   "equipment": "suspension"
  },
  "10730": {
@@ -9108,7 +9107,7 @@
  "1111": {
   "family": "bench-press",
   "name": "suspender close grip chest press",
-  "subtype": "standing",
+  "subtype": "suspension",
   "equipment": "suspension",
   "mods": {
    "grip": "close"
@@ -9180,7 +9179,7 @@
  "1124": {
   "family": "bench-press",
   "name": "suspender one arm chest press",
-  "subtype": "standing",
+  "subtype": "suspension",
   "equipment": "suspension",
   "mods": {
    "side": "single"
@@ -9276,7 +9275,7 @@
  "1126": {
   "family": "bench-press",
   "name": "suspender one leg chest press",
-  "subtype": "standing",
+  "subtype": "suspension",
   "equipment": "suspension",
   "mods": {
    "side": "single"
@@ -18904,9 +18903,9 @@
   "equipment": "kettlebell"
  },
  "2943": {
-  "family": "bench-press",
+  "family": "hip-abduction",
   "name": "resistance band spider crawls",
-  "subtype": "standing",
+  "subtype": "band-walk",
   "equipment": "band"
  },
  "2944": {
@@ -25742,7 +25741,7 @@
   }
  },
  "4237": {
-  "family": "bench-press",
+  "family": "overhead-press",
   "name": "dumbbell seated close grip press",
   "subtype": "seated",
   "equipment": "dumbbell",
@@ -26060,9 +26059,9 @@
   }
  },
  "4329": {
-  "family": "bench-press",
+  "family": "push-up",
   "name": "push with chair",
-  "subtype": "chair"
+  "subtype": "incline"
  },
  "4330": {
   "family": "lying-leg-raise",
@@ -27959,7 +27958,7 @@
  "4684": {
   "family": "bench-press",
   "name": "band kneeling incline press",
-  "subtype": "incline",
+  "subtype": "standing",
   "equipment": "band",
   "mods": {
    "position": "incline"
@@ -32248,7 +32247,7 @@
  "5738": {
   "family": "bench-press",
   "name": "suspension chest press",
-  "subtype": "standing",
+  "subtype": "suspension",
   "equipment": "suspension"
  },
  "5741": {

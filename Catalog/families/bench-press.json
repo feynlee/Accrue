@@ -49,7 +49,7 @@
     },
     {
       "phase": "Press",
-      "text": "Drive your feet into the floor and press the weight up and slightly back over your shoulders."
+      "text": "Press the weight up and slightly back over your shoulders, keeping the base set."
     }
   ],
   "cues": [
@@ -130,13 +130,13 @@
     {
       "id": "lost-retraction",
       "name": "Shoulders roll forward",
-      "looks": "Shoulder blades come off the bench and the shoulders rise toward the ears.",
+      "looks": "Shoulder blades come off the bench and the shoulders rise toward the ears and forward.",
       "fix": "Reset: pull the blades back and down before each rep.",
       "why": "Losing retraction raises shear on the shoulder joint and rotator cuff demand.",
       "pose": {
         "scapula": {
-          "protraction": 0.8,
-          "elevation": 0.5
+          "protraction": 1.0,
+          "elevation": 1.0
         }
       },
       "detect": {
@@ -170,12 +170,10 @@
     {
       "id": "bounce",
       "name": "Bouncing off the chest",
-      "looks": "The weight drops fast and bounces at the bottom.",
+      "looks": "The weight drops fast and bounces off the chest (a timing fault: the held picture looks the same).",
       "fix": "Lower under control and touch lightly.",
       "why": "The fast drop at the bottom is the phase linked to pec tears and AC joint pain.",
-      "pose": {
-        "elbowFlex": 10
-      },
+      "pose": null,
       "detect": {
         "metric": "bottomPause",
         "bad": "< 0.1 s"
@@ -458,6 +456,60 @@
             "upRot": 12
           }
         }
+      ],
+      "cues": [
+        {
+          "joint": "shoulder blades",
+          "cue": "Squeeze them back and down, keep them there.",
+          "why": "A retracted scapula lowers shear across the shoulder joint and rotator cuff effort.",
+          "refs": [
+            "noteboom2024",
+            "haff2016"
+          ]
+        },
+        {
+          "joint": "grip",
+          "cue": "Hands about 1.5 shoulder widths apart, not ultra wide.",
+          "why": "Grips wider than about 1.5 shoulder widths raise load on the AC joint; wide grip is linked to shoulder pain.",
+          "refs": [
+            "noteboom2024",
+            "kolber2010"
+          ]
+        },
+        {
+          "joint": "elbows",
+          "cue": "Elbows about 45-60° from your sides, under the weight.",
+          "why": "Less abduction keeps the shoulder out of the end range where pain and injury are reported.",
+          "refs": [
+            "noteboom2024",
+            "fees1998",
+            "faigenbaum2009"
+          ]
+        },
+        {
+          "joint": "bar path",
+          "cue": "Touch the lower chest, press up and back over your shoulders.",
+          "why": "This keeps forearms vertical at the bottom and the bar balanced over the shoulder at the top.",
+          "refs": [
+            "larsen2021",
+            "madsen1984",
+            "cscca-bench"
+          ]
+        },
+        {
+          "joint": "body",
+          "cue": "Head, upper back and butt on the pad; shins hooked under the rollers.",
+          "why": "A stable base lets you press more and keeps the lower back from over-arching.",
+          "refs": [
+            "haff2016"
+          ]
+        }
+      ],
+      "setup": [
+        "Lie on the decline with your eyes under the bar (or the weights over your shoulders), shins hooked under the rollers.",
+        "Hands a little wider than your shoulders, the handle low in the palm over the wrist.",
+        "Pull your shoulder blades back and down into the bench, small arch in your lower back.",
+        "Head, upper back and butt stay on the bench the whole set."
       ]
     },
     {
@@ -625,8 +677,8 @@
           "why": "Losing retraction raises shear on the shoulder joint and rotator cuff demand.",
           "pose": {
             "scapula": {
-              "protraction": 0.8,
-              "elevation": 0.5
+              "protraction": 1.0,
+              "elevation": 1.0
             }
           },
           "detect": {
@@ -659,9 +711,7 @@
           "looks": "The weight drops fast and bounces at the bottom.",
           "fix": "Lower under control and touch lightly.",
           "why": "The fast drop at the bottom is the phase linked to pec tears and AC joint pain.",
-          "pose": {
-            "elbowFlex": 10
-          },
+          "pose": null,
           "detect": {
             "metric": "bottomPause",
             "bad": "< 0.1 s"
@@ -843,8 +893,8 @@
           "why": "Losing retraction raises shear on the shoulder joint and rotator cuff demand.",
           "pose": {
             "scapula": {
-              "protraction": 0.8,
-              "elevation": 0.5
+              "protraction": 1.0,
+              "elevation": 1.0
             }
           },
           "detect": {
@@ -877,9 +927,7 @@
           "looks": "The weight drops fast and bounces at the bottom.",
           "fix": "Lower under control and touch lightly.",
           "why": "The fast drop at the bottom is the phase linked to pec tears and AC joint pain.",
-          "pose": {
-            "elbowFlex": 10
-          },
+          "pose": null,
           "detect": {
             "metric": "bottomPause",
             "bad": "< 0.1 s"
@@ -1074,9 +1122,7 @@
           "looks": "The weight drops fast and the upper arms bounce off the floor.",
           "fix": "Lower under control and let the upper arms touch the floor lightly.",
           "why": "The fast drop at the bottom is the phase linked to pec tears and AC joint pain.",
-          "pose": {
-            "elbowFlex": 10
-          },
+          "pose": null,
           "detect": {
             "metric": "bottomPause",
             "bad": "< 0.1 s"
@@ -1209,6 +1255,24 @@
             "elevation": -0.2,
             "upRot": 15
           }
+        }
+      ],
+      "steps": [
+        {
+          "phase": "Top",
+          "text": "Lie on the floor, knees bent, feet flat; start with straight arms, the weight over your shoulders."
+        },
+        {
+          "phase": "Lower",
+          "text": "Lower the weight under control, elbows about 45° from your sides."
+        },
+        {
+          "phase": "Bottom",
+          "text": "Stop when the upper arms rest on the floor, the weight above the chest; pause there."
+        },
+        {
+          "phase": "Press",
+          "text": "Press from the dead stop up and slightly back over your shoulders."
         }
       ]
     },
@@ -2359,8 +2423,8 @@
           "why": "Losing retraction raises shear on the shoulder joint and rotator cuff demand.",
           "pose": {
             "scapula": {
-              "protraction": 0.8,
-              "elevation": 0.5
+              "protraction": 1.0,
+              "elevation": 1.0
             }
           },
           "detect": {
@@ -2424,10 +2488,10 @@
           "trunk": 0,
           "hipFlex": 20,
           "kneeFlex": 30,
-          "shoulderFlex": 35,
-          "shoulderAbd": 20,
+          "shoulderFlex": 10,
+          "shoulderAbd": 35,
           "shoulderRot": 0,
-          "elbowFlex": 100,
+          "elbowFlex": 90,
           "forearm": 0,
           "wristExt": 10,
           "scapula": {
@@ -2602,14 +2666,13 @@
         },
         {
           "id": "shrug",
-          "name": "Shoulders roll forward",
-          "looks": "At arms' length the shoulders roll forward off the back rest and rise toward the ears.",
+          "name": "Shoulders shrug up",
+          "looks": "At arms' length the shoulders rise toward the ears.",
           "fix": "Keep the shoulder blades back and down as the arms straighten.",
           "why": "Shrugging moves the work to the upper trapezius and pinches the front of the shoulder.",
           "pose": {
             "scapula": {
-              "protraction": 0.8,
-              "elevation": 0.5
+              "elevation": 0.8
             }
           },
           "refs": [
@@ -2773,7 +2836,7 @@
     {
       "id": "twisting",
       "name": "Twisting one-arm cable press",
-      "match": "twisting",
+      "match": "cable twisting",
       "change": "One arm, split stance; the trunk turns toward the other side as the hand presses forward, and turns back as it returns.",
       "keyframes": [
         {
@@ -2909,10 +2972,149 @@
       ]
     },
     {
+      "id": "suspension",
+      "name": "Suspension strap chest press",
+      "match": "suspender|suspension",
+      "change": "Facing away from a high anchor, feet together behind, body straight and leaning forward about 30-45°; the straps hold the hands as the body lowers and presses back up, like an incline push-up.",
+      "keyframes": [
+        {
+          "t": 0.0,
+          "phase": "Out",
+          "trunk": 30,
+          "hipFlex": 0,
+          "kneeFlex": 0,
+          "shoulderFlex": 95,
+          "shoulderAbd": 15,
+          "shoulderRot": 0,
+          "elbowFlex": 5,
+          "forearm": 70,
+          "wristExt": 5,
+          "scapula": {
+            "protraction": 0.2,
+            "elevation": -0.2,
+            "upRot": 15
+          },
+          "note": "Body straight from heels to head, leaning forward about 30°; arms straight in front of the chest, straps taut.",
+          "refs": [
+            "trx-chestpress",
+            "ace-trxchest"
+          ],
+          "ankleDorsi": -25
+        },
+        {
+          "t": 0.6,
+          "phase": "In",
+          "trunk": 40,
+          "hipFlex": 0,
+          "kneeFlex": 0,
+          "shoulderFlex": -5,
+          "shoulderAbd": 50,
+          "shoulderRot": -20,
+          "elbowFlex": 95,
+          "forearm": 70,
+          "wristExt": 10,
+          "scapula": {
+            "protraction": -0.7,
+            "elevation": -0.2,
+            "upRot": 10
+          },
+          "note": "Body leaning about 40°, still straight; hands beside the chest, elbows about 45° from the sides.",
+          "refs": [
+            "trx-chestpress",
+            "ace-trxchest"
+          ],
+          "ankleDorsi": -30
+        },
+        {
+          "t": 1.0,
+          "trunk": 30,
+          "hipFlex": 0,
+          "kneeFlex": 0,
+          "shoulderFlex": 95,
+          "shoulderAbd": 15,
+          "shoulderRot": 0,
+          "elbowFlex": 5,
+          "forearm": 70,
+          "wristExt": 5,
+          "scapula": {
+            "protraction": 0.2,
+            "elevation": -0.2,
+            "upRot": 15
+          },
+          "ankleDorsi": -25,
+          "note": "Body straight from heels to head, leaning forward about 30°; arms straight in front of the chest, straps taut.",
+          "refs": [
+            "trx-chestpress",
+            "ace-trxchest"
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "phase": "Out",
+          "text": "Face away from the anchor, straps beside you, hands in front of the chest; walk the feet back and lean forward, body straight, arms straight."
+        },
+        {
+          "phase": "In",
+          "text": "Bend the elbows and lower the chest between the hands, body straight, then press back up."
+        }
+      ],
+      "mistakes": [
+        {
+          "id": "flare",
+          "name": "Elbows flare out",
+          "looks": "Elbows go straight out to the sides, level with the shoulders, with the hands at the chest.",
+          "fix": "Keep the elbows about 45-60° from the sides, a little below the hands.",
+          "why": "Wide elbows load the front of the shoulder and the AC joint.",
+          "pose": {
+            "shoulderAbd": 30
+          },
+          "refs": [
+            "haff2016",
+            "noteboom2024"
+          ],
+          "phase": "In"
+        },
+        {
+          "id": "shrug",
+          "name": "Shoulders roll forward",
+          "looks": "At arms' length the shoulders roll forward and rise toward the ears.",
+          "fix": "Keep the shoulder blades back and down as the arms straighten.",
+          "why": "Shrugging moves the work to the upper trapezius and pinches the front of the shoulder.",
+          "pose": {
+            "scapula": {
+              "protraction": 0.8,
+              "elevation": 0.5
+            }
+          },
+          "refs": [
+            "haff2016",
+            "noteboom2024"
+          ],
+          "phase": "Out"
+        },
+        {
+          "id": "back-arch",
+          "name": "Lower back arches",
+          "looks": "The lower back arches and the ribs flare as the hands go out.",
+          "fix": "Brace the trunk, ribs down, glutes tight.",
+          "why": "It moves the load to the lower back and takes the chest out of the press.",
+          "pose": {
+            "lumbar": -15
+          },
+          "refs": [
+            "haff2016",
+            "noteboom2024"
+          ],
+          "phase": "Out"
+        }
+      ]
+    },
+    {
       "id": "standing",
       "name": "Standing cable or band press",
-      "match": "standing|suspender|suspension|spider|\\bhit\\b|band (low|cross|one arm)|cable (low|twisting)",
-      "change": "Standing in a split stance, trunk leaning about 10-20° into the press, same arm path as the seated press; suspension presses tilt the whole body like an incline push-up.",
+      "match": "standing|spider|\\bhit\\b|band (low|cross|one arm)|cable (low|twisting)",
+      "change": "Standing in a split stance, trunk leaning about 10-20° into the press, same arm path as the seated press.",
       "keyframes": [
         {
           "t": 0.0,
@@ -3040,6 +3242,209 @@
             "noteboom2024"
           ],
           "phase": "Out"
+        }
+      ]
+    },
+    {
+      "id": "guillotine",
+      "name": "Guillotine press",
+      "match": "guillotine",
+      "change": "Grip wider than usual, elbows flared out to the sides; the bar comes down to the collarbones and neck, not the lower chest. Light weight, with a spotter.",
+      "keyframes": [
+        {
+          "t": 0.0,
+          "phase": "Top",
+          "trunk": -90,
+          "lumbar": -15,
+          "hipFlex": 30,
+          "kneeFlex": 95,
+          "ankleDorsi": 10,
+          "shoulderFlex": 85,
+          "shoulderAbd": 20,
+          "shoulderRot": 0,
+          "elbowFlex": 8,
+          "forearm": 80,
+          "wristExt": 10,
+          "scapula": {
+            "protraction": -0.5,
+            "elevation": -0.3,
+            "upRot": 15
+          },
+          "note": "Wide grip, arms straight, the bar over the shoulders and neck.",
+          "refs": [
+            "mands-guillotine",
+            "barbend-guillotine"
+          ]
+        },
+        {
+          "t": 0.3,
+          "phase": "Lower",
+          "trunk": -90,
+          "lumbar": -15,
+          "hipFlex": 30,
+          "kneeFlex": 95,
+          "ankleDorsi": 10,
+          "shoulderFlex": 40,
+          "shoulderAbd": 75,
+          "shoulderRot": -10,
+          "elbowFlex": 55,
+          "forearm": 80,
+          "wristExt": 12,
+          "scapula": {
+            "protraction": -0.7,
+            "elevation": -0.3,
+            "upRot": 12
+          },
+          "note": "Halfway down: elbows flare out to the sides; the bar comes down toward the neck.",
+          "refs": [
+            "mands-guillotine",
+            "barbend-guillotine"
+          ]
+        },
+        {
+          "t": 0.6,
+          "phase": "Bottom",
+          "trunk": -90,
+          "lumbar": -15,
+          "hipFlex": 30,
+          "kneeFlex": 95,
+          "ankleDorsi": 10,
+          "shoulderFlex": -20,
+          "shoulderAbd": 85,
+          "shoulderRot": -20,
+          "elbowFlex": 90,
+          "forearm": 80,
+          "wristExt": 15,
+          "scapula": {
+            "protraction": -0.8,
+            "elevation": -0.3,
+            "upRot": 10
+          },
+          "note": "Bar just above the collarbones and neck, elbows flared out to the sides, upper arms about level with the bench.",
+          "refs": [
+            "mands-guillotine",
+            "barbend-guillotine"
+          ]
+        },
+        {
+          "t": 0.8,
+          "phase": "Press",
+          "trunk": -90,
+          "lumbar": -15,
+          "hipFlex": 30,
+          "kneeFlex": 95,
+          "ankleDorsi": 10,
+          "shoulderFlex": 40,
+          "shoulderAbd": 75,
+          "shoulderRot": -10,
+          "elbowFlex": 55,
+          "forearm": 80,
+          "wristExt": 12,
+          "scapula": {
+            "protraction": -0.7,
+            "elevation": -0.3,
+            "upRot": 12
+          },
+          "note": "Halfway up: press straight up over the neck and shoulders, elbows still out.",
+          "refs": [
+            "mands-guillotine",
+            "barbend-guillotine"
+          ]
+        },
+        {
+          "t": 1.0,
+          "trunk": -90,
+          "lumbar": -15,
+          "hipFlex": 30,
+          "kneeFlex": 95,
+          "ankleDorsi": 10,
+          "shoulderFlex": 85,
+          "shoulderAbd": 20,
+          "shoulderRot": 0,
+          "elbowFlex": 8,
+          "forearm": 80,
+          "wristExt": 10,
+          "scapula": {
+            "protraction": -0.5,
+            "elevation": -0.3,
+            "upRot": 15
+          }
+        }
+      ],
+      "steps": [
+        {
+          "phase": "Top",
+          "text": "Take a wide grip and start with straight arms, the bar over your shoulders."
+        },
+        {
+          "phase": "Lower",
+          "text": "Let the elbows flare out to the sides and lower the bar under control toward your neck."
+        },
+        {
+          "phase": "Bottom",
+          "text": "Stop just above the neck, elbows about 80-90° out. Do not touch the neck."
+        },
+        {
+          "phase": "Press",
+          "text": "Press straight up, elbows out, back over the shoulders."
+        }
+      ],
+      "mistakes": [
+        {
+          "id": "lost-retraction",
+          "name": "Shoulders roll forward",
+          "looks": "Shoulder blades come off the bench and the shoulders rise toward the ears and forward.",
+          "fix": "Reset: pull the blades back and down before each rep.",
+          "why": "Losing retraction raises shear on the shoulder joint and rotator cuff demand.",
+          "pose": {
+            "scapula": {
+              "protraction": 1.0,
+              "elevation": 1.0
+            }
+          },
+          "detect": {
+            "metric": "scapRetraction",
+            "bad": "> -0.2"
+          },
+          "refs": [
+            "noteboom2024"
+          ],
+          "phase": "Bottom"
+        },
+        {
+          "id": "butt-lift",
+          "name": "Butt lifts off the bench",
+          "looks": "The butt lifts off the bench (or the floor) and the lower back arches as you press.",
+          "fix": "Drive the feet down and back and keep the butt down; use a lighter weight.",
+          "why": "It turns the lift into a decline and stresses the lower back.",
+          "pose": {
+            "hipFlex": -25,
+            "lumbar": -15
+          },
+          "detect": {
+            "metric": "hipContact",
+            "bad": "off bench"
+          },
+          "refs": [
+            "haff2016"
+          ],
+          "phase": "Press"
+        },
+        {
+          "id": "bounce",
+          "name": "Bouncing off the chest",
+          "looks": "The weight drops fast and bounces off the chest (a timing fault: the held picture looks the same).",
+          "fix": "Lower under control and touch lightly.",
+          "why": "The fast drop at the bottom is the phase linked to pec tears and AC joint pain.",
+          "pose": null,
+          "detect": {
+            "metric": "bottomPause",
+            "bad": "< 0.1 s"
+          },
+          "refs": [
+            "kolber2010"
+          ],
+          "phase": "Bottom"
         }
       ]
     },
@@ -3191,7 +3596,61 @@
       "id": "close",
       "name": "Close-grip and Larsen press",
       "match": "close|larsen",
-      "change": "Hands about shoulder width, elbows 20-35° from your sides; the Larsen press keeps the feet off the floor, legs straight out."
+      "change": "Hands about shoulder width, elbows 20-35° from your sides; the Larsen press keeps the feet off the floor, legs straight out.",
+      "cues": [
+        {
+          "joint": "shoulder blades",
+          "cue": "Squeeze them back and down, keep them there.",
+          "why": "A retracted scapula lowers shear across the shoulder joint and rotator cuff effort.",
+          "refs": [
+            "noteboom2024",
+            "haff2016"
+          ]
+        },
+        {
+          "joint": "grip",
+          "cue": "Hands about 1.5 shoulder widths apart, not ultra wide.",
+          "why": "Grips wider than about 1.5 shoulder widths raise load on the AC joint; wide grip is linked to shoulder pain.",
+          "refs": [
+            "noteboom2024",
+            "kolber2010"
+          ]
+        },
+        {
+          "joint": "elbows",
+          "cue": "Elbows about 45-60° from your sides, under the weight.",
+          "why": "Less abduction keeps the shoulder out of the end range where pain and injury are reported.",
+          "refs": [
+            "noteboom2024",
+            "fees1998",
+            "faigenbaum2009"
+          ]
+        },
+        {
+          "joint": "bar path",
+          "cue": "Touch the lower chest, press up and back over your shoulders.",
+          "why": "This keeps forearms vertical at the bottom and the bar balanced over the shoulder at the top.",
+          "refs": [
+            "larsen2021",
+            "madsen1984",
+            "cscca-bench"
+          ]
+        },
+        {
+          "joint": "body",
+          "cue": "Head, upper back and butt down; feet planted, or in a Larsen press legs straight out and off the floor.",
+          "why": "A stable base lets you press more and keeps the lower back from over-arching.",
+          "refs": [
+            "haff2016"
+          ]
+        }
+      ],
+      "setup": [
+        "Lie with your eyes under the bar, feet planted (a Larsen press: legs straight out, feet off the floor).",
+        "Hands a little wider than your shoulders, the handle low in the palm over the wrist.",
+        "Pull your shoulder blades back and down into the bench, small arch in your lower back.",
+        "Head, upper back and butt stay on the bench the whole set."
+      ]
     },
     {
       "id": "legs-up",
@@ -3363,8 +3822,8 @@
           "why": "Losing retraction raises shear on the shoulder joint and rotator cuff demand.",
           "pose": {
             "scapula": {
-              "protraction": 0.8,
-              "elevation": 0.5
+              "protraction": 1.0,
+              "elevation": 1.0
             }
           },
           "detect": {
@@ -3377,29 +3836,12 @@
           "phase": "Bottom"
         },
         {
-          "id": "back-arch",
-          "name": "Lower back arches",
-          "looks": "The lower back lifts off the bench as you press, the legs drifting from 90°.",
-          "fix": "Keep the hips and knees at 90° and the lower back flat on the bench.",
-          "why": "Legs up is meant to take the arch and the leg drive away; arching brings them back.",
-          "pose": {
-            "lumbar": -15
-          },
-          "refs": [
-            "muyor2019",
-            "ptech-legsup"
-          ],
-          "phase": "Press"
-        },
-        {
           "id": "bounce",
           "name": "Bouncing off the chest",
           "looks": "The weight drops fast and bounces at the bottom.",
           "fix": "Lower under control and touch lightly.",
           "why": "The fast drop at the bottom is the phase linked to pec tears and AC joint pain.",
-          "pose": {
-            "elbowFlex": 10
-          },
+          "pose": null,
           "detect": {
             "metric": "bottomPause",
             "bad": "< 0.1 s"
@@ -3409,6 +3851,60 @@
           ],
           "phase": "Bottom"
         }
+      ],
+      "cues": [
+        {
+          "joint": "shoulder blades",
+          "cue": "Squeeze them back and down, keep them there.",
+          "why": "A retracted scapula lowers shear across the shoulder joint and rotator cuff effort.",
+          "refs": [
+            "noteboom2024",
+            "haff2016"
+          ]
+        },
+        {
+          "joint": "grip",
+          "cue": "Hands about 1.5 shoulder widths apart, not ultra wide.",
+          "why": "Grips wider than about 1.5 shoulder widths raise load on the AC joint; wide grip is linked to shoulder pain.",
+          "refs": [
+            "noteboom2024",
+            "kolber2010"
+          ]
+        },
+        {
+          "joint": "elbows",
+          "cue": "Elbows about 45-60° from your sides, under the weight.",
+          "why": "Less abduction keeps the shoulder out of the end range where pain and injury are reported.",
+          "refs": [
+            "noteboom2024",
+            "fees1998",
+            "faigenbaum2009"
+          ]
+        },
+        {
+          "joint": "bar path",
+          "cue": "Touch the lower chest, press up and back over your shoulders.",
+          "why": "This keeps forearms vertical at the bottom and the bar balanced over the shoulder at the top.",
+          "refs": [
+            "larsen2021",
+            "madsen1984",
+            "cscca-bench"
+          ]
+        },
+        {
+          "joint": "body",
+          "cue": "Head, upper back and butt down; hips and knees at 90°, no leg drive.",
+          "why": "A stable base lets you press more and keeps the lower back from over-arching.",
+          "refs": [
+            "haff2016"
+          ]
+        }
+      ],
+      "setup": [
+        "Lie with your eyes under the bar, hips and knees bent to 90°, feet off the floor.",
+        "Hands a little wider than your shoulders, the handle low in the palm over the wrist.",
+        "Pull your shoulder blades back and down into the bench, small arch in your lower back.",
+        "Head, upper back and butt stay on the bench the whole set."
       ]
     }
   ],
@@ -4036,6 +4532,26 @@
       "key": "kovo-sidelying",
       "cite": "Kovo Fitness. One-arm side-lying bench press.",
       "url": "https://www.kovofitness.com/exercises/dumbell-one-arm-side-lying-bench-press"
+    },
+    {
+      "key": "trx-chestpress",
+      "cite": "TRX Training. TRX chest press: how to (back to the anchor, a standing plank on the toes).",
+      "url": "https://trxtraining.com/blogs/news/trx-chest-press"
+    },
+    {
+      "key": "ace-trxchest",
+      "cite": "American Council on Exercise. TRX chest press. Exercise library.",
+      "url": "https://www.acefitness.org/resources/everyone/exercise-library/85/trx-reg-chest-press/"
+    },
+    {
+      "key": "mands-guillotine",
+      "cite": "Muscle & Strength. Guillotine press. Exercise guide.",
+      "url": "https://www.muscleandstrength.com/exercises/guillotine-press.html"
+    },
+    {
+      "key": "barbend-guillotine",
+      "cite": "BarBend. Guillotine press: how to do it, muscles worked, benefits.",
+      "url": "https://barbend.com/guillotine-press/"
     }
   ],
   "confidence": "high"
