@@ -47,6 +47,8 @@ struct SquatSetup: Sendable {
     var tiptoe = false
     /// A loop band round the thighs just above the knees.
     var kneeBand = false
+    /// A band from under each foot up to a kettlebell's handle.
+    var bellBand = false
 
     init(carry: LegLoad) { self.carry = carry }
 
@@ -105,6 +107,7 @@ struct SquatSetup: Sendable {
         bandUnder = guide.equipment == "band" && carry == .overhead(.hands)
         bandTied = cable && guide.equipment == "band"
         kneeBand = guide.equipment == "band" && ["step-out", "lateral-step"].contains(subtype)
+        bellBand = guide.equipment == "kettlebell" && carry == .hang(kettlebell: true) && words.isSuperset(of: ["resistance", "band"])
         if case .keyframed(let hands) = carry, hands.line, guide.equipment == "band" { bandTied = true }
     }
 
@@ -687,6 +690,10 @@ enum SquatGear {
     static let frameHalf = 0.3, postRadius = 0.025, supportGrip = V(0, -0.5, 1.0), lowGrip = 0.8
     /// The foot's tilt on tiptoe, in degrees.
     static let tiptoe = 32.0
+    /// Where the hands hold the two ends of a towel looped round a post in front, from the
+    /// middle of the feet: a little below chest height, a long arm in front of the hips at the
+    /// bottom of the squat.
+    static let towelGrip = V(0, -0.38, 1.0)
 
     static func uprights() -> [PropPiece] {
         let y = supportGrip.y
@@ -848,6 +855,13 @@ enum SquatGear {
             }
             let a = above(r, fr), b = above(l, fl), out = (a - b).unit * 0.065
             p.append(Plan.rod(a + out, b - out, 0.01, .accent))
+        }
+        if setup.bellBand, let handle = held.first {
+            // A band from under the middle of each foot up to the bell's handle.
+            for f in lifter.feet {
+                let under = f.ankle + f.toe * 0.06
+                p.append(Plan.rod(V(under.x, under.y, f.ankle.z - lifter.body.ankleHeight + 0.005), handle, 0.008, .accent))
+            }
         }
         if setup.bandUnder {
             // A band from under each foot straight up to the hand above it.

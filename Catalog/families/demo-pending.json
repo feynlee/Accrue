@@ -17,5 +17,6 @@
  "11093": "deadlift: '2 3 deadlift', no source (Li)",
  "11058": "deadlift: hip support not described (Li)",
  "1038": "squat: lever chair squat machine not identified; shows the generic machine demo",
- "1583": "squat: sled reverse hack squat (facing the pad) not built; shows the generic machine demo"
+ "1583": "squat: sled reverse hack squat (facing the pad) not built; shows the generic machine demo",
+ "3867": "squat: duck walk cannot step forward for real in a looping demo; the planted foot would have to slide"
 }

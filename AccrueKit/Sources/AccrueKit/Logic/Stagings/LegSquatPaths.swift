@@ -254,7 +254,7 @@ enum LegStrap: Sendable, Equatable {
     /// long the strap is from it to the hands.
     var anchor: (at: V, length: Double) {
         switch self {
-        case .towel: return (V(0, -0.95, 0.95), 0.55)
+        case .towel: return (V(0, -0.87, 1.0), 0.49)
         default: return (V(0, -1.05, 2.3), 1.45)
         }
     }

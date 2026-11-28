@@ -226,7 +226,8 @@ struct LegStagingTests {
                 for bone in ["pelvis", "neck", "hand.r", "hand.l", "shin.r", "shin.l"] {
                     // Off steps or benches the squat goes deeper than its keyframes, so the
                     // rise out of the bottom covers more ground in each step.
-                    let deep = ["2431", "5301", "2753"].contains(id) ? 0.12 : 0.09
+                    // Hanging back from a towel (3167, 3168) the hips go back as well as down.
+                    let deep = ["2431", "5301", "2753", "3167", "3168"].contains(id) ? 0.12 : 0.09
                     var jump = ["3392", "10868", "1705", "3001", "3927", "3221", "1593", "3533"].contains(id) && bone.hasPrefix("hand") ? 0.16 : deep
                     // Arms that press, curl or reach sweep the hands through a wide arc (about 0.6 m
                     // from the shoulder) in a part of the rep: up to a quarter metre in one of 48
