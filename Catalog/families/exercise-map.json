@@ -28366,7 +28366,7 @@
  "4749": {
   "family": "deadlift",
   "name": "dumbbell rdl and bent over row",
-  "subtype": "romanian",
+  "subtype": "deadlift-row",
   "equipment": "dumbbell",
   "mods": {
    "position": "bent-over"
@@ -30918,6 +30918,7 @@
  "5232": {
   "family": "deadlift",
   "name": "dumbbell deadlift bent over row",
+  "subtype": "deadlift-row",
   "equipment": "dumbbell",
   "mods": {
    "position": "bent-over"

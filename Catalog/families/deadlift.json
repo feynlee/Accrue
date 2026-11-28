@@ -445,6 +445,228 @@
       ]
     },
     {
+      "id": "deadlift-row",
+      "name": "Deadlift to bent-over row",
+      "match": "^(?!.*single arm)(?=.*(deadlift|rdl)).*bent over row",
+      "change": "A Romanian hinge with a bent-over row at the bottom: hinge, row the weights to the ribs, lower them, then stand.",
+      "keyframes": [
+        {
+          "t": 0.0,
+          "phase": "Top",
+          "trunk": 0,
+          "lumbar": 0,
+          "hipFlex": 0,
+          "kneeFlex": 10,
+          "ankleDorsi": 0,
+          "shoulderFlex": 0,
+          "elbowFlex": 0,
+          "scapula": {
+            "protraction": -0.4,
+            "elevation": -0.3
+          },
+          "note": "Standing tall, a dumbbell in each hand in front of the thighs; knees soft; shoulders back and down.",
+          "refs": [
+            "coachweb-rdl-row",
+            "loadmuscle-db-deadlift-row"
+          ]
+        },
+        {
+          "t": 0.12,
+          "phase": "Hinge",
+          "trunk": 40,
+          "lumbar": -3,
+          "neck": -10,
+          "hipFlex": 50,
+          "kneeFlex": 15,
+          "ankleDorsi": 0,
+          "shoulderFlex": 37,
+          "elbowFlex": 0,
+          "scapula": {
+            "protraction": -0.2,
+            "elevation": -0.3
+          },
+          "note": "Hips back, knees soft; the weights slide down the thighs; back flat.",
+          "refs": [
+            "coachweb-rdl-row",
+            "loadmuscle-db-deadlift-row",
+            "nsca2019rdl"
+          ]
+        },
+        {
+          "t": 0.25,
+          "phase": "Bottom",
+          "trunk": 70,
+          "lumbar": 0,
+          "neck": -20,
+          "hipFlex": 95,
+          "kneeFlex": 28,
+          "ankleDorsi": 0,
+          "shoulderFlex": 70,
+          "elbowFlex": 0,
+          "scapula": {
+            "protraction": -0.1,
+            "elevation": -0.2
+          },
+          "note": "Hinged with a flat back, the weights below the knees on long arms.",
+          "refs": [
+            "coachweb-rdl-row",
+            "loadmuscle-db-deadlift-row"
+          ]
+        },
+        {
+          "t": 0.4,
+          "phase": "Row",
+          "trunk": 70,
+          "lumbar": 0,
+          "neck": -20,
+          "hipFlex": 95,
+          "kneeFlex": 28,
+          "ankleDorsi": 0,
+          "shoulderFlex": -40,
+          "elbowFlex": 100,
+          "scapula": {
+            "protraction": -0.9,
+            "elevation": -0.1
+          },
+          "note": "Same hinge: elbows drawn back past the trunk, the weights pulled up to the lower ribs; shoulder blades squeezed.",
+          "refs": [
+            "coachweb-rdl-row",
+            "loadmuscle-db-deadlift-row"
+          ],
+          "shoulderAbd": 25,
+          "forearm": 0
+        },
+        {
+          "t": 0.55,
+          "phase": "Release",
+          "trunk": 70,
+          "lumbar": 0,
+          "neck": -20,
+          "hipFlex": 95,
+          "kneeFlex": 28,
+          "ankleDorsi": 0,
+          "shoulderFlex": 70,
+          "elbowFlex": 0,
+          "scapula": {
+            "protraction": -0.1,
+            "elevation": -0.2
+          },
+          "note": "Arms long again under the shoulders; the back stays flat and the hips stay back.",
+          "refs": [
+            "coachweb-rdl-row",
+            "loadmuscle-db-deadlift-row"
+          ]
+        },
+        {
+          "t": 0.75,
+          "phase": "Drive",
+          "trunk": 40,
+          "lumbar": -3,
+          "neck": -10,
+          "hipFlex": 50,
+          "kneeFlex": 15,
+          "ankleDorsi": 0,
+          "shoulderFlex": 37,
+          "elbowFlex": 0,
+          "scapula": {
+            "protraction": -0.2,
+            "elevation": -0.3
+          },
+          "note": "Hips drive forward; the weights slide up the thighs; stand tall.",
+          "refs": [
+            "coachweb-rdl-row",
+            "loadmuscle-db-deadlift-row",
+            "nsca2019rdl"
+          ]
+        },
+        {
+          "t": 1.0,
+          "trunk": 0,
+          "lumbar": 0,
+          "hipFlex": 0,
+          "kneeFlex": 10,
+          "ankleDorsi": 0,
+          "shoulderFlex": 0,
+          "elbowFlex": 0,
+          "scapula": {
+            "protraction": -0.4,
+            "elevation": -0.3
+          }
+        }
+      ],
+      "setup": [
+        "Stand with the feet hip to shoulder width apart, a dumbbell in each hand in front of the thighs.",
+        "Knees soft, shoulders back and down, brace."
+      ],
+      "steps": [
+        {
+          "phase": "Top",
+          "text": "Stand tall, the weights against your thighs."
+        },
+        {
+          "phase": "Hinge",
+          "text": "Push your hips back; the weights slide down your thighs."
+        },
+        {
+          "phase": "Bottom",
+          "text": "Stop just below the knees with a flat back."
+        },
+        {
+          "phase": "Row",
+          "text": "Keep the hinge and row both weights to your lower ribs, elbows close, shoulder blades squeezed."
+        },
+        {
+          "phase": "Release",
+          "text": "Lower the weights to long arms without rounding or standing up."
+        },
+        {
+          "phase": "Drive",
+          "text": "Drive your hips forward to stand tall."
+        }
+      ],
+      "mistakes": [
+        {
+          "id": "round",
+          "name": "Rounded back",
+          "looks": "At the bottom the lower back curves like a cat to get the weight lower.",
+          "fix": "Stop the hinge where your back stays flat, even above the knees; brace, chest proud.",
+          "why": "A flexed spine under load is a weaker and riskier posture; depth comes from the hips, not the spine.",
+          "pose": {
+            "lumbar": 25,
+            "trunk": 8
+          },
+          "detect": {
+            "metric": "lumbar",
+            "bad": "> 15"
+          },
+          "refs": [
+            "nsca2019rdl",
+            "mcgill2009b"
+          ],
+          "phase": "Bottom"
+        },
+        {
+          "id": "standup",
+          "name": "Standing up to row",
+          "looks": "The trunk rises toward upright as the weights come up.",
+          "fix": "Keep the same hinge during the row; only the arms move.",
+          "why": "Rising turns the row into a shrug and moves the work off the upper back.",
+          "pose": {
+            "trunk": -25,
+            "hipFlex": -25
+          },
+          "detect": {
+            "metric": "trunk",
+            "bad": "rises > 15 during the row"
+          },
+          "refs": [
+            "coachweb-rdl-row"
+          ],
+          "phase": "Row"
+        }
+      ]
+    },
+    {
       "id": "isometric-pull",
       "name": "Isometric mid-thigh pull",
       "match": "isometric|mid thighs? pull",

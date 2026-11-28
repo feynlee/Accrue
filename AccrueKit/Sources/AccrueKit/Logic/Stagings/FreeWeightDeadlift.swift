@@ -366,6 +366,8 @@ struct FreeWeightHingeStaging: BodyStaging {
     /// How far below the knees the bar goes in a stiff-leg deadlift: to the middle of the shins
     /// where the trunk can lean that far.
     static let stiffBelowKnee = 0.18
+    /// The elbow bend, in degrees, past which the arms row the weights instead of hanging long.
+    static let rowing = 20.0
     /// A staggered stance: how high the back heel is lifted, in degrees, and the share of the
     /// weight on the back foot's ball (catalyst-staggered-rdl, nfpt-kickstand-rdl: the back
     /// toes level with the front heel, the heel up, nearly all the weight on the front foot).
@@ -439,10 +441,11 @@ struct FreeWeightHingeStaging: BodyStaging {
     }
 
     static func tool(for guide: HowToGuide) -> FreeWeightTool? {
-        guard ["romanian", "stiff-leg", "staggered"].contains(guide.subtypeID ?? "") else { return nil }
+        guard ["romanian", "stiff-leg", "staggered", "deadlift-row"].contains(guide.subtypeID ?? "") else { return nil }
         let words = LegLoad.words(guide)
         var plain: Set<String> = ["romanian", "rdl", "deadlift", "stiff", "straight", "leg", "legs", "legged"]
         if guide.subtypeID == "staggered" { plain.formUnion(["staggered", "split", "stance"]) }
+        if guide.subtypeID == "deadlift-row" { plain.formUnion(["and", "bent", "over", "row"]) }
         switch guide.equipment {
         case "barbell":
             // From a deficit, with bands, or with the feet and hands wide.
@@ -487,6 +490,11 @@ struct FreeWeightHingeStaging: BodyStaging {
         }
         if drift > 0 { bar = lifter.hang(g, h, back: Self.drawn, swing: drift - Self.skin) }
         bar.z = max(bar.z, lifter.tool.lowest)
+        // A row at the bottom of the hinge: the arms bend as the pose has them and the weights
+        // go where the hands are, the body staying in its hinge.
+        if (pose.angles["elbowFlex"] ?? 0) > Self.rowing, let r = h["f3a.r"], let l = h["f3a.l"] {
+            bar = V(0, (r.y + l.y) / 2, (r.z + l.z) / 2)
+        }
         lifter.close(&g, h, on: bar) { m in V(-m * 0.3, 1, 0) }
         h = body.place(g, root: root)
         return (body.made(g, h, floor: 0), bar)

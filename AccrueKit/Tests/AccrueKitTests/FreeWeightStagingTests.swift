@@ -456,6 +456,30 @@ struct FreeWeightStagingTests {
         }
     }
 
+    @Test func deadliftToRowRowsAtTheBottomOfTheHinge() throws {
+        for id in ["4749", "5232"] {
+            let plan = try staged(id)
+            #expect(plan.staging is FreeWeightHingeStaging, "\(id)")
+            let keys = plan.guide.keyframes
+            func posture(_ phase: String) throws -> (body: BodyFrame, props: [PropPiece]) {
+                let k = try #require(keys.first { $0.phase == phase }, "\(phase)")
+                let (f, props) = plan.frame(at: k.t)
+                return (f, Array(props.dropFirst(plan.fixed.count)))
+            }
+            let bottom = try posture("Bottom"), row = try posture("Row")
+            let low = try #require(bottom.props.first).center[2], high = try #require(row.props.first).center[2]
+            // The weights come up some 30 cm, the hips stay back and the trunk stays bent.
+            #expect(high - low > 0.25, "\(id) row height \(high - low)")
+            #expect(abs(try at(row.body, "femur.r").y - at(bottom.body, "femur.r").y) < 0.02, "\(id) hips stay")
+            for s in ["r", "l"] {
+                let elbow = try at(row.body, "ulna.\(s)"), hand = try at(row.body, "f3a.\(s)")
+                #expect(elbow.z > hand.z + 0.2, "\(id) \(s) elbow up")
+                let near = row.props.map { (V($0.center) - hand).length }.min() ?? 9
+                #expect(near < 0.15, "\(id) \(s) hand on its dumbbell \(near)")
+            }
+        }
+    }
+
     @Test func kneelingPullThroughStaysOnTheKnees() throws {
         let plan = try staged("3352")
         #expect(plan.staging is CablePullThroughStaging)
