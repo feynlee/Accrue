@@ -12,6 +12,9 @@ family share its motion, unless a subtype has its own keyframes.
 
 - Correct before complete. If you cannot back a posture with good sources, or the body
   model cannot show it correctly, do not guess. Mark the family `needs-work` in the report.
+- An exercise that has no correct demo yet goes into `Catalog/families/demo-pending.json`
+  (`"id": "family: reason"`). The app then shows "Demo is being checked" instead of a
+  wrong demo. Take the id out when its demo passes the independent review.
 - Never use openGym or Gym images or clips, and never give them to an AI tool.
 - Muscles are never transparent. Do not change the look of the body.
 - Edit only your family: its JSON file, its entries in `references.json`, and the cases for

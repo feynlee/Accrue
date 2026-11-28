@@ -23,7 +23,23 @@ struct ExerciseDemo: View {
 
     var body: some View {
         Group {
-            if loaded, BodyAsset.shared.body3D != nil {
+            if guide.demoPending {
+                // A wrong demo teaches wrong form, so an exercise whose postures are not
+                // verified yet shows no demo (Catalog/families/demo-pending.json).
+                VStack(spacing: 8) {
+                    Image(systemName: "figure.strengthtraining.traditional")
+                        .font(.system(size: 34, weight: .light))
+                        .foregroundStyle(.secondary)
+                    Text("Demo is being checked")
+                        .font(.subheadline.weight(.semibold))
+                    Text("Follow the steps below for now.")
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
+                }
+                .multilineTextAlignment(.center)
+                .frame(maxWidth: .infinity, maxHeight: .infinity)
+                .accessibilityElement(children: .combine)
+            } else if loaded, BodyAsset.shared.body3D != nil {
                 Body3DView(guide: guide, window: window, speed: speed, playing: playing, fault: fault,
                            showMuscles: showMuscles, interactive: interactive, glass: glass)
             } else {
@@ -32,7 +48,7 @@ struct ExerciseDemo: View {
             }
         }
         .task {
-            guard !loaded else { return }
+            guard !loaded, !guide.demoPending else { return }
             loaded = await BodyAsset.shared.prepare()
         }
     }

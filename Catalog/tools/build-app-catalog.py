@@ -14,7 +14,7 @@ ROOT = Path(__file__).resolve().parents[2]
 FAMILIES = ROOT / "Catalog" / "families"
 OUT = ROOT / "AccrueKit" / "Sources" / "AccrueKit" / "Resources" / "catalog.json"
 SHARED = {"index.json", "exercise-map.json", "overrides.json", "muscles.json",
-          "props.json", "met.json", "references.json"}
+          "props.json", "met.json", "references.json", "demo-pending.json"}
 # Fields the app does not read. Sources stay in references.json for the research record.
 DROP = {"sources", "research"}
 # openGym repeats some exercises as camera angles ("(side pov)") or versions ("v. 2").
@@ -39,6 +39,8 @@ def main():
             if sub.get("sessionId"):
                 session_family[sub["sessionId"]] = (family["id"], sub["id"])
 
+    # Exercises whose demo is not verified yet show no demo (Body/anatomy/KEY-POSES.md).
+    pending = load("demo-pending.json")
     exercises = []
     for ex_id, entry in load("exercise-map.json").items():
         item = {"id": ex_id, "name": entry["name"], "family": entry["family"]}
@@ -47,6 +49,8 @@ def main():
                 item[key] = entry[key]
         if DUPLICATE.search(entry["name"]):
             item["hidden"] = True
+        if ex_id in pending:
+            item["demoPending"] = True
         exercises.append(item)
 
     sessions = json.loads((ROOT / "Catalog" / "cardio-sessions.json").read_text())

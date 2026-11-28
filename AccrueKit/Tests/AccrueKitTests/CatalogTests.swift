@@ -78,4 +78,15 @@ import Testing
         #expect(first.pose.angles["elbowFlex"] != nil)
         #expect(pushUp.motion.keyframes.contains { $0.pose.scapula != nil })
     }
+
+    /// An exercise whose demo is not verified yet carries the flag into its guide, so the app
+    /// shows no demo for it. Verified exercises do not carry it.
+    @Test func aPendingDemoReachesTheGuide() throws {
+        let pending = try #require(Self.catalog.exercises.first { $0.id == "7620" })
+        #expect(pending.demoPending)
+        #expect(Self.catalog.howTo(for: pending)?.demoPending == true)
+        let verified = try #require(Self.catalog.exercises.first { $0.id == "0025" })
+        #expect(!verified.demoPending)
+        #expect(Self.catalog.howTo(for: verified)?.demoPending == false)
+    }
 }

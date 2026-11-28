@@ -1,0 +1,19 @@
+{
+ "_about": "Exercises whose 3D demo is not verified yet. The app shows no demo for them. Remove an id when its demo passes the independent review (Body/anatomy/KEY-POSES.md).",
+ "3124": "bench-press: band anchor behind the body (shared fix)",
+ "3780": "bench-press: band anchor behind the body (shared fix)",
+ "4079": "bench-press: band anchor behind the body (shared fix)",
+ "5608": "bench-press: band anchor behind the body (shared fix)",
+ "7620": "bench-press: bands or chains on the bar (shared fix)",
+ "9932": "bench-press: bands or chains on the bar (shared fix)",
+ "1497": "bench-press: bands or chains on the bar (shared fix)",
+ "3185": "bench-press: bands or chains on the bar (shared fix)",
+ "4414": "bench-press: bands or chains on the bar (shared fix)",
+ "4201": "bench-press: bands or chains on the bar (shared fix)",
+ "4184": "bench-press: banded dumbbell press (shared fix)",
+ "1087": "deadlift: suspension pull-through, no clear source (Li)",
+ "1157": "deadlift: suspension hip hinge, no clear source (Li)",
+ "2729": "deadlift: strongman implement not named (Li)",
+ "11093": "deadlift: '2 3 deadlift', no source (Li)",
+ "11058": "deadlift: hip support not described (Li)"
+}
