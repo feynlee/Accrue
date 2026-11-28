@@ -18,6 +18,8 @@ enum FreeWeightStagings {
             if let hex = FreeWeightTrapBarStaging(guide, body) { return hex }
             // The pull-through is a hinge of the deadlift family on a low cable.
             if let through = CablePullThroughStaging(guide, body) { return through }
+            if let standIn = DeadliftStandInStaging(guide, body) { return standIn }
+            if let bell = DeadliftBellStaging(guide, body) { return bell }
             return FreeWeightHingeStaging(guide, body)
         case "row": return FreeWeightRowStaging(guide, body)
         case "overhead-press": return FreeWeightPressStaging(guide, body)

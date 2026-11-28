@@ -16760,7 +16760,7 @@
  "2324": {
   "family": "deadlift",
   "name": "cable straight legs pull through (with rope)",
-  "subtype": "romanian",
+  "subtype": "straight-leg-pull-through",
   "equipment": "cable-stack"
  },
  "2325": {

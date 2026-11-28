@@ -378,6 +378,134 @@
       ]
     },
     {
+      "id": "straight-leg-pull-through",
+      "name": "Straight-leg cable pull-through",
+      "match": "straight legs? pull through",
+      "change": "A cable pull-through with the knees nearly straight (5-15°): the hips go back further and the trunk lower, so the hamstrings take more of the stretch.",
+      "keyframes": [
+        {
+          "t": 0.0,
+          "phase": "Top",
+          "trunk": 0,
+          "lumbar": 0,
+          "hipFlex": 0,
+          "hipAbd": 15,
+          "kneeFlex": 5,
+          "ankleDorsi": 0,
+          "shoulderFlex": -15,
+          "elbowFlex": 0,
+          "note": "Standing tall, back to the low pulley, rope between the thighs, hands in front of the groin; knees straight but not locked; glutes squeezed.",
+          "refs": [
+            "strengthlog-pullthrough"
+          ]
+        },
+        {
+          "t": 0.5,
+          "phase": "Bottom",
+          "trunk": 75,
+          "lumbar": 0,
+          "hipFlex": 92,
+          "hipAbd": 15,
+          "kneeFlex": 12,
+          "ankleDorsi": 0,
+          "shoulderFlex": 40,
+          "elbowFlex": 0,
+          "note": "Hips back, knees only slightly bent, back flat, nearly level; the rope draws the hands back between the thighs.",
+          "refs": [
+            "strengthlog-pullthrough"
+          ]
+        },
+        {
+          "t": 1.0,
+          "trunk": 0,
+          "lumbar": 0,
+          "hipFlex": 0,
+          "hipAbd": 15,
+          "kneeFlex": 5,
+          "ankleDorsi": 0,
+          "shoulderFlex": -15,
+          "elbowFlex": 0
+        }
+      ],
+      "setup": [
+        "Set a rope on a low pulley. Stand with your back to it, the rope between your thighs, and walk a few steps forward.",
+        "Feet a little wider than hips, knees only slightly bent, arms long."
+      ],
+      "steps": [
+        {
+          "phase": "Top",
+          "text": "Stand tall and squeeze your glutes; do not lean back."
+        },
+        {
+          "phase": "Bottom",
+          "text": "Push your hips back with the knees nearly straight and a flat back; let the rope draw your hands back between your thighs, then drive the hips forward."
+        }
+      ],
+      "mistakes": [
+        {
+          "id": "round",
+          "name": "Rounded back",
+          "looks": "At the bottom the lower back curves as the hands go back between the legs.",
+          "fix": "Push the hips back only as far as your back stays flat; brace.",
+          "why": "The hinge should come from the hips; a flexing spine takes the load instead.",
+          "pose": {
+            "lumbar": 25,
+            "trunk": 8
+          },
+          "detect": {
+            "metric": "lumbar",
+            "bad": "> 15"
+          },
+          "refs": [
+            "strengthlog-pullthrough",
+            "mcgill2009b"
+          ],
+          "phase": "Bottom"
+        },
+        {
+          "id": "squat",
+          "name": "Bending the knees",
+          "looks": "The knees bend and the hips drop, so it becomes an ordinary pull-through.",
+          "fix": "Keep the knees only slightly bent; push the hips straight back.",
+          "why": "Squatting moves the work from the glutes and hamstrings to the quads.",
+          "pose": {
+            "kneeFlex": 30,
+            "hipFlex": -15,
+            "trunk": -15
+          },
+          "detect": {
+            "metric": "kneeFlex",
+            "bad": "> 45 at the bottom"
+          },
+          "refs": [
+            "strengthlog-pullthrough"
+          ],
+          "phase": "Bottom"
+        },
+        {
+          "id": "leanback",
+          "name": "Leaning back at the top",
+          "looks": "At the top the hips push forward past the feet and the trunk leans back against the pull.",
+          "fix": "Stop when you are standing straight; squeeze your glutes, ribs down.",
+          "why": "Extra arch at the top loads the lumbar joints without adding hip work.",
+          "pose": {
+            "lumbar": -15,
+            "trunk": -6,
+            "hipFlex": -6
+          },
+          "detect": {
+            "metric": "lumbar",
+            "bad": "< -12"
+          },
+          "refs": [
+            "strengthlog-pullthrough",
+            "cholewicki1991"
+          ],
+          "phase": "Top"
+        }
+      ]
+    },
+    {
       "id": "stiff-leg",
       "name": "Stiff-leg deadlift",
       "match": "stiff|straight legs? deadlift",

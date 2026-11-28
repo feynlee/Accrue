@@ -47,9 +47,14 @@ struct CablePullThroughStaging: BodyStaging {
     init?(_ guide: HowToGuide, _ body: Body3D) {
         let words = CableStagings.words(guide.exerciseName)
         let kneel = guide.subtypeID == "kneeling-pull-through"
+        // "Cable standing hip thrust" is the same lift: the rope between the legs, the hips
+        // driven forward to stand tall.
         guard guide.subtypeID == "pull-through"
-                && (guide.equipment == "cable-stack" && words.isSubset(of: ["cable", "pull", "through", "with", "rope"])
+                && (guide.equipment == "cable-stack" && (words.isSubset(of: ["cable", "pull", "through", "with", "rope"])
+                                                         || words == ["cable", "standing", "hip", "thrust"])
                     || guide.equipment == "band" && words.isSubset(of: ["band", "resistance", "pull", "through"]))
+                || guide.subtypeID == "straight-leg-pull-through" && guide.equipment == "cable-stack"
+                    && words.isSubset(of: ["cable", "straight", "legs", "leg", "pull", "through", "with", "rope"])
                 || kneel && guide.equipment == "cable-stack" && words == ["cable", "kneeling", "pull", "through"],
               let first = guide.keyframes.first?.pose,
               let bottom = guide.keyframes.max(by: { ($0.pose.angles["hipFlex"] ?? 0) < ($1.pose.angles["hipFlex"] ?? 0) })?.pose,
