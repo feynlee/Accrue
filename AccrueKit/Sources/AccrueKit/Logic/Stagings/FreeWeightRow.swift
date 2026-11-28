@@ -49,7 +49,7 @@ struct FreeWeightRowStaging: BodyStaging {
         // The body balances with the bar somewhere under the shoulders, and does not shift as
         // the bar comes up.
         var h = body.stand(&g, on: lifter.feet, knee: pose.angles["kneeFlex"] ?? 0, kneeTurn: lifter.kneeTurn,
-                           load: (mid + V(0, 0, -0.7 * reach), Self.mass), sitBack: 0.3)
+                           load: (mid + V(0, 0, -0.7 * reach), Self.mass), sitBack: 0.5)
         let root = h["pelvis"] ?? V(0, 0, 0)
         let thorax = g["thorax"] ?? .identity
         let rods = lifter.rods(g, h)
@@ -286,112 +286,461 @@ struct RenegadeRowStaging: BodyStaging {
     }
 }
 
+// MARK: - Lying (seal) row
+
+/// A seal row: face down on a high flat bench, the chin at its front end and the legs straight
+/// along it; the arms hang straight down from the shoulders and pull the barbell or dumbbells
+/// up to the underside of the pad. The bench is as high as the weight needs to hang clear of the
+/// floor with straight arms.
+struct LyingRowStaging: BodyStaging {
+    typealias V = Body3D.V
+    typealias M = Body3D.M
+    typealias Plan = PropPlan
+
+    static let padThick = 0.07, padWidth = 0.26
+    /// Where the chest rests on the pad: down the trunk from the base of the neck, and out in front.
+    static let chestDown = 0.55, chestFront = 0.13
+
+    let body: Body3D
+    let barbell: Bool
+    let palmsUp: Bool
+    let neutral: Bool
+    let half: Double
+    let grips: [String: HandGrip]
+    let progress: PullProgress
+    let padTop: Double
+    let kinds: [PropKind]
+    let fixed: [PropPiece]
+
+    init?(_ guide: HowToGuide, _ body: Body3D) {
+        guard guide.subtypeID == "lying", guide.equipment == "barbell" || guide.equipment == "dumbbell" else { return nil }
+        let words = LegLoad.words(guide)
+        guard words.isSubset(of: ["barbell", "dumbbell", "lying", "seal", "row", "on", "rack", "close", "grip", "underhand",
+                                  "overhand", "parallel", "wide", "cambered", "bar"]),
+              let first = guide.keyframes.first?.pose else { return nil }
+        barbell = guide.equipment == "barbell"
+        palmsUp = words.contains("underhand")
+        neutral = !barbell && !words.contains("wide")
+        half = barbell ? (words.contains("close") ? 0.17 : words.contains("wide") ? 0.36 : 0.25)
+            : (words.contains("close") ? 0.16 : words.contains("wide") ? 0.3 : 0.2)
+        let radius = barbell ? LegWeights.barRadius : LegWeights.dumbbellGrip
+        guard let r = body.grip("r", radius: radius, square: palmsUp ? 0.3 : 0.5),
+              let l = body.grip("l", radius: radius, square: palmsUp ? 0.3 : 0.5) else { return nil }
+        self.body = body
+        grips = ["r": r, "l": l]
+        progress = PullProgress(guide.keyframes)
+        kinds = [barbell ? .barbell : .dumbbell, .bench]
+        // High enough that the plates (or the dumbbell heads) clear the floor at straight arms.
+        let low = barbell ? LegWeights.plateRadius : 0.06
+        let rel = Self.pieces(body, first)
+        let need = Self.need(body, r, half: half)
+        padTop = (low + 0.04) + need + (rel.contact.z - rel.shoulders.z)
+        let (g, h) = Self.lie(body, first, padTop: padTop)
+        let neck = h["neck"] ?? V(0, 0, 0)
+        // The pad runs from under the chin to just past the ankles; the feet hang over its end.
+        let ankles = ["r", "l"].compactMap { h["foot.\($0)"]?.y }
+        let front = neck.y - 0.12, back = (ankles.max() ?? neck.y + 1.4) + 0.04
+        let chest = Self.contact(g, h)
+        var p: [PropPiece] = []
+        p.append(Plan.box(V(0, (front + back) / 2, padTop - Self.padThick / 2), (Self.padWidth, back - front, Self.padThick), .pad))
+        let under = padTop - Self.padThick
+        p.append(Plan.box(V(0, (front + back) / 2, under - 0.02), (0.08, back - front - 0.05, 0.04), .metal))
+        // The legs stand behind where the weight comes up and near the far end.
+        for y in [chest.y + 0.22, back - 0.12] {
+            for x in [-0.1, 0.1] {
+                p.append(Plan.box(V(x, y, (under - 0.04) / 2), (0.05, 0.05, under - 0.04), .metal))
+            }
+            p.append(Plan.box(V(0, y, 0.02), (0.45, 0.07, 0.04), .metal))
+        }
+        fixed = p
+    }
+
+    /// The straight-arm reach from the shoulder down to the hand, in the side view.
+    static func need(_ body: Body3D, _ grip: HandGrip, half: Double) -> Double {
+        let lateral = half - abs(body.head["humerus.r"]?.x ?? 0.18)
+        let arm = body.reach("r", grip, bend: 3)
+        return max(0.05, arm * arm - lateral * lateral).squareRoot()
+    }
+
+    static func contact(_ g: [String: M], _ h: [String: V]) -> V {
+        let neck = h["neck"] ?? V(0, 0, 0), ribs = h["thorax"] ?? neck
+        return neck + (ribs - neck) * chestDown + (g["thorax"] ?? .identity) * Body3D.forward * chestFront
+    }
+
+    static func pieces(_ body: Body3D, _ pose: JointPose) -> (contact: V, shoulders: V) {
+        let g = body.rotations(pose)
+        let h = body.place(g, root: V(0, 0, 0))
+        let mid = ((h["humerus.r"] ?? V(0, 0, 0)) + (h["humerus.l"] ?? V(0, 0, 0))) * 0.5
+        return (contact(g, h), mid)
+    }
+
+    /// The body face down with the chest on the pad.
+    static func lie(_ body: Body3D, _ pose: JointPose, padTop: Double) -> (g: [String: M], h: [String: V]) {
+        let g = body.rotations(pose)
+        let rel = body.place(g, root: V(0, 0, 0))
+        let c = contact(g, rel)
+        return (g, body.place(g, root: V(0, -c.y, padTop - c.z)))
+    }
+
+    func frame(_ pose: JointPose) -> (body: BodyFrame, props: [PropPiece]) {
+        var (g, h) = Self.lie(body, pose, padTop: padTop)
+        let root = h["pelvis"] ?? V(0, 0, 0)
+        let thorax = g["thorax"] ?? .identity
+        guard let grip = grips["r"] else { return (body.made(g, h, floor: 0), fixed) }
+        let mid = ((h["humerus.r"] ?? V(0, 0, 0)) + (h["humerus.l"] ?? V(0, 0, 0))) * 0.5
+        // From hanging straight under the shoulders up to the pad's underside below the chest.
+        let low = V(0, mid.y, mid.z - Self.need(body, grip, half: half))
+        let chest = Self.contact(g, h)
+        let high = V(0, chest.y, padTop - Self.padThick - 0.045 - (barbell ? 0 : 0.02))
+        let centre = mix(low, high, progress(pose))
+        var props: [PropPiece] = []
+        for (s, m) in [("r", 1.0), ("l", -1.0)] {
+            guard let grip = grips[s] else { continue }
+            let at = centre + V(-m * half, 0, 0)
+            let across = neutral ? V(0, 1, 0) : V(palmsUp ? m : -m, 0, 0)
+            body.hold(s, grip, at: at, across: across, pole: thorax * V(-m * (palmsUp ? 0.25 : 0.8), 1, 0), &g, h)
+            if !barbell { props += LegWeights.dumbbell(at, along: neutral ? V(0, 1, 0) : V(1, 0, 0)) }
+        }
+        if barbell { props += LegWeights.barbell(centre) }
+        h = body.place(g, root: root)
+        return (body.made(g, h, floor: 0), props)
+    }
+}
+
 // MARK: - Inverted row
 
-/// An inverted row under a bar set in a rack at about waist height: heels on the floor, the
-/// body straight from heels to head and turning about the heels. At the hang the arms are
-/// straight and the chest is right under the bar; the pull brings the middle of the chest up
-/// to the hands.
+/// An inverted row with the hands on a fixed hold and the body straight from heels to head,
+/// face up, turning about the heels. The hold is what the name says: a bar in a squat rack, a
+/// broomstick across the backs of two chairs (a third chair under the heels when elevated),
+/// the edge of a table, two parallel bars, straps or a rope from a high bar, the jambs of a
+/// doorway, a post, a towel round a post, or a bed sheet over the top of a door.
+///
+/// Under a bar the body lies almost flat: at the hang the arms are straight and vertical, the
+/// chest right under the bar, and the pull brings the chest up to the hands. Standing at a post,
+/// a doorway or a sheet the body leans back from the heels with the feet flat, and the pull
+/// brings it up toward upright until the chest meets the hands. With bent knees the shins stand
+/// vertical on flat feet and the body turns about the knees.
 struct InvertedRowStaging: BodyStaging {
     typealias V = Body3D.V
     typealias M = Body3D.M
     typealias Plan = PropPlan
 
+    enum Support: Sendable { case rack, chairs, table, bars, straps, doorway, post, towel, sheet }
+
     static let barRadius = 0.014
 
     let body: Body3D
+    let support: Support
     let grips: [String: HandGrip]
-    let half: Double
+    /// Where each hand holds, and the line of the hold through the fist.
+    let hands: [String: V]
+    let across: [String: V]
     let palmsUp: Bool
-    /// The middle of the bar.
+    /// The middle of the hold, and how far each hand is out from it.
     let bar: V
+    let half: Double
     /// The body's tilt above the floor at the hang and at the top, in degrees.
     let hangTilt: Double, topTilt: Double
+    let pose: Lie
+    let oneArm: Bool
+    let weighted: Bool
     /// Where the bar meets the chest at the top: down the trunk from the joint at the base of
     /// the neck toward the bottom of the rib cage, and out in front of that line.
     static let chestDown = 0.55, chestFront = 0.145
-    let kinds: [PropKind] = [.barbell]
+    let kinds: [PropKind]
     let fixed: [PropPiece]
 
+    /// How the legs lie: straight on the heels, bent with the feet flat, straight with the feet
+    /// flat when standing, and how high the heels are.
+    struct Lie: Sendable {
+        var knees = false, flat = false, heel = 0.0
+    }
+
     init?(_ guide: HowToGuide, _ body: Body3D) {
-        guard guide.subtypeID == "inverted", guide.equipment == nil else { return nil }
+        guard guide.subtypeID == "inverted",
+              guide.equipment == nil || guide.equipment == "weighted" || guide.equipment == "battle-rope" else { return nil }
         let words = LegLoad.words(guide)
-        guard words.contains("inverted"),
-              words.isSubset(of: ["inverted", "row", "underhand", "supinated", "grip", "back", "wide", "high", "bar"]) else { return nil }
+        let known: Set<String> = ["inverted", "row", "underhand", "supinated", "grip", "back", "wide", "high", "bar",
+                                  "bent", "knee", "knees", "between", "chairs", "3", "elevated", "under", "table",
+                                  "parallel", "bars", "bodyweight", "in", "doorway", "standing", "close", "one", "arm",
+                                  "with", "towel", "bed", "sheet", "straps", "rope", "weighted", "pulse", "on", "bench"]
+        guard words.isSubset(of: known) else { return nil }
+        let support: Support = words.contains("chairs") ? .chairs : words.contains("table") ? .table
+            : words.contains("parallel") ? .bars : words.contains("doorway") ? .doorway
+            : words.contains("sheet") ? .sheet : words.contains("towel") ? .towel
+            : words.contains("standing") ? .post : !words.isDisjoint(with: ["straps", "rope"]) ? .straps : .rack
+        self.support = support
+        let standing = [.doorway, .post, .towel, .sheet].contains(support)
+        oneArm = words.contains("one")
+        weighted = guide.equipment == "weighted"
         palmsUp = !words.isDisjoint(with: ["underhand", "supinated"])
-        half = words.contains("wide") ? 0.36 : palmsUp ? 0.2 : 0.25
+        var lie = Lie()
+        lie.knees = !words.isDisjoint(with: ["bent", "knee", "knees"])
+        lie.flat = standing
+        if words.contains("elevated") || words.contains("bench") { lie.heel = 0.45 }
+        pose = lie
+        let half: Double
+        switch support {
+        case .doorway: half = 0.4
+        case .bars: half = 0.3
+        case .post: half = 0
+        case .towel: half = 0.1
+        case .straps, .sheet: half = 0.17
+        default: half = words.contains("wide") ? 0.36 : palmsUp ? 0.2 : 0.25
+        }
+        self.half = half
+        let radius = support == .doorway ? 0.022 : support == .towel || support == .sheet ? 0.018 : Self.barRadius
         let square = palmsUp ? 0.3 : 0.5
-        guard let r = body.grip("r", radius: Self.barRadius, square: square),
-              let l = body.grip("l", radius: Self.barRadius, square: square),
+        guard let r = body.grip("r", radius: radius, square: square),
+              let l = body.grip("l", radius: radius, square: square),
               let first = guide.keyframes.first?.pose else { return nil }
         self.body = body
         grips = ["r": r, "l": l]
-        // About waist height; a high bar leaves the body more upright.
-        let height = words.contains("high") ? 1.2 : 0.95
-        // The bar sits where the middle of the chest meets it at the top: at the squeeze's
-        // body line, the tilt at which that point of the chest is at the bar's height.
         let top = guide.keyframes.max { ($0.pose.angles["elbowFlex"] ?? 0) < ($1.pose.angles["elbowFlex"] ?? 0) }?.pose ?? first
-        var low = 2.0, high = 85.0
-        for _ in 0..<30 {
-            let mid = (low + high) / 2
-            if Self.chest(body, top, tilt: mid).z < height { low = mid } else { high = mid }
-        }
-        topTilt = (low + high) / 2
-        bar = Self.chest(body, top, tilt: topTilt)
-        // At the hang the arms are straight and lean from the shoulders toward the feet.
-        hangTilt = Self.tilt(body, first, bar: bar, half: half, grip: r, bend: 4, upTo: topTilt)
+        let need = Self.need(body, grip: r, half: half, bend: 4)
 
-        // A squat rack's two uprights with hooks, and an empty bar on them.
-        var p: [PropPiece] = []
-        for x in [-0.6, 0.6] {
-            p.append(Plan.box(V(x, bar.y, (height + 0.35) / 2), (0.05, 0.05, height + 0.35), .metal))
-            p.append(Plan.box(V(x, bar.y, 0.02), (0.07, 0.9, 0.04), .metal))
-            p.append(Plan.box(V(x, bar.y + 0.06, height - Self.barRadius - 0.008), (0.05, 0.07, 0.016), .metal))
-            p.append(Plan.box(V(x, bar.y + 0.09, height), (0.05, 0.012, 0.04), .metal))
+        var bar: V, hang: Double, high: Double
+        if standing {
+            // Standing: the hands meet the chest a little short of upright, and the hang is
+            // where the straight arms reach them.
+            high = support == .sheet ? 68 : 78
+            bar = Self.chest(body, top, tilt: high, lie: lie)
+            if support == .post { bar = bar + Self.front(body, top, tilt: high, lie: lie) * 0.04 }
+            hang = Self.tilt(body, first, bar: bar, need: need, from: 5, upTo: high, lie: lie)
+        } else {
+            // Under a hold at its own height: at the hang the arms are straight and the middle
+            // of the chest is right under the hold (Snarr and Esco); the top is where the chest
+            // meets it.
+            let height: Double
+            switch support {
+            case .chairs: height = 0.88
+            case .table: height = 0.725
+            default: height = words.contains("high") ? 1.2 : 0.95
+            }
+            func over(_ tilt: Double) -> V { V(0, Self.chest(body, first, tilt: tilt, lie: lie).y, height) }
+            var low = -40.0, up = 85.0
+            for _ in 0..<40 {
+                let mid = (low + up) / 2
+                let s = Self.shoulders(body, first, tilt: mid, lie: lie)
+                if (V(0, s.y, s.z) - over(mid)).length > need { low = mid } else { up = mid }
+            }
+            hang = (low + up) / 2
+            bar = over(hang)
+            low = hang; up = 85
+            for _ in 0..<40 {
+                let t = (low + up) / 2
+                if Self.depth(body, top, tilt: t, lie: lie, bar: bar) > Self.chestFront { low = t } else { up = t }
+            }
+            high = (low + up) / 2
         }
-        p.append(Plan.rod(bar - V(1, 0, 0), bar + V(1, 0, 0), Self.barRadius, .metal))
-        for m in [-1.0, 1.0] {
-            p.append(Plan.disc(bar + V(m * 0.7, 0, 0), axis: V(1, 0, 0), radius: 0.03, thickness: 0.03, .metal))
-            p.append(Plan.rod(bar + V(m * 0.715, 0, 0), bar + V(m * 1.0, 0, 0), 0.025, .metal))
+        self.bar = bar
+        hangTilt = hang
+        topTilt = high
+
+        var hands: [String: V] = [:], across: [String: V] = [:]
+        for (s, m) in [("r", 1.0), ("l", -1.0)] {
+            switch support {
+            case .post:
+                hands[s] = bar + V(0, 0, m * 0.055)
+                across[s] = V(0, 0, -1)
+            case .doorway, .towel, .sheet:
+                hands[s] = bar + V(-m * half, 0, 0)
+                across[s] = V(0, 0, -1)
+            case .bars, .straps:
+                hands[s] = bar + V(-m * half, 0, 0)
+                across[s] = V(0, -1, 0)
+            default:
+                hands[s] = bar + V(-m * half, 0, 0)
+                across[s] = V(palmsUp ? m : -m, 0, 0)
+            }
+        }
+        self.hands = hands
+        self.across = across
+        kinds = support == .rack ? [.barbell] : support == .bars ? [.dipBars] : []
+
+        // The hold itself, standing on the floor.
+        var p: [PropPiece] = []
+        let toes = -0.3
+        switch support {
+        case .rack:
+            // A squat rack's two uprights with hooks, and an empty bar on them.
+            let height = bar.z
+            for x in [-0.6, 0.6] {
+                p.append(Plan.box(V(x, bar.y, (height + 0.35) / 2), (0.05, 0.05, height + 0.35), .metal))
+                p.append(Plan.box(V(x, bar.y, 0.02), (0.07, 0.9, 0.04), .metal))
+                p.append(Plan.box(V(x, bar.y + 0.06, height - Self.barRadius - 0.008), (0.05, 0.07, 0.016), .metal))
+                p.append(Plan.box(V(x, bar.y + 0.09, height), (0.05, 0.012, 0.04), .metal))
+            }
+            p.append(Plan.rod(bar - V(1, 0, 0), bar + V(1, 0, 0), Self.barRadius, .metal))
+            for m in [-1.0, 1.0] {
+                p.append(Plan.disc(bar + V(m * 0.7, 0, 0), axis: V(1, 0, 0), radius: 0.03, thickness: 0.03, .metal))
+                p.append(Plan.rod(bar + V(m * 0.715, 0, 0), bar + V(m * 1.0, 0, 0), 0.025, .metal))
+            }
+        case .chairs:
+            // A broomstick across the tops of two chair backs, the chairs either side of the body.
+            for x in [-0.72, 0.72] { p += Self.chair(V(x, bar.y, 0), facing: 1, backTop: bar.z - Self.barRadius) }
+            p.append(Plan.rod(bar - V(0.85, 0, 0), bar + V(0.85, 0, 0), Self.barRadius, .wood))
+        case .table:
+            // A table over the legs; the hands hold its near edge.
+            let depth = 0.85, top = bar.z + Self.barRadius
+            p.append(Plan.box(V(0, bar.y - depth / 2, top - 0.015), (1.3, depth, 0.03), .wood))
+            for x in [-0.6, 0.6] {
+                for y in [bar.y - 0.05, bar.y - depth + 0.05] {
+                    p.append(Plan.box(V(x, y, (top - 0.03) / 2), (0.05, 0.05, top - 0.03), .wood))
+                }
+            }
+        case .bars:
+            // Two low parallel bars on posts, one under each hand, running along the body.
+            for x in [-half, half] {
+                p.append(Plan.rod(V(x, bar.y - 0.9, bar.z), V(x, bar.y + 0.9, bar.z), 0.02, .metal))
+                for y in [bar.y - 0.85, bar.y + 0.85] {
+                    p.append(Plan.rod(V(x, y, 0), V(x, y, bar.z), 0.03, .metal))
+                    p.append(Plan.box(V(x, y, 0.01), (0.12, 0.3, 0.02), .metal))
+                }
+            }
+        case .straps:
+            // A bar high overhead on two posts; straps (or the ends of a rope) hang to the hands.
+            let anchor = V(0, bar.y, 2.25)
+            p.append(Plan.rod(anchor - V(0.75, 0, 0), anchor + V(0.75, 0, 0), 0.016, .metal))
+            for x in [-0.72, 0.72] {
+                p.append(Plan.box(V(x, bar.y, anchor.z / 2), (0.05, 0.05, anchor.z + 0.04), .metal))
+                p.append(Plan.box(V(x, bar.y, 0.02), (0.07, 0.9, 0.04), .metal))
+            }
+            let rope = words.contains("rope")
+            for s in ["r", "l"] {
+                guard let hand = hands[s] else { continue }
+                p.append(Plan.rod(V(hand.x * 0.4, bar.y, anchor.z), hand + V(0, 0, 0.05), rope ? 0.019 : 0.012,
+                                  rope ? .rubber : .dark))
+            }
+        case .doorway:
+            // A door frame: two jambs and the head; the hands hold the jambs' edges.
+            for m in [-1.0, 1.0] {
+                p.append(Plan.box(V(m * (half + 0.045), bar.y, 1.03), (0.09, 0.14, 2.06), .wood))
+            }
+            p.append(Plan.box(V(0, bar.y, 2.1), (2 * half + 0.18, 0.14, 0.09), .wood))
+        case .post:
+            // A post on a heavy foot, the feet either side of it.
+            p.append(Plan.rod(V(0, bar.y, 0), V(0, bar.y, 2.1), 0.03, .metal))
+            p.append(Plan.box(V(0, bar.y - 0.45, 0.015), (0.5, 0.5, 0.03), .metal))
+        case .towel:
+            // A towel looped round a post in front of the toes; one hand on each end.
+            let post = V(0, min(bar.y - 0.35, toes - 0.05), bar.z)
+            p.append(Plan.rod(V(0, post.y, 0), V(0, post.y, 2.1), 0.04, .metal))
+            p.append(Plan.box(V(0, post.y - 0.2, 0.015), (0.5, 0.5, 0.03), .metal))
+            for s in oneArm ? ["r"] : ["r", "l"] {
+                guard let hand = hands[s] else { continue }
+                let end = oneArm ? V(0, post.y + 0.04, post.z) : V(hand.x * 0.35, post.y + 0.04, post.z)
+                p.append(Plan.rod(end, hand + V(0, 0, 0.04), 0.02, .accent))
+            }
+        case .sheet:
+            // A bed sheet knotted over the top of a closed door; its two ends come to the hands.
+            let door = V(0, toes - 0.12, 2.0)
+            p.append(Plan.box(V(0, door.y - 0.02, 1.0), (0.85, 0.04, 2.0), .wood))
+            p.append(Plan.ball(V(0, door.y + 0.05, door.z - 0.03), 0.06, .pad))
+            for s in ["r", "l"] {
+                guard let hand = hands[s] else { continue }
+                p.append(Plan.rod(V(hand.x * 0.3, door.y + 0.03, door.z - 0.05), hand + V(0, 0, 0.04), 0.02, .pad))
+            }
+        }
+        // Raised heels rest on a third chair's seat, or on a flat bench across the feet.
+        if lie.heel > 0 {
+            if support == .chairs {
+                p += Self.chair(V(0, -0.3, 0), facing: 1, backTop: 0.88)
+            } else {
+                p.append(Plan.box(V(0, 0, lie.heel - 0.04), (1.2, 0.3, 0.08), .pad))
+                for x in [-0.5, 0.5] { p.append(Plan.box(V(x, 0, (lie.heel - 0.08) / 2), (0.06, 0.26, lie.heel - 0.08), .metal)) }
+            }
         }
         fixed = p
     }
 
-    /// The straight body tilted `tilt` degrees up from the floor about its heels, face up.
-    static func lie(_ body: Body3D, _ pose: JointPose, tilt: Double) -> (g: [String: Body3D.M], h: [String: Body3D.V]) {
+    /// A kitchen chair standing at `at`, its seat toward +y times `facing`, its back's top rail at `backTop`.
+    static func chair(_ at: V, facing: Double, backTop: Double) -> [PropPiece] {
+        let seat = 0.45, w = 0.42
+        var p: [PropPiece] = []
+        let centre = at + V(0, facing * w / 2, 0)
+        p.append(Plan.box(centre + V(0, 0, seat - 0.02), (w, w, 0.04), .wood))
+        for dx in [-w / 2 + 0.025, w / 2 - 0.025] {
+            for dy in [-w / 2 + 0.025, w / 2 - 0.025] {
+                p.append(Plan.box(centre + V(dx, dy, (seat - 0.04) / 2), (0.035, 0.035, seat - 0.04), .wood))
+            }
+            // The back posts, at the side away from the seat's front edge.
+            p.append(Plan.box(at + V(dx, facing * 0.02, (seat + backTop) / 2), (0.035, 0.035, backTop - seat), .wood))
+        }
+        p.append(Plan.box(at + V(0, facing * 0.02, backTop - 0.05), (w, 0.03, 0.1), .wood))
+        return p
+    }
+
+    /// The pose with the trunk and legs set for `tilt`.
+    static func posed(_ pose: JointPose, tilt: Double, lie: Lie) -> JointPose {
         var pose = pose
         pose.angles["trunk"] = -(90 - tilt)
-        let g = body.rotations(pose)
+        for s in ["", "L"] {
+            if lie.knees {
+                pose.angles["hipFlex" + s] = 0
+                pose.angles["kneeFlex" + s] = 90 - tilt
+                pose.angles["ankleDorsi" + s] = 0
+            } else if lie.flat {
+                pose.angles["ankleDorsi" + s] = tilt - 90
+            }
+        }
+        return pose
+    }
+
+    /// The straight body tilted `tilt` degrees up from the floor about its heels, face up.
+    static func lie(_ body: Body3D, _ pose: JointPose, tilt: Double, lie: Lie = Lie())
+        -> (g: [String: Body3D.M], h: [String: Body3D.V]) {
+        let g = body.rotations(posed(pose, tilt: tilt, lie: lie))
         let rel = body.place(g, root: V(0, 0, 0))
-        // The back of each heel rests on the floor.
+        // The back of each heel rests on the floor (or on the chair seat).
         let heelRest = V(0, 0.05, -(body.ankleHeight - 0.012))
         let heels = ["r", "l"].compactMap { s in rel["foot.\(s)"].map { $0 + (g["foot.\(s)"] ?? .identity) * heelRest } }
         let mid = heels.reduce(V(0, 0, 0), +) * (1 / Double(max(1, heels.count)))
-        let h = body.place(g, root: V(0, 0, 0) - mid)
+        let h = body.place(g, root: V(0, 0, lie.heel) - mid)
         return (g, h)
     }
 
+    static func shoulders(_ body: Body3D, _ pose: JointPose, tilt: Double, lie l: Lie) -> V {
+        let h = lie(body, pose, tilt: tilt, lie: l).h
+        return ((h["humerus.r"] ?? V(0, 0, 0)) + (h["humerus.l"] ?? V(0, 0, 0))) * 0.5
+    }
+
+    static func front(_ body: Body3D, _ pose: JointPose, tilt: Double, lie l: Lie) -> V {
+        (lie(body, pose, tilt: tilt, lie: l).g["thorax"] ?? .identity) * Body3D.forward
+    }
+
     /// The point of the chest the bar touches at the top, for the body tilted `tilt` degrees.
-    static func chest(_ body: Body3D, _ pose: JointPose, tilt: Double) -> V {
-        let (g, h) = lie(body, pose, tilt: tilt)
+    static func chest(_ body: Body3D, _ pose: JointPose, tilt: Double, lie l: Lie = Lie()) -> V {
+        let (g, h) = lie(body, pose, tilt: tilt, lie: l)
         let neck = h["neck"] ?? V(0, 0, 0), ribs = h["thorax"] ?? neck
         return neck + (ribs - neck) * chestDown + (g["thorax"] ?? .identity) * Body3D.forward * chestFront
     }
 
-    /// The tilt, at most `upTo`, at which the shoulders are the arms' length at `bend` from the
-    /// bar: the body comes up about the heels as the elbows bend.
-    static func tilt(_ body: Body3D, _ pose: JointPose, bar: V, half: Double, grip: HandGrip, bend: Double,
-                     upTo: Double) -> Double {
+    /// How far the bar is out in front of the line down the middle of the trunk.
+    static func depth(_ body: Body3D, _ pose: JointPose, tilt: Double, lie l: Lie, bar: V) -> Double {
+        let (g, h) = lie(body, pose, tilt: tilt, lie: l)
+        let neck = h["neck"] ?? V(0, 0, 0)
+        return (bar - V(0, neck.y, neck.z)).dot((g["thorax"] ?? .identity) * Body3D.forward)
+    }
+
+    /// The straight-line distance from the shoulder to the hand, in the body's side view.
+    static func need(_ body: Body3D, grip: HandGrip, half: Double, bend: Double) -> Double {
         let lateral = half - abs(body.head["humerus.r"]?.x ?? 0.18)
         let arm = body.reach("r", grip, bend: bend)
-        let need = max(0.05, arm * arm - lateral * lateral).squareRoot()
+        return max(0.05, arm * arm - lateral * lateral).squareRoot()
+    }
+
+    /// The tilt, from `from` up to `upTo`, at which the shoulders are `need` from the bar: the
+    /// body comes up about the heels as the elbows bend.
+    static func tilt(_ body: Body3D, _ pose: JointPose, bar: V, need: Double, from: Double, upTo: Double,
+                     lie l: Lie) -> Double {
         func gap(_ tilt: Double) -> Double {
-            let h = lie(body, pose, tilt: tilt).h
-            let mid = ((h["humerus.r"] ?? V(0, 0, 0)) + (h["humerus.l"] ?? V(0, 0, 0))) * 0.5
-            return (V(0, mid.y, mid.z) - bar).length - need
+            let mid = shoulders(body, pose, tilt: tilt, lie: l)
+            return (V(0, mid.y, mid.z) - V(0, bar.y, bar.z)).length - need
         }
         if gap(upTo) >= 0 { return upTo }
-        var low = 2.0, high = upTo
+        if gap(from) <= 0 { return from }
+        var low = from, high = upTo
         for _ in 0..<30 {
             let mid = (low + high) / 2
             if gap(mid) > 0 { low = mid } else { high = mid }
@@ -402,29 +751,52 @@ struct InvertedRowStaging: BodyStaging {
     func frame(_ pose: JointPose) -> (body: BodyFrame, props: [PropPiece]) {
         let bend = max(4, pose.angles["elbowFlex"] ?? 4)
         guard let grip = grips["r"] else { return (body.made(body.rotations(pose), body.heads(body.rotations(pose)), floor: 0), []) }
-        // Tilt up from the hang until the shoulders are the arms' bent length from the bar,
-        // never past the top, where the chest meets the bar.
-        let tilt = Self.tilt(body, pose, bar: bar, half: half, grip: grip, bend: bend, upTo: topTilt)
-        var (g, h) = Self.lie(body, pose, tilt: tilt)
+        // Tilt up from the hang until the shoulders are the arms' bent length from the hold,
+        // never past the top, where the chest meets it.
+        let need = Self.need(body, grip: grip, half: half, bend: bend)
+        let tilt = Self.tilt(body, pose, bar: bar, need: need, from: hangTilt, upTo: topTilt, lie: self.pose)
+        var posed = pose
+        if oneArm {
+            // The free arm lies along the side.
+            posed.angles["shoulderFlexL"] = 5
+            posed.angles["shoulderAbdL"] = 12
+            posed.angles["elbowFlexL"] = 12
+            posed.angles["forearmL"] = 0
+        }
+        var (g, h) = Self.lie(body, posed, tilt: tilt, lie: self.pose)
         let thorax = g["thorax"] ?? .identity
         for (s, m) in [("r", 1.0), ("l", -1.0)] {
-            guard let grip = grips[s] else { continue }
-            let pole = palmsUp ? thorax * V(-m * 0.3, 1, -0.7) : thorax * V(-m * 0.9, 1, -0.5)
-            body.hold(s, grip, at: bar + V(-m * half, 0, 0), across: V(palmsUp ? m : -m, 0, 0), pole: pole, &g, h)
+            if oneArm && s == "l" { continue }
+            guard let grip = grips[s], let at = hands[s], let line = across[s] else { continue }
+            let pole: V
+            switch support {
+            case .rack, .chairs, .table:
+                pole = palmsUp ? thorax * V(-m * 0.3, 1, -0.7) : thorax * V(-m * 0.9, 1, -0.5)
+            default:
+                pole = thorax * V(-m * 0.6, 1, -0.6)
+            }
+            body.hold(s, grip, at: at, across: line, pole: pole, &g, h)
         }
         h = body.place(g, root: h["pelvis"] ?? V(0, 0, 0))
-        return (body.made(g, h, floor: 0), [])
+        var props: [PropPiece] = []
+        if weighted, let pelvis = h["pelvis"] {
+            // A plate resting on the hips.
+            let up = (g["pelvis"] ?? .identity) * Body3D.forward
+            props.append(Plan.disc(pelvis + up * 0.14, axis: up, radius: 0.16, thickness: 0.03, .plate))
+        }
+        return (body.made(g, h, floor: 0), props)
     }
 }
 
 // MARK: - Standing band and one-arm cable row
 
 /// Standing tall and rowing toward a band tied to a post in front at chest height (lower for a
-/// low row), or one arm toward a cable pulley set at hand height on a mast (higher or lower for
-/// the scapular rows, where the arm stays straight). Both hands on
-/// handles, or the right hand alone while the left arm hangs. In a split stance the left foot
-/// is forward. The feet stay flat, the hands go where the keyframes carry them, and the band or
-/// cable runs straight from each handle to its anchor.
+/// low row), or toward a cable pulley set at hand height on a mast: one arm on a stirrup, or both
+/// hands on a V-bar from one pulley. In the high and low scapular rows the straight arm points up
+/// or down along the cable to its pulley. Both hands on handles, or the right hand alone while
+/// the left arm hangs. In a split stance the left foot is forward. The feet stay flat, the hands
+/// go where the keyframes carry them, and the band or cable runs straight from each handle to
+/// its anchor.
 struct StandingRowStaging: BodyStaging {
     typealias V = Body3D.V
     typealias M = Body3D.M
@@ -434,8 +806,11 @@ struct StandingRowStaging: BodyStaging {
     /// How far in front of the hands at full reach the anchor is, and how far below the hands
     /// the band is tied for a low row.
     static let ahead = 0.9, lowDrop = 0.35
-    /// How far above the hands the pulley is for a high scapular row.
-    static let highRise = 0.5
+    /// How far a high (or low) scapular row turns the straight arm up (or down) to point
+    /// along the cable at its pulley, in degrees: about 20 degrees above or below level.
+    static let scapularSwing = (high: 35.0, low: -25.0)
+    /// Half the width between the hands on a V-bar.
+    static let vHalf = 0.05
     /// A split stance: how far forward the left foot and back the right foot stand.
     static let split = (front: 0.32, back: 0.22)
 
@@ -448,26 +823,43 @@ struct StandingRowStaging: BodyStaging {
     let knelt: PostureStaging?
     /// Where the band is tied, or where the cable leaves the pulley's centre, for each hand.
     let ties: [String: V]
+    /// Both hands on one V-bar from a single pulley (a two-hand cable row).
+    let vBar: Bool
+    /// The turn added to the working arm's flexion for a high or low scapular row.
+    let swing: Double
     let kinds: [PropKind]
     let fixed: [PropPiece]
+
+    /// The pose with the working arm turned up or down toward the pulley.
+    func swung(_ pose: JointPose) -> JointPose {
+        guard swing != 0 else { return pose }
+        var pose = pose
+        pose.angles["shoulderFlex"] = (pose.angles["shoulderFlex"] ?? 0) + swing
+        return pose
+    }
 
     init?(_ guide: HowToGuide, _ body: Body3D) {
         let words = LegLoad.words(guide)
         let scapular = guide.subtypeID == "scapular-cable"
-        // A band row on both knees comes under the seated keyframes, which sit tall too.
-        let kneeling = guide.subtypeID == "seated" && guide.equipment == "band" && words.contains("kneeling")
+        // A band row on both knees comes under the seated (or seated one-arm) keyframes, which sit tall too.
+        let kneeling = (guide.subtypeID == "seated" || guide.subtypeID == "seated-one-arm") && guide.equipment == "band" && words.contains("kneeling")
         let one = guide.subtypeID == "standing-one-arm" || scapular || (kneeling && !words.isDisjoint(with: ["one", "single"]))
         let cable = guide.equipment == "cable-stack"
-        guard guide.subtypeID == "standing" || one || kneeling, guide.equipment == "band" || (cable && one) else { return nil }
+        // Two hands on a cable: one V-bar handle from a single pulley at chest height.
+        let vBar = cable && !one && guide.subtypeID == "standing" && !words.contains("twist")
+        guard guide.subtypeID == "standing" || one || kneeling, guide.equipment == "band" || (cable && (one || vBar)) else { return nil }
         guard words.contains("row"), scapular || kneeling || !words.isDisjoint(with: ["standing", "stance"]),
               words.isSubset(of: ["band", "resistance", "cable", "standing", "split", "stance", "row", "one", "single",
                                   "arm", "low", "high", "wide", "grip", "twist", "close", "neutral", "delt", "scapular",
-                                  "kneeling", "horizontal"]),
+                                  "kneeling", "horizontal", "v", "bar"]),
               let first = guide.keyframes.first?.pose,
               let r = body.grip("r", radius: Self.gripRadius), let l = body.grip("l", radius: Self.gripRadius),
               let ar = body.head["foot.r"], let al = body.head["foot.l"] else { return nil }
         self.body = body
         self.cable = cable
+        self.vBar = vBar
+        let swing = scapular ? (words.contains("high") ? Self.scapularSwing.high : words.contains("low") ? Self.scapularSwing.low : 0) : 0
+        self.swing = swing
         kinds = [cable ? .cable : .band]
         grips = ["r": r, "l": l]
         sides = one ? [("r", 1.0)] : [("r", 1.0), ("l", -1.0)]
@@ -482,17 +874,25 @@ struct StandingRowStaging: BodyStaging {
             knelt = nil
         }
         // The anchor in front of the hands at full reach, in line with each hand.
-        let stood = Self.place(first, body: body, ankles: ankles, knelt: knelt)
+        var turned = first
+        turned.angles["shoulderFlex"] = (first.angles["shoulderFlex"] ?? 0) + swing
+        let stood = Self.place(turned, body: body, ankles: ankles, knelt: knelt)
         var reach: [String: V] = [:]
         for (s, _) in sides { reach[s] = CardioSkiErgStaging.carried(s, stood.g, stood.h, grips) }
         guard let front = reach.values.map(\.y).min() else { return nil }
-        // A low row from a lower anchor; a scapular row from a pulley set high or low.
-        let drop = words.contains("low") ? Self.lowDrop : scapular && words.contains("high") ? -Self.highRise : 0
-        let post = front - Self.ahead
+        // A low row from a lower anchor; a scapular row from a pulley straight along the arm.
+        let drop = words.contains("low") && !scapular ? Self.lowDrop : 0
+        var post = front - Self.ahead
         var t: [String: V] = [:]
         for (s, _) in sides {
             guard let at = reach[s] else { continue }
-            t[s] = V(one ? at.x : at.x * 0.4, post, at.z - drop)
+            if scapular, let shoulder = stood.h["humerus.\(s)"] {
+                let line = (at - shoulder).unit
+                t[s] = at + line * (Self.ahead / max(0.3, -line.y))
+                post = t[s]?.y ?? post
+            } else {
+                t[s] = V(one ? at.x : vBar ? 0 : at.x * 0.4, post, at.z - drop)
+            }
         }
         ties = t
         var p: [PropPiece] = []
@@ -542,22 +942,39 @@ struct StandingRowStaging: BodyStaging {
     }
 
     func frame(_ pose: JointPose) -> (body: BodyFrame, props: [PropPiece]) {
+        let pose = swung(pose)
         var (g, h, root) = Self.place(pose, body: body, ankles: ankles, knelt: knelt)
         let thorax = g["thorax"] ?? .identity
         var p: [PropPiece] = []
-        for (s, m) in sides {
-            guard let grip = grips[s], let tie = ties[s], let shoulder = h["humerus.\(s)"],
+        // The hand along the line the keyframes' arm points, as far out as their elbow bend
+        // reaches: turning the hand to the handle must not bend or straighten the arm.
+        var ats: [String: V] = [:]
+        for (s, _) in sides {
+            guard let grip = grips[s], let shoulder = h["humerus.\(s)"],
                   let carried = CardioSkiErgStaging.carried(s, g, h, grips) else { continue }
-            // The hand along the line the keyframes' arm points, as far out as their elbow bend
-            // reaches: turning the hand to the handle must not bend or straighten the arm.
             let bend = pose.angles[s == "r" ? "elbowFlex" : "elbowFlexL"] ?? pose.angles["elbowFlex"] ?? 0
-            let at = shoulder + (carried - shoulder).unit * body.reach(s, grip, bend: bend)
+            ats[s] = shoulder + (carried - shoulder).unit * body.reach(s, grip, bend: bend)
+        }
+        if vBar, let r = ats["r"], let l = ats["l"] {
+            // Both hands close together on the V-bar's two grips, in front of the body's middle.
+            let mid = (r + l) * 0.5
+            ats = ["r": mid - V(Self.vHalf, 0, 0), "l": mid + V(Self.vHalf, 0, 0)]
+            if let tie = ties["r"] {
+                let eye = mid + (tie - mid).unit * 0.16
+                p.append(Plan.ball(eye, 0.016, .metal))
+                p.append(Plan.rod(eye, CableKit.rim(tie, from: eye, side: V(0, 0, 1)), CableKit.cable, .cable))
+                for at in [ats["r"], ats["l"]].compactMap({ $0 }) { p.append(Plan.rod(at, eye, 0.008, .dark)) }
+            }
+        }
+        for (s, m) in sides {
+            guard let grip = grips[s], let tie = ties[s], let at = ats[s] else { continue }
             // Palms facing: the handle stands upright across the band's or cable's line.
             let line = (tie - at).unit
             let across = (V(0, 0, 1) - line * line.z).unit
             body.hold(s, grip, at: at, across: across, pole: thorax * V(-m * 0.3, 1, -0.6), &g, h)
             let a = at - across * Self.halfHandle, b = at + across * Self.halfHandle
             p.append(Plan.rod(a, b, Self.gripRadius, .dark))
+            if vBar { continue }
             let eye = at + line * 0.1
             for end in [a, b] { p.append(Plan.rod(end, eye, 0.005, cable ? .metal : .accent)) }
             if cable {

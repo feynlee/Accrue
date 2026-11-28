@@ -135,8 +135,9 @@ struct PostureStagingTests {
     }
 
     @Test func faceDownLiesOnThePadWithTheArmsHanging() throws {
-        // Dumbbell row on an incline, barbell row on one, and a barbell row lying flat.
-        for id in ["1331", "0049", "3654"] {
+        // Dumbbell row on an incline and barbell row on one. (The flat seal rows have their
+        // own LyingRowStaging, checked below.)
+        for id in ["1331", "0049"] {
             let (g, s) = try staged(id)
             guard case .prone(let lean) = s.support else { Issue.record("\(id) is not face down"); continue }
             let pad = try #require(s.fixed.first)
@@ -174,6 +175,22 @@ struct PostureStagingTests {
                 } else {
                     for side in ["r", "l"] { #expect(try at(f, "hand.\(side)").z > 0.1, "\(id) hand in the floor") }
                 }
+            }
+        }
+    }
+
+    @Test func sealRowLiesFlatWithTheArmsHangingAndTheLegsOnTheBench() throws {
+        for id in ["3654", "8798", "4425"] {
+            let g = try guide(id)
+            let s = try #require(Stagings.make(g, body) as? LyingRowStaging, "\(id) is not a seal row")
+            let first = try #require(g.keyframes.first?.pose)
+            let f = s.frame(first).body
+            // Arms long, straight down from the shoulders; hips and knees resting on the pad.
+            let shoulder = try at(f, "humerus.r"), hand = try at(f, "hand.r")
+            #expect(shoulder.z - hand.z > 0.5 && abs(shoulder.y - hand.y) < 0.05, "\(id) arms hang")
+            for bone in ["femur.r", "shin.r", "thorax"] {
+                let gap = try at(f, bone).z - s.padTop
+                #expect(gap > 0.03 && gap < 0.16, "\(id) \(bone) \(gap) off the pad")
             }
         }
     }

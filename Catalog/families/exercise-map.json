@@ -1325,7 +1325,7 @@
  "0193": {
   "family": "row",
   "name": "cable one arm straight back high row (kneeling)",
-  "subtype": "seated",
+  "subtype": "seated-one-arm",
   "equipment": "cable-stack",
   "mods": {
    "position": "kneeling",
@@ -1706,7 +1706,7 @@
  "0248": {
   "family": "row",
   "name": "cambered bar lying row",
-  "subtype": "chest-supported",
+  "subtype": "lying",
   "equipment": "barbell",
   "mods": {
    "position": "lying"
@@ -6130,7 +6130,7 @@
  "0990": {
   "family": "row",
   "name": "band one arm twisting seated row",
-  "subtype": "seated",
+  "subtype": "seated-one-arm",
   "equipment": "band",
   "mods": {
    "position": "seated",
@@ -6521,7 +6521,7 @@
  "10112": {
   "family": "row",
   "name": "cable seated single arm lats focused row",
-  "subtype": "seated",
+  "subtype": "seated-one-arm",
   "equipment": "cable-stack",
   "mods": {
    "position": "seated",
@@ -7082,7 +7082,7 @@
  "10437": {
   "family": "row",
   "name": "cable single arm low row (with rope)",
-  "subtype": "seated",
+  "subtype": "seated-one-arm",
   "equipment": "cable-stack",
   "mods": {
    "side": "single"
@@ -7699,7 +7699,7 @@
  "10667": {
   "family": "row",
   "name": "cable kneeling single arm horizontal row",
-  "subtype": "seated",
+  "subtype": "seated-one-arm",
   "equipment": "cable-stack",
   "mods": {
    "position": "kneeling",
@@ -7709,7 +7709,7 @@
  "10668": {
   "family": "row",
   "name": "band kneeling single arm horizontal row",
-  "subtype": "seated",
+  "subtype": "seated-one-arm",
   "equipment": "band",
   "mods": {
    "position": "kneeling",
@@ -10517,7 +10517,7 @@
  "1205": {
   "family": "row",
   "name": "cable one arm twisting seated row",
-  "subtype": "seated",
+  "subtype": "seated-one-arm",
   "equipment": "cable-stack",
   "mods": {
    "position": "seated",
@@ -22155,7 +22155,7 @@
  "3654": {
   "family": "row",
   "name": "barbell lying row on rack",
-  "subtype": "chest-supported",
+  "subtype": "lying",
   "equipment": "barbell",
   "mods": {
    "position": "lying"
@@ -26656,7 +26656,7 @@
  "4423": {
   "family": "row",
   "name": "barbell lying close grip underhand row on rack",
-  "subtype": "chest-supported",
+  "subtype": "lying",
   "equipment": "barbell",
   "mods": {
    "position": "lying",
@@ -26666,7 +26666,7 @@
  "4424": {
   "family": "row",
   "name": "barbell lying close grip overhand row on rack",
-  "subtype": "chest-supported",
+  "subtype": "lying",
   "equipment": "barbell",
   "mods": {
    "position": "lying",
@@ -26676,7 +26676,7 @@
  "4425": {
   "family": "row",
   "name": "dumbbell lying close grip parallel row on rack",
-  "subtype": "chest-supported",
+  "subtype": "lying",
   "equipment": "dumbbell",
   "mods": {
    "position": "lying",
@@ -26686,7 +26686,7 @@
  "4426": {
   "family": "row",
   "name": "dumbbell lying wide grip row on rack",
-  "subtype": "chest-supported",
+  "subtype": "lying",
   "equipment": "dumbbell",
   "mods": {
    "position": "lying",
@@ -31267,7 +31267,7 @@
  "5369": {
   "family": "row",
   "name": "cable kneeling one arm row",
-  "subtype": "seated",
+  "subtype": "seated-one-arm",
   "equipment": "cable-stack",
   "mods": {
    "position": "kneeling",
@@ -31812,7 +31812,7 @@
  "5518": {
   "family": "row",
   "name": "cable kneeling leaning forward one arm row",
-  "subtype": "seated",
+  "subtype": "seated-one-arm",
   "equipment": "cable-stack",
   "mods": {
    "position": "kneeling",
@@ -32197,7 +32197,7 @@
  "5697": {
   "family": "row",
   "name": "dumbbell lying row on rack",
-  "subtype": "chest-supported",
+  "subtype": "lying",
   "equipment": "dumbbell",
   "mods": {
    "position": "lying"
@@ -34216,7 +34216,7 @@
  "6510": {
   "family": "row",
   "name": "cable single arm high row",
-  "subtype": "seated",
+  "subtype": "seated-one-arm",
   "equipment": "cable-stack",
   "mods": {
    "side": "single"
@@ -36442,7 +36442,7 @@
  "8299": {
   "family": "row",
   "name": "cable half kneeling single arm row v. 2",
-  "subtype": "seated",
+  "subtype": "seated-one-arm",
   "equipment": "cable-stack",
   "mods": {
    "position": "kneeling",
@@ -36919,7 +36919,7 @@
  "8798": {
   "family": "row",
   "name": "barbell lying seal row on rack",
-  "subtype": "chest-supported",
+  "subtype": "lying",
   "equipment": "barbell",
   "mods": {
    "position": "lying"
@@ -38028,7 +38028,7 @@
  "9875": {
   "family": "row",
   "name": "cable sitting bench single arm twisting row",
-  "subtype": "seated",
+  "subtype": "seated-one-arm",
   "equipment": "cable-stack",
   "mods": {
    "position": "seated",
