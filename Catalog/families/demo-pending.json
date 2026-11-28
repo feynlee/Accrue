@@ -15,5 +15,7 @@
  "1157": "deadlift: suspension hip hinge, no clear source (Li)",
  "2729": "deadlift: strongman implement not named (Li)",
  "11093": "deadlift: '2 3 deadlift', no source (Li)",
- "11058": "deadlift: hip support not described (Li)"
+ "11058": "deadlift: hip support not described (Li)",
+ "2563": "row: sled moves out of the app camera frame (shared BodyFraming fix)",
+ "2904": "row: sled moves out of the app camera frame (shared BodyFraming fix)"
 }

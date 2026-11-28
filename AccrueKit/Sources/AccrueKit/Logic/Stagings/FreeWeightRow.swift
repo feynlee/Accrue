@@ -458,11 +458,18 @@ struct LyingRowStaging: BodyStaging {
         return (contact(g, h), mid)
     }
 
-    /// The body face down with the chest on the pad.
+    /// The body face down with the chest on the pad. The hips and legs rest where a straight
+    /// lower back would put them, so a mistake that arches the back lifts the chest off the pad.
     static func lie(_ body: Body3D, _ pose: JointPose, padTop: Double) -> (g: [String: M], h: [String: V]) {
+        // The flat body keeps the pelvis's turn (trunk minus half the lumbar bend) and
+        // straightens the lower back.
+        var flat = pose
+        let lumbar = pose.angles["lumbar"] ?? 0
+        flat.angles["lumbar"] = 0
+        flat.angles["trunk"] = (pose.angles["trunk"] ?? 0) - lumbar / 2
+        let fg = body.rotations(flat)
+        let c = contact(fg, body.place(fg, root: V(0, 0, 0)))
         let g = body.rotations(pose)
-        let rel = body.place(g, root: V(0, 0, 0))
-        let c = contact(g, rel)
         return (g, body.place(g, root: V(0, -c.y, padTop - c.z)))
     }
 
@@ -526,7 +533,11 @@ struct InvertedRowStaging: BodyStaging {
     /// The body's tilt above the floor at the hang and at the top, in degrees.
     let hangTilt: Double, topTilt: Double
     let pose: Lie
+    let progress: PullProgress
     let oneArm: Bool
+    /// The power pull's free arm reaches as its keyframes say: back toward the floor at the
+    /// bottom, up toward the anchor at the top.
+    let freeArmMoves: Bool
     let weighted: Bool
     /// Where the bar meets the chest at the top: down the trunk from the joint at the base of
     /// the neck toward the bottom of the rib cage, and out in front of that line.
@@ -542,7 +553,7 @@ struct InvertedRowStaging: BodyStaging {
 
     init?(_ guide: HowToGuide, _ body: Body3D) {
         // The standing shoulder-blade row holds a post the same way, arms kept straight.
-        guard guide.subtypeID == "inverted" || guide.subtypeID == "scapular-inverted",
+        guard guide.subtypeID == "inverted" || guide.subtypeID == "scapular-inverted" || guide.subtypeID == "power-pull",
               [nil, "weighted", "battle-rope", "suspension", "band"].contains(guide.equipment) else { return nil }
         let words = LegLoad.words(guide)
         let known: Set<String> = ["inverted", "row", "underhand", "supinated", "grip", "back", "wide", "high", "bar",
@@ -564,6 +575,8 @@ struct InvertedRowStaging: BodyStaging {
             || (support == .suspension && words.isDisjoint(with: ["inverted", "elevated"]))
         // The power pull is a one-arm suspension row.
         oneArm = words.contains("one") || (words.contains("power") && words.contains("pull"))
+        freeArmMoves = guide.subtypeID == "power-pull"
+        progress = PullProgress(guide.keyframes)
         weighted = guide.equipment == "weighted" || (strapped && words.contains("weighted"))
         palmsUp = !words.isDisjoint(with: ["underhand", "supinated"])
         var lie = Lie()
@@ -600,31 +613,36 @@ struct InvertedRowStaging: BodyStaging {
             bar = Self.chest(body, top, tilt: high, lie: lie)
             if support == .post { bar = bar + Self.front(body, top, tilt: high, lie: lie) * 0.04 }
             hang = Self.tilt(body, first, bar: bar, need: need, from: 5, upTo: high, lie: lie)
+            if oneArm {
+                // One hand on the hold: the right arm is straight from its own shoulder.
+                let hand = bar + V(-half, 0, 0), arm = body.reach("r", r, bend: 4)
+                var low = 5.0, up = high
+                for _ in 0..<30 {
+                    let mid = (low + up) / 2
+                    let s = Self.lie(body, first, tilt: mid, lie: lie).h["humerus.r"] ?? hand
+                    if (s - hand).length > arm { low = mid } else { up = mid }
+                }
+                hang = (low + up) / 2
+            }
         } else {
-            // Under a hold at its own height: at the hang the arms are straight and the middle
-            // of the chest is right under the hold (Snarr and Esco); the top is where the chest
-            // meets it.
+            // Under a hold at its own height. The top is where the middle of the chest meets the
+            // hold (Snarr and Esco); the hang is where the arms are straight from it. The body
+            // turns about the heels, so at the hang the arms slant a little toward the feet.
             let height: Double
             switch support {
             case .chairs: height = 0.88
             case .table: height = 0.725
             default: height = words.contains("floor") ? 0.8 : words.contains("high") ? 1.2 : 0.95
             }
-            func over(_ tilt: Double) -> V { V(0, Self.chest(body, first, tilt: tilt, lie: lie).y, height) }
-            var low = -40.0, up = 85.0
+            var low = 0.0, up = 85.0
             for _ in 0..<40 {
                 let mid = (low + up) / 2
-                let s = Self.shoulders(body, first, tilt: mid, lie: lie)
-                if (V(0, s.y, s.z) - over(mid)).length > need { low = mid } else { up = mid }
-            }
-            hang = (low + up) / 2
-            bar = over(hang)
-            low = hang; up = 85
-            for _ in 0..<40 {
-                let t = (low + up) / 2
-                if Self.depth(body, top, tilt: t, lie: lie, bar: bar) > Self.chestFront { low = t } else { up = t }
+                if Self.chest(body, top, tilt: mid, lie: lie).z < height { low = mid } else { up = mid }
             }
             high = (low + up) / 2
+            bar = Self.chest(body, top, tilt: high, lie: lie)
+            bar.x = 0
+            hang = Self.tilt(body, first, bar: bar, need: need, from: 0, upTo: high, lie: lie)
         }
         self.bar = bar
         hangTilt = hang
@@ -707,7 +725,7 @@ struct InvertedRowStaging: BodyStaging {
             let anchor = V(0, bar.y, 2.25)
             p.append(Plan.rod(anchor - V(0.75, 0, 0), anchor + V(0.75, 0, 0), 0.016, .metal))
             for x in [-0.72, 0.72] {
-                p.append(Plan.box(V(x, bar.y, anchor.z / 2), (0.05, 0.05, anchor.z + 0.04), .metal))
+                p.append(Plan.box(V(x, bar.y, (anchor.z + 0.04) / 2), (0.05, 0.05, anchor.z + 0.04), .metal))
                 p.append(Plan.box(V(x, bar.y, 0.02), (0.07, 0.9, 0.04), .metal))
             }
             let rope = words.contains("rope")
@@ -721,7 +739,7 @@ struct InvertedRowStaging: BodyStaging {
             let anchor = V(0, bar.y, 2.25)
             p.append(Plan.rod(anchor - V(0.75, 0, 0), anchor + V(0.75, 0, 0), 0.016, .metal))
             for x in [-0.72, 0.72] {
-                p.append(Plan.box(V(x, bar.y, anchor.z / 2), (0.05, 0.05, anchor.z + 0.04), .metal))
+                p.append(Plan.box(V(x, bar.y, (anchor.z + 0.04) / 2), (0.05, 0.05, anchor.z + 0.04), .metal))
                 p.append(Plan.box(V(x, bar.y, 0.02), (0.07, 0.9, 0.04), .metal))
             }
             for s in ["r", "l"] {
@@ -890,14 +908,11 @@ struct InvertedRowStaging: BodyStaging {
     }
 
     func frame(_ pose: JointPose) -> (body: BodyFrame, props: [PropPiece]) {
-        let bend = max(4, pose.angles["elbowFlex"] ?? 4)
-        guard let grip = grips["r"] else { return (body.made(body.rotations(pose), body.heads(body.rotations(pose)), floor: 0), []) }
-        // Tilt up from the hang until the shoulders are the arms' bent length from the hold,
-        // never past the top, where the chest meets it.
-        let need = Self.need(body, grip: grip, half: half, bend: bend)
-        let tilt = Self.tilt(body, pose, bar: bar, need: need, from: hangTilt, upTo: topTilt, lie: self.pose)
+        // The body comes up from the hang to the top, where the chest meets the hold, as far
+        // as the elbows have bent through the pull.
+        let tilt = hangTilt + (topTilt - hangTilt) * progress(pose)
         var posed = pose
-        if oneArm {
+        if oneArm && !freeArmMoves {
             // The free arm lies along the side.
             posed.angles["shoulderFlexL"] = 5
             posed.angles["shoulderAbdL"] = 12
@@ -912,9 +927,9 @@ struct InvertedRowStaging: BodyStaging {
             let pole: V
             switch support {
             case .rack, .chairs, .table:
-                pole = palmsUp ? thorax * V(-m * 0.3, 1, -0.7) : thorax * V(-m * 0.9, 1, -0.5)
+                pole = palmsUp ? thorax * V(-m * 0.3, 1, -0.7) : thorax * V(-m * 0.75, 1, -0.5)
             default:
-                pole = thorax * V(-m * 0.6, 1, -0.6)
+                pole = thorax * V(-m * 0.45, 1, -0.6)
             }
             body.hold(s, grip, at: at, across: line, pole: pole, &g, h)
         }
@@ -1169,7 +1184,7 @@ struct OneArmBentRowStaging: BodyStaging {
     typealias M = Body3D.M
     typealias Plan = PropPlan
 
-    enum Load: Sendable { case cable, band, kettlebell, dumbbell, landmine, smith }
+    enum Load: Sendable { case cable, band, kettlebell, dumbbell, landmine, smith, lever }
     /// The staggered stance: how far forward the left foot and back the right foot stand, and
     /// the back knee's bend; the hips sit over the middle of the stance.
     static let stance = (front: 0.22, back: 0.16, backKnee: 10.0)
@@ -1177,11 +1192,14 @@ struct OneArmBentRowStaging: BodyStaging {
     /// thickness there.
     static let onThigh = 0.75, thighSkin = 0.065
     /// The landmine's plate: its radius, and how far in front of the hand it sits on the sleeve.
-    static let plate = 0.13, plateOn = 0.14
+    static let plate = 0.13, plateOn = 0.1
     /// Half the distance between a side-on Smith machine's rails, along the bar.
     static let smithRail = 0.75
-    /// How far a landmine's pivot is from the hand: most of a 2.2 m bar.
-    static let mine = 1.9
+    /// How far a landmine's pivot is from the hand at the base of the far sleeve: a 2.2 m bar
+    /// less one sleeve.
+    static let mine = 1.73
+    /// How far out past the hand the landmine's pivot is, so the bar passes outside the knee.
+    static let mineOut = 0.12
     /// The low pulley's height, and how far in front of the hanging hand it is.
     static let pulley = (z: 0.25, ahead: 0.8)
 
@@ -1194,8 +1212,10 @@ struct OneArmBentRowStaging: BodyStaging {
     let ankles: [String: V]
     /// The middle of the rack's safety arm under the free hand, or nil for a hand on the thigh.
     let rail: V?
+    /// Where the free hand rests flat on a bench in front, for the bench row.
+    let benchPalm: V?
     let pulleyAt: V?
-    /// From the landmine's pivot to the hand.
+    /// From the landmine's (or the lever's) pivot to the hand.
     let mineLength: Double
     let kinds: [PropKind]
     let fixed: [PropPiece]
@@ -1210,7 +1230,9 @@ struct OneArmBentRowStaging: BodyStaging {
         case "cable-stack" where words.isSubset(of: bent.union(["cable"])): load = .cable
         case "band" where words.isSubset(of: bent.union(["band", "resistance"])): load = .band
         case "kettlebell" where words.isSubset(of: bent.union(["kettlebell"])): load = .kettlebell
-        case "landmine" where words.isSubset(of: bent.union(["landmine"])): load = .landmine
+        case "landmine" where words.isSubset(of: bent.union(["landmine", "bench"])): load = .landmine
+        case "machine" where words.contains("lever") && words.isSubset(of: bent.union(["lever", "lats", "focused"])):
+            load = .lever
         case "smith-machine" where words.isSubset(of: bent.union(["smith"])): load = .smith
         case "dumbbell" where words.contains("kroc") || words.contains("rack"):
             guard words.isSubset(of: bent.union(["dumbbell", "kroc", "rack", "support"])) else { return nil }
@@ -1219,7 +1241,7 @@ struct OneArmBentRowStaging: BodyStaging {
         default: return nil
         }
         let radius = load == .kettlebell ? 0.012 : load == .dumbbell ? LegWeights.dumbbellGrip
-            : load == .landmine || load == .smith ? 0.014 : 0.015
+            : load == .landmine || load == .smith ? 0.014 : load == .lever ? 0.017 : 0.015
         guard words.contains("row"), let first = guide.keyframes.first?.pose,
               let grip = body.grip("r", radius: radius), let free = body.grip("l", radius: 0.02),
               let hand = body.flatHand("l", spread: 1.0),
@@ -1237,6 +1259,7 @@ struct OneArmBentRowStaging: BodyStaging {
         case .dumbbell: kinds = [.dumbbell]
         case .landmine: kinds = [.landmine]
         case .smith: kinds = [.smith]
+        case .lever: kinds = [.machine]
         }
         let ankles = ["r": V(ar.x, Self.stance.back, body.ankleHeight), "l": V(al.x, -Self.stance.front, body.ankleHeight)]
         self.ankles = ankles
@@ -1254,17 +1277,50 @@ struct OneArmBentRowStaging: BodyStaging {
         } else {
             rail = nil
         }
+        if words.contains("bench"), let shoulder = stood.h["humerus.l"] {
+            // A flat bench in front of the left foot; the free hand flat on it under the shoulder,
+            // the arm all but straight.
+            let top = shoulder.z - hand.wristLift - body.armSpan("l", bend: 8)
+            let palm = V(shoulder.x + 0.02, shoulder.y - 0.03, top)
+            benchPalm = palm
+            let cy = palm.y - 0.05, length = 0.9
+            p.append(Plan.box(V(palm.x + 0.02, cy, top - 0.035), (0.3, length, 0.07), .pad))
+            for y in [cy - length / 2 + 0.1, cy + length / 2 - 0.1] {
+                p.append(Plan.box(V(palm.x + 0.02, y, (top - 0.07) / 2), (0.06, 0.06, top - 0.07), .metal))
+                p.append(Plan.box(V(palm.x + 0.02, y, 0.02), (0.36, 0.06, 0.04), .metal))
+            }
+        } else {
+            benchPalm = nil
+        }
         if load == .landmine, let shoulder = stood.h["humerus.r"] {
-            // The pivot on the floor in front, in line with the hand hanging under the shoulder,
-            // a bar's length away. The bar is rigid, so the hand rises on an arc about the
-            // pivot: toward the ribs, ending a little in front of them.
+            // Facing away from the landmine: the pivot is on the floor behind, a little out to
+            // the side, and the hand holds the bar at the base of its far sleeve. The bar is
+            // rigid, so the hand rises on an arc about the pivot, up and back toward the ribs.
             let low = V(shoulder.x - 0.01, shoulder.y, shoulder.z - body.reach("r", grip, bend: 4))
             let z = 0.05
-            let at = V(low.x, low.y - max(0.5, Self.mine * Self.mine - (low.z - z) * (low.z - z)).squareRoot(), z)
+            let flat = max(0.5, Self.mine * Self.mine - (low.z - z) * (low.z - z) - Self.mineOut * Self.mineOut).squareRoot()
+            let at = V(low.x - Self.mineOut, low.y + flat, z)
             pulleyAt = at
             mineLength = Self.mine
             p.append(Plan.box(V(at.x, at.y, 0.025), (0.25, 0.25, 0.05), .metal))
             p.append(Plan.ball(at, 0.04, .dark))
+        } else if load == .lever, let shoulder = stood.h["humerus.r"],
+                  let top = guide.keyframes.max(by: { ($0.pose.angles["elbowFlex"] ?? 0) < ($1.pose.angles["elbowFlex"] ?? 0) }) {
+            // A plate-loaded lever with its axle low behind, as far from the hanging hand as
+            // from the hand beside the ribs; the hand moves on the arc about it.
+            let low = V(shoulder.x - 0.01, shoulder.y, shoulder.z - body.reach("r", grip, bend: 4))
+            let up = Self.stand(top.pose, body: body, ankles: ankles)
+            let high = (up.h["thorax"] ?? low) + (up.g["thorax"] ?? .identity) * OneArmRowStaging.besideRibs
+            let z = InclineRowStaging.axleHeight
+            let dy = high.y - low.y
+            let y = abs(dy) < 1e-6 ? high.y + 0.8
+                : ((high.y * high.y - low.y * low.y) + (high.z - z) * (high.z - z) - (low.z - z) * (low.z - z)) / (2 * dy)
+            let at = V(low.x - 0.06, y, z)
+            pulleyAt = at
+            mineLength = (V(at.x, low.y, low.z) - at).length
+            for dx in [-0.1, 0.1] { p.append(Plan.box(V(at.x + dx, y, (z + 0.04) / 2), (0.05, 0.08, z + 0.04), .metal)) }
+            p.append(Plan.rod(at - V(0.12, 0, 0), at + V(0.12, 0, 0), 0.025, .metal))
+            p.append(Plan.box(V(at.x, y, 0.02), (0.35, 0.12, 0.04), .metal))
         } else if load == .cable, let shoulder = stood.h["humerus.r"] {
             let at = V(shoulder.x, shoulder.y - Self.pulley.ahead, Self.pulley.z)
             pulleyAt = at
@@ -1313,6 +1369,8 @@ struct OneArmBentRowStaging: BodyStaging {
         // or closed on the rack's safety arm.
         if let rail {
             body.hold("l", free, at: rail, across: V(0, 1, 0), pole: V(1, 0.2, 0), &g, h)
+        } else if let benchPalm {
+            body.press("l", hand, at: benchPalm, fingers: Body3D.forward, pole: V(0.5, 1, 0), &g, h)
         } else if let hip = h["femur.l"], let knee = h["shin.l"] {
             let axis = (knee - hip).unit
             let ahead = Body3D.forward
@@ -1334,11 +1392,13 @@ struct OneArmBentRowStaging: BodyStaging {
             let bottom = shoulder.z - max(0.01, arm * arm - dx * dx - dy * dy).squareRoot()
             at = V(line.x, line.y, bottom + (high.z - bottom) * progress(pose))
         }
-        if load == .landmine, let pivot = pulleyAt {
-            // A rigid bar: the hand rises as the keyframes carry it, on the arc about the pivot.
-            let rise = min(at.z - pivot.z, mineLength * 0.9)
-            let reach = (mineLength * mineLength - rise * rise - (at.x - pivot.x) * (at.x - pivot.x)).squareRoot()
-            at = V(at.x, pivot.y + reach, pivot.z + rise)
+        if load == .landmine || load == .lever, let pivot = pulleyAt {
+            // A rigid bar: the hand goes to the point of its arc about the pivot behind that is
+            // nearest to where the keyframes carry it, so it comes up and back to the ribs.
+            let x = load == .lever ? pivot.x + 0.06 : pivot.x + Self.mineOut
+            let flat = max(0.0025, mineLength * mineLength - (x - pivot.x) * (x - pivot.x)).squareRoot()
+            let toward = V(0, at.y - pivot.y, at.z - pivot.z).unit
+            at = V(x, pivot.y + toward.y * flat, pivot.z + toward.z * flat)
         }
         var across = V(0, 1, 0)
         var p: [PropPiece] = []
@@ -1349,16 +1409,32 @@ struct OneArmBentRowStaging: BodyStaging {
         default: break
         }
         if load == .landmine, let pivot = pulleyAt {
-            // The hand closes round the end of the bar's sleeve, which runs forward and down to
-            // the pivot. One small plate sits on the sleeve just in front of the hand, small
-            // enough to pass under the chest at the top; a collar holds it.
+            // The hand closes round the bar at the base of the far sleeve; the bar runs back and
+            // down to the pivot behind. One small plate sits on the sleeve just past the hand,
+            // held by a collar, small enough to pass under the chest at the top.
             let along = (at - pivot).unit
             across = along
-            p.append(Plan.rod(pivot, at + along * 0.05, 0.014, .metal))
-            p.append(Plan.ball(at + along * 0.05, 0.02, .metal))
-            p.append(Plan.rod(at - along * 0.32, at - along * 0.07, 0.025, .metal))
-            p.append(Plan.disc(at - along * Self.plateOn, axis: along, radius: Self.plate, thickness: 0.035, .plate))
-            p.append(Plan.disc(at - along * (Self.plateOn + 0.035), axis: along, radius: 0.04, thickness: 0.025, .metal))
+            p.append(Plan.rod(pivot, at + along * 0.03, 0.014, .metal))
+            p.append(Plan.disc(at + along * 0.045, axis: along, radius: 0.025, thickness: 0.02, .metal))
+            p.append(Plan.rod(at + along * 0.055, at + along * 0.42, 0.025, .metal))
+            p.append(Plan.disc(at + along * (0.055 + Self.plateOn), axis: along, radius: Self.plate, thickness: 0.035, .plate))
+            p.append(Plan.disc(at + along * (0.09 + Self.plateOn), axis: along, radius: 0.04, thickness: 0.025, .metal))
+        } else if load == .lever, let pivot = pulleyAt {
+            // A neutral handle on a stem down to the lever's beam, which runs back to the axle;
+            // a plate on a peg out to the side.
+            across = V(0, 1, 0)
+            let hub = V(pivot.x, at.y, at.z)
+            let dir = (hub - pivot).unit
+            var away = V(0, -dir.z, dir.y)
+            if away.z > 0 { away = away * -1 }
+            let foot = hub + away * InclineRowStaging.stem
+            p.append(Plan.rod(at - across * 0.07, at + across * 0.07, 0.017, .dark))
+            p.append(Plan.rod(at, hub, 0.016, .metal))
+            p.append(Plan.rod(hub, foot, 0.02, .metal))
+            p.append(Plan.rod(pivot, foot, 0.028, .metal))
+            let peg = foot - dir * 0.3
+            p.append(Plan.rod(peg, peg + V(-0.16, 0, 0), 0.02, .metal))
+            p.append(Plan.disc(peg + V(-0.11, 0, 0), axis: V(1, 0, 0), radius: 0.15, thickness: 0.05, .plate))
         } else if load == .smith, let line = pulleyAt {
             // The bar front to back through the fist, between the rails, a plate past each.
             across = V(0, 1, 0)
@@ -1379,7 +1455,7 @@ struct OneArmBentRowStaging: BodyStaging {
         }
         // The elbow goes up past the back; with a landmine, whose bar keeps the hand forward,
         // it also points toward the hip so it stays close to the side.
-        let pole = load == .landmine ? V(-0.05, 1, -0.9) : V(-0.15, 1, -0.25)
+        let pole = V(-0.15, 1, -0.25)
         body.hold("r", grip, at: at, across: across, pole: thorax * pole, &g, h)
         h = body.place(g, root: root)
         switch load {

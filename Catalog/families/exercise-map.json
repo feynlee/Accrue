@@ -8303,7 +8303,7 @@
  "1086": {
   "family": "row",
   "name": "suspension power pull",
-  "subtype": "inverted",
+  "subtype": "power-pull",
   "equipment": "suspension",
   "mods": {
    "tempo": "explosive"
@@ -11404,7 +11404,7 @@
  "1330": {
   "family": "row",
   "name": "dumbbell reverse grip incline bench one arm row",
-  "subtype": "chest-supported",
+  "subtype": "chest-supported-db-one-arm",
   "equipment": "dumbbell",
   "mods": {
    "position": "incline",
@@ -32547,7 +32547,7 @@
  "5867": {
   "family": "row",
   "name": "kettlebell bent over alternate twist row",
-  "subtype": "alternating",
+  "subtype": "alternating-twist",
   "equipment": "kettlebell",
   "mods": {
    "position": "bent-over",
@@ -35383,7 +35383,7 @@
  "7230": {
   "family": "row",
   "name": "kettlebell gorilla row",
-  "subtype": "alternating",
+  "subtype": "gorilla",
   "equipment": "kettlebell"
  },
  "7231": {
@@ -35478,7 +35478,7 @@
  "7276": {
   "family": "row",
   "name": "bottle weighted gorilla row",
-  "subtype": "alternating",
+  "subtype": "gorilla",
   "equipment": "weighted"
  },
  "7277": {
@@ -37851,7 +37851,7 @@
  "9699": {
   "family": "row",
   "name": "dumbbell single arm chest supported row",
-  "subtype": "chest-supported",
+  "subtype": "chest-supported-db-one-arm",
   "equipment": "dumbbell",
   "mods": {
    "side": "single"

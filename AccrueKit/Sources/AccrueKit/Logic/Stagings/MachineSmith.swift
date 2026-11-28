@@ -106,8 +106,11 @@ struct MachineSmithStaging: LoopStaging {
         case "overhead-press":
             // Seated, the free bar is staged too near the head for a straight line to clear it.
             return guide.subtypeID == "seated" ? nil : (inner, .feet)
-        case "bench-press", "row":
+        case "bench-press":
             return (inner, .arms)
+        case "row":
+            // A chest-supported Smith row has its own rails where the bar meets the pad.
+            return guide.subtypeID == "chest-supported" ? nil : (inner, .arms)
         case "hip-thrust-bridge":
             // Off a bench only: on the floor the plates would have to go through it.
             return guide.subtypeID == nil ? (inner, .arms) : nil
