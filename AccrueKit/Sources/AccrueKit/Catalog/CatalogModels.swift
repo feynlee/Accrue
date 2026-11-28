@@ -355,9 +355,12 @@ public struct Exercise: Codable, Hashable, Sendable, Identifiable {
     /// "outdoor" or "indoor" for Accrue's cardio sessions, so Apple Watch starts the right
     /// workout and outdoor ones measure distance with GPS.
     public var location: String?
+    /// The 3D demo of this exercise is not verified yet (Catalog/families/demo-pending.json).
+    /// The app shows no demo for it, because a wrong demo teaches wrong form.
+    public var demoPending: Bool = false
 
     enum CodingKeys: String, CodingKey {
-        case id, name, family, subtype, equipment, mods, hidden, tracking, healthKit, group, location
+        case id, name, family, subtype, equipment, mods, hidden, tracking, healthKit, group, location, demoPending
     }
 
     public init(id: String, name: String, familyID: String?, subtypeID: String? = nil,
@@ -388,6 +391,7 @@ public struct Exercise: Codable, Hashable, Sendable, Identifiable {
         healthKit = try c.decodeIfPresent(String.self, forKey: .healthKit)
         group = try c.decodeIfPresent(String.self, forKey: .group)
         location = try c.decodeIfPresent(String.self, forKey: .location)
+        demoPending = try c.decodeIfPresent(Bool.self, forKey: .demoPending) ?? false
     }
 
     public func encode(to encoder: Encoder) throws {
@@ -403,6 +407,7 @@ public struct Exercise: Codable, Hashable, Sendable, Identifiable {
         try c.encodeIfPresent(healthKit, forKey: .healthKit)
         try c.encodeIfPresent(group, forKey: .group)
         try c.encodeIfPresent(location, forKey: .location)
+        if demoPending { try c.encode(demoPending, forKey: .demoPending) }
     }
 
     /// "barbell bench press" -> "Barbell bench press".
