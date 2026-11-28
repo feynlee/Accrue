@@ -31,7 +31,7 @@
   ],
   "setup": [
     "Feet about shoulder width, toes turned out a little (about 15-30°).",
-    "Bar on your upper back (or weight held at your chest), elbows under it.",
+    "Hold the load tight: a bar on your upper back, or a weight at your chest or in your hands; keep it close.",
     "Big breath into your belly and brace before each rep."
   ],
   "steps": [
@@ -91,7 +91,7 @@
     {
       "joint": "knees forward",
       "cue": "Let your knees pass your toes if your heels stay down.",
-      "why": "Holding the knees back cut knee load a little but raised hip load and forward lean a lot.",
+      "why": "Holding the knees back cut knee torque by about a fifth (22%) but raised hip torque about tenfold and the forward lean.",
       "refs": [
         "fry2003"
       ]
@@ -121,8 +121,8 @@
       "fix": "Push your knees out over your little toes; lighten the load.",
       "why": "Weak or late hip abductors let the thigh roll in, which stresses the knee.",
       "pose": {
-        "hipAbd": -12,
-        "hipRot": -15
+        "hipAbd": -15,
+        "hipRot": -22
       },
       "detect": {
         "metric": "kneeValgus",
@@ -159,8 +159,9 @@
       "fix": "Stop just above the depth where your back starts to round, and brace harder.",
       "why": "Rounding under load moves stress from the muscles to the discs and ligaments.",
       "pose": {
-        "lumbar": 20,
-        "trunk": 8
+        "lumbar": 50,
+        "trunk": -8,
+        "neck": -10
       },
       "detect": {
         "metric": "lumbar",
@@ -179,12 +180,12 @@
       "fix": "Lead with your chest; hips and shoulders rise together.",
       "why": "It moves the work off the quads onto the lower back.",
       "pose": {
-        "trunk": 20,
+        "trunk": 25,
         "kneeFlex": -20
       },
       "detect": {
-        "metric": "trunk",
-        "bad": "> 55"
+        "metric": "trunkShin",
+        "bad": "> 15"
       },
       "refs": [
         "myer2014",
@@ -201,7 +202,7 @@
   ],
   "variants": [
     {
-      "when": "front|goblet|zercher|front rack|safety bar",
+      "when": "front|goblet|zercher|front rack",
       "change": "Weight in front: trunk more upright (about 20-30° at the bottom), similar muscle work, less compressive load on the knee."
     },
     {
@@ -213,8 +214,16 @@
       "change": "Bar high on the traps: trunk more upright, deeper knees."
     },
     {
-      "when": "box|bench|chair|to bench|pin",
+      "when": "box|bench|chair|to bench",
       "change": "Sit to a box or pins: shins more vertical, depth set by the box."
+    },
+    {
+      "when": "pin|anderson|from blocks",
+      "change": "Pin (Anderson) squat: each rep starts and ends with the bar at rest on the rack pins at the bottom; brace, drive up from a dead stop, then lower the bar back onto the pins and let it settle."
+    },
+    {
+      "when": "safety bar|safety squat bar",
+      "change": "Safety squat bar: a cambered bar on the upper back with handles that come forward over the shoulders; the hands hold the handles in front. Same knee bend as a back squat with a more upright trunk."
     },
     {
       "when": "sumo|wide|plié",
@@ -230,7 +239,7 @@
     },
     {
       "when": "elevated heel|heel elevated|heels",
-      "change": "Heels on a wedge: knees travel further forward, more quads, easier for stiff ankles."
+      "change": "Heels on a wedge or small plates: the whole foot stays on them; knees travel further forward and the trunk stays more upright (more quads), easier for stiff ankles."
     },
     {
       "when": "pause|2 sec|hold",
@@ -313,12 +322,75 @@
           ]
         }
       ],
-      "variations": []
+      "variations": [],
+      "mistakes": [
+        {
+          "id": "high",
+          "name": "Hips above the knees",
+          "looks": "The back sits high on the wall and the thighs slope down to the knees.",
+          "fix": "Walk the feet out a little and slide down until the thighs are level.",
+          "why": "A shallow sit takes much of the work off the quads.",
+          "pose": {
+            "hipFlex": -30,
+            "kneeFlex": -38,
+            "ankleDorsi": -8
+          },
+          "detect": {
+            "metric": "kneeFlex",
+            "bad": "< 70"
+          },
+          "refs": [
+            "issa-wallsit",
+            "nasm-wallsit"
+          ],
+          "phase": "Hold"
+        },
+        {
+          "id": "knees",
+          "name": "Knees past the toes",
+          "looks": "The feet are too close to the wall, so the shins lean forward and the knees go out past the toes.",
+          "fix": "Walk the feet out until the knees are over the ankles.",
+          "why": "Knees forward of the toes put more stress on the front of the knee.",
+          "pose": {
+            "kneeFlex": 20,
+            "ankleDorsi": 20
+          },
+          "detect": {
+            "metric": "shinLean",
+            "bad": "> 10"
+          },
+          "refs": [
+            "issa-wallsit",
+            "nasm-wallsit"
+          ],
+          "phase": "Hold"
+        },
+        {
+          "id": "back",
+          "name": "Back off the wall",
+          "looks": "The shoulders come away from the wall and the trunk leans forward over the thighs.",
+          "fix": "Press the back of the shoulders and the pelvis into the wall; brace the abs.",
+          "why": "Leaning forward moves the load off the thighs and onto the lower back.",
+          "pose": {
+            "trunk": 20,
+            "hipFlex": 20
+          },
+          "detect": {
+            "metric": "trunk",
+            "bad": "> 10"
+          },
+          "refs": [
+            "nasm-wallsit",
+            "issa-wallsit"
+          ],
+          "phase": "Hold"
+        }
+      ]
     },
     {
       "id": "front",
       "name": "Front or goblet squat",
-      "match": "front|goblet|zercher|safety bar|front rack",
+      "match": "^(?!.*safety).*(front|goblet|zercher|front rack)",
       "change": "Weight held at the chest or front of the shoulders; trunk stays more upright. A front squat is more upright than a back squat with similar muscle work and less knee compression; a low-bar back squat leans the most.",
       "keyframes": [
         {
@@ -374,7 +446,7 @@
           "shoulderFlex": 35,
           "shoulderAbd": 20,
           "elbowFlex": 135,
-          "note": "Hip crease below the knees; trunk more upright than in a back squat; knees over the toes, heels down.",
+          "note": "Hip crease below the knees; trunk more upright than in a back squat; knees over the toes, whole foot down.",
           "refs": [
             "gullett2009",
             "glassbrook2017"
@@ -476,7 +548,7 @@
           "ankleDorsi": 22,
           "shoulderFlex": 0,
           "elbowFlex": 5,
-          "note": "Thighs about level; knees over the toes, heels down; trunk upright.",
+          "note": "Thighs level or below (lower when the feet are raised); knees over the toes, whole foot down; trunk upright.",
           "refs": [
             "escamilla2001b",
             "lorenzetti2018"
@@ -520,7 +592,7 @@
       "id": "overhead",
       "name": "Overhead squat",
       "match": "overhead|arms overhead|overhead reach",
-      "change": "Arms locked overhead, wide grip if using a bar; needs an upright trunk and mobile shoulders.",
+      "change": "The weight is held overhead on a locked arm: a bar or two weights in both hands, or one weight in one hand. Needs an upright trunk and mobile shoulders.",
       "keyframes": [
         {
           "t": 0.0,
@@ -536,7 +608,7 @@
           "shoulderFlex": 170,
           "shoulderAbd": 30,
           "elbowFlex": 0,
-          "note": "Tall; arms locked straight above the shoulders (wide grip on a bar); feet shoulder width, toes out.",
+          "note": "Tall; arm or arms locked straight above the shoulders, the weight over the middle of the feet; feet shoulder width, toes out.",
           "refs": [
             "myer2014"
           ]
@@ -574,7 +646,7 @@
           "shoulderFlex": 160,
           "shoulderAbd": 30,
           "elbowFlex": 0,
-          "note": "Hip crease below the knees; trunk upright, arms locked overhead; knees over the toes, heels down.",
+          "note": "Hip crease below the knees; trunk upright, the weight still locked overhead; knees over the toes, whole foot down.",
           "refs": [
             "myer2014",
             "kubo2019"
@@ -620,7 +692,7 @@
       "id": "box",
       "name": "Box squat",
       "match": "box|bench|chair|to bench",
-      "change": "Sit back to a box at about knee height, touch without relaxing, stand up. Wider stance and more upright shins than a free squat; the trunk leans further.",
+      "change": "Sit back to a box or bench at about knee height, touch without relaxing, stand up. Wider stance and more upright shins than a free squat; with a bar on the back the trunk leans further, with a weight at the chest it stays more upright.",
       "keyframes": [
         {
           "t": 0.0,
@@ -767,7 +839,7 @@
           "protraction": -0.6,
           "elevation": -0.2
         },
-        "note": "Stand tall, weight over the middle of the feet; feet about shoulder width, toes out a little; the load held tight (a bar on the upper back with the elbows down).",
+        "note": "Stand tall, weight over the middle of the feet; feet about shoulder width, toes out a little; brace and hold the load tight and close.",
         "refs": [
           "myer2014",
           "hk-squat",
@@ -792,7 +864,7 @@
           "protraction": -0.6,
           "elevation": -0.2
         },
-        "note": "Hips and knees bend together; knees move forward and out over the toes; heels down, chest up.",
+        "note": "Hips and knees bend together; knees move forward and out over the toes; whole foot down, chest up.",
         "refs": [
           "myer2014",
           "fry2003"
@@ -816,7 +888,7 @@
           "protraction": -0.6,
           "elevation": -0.2
         },
-        "note": "Hip crease below the top of the knees; knees over the toes, heels down; back flat, trunk leaning about as far as the shins.",
+        "note": "Hip crease below the top of the knees; knees over the toes, whole foot down; back flat, trunk leaning no further forward than the shins.",
         "refs": [
           "myer2014",
           "dai2020",
@@ -896,6 +968,16 @@
         "id": "lumbar",
         "label": "Lower back rounding",
         "good": "under 10"
+      },
+      {
+        "id": "trunkShin",
+        "label": "Trunk lean minus shin lean on the way up",
+        "good": "-10 to 10 (trunk about parallel to the shins)"
+      },
+      {
+        "id": "shinLean",
+        "label": "Shin lean forward from vertical (wall sit)",
+        "good": "0-5"
       }
     ],
     "basis": "Bottom: knee bend 124-129 in experienced lifters below parallel (giustino2024, glassbrook2017) and 140 in kubo2019's full squat; trunk lean 38 +/- 6 near parallel in a back squat (dai2020) and about parallel to the shins (myer2014). Stance, toe-out, bar and grip from myer2014, lorenzetti2018, hk-squat and jmu-backsquat. The staging plants the feet, keeps the load over the middle of the feet and pushes the knees out over the toes, so hipAbd and hipRot only set the stance at the top; their bottom values are chosen so a body posed from the angles alone keeps its feet in place. Arm angles estimated for a back-squat grip.",
@@ -1086,6 +1168,41 @@
       "key": "wiles2017",
       "cite": "Wiles JD, Goldring N, Coleman D. Home-based isometric exercise training induced reductions resting blood pressure. Eur J Appl Physiol. 2017;117(1):83-93.",
       "url": "https://pure.canterbury.ac.uk/en/publications/home-based-isometric-exercise-training-induced-reductions-resting-2/"
+    },
+    {
+      "key": "nasm-wallsit",
+      "cite": "National Academy of Sports Medicine. Wall sits: how trainers can program this isometric staple. NASM blog.",
+      "url": "https://blog.nasm.org/wall-sits"
+    },
+    {
+      "key": "issa-wallsit",
+      "cite": "International Sports Sciences Association. Master the wall sit: good form, variations, common mistakes. ISSA blog.",
+      "url": "https://issaonline.com/blog/post/master-the-wall-sit-good-form-variations-common-mistakes"
+    },
+    {
+      "key": "hecker2018",
+      "cite": "Hecker KA, Carlson LA, Lawrence MA. Effects of the safety squat bar on trunk and lower-body mechanics during a back squat. J Strength Cond Res. 2019 (published online October 2018).",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/30363042/"
+    },
+    {
+      "key": "vandentillaar2021",
+      "cite": "van den Tillaar R, Kristiansen EL, Larsen S. A biomechanical comparison of the safety-bar, high-bar and low-bar squat around the sticking region among recreationally resistance-trained men and women. Int J Environ Res Public Health. 2021;18(16):8351.",
+      "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC8392107/"
+    },
+    {
+      "key": "onnit-landmine",
+      "cite": "Onnit Academy. How to do the landmine squat: hack squats, goblet squats, and more.",
+      "url": "https://www.onnit.com/academy/how-to-do-the-landmine-squat-hack-squats-goblet-squats-and-more"
+    },
+    {
+      "key": "coach-landmine",
+      "cite": "Coach magazine. How to nail the landmine squat.",
+      "url": "https://www.coachweb.com/leg-exercises/4920/how-to-nail-the-landmine-squat"
+    },
+    {
+      "key": "plt-anderson",
+      "cite": "PowerliftingTechnique.com. Anderson squat: how to, benefits, and programming.",
+      "url": "https://powerliftingtechnique.com/anderson-squat/"
     }
   ],
   "confidence": "high"

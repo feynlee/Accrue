@@ -25597,13 +25597,11 @@
  "4218": {
   "family": "squat",
   "name": "safety bar front squat",
-  "subtype": "front",
   "equipment": "barbell"
  },
  "4219": {
   "family": "squat",
   "name": "safety bar elevated heel squat",
-  "subtype": "front",
   "equipment": "barbell"
  },
  "4220": {

@@ -1591,5 +1591,33 @@
  "swinton2012": {
   "cite": "Swinton PA, Lloyd R, Keogh JWL, Agouris I, Stewart AD. A biomechanical comparison of the traditional squat, powerlifting squat, and box squat. J Strength Cond Res. 2012;26(7):1805-1816.",
   "url": "https://doi.org/10.1519/JSC.0b013e3182577067"
+ },
+ "nasm-wallsit": {
+  "cite": "National Academy of Sports Medicine. Wall sits: how trainers can program this isometric staple. NASM blog.",
+  "url": "https://blog.nasm.org/wall-sits"
+ },
+ "issa-wallsit": {
+  "cite": "International Sports Sciences Association. Master the wall sit: good form, variations, common mistakes. ISSA blog.",
+  "url": "https://issaonline.com/blog/post/master-the-wall-sit-good-form-variations-common-mistakes"
+ },
+ "hecker2018": {
+  "cite": "Hecker KA, Carlson LA, Lawrence MA. Effects of the safety squat bar on trunk and lower-body mechanics during a back squat. J Strength Cond Res. 2019 (published online October 2018).",
+  "url": "https://pubmed.ncbi.nlm.nih.gov/30363042/"
+ },
+ "vandentillaar2021": {
+  "cite": "van den Tillaar R, Kristiansen EL, Larsen S. A biomechanical comparison of the safety-bar, high-bar and low-bar squat around the sticking region among recreationally resistance-trained men and women. Int J Environ Res Public Health. 2021;18(16):8351.",
+  "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC8392107/"
+ },
+ "onnit-landmine": {
+  "cite": "Onnit Academy. How to do the landmine squat: hack squats, goblet squats, and more.",
+  "url": "https://www.onnit.com/academy/how-to-do-the-landmine-squat-hack-squats-goblet-squats-and-more"
+ },
+ "coach-landmine": {
+  "cite": "Coach magazine. How to nail the landmine squat.",
+  "url": "https://www.coachweb.com/leg-exercises/4920/how-to-nail-the-landmine-squat"
+ },
+ "plt-anderson": {
+  "cite": "PowerliftingTechnique.com. Anderson squat: how to, benefits, and programming.",
+  "url": "https://powerliftingtechnique.com/anderson-squat/"
  }
 }

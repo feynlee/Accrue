@@ -195,7 +195,7 @@ struct LegStagingTests {
     @Test func squatHoldsAndSetupsKeepTheirEquipmentInPlace() throws {
         // Every new hold stays planted, and nothing round goes through the floor.
         for id in ["0127", "0533", "4123", "2966", "2323", "4089", "0852", "4128", "0784", "1580", "3194", "7626",
-                   "5304", "4178", "4064", "3530", "3184", "5659", "2431", "5301", "3392", "1566", "5096"] {
+                   "5304", "4178", "4064", "3530", "3184", "5659", "2431", "5301", "3392", "1566", "5096", "4218", "4219"] {
             let plan = try staged(id)
             let frames = loop(plan)
             let first = try #require(frames.first).body
@@ -207,7 +207,10 @@ struct LegStagingTests {
                 // Free arms (3392) swing up with the fast rise out of the bottom: the hands go
                 // further in one of 48 steps there, without a break in the motion.
                 for bone in ["pelvis", "neck", "hand.r", "hand.l", "shin.r", "shin.l"] {
-                    let jump = id == "3392" && bone.hasPrefix("hand") ? 0.16 : 0.09
+                    // Off steps or benches the squat goes deeper than its keyframes, so the
+                    // rise out of the bottom covers more ground in each step.
+                    let deep = ["2431", "5301"].contains(id) ? 0.12 : 0.09
+                    let jump = id == "3392" && bone.hasPrefix("hand") ? 0.16 : deep
                     #expect(far(try at(frames[i - 1].body, bone), try at(f.body, bone)) < jump, "\(id) \(bone) jumps at \(f.t)")
                 }
             }
@@ -314,7 +317,10 @@ struct LegStagingTests {
                 // Free arms (3392) swing up with the fast rise out of the bottom: the hands go
                 // further in one of 48 steps there, without a break in the motion.
                 for bone in ["pelvis", "neck", "hand.r", "hand.l", "shin.r", "shin.l"] {
-                    let jump = id == "3392" && bone.hasPrefix("hand") ? 0.16 : 0.09
+                    // Off steps or benches the squat goes deeper than its keyframes, so the
+                    // rise out of the bottom covers more ground in each step.
+                    let deep = ["2431", "5301"].contains(id) ? 0.12 : 0.09
+                    let jump = id == "3392" && bone.hasPrefix("hand") ? 0.16 : deep
                     #expect(far(try at(frames[i - 1].body, bone), try at(f.body, bone)) < jump, "\(id) \(bone) jumps at \(f.t)")
                 }
             }

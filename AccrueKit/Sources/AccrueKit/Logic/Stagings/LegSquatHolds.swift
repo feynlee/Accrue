@@ -109,6 +109,9 @@ struct SquatSetup: Sendable {
         func only(_ more: String...) -> Bool { words.isSubset(of: plain.union(more)) }
         switch guide.equipment {
         case "barbell":
+            // A safety squat bar: on the upper back, held by its handles in front. ("Front" in
+            // a name of one is not a front squat: the bar cannot be held on the front.)
+            if words.isSuperset(of: ["safety", "bar"]) { return only("barbell", "safety", "bar", "front") ? .safetyBar : nil }
             if words.contains("zercher") { return only("barbell", "zercher") ? .zercher : nil }
             if words.subtracting(["barbell"]) == ["frankenstein", "squat"] { return .frankenstein }
             if front {
@@ -159,7 +162,7 @@ extension LegLoad {
     /// A bar that rests on the shoulders, which a loaded bar's weight keeps over the middle of the feet.
     var barbell: Bool {
         switch self {
-        case .back, .front, .frankenstein: return true
+        case .back, .front, .frankenstein, .safetyBar: return true
         default: return false
         }
     }
@@ -169,6 +172,32 @@ extension LegLoad {
     static let zercherBar = V(0, -0.27, -0.36), zercherFists = V(0, -0.3, -0.08)
     /// A plate held to the chest: its middle from the base of the neck, and its radius.
     static let plateAtChest = V(0, -0.29, -0.2), plateRadius = 0.16
+
+    /// A safety squat bar in the rib cage's axes from the base of the neck: the straight yoke
+    /// behind the neck (`ssbYoke` either side of the middle), cambered ends that drop forward
+    /// and down to the sleeves, and a handle from each side of the pad forward over the
+    /// shoulder to the hand.
+    static let ssbYoke = 0.27, ssbDrop = V(0, -0.07, -0.2), ssbSleeve = 0.45
+    static func ssbHandle(_ neck: V, _ thorax: M, _ m: Double) -> (start: V, end: V) {
+        (neck + thorax * (Self.onBack + V(-m * 0.1, 0, 0.03)), neck + thorax * V(-m * 0.15, -0.32, -0.14))
+    }
+    static func ssbHandleAlong(_ m: Double) -> V { V(-m * 0.05, -0.32 - 0.079, -0.17).unit }
+    static func safetyBarPieces(neck: V, x: V, y: V, z: V) -> [PropPiece] {
+        func at(_ p: V) -> V { neck + x * p.x + y * p.y + z * p.z }
+        let mid = Self.onBack
+        var p = [PropPlan.rod(at(mid - V(ssbYoke, 0, 0)), at(mid + V(ssbYoke, 0, 0)), LegWeights.barRadius + 0.003, .metal),
+                 // The pad over the yoke, round the back of the neck.
+                 PropPlan.rod(at(mid + V(-0.13, 0.01, 0.02)), at(mid + V(0.13, 0.01, 0.02)), 0.05, .pad)]
+        for m in [1.0, -1.0] {
+            let corner = mid + V(-m * ssbYoke, 0, 0), sleeve = corner + ssbDrop + V(-m * 0.05, 0, 0)
+            p.append(PropPlan.rod(at(corner), at(sleeve), LegWeights.barRadius + 0.003, .metal))
+            p.append(PropPlan.rod(at(sleeve), at(sleeve + V(-m * ssbSleeve, 0, 0)), 0.025, .metal))
+            p.append(PropPlan.disc(at(sleeve + V(-m * 0.3, 0, 0)), axis: x, radius: LegWeights.plateRadius, thickness: 0.07, .plate))
+            let handle = (start: mid + V(-m * 0.1, 0, 0.03), end: V(-m * 0.15, -0.32, -0.14))
+            p.append(PropPlan.rod(at(handle.start), at(handle.end), 0.017, .dark))
+        }
+        return p
+    }
 
     /// How much of a back squat's trunk lean a squat with the weight in front keeps: the
     /// front squat's 25 degrees at the bottom against the back squat's 37.
@@ -185,7 +214,7 @@ extension LegLoad {
 
     var squatKinds: [PropKind] {
         switch self {
-        case .zercher, .frankenstein: return [.barbell]
+        case .zercher, .frankenstein, .safetyBar: return [.barbell]
         case .racked(let kettlebell, _), .hang(let kettlebell): return [kettlebell ? .kettlebell : .dumbbell]
         case .plate: return [.plate]
         case .band: return [.band]
@@ -200,6 +229,7 @@ extension LegLoad {
         case .hang(let kettlebell): return (kettlebell ? LegLoad.hornRadius : LegLoad.headRadius, 0)
         case .racked(let kettlebell, _): return (kettlebell ? LegLoad.hornRadius : LegWeights.dumbbellGrip, 0)
         case .landmine: return (0.025, 0)
+        case .safetyBar: return (0.017, 0)
         case .trapBar: return (0.015, 0)
         default: return (LegWeights.dumbbellGrip, 0)
         }
@@ -212,8 +242,9 @@ extension LegLoad {
             // Arms straight out in front, level with the floor however far the trunk leans,
             // the shoulders pushed forward under the bar.
             pose.scapula = Scapula(protraction: 0.8, elevation: 0.3, upRot: 10)
+            // Palms down, the wrists straight in line with the forearms.
             pose.angles.merge(["shoulderFlex": 90 + trunk, "shoulderAbd": 6, "shoulderRot": 0, "elbowFlex": 0,
-                               "forearm": 0]) { $1 }
+                               "forearm": 90, "wristExt": 15]) { $1 }
         case .racked(_, let single):
             pose.scapula = nil
             if single {
@@ -222,7 +253,7 @@ extension LegLoad {
                                    "forearmL": 0]) { $1 }
             }
         case .prisoner: pose.scapula = Scapula(protraction: -0.5, elevation: 0.1, upRot: 25)
-        case .zercher, .plate, .band, .landmine, .hang, .trapBar: pose.scapula = nil
+        case .zercher, .plate, .band, .landmine, .hang, .trapBar, .safetyBar: pose.scapula = nil
         default: break
         }
     }
@@ -239,6 +270,7 @@ extension LegLoad {
         case .plate(let reach):
             return reach ? (shoulders + V(0, -0.6, -0.04), 0.2) : (neck + thorax * Self.plateAtChest, 0.25)
         case .landmine: return (neck + thorax * Self.headAtChest, 0.25)
+        case .safetyBar: return (neck + thorax * Self.onBack, 1.0)
         case .trapBar: return (shoulders + V(0, 0, -0.6), 1.0)
         default: return nil
         }
@@ -272,6 +304,15 @@ extension LegLoad {
             return [V(h["pelvis"]?.x ?? 0, mid.y, mid.z)]
         case .frankenstein:
             return [at]
+        case .safetyBar:
+            // The yoke lies where a back squat's bar does; its handles come forward over the
+            // shoulders and the hands hold their ends in front of the chest, elbows down.
+            for (s, m) in sides {
+                guard let grip = grips[s] else { continue }
+                let (_, end) = Self.ssbHandle(neck, thorax, m)
+                body.hold(s, grip, at: end, across: thorax * Self.ssbHandleAlong(m), pole: thorax * V(-m * 0.25, 0.1, -1), &g, h)
+            }
+            return [neck, thorax * V(1, 0, 0), thorax * V(0, 1, 0), thorax * V(0, 0, 1)]
         case .racked(let kettlebell, let single):
             // For each weight: its handle, a point along the handle, and (a kettlebell) the
             // way from the handle to the bell.
@@ -288,9 +329,9 @@ extension LegLoad {
                 } else {
                     // The handle in front of the shoulder, its back head resting on the top of it,
                     // the elbows pointing ahead at about shoulder height.
-                    let point = shoulder + thorax * V(m * 0.03, -0.1, 0.08)
+                    let point = shoulder + thorax * V(m * 0.06, -0.1, 0.08)
                     let along = thorax * V(0, -1, 0)
-                    body.hold(s, grip, at: point, across: along, pole: thorax * V(-m * 0.1, -1, -0.1), &g, h)
+                    body.hold(s, grip, at: point, across: along, pole: thorax * V(m * 0.15, -1, 0.05), &g, h)
                     held += [point, point + along]
                 }
             }
@@ -411,6 +452,9 @@ extension LegLoad {
         case .band:
             return held.map { PropPlan.rod($0 - V(0.06, 0, 0), $0 + V(0.06, 0, 0), 0.014, .dark) }
         case .trapBar: return held.first.map { CarryStaging.trapBar($0) } ?? []
+        case .safetyBar:
+            guard held.count == 4 else { return [] }
+            return Self.safetyBarPieces(neck: held[0], x: held[1], y: held[2], z: held[3])
         default: return []
         }
     }
@@ -424,6 +468,8 @@ enum SquatGear {
     typealias Plan = PropPlan
 
     static let benchTop = 0.42, pinRadius = 0.016
+    /// The length of a band from under the foot to the hand at which it starts to go slack.
+    static let bandRest = 1.25
     /// The small plates under raised heels: their thickness and radius.
     static let heelPlate = 0.025, heelPlateRadius = 0.06
     /// How far in front of the back of the heel the heel rests on its plate's front edge.
@@ -528,6 +574,13 @@ enum SquatGear {
                     path.append(knee + V(-m * 0.08, 0, 0))
                 }
                 path.append(hand)
+                // Low in the squat the band is shorter than its resting length and hangs slack
+                // from the knee to the hand, bowing out and down.
+                let length = zip(path, path.dropFirst()).map { ($1 - $0).length }.reduce(0, +)
+                if let a = path.dropLast().last, length < Self.bandRest {
+                    let d = (hand - a).length, sag = (3 * d * (Self.bandRest - length) / 8).squareRoot()
+                    path.insert((a + hand) * 0.5 + V(-m * 0.6, 0, -0.8).unit * sag, at: path.count - 1)
+                }
                 for (a, b) in zip(path, path.dropFirst()) { p.append(Plan.rod(a, b, 0.008, .accent)) }
             }
         }
