@@ -60,43 +60,51 @@
     {
       "joint": "shoulder blades",
       "cue": "Shoulders down and back before the arms bend.",
-      "why": "The lower trapezius fires first and starts the pull; it is more active in the pull-up than the chin-up.",
+      "why": "Coaches set the shoulder blades first from the dead hang; the lower trapezius fires early and works more in the pull-up than the chin-up.",
       "refs": [
+        "marines-pullup",
+        "nasm-chinpull",
         "youdas2010"
       ]
     },
     {
       "joint": "elbows",
-      "cue": "Drive your elbows down to your back pockets.",
+      "cue": "Drive your elbows down to your ribs.",
       "why": "The lats are the main mover (over 100% MVIC in testing) and finish the pull with the biceps.",
       "refs": [
+        "ace-pullup",
         "youdas2010",
         "dickie2017"
       ]
     },
     {
       "joint": "grip",
-      "cue": "Hands just outside your shoulders; avoid very wide or behind-the-neck pulls.",
-      "why": "Wide and palms-toward pulls showed shoulder positions linked with impingement risk; shoulder-width front pulls are safer.",
+      "cue": "Hands a little wider than your shoulders; avoid very wide or behind-the-neck pulls.",
+      "why": "Self-chosen grips are about 1.2-1.5 times shoulder (biacromial) width; wide pulls showed shoulder positions linked with impingement risk.",
       "refs": [
+        "ortega2021",
+        "nasm-pullup",
         "prinold2016"
       ]
     },
     {
       "joint": "body",
-      "cue": "Ribs down, legs together, no swing.",
-      "why": "The trunk muscles work to keep the body still; swinging turns it into a different, kipping skill.",
+      "cue": "Ribs down, glutes tight, legs straight and together. No swing.",
+      "why": "A slightly hollow, still body keeps the work in the back and arms; swinging and kicking add momentum.",
       "refs": [
-        "youdas2010",
-        "doma2013"
+        "marines-pullup",
+        "nasm-chinpull",
+        "garavaglia2024"
       ]
     },
     {
       "joint": "range",
       "cue": "Straight arms at the bottom, chin over the bar at the top.",
-      "why": "Full elbow range is about 90-100° in a strict rep; partial reps cut the work done.",
+      "why": "A full rep is a dead hang to chin over the bar; the elbow moves through about 90-100° in a strict rep.",
       "refs": [
-        "youdas2010"
+        "marines-pullup",
+        "youdas2010",
+        "ortega2021"
       ]
     }
   ],
@@ -128,12 +136,13 @@
       "refs": [
         "prinold2016",
         "escamilla2009"
-      ]
+      ],
+      "phase": "Top"
     },
     {
       "id": "half",
       "name": "Half reps",
-      "looks": "Arms never straighten at the bottom, or the chin never reaches the bar.",
+      "looks": "The chin stops below the bar, or the arms never straighten at the bottom.",
       "fix": "Lower to straight arms each rep; use a band if you cannot finish.",
       "why": "Strict reps move the elbow through about 90-100°; short reps skip the hardest part.",
       "pose": {
@@ -144,8 +153,10 @@
         "bad": "> 30 at bottom"
       },
       "refs": [
+        "marines-pullup",
         "youdas2010"
-      ]
+      ],
+      "phase": "Top"
     },
     {
       "id": "swing",
@@ -163,8 +174,11 @@
         "bad": "> 30"
       },
       "refs": [
-        "prinold2016"
-      ]
+        "marines-pullup",
+        "prinold2016",
+        "garavaglia2024"
+      ],
+      "phase": "Pull"
     },
     {
       "id": "chin",
@@ -180,19 +194,21 @@
         "bad": "< -20"
       },
       "refs": [
+        "marines-pullup",
         "nsca2016"
-      ]
+      ],
+      "phase": "Top"
     }
   ],
   "safety": [
     "Shoulder pain: use a shoulder-width or neutral grip and avoid behind-the-neck pulls.",
     "Elbow pain: try a neutral grip or rings so the hands can turn.",
-    "Drop off with bent knees; do not let go from a high hang onto straight legs."
+    "Step down or drop off with bent knees; do not let go from a high hang onto straight legs."
   ],
   "variants": [
     {
       "when": "chin|supinated|underhand|reverse grip|biceps",
-      "change": "Palms toward you: more biceps and chest; less lower trapezius; elbow range a little larger (about 100°)."
+      "change": "Palms toward you, hands about shoulder width: more biceps and chest; less lower trapezius; elbow range a little larger."
     },
     {
       "when": "neutral|hammer|parallel",
@@ -200,7 +216,7 @@
     },
     {
       "when": "wide",
-      "change": "Hands about 2x shoulder width: shorter range and shoulder positions linked with more impingement risk."
+      "change": "Hands about 1.5 times shoulder width (about twice the bony shoulder width): shorter range and shoulder positions linked with more impingement risk."
     },
     {
       "when": "rear|behind",
@@ -236,36 +252,947 @@
       "id": "assisted",
       "name": "Assisted pull-up",
       "match": "assist|band assisted|seated.*pull|seated.*chin|between chairs|bench pull|box|partner|jumping|sliding",
-      "change": "Feet on a box or floor, knee on a pad, or a band under the feet takes part of the body weight. Same arm and shoulder-blade path."
+      "change": "Kneel on the pad of an assisted machine, or put one knee or foot in a band looped over the bar. It takes part of your weight; the arm and shoulder-blade path is the same.",
+      "mistakes": [
+        {
+          "id": "shrug",
+          "name": "Shoulders shrug up",
+          "looks": "Shoulders ride up to the ears and the neck disappears at the top.",
+          "fix": "Pull your shoulders down first and keep them down.",
+          "why": "Pulling with elevated shoulder blades reduces space under the acromion at high arm angles.",
+          "pose": {
+            "scapula": {
+              "elevation": 0.7,
+              "protraction": 0.3
+            },
+            "neck": -15
+          },
+          "detect": {
+            "metric": "scapElevation",
+            "bad": "> 0.4 at top"
+          },
+          "refs": [
+            "prinold2016",
+            "escamilla2009"
+          ],
+          "phase": "Top"
+        },
+        {
+          "id": "half",
+          "name": "Half reps",
+          "looks": "The chin stops below the bar, or the arms never straighten at the bottom.",
+          "fix": "Lower to straight arms each rep; use a band if you cannot finish.",
+          "why": "Strict reps move the elbow through about 90-100°; short reps skip the hardest part.",
+          "pose": {
+            "elbowFlex": -60
+          },
+          "detect": {
+            "metric": "elbowFlex",
+            "bad": "> 30 at bottom"
+          },
+          "refs": [
+            "marines-pullup",
+            "youdas2010"
+          ],
+          "phase": "Top"
+        },
+        {
+          "id": "chin",
+          "name": "Chin reaches",
+          "looks": "The head pokes forward and up to get the chin over the bar.",
+          "fix": "Keep a long neck and bring your chest to the bar.",
+          "why": "Reaching with the neck fakes the last few centimetres and strains the neck.",
+          "pose": {
+            "neck": -30
+          },
+          "detect": {
+            "metric": "neck",
+            "bad": "< -20"
+          },
+          "refs": [
+            "marines-pullup",
+            "nsca2016"
+          ],
+          "phase": "Top"
+        }
+      ]
     },
     {
-      "id": "negative",
-      "name": "Negative and hold",
-      "match": "negative|eccentric|isometric|hold|top pull up hold|half pull|top half",
-      "change": "Jump or step to the top position, then hold or lower slowly for 3-5 seconds."
-    },
-    {
-      "id": "hang",
-      "name": "Dead hang",
-      "match": "one handed hang|handboard|dead hang|^hang",
-      "change": "Hold the bottom position for time. Passive hang: shoulders relax up. Active hang: shoulders pulled down with straight arms.",
+      "id": "scapular",
+      "name": "Scapular pull-up",
+      "match": "scapular|scapula pull",
+      "change": "Arms stay straight. Only the shoulder blades move: down and back to lift the body a few cm, then up again.",
+      "loop": "rep",
+      "seconds": 3.0,
       "keyframes": [
         {
           "t": 0.0,
           "phase": "Hang",
           "trunk": 0,
-          "hipFlex": 0,
+          "neck": 0,
+          "hipFlex": 5,
           "kneeFlex": 0,
+          "ankleDorsi": -30,
           "shoulderFlex": 165,
-          "shoulderAbd": 20,
-          "elbowFlex": 5,
+          "shoulderAbd": 30,
+          "elbowFlex": 3,
           "forearm": 80,
           "wristExt": 0,
           "scapula": {
             "protraction": 0.2,
-            "elevation": 0.5,
-            "upRot": 45
+            "elevation": 0.8,
+            "upRot": 50
+          },
+          "note": "Dead hang: arms straight and relaxed, shoulders up toward the ears, shoulder blades rotated up.",
+          "refs": [
+            "catalyst-scappull",
+            "masterclass-scappull",
+            "prinold2016"
+          ]
+        },
+        {
+          "t": 0.35,
+          "phase": "Set",
+          "trunk": -3,
+          "neck": 0,
+          "hipFlex": 5,
+          "kneeFlex": 0,
+          "ankleDorsi": -30,
+          "shoulderFlex": 160,
+          "shoulderAbd": 30,
+          "elbowFlex": 5,
+          "forearm": 80,
+          "wristExt": 0,
+          "scapula": {
+            "protraction": -0.2,
+            "elevation": -0.2,
+            "upRot": 40
+          },
+          "note": "Shoulder blades pull down and slightly back; the body rises a few cm. Elbows stay straight.",
+          "refs": [
+            "catalyst-scappull",
+            "masterclass-scappull"
+          ]
+        },
+        {
+          "t": 0.65,
+          "trunk": -3,
+          "neck": 0,
+          "hipFlex": 5,
+          "kneeFlex": 0,
+          "ankleDorsi": -30,
+          "shoulderFlex": 160,
+          "shoulderAbd": 30,
+          "elbowFlex": 5,
+          "forearm": 80,
+          "wristExt": 0,
+          "scapula": {
+            "protraction": -0.2,
+            "elevation": -0.2,
+            "upRot": 40
           }
+        },
+        {
+          "t": 1.0,
+          "trunk": 0,
+          "neck": 0,
+          "hipFlex": 5,
+          "kneeFlex": 0,
+          "ankleDorsi": -30,
+          "shoulderFlex": 165,
+          "shoulderAbd": 30,
+          "elbowFlex": 3,
+          "forearm": 80,
+          "wristExt": 0,
+          "scapula": {
+            "protraction": 0.2,
+            "elevation": 0.8,
+            "upRot": 50
+          }
+        }
+      ],
+      "steps": [
+        {
+          "phase": "Hang",
+          "text": "Hang from the bar with straight arms and relaxed shoulders."
+        },
+        {
+          "phase": "Set",
+          "text": "Pull your shoulder blades down and back to lift your body a little. Keep the arms straight; pause, then lower slowly."
+        }
+      ],
+      "mistakes": [
+        {
+          "id": "bend",
+          "name": "Arms bend",
+          "looks": "The elbows bend and it turns into a small pull-up.",
+          "fix": "Keep the arms long; only the shoulders move.",
+          "why": "The drill trains the shoulder blades alone; bent arms hand the work to the biceps.",
+          "pose": {
+            "elbowFlex": 40
+          },
+          "detect": {
+            "metric": "elbowFlex",
+            "bad": "> 15"
+          },
+          "refs": [
+            "catalyst-scappull",
+            "masterclass-scappull"
+          ],
+          "phase": "Set"
+        },
+        {
+          "id": "swing",
+          "name": "Swinging",
+          "looks": "The legs swing forward to throw the body up.",
+          "fix": "Legs together, glutes tight, move slowly.",
+          "why": "Momentum replaces the shoulder-blade muscles the drill is for.",
+          "pose": {
+            "hipFlex": 35,
+            "kneeFlex": 40
+          },
+          "detect": {
+            "metric": "hipFlex",
+            "bad": "> 20"
+          },
+          "refs": [
+            "marines-pullup"
+          ],
+          "phase": "Set"
+        }
+      ]
+    },
+    {
+      "id": "l-sit",
+      "name": "L-sit pull-up",
+      "match": "\\bl-pull|\\bl pull|l-sit pull|l sit pull|l-sit chin|l sit chin",
+      "change": "Legs held straight out in front at hip height (an L) for the whole rep: adds hip flexor and abdominal work.",
+      "muscles": {
+        "primary": [
+          "lats",
+          "biceps",
+          "abs"
+        ],
+        "secondary": [
+          "hip-flexors",
+          "lower-traps",
+          "mid-traps",
+          "rhomboids",
+          "rear-delts",
+          "brachialis",
+          "brachioradialis",
+          "wrist-flexors"
+        ]
+      },
+      "keyframes": [
+        {
+          "t": 0.0,
+          "phase": "Hang",
+          "trunk": 0,
+          "neck": 0,
+          "hipFlex": 90,
+          "kneeFlex": 0,
+          "ankleDorsi": -30,
+          "shoulderFlex": 160,
+          "shoulderAbd": 30,
+          "elbowFlex": 5,
+          "forearm": 80,
+          "wristExt": 0,
+          "scapula": {
+            "protraction": -0.2,
+            "elevation": -0.2,
+            "upRot": 40
+          },
+          "note": "Arms straight, shoulders set down; straight legs lifted to hip height, toes pointed: an L.",
+          "refs": [
+            "gornation-lpullup",
+            "dummies-lsit"
+          ]
+        },
+        {
+          "t": 0.22,
+          "phase": "Pull",
+          "trunk": -8,
+          "neck": 0,
+          "hipFlex": 82,
+          "kneeFlex": 0,
+          "ankleDorsi": -30,
+          "shoulderFlex": 95,
+          "shoulderAbd": 40,
+          "elbowFlex": 90,
+          "forearm": 80,
+          "wristExt": 5,
+          "scapula": {
+            "protraction": -0.5,
+            "elevation": -0.4,
+            "upRot": 25
+          },
+          "note": "Elbows drive down; the legs stay level and still, knees locked.",
+          "refs": [
+            "gornation-lpullup",
+            "ace-pullup"
+          ]
+        },
+        {
+          "t": 0.34,
+          "phase": "Top",
+          "trunk": -12,
+          "neck": 0,
+          "hipFlex": 78,
+          "kneeFlex": 0,
+          "ankleDorsi": -30,
+          "shoulderFlex": 20,
+          "shoulderAbd": 30,
+          "elbowFlex": 135,
+          "forearm": 80,
+          "wristExt": 5,
+          "scapula": {
+            "protraction": -0.7,
+            "elevation": -0.5,
+            "upRot": 10
+          },
+          "note": "Chin over the bar, chest toward it; legs still at hip height.",
+          "refs": [
+            "gornation-lpullup",
+            "marines-pullup"
+          ]
+        },
+        {
+          "t": 0.55,
+          "trunk": -12,
+          "neck": 0,
+          "hipFlex": 78,
+          "kneeFlex": 0,
+          "ankleDorsi": -30,
+          "shoulderFlex": 20,
+          "shoulderAbd": 30,
+          "elbowFlex": 135,
+          "forearm": 80,
+          "wristExt": 5,
+          "scapula": {
+            "protraction": -0.7,
+            "elevation": -0.5,
+            "upRot": 10
+          }
+        },
+        {
+          "t": 0.78,
+          "phase": "Lower",
+          "trunk": -8,
+          "neck": 0,
+          "hipFlex": 82,
+          "kneeFlex": 0,
+          "ankleDorsi": -30,
+          "shoulderFlex": 95,
+          "shoulderAbd": 40,
+          "elbowFlex": 90,
+          "forearm": 80,
+          "wristExt": 5,
+          "scapula": {
+            "protraction": -0.5,
+            "elevation": -0.4,
+            "upRot": 25
+          },
+          "note": "Lower under control to straight arms, keeping the L.",
+          "refs": [
+            "gornation-lpullup"
+          ]
+        },
+        {
+          "t": 1.0,
+          "trunk": 0,
+          "neck": 0,
+          "hipFlex": 90,
+          "kneeFlex": 0,
+          "ankleDorsi": -30,
+          "shoulderFlex": 160,
+          "shoulderAbd": 30,
+          "elbowFlex": 5,
+          "forearm": 80,
+          "wristExt": 0,
+          "scapula": {
+            "protraction": -0.2,
+            "elevation": -0.2,
+            "upRot": 40
+          }
+        }
+      ],
+      "steps": [
+        {
+          "phase": "Hang",
+          "text": "Hang with straight arms and shoulders down, then lift your straight legs to hip height."
+        },
+        {
+          "phase": "Pull",
+          "text": "Drive your elbows down; keep the legs level and still."
+        },
+        {
+          "phase": "Top",
+          "text": "Chin over the bar, legs still in the L."
+        },
+        {
+          "phase": "Lower",
+          "text": "Lower under control to straight arms without dropping the legs."
+        }
+      ],
+      "mistakes": [
+        {
+          "id": "drop",
+          "name": "Legs drop",
+          "looks": "The feet sink below hip height as you pull.",
+          "fix": "Lift the legs first, then pull; bend the knees (tuck) if you cannot hold them up.",
+          "why": "The L is the point of the drill; dropped legs turn it into a normal pull-up with a swing.",
+          "pose": {
+            "hipFlex": -40
+          },
+          "detect": {
+            "metric": "hipFlex",
+            "bad": "< 70"
+          },
+          "refs": [
+            "gornation-lpullup"
+          ],
+          "phase": "Top"
+        },
+        {
+          "id": "knees",
+          "name": "Knees bend",
+          "looks": "The knees bend and the feet drop.",
+          "fix": "Lock the knees and point the toes.",
+          "why": "Bent knees shorten the lever and take the work off the abdominals.",
+          "pose": {
+            "kneeFlex": 60
+          },
+          "detect": {
+            "metric": "kneeFlex",
+            "bad": "> 20"
+          },
+          "refs": [
+            "gornation-lpullup",
+            "dummies-lsit"
+          ],
+          "phase": "Pull"
+        },
+        {
+          "id": "shrug",
+          "name": "Shoulders shrug up",
+          "looks": "Shoulders ride up to the ears at the top.",
+          "fix": "Pull your shoulders down first and keep them down.",
+          "why": "Pulling with elevated shoulder blades reduces space under the acromion at high arm angles.",
+          "pose": {
+            "scapula": {
+              "elevation": 0.7,
+              "protraction": 0.3
+            },
+            "neck": -15
+          },
+          "detect": {
+            "metric": "scapElevation",
+            "bad": "> 0.4 at top"
+          },
+          "refs": [
+            "prinold2016"
+          ],
+          "phase": "Top"
+        }
+      ]
+    },
+    {
+      "id": "top-hold",
+      "name": "Top hold",
+      "match": "top pull up hold|isometric hold|flexed arm hang|bent arms? chin",
+      "change": "Step or jump up so the chin is over the bar, then hold the top position for time.",
+      "loop": "hold",
+      "seconds": 4.0,
+      "keyframes": [
+        {
+          "t": 0.0,
+          "phase": "Top",
+          "trunk": -12,
+          "neck": 0,
+          "hipFlex": 5,
+          "kneeFlex": 0,
+          "ankleDorsi": -30,
+          "shoulderFlex": 20,
+          "shoulderAbd": 30,
+          "elbowFlex": 135,
+          "forearm": 80,
+          "wristExt": 5,
+          "scapula": {
+            "protraction": -0.7,
+            "elevation": -0.5,
+            "upRot": 10
+          },
+          "note": "Chin over the bar, head neutral; elbows down by the ribs, shoulders down. Hold still, legs together.",
+          "refs": [
+            "marines-pullup",
+            "healthline-negative"
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "phase": "Top",
+          "text": "Step up so your chin is over the bar. Hold with shoulders down and elbows by your ribs; step down when done."
+        }
+      ],
+      "mistakes": [
+        {
+          "id": "shrug",
+          "name": "Shoulders shrug up",
+          "looks": "Shoulders ride up to the ears during the hold.",
+          "fix": "Pull your shoulders down and keep them down.",
+          "why": "Holding with elevated shoulder blades reduces space under the acromion.",
+          "pose": {
+            "scapula": {
+              "elevation": 0.7,
+              "protraction": 0.3
+            },
+            "neck": -15
+          },
+          "detect": {
+            "metric": "scapElevation",
+            "bad": "> 0.4"
+          },
+          "refs": [
+            "prinold2016"
+          ],
+          "phase": "Top"
+        },
+        {
+          "id": "chin",
+          "name": "Chin reaches",
+          "looks": "The head tips back to keep the chin over the bar.",
+          "fix": "Keep a long neck; hold lower if you must.",
+          "why": "Reaching with the neck fakes the position and strains the neck.",
+          "pose": {
+            "neck": -30
+          },
+          "detect": {
+            "metric": "neck",
+            "bad": "< -20"
+          },
+          "refs": [
+            "marines-pullup"
+          ],
+          "phase": "Top"
+        }
+      ]
+    },
+    {
+      "id": "top-half",
+      "name": "Top-half pull-up",
+      "match": "top half|half pull",
+      "change": "Pull only through the top half: from elbows at about 90° to chin over the bar, and back to 90°.",
+      "keyframes": [
+        {
+          "t": 0.0,
+          "phase": "Pull",
+          "trunk": -8,
+          "neck": 0,
+          "hipFlex": 5,
+          "kneeFlex": 0,
+          "ankleDorsi": -30,
+          "shoulderFlex": 95,
+          "shoulderAbd": 40,
+          "elbowFlex": 90,
+          "forearm": 80,
+          "wristExt": 5,
+          "scapula": {
+            "protraction": -0.5,
+            "elevation": -0.4,
+            "upRot": 25
+          },
+          "note": "Start with elbows at about 90°, upper arms about level, shoulders down.",
+          "refs": [
+            "marines-pullup",
+            "youdas2010"
+          ]
+        },
+        {
+          "t": 0.3,
+          "phase": "Top",
+          "trunk": -12,
+          "neck": 0,
+          "hipFlex": 5,
+          "kneeFlex": 0,
+          "ankleDorsi": -30,
+          "shoulderFlex": 20,
+          "shoulderAbd": 30,
+          "elbowFlex": 135,
+          "forearm": 80,
+          "wristExt": 5,
+          "scapula": {
+            "protraction": -0.7,
+            "elevation": -0.5,
+            "upRot": 10
+          },
+          "note": "Chin over the bar, head neutral; elbows down by the ribs. Then lower only to elbows at 90°.",
+          "refs": [
+            "marines-pullup",
+            "ace-pullup"
+          ]
+        },
+        {
+          "t": 0.6,
+          "trunk": -12,
+          "neck": 0,
+          "hipFlex": 5,
+          "kneeFlex": 0,
+          "ankleDorsi": -30,
+          "shoulderFlex": 20,
+          "shoulderAbd": 30,
+          "elbowFlex": 135,
+          "forearm": 80,
+          "wristExt": 5,
+          "scapula": {
+            "protraction": -0.7,
+            "elevation": -0.5,
+            "upRot": 10
+          }
+        },
+        {
+          "t": 1.0,
+          "trunk": -8,
+          "neck": 0,
+          "hipFlex": 5,
+          "kneeFlex": 0,
+          "ankleDorsi": -30,
+          "shoulderFlex": 95,
+          "shoulderAbd": 40,
+          "elbowFlex": 90,
+          "forearm": 80,
+          "wristExt": 5,
+          "scapula": {
+            "protraction": -0.5,
+            "elevation": -0.4,
+            "upRot": 25
+          }
+        }
+      ],
+      "steps": [
+        {
+          "phase": "Pull",
+          "text": "Hold the bar with elbows at about 90° and shoulders down."
+        },
+        {
+          "phase": "Top",
+          "text": "Pull until the chin is over the bar, then lower slowly to elbows at 90°, not to straight arms."
+        }
+      ],
+      "mistakes": [
+        {
+          "id": "shrug",
+          "name": "Shoulders shrug up",
+          "looks": "Shoulders ride up to the ears and the neck disappears at the top.",
+          "fix": "Pull your shoulders down first and keep them down.",
+          "why": "Pulling with elevated shoulder blades reduces space under the acromion at high arm angles.",
+          "pose": {
+            "scapula": {
+              "elevation": 0.7,
+              "protraction": 0.3
+            },
+            "neck": -15
+          },
+          "detect": {
+            "metric": "scapElevation",
+            "bad": "> 0.4 at top"
+          },
+          "refs": [
+            "prinold2016",
+            "escamilla2009"
+          ],
+          "phase": "Top"
+        },
+        {
+          "id": "chin",
+          "name": "Chin reaches",
+          "looks": "The head pokes forward and up to get the chin over the bar.",
+          "fix": "Keep a long neck and bring your chest to the bar.",
+          "why": "Reaching with the neck fakes the last few centimetres and strains the neck.",
+          "pose": {
+            "neck": -30
+          },
+          "detect": {
+            "metric": "neck",
+            "bad": "< -20"
+          },
+          "refs": [
+            "marines-pullup",
+            "nsca2016"
+          ],
+          "phase": "Top"
+        }
+      ]
+    },
+    {
+      "id": "negative",
+      "name": "Negative pull-up",
+      "match": "negative|eccentric|isometric",
+      "change": "Step or jump up so the chin is over the bar, then lower slowly (3 to 7 seconds) to straight arms.",
+      "seconds": 6.0,
+      "keyframes": [
+        {
+          "t": 0.0,
+          "phase": "Top",
+          "trunk": -12,
+          "neck": 0,
+          "hipFlex": 5,
+          "kneeFlex": 0,
+          "ankleDorsi": -30,
+          "shoulderFlex": 20,
+          "shoulderAbd": 30,
+          "elbowFlex": 135,
+          "forearm": 80,
+          "wristExt": 5,
+          "scapula": {
+            "protraction": -0.7,
+            "elevation": -0.5,
+            "upRot": 10
+          },
+          "note": "Step or jump up: chin over the bar, elbows down by the ribs, shoulders down.",
+          "refs": [
+            "marines-pullup",
+            "healthline-negative"
+          ]
+        },
+        {
+          "t": 0.15,
+          "trunk": -12,
+          "neck": 0,
+          "hipFlex": 5,
+          "kneeFlex": 0,
+          "ankleDorsi": -30,
+          "shoulderFlex": 20,
+          "shoulderAbd": 30,
+          "elbowFlex": 135,
+          "forearm": 80,
+          "wristExt": 5,
+          "scapula": {
+            "protraction": -0.7,
+            "elevation": -0.5,
+            "upRot": 10
+          }
+        },
+        {
+          "t": 0.45,
+          "phase": "Lower",
+          "trunk": -8,
+          "neck": 0,
+          "hipFlex": 5,
+          "kneeFlex": 0,
+          "ankleDorsi": -30,
+          "shoulderFlex": 95,
+          "shoulderAbd": 40,
+          "elbowFlex": 90,
+          "forearm": 80,
+          "wristExt": 5,
+          "scapula": {
+            "protraction": -0.5,
+            "elevation": -0.4,
+            "upRot": 25
+          },
+          "note": "Lower slowly, 3 to 7 seconds in all: elbows pass about 90° with the shoulders still down.",
+          "refs": [
+            "marines-pullup",
+            "healthline-negative"
+          ]
+        },
+        {
+          "t": 0.75,
+          "phase": "Hang",
+          "trunk": -3,
+          "neck": 0,
+          "hipFlex": 5,
+          "kneeFlex": 0,
+          "ankleDorsi": -30,
+          "shoulderFlex": 160,
+          "shoulderAbd": 30,
+          "elbowFlex": 5,
+          "forearm": 80,
+          "wristExt": 0,
+          "scapula": {
+            "protraction": -0.2,
+            "elevation": -0.2,
+            "upRot": 40
+          },
+          "note": "Arms fully straight at the bottom, feet still off the floor. Then step back up.",
+          "refs": [
+            "marines-pullup",
+            "healthline-negative"
+          ]
+        },
+        {
+          "t": 1.0,
+          "trunk": -12,
+          "neck": 0,
+          "hipFlex": 5,
+          "kneeFlex": 0,
+          "ankleDorsi": -30,
+          "shoulderFlex": 20,
+          "shoulderAbd": 30,
+          "elbowFlex": 135,
+          "forearm": 80,
+          "wristExt": 5,
+          "scapula": {
+            "protraction": -0.7,
+            "elevation": -0.5,
+            "upRot": 10
+          }
+        }
+      ],
+      "steps": [
+        {
+          "phase": "Top",
+          "text": "Step or jump up so your chin is over the bar; set your shoulders down."
+        },
+        {
+          "phase": "Lower",
+          "text": "Lower as slowly as you can, 3 to 7 seconds, keeping the shoulders down."
+        },
+        {
+          "phase": "Hang",
+          "text": "Finish with straight arms, then step back up for the next rep."
+        }
+      ],
+      "mistakes": [
+        {
+          "id": "short",
+          "name": "Stops short",
+          "looks": "The arms never straighten: the rep ends with bent elbows.",
+          "fix": "Lower all the way to straight arms before you step down.",
+          "why": "The bottom of the range is where most beginners are weakest; skipping it leaves that part untrained.",
+          "pose": {
+            "elbowFlex": 50
+          },
+          "detect": {
+            "metric": "elbowFlex",
+            "bad": "> 30 at bottom"
+          },
+          "refs": [
+            "marines-pullup"
+          ],
+          "phase": "Hang"
+        },
+        {
+          "id": "shrug",
+          "name": "Shoulders shrug up",
+          "looks": "Shoulders ride up to the ears and the neck disappears at the top.",
+          "fix": "Pull your shoulders down first and keep them down.",
+          "why": "Pulling with elevated shoulder blades reduces space under the acromion at high arm angles.",
+          "pose": {
+            "scapula": {
+              "elevation": 0.7,
+              "protraction": 0.3
+            },
+            "neck": -15
+          },
+          "detect": {
+            "metric": "scapElevation",
+            "bad": "> 0.4 at top"
+          },
+          "refs": [
+            "prinold2016",
+            "escamilla2009"
+          ],
+          "phase": "Top"
+        },
+        {
+          "id": "chin",
+          "name": "Chin reaches",
+          "looks": "The head pokes forward and up to get the chin over the bar.",
+          "fix": "Keep a long neck and bring your chest to the bar.",
+          "why": "Reaching with the neck fakes the last few centimetres and strains the neck.",
+          "pose": {
+            "neck": -30
+          },
+          "detect": {
+            "metric": "neck",
+            "bad": "< -20"
+          },
+          "refs": [
+            "marines-pullup",
+            "nsca2016"
+          ],
+          "phase": "Top"
+        }
+      ]
+    },
+    {
+      "id": "hang",
+      "name": "Dead hang",
+      "match": "one handed hang|handboard|dead hang|^hang",
+      "change": "Hold the bottom position for time. Passive (dead) hang: shoulders relax up. Active hang: shoulders pulled down with straight arms.",
+      "keyframes": [
+        {
+          "t": 0.0,
+          "phase": "Hang",
+          "trunk": 0,
+          "neck": 0,
+          "hipFlex": 0,
+          "kneeFlex": 0,
+          "ankleDorsi": -30,
+          "shoulderFlex": 165,
+          "shoulderAbd": 30,
+          "elbowFlex": 3,
+          "forearm": 80,
+          "wristExt": 0,
+          "scapula": {
+            "protraction": 0.2,
+            "elevation": 0.8,
+            "upRot": 50
+          },
+          "note": "Arms straight, feet off the floor, legs together. Shoulders relax up toward the ears (passive hang).",
+          "refs": [
+            "marines-pullup",
+            "catalyst-scappull"
+          ]
+        }
+      ],
+      "loop": "hold",
+      "steps": [
+        {
+          "phase": "Hang",
+          "text": "Hang with straight arms and feet off the floor for the time set; breathe slowly."
+        }
+      ],
+      "mistakes": [
+        {
+          "id": "bent",
+          "name": "Bent arms",
+          "looks": "The elbows stay bent, so the hang is half a pull-up.",
+          "fix": "Let the arms go fully straight.",
+          "why": "A dead hang is done with the arms fully extended.",
+          "pose": {
+            "elbowFlex": 40
+          },
+          "detect": {
+            "metric": "elbowFlex",
+            "bad": "> 15"
+          },
+          "refs": [
+            "marines-pullup"
+          ],
+          "phase": "Hang"
+        },
+        {
+          "id": "swing",
+          "name": "Swinging",
+          "looks": "The legs swing and the body sways.",
+          "fix": "Legs together, glutes tight, ribs down.",
+          "why": "Swinging adds jerks on the shoulders and grip.",
+          "pose": {
+            "hipFlex": 30,
+            "kneeFlex": 40
+          },
+          "detect": {
+            "metric": "hipFlex",
+            "bad": "> 20"
+          },
+          "refs": [
+            "marines-pullup"
+          ],
+          "phase": "Hang"
         }
       ]
     },
@@ -273,7 +1200,7 @@
       "id": "muscle-up",
       "name": "Muscle-up",
       "match": "muscle up|muscle-up",
-      "change": "Explosive pull to the lower chest, wrists turn over the bar or rings, then press up like a dip to straight arms. Learn on a bar before rings.",
+      "change": "Explosive pull to the lower chest, wrists turn over the bar or rings, then press up like a dip to straight arms. A kipping muscle-up uses a hip swing: a different skill. Learn on a bar before rings.",
       "keyframes": [
         {
           "t": 0.0,
@@ -289,7 +1216,11 @@
             "protraction": 0.1,
             "elevation": 0.3,
             "upRot": 42
-          }
+          },
+          "note": "False grip, arms straight, body hollow.",
+          "refs": [
+            "strengthlog-muscleup"
+          ]
         },
         {
           "t": 0.3,
@@ -305,7 +1236,12 @@
             "protraction": -0.6,
             "elevation": -0.4,
             "upRot": 10
-          }
+          },
+          "note": "Pull hard and high, the bar toward the lower chest or belly, around the bar, not straight into it.",
+          "refs": [
+            "strengthlog-muscleup",
+            "walker2023"
+          ]
         },
         {
           "t": 0.45,
@@ -321,7 +1257,11 @@
             "protraction": 0.0,
             "elevation": 0.1,
             "upRot": 0
-          }
+          },
+          "note": "Lean forward over the bar; the wrists turn over it, chest above the hands.",
+          "refs": [
+            "strengthlog-muscleup"
+          ]
         },
         {
           "t": 0.65,
@@ -337,7 +1277,12 @@
             "protraction": 0.2,
             "elevation": 0.2,
             "upRot": 0
-          }
+          },
+          "note": "Press down like a dip, chest over the bar.",
+          "refs": [
+            "strengthlog-muscleup",
+            "walker2023"
+          ]
         },
         {
           "t": 0.85,
@@ -353,11 +1298,14 @@
             "protraction": 0.3,
             "elevation": -0.6,
             "upRot": 5
-          }
+          },
+          "note": "Arms straight above the bar, shoulders down.",
+          "refs": [
+            "strengthlog-muscleup"
+          ]
         },
         {
           "t": 1.0,
-          "phase": "Hang",
           "trunk": 0,
           "hipFlex": 0,
           "shoulderFlex": 165,
@@ -370,6 +1318,69 @@
             "elevation": 0.3,
             "upRot": 42
           }
+        }
+      ],
+      "steps": [
+        {
+          "phase": "Hang",
+          "text": "Hang with a false grip (wrists over the bar), body hollow."
+        },
+        {
+          "phase": "Pull",
+          "text": "Pull hard toward your lower chest, the body moving around the bar."
+        },
+        {
+          "phase": "Transition",
+          "text": "Lean forward and turn the wrists over the bar."
+        },
+        {
+          "phase": "Dip",
+          "text": "Press down like a dip."
+        },
+        {
+          "phase": "Lockout",
+          "text": "Lock the arms straight above the bar, then lower under control."
+        }
+      ],
+      "mistakes": [
+        {
+          "id": "low",
+          "name": "Pull too low",
+          "looks": "The bar stops at the chin, so you cannot get over it.",
+          "fix": "Pull higher, toward the belly, before you lean over.",
+          "why": "The transition needs the bar near the lower chest.",
+          "pose": {
+            "elbowFlex": -30,
+            "shoulderFlex": 40
+          },
+          "detect": {
+            "metric": "elbowFlex",
+            "bad": "< 90"
+          },
+          "refs": [
+            "strengthlog-muscleup"
+          ],
+          "phase": "Pull"
+        },
+        {
+          "id": "shrug",
+          "name": "Shoulders shrug at the top",
+          "looks": "At lockout the shoulders ride up to the ears.",
+          "fix": "Push the bar down and away; shoulders down.",
+          "why": "A shrugged support puts the shoulders in a weak, pinched position.",
+          "pose": {
+            "scapula": {
+              "elevation": 0.8
+            }
+          },
+          "detect": {
+            "metric": "scapElevation",
+            "bad": "> 0.3"
+          },
+          "refs": [
+            "strengthlog-muscleup"
+          ],
+          "phase": "Lockout"
         }
       ]
     },
@@ -393,7 +1404,12 @@
           "scapula": {
             "elevation": 0.4,
             "upRot": 45
-          }
+          },
+          "note": "Top hand reaches high with a straight arm; knees come up and the feet clamp the rope.",
+          "refs": [
+            "theprogrm-rope",
+            "military-rope"
+          ]
         },
         {
           "t": 0.5,
@@ -409,11 +1425,15 @@
           "scapula": {
             "elevation": -0.3,
             "upRot": 15
-          }
+          },
+          "note": "Stand up on the foot lock and pull; the other hand reaches up. Arms pull as little as they can.",
+          "refs": [
+            "theprogrm-rope",
+            "military-rope"
+          ]
         },
         {
           "t": 1.0,
-          "phase": "Reach",
           "trunk": 0,
           "hipFlex": 40,
           "kneeFlex": 70,
@@ -426,6 +1446,38 @@
             "elevation": 0.4,
             "upRot": 45
           }
+        }
+      ],
+      "steps": [
+        {
+          "phase": "Reach",
+          "text": "Reach up with a straight arm, bring the knees up and lock the rope between your feet."
+        },
+        {
+          "phase": "Pull",
+          "text": "Stand up on the lock and pull, then reach with the other hand."
+        }
+      ],
+      "mistakes": [
+        {
+          "id": "arms",
+          "name": "Arms only",
+          "looks": "The legs hang and the arms haul the whole body up.",
+          "fix": "Bring the knees up and clamp the rope with your feet each move.",
+          "why": "The foot lock lets the legs do most of the climb; arms alone tire fast.",
+          "pose": {
+            "hipFlex": -35,
+            "kneeFlex": -65
+          },
+          "detect": {
+            "metric": "kneeFlex",
+            "bad": "< 20"
+          },
+          "refs": [
+            "theprogrm-rope",
+            "military-rope"
+          ],
+          "phase": "Pull"
         }
       ]
     }
@@ -457,22 +1509,28 @@
         "phase": "Hang",
         "trunk": 0,
         "neck": 0,
-        "hipFlex": 6,
+        "hipFlex": 5,
         "kneeFlex": 0,
         "ankleDorsi": -30,
         "shoulderFlex": 165,
         "shoulderAbd": 30,
-        "elbowFlex": 5,
+        "elbowFlex": 3,
         "forearm": 80,
         "wristExt": 0,
         "scapula": {
           "protraction": 0.2,
-          "elevation": 1.0,
+          "elevation": 0.8,
           "upRot": 50
-        }
+        },
+        "note": "Dead hang: arms fully straight, feet off the floor, legs straight and together. Shoulders may rise toward the ears.",
+        "refs": [
+          "marines-pullup",
+          "nasm-pullup",
+          "prinold2016"
+        ]
       },
       {
-        "t": 0.12,
+        "t": 0.1,
         "phase": "Set",
         "trunk": -3,
         "neck": 0,
@@ -481,105 +1539,146 @@
         "ankleDorsi": -30,
         "shoulderFlex": 160,
         "shoulderAbd": 30,
-        "elbowFlex": 8,
+        "elbowFlex": 5,
         "forearm": 80,
         "wristExt": 0,
         "scapula": {
-          "protraction": -0.1,
-          "elevation": 0.1,
-          "upRot": 42
-        }
+          "protraction": -0.2,
+          "elevation": -0.2,
+          "upRot": 40
+        },
+        "note": "Shoulder blades pull down and back with straight arms; the body rises a few cm. Ribs down, slightly hollow.",
+        "refs": [
+          "marines-pullup",
+          "nasm-chinpull",
+          "ace-pullup"
+        ]
       },
       {
-        "t": 0.27,
-        "trunk": -9,
-        "neck": -2,
-        "hipFlex": 0,
-        "kneeFlex": 0,
-        "ankleDorsi": -30,
-        "shoulderFlex": 95,
-        "shoulderAbd": 40,
-        "elbowFlex": 75,
-        "forearm": 80,
-        "wristExt": 5,
-        "scapula": {
-          "protraction": -0.4,
-          "elevation": -0.3,
-          "upRot": 25
-        }
-      },
-      {
-        "t": 0.42,
+        "t": 0.22,
         "phase": "Pull",
-        "trunk": -14,
-        "neck": -6,
-        "hipFlex": -6,
-        "kneeFlex": 0,
-        "ankleDorsi": -30,
-        "shoulderFlex": 20,
-        "shoulderAbd": 35,
-        "elbowFlex": 125,
-        "forearm": 80,
-        "wristExt": 5,
-        "scapula": {
-          "protraction": -0.6,
-          "elevation": -0.5,
-          "upRot": 10
-        }
-      },
-      {
-        "t": 0.5,
-        "phase": "Top",
-        "trunk": -14,
-        "neck": -6,
-        "hipFlex": -6,
-        "kneeFlex": 0,
-        "ankleDorsi": -30,
-        "shoulderFlex": 20,
-        "shoulderAbd": 35,
-        "elbowFlex": 125,
-        "forearm": 80,
-        "wristExt": 5,
-        "scapula": {
-          "protraction": -0.6,
-          "elevation": -0.5,
-          "upRot": 10
-        }
-      },
-      {
-        "t": 0.76,
         "trunk": -8,
-        "neck": -2,
-        "hipFlex": 0,
+        "neck": 0,
+        "hipFlex": 5,
         "kneeFlex": 0,
         "ankleDorsi": -30,
         "shoulderFlex": 95,
         "shoulderAbd": 40,
-        "elbowFlex": 70,
+        "elbowFlex": 90,
         "forearm": 80,
         "wristExt": 5,
         "scapula": {
-          "protraction": -0.3,
-          "elevation": -0.1,
-          "upRot": 28
+          "protraction": -0.5,
+          "elevation": -0.4,
+          "upRot": 25
+        },
+        "note": "Elbows drive down toward the ribs, chest leads up. Body still: no swing, no kick.",
+        "refs": [
+          "ace-pullup",
+          "marines-pullup",
+          "youdas2010"
+        ]
+      },
+      {
+        "t": 0.32,
+        "phase": "Top",
+        "trunk": -12,
+        "neck": 0,
+        "hipFlex": 5,
+        "kneeFlex": 0,
+        "ankleDorsi": -30,
+        "shoulderFlex": 20,
+        "shoulderAbd": 30,
+        "elbowFlex": 135,
+        "forearm": 80,
+        "wristExt": 5,
+        "scapula": {
+          "protraction": -0.7,
+          "elevation": -0.5,
+          "upRot": 10
+        },
+        "note": "Chin over the bar, head neutral, chest toward the bar. Elbows down by the ribs, shoulders down.",
+        "refs": [
+          "marines-pullup",
+          "ace-pullup",
+          "ortega2021"
+        ]
+      },
+      {
+        "t": 0.55,
+        "trunk": -12,
+        "neck": 0,
+        "hipFlex": 5,
+        "kneeFlex": 0,
+        "ankleDorsi": -30,
+        "shoulderFlex": 20,
+        "shoulderAbd": 30,
+        "elbowFlex": 135,
+        "forearm": 80,
+        "wristExt": 5,
+        "scapula": {
+          "protraction": -0.7,
+          "elevation": -0.5,
+          "upRot": 10
         }
       },
       {
-        "t": 1.0,
+        "t": 0.75,
         "phase": "Lower",
-        "trunk": 0,
+        "trunk": -8,
         "neck": 0,
-        "hipFlex": 6,
+        "hipFlex": 5,
         "kneeFlex": 0,
         "ankleDorsi": -30,
-        "shoulderFlex": 165,
+        "shoulderFlex": 95,
+        "shoulderAbd": 40,
+        "elbowFlex": 90,
+        "forearm": 80,
+        "wristExt": 5,
+        "scapula": {
+          "protraction": -0.5,
+          "elevation": -0.4,
+          "upRot": 25
+        },
+        "note": "Lower under control through the same halfway point: elbows still down, shoulders still down.",
+        "refs": [
+          "nasm-pullup",
+          "marines-pullup"
+        ]
+      },
+      {
+        "t": 0.9,
+        "trunk": -3,
+        "neck": 0,
+        "hipFlex": 5,
+        "kneeFlex": 0,
+        "ankleDorsi": -30,
+        "shoulderFlex": 160,
         "shoulderAbd": 30,
         "elbowFlex": 5,
         "forearm": 80,
         "wristExt": 0,
         "scapula": {
+          "protraction": -0.2,
+          "elevation": -0.2,
+          "upRot": 40
+        }
+      },
+      {
+        "t": 1.0,
+        "trunk": 0,
+        "neck": 0,
+        "hipFlex": 5,
+        "kneeFlex": 0,
+        "ankleDorsi": -30,
+        "shoulderFlex": 165,
+        "shoulderAbd": 30,
+        "elbowFlex": 3,
+        "forearm": 80,
+        "wristExt": 0,
+        "scapula": {
           "protraction": 0.2,
-          "elevation": 1.0,
+          "elevation": 0.8,
           "upRot": 50
         }
       }
@@ -591,7 +1690,7 @@
       {
         "id": "elbowFlex",
         "label": "Elbow bend",
-        "good": "0-15 at the bottom, 100-120 at the top"
+        "good": "0-10 at the bottom, 120-145 at the top"
       },
       {
         "id": "chinOverBar",
@@ -614,7 +1713,344 @@
         "good": "-10 to 5 (no chin poke)"
       }
     ],
-    "basis": "Elbow range (about 93-100°) and the lower-trapezius-first timing from youdas2010; scapular pattern (upward rotation near 45° with arms overhead, falling to about 10° at the top; depression and retraction during the pull) from prinold2016 and escamilla2009, values rounded by us. Trunk, hip and shoulder angles estimated from video convention."
+    "basis": "Start and finish from the USMC pull-up guide, NASM and ACE: dead hang with straight arms, shoulders set first, chin over the bar with a neutral head, legs straight and together, no kip. Grip 1.2-1.5x biacromial width (ortega2021; Garavaglia: 15 cm wider than the shoulders). Elbow range about 90-100° and lower-trapezius-first timing from youdas2010; scapular upward rotation near 45-50° overhead, falling to about 10° at the top, from prinold2016, rounded. Trunk lean back at the top about 12-24° (garavaglia2024); the staging bends the elbows as far as the chin needs to clear the bar.",
+    "variations": [
+      {
+        "id": "knees-bent",
+        "name": "Knees bent, ankles crossed",
+        "note": "Knees bent about 70-90°, feet together behind you; cross the ankles if it feels steadier. The arm path is the same.",
+        "why": "A common option on a low bar or to keep the legs still; ACE teaches crossed legs, and climbers often pull with bent knees.",
+        "refs": [
+          "ace-pullup",
+          "garavaglia2024"
+        ],
+        "keyframes": [
+          {
+            "t": 0.0,
+            "phase": "Hang",
+            "trunk": 0,
+            "neck": 0,
+            "hipFlex": 10,
+            "kneeFlex": 80,
+            "ankleDorsi": -30,
+            "shoulderFlex": 165,
+            "shoulderAbd": 30,
+            "elbowFlex": 3,
+            "forearm": 80,
+            "wristExt": 0,
+            "scapula": {
+              "protraction": 0.2,
+              "elevation": 0.8,
+              "upRot": 50
+            },
+            "note": "Dead hang with bent knees: arms straight, feet together behind you, off the floor.",
+            "refs": [
+              "ace-pullup",
+              "marines-pullup"
+            ]
+          },
+          {
+            "t": 0.1,
+            "phase": "Set",
+            "trunk": -3,
+            "neck": 0,
+            "hipFlex": 10,
+            "kneeFlex": 80,
+            "ankleDorsi": -30,
+            "shoulderFlex": 160,
+            "shoulderAbd": 30,
+            "elbowFlex": 5,
+            "forearm": 80,
+            "wristExt": 0,
+            "scapula": {
+              "protraction": -0.2,
+              "elevation": -0.2,
+              "upRot": 40
+            },
+            "note": "Shoulder blades pull down and back with straight arms; the body rises a few cm. Ribs down, slightly hollow.",
+            "refs": [
+              "marines-pullup",
+              "nasm-chinpull",
+              "ace-pullup"
+            ]
+          },
+          {
+            "t": 0.22,
+            "phase": "Pull",
+            "trunk": -8,
+            "neck": 0,
+            "hipFlex": 10,
+            "kneeFlex": 80,
+            "ankleDorsi": -30,
+            "shoulderFlex": 95,
+            "shoulderAbd": 40,
+            "elbowFlex": 90,
+            "forearm": 80,
+            "wristExt": 5,
+            "scapula": {
+              "protraction": -0.5,
+              "elevation": -0.4,
+              "upRot": 25
+            },
+            "note": "Elbows drive down toward the ribs; the bent knees stay still, no kick.",
+            "refs": [
+              "ace-pullup",
+              "marines-pullup",
+              "youdas2010"
+            ]
+          },
+          {
+            "t": 0.32,
+            "phase": "Top",
+            "trunk": -12,
+            "neck": 0,
+            "hipFlex": 10,
+            "kneeFlex": 80,
+            "ankleDorsi": -30,
+            "shoulderFlex": 20,
+            "shoulderAbd": 30,
+            "elbowFlex": 135,
+            "forearm": 80,
+            "wristExt": 5,
+            "scapula": {
+              "protraction": -0.7,
+              "elevation": -0.5,
+              "upRot": 10
+            },
+            "note": "Chin over the bar, head neutral, chest toward the bar. Elbows down by the ribs, shoulders down.",
+            "refs": [
+              "marines-pullup",
+              "ace-pullup",
+              "ortega2021"
+            ]
+          },
+          {
+            "t": 0.55,
+            "trunk": -12,
+            "neck": 0,
+            "hipFlex": 10,
+            "kneeFlex": 80,
+            "ankleDorsi": -30,
+            "shoulderFlex": 20,
+            "shoulderAbd": 30,
+            "elbowFlex": 135,
+            "forearm": 80,
+            "wristExt": 5,
+            "scapula": {
+              "protraction": -0.7,
+              "elevation": -0.5,
+              "upRot": 10
+            }
+          },
+          {
+            "t": 0.75,
+            "phase": "Lower",
+            "trunk": -8,
+            "neck": 0,
+            "hipFlex": 10,
+            "kneeFlex": 80,
+            "ankleDorsi": -30,
+            "shoulderFlex": 95,
+            "shoulderAbd": 40,
+            "elbowFlex": 90,
+            "forearm": 80,
+            "wristExt": 5,
+            "scapula": {
+              "protraction": -0.5,
+              "elevation": -0.4,
+              "upRot": 25
+            },
+            "note": "Lower under control through the same halfway point: elbows still down, shoulders still down.",
+            "refs": [
+              "nasm-pullup",
+              "marines-pullup"
+            ]
+          },
+          {
+            "t": 0.9,
+            "trunk": -3,
+            "neck": 0,
+            "hipFlex": 10,
+            "kneeFlex": 80,
+            "ankleDorsi": -30,
+            "shoulderFlex": 160,
+            "shoulderAbd": 30,
+            "elbowFlex": 5,
+            "forearm": 80,
+            "wristExt": 0,
+            "scapula": {
+              "protraction": -0.2,
+              "elevation": -0.2,
+              "upRot": 40
+            }
+          },
+          {
+            "t": 1.0,
+            "trunk": 0,
+            "neck": 0,
+            "hipFlex": 10,
+            "kneeFlex": 80,
+            "ankleDorsi": -30,
+            "shoulderFlex": 165,
+            "shoulderAbd": 30,
+            "elbowFlex": 3,
+            "forearm": 80,
+            "wristExt": 0,
+            "scapula": {
+              "protraction": 0.2,
+              "elevation": 0.8,
+              "upRot": 50
+            }
+          }
+        ]
+      },
+      {
+        "id": "active-hang",
+        "name": "Shoulders set at the bottom",
+        "note": "Lower only until the arms are straight with the shoulders still pulled down; do not let them rise to the ears between reps.",
+        "why": "ACE keeps the shoulder blades set for the whole rep; it suits sore shoulders and high reps. A full dead hang adds range at the bottom.",
+        "refs": [
+          "ace-pullup",
+          "nasm-pullup"
+        ],
+        "keyframes": [
+          {
+            "t": 0.0,
+            "phase": "Hang",
+            "trunk": -3,
+            "neck": 0,
+            "hipFlex": 5,
+            "kneeFlex": 0,
+            "ankleDorsi": -30,
+            "shoulderFlex": 160,
+            "shoulderAbd": 30,
+            "elbowFlex": 5,
+            "forearm": 80,
+            "wristExt": 0,
+            "scapula": {
+              "protraction": -0.2,
+              "elevation": -0.2,
+              "upRot": 40
+            },
+            "note": "Arms straight, shoulders pulled down and back, away from the ears. Ribs down, legs together.",
+            "refs": [
+              "ace-pullup",
+              "nasm-pullup"
+            ]
+          },
+          {
+            "t": 0.15,
+            "phase": "Pull",
+            "trunk": -8,
+            "neck": 0,
+            "hipFlex": 5,
+            "kneeFlex": 0,
+            "ankleDorsi": -30,
+            "shoulderFlex": 95,
+            "shoulderAbd": 40,
+            "elbowFlex": 90,
+            "forearm": 80,
+            "wristExt": 5,
+            "scapula": {
+              "protraction": -0.5,
+              "elevation": -0.4,
+              "upRot": 25
+            },
+            "note": "Elbows drive down toward the ribs, chest leads up. Body still: no swing, no kick.",
+            "refs": [
+              "ace-pullup",
+              "marines-pullup",
+              "youdas2010"
+            ]
+          },
+          {
+            "t": 0.28,
+            "phase": "Top",
+            "trunk": -12,
+            "neck": 0,
+            "hipFlex": 5,
+            "kneeFlex": 0,
+            "ankleDorsi": -30,
+            "shoulderFlex": 20,
+            "shoulderAbd": 30,
+            "elbowFlex": 135,
+            "forearm": 80,
+            "wristExt": 5,
+            "scapula": {
+              "protraction": -0.7,
+              "elevation": -0.5,
+              "upRot": 10
+            },
+            "note": "Chin over the bar, head neutral, chest toward the bar. Elbows down by the ribs, shoulders down.",
+            "refs": [
+              "marines-pullup",
+              "ace-pullup",
+              "ortega2021"
+            ]
+          },
+          {
+            "t": 0.5,
+            "trunk": -12,
+            "neck": 0,
+            "hipFlex": 5,
+            "kneeFlex": 0,
+            "ankleDorsi": -30,
+            "shoulderFlex": 20,
+            "shoulderAbd": 30,
+            "elbowFlex": 135,
+            "forearm": 80,
+            "wristExt": 5,
+            "scapula": {
+              "protraction": -0.7,
+              "elevation": -0.5,
+              "upRot": 10
+            }
+          },
+          {
+            "t": 0.72,
+            "phase": "Lower",
+            "trunk": -8,
+            "neck": 0,
+            "hipFlex": 5,
+            "kneeFlex": 0,
+            "ankleDorsi": -30,
+            "shoulderFlex": 95,
+            "shoulderAbd": 40,
+            "elbowFlex": 90,
+            "forearm": 80,
+            "wristExt": 5,
+            "scapula": {
+              "protraction": -0.5,
+              "elevation": -0.4,
+              "upRot": 25
+            },
+            "note": "Lower under control through the same halfway point: elbows still down, shoulders still down.",
+            "refs": [
+              "nasm-pullup",
+              "marines-pullup"
+            ]
+          },
+          {
+            "t": 1.0,
+            "trunk": -3,
+            "neck": 0,
+            "hipFlex": 5,
+            "kneeFlex": 0,
+            "ankleDorsi": -30,
+            "shoulderFlex": 160,
+            "shoulderAbd": 30,
+            "elbowFlex": 5,
+            "forearm": 80,
+            "wristExt": 0,
+            "scapula": {
+              "protraction": -0.2,
+              "elevation": -0.2,
+              "upRot": 40
+            }
+          }
+        ]
+      }
+    ]
   },
   "sources": [
     {
@@ -650,6 +2086,86 @@
     {
       "key": "nsca2016",
       "cite": "Haff GG, Triplett NT, eds. Essentials of Strength Training and Conditioning. 4th ed. Champaign, IL: Human Kinetics; 2016. Chapter 15, exercise technique."
+    },
+    {
+      "key": "marines-pullup",
+      "cite": "U.S. Marine Corps. Pull-up training guide (strict pull-up standards). Accessed 2026-11-27.",
+      "url": "https://www.marines.mil/Portals/1/Docs/PullupTrainingGuide.pdf"
+    },
+    {
+      "key": "nasm-pullup",
+      "cite": "National Academy of Sports Medicine. Exercise library: pull-up. Accessed 2026-11-27.",
+      "url": "https://www.nasm.org/resource-center/exercise-library/pull-up"
+    },
+    {
+      "key": "nasm-chinpull",
+      "cite": "National Academy of Sports Medicine. Chin-ups vs. pull-ups: a trainer's guide to programming both. Accessed 2026-11-27.",
+      "url": "https://www.nasm.org/resource-center/blog/training/chin-ups-vs-pull-ups-the-difference-the-benefits-muscles-worked"
+    },
+    {
+      "key": "nasm-bandpullup",
+      "cite": "National Academy of Sports Medicine. Exercise library: band-assisted pull-up. Accessed 2026-11-27.",
+      "url": "https://www.nasm.org/resource-center/exercise-library/band-assisted-pull-up"
+    },
+    {
+      "key": "ace-pullup",
+      "cite": "American Council on Exercise. Exercise library: pull-ups. Accessed 2026-11-27.",
+      "url": "https://www.acefitness.org/education-and-resources/lifestyle/exercise-library/191/pull-ups/"
+    },
+    {
+      "key": "garavaglia2024",
+      "cite": "Garavaglia L, Romanò J, Lazzari F, Pittaccio S. Biomechanical characterisation of the pull-up exercise. Sport Sci Health. 2024;20:221-234.",
+      "url": "https://link.springer.com/content/pdf/10.1007/s11332-023-01097-1.pdf"
+    },
+    {
+      "key": "ortega2021",
+      "cite": "Effect of the pronated pull-up grip width on performance and power-force-velocity profile. Res Q Exerc Sport. 2021;92(4):651-658. Authors (UGR record): Ortega-Rodríguez R, Feriche B, Almeida F, Bonitch-Góngora J, Padial P; order not checked.",
+      "url": "https://doi.org/10.1080/02701367.2020.1762835"
+    },
+    {
+      "key": "catalyst-scappull",
+      "cite": "Catalyst Athletics. Exercise library: scap pull-up. Accessed 2026-11-27.",
+      "url": "https://catalystathletics.com/exercise/918/Scap-Pull-Up/"
+    },
+    {
+      "key": "masterclass-scappull",
+      "cite": "MasterClass. Scapular pull-up guide. Accessed 2026-11-27.",
+      "url": "https://www.masterclass.com/articles/scapular-pull-ups-guide"
+    },
+    {
+      "key": "masterclass-commando",
+      "cite": "MasterClass. Commando pull-ups guide. Accessed 2026-11-27.",
+      "url": "https://www.masterclass.com/articles/commando-pull-ups-guide"
+    },
+    {
+      "key": "gornation-lpullup",
+      "cite": "GORNATION. The L-pull-up (calisthenics exercise guide). Accessed 2026-11-27.",
+      "url": "https://www.gornation.com/blogs/calisthenics-exercises/l-pull-up"
+    },
+    {
+      "key": "dummies-lsit",
+      "cite": "Dummies. Advanced pull for paleo fitness: the L-sit pull-up/chin-up. Accessed 2026-11-27.",
+      "url": "https://www.dummies.com/article/home-auto-hobbies/food-drink/recipes/paleo-diet-recipes/advanced-pull-for-paleo-fitness-the-l-sit-pull-upchin-up-203902"
+    },
+    {
+      "key": "healthline-negative",
+      "cite": "Stanborough RJ (reviewed by Bubnis D, NASM-CPT). Negative pull-ups. Healthline. Accessed 2026-11-27.",
+      "url": "https://www.healthline.com/health/negative-pull-ups"
+    },
+    {
+      "key": "strengthlog-muscleup",
+      "cite": "StrengthLog. How to do the bar muscle-up. Accessed 2026-11-27.",
+      "url": "https://www.strengthlog.com/bar-muscle-up/"
+    },
+    {
+      "key": "theprogrm-rope",
+      "cite": "The PROGRM. Rope climb tutorial: tips and drills. Accessed 2026-11-27.",
+      "url": "https://theprogrm.com/rope-climb-tutorial"
+    },
+    {
+      "key": "military-rope",
+      "cite": "Military.com. How you can develop grip strength to become a better rope climber. Accessed 2026-11-27.",
+      "url": "https://www.military.com/military-fitness/how-you-can-develop-grip-strength-become-better-rope-climber"
     }
   ],
   "confidence": "high"

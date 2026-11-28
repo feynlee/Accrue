@@ -61,27 +61,60 @@ enum BodyweightStagings {
             guard said.isSubset(of: ["front", "plank", "weighted", "kneeling"]) else { return nil }
             return PlankStaging(guide, body, onKnees: said.contains("kneeling"), plate: said.contains("weighted"))
         case "pull-up":
-            // Both hands on one fixed bar, pulling straight up: the grips a name can ask for,
-            // and nothing else (no ropes, rings, machines, one arm or swinging).
-            guard plain else { return nil }
+            // Both hands on one fixed bar (or two rings), pulling straight up: the grips a name
+            // can ask for, and nothing else (no ropes, machines, one arm, swinging or jumping).
+            // A band looped over the bar may carry the feet or a knee.
+            let band = guide.equipment == "band" || guide.equipment == "assisted" && name.contains("band")
+            // Rings only when the name says so; other suspension trainers have handles.
+            let rings = guide.equipment == "suspension" && name.contains("ring")
+            guard plain || band || rings else { return nil }
             let said = words(name)
-            var known: Set<String> = []
+            let grips: Set<String> = ["grip", "wide", "close", "narrow", "reverse", "supinated", "biceps", "neutral",
+                                      "parallel", "hammer", "shoulder", "width", "chin", "chins", "mixed"]
+            var known: Set<String> = ["pull", "up", "ups"]
             switch guide.subtypeID {
-            case nil, "negative":
-                known = ["pull", "up", "ups", "chin", "grip", "wide", "close", "narrow", "reverse", "supinated", "biceps",
-                         "weighted", "negative", "isometric", "and", "hold", "top", "shoulder", "width", "on", "dip", "cage",
-                         "neutral", "parallel", "hammer"]
+            case nil:
+                known.formUnion(["weighted", "hang", "on", "dip", "cage", "ring"])
+            case "negative", "top-hold", "top-half":
+                known.formUnion(["negative", "isometric", "and", "hold", "top", "half", "bent", "arms", "eccentric"])
+            case "assisted":
+                // Only the band: a box, a chair, a partner or a jump is another picture.
+                guard band else { return nil }
+                known.formUnion(["band", "assisted", "from", "knee", "resistance"])
+            case "l-sit":
+                known.formUnion(["l", "sit"])
+            case "scapular":
+                known.formUnion(["scapular", "hanging", "shrug", "v", "2"])
             case "hang":
-                known = ["hanging", "scapular", "shrug", "dead", "hang"]
+                known = ["hanging", "dead", "hang"]
             default:
                 return nil
             }
-            guard said.isSubset(of: known) else { return nil }
-            let under = !said.isDisjoint(with: ["chin", "reverse", "supinated", "biceps"])
+            guard said.isSubset(of: known.union(grips)) else { return nil }
+            // Rings take only plain, wide and chin-up pulls; a band only the plain lift.
+            if rings && guide.subtypeID != nil { return nil }
+            if band && guide.subtypeID != "assisted" { return nil }
+            let under = !said.isDisjoint(with: ["chin", "chins", "reverse", "supinated", "biceps"])
             let neutral = !said.isDisjoint(with: ["neutral", "parallel", "hammer"])
             let narrow = !said.isDisjoint(with: ["close", "narrow"])
-            let half = neutral ? (narrow ? 0.12 : 0.26) : said.contains("wide") ? 0.45 : narrow ? 0.1 : under || said.contains("shoulder") ? 0.2 : 0.3
-            return BarHangStaging(guide, body, grip: neutral ? .neutral : under ? .under : .over, halfGrip: half)
+            let shoulder = said.contains("shoulder")
+            // Half the hand spacing, metres. This body is about 37 cm across the shoulder bones
+            // (biacromial) and 45 cm across the deltoids. Plain: a little wider than the shoulders
+            // (60 cm, about 1.6x biacromial). Wide: about 1.5x the deltoids, 2x biacromial (72 cm).
+            // Chin-up and "shoulder width": 40 cm. Close: 20 cm. Neutral handles: 52 cm, close 24.
+            let half = neutral ? (narrow ? 0.12 : shoulder ? 0.2 : 0.26)
+                : said.contains("wide") ? 0.36 : narrow ? 0.1 : under || shoulder || said.contains("mixed") ? 0.2 : 0.3
+            if rings {
+                // Rings let the hands turn: palms face each other.
+                return BarHangStaging(guide, body, grip: .neutral, halfGrip: said.contains("wide") ? 0.3 : under ? 0.2 : 0.25,
+                                      gear: .rings)
+            }
+            if said.contains("mixed") {
+                // Right palm toward the face, left away; switch sides between sets.
+                return BarHangStaging(guide, body, grip: .under, halfGrip: half, left: .over)
+            }
+            return BarHangStaging(guide, body, grip: neutral ? .neutral : under ? .under : .over, halfGrip: half,
+                                  band: band ? (said.contains("knee") ? .knee : .feet) : nil)
         case "hanging-leg-raise":
             // Hanging from the bar by both hands and lifting both legs together.
             guard guide.equipment == nil, guide.subtypeID == nil,

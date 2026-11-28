@@ -4513,7 +4513,8 @@
  },
  "0688": {
   "family": "pull-up",
-  "name": "scapular pull-up"
+  "name": "scapular pull-up",
+  "subtype": "scapular"
  },
  "0689": {
   "family": "lying-leg-raise",
@@ -8732,7 +8733,8 @@
  },
  "10948": {
   "family": "pull-up",
-  "name": "scapular pull up swing"
+  "name": "scapular pull up swing",
+  "subtype": "scapular"
  },
  "10949": {
   "family": "biceps-curl",
@@ -8871,7 +8873,8 @@
  },
  "11015": {
   "family": "pull-up",
-  "name": "scapular pull up v. 2"
+  "name": "scapular pull up v. 2",
+  "subtype": "scapular"
  },
  "11016": {
   "family": "overhead-press",
@@ -20996,7 +20999,8 @@
  },
  "3418": {
   "family": "pull-up",
-  "name": "l-pull-up"
+  "name": "l-pull-up",
+  "subtype": "l-sit"
  },
  "3419": {
   "family": "lever-hold",
@@ -25319,7 +25323,7 @@
  "4177": {
   "family": "pull-up",
   "name": "hanging scapular shrug",
-  "subtype": "hang",
+  "subtype": "scapular",
   "mods": {
    "position": "hanging"
   }
@@ -29383,7 +29387,7 @@
  "4913": {
   "family": "pull-up",
   "name": "narrow top half pull up",
-  "subtype": "negative",
+  "subtype": "top-half",
   "mods": {
    "grip": "close"
   }
@@ -29746,7 +29750,7 @@
  "4983": {
   "family": "pull-up",
   "name": "top pull up hold",
-  "subtype": "negative",
+  "subtype": "top-hold",
   "mods": {
    "tempo": "isometric"
   }
@@ -30935,6 +30939,7 @@
  "5236": {
   "family": "pull-up",
   "name": "bent arms chin up",
+  "subtype": "top-hold",
   "mods": {
    "grip": "underhand"
   }
@@ -37395,7 +37400,7 @@
  "9320": {
   "family": "pull-up",
   "name": "isometric hold close grip chin up",
-  "subtype": "negative",
+  "subtype": "top-hold",
   "mods": {
    "grip": "close",
    "tempo": "isometric"
