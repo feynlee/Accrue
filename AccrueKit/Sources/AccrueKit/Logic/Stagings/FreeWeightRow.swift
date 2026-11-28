@@ -1169,7 +1169,7 @@ struct OneArmBentRowStaging: BodyStaging {
     typealias M = Body3D.M
     typealias Plan = PropPlan
 
-    enum Load: Sendable { case cable, band, kettlebell, dumbbell, landmine }
+    enum Load: Sendable { case cable, band, kettlebell, dumbbell, landmine, smith }
     /// The staggered stance: how far forward the left foot and back the right foot stand, and
     /// the back knee's bend; the hips sit over the middle of the stance.
     static let stance = (front: 0.22, back: 0.16, backKnee: 10.0)
@@ -1178,6 +1178,8 @@ struct OneArmBentRowStaging: BodyStaging {
     static let onThigh = 0.75, thighSkin = 0.065
     /// The landmine's plate: its radius, and how far in front of the hand it sits on the sleeve.
     static let plate = 0.13, plateOn = 0.14
+    /// Half the distance between a side-on Smith machine's rails, along the bar.
+    static let smithRail = 0.75
     /// How far a landmine's pivot is from the hand: most of a 2.2 m bar.
     static let mine = 1.9
     /// The low pulley's height, and how far in front of the hanging hand it is.
@@ -1209,13 +1211,15 @@ struct OneArmBentRowStaging: BodyStaging {
         case "band" where words.isSubset(of: bent.union(["band", "resistance"])): load = .band
         case "kettlebell" where words.isSubset(of: bent.union(["kettlebell"])): load = .kettlebell
         case "landmine" where words.isSubset(of: bent.union(["landmine"])): load = .landmine
+        case "smith-machine" where words.isSubset(of: bent.union(["smith"])): load = .smith
         case "dumbbell" where words.contains("kroc") || words.contains("rack"):
             guard words.isSubset(of: bent.union(["dumbbell", "kroc", "rack", "support"])) else { return nil }
             load = .dumbbell
             racked = true
         default: return nil
         }
-        let radius = load == .kettlebell ? 0.012 : load == .dumbbell ? LegWeights.dumbbellGrip : load == .landmine ? 0.014 : 0.015
+        let radius = load == .kettlebell ? 0.012 : load == .dumbbell ? LegWeights.dumbbellGrip
+            : load == .landmine || load == .smith ? 0.014 : 0.015
         guard words.contains("row"), let first = guide.keyframes.first?.pose,
               let grip = body.grip("r", radius: radius), let free = body.grip("l", radius: 0.02),
               let hand = body.flatHand("l", spread: 1.0),
@@ -1232,6 +1236,7 @@ struct OneArmBentRowStaging: BodyStaging {
         case .kettlebell: kinds = [.kettlebell]
         case .dumbbell: kinds = [.dumbbell]
         case .landmine: kinds = [.landmine]
+        case .smith: kinds = [.smith]
         }
         let ankles = ["r": V(ar.x, Self.stance.back, body.ankleHeight), "l": V(al.x, -Self.stance.front, body.ankleHeight)]
         self.ankles = ankles
@@ -1266,6 +1271,14 @@ struct OneArmBentRowStaging: BodyStaging {
             mineLength = 0
             let station = CableKit.mastStation(pulley: V(0, at.y, at.z), top: 2.2)
             p += CableKit.moved(station.pieces, turn: .identity, by: V(at.x, 0, 0))
+        } else if load == .smith, let ribs = stood.h["thorax"] {
+            // Standing side-on in the Smith machine, so the bar runs front to back under the
+            // right hand. The rails stand on the line where the hand finishes, beside the lower
+            // ribs: the hand goes straight up and down that line.
+            let top = ribs + (stood.g["thorax"] ?? .identity) * OneArmRowStaging.besideRibs
+            pulleyAt = top
+            mineLength = 0
+            p += CableKit.moved(MachineSmithStaging.rails(x: Self.smithRail, y: 0), turn: M.z(90), by: V(top.x, top.y, 0))
         } else {
             pulleyAt = nil
             mineLength = 0
@@ -1314,6 +1327,13 @@ struct OneArmBentRowStaging: BodyStaging {
         var high = low
         if let ribs = h["thorax"] { high = ribs + thorax * OneArmRowStaging.besideRibs }
         var at = mix(low, high, progress(pose))
+        if load == .smith, let line = pulleyAt {
+            // On the rails' line: from the straight arm's reach up to the ribs.
+            let dx = line.x - shoulder.x, dy = line.y - shoulder.y
+            let arm = body.reach("r", grip, bend: 4)
+            let bottom = shoulder.z - max(0.01, arm * arm - dx * dx - dy * dy).squareRoot()
+            at = V(line.x, line.y, bottom + (high.z - bottom) * progress(pose))
+        }
         if load == .landmine, let pivot = pulleyAt {
             // A rigid bar: the hand rises as the keyframes carry it, on the arc about the pivot.
             let rise = min(at.z - pivot.z, mineLength * 0.9)
@@ -1339,6 +1359,15 @@ struct OneArmBentRowStaging: BodyStaging {
             p.append(Plan.rod(at - along * 0.32, at - along * 0.07, 0.025, .metal))
             p.append(Plan.disc(at - along * Self.plateOn, axis: along, radius: Self.plate, thickness: 0.035, .plate))
             p.append(Plan.disc(at - along * (Self.plateOn + 0.035), axis: along, radius: 0.04, thickness: 0.025, .metal))
+        } else if load == .smith, let line = pulleyAt {
+            // The bar front to back through the fist, between the rails, a plate past each.
+            across = V(0, 1, 0)
+            let bar = V(line.x, line.y, at.z)
+            p.append(Plan.rod(bar - V(0, 1.0, 0), bar + V(0, 1.0, 0), LegWeights.barRadius, .metal))
+            for m in [-1.0, 1.0] {
+                p.append(Plan.box(bar + V(0, m * Self.smithRail, 0), (0.06, 0.08, 0.1), .metal))
+                p.append(Plan.disc(bar + V(0, m * (Self.smithRail + 0.15), 0), axis: V(0, 1, 0), radius: 0.2, thickness: 0.05, .plate))
+            }
         } else if let anchor {
             // The handle square across its line, front to back.
             let line = (anchor - at).unit

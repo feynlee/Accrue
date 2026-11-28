@@ -23,7 +23,8 @@ enum FreeWeightStagings {
             let rows: [(HowToGuide, Body3D) -> (any BodyStaging)?] = [
                 FreeWeightRowStaging.init, LyingRowStaging.init, OneArmRowStaging.init, RenegadeRowStaging.init,
                 StandingRowStaging.init, BentRowStaging.init, OneArmBentRowStaging.init, Self.kneelingCableRow,
-                RowCableSeats.make, SeatedBandRowStaging.init, RowProxyStaging.init,
+                RowCableSeats.make, SeatedBandRowStaging.init, SeatedSidesRowStaging.init, ChestCableRowStaging.init,
+                RowProxyStaging.init,
             ]
             for row in rows { if let staging = row(guide, body) { return staging } }
             return nil

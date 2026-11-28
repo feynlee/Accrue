@@ -1457,7 +1457,7 @@
  "0214": {
   "family": "row",
   "name": "cable seated one arm alternate row",
-  "subtype": "seated",
+  "subtype": "seated-alternating",
   "equipment": "cable-stack",
   "mods": {
    "position": "seated",
@@ -17313,7 +17313,7 @@
  "2464": {
   "family": "row",
   "name": "cable thibaudeau kayak row",
-  "subtype": "seated",
+  "subtype": "kayak",
   "equipment": "cable-stack"
  },
  "2465": {
@@ -20410,7 +20410,7 @@
  "3325": {
   "family": "row",
   "name": "band alternate low row with twist",
-  "subtype": "seated-twist",
+  "subtype": "seated-alternating-twist",
   "equipment": "band",
   "mods": {
    "side": "alternating"
@@ -34266,7 +34266,7 @@
  "6515": {
   "family": "row",
   "name": "lever bent over single arm neutral grip row (with chest support)",
-  "subtype": "chest-supported",
+  "subtype": "chest-supported-one-arm",
   "equipment": "machine",
   "mods": {
    "position": "bent-over",
@@ -34287,7 +34287,7 @@
  "6517": {
   "family": "row",
   "name": "lever bent over single arm wide grip row (with chest support)",
-  "subtype": "chest-supported",
+  "subtype": "chest-supported-one-arm",
   "equipment": "machine",
   "mods": {
    "position": "bent-over",
@@ -35905,7 +35905,7 @@
  "7587": {
   "family": "row",
   "name": "cable single arm high row with chest support",
-  "subtype": "chest-supported",
+  "subtype": "chest-supported-cable-one-arm",
   "equipment": "cable-stack",
   "mods": {
    "side": "single"
@@ -35961,7 +35961,7 @@
  "7597": {
   "family": "row",
   "name": "cable high row with chest support",
-  "subtype": "chest-supported",
+  "subtype": "chest-supported-cable",
   "equipment": "cable-stack"
  },
  "7598": {

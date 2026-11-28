@@ -391,9 +391,7 @@ enum RowCableSeats {
         case ("seated", "cable upper row"):
             // A wide bar from a high pulley to the top of the chest, the elbows out.
             return SeatedRowGripStaging(guide, body, handle: .barOver, halfGrip: 0.3, from: .high)
-        case ("seated", "cable thibaudeau kayak row"):
-            return SeatedRowGripStaging(guide, body, handle: .barOver, halfGrip: 0.36, from: .overhead)
-        case ("seated", "cable seated one arm alternate row"), ("seated-twist", _):
+        case ("seated-twist", _):
             return SeatedRowGripStaging(guide, body, handle: .single)
         default:
             return nil
@@ -500,6 +498,8 @@ struct RowProxyStaging: BodyStaging {
     let load: Load
     let held: Held
     let wide: Bool
+    /// One arm rows; the left hand holds a fixed grip on the machine.
+    let oneArm: Bool
     /// The pulley (or the lever's axle) for each hand; the band's floor anchor for each hand.
     let anchors: [String: V]
     let kinds: [PropKind]
@@ -514,11 +514,8 @@ struct RowProxyStaging: BodyStaging {
         case "barbell one arm bent over row": plan = (one, "kettlebell", .barbell, .kettlebell)
         case "lever one arm bent over row": plan = ("landmine one arm bent over row", "landmine", .same, .none)
         case "lever bent over single arm lats focused row": plan = (one, "kettlebell", .lever, .kettlebell)
-        case "smith one arm row", "smith single arm bent over row": plan = (one, "kettlebell", .smith, .kettlebell)
         case "lever bent over single arm neutral grip row (with chest support)",
              "lever bent over single arm wide grip row (with chest support)": plan = (chestOne, "dumbbell", .lever, .dumbbell)
-        case "cable single arm high row with chest support": plan = (chestOne, "dumbbell", .cable, .dumbbell)
-        case "cable high row with chest support": plan = ("dumbbell chest supported row", "dumbbell", .cable, .dumbbell)
         case "lever lying banded t bar row": plan = ("lever lying t bar row", "machine", .bands, .none)
         // A seated lever row with the handles pulled down and back, palms up: the reverse-grip
         // high row machine.
@@ -533,6 +530,7 @@ struct RowProxyStaging: BodyStaging {
         load = plan.load
         held = plan.held
         wide = guide.exerciseName.contains("wide")
+        oneArm = guide.subtypeID == "chest-supported-one-arm" || guide.subtypeID == "chest-supported-cable-one-arm"
 
         // Where each hand goes through the loop.
         var path: [String: [V]] = [:]
@@ -543,10 +541,21 @@ struct RowProxyStaging: BodyStaging {
         guard !path.isEmpty || plan.load == .same else { return nil }
         var anchors: [String: V] = [:]
         var p = inner.fixed
+        let reachFrame = inner.frame(Figure.smooth(guide.keyframes, at: 0))
+        let reachHands = Self.hands(reachFrame, held: plan.held)
         var kinds = inner.kinds.filter { ![PropKind.dumbbell, .kettlebell].contains($0) }
         for (s, points) in path {
             guard let front = points.map(\.y).min(), let low = points.map(\.z).min(), let high = points.map(\.z).max(),
                   let x = points.first?.x else { continue }
+            if oneArm && s == "l" {
+                // The free hand's grip: a short bar on a post, where the hand rests at the reach.
+                if let hand = reachHands["l"] {
+                    p.append(Plan.rod(hand - V(0, 0.07, 0), hand + V(0, 0.07, 0), 0.016, .dark))
+                    p.append(Plan.rod(hand + V(0.03, 0, 0), V(hand.x + 0.03, hand.y, 0), 0.02, .metal))
+                    p.append(Plan.box(V(hand.x + 0.03, hand.y, 0.02), (0.2, 0.3, 0.04), .metal))
+                }
+                continue
+            }
             switch plan.load {
             case .lever:
                 // The axle in front, level with the middle of the hand's travel, on two posts.
@@ -558,9 +567,9 @@ struct RowProxyStaging: BodyStaging {
                 p.append(Plan.rod(axle - V(0.14, 0, 0), axle + V(0.14, 0, 0), 0.025, .metal))
                 p.append(Plan.box(V(x, axle.y + 0.2, 0.025), (0.4, 0.8, 0.05), .metal))
             case .cable:
-                // A pulley in front, a little above the middle of the hand's travel: the hand
-                // pulls back and a little down from it.
-                let pulley = V(x, front - 1.0, (low + high) / 2 + 0.15)
+                // The pulley on the line of the long arm at the reach, a metre past the hand.
+                guard let hand = reachHands[s], let shoulder = reachFrame.body.heads["humerus.\(s)"] else { continue }
+                let pulley = hand + (hand - V(shoulder)).unit * 1.0
                 anchors[s] = pulley
                 p += CableKit.mastStation(pulley: pulley, top: max(2.2, pulley.z + 0.3)).pieces
             case .bands:
@@ -619,6 +628,7 @@ struct RowProxyStaging: BodyStaging {
         var p = made.props.filter { piece in !hands.values.contains { (V(piece.center) - $0).length < 0.32 } }
         if held == .none { p = made.props }
         for (s, at) in hands {
+            if oneArm && s == "l" { continue }
             switch load {
             case .barbell:
                 // Held at its middle, the bar along the body's line, front to back.
@@ -727,5 +737,240 @@ struct SupineFloorRowStaging: BodyStaging {
         }
         h = body.place(g, root: root)
         return (body.made(g, h, floor: 0), [])
+    }
+}
+
+// MARK: - Seated rows that take turns side to side
+
+/// Seated rows whose two hands do different things: a handle in each hand rowed one side at a
+/// time (on the cable row's bench, or on the floor with a band round the feet), or the kayak
+/// row, a long bar pulled down from a high pulley to one hip and then the other. The seat, the
+/// feet and the pulley are SeatedRowGripStaging's; each hand goes from the arm's long reach
+/// toward its anchor to beside the waist, as far as its own elbow is bent.
+struct SeatedSidesRowStaging: BodyStaging {
+    typealias V = Body3D.V
+    typealias M = Body3D.M
+    typealias Plan = PropPlan
+
+    enum Mode: Sendable { case cable, band, kayak }
+
+    /// The kayak bar's half length between the hands.
+    static let kayakHalf = 0.3
+
+    let body: Body3D
+    let seat: SeatedRowGripStaging
+    let mode: Mode
+    let grips: [String: HandGrip]
+    let progress: [String: FreeWeightRange]
+    /// Where the band goes round each sole.
+    let soles: [String: V]
+    let kinds: [PropKind]
+    let fixed: [PropPiece]
+
+    init?(_ guide: HowToGuide, _ body: Body3D) {
+        let mode: Mode
+        switch (guide.subtypeID, guide.equipment) {
+        case ("seated-alternating", "cable-stack"): mode = .cable
+        case ("seated-alternating-twist", "band"): mode = .band
+        case ("kayak", "cable-stack"): mode = .kayak
+        default: return nil
+        }
+        self.mode = mode
+        let handle: SeatedRowGripStaging.Handle = mode == .kayak ? .barOver : .single
+        guard let seat = SeatedRowGripStaging(guide, body, handle: handle, halfGrip: Self.kayakHalf,
+                                              seat: mode == .band ? .floor : .bench, from: mode == .kayak ? .overhead : .low),
+              let r = body.grip("r", radius: mode == .kayak ? SeatedRowGripStaging.barRadius : SeatedRowStaging.gripRadius,
+                                square: mode == .kayak ? 0.5 : 0),
+              let l = body.grip("l", radius: mode == .kayak ? SeatedRowGripStaging.barRadius : SeatedRowStaging.gripRadius,
+                                square: mode == .kayak ? 0.5 : 0),
+              let rAnkle = body.head["foot.r"], let rToe = body.tail["toes.r"] else { return nil }
+        self.body = body
+        self.seat = seat
+        grips = ["r": r, "l": l]
+        progress = ["r": FreeWeightRange(guide.keyframes, "elbowFlex"), "l": FreeWeightRange(guide.keyframes, "elbowFlexL")]
+        let sole = V(0, -0.06, -(rAnkle.z - rToe.z) - 0.025)
+        var soles: [String: V] = [:]
+        for (s, at) in seat.ankles { soles[s] = at + seat.foot * sole }
+        self.soles = soles
+        kinds = mode == .band ? [.band] : seat.kinds
+        fixed = mode == .band ? [] : seat.fixed
+    }
+
+    func place(_ pose: JointPose) -> (g: [String: M], h: [String: V], root: V) {
+        if let posture = seat.posture { return posture.settle(pose) }
+        var g = body.rotations(pose)
+        var h = body.place(g, root: seat.hip)
+        for s in ["r", "l"] {
+            guard let ankle = seat.ankles[s] else { continue }
+            body.plant(s, ankle: ankle, foot: seat.foot, pole: V(0, -0.2, 1), &g, h)
+        }
+        h = body.place(g, root: seat.hip)
+        return (g, h, seat.hip)
+    }
+
+    func frame(_ pose: JointPose) -> (body: BodyFrame, props: [PropPiece]) {
+        var (g, h, root) = place(pose)
+        let thorax = g["thorax"] ?? .identity, lumbar = g["lumbar"] ?? .identity
+        let waist = h["thorax"] ?? root
+        let aim = mode == .cable ? seat.wheel + V(0, 0, CableKit.wheel) : seat.wheel
+        var hands: [String: V] = [:], across: [String: V] = [:], poles: [String: V] = [:]
+        var p: [PropPiece] = []
+        let u = ["r": progress["r"]?(pose) ?? 0, "l": progress["l"]?(pose) ?? 0]
+        if mode == .kayak {
+            // Both hands on one bar. Long overhead, the bar hangs level from the high pulley; it
+            // comes down tilted, the working hand to beside its hip and the other hand along
+            // the bar, in front of the chest.
+            let shoulders = ["r", "l"].compactMap { h["humerus.\($0)"] }
+            var mid = shoulders.reduce(V(0, 0, 0), +) * (1 / Double(max(1, shoulders.count)))
+            mid.x = 0
+            let reach = grips["r"].map { body.reach("r", $0, bend: 10) } ?? 0.6
+            let lateral = (shoulders.first.map { abs($0.x) } ?? 0.18) - Self.kayakHalf
+            let far = mid + (aim - mid).unit * max(0.1, reach * reach - lateral * lateral).squareRoot()
+            let side = (u["r"] ?? 0) >= (u["l"] ?? 0) ? "r" : "l"
+            let m = side == "r" ? 1.0 : -1.0
+            let k = max(u["r"] ?? 0, u["l"] ?? 0)
+            let low = waist + lumbar * V(-m * 0.21, -0.24, -0.02)
+            let start = far + V(-m * Self.kayakHalf, 0, 0)
+            let working = mix(start, low, k)
+            // The other hand along the bar, toward the other shoulder at the same tilt the bar
+            // has turned to.
+            let tilt = mix(V(m, 0, 0), V(m * 0.5, 0, 0.87).unit, k)
+            let other = working + tilt * (2 * Self.kayakHalf)
+            hands = [side: working, side == "r" ? "l" : "r": other]
+            for (s, mm) in FreeWeightLifter.sides {
+                across[s] = tilt * (-m * mm)
+                poles[s] = thorax * V(-mm * 0.8, 0.6, -0.6)
+            }
+            let centre = (working + other) * 0.5
+            let rim = CableKit.rim(seat.wheel, from: centre, side: seat.leaves)
+            let eye = centre + (rim - centre).unit * 0.075
+            p.append(Plan.rod(working - tilt * 0.12, other + tilt * 0.12, SeatedRowGripStaging.barRadius, .metal))
+            p += CableKit.swivel(from: centre, eye: eye)
+            p.append(Plan.rod(eye, rim, CableKit.cable, .cable))
+        } else {
+            for (s, m) in FreeWeightLifter.sides {
+                guard let shoulder = h["humerus.\(s)"], let grip = grips[s] else { continue }
+                let anchor = mode == .band ? (soles[s] ?? aim) : aim
+                let far = shoulder + (anchor - shoulder).unit * body.reach(s, grip, bend: 8)
+                let near = waist + lumbar * V(-m * SeatedRowGripStaging.beside, -0.07, -0.04)
+                let at = mix(far, near, u[s] ?? 0)
+                hands[s] = at
+                let line = (anchor - at).unit
+                let upright = (V(0, 0, 1) - line * line.z).unit
+                across[s] = upright
+                poles[s] = thorax * V(-m * 0.15, 1, -0.6)
+                let a = at - upright * 0.065, b = at + upright * 0.065
+                p.append(Plan.rod(a, b, SeatedRowStaging.gripRadius, .dark))
+                if mode == .band {
+                    p.append(Plan.rod(at, anchor, 0.008, .accent))
+                } else {
+                    let eye = at + line * SeatedRowGripStaging.ring
+                    for e in [a, b] { p.append(Plan.rod(e, eye, 0.006, .metal)) }
+                    p.append(Plan.ball(eye, 0.014, .metal))
+                    p.append(Plan.rod(eye, CableKit.rim(seat.wheel, from: eye, side: seat.leaves), CableKit.cable, .cable))
+                }
+            }
+            if mode == .band, let sr = soles["r"], let sl = soles["l"] { p.append(Plan.rod(sr, sl, 0.008, .accent)) }
+        }
+        for s in ["r", "l"] {
+            guard let grip = grips[s], let at = hands[s], let line = across[s], let pole = poles[s] else { continue }
+            body.hold(s, grip, at: at, across: line, pole: pole, &g, h)
+        }
+        h = body.place(g, root: root)
+        return (body.made(g, h, floor: 0), p)
+    }
+}
+
+// MARK: - Chest-supported cable row
+
+/// Chest on an incline pad facing a cable station, a stirrup in each hand (or the right hand
+/// alone, the left holding a grip under the pad) on cables from pulleys in front at shoulder
+/// height. At the reach the arms point along the cables; each hand comes back to beside the
+/// lower ribs, as far as its elbow is bent.
+struct ChestCableRowStaging: BodyStaging {
+    typealias V = Body3D.V
+    typealias M = Body3D.M
+    typealias Plan = PropPlan
+
+    /// How far in front of the shoulders the pulleys are.
+    static let ahead = 1.25
+
+    let body: Body3D
+    let posture: PostureStaging
+    let grips: [String: HandGrip]
+    let progress: [String: FreeWeightRange]
+    let oneArm: Bool
+    let pulleys: [String: V]
+    /// The fixed grip the free hand holds.
+    let rest: V?
+    let kinds: [PropKind] = [.cable, .bench]
+    let fixed: [PropPiece]
+
+    init?(_ guide: HowToGuide, _ body: Body3D) {
+        guard guide.equipment == "cable-stack",
+              guide.subtypeID == "chest-supported-cable" || guide.subtypeID == "chest-supported-cable-one-arm" else { return nil }
+        oneArm = guide.subtypeID == "chest-supported-cable-one-arm"
+        var pad = guide
+        pad.equipment = nil
+        let lean = guide.keyframes.first?.pose.angles["trunk"] ?? 50
+        guard let posture = PostureStaging(pad, body, .prone(lean: min(60, max(45, lean)))),
+              let first = guide.keyframes.first?.pose,
+              let r = body.grip("r", radius: SeatedRowStaging.gripRadius), let l = body.grip("l", radius: SeatedRowStaging.gripRadius)
+        else { return nil }
+        self.body = body
+        self.posture = posture
+        grips = ["r": r, "l": l]
+        progress = ["r": FreeWeightRange(guide.keyframes, "elbowFlex"), "l": FreeWeightRange(guide.keyframes, oneArm ? "elbowFlex" : "elbowFlexL")]
+        let h = posture.settle(first).h
+        var pulleys: [String: V] = [:]
+        var p = posture.fixed
+        for (s, _) in FreeWeightLifter.sides {
+            guard let shoulder = h["humerus.\(s)"], !(oneArm && s == "l") else { continue }
+            let pulley = V(shoulder.x * 1.4, shoulder.y - Self.ahead, shoulder.z)
+            pulleys[s] = pulley
+            let station = CableKit.mastStation(pulley: V(0, pulley.y, pulley.z), top: 2.2)
+            p += CableKit.moved(station.pieces, turn: .identity, by: V(pulley.x, 0, 0))
+        }
+        self.pulleys = pulleys
+        if oneArm, let shoulder = h["humerus.l"] {
+            // A grip on a post under the left shoulder, where the arm hangs.
+            let at = shoulder + V(0.02, 0, -body.reach("l", l, bend: 6))
+            rest = at
+            p.append(Plan.rod(at - V(0, 0.07, 0), at + V(0, 0.07, 0), 0.016, .dark))
+            p.append(Plan.rod(at + V(0.03, 0, 0), V(at.x + 0.03, at.y, 0), 0.02, .metal))
+            p.append(Plan.box(V(at.x + 0.03, at.y, 0.02), (0.2, 0.3, 0.04), .metal))
+        } else {
+            rest = nil
+        }
+        fixed = p
+    }
+
+    func frame(_ pose: JointPose) -> (body: BodyFrame, props: [PropPiece]) {
+        var (g, h, root) = posture.settle(pose)
+        let thorax = g["thorax"] ?? .identity
+        var p: [PropPiece] = []
+        for (s, m) in FreeWeightLifter.sides {
+            guard let grip = grips[s], let shoulder = h["humerus.\(s)"] else { continue }
+            if let rest, s == "l" {
+                body.hold("l", grip, at: rest, across: V(0, 1, 0), pole: V(1, 0.3, 0), &g, h)
+                continue
+            }
+            guard let pulley = pulleys[s], let ribs = h["thorax"] else { continue }
+            let far = shoulder + (pulley - shoulder).unit * body.reach(s, grip, bend: 8)
+            var beside = OneArmRowStaging.besideRibs
+            beside.x *= m
+            let at = mix(far, ribs + thorax * beside, progress[s]?(pose) ?? 0)
+            let rim = CableKit.rim(pulley, from: at, side: V(0, 0, 1))
+            let line = (rim - at).unit
+            let across = (V(0, 0, 1) - line * line.z).unit
+            body.hold(s, grip, at: at, across: across, pole: thorax * V(-m * 0.3, 1, -0.4), &g, h)
+            let a = at - across * 0.065, b = at + across * 0.065, eye = at + line * 0.1
+            p.append(Plan.rod(a, b, SeatedRowStaging.gripRadius, .dark))
+            for e in [a, b] { p.append(Plan.rod(e, eye, 0.005, .metal)) }
+            p.append(Plan.ball(eye, 0.014, .metal))
+            p.append(Plan.rod(eye, rim, CableKit.cable, .cable))
+        }
+        h = body.place(g, root: root)
+        return (body.made(g, h, floor: 0), p)
     }
 }
