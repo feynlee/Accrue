@@ -1627,7 +1627,7 @@
  "0236": {
   "family": "row",
   "name": "cable standing twist row (v-bar)",
-  "subtype": "standing",
+  "subtype": "standing-twist",
   "equipment": "cable-stack",
   "mods": {
    "position": "standing"
@@ -3499,7 +3499,7 @@
  "0521": {
   "family": "row",
   "name": "kettlebell alternating renegade row",
-  "subtype": "renegade",
+  "subtype": "renegade-alternating",
   "equipment": "kettlebell",
   "mods": {
    "side": "alternating"
@@ -3508,6 +3508,7 @@
  "0522": {
   "family": "row",
   "name": "kettlebell alternating row",
+  "subtype": "alternating",
   "equipment": "kettlebell",
   "mods": {
    "side": "alternating"
@@ -6130,7 +6131,7 @@
  "0990": {
   "family": "row",
   "name": "band one arm twisting seated row",
-  "subtype": "seated-one-arm",
+  "subtype": "seated-twist",
   "equipment": "band",
   "mods": {
    "position": "seated",
@@ -6695,6 +6696,7 @@
  "10185": {
   "family": "row",
   "name": "dumbbell bear plank alternating row",
+  "subtype": "renegade-alternating",
   "equipment": "dumbbell",
   "mods": {
    "side": "alternating"
@@ -10517,7 +10519,7 @@
  "1205": {
   "family": "row",
   "name": "cable one arm twisting seated row",
-  "subtype": "seated-one-arm",
+  "subtype": "seated-twist",
   "equipment": "cable-stack",
   "mods": {
    "position": "seated",
@@ -10550,7 +10552,7 @@
  "1210": {
   "family": "row",
   "name": "cable twisting standing high row",
-  "subtype": "standing",
+  "subtype": "standing-twist",
   "equipment": "cable-stack",
   "mods": {
    "position": "standing"
@@ -10569,7 +10571,7 @@
  "1212": {
   "family": "row",
   "name": "cable twisting standing row",
-  "subtype": "standing",
+  "subtype": "standing-twist",
   "equipment": "cable-stack",
   "mods": {
    "position": "standing"
@@ -19010,6 +19012,7 @@
  "2961": {
   "family": "row",
   "name": "plank push up row",
+  "subtype": "renegade-push",
   "equipment": "dumbbell"
  },
  "2962": {
@@ -20407,7 +20410,7 @@
  "3325": {
   "family": "row",
   "name": "band alternate low row with twist",
-  "subtype": "seated",
+  "subtype": "seated-twist",
   "equipment": "band",
   "mods": {
    "side": "alternating"
@@ -21737,6 +21740,7 @@
  "3555": {
   "family": "row",
   "name": "power push aways",
+  "subtype": "inverted",
   "mods": {
    "tempo": "explosive"
   }
@@ -25121,7 +25125,7 @@
  "4146": {
   "family": "row",
   "name": "band standing single arm twist row",
-  "subtype": "standing-one-arm",
+  "subtype": "standing-twist",
   "equipment": "band",
   "mods": {
    "position": "standing",
@@ -32544,6 +32548,7 @@
  "5867": {
   "family": "row",
   "name": "kettlebell bent over alternate twist row",
+  "subtype": "alternating",
   "equipment": "kettlebell",
   "mods": {
    "position": "bent-over",
@@ -33403,7 +33408,7 @@
  "6137": {
   "family": "row",
   "name": "bodyweight standing scapula row",
-  "subtype": "inverted",
+  "subtype": "scapular-inverted",
   "mods": {
    "position": "standing"
   }
@@ -35379,6 +35384,7 @@
  "7230": {
   "family": "row",
   "name": "kettlebell gorilla row",
+  "subtype": "alternating",
   "equipment": "kettlebell"
  },
  "7231": {
@@ -35473,6 +35479,7 @@
  "7276": {
   "family": "row",
   "name": "bottle weighted gorilla row",
+  "subtype": "alternating",
   "equipment": "weighted"
  },
  "7277": {
@@ -38028,7 +38035,7 @@
  "9875": {
   "family": "row",
   "name": "cable sitting bench single arm twisting row",
-  "subtype": "seated-one-arm",
+  "subtype": "seated-twist",
   "equipment": "cable-stack",
   "mods": {
    "position": "seated",

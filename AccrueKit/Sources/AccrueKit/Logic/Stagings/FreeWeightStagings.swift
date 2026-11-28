@@ -21,7 +21,7 @@ enum FreeWeightStagings {
             // band tied to a post or one arm at a cable pulley, or one arm bent over with the
             // free hand on the thigh or a rack.
             return FreeWeightRowStaging(guide, body) ?? LyingRowStaging(guide, body) ?? OneArmRowStaging(guide, body) ?? RenegadeRowStaging(guide, body)
-                ?? StandingRowStaging(guide, body)
+                ?? StandingRowStaging(guide, body) ?? BentRowStaging(guide, body)
                 ?? OneArmBentRowStaging(guide, body) ?? Self.kneelingCableRow(guide, body)
         case "overhead-press": return FreeWeightPressStaging(guide, body)
         case "kettlebell-swing": return FreeWeightSwingStaging(guide, body)
