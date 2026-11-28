@@ -46,7 +46,7 @@ struct BenchUprightStaging: BodyStaging {
         guard guide.familyID == "bench-press", !has("band") else { return nil }
         var seated = false
         switch (guide.equipment, guide.subtypeID) {
-        case ("cable-stack", "standing"): load = .cable
+        case ("cable-stack", "standing"), ("cable-stack", "standing-low"), ("cable-stack", "twisting"): load = .cable
         case ("cable-stack", "seated") where has("close"): (load, seated) = (.cable, true)
         case ("machine", _) where has("standing"): load = .lever
         case ("landmine", _): load = .landmine
@@ -83,7 +83,8 @@ struct BenchUprightStaging: BodyStaging {
         if seated { kinds.append(.bench) }
         self.kinds = kinds
 
-        var pieces = chair?.pieces(top: 0.6) ?? []
+        // A chair the name asks for is drawn as one: four legs, a seat and a back.
+        var pieces = chair.map { has("chair") ? Self.chairPieces($0) : $0.pieces(top: 0.6) } ?? []
         let (_, h) = posed(first)
         guard let rs = h["humerus.r"], let ls = h["humerus.l"] else { return nil }
         let mid = (rs + ls) * 0.5
@@ -125,6 +126,24 @@ struct BenchUprightStaging: BodyStaging {
             break
         }
         fixed = pieces
+    }
+
+    /// A plain wooden chair at the machine seat's height and slope: a seat on four legs and a
+    /// back panel on two uprights rising from the back legs.
+    static func chairPieces(_ chair: MachineChair) -> [PropPiece] {
+        let rest = chair.rest
+        let seat = rest.hip.z - MachineFit.seat
+        let front = -0.28, back = MachineFit.back + 0.02, half = 0.21
+        var p = [Plan.box(V(0, (front + back) / 2, seat - 0.02), (2 * half, back - front, 0.04), .wood)]
+        for x in [-half + 0.02, half - 0.02] {
+            for y in [front + 0.02, back - 0.02] {
+                p.append(Plan.box(V(x, y, (seat - 0.04) / 2), (0.035, 0.035, seat - 0.04), .wood))
+            }
+            // An upright from the back leg up behind the back.
+            p.append(Plan.rod(V(x, back - 0.02, seat), rest.behind(0.55, 0.02, x: x), 0.017, .wood))
+        }
+        p.append(Plan.box(rest.behind(0.35, 0.015), (2 * half, 0.32, 0.025), z: rest.out, .wood))
+        return p
     }
 
     /// The lever arms stand just outside the shoulders.

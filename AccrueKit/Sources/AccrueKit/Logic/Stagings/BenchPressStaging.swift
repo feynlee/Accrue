@@ -264,8 +264,10 @@ struct BenchPressStaging: BodyStaging {
         let u = travel(pose)
         // Hips pushed straighter than the keyframes have them lift off the pad.
         let rise = max(0, min(1, (hipFlex - (pose.angles["hipFlex"] ?? hipFlex)) / 25))
-        // On a ball or in a bridge the same push shows as the hips sagging toward the floor.
-        var (g, h) = recline.settle(pose, lift: (ball || bridge ? -14 : 11) * rise)
+        // On a ball or in a bridge the hips have nothing under them: hips folded more than the
+        // keyframes have them sag toward the floor.
+        let fold = max(0, min(1, ((pose.angles["hipFlex"] ?? hipFlex) - hipFlex) / 25))
+        var (g, h) = recline.settle(pose, lift: ball || bridge ? -14 * fold : 11 * rise)
         let root = h["pelvis"] ?? V(0, 0, 0)
         recline.plant(&g, h)
         let thorax = g["thorax"] ?? .identity

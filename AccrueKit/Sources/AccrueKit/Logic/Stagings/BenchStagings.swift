@@ -10,11 +10,11 @@ enum BenchStagings {
     static func make(_ guide: HowToGuide, _ body: Body3D) -> (any BodyStaging)? {
         switch guide.familyID {
         case "bench-press":
-            // Lying presses first, then the ones done standing or sitting upright; the one-arm
-            // press lying on the side is the side-lying picture with the weight in the top hand.
+            // Lying presses first, then the ones done standing or sitting upright, then the
+            // one-arm press lying on the side along a bench.
             if let s = BenchPressStaging(guide, body) { return s }
             if let s = BenchUprightStaging(guide, body) { return s }
-            return guide.subtypeID == "side-lying" ? PostureSideStaging(guide, body) : nil
+            return BenchSideStaging(guide, body)
         case "chest-fly", "pullover", "triceps-extension": return BenchLyingStaging(guide, body)
         case "hip-thrust-bridge": return BenchThrustStaging(guide, body)
         default: return nil

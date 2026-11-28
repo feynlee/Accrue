@@ -254,6 +254,30 @@ struct BenchStagingTests {
         }
     }
 
+    /// The one-arm side-lying press lies along a bench, the top arm straight at the top.
+    @Test func sideLyingPressLiesOnTheBench() throws {
+        let g = try guide("5816")
+        let staging = try #require(BenchSideStaging(g, body))
+        #expect(staging.fixed.count > 1)
+        let (f, _) = staging.frame(g.keyframes[0].pose)
+        let pelvis = try at(f, "pelvis"), wrist = try at(f, "hand.r"), shoulder = try at(f, "humerus.r")
+        #expect(pelvis.z > BenchSideStaging.top, "on the bench: \(pelvis.z)")
+        // At the top the hand is straight above the shoulder.
+        #expect(wrist.z - shoulder.z > 0.45, "arm up: \(wrist.z - shoulder.z)")
+    }
+
+    /// On a ball the hip mistake sags the hips; on a bench it lifts the butt.
+    @Test func hipMistakeSagsOnABall() throws {
+        for (id, down) in [("1293", true), ("4731", true), ("0025", false)] {
+            let (g, staging) = try press(id)
+            let fault = try #require(g.steps.flatMap(\.mistakes).first { $0.id == "hips-sag" || $0.id == "butt-lift" }?.pose)
+            let base = Figure.smooth(g.keyframes, at: g.faultT)
+            let good = try at(staging.shown(base).frame, "pelvis").z
+            let bad = try at(staging.shown(Figure.applying(fault, to: base)).frame, "pelvis").z
+            #expect(down ? bad < good - 0.04 : bad > good + 0.04, "\(id) \(good) -> \(bad)")
+        }
+    }
+
     /// The sprinter thrust press: upper back across a bench, hips level, left knee up.
     @Test func sprinterPressLiesAcrossTheBench() throws {
         let (g, staging) = try press("5284")
