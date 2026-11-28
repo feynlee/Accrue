@@ -91,6 +91,8 @@ struct MachinePressStaging: BodyStaging {
         var axle = 0.1
         /// Only the right arm works; the left holds its handle where the machine rests.
         var single = false
+        /// A band on each lever arm, hooked to the frame's foot, adds to the weight.
+        var banded = false
     }
 
     static let gripRadius = 0.016, stackHeight = 1.75
@@ -204,9 +206,12 @@ struct MachinePressStaging: BodyStaging {
         var setup = Setup()
         switch guide.familyID {
         case "bench-press":
+            // "hammer" names the plate-loaded make; "outdoor" the park version of the same seat;
+            // "side" the one-arm press done one side at a time.
             guard words.isSuperset(of: ["chest", "press"]),
-                  words.isSubset(of: ["lever", "chest", "press", "v", "2", "4", "stack", "seated", "plate", "loaded",
-                                      "incline", "decline", "parallel", "one", "arm", "single"]) else { return nil }
+                  words.isSubset(of: ["lever", "machine", "chest", "press", "v", "2", "4", "stack", "seated", "plate", "loaded",
+                                      "incline", "decline", "parallel", "one", "arm", "single", "hammer", "outdoor",
+                                      "side", "inner", "banded"]) else { return nil }
             switch guide.subtypeID {
             case "seated": break
             case "incline": (setup.lean, setup.pitch, setup.headRest) = (32, 6, true)
@@ -214,6 +219,9 @@ struct MachinePressStaging: BodyStaging {
             default: return nil
             }
             if words.contains("parallel") { (setup.neutral, setup.half) = (true, 0.25) }
+            // An inner chest press brings the handles close in front of the breastbone.
+            if words.contains("inner") { (setup.neutral, setup.half) = (true, 0.12) }
+            setup.banded = words.contains("banded")
         case "overhead-press":
             guard guide.subtypeID == "seated", words.contains("press"),
                   words.isSubset(of: ["lever", "military", "shoulder", "press", "v", "2", "3", "seated", "hammer", "grip", "one", "arm"])
@@ -307,6 +315,14 @@ struct MachinePressStaging: BodyStaging {
                 p.append(Plan.rod(hinge, end, 0.02, .metal))
                 p.append(Plan.ball(end, 0.02, .metal))
                 p.append(Plan.rod(end, handle.at + V(m * 0.07, 0, 0), Self.gripRadius, .dark))
+            }
+        }
+        if setup.banded {
+            // Each band runs from the middle of its lever arm down to the frame's foot.
+            for m in [-1.0, 1.0] {
+                let handle = handle(m, own(m, angle))
+                let on = (pivot + V(-m * armX, 0, 0) + handle.at + V(-m * 0.1, 0, 0)) * 0.5
+                p.append(Plan.rod(on, V(-m * (armX + 0.05), column, 0.05), 0.008, .accent))
             }
         }
         // The plates the arms lift.

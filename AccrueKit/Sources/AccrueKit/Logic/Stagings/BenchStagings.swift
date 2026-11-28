@@ -9,7 +9,12 @@ enum BenchStagings {
 
     static func make(_ guide: HowToGuide, _ body: Body3D) -> (any BodyStaging)? {
         switch guide.familyID {
-        case "bench-press": return BenchPressStaging(guide, body)
+        case "bench-press":
+            // Lying presses first, then the ones done standing or sitting upright; the one-arm
+            // press lying on the side is the side-lying picture with the weight in the top hand.
+            if let s = BenchPressStaging(guide, body) { return s }
+            if let s = BenchUprightStaging(guide, body) { return s }
+            return guide.subtypeID == "side-lying" ? PostureSideStaging(guide, body) : nil
         case "chest-fly", "pullover", "triceps-extension": return BenchLyingStaging(guide, body)
         case "hip-thrust-bridge": return BenchThrustStaging(guide, body)
         default: return nil
@@ -110,6 +115,8 @@ enum BenchStagings {
         let legsOut: Bool
         /// Hips and knees bent to a right angle with the feet up off the floor.
         let legsUp: Bool
+        /// One leg ("r" or "l") held up that way while the other foot stays planted.
+        let upLeg: String?
         /// How far (degrees) the body tips up about the upper back so the hips stay up off
         /// the floor in a bridge; below zero, how far the hips drop from a ball under the upper back.
         let bridge: Double
@@ -121,11 +128,12 @@ enum BenchStagings {
         /// `lean` is the pad's slope when the pose does not say (families whose keyframes all lie flat).
         /// `raise` lifts the pad's top above a bench's height (the top of a ball the back lies on).
         init(_ body: Body3D, lying pose: JointPose, onFloor: Bool, knees bend: Double = 85, legsOut: Bool = false,
-             legsUp: Bool = false, bridge: Double = 0, raise: Double = 0, lean slope: Double? = nil,
-             restsHead: Bool = true) {
+             legsUp: Bool = false, upLeg: String? = nil, bridge: Double = 0, raise: Double = 0,
+             lean slope: Double? = nil, restsHead: Bool = true) {
             self.body = body
             self.legsOut = legsOut
             self.legsUp = legsUp
+            self.upLeg = upLeg
             self.bridge = bridge
             self.restsHead = restsHead
             let lean = slope ?? 90 + (pose.angles["trunk"] ?? -90)
@@ -252,7 +260,7 @@ enum BenchStagings {
                 let thigh = (rKnee - rHip).length, shin = (rAnkle - rKnee).length
                 if legsOut {
                     ankles[s] = V(hip.x, hip.y - (thigh + shin) * 0.995, hip.z - 0.03)
-                } else if legsUp {
+                } else if legsUp || upLeg == s {
                     // Thigh straight up out of the pad, shin level toward the feet.
                     let knee = hip + normal * thigh
                     knees[s] = knee
@@ -280,8 +288,9 @@ enum BenchStagings {
         func plant(_ g: inout [String: M], _ h: [String: V]) {
             for (s, m) in [("r", 1.0), ("l", -1.0)] {
                 guard let ankle = ankles[s] else { continue }
-                if kind == .decline || legsOut || legsUp {
-                    body.plant(s, ankle: ankle, foot: .identity, pole: legsUp ? normal + along : V(0, -0.3, 1), &g, h)
+                let up = legsUp || upLeg == s
+                if kind == .decline || legsOut || up {
+                    body.plant(s, ankle: ankle, foot: .identity, pole: up ? normal + along : V(0, -0.3, 1), &g, h)
                     // The feet hang square to the shins, toes pulled up a little.
                     if let shin = g["shin.\(s)"] {
                         g["foot.\(s)"] = shin * M.x(-8)

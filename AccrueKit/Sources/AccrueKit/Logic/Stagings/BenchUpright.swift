@@ -1,0 +1,247 @@
+import Foundation
+
+// MARK: - Chest presses done standing or sitting upright
+
+/// A chest press done standing or sitting upright: the hands travel from beside the chest to
+/// arms' length in front, level, or tipped up or down. The keyframes pose the trunk and the legs
+/// and say how far the elbows are bent; each hand is then put on its line and the arm reaches
+/// it. What the hands push: the handles of two cable stacks behind (or one, for one arm), the
+/// lever arms of a standing press machine, the end of a landmine bar, a dumbbell, or nothing.
+struct BenchUprightStaging: BodyStaging {
+    typealias V = Body3D.V
+    typealias M = Body3D.M
+    typealias Plan = PropPlan
+
+    enum Load: Sendable, Equatable { case cable, lever, landmine, dumbbells, hands }
+
+    /// How far behind the shoulders, and out to each side, a cable wheel at chest height stands.
+    static let behind = 0.32, out = 0.9
+    /// A landmine bar's length from its pivot to the end of the sleeve, and the plate on it.
+    static let mineLength = 2.0, minePlate = 0.15
+
+    let body: Body3D
+    let load: Load
+    let progress: PullProgress
+    let grips: [String: HandGrip]
+    /// Sitting on a seat with a back rest, or standing.
+    let chair: MachineChair?
+    /// The press's line: tipped up (above zero) or down from level, in degrees.
+    let tilt: Double
+    /// Hands close together in front of the breastbone.
+    let close: Bool
+    /// Only the right arm presses; the arms work against each other (one pushes, one pulls).
+    let oneArm, opposed: Bool
+    /// Palms turned up; palms facing each other.
+    let under, neutral: Bool
+    let kinds: [PropKind]
+    private(set) var fixed: [PropPiece] = []
+    private(set) var wheels: [String: V] = [:]
+    /// The landmine's pivot on the floor; a lever machine's axle.
+    private(set) var pivot: V?
+    private(set) var leverRadius = 0.0
+
+    init?(_ guide: HowToGuide, _ body: Body3D) {
+        let name = guide.exerciseName
+        func has(_ words: String...) -> Bool { words.contains { name.contains($0) } }
+        guard guide.familyID == "bench-press", !has("band") else { return nil }
+        var seated = false
+        switch (guide.equipment, guide.subtypeID) {
+        case ("cable-stack", "standing"): load = .cable
+        case ("cable-stack", "seated") where has("close"): (load, seated) = (.cable, true)
+        case ("machine", _) where has("standing"): load = .lever
+        case ("landmine", _): load = .landmine
+        case ("dumbbell", "seated") where has("close"): (load, seated) = (.dumbbells, true)
+        case (nil, "chair"), (nil, "chair-incline"), (nil, "chair-decline"): (load, seated) = (.hands, true)
+        case (nil, "push-pull"): load = .hands
+        default: return nil
+        }
+        guard let first = guide.keyframes.first?.pose else { return nil }
+        let radius = load == .landmine ? 0.025 : load == .hands ? BenchStagings.openHand : BenchStagings.dumbbellHandle
+        guard let r = body.grip("r", radius: radius), let l = body.grip("l", radius: radius) else { return nil }
+        self.body = body
+        grips = ["r": r, "l": l]
+        progress = PullProgress(guide.keyframes)
+        oneArm = has("one arm", "single arm")
+        opposed = has("push and pull")
+        under = has("supinated", "underhand")
+        // Hands pressed palm to palm on a chair, dumbbells pressed together, or a cable's
+        // handles meeting in the middle.
+        close = has("close") || guide.subtypeID?.hasPrefix("chair") == true
+        neutral = close || load == .landmine
+        tilt = guide.subtypeID == "chair-incline" ? 30 : guide.subtypeID == "chair-decline" ? -25
+            : load == .landmine ? 40 : has("diagonal", "low") ? 20 : 0
+        chair = seated ? MachineChair(body, lean: 8) : nil
+        if seated, chair == nil { return nil }
+        var kinds: [PropKind]
+        switch load {
+        case .cable: kinds = [.cable]
+        case .lever: kinds = [.machine]
+        case .landmine: kinds = [.landmine]
+        case .dumbbells: kinds = [.dumbbell]
+        case .hands: kinds = []
+        }
+        if seated { kinds.append(.bench) }
+        self.kinds = kinds
+
+        var pieces = chair?.pieces(top: 0.6) ?? []
+        let (_, h) = posed(first)
+        guard let rs = h["humerus.r"], let ls = h["humerus.l"] else { return nil }
+        let mid = (rs + ls) * 0.5
+        switch load {
+        case .cable:
+            // A mast on each side behind the shoulders, its wheel at chest height; a low chest
+            // press runs its cables up from wheels near the floor.
+            let wheel = V(0, mid.y + Self.behind, has("low") ? 0.25 : mid.z)
+            for (s, side) in [("r", 1.0), ("l", -1.0)] where !(oneArm && s == "l") {
+                let turn = M.z(-side * 90), base = V(-side * Self.out, wheel.y, 0)
+                let station = CableKit.mastStation(pulley: V(0, 0, wheel.z), top: CableHandlesStaging.top)
+                wheels[s] = base + V(0, 0, wheel.z)
+                pieces += CableKit.moved(station.pieces, turn: turn, by: base)
+            }
+        case .landmine:
+            // The pivot on the floor in front, the bar rising from it to the hands at the chest.
+            let start = line(h, "r", 1).inside
+            let along = (Self.mineLength * Self.mineLength - start.z * start.z).squareRoot()
+            let base = V(0, start.y - along, 0.06)
+            pivot = base
+            pieces.append(Plan.box(V(0, base.y, 0.03), (0.3, 0.3, 0.06), .metal))
+        case .lever:
+            // The axle above and behind the shoulders, as far from where the handles start as
+            // from where they end, so the handles' arc runs through both.
+            let a = line(h, "r", 1)
+            let centre = (a.inside + a.outside) * 0.5, run = a.outside - a.inside
+            var square = V(0, -run.z, run.y).unit
+            if square.z < 0 { square = square * -1 }
+            let axle = V(0, centre.y, centre.z) + square * 0.9
+            pivot = axle
+            leverRadius = (V(0, a.inside.y, a.inside.z) - axle).length
+            let x = Self.leverX(h)
+            for side in [-1.0, 1.0] {
+                pieces.append(Plan.box(V(side * (x + 0.06), axle.y, axle.z / 2), (0.08, 0.08, axle.z), .metal))
+                pieces.append(Plan.box(V(side * (x + 0.06), axle.y, 0.02), (0.1, 0.8, 0.04), .metal))
+            }
+            pieces.append(Plan.rod(axle - V(x + 0.1, 0, 0), axle + V(x + 0.1, 0, 0), 0.03, .metal))
+        case .dumbbells, .hands:
+            break
+        }
+        fixed = pieces
+    }
+
+    /// The lever arms stand just outside the shoulders.
+    static func leverX(_ h: [String: V]) -> Double { abs(h["humerus.r"]?.x ?? 0.2) + 0.12 }
+
+    /// The body as the keyframes pose it, standing on both feet or sitting on the seat; one
+    /// arm that does not press hangs at the side.
+    func posed(_ pose: JointPose) -> (g: [String: M], h: [String: V]) {
+        var pose = pose
+        if oneArm {
+            for (key, value) in [("shoulderFlex", 5.0), ("shoulderAbd", 8), ("shoulderRot", 0), ("elbowFlex", 15)] {
+                pose.angles[key + "L"] = value
+            }
+        }
+        if let chair {
+            let (g, h, _) = chair.sit(pose)
+            return (g, h)
+        }
+        let p = body.posed(pose, contacts: ["feet"])
+        // Stand over the middle of the floor.
+        guard let pelvis = p.h["pelvis"] else { return (p.g, p.h) }
+        let shift = V(-pelvis.x, -pelvis.y, -(p.floor ?? 0))
+        return (p.g, p.h.mapValues { $0 + shift })
+    }
+
+    /// Side `s`'s hand beside the chest and at arms' length, on the press's line.
+    func line(_ h: [String: V], _ s: String, _ m: Double) -> (inside: V, outside: V) {
+        guard let shoulder = h["humerus.\(s)"], let grip = grips[s] else { return (V(0, 0, 0), V(0, 0, 0)) }
+        let t = tilt * .pi / 180
+        let dir = V(0, -cos(t), sin(t))
+        let x = close ? -m * 0.05 : load == .landmine ? -m * 0.04 : shoulder.x
+        let reach = body.reach(s, grip, bend: 8)
+        let aside = x - shoulder.x
+        var outside = V(x, shoulder.y, shoulder.z) + dir * max(0.05, reach * reach - aside * aside).squareRoot()
+        if load == .landmine { outside.x = x }
+        let z = shoulder.z - 0.1 + sin(t) * 0.08
+        let front = CableKit.front(h, at: z)
+        let inside = V(close || load == .landmine ? x : shoulder.x * 1.15, min(front, shoulder.y) - (close ? 0.1 : 0.07), z)
+        return (inside, outside)
+    }
+
+    /// The body for one pose, where each hand is and the way its handle runs.
+    func solve(_ pose: JointPose) -> (frame: BodyFrame, holds: [(at: V, across: V)]) {
+        var (g, h) = posed(pose)
+        let u = progress(pose)
+        let thorax = g["thorax"] ?? .identity
+        let flare = min(70, max(15, (pose.angles["shoulderAbd"] ?? 40) + (neutral ? -15 : 5))) * .pi / 180
+        var holds: [(at: V, across: V)] = []
+        for (s, m) in [("r", 1.0), ("l", -1.0)] {
+            guard let grip = grips[s] else { continue }
+            if oneArm, s == "l" { continue }
+            // Pushing and pulling against each other: the left hand comes in as the right goes out.
+            let own = opposed && s == "l" ? 1 - u : u
+            let a = line(h, s, m)
+            var at = mix(a.outside, a.inside, own)
+            if load == .landmine, let pivot {
+                // Both hands on the sleeve's end, which swings about the pivot.
+                let from = V(0, at.y, at.z) - pivot
+                at = pivot + from.unit * Self.mineLength + V(at.x, 0, 0)
+            }
+            if load == .lever, let pivot {
+                let from = V(0, at.y, at.z) - pivot
+                at = pivot + from.unit * leverRadius + V(at.x, 0, 0)
+            }
+            let across: V
+            if load == .landmine, let pivot {
+                across = (V(0, at.y, at.z) - pivot).unit
+            } else if neutral {
+                across = V(0, 0, -1)
+            } else {
+                across = V(under ? m : -m, 0, 0)
+            }
+            let pole = thorax * V(-m * sin(flare), 0.25, -cos(flare))
+            body.hold(s, grip, at: at, across: across, pole: pole, &g, h)
+            holds.append((at, across))
+        }
+        h = body.place(g, root: h["pelvis"] ?? V(0, 0, 0))
+        return (body.made(g, h, floor: 0), holds)
+    }
+
+    func frame(_ pose: JointPose) -> (body: BodyFrame, props: [PropPiece]) {
+        let (frame, holds) = solve(pose)
+        var p: [PropPiece] = []
+        switch load {
+        case .cable:
+            for (i, hold) in holds.enumerated() {
+                guard let wheel = wheels[i == 0 ? "r" : "l"] else { continue }
+                // A stirrup's grip across the palm, its cable back to the wheel.
+                let rim = CableKit.rim(wheel, axis: V(0, 1, 0), from: hold.at, side: V(wheel.x > 0 ? -1 : 1, 0, 0))
+                p.append(Plan.rod(hold.at - hold.across * 0.06, hold.at + hold.across * 0.06, CableHandlesStaging.gripRadius, .dark))
+                p.append(Plan.rod(hold.at, rim, CableKit.cable, .cable))
+            }
+        case .lever:
+            guard let pivot, let h = frame.heads["humerus.r"] else { break }
+            let x = abs(h[0]) + 0.12
+            for hold in holds {
+                // Each arm runs from the axle down to its handle, the plates on a horn by the handle.
+                let side: Double = hold.at.x < 0 ? -1 : 1
+                let hinge = pivot + V(side * x, 0, 0), end = V(side * x, hold.at.y, hold.at.z)
+                p.append(Plan.rod(hinge, end, 0.025, .metal))
+                p.append(Plan.rod(end, hold.at - V(side * 0.07, 0, 0), BenchStagings.dumbbellHandle, .dark))
+                let horn = hinge + (end - hinge) * 0.4
+                p.append(Plan.rod(horn, horn + V(side * 0.12, 0, 0), 0.02, .metal))
+                p.append(Plan.disc(horn + V(side * 0.08, 0, 0), axis: V(1, 0, 0), radius: 0.2, thickness: 0.04, .dark))
+            }
+        case .landmine:
+            guard let pivot, let hold = holds.first else { break }
+            let end = V(0, hold.at.y, hold.at.z) + hold.across * 0.06
+            let dir = (end - pivot).unit
+            p.append(Plan.rod(pivot, end - dir * 0.45, 0.014, .metal))
+            p.append(Plan.rod(end - dir * 0.45, end, 0.025, .metal))
+            p.append(Plan.disc(end - dir * 0.35, axis: dir, radius: Self.minePlate, thickness: 0.04, .dark))
+        case .dumbbells:
+            for hold in holds { p += BenchStagings.dumbbell(hold.at, axis: hold.across) }
+        case .hands:
+            break
+        }
+        return (frame, p)
+    }
+}

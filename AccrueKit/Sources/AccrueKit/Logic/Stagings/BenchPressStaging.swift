@@ -4,14 +4,15 @@ import Foundation
 /// declined bench, on the floor or on a ball, with the feet planted, the weight travelling from
 /// straight arms over the shoulders down to the chest. Also the shorter presses that stop on
 /// boards or pins, the JM press, presses with the hips up in a bridge, and presses with the
-/// legs held up.
+/// legs held up. Also the lying presses on cables (one arm, on a decline or on a ball), the
+/// plate-loaded lying lever press, and water bottles pressed lying on the floor.
 struct BenchPressStaging: BodyStaging {
     typealias V = Body3D.V
     typealias M = Body3D.M
     typealias Plan = PropPlan
     typealias Skin = BenchStagings.Skin
 
-    enum Load: Sendable, Equatable { case barbell, ezBar, dumbbells, kettlebells, band }
+    enum Load: Sendable, Equatable { case barbell, ezBar, dumbbells, kettlebells, band, cable, lever, bottles }
 
     static let barRadius = 0.014
     /// How close the elbow joint may come to the floor: the thickness of the arm behind it.
@@ -20,11 +21,13 @@ struct BenchPressStaging: BodyStaging {
     static let plate = 0.225
     /// One press board (a 2x4 or 2x6 laid flat), and a stability ball's radius.
     static let board = 0.045, ballRadius = 0.275
+    /// The top of a flat bench that the upper back lies across (sprinter thrust press).
+    static let benchTop = 0.43
     /// How far above the chest the pins stop the bar: about where the elbows are at a right angle.
-    static let pinGap = 0.12
+    static let pinGap = 0.16
     /// How far the hips tip up off the floor in a glute bridge; how far the body slopes down
     /// from the ball under the upper back to the hips, in line with the thighs.
-    static let bridgeLift = 30.0, ballSlope = -18.0
+    static let bridgeLift = 38.0, ballSlope = -6.0
 
     let body: Body3D
     let travel: BenchStagings.Travel
@@ -56,41 +59,56 @@ struct BenchPressStaging: BodyStaging {
     let pins: Bool
     /// The back lies on a stability ball instead of a bench.
     let ball: Bool
+    /// The upper back lies across a bench, hips level, the left knee driven up (sprinter thrust).
+    let sprinter: Bool
     /// The share of the way down to the chest the weight may go before the elbows meet the floor.
     private(set) var depth = 1.0
     let kinds: [PropKind]
     private(set) var fixed: [PropPiece] = []
+    /// A lever press's axle (its middle) and the arms' length, which put the handles on an arc.
+    private(set) var lever: (pivot: V, radius: Double)?
+    /// Where each cable leaves its low wheel beside the bench.
+    private(set) var wheels: [String: V] = [:]
 
     init?(_ guide: HowToGuide, _ body: Body3D) {
         let name = guide.exerciseName
         func has(_ words: String...) -> Bool { words.contains { name.contains($0) } }
         guard guide.familyID == "bench-press", let first = guide.keyframes.first?.pose else { return nil }
         switch guide.subtypeID {
-        case nil, "close", "jm", "board", "pin", "legs-up", "ball", "incline-ball", "bridge", "incline", "decline", "floor": break
+        case nil, "close", "jm", "board", "pin", "legs-up", "ball", "incline-ball", "bridge", "incline", "decline", "floor",
+             "lever-lying", "sprinter": break
         default: return nil
         }
-        // Presses that are not this picture: on a chair, lying on the side, from a lunge, a
-        // thrown bar, or in a machine.
-        guard !has("chair", "side lying", "sprinter", "catch", "smith") else { return nil }
+        // Presses that are not this picture: on a chair, lying on the side, or in a Smith machine.
+        guard !has("chair", "side lying", "smith") else { return nil }
         switch guide.equipment {
         case "barbell": load = .barbell
         case "ez-bar": load = .ezBar
         case "dumbbell": load = .dumbbells
         case "kettlebell": load = .kettlebells
         case "band": load = .band
+        // The cable presses the two-stack staging does not show: one arm, a decline, a ball.
+        case "cable-stack" where has("one arm", "ball") || guide.subtypeID == "decline": load = .cable
+        case "machine" where has("lying"): load = .lever
+        case "weighted" where has("bottle"): load = .bottles
         default: return nil
         }
+        // Bands or chains on the bar or the dumbbells are not drawn yet: those presses are not this picture.
+        if load != .band, has("band", "chain") { return nil }
         let bar = load == .barbell || load == .ezBar
         oneArm = has("one arm", "single arm")
         alternate = has("alternat")
         jm = has("jm")
-        ball = has("ball")
+        // A sprinter thrust press lies like a ball press, the upper back across a bench instead.
+        sprinter = guide.subtypeID == "sprinter"
+        ball = has("ball") || sprinter
         legsUp = has("knees at 90")
         pins = name.range(of: #"\bpins?\b"#, options: .regularExpression) != nil
         let boards: Double = [1.0, 2, 3].last { name.contains("\(Int($0)) board") } ?? 0
         // A bar in one hand only on the floor, where it can rest; one band end in each hand;
         // alternating needs a weight in each hand; a JM press needs a bar.
-        if oneArm && (load == .ezBar || load == .band || load == .barbell && guide.subtypeID != "floor") { return nil }
+        if oneArm && (load == .ezBar || load == .band || load == .lever || load == .bottles
+                      || load == .barbell && guide.subtypeID != "floor") { return nil }
         if alternate && bar || jm && !bar || (boards > 0 || pins) && !bar { return nil }
         stop = boards > 0 ? boards * Self.board : pins ? Self.pinGap : 0
         // Kettlebells press like dumbbells here; each bell's handle lies across the palm.
@@ -98,7 +116,7 @@ struct BenchPressStaging: BodyStaging {
         let bridged = has("bridge")
         bridge = bridged
         let onFloor = guide.subtypeID == "floor" && stop == 0 || bridged
-        let free = load == .dumbbells || bells || load == .band
+        let free = load == .dumbbells || bells || load == .band || load == .cable || load == .bottles
         let radius = free ? BenchStagings.dumbbellHandle : Self.barRadius
         guard let r = body.grip("r", radius: radius, square: free ? 0 : 0.5),
               let l = body.grip("l", radius: radius, square: free ? 0 : 0.5),
@@ -112,17 +130,18 @@ struct BenchPressStaging: BodyStaging {
         let lying = Self.flatBack(first, legsUp || ball || bridged), larsen = has("larsen"), up = legsUp, onBall = ball
         let knees = onFloor ? (bridged ? 90.0 : 95) : onBall ? 90 : 85
         // On a ball the body slopes down to the hips; on an incline ball the slope is the incline.
-        let ballSlope = guide.subtypeID == "incline-ball" ? 0 : Self.ballSlope
+        let ballSlope = guide.subtypeID == "incline-ball" || sprinter ? 0 : Self.ballSlope
+        let lifted: String? = sprinter ? "l" : nil
         func lie(raise: Double) -> BenchStagings.Recline {
             BenchStagings.Recline(body, lying: lying, onFloor: onFloor, knees: knees, legsOut: larsen,
-                                  legsUp: up, bridge: bridged ? Self.bridgeLift : onBall ? ballSlope : 0, raise: raise,
+                                  legsUp: up, upLeg: lifted, bridge: bridged ? Self.bridgeLift : onBall ? ballSlope : 0, raise: raise,
                                   restsHead: !onBall)
         }
         var recline = lie(raise: 0)
         if onBall {
             // Raise the pad's line until a ball under the middle of the back stands on the floor.
             let contact = Self.backContact(recline, lying)
-            recline = lie(raise: Self.ballRadius * (1 + recline.normal.z) - contact.z)
+            recline = lie(raise: sprinter ? Self.benchTop - contact.z : Self.ballRadius * (1 + recline.normal.z) - contact.z)
         }
         self.recline = recline
         reverse = has("reverse")
@@ -132,18 +151,47 @@ struct BenchPressStaging: BodyStaging {
         neutral = squeeze || bells || has("hammer", "neutral", "palm-in", "palms in", "palm in")
         halfGrip = shoulder.x * (has("wide") ? 2.2 : has("close") || jm ? 1.1 : 1.75)
         touch = jm ? 1.45 : has("guillotine") ? 1.38 : recline.kind == .incline ? 1.33 : recline.kind == .decline ? 1.21 : 1.22
-        var kinds: [PropKind] = [load == .barbell ? .barbell : load == .ezBar ? .ezBar : bells ? .kettlebell
-                                    : load == .band ? .band : .dumbbell]
-        if ball { kinds.append(.stabilityBall) } else if !onFloor { kinds.append(.bench) }
+        var kinds: [PropKind]
+        switch load {
+        case .barbell: kinds = [.barbell]
+        case .ezBar: kinds = [.ezBar]
+        case .kettlebells: kinds = [.kettlebell]
+        case .band: kinds = [.band]
+        case .cable: kinds = [.cable]
+        case .lever: kinds = [.machine]
+        case .bottles: kinds = []
+        case .dumbbells: kinds = [.dumbbell]
+        }
+        if sprinter { kinds.append(.bench) } else if ball { kinds.append(.stabilityBall) } else if !onFloor { kinds.append(.bench) }
         self.kinds = kinds
 
         if onFloor, let deep = guide.keyframes.max(by: { travel($0.pose) < travel($1.pose) })?.pose {
             depth = reachable(deep, within: 1)
         }
+        if load == .lever, let topHand = solve(first, depth: depth).holds.first?.at,
+           let lowHand = staged(guide.keyframes.max { travel($0.pose) < travel($1.pose) }?.pose ?? first, depth: depth).holds.first?.at {
+            // The axle stands behind the head a little above the shoulders, as far from the
+            // handles' top as from their bottom, so the handles' arc runs through both.
+            let mid = (topHand + lowHand) * 0.5, run = topHand - lowHand
+            let square = V(0, run.z, -run.y).unit * (run.z > 0 ? 1 : -1)
+            let pivot = V(0, mid.y, mid.z) + square * 0.8
+            lever = (pivot, (V(0, topHand.y, topHand.z) - pivot).length)
+        }
         var pieces: [PropPiece] = []
         if ball {
             let contact = Self.backContact(recline, Self.flatBack(first, true))
-            pieces.append(Plan.ball(contact - recline.normal * Self.ballRadius, Self.ballRadius, .rubber))
+            if sprinter {
+                // A flat bench across the body under the upper back: pad, frame and two posts.
+                let pad = BenchStagings.Recline.padThick, top = contact.z
+                pieces.append(Plan.box(V(0, contact.y, top - pad / 2), (1.2, BenchStagings.Recline.padWidth, pad), .pad))
+                pieces.append(Plan.box(V(0, contact.y, top - pad - 0.02), (1.1, 0.07, 0.04), .metal))
+                for x in [-0.45, 0.45] {
+                    pieces.append(Plan.box(V(x, contact.y, (top - pad) / 2), (0.06, 0.06, top - pad), .metal))
+                    pieces.append(Plan.box(V(x, contact.y, 0.02), (0.06, 0.36, 0.04), .metal))
+                }
+            } else {
+                pieces.append(Plan.ball(contact - recline.normal * Self.ballRadius, Self.ballRadius, .rubber))
+            }
         } else {
             pieces = recline.bench()
         }
@@ -159,6 +207,25 @@ struct BenchPressStaging: BodyStaging {
                     pieces.append(Plan.rod(V(x, rackY, top - 0.015), V(x, far, top - 0.015), 0.015, .metal))
                     pieces.append(Plan.box(V(x, far, (top - 0.03) / 2), (0.05, 0.05, top - 0.03), .metal))
                 }
+            }
+        }
+        if let lever {
+            // Two uprights up to the axle, and the axle across.
+            let x = halfGrip + 0.14
+            for side in [-1.0, 1.0] {
+                pieces.append(Plan.box(V(side * x, lever.pivot.y, lever.pivot.z / 2), (0.08, 0.08, lever.pivot.z), .metal))
+                pieces.append(Plan.box(V(side * x, lever.pivot.y, 0.02), (0.1, 0.7, 0.04), .metal))
+            }
+            pieces.append(Plan.rod(lever.pivot - V(x, 0, 0), lever.pivot + V(x, 0, 0), 0.03, .metal))
+        }
+        if load == .cable, let hand = low.holds.first?.at {
+            // A mast with a low wheel on each working side, level with the chest, clear of the bench.
+            for (s, side) in [("r", 1.0), ("l", -1.0)] where !(oneArm && s == "l") {
+                let out = 0.9, wheel = V(0, hand.y, 0.22)
+                let turn = M.z(-side * 90), base = V(-side * out, wheel.y, 0)
+                let station = CableKit.mastStation(pulley: V(0, 0, wheel.z), top: CableHandlesStaging.top)
+                wheels[s] = base + V(0, 0, wheel.z)
+                pieces += CableKit.moved(station.pieces, turn: turn, by: base)
             }
         }
         if boards > 0, let board = low.board {
@@ -197,7 +264,8 @@ struct BenchPressStaging: BodyStaging {
         let u = travel(pose)
         // Hips pushed straighter than the keyframes have them lift off the pad.
         let rise = max(0, min(1, (hipFlex - (pose.angles["hipFlex"] ?? hipFlex)) / 25))
-        var (g, h) = recline.settle(pose, lift: 11 * rise)
+        // On a ball or in a bridge the same push shows as the hips sagging toward the floor.
+        var (g, h) = recline.settle(pose, lift: (ball || bridge ? -14 : 11) * rise)
         let root = h["pelvis"] ?? V(0, 0, 0)
         recline.plant(&g, h)
         let thorax = g["thorax"] ?? .identity
@@ -213,7 +281,7 @@ struct BenchPressStaging: BodyStaging {
                 return chest + thorax * (V(0, -(Skin.front(up) + clear), up) - rChest)
             }
             switch load {
-            case .barbell, .ezBar:
+            case .barbell, .ezBar, .lever:
                 // Arms straight: the bar over the shoulders.
                 let mid = (rs + ls) * 0.5
                 let reach = ["r", "l"].compactMap { s in grips[s].map { body.reach(s, $0, bend: 8) } }.reduce(0, +) / 2
@@ -225,11 +293,16 @@ struct BenchPressStaging: BodyStaging {
                 var low = onChest(Self.barRadius + 0.006 + stop + (jm ? 0.08 : 0))
                 low = V(0, low.y, max(low.z, Self.plate + 0.01))
                 if stop > 0, !pins { board = (onChest(stop / 2), outOfChest) }
-                let bar = mix(top, mix(top, low, depth), u)
+                var bar = mix(top, mix(top, low, depth), u)
+                if let lever {
+                    // The handles swing on the lever arms' arc about the axle.
+                    let from = V(0, bar.y, bar.z) - lever.pivot
+                    bar = lever.pivot + from.unit * lever.radius
+                }
                 for m in [1.0, -1.0] {
                     holds.append((bar + V(-m * halfGrip, 0, 0), V(reverse ? m : -m, 0, 0)))
                 }
-            case .dumbbells, .kettlebells, .band:
+            case .dumbbells, .kettlebells, .band, .cable, .bottles:
                 for (s, m, shoulder) in [("r", 1.0, rs), ("l", -1.0, ls)] {
                     // Alternating: the left arm holds its weight up while the right presses.
                     let u = alternate && s == "l" ? 0 : u
@@ -335,6 +408,33 @@ struct BenchPressStaging: BodyStaging {
             }
         case .band:
             p += band
+        case .cable:
+            for (i, hold) in holds.enumerated() {
+                guard let wheel = wheels[i == 0 ? "r" : "l"] else { continue }
+                // A stirrup's grip across the palm, its cable down to the wheel's inner side.
+                let rim = CableKit.rim(wheel, axis: V(0, 1, 0), from: hold.at, side: V(wheel.x > 0 ? -1 : 1, 0, 1))
+                p.append(Plan.rod(hold.at - hold.across * 0.06, hold.at + hold.across * 0.06, CableHandlesStaging.gripRadius, .dark))
+                p.append(Plan.rod(hold.at, rim, CableKit.cable, .cable))
+            }
+        case .lever:
+            guard let lever, holds.count == 2 else { break }
+            let x = halfGrip + 0.14
+            for (i, side) in [-1.0, 1.0].enumerated() {
+                // Each arm runs from the axle to its handle, with plates on a horn beside it.
+                let hand = holds[i].at, hinge = lever.pivot + V(side * x, 0, 0)
+                let end = V(side * x, hand.y, hand.z)
+                p.append(Plan.rod(hinge, end, 0.025, .metal))
+                p.append(Plan.rod(end, hand - V(side * 0.07, 0, 0), BenchStagings.dumbbellHandle, .dark))
+                let horn = hinge + (end - hinge) * 0.5
+                p.append(Plan.rod(horn, horn + V(side * 0.12, 0, 0), 0.02, .metal))
+                p.append(Plan.disc(horn + V(side * 0.08, 0, 0), axis: V(1, 0, 0), radius: 0.2, thickness: 0.04, .dark))
+            }
+        case .bottles:
+            for hold in holds {
+                // A water bottle held round its middle, its cap toward the thumb.
+                p.append(Plan.rod(hold.at - hold.across * 0.1, hold.at + hold.across * 0.1, 0.035, .accent))
+                p.append(Plan.rod(hold.at + hold.across * 0.1, hold.at + hold.across * 0.125, 0.015, .dark))
+            }
         }
         return (frame, p)
     }

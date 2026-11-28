@@ -195,7 +195,7 @@ struct BenchStagingTests {
                 #expect(elbow > BenchPressStaging.elbowRoom - 0.003, "\(ex.name)")
                 // Planted feet are flat on the floor.
                 if staging.recline.kind != .decline, !staging.recline.legsOut, !staging.recline.legsUp {
-                    for s in ["r", "l"] { #expect(try at(f, "toes.\(s)").z < 0.03, "\(ex.name)") }
+                    for s in ["r", "l"] where staging.recline.upLeg != s { #expect(try at(f, "toes.\(s)").z < 0.03, "\(ex.name)") }
                 }
             }
         }
@@ -203,11 +203,66 @@ struct BenchStagingTests {
     }
 
     @Test func otherPressesKeepThePlainEquipment() throws {
-        for name in ["smith bench press", "cable bench press", "dumbbell one arm side lying bench press",
-                     "barbell bench press catch"] {
+        for name in ["smith bench press", "cable bench press"] {
             guard let ex = catalog.exercises.first(where: { $0.name == name }), let g = catalog.howTo(for: ex) else { continue }
             #expect(BenchStagings.make(g, body) == nil, "\(name)")
         }
+    }
+
+    /// Bands and chains on the weight are not drawn yet: those presses show no demo of their own
+    /// until they are, instead of the plain press without them.
+    @Test func bandedAndChainedPressesAreNotStaged() throws {
+        for id in ["3124", "3780", "4079", "5608", "7620", "9932", "1497", "3185", "4414", "4201", "4184"] {
+            guard let ex = catalog.exercises.first(where: { $0.id == id }), let g = catalog.howTo(for: ex) else { continue }
+            #expect(Stagings.make(g, body) == nil, "\(ex.name)")
+        }
+    }
+
+    /// Every bench-press member other than the banded and chained ones has a demo.
+    @Test func everyOtherPressIsStaged() throws {
+        let open: Set = ["3124", "3780", "4079", "5608", "7620", "9932", "1497", "3185", "4414", "4201", "4184"]
+        for ex in catalog.exercises where ex.familyID == "bench-press" && !open.contains(ex.id) {
+            let g = try #require(catalog.howTo(for: ex))
+            #expect(Stagings.make(g, body) != nil, "\(ex.id) \(ex.name)")
+        }
+    }
+
+    /// The presses done standing or sitting upright: the hands reach their handles, the feet
+    /// stay on the floor, and the hands go out and come back in.
+    @Test func uprightPressesHoldTheirHandles() throws {
+        let ids = ["3359", "3363", "11274", "11764", "1211", "5814", "3364", "3758", "5074", "4237",
+                   "8618", "4329", "8620", "8622", "1689"]
+        for id in ids {
+            let g = try guide(id)
+            let staging = try #require(BenchUprightStaging(g, body), "\(id) is not staged")
+            var reach: [Double] = []
+            for pose in poses(g, steps: 8) {
+                let (f, holds) = staging.solve(pose)
+                #expect(f.heads.values.allSatisfy { $0.allSatisfy(\.isFinite) }, "\(id)")
+                #expect(holds.count == (staging.oneArm ? 1 : 2), "\(id)")
+                for (i, s) in ["r", "l"].enumerated() where i < holds.count {
+                    let knuckle = try at(f, "f3a.\(s)")
+                    // An open hand (palms together) or two hands on one sleeve sit a little off the point.
+                    #expect((knuckle - holds[i].at).length < (staging.load == .hands ? 0.11 : 0.1), "\(id) \(s)")
+                }
+                // Both feet stay down; in a split stance the back heel is up, on the toes.
+                let toes = [try at(f, "toes.r").z, try at(f, "toes.l").z]
+                #expect(toes.min()! < 0.05 && toes.max()! < 0.1, "\(id) toes \(toes)")
+                if let hold = holds.first { reach.append((hold.at - (try at(f, "humerus.r"))).length) }
+            }
+            #expect((reach.max() ?? 0) - (reach.min() ?? 0) > 0.2, "\(id) hands travel")
+        }
+    }
+
+    /// The sprinter thrust press: upper back across a bench, hips level, left knee up.
+    @Test func sprinterPressLiesAcrossTheBench() throws {
+        let (g, staging) = try press("5284")
+        #expect(staging.recline.upLeg == "l")
+        let (f, _, _) = staging.shown(g.keyframes[0].pose)
+        let pelvis = try at(f, "pelvis"), neck = try at(f, "neck")
+        #expect(abs(pelvis.z - neck.z) < 0.08, "hips level: \(pelvis.z) \(neck.z)")
+        #expect(try at(f, "toes.r").z < 0.03)
+        #expect(try at(f, "shin.l").z > pelvis.z + 0.3, "left knee up")
     }
 
     // MARK: Fly, pullover and lying extension
