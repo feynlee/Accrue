@@ -48,6 +48,8 @@ struct BenchPressStaging: BodyStaging {
     let oneArm, alternate: Bool
     /// The bar comes down over the throat with the elbows kept high (a JM press).
     let jm: Bool
+    /// Elbows flared about 80-90 deg, the bar to the neck.
+    let guillotine: Bool
     /// The legs held up with hips and knees at right angles.
     let legsUp: Bool
     /// The hips held up off the floor in a glute bridge.
@@ -76,11 +78,11 @@ struct BenchPressStaging: BodyStaging {
         guard guide.familyID == "bench-press", let first = guide.keyframes.first?.pose else { return nil }
         switch guide.subtypeID {
         case nil, "close", "jm", "board", "pin", "legs-up", "ball", "incline-ball", "bridge", "incline", "decline", "floor",
-             "lever-lying", "sprinter": break
+             "lever-lying", "sprinter", "guillotine": break
         default: return nil
         }
         // Presses that are not this picture: on a chair, lying on the side, or in a Smith machine.
-        guard !has("chair", "side lying", "smith") else { return nil }
+        guard !has("chair", "side lying", "smith", "standing", "kneeling") else { return nil }
         switch guide.equipment {
         case "barbell": load = .barbell
         case "ez-bar": load = .ezBar
@@ -99,6 +101,7 @@ struct BenchPressStaging: BodyStaging {
         oneArm = has("one arm", "single arm")
         alternate = has("alternat")
         jm = has("jm")
+        guillotine = has("guillotine")
         // A sprinter thrust press lies like a ball press, the upper back across a bench instead.
         sprinter = guide.subtypeID == "sprinter"
         ball = has("ball") || sprinter
@@ -272,7 +275,8 @@ struct BenchPressStaging: BodyStaging {
         recline.plant(&g, h)
         let thorax = g["thorax"] ?? .identity
         // Elbows further out than the keyframes have them bring the weight toward the neck.
-        let wide = max(0, min(1, (flare.excess(pose, at: u) - 8) / 22))
+        // A guillotine press flares the elbows on purpose: the bar comes down to the neck.
+        let wide = guillotine ? 1 : max(0, min(1, (flare.excess(pose, at: u) - 8) / 22))
         let feetward = thorax * V(0, 0, -1), outOfChest = thorax * V(0, -1, 0)
         var holds: [(at: V, across: V)] = []
         var board: (at: V, up: V)?
@@ -292,7 +296,7 @@ struct BenchPressStaging: BodyStaging {
                 // The bottom: the bar just on the chest (or on the boards or pins above it, or
                 // over the throat with the forearms folded in a JM press), its plates clear of
                 // the floor.
-                var low = onChest(Self.barRadius + 0.006 + stop + (jm ? 0.08 : 0))
+                var low = onChest(Self.barRadius + 0.006 + stop + (jm ? 0.13 : 0))
                 low = V(0, low.y, max(low.z, Self.plate + 0.01))
                 if stop > 0, !pins { board = (onChest(stop / 2), outOfChest) }
                 var bar = mix(top, mix(top, low, depth), u)
@@ -337,7 +341,7 @@ struct BenchPressStaging: BodyStaging {
                 continue
             }
             // A JM press keeps the elbows up, pointing toward the feet, instead of under the bar.
-            let pole = jm ? thorax * V(-m * 0.45, -0.6, -1) : thorax * V(-m * (0.6 + 0.8 * wide), 1, -tuck * (1 - wide))
+            let pole = jm ? thorax * V(-m * 0.3, -1.4, -0.6) : thorax * V(-m * (0.6 + 0.8 * wide), 1, -tuck * (1 - wide))
             body.hold(s, grip, at: holds[i].at, across: holds[i].across, pole: pole, &g, h)
         }
         if oneArm { holds.removeLast(max(0, holds.count - 1)) }

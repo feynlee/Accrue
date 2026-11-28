@@ -217,7 +217,14 @@ enum BenchStagings {
                 root = pivot + up * (root - pivot)
                 h = body.place(g, root: root)
             }
-            if restsHead { restHead(&g, &h) }
+            // Tipped up about the upper back in a bridge, the chin comes toward the chest so the
+            // back of the head still rests on the floor.
+            if restsHead { restHead(&g, &h, most: 20 + max(0, lift + bridge)) }
+            if kind == .floor, bridge > 0 {
+                // The upper back and shoulders rest on the floor, not through it.
+                let low = body.floorLow(["thorax", "humerus.r", "humerus.l"], g, h)
+                if low < -sink { for (k, p) in h { h[k] = p + V(0, 0, -sink - low) } }
+            }
             return (g, h)
         }
 

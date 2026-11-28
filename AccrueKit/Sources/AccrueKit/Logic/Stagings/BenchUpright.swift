@@ -12,12 +12,16 @@ struct BenchUprightStaging: BodyStaging {
     typealias M = Body3D.M
     typealias Plan = PropPlan
 
-    enum Load: Sendable, Equatable { case cable, lever, landmine, dumbbells, hands }
+    enum Load: Sendable, Equatable { case cable, lever, landmine, dumbbells, hands, band, straps }
 
     /// How far behind the shoulders, and out to each side, a cable wheel at chest height stands.
     static let behind = 0.32, out = 0.9
     /// A landmine bar's length from its pivot to the end of the sleeve, and the plate on it.
     static let mineLength = 2.0, minePlate = 0.15
+    /// A band's anchor post: how far out to each side and behind the shoulders it stands.
+    static let postOut = 0.55, postBehind = 0.45
+    /// The suspension straps' anchor: behind the shoulders and its height.
+    static let strapBehind = 0.7, strapTop = 2.4
 
     let body: Body3D
     let load: Load
@@ -33,6 +37,9 @@ struct BenchUprightStaging: BodyStaging {
     let oneArm, opposed: Bool
     /// Palms turned up; palms facing each other.
     let under, neutral: Bool
+    /// On both knees (tall kneeling); on one foot, the left lifted behind; one hand pressing
+    /// across the body.
+    let kneel, oneLeg, across: Bool
     let kinds: [PropKind]
     private(set) var fixed: [PropPiece] = []
     private(set) var wheels: [String: V] = [:]
@@ -43,7 +50,7 @@ struct BenchUprightStaging: BodyStaging {
     init?(_ guide: HowToGuide, _ body: Body3D) {
         let name = guide.exerciseName
         func has(_ words: String...) -> Bool { words.contains { name.contains($0) } }
-        guard guide.familyID == "bench-press", !has("band") else { return nil }
+        guard guide.familyID == "bench-press" else { return nil }
         var seated = false
         switch (guide.equipment, guide.subtypeID) {
         case ("cable-stack", "standing"), ("cable-stack", "standing-low"), ("cable-stack", "twisting"): load = .cable
@@ -53,6 +60,10 @@ struct BenchUprightStaging: BodyStaging {
         case ("dumbbell", "seated") where has("close"): (load, seated) = (.dumbbells, true)
         case (nil, "chair"), (nil, "chair-incline"), (nil, "chair-decline"): (load, seated) = (.hands, true)
         case (nil, "push-pull"): load = .hands
+        // Band presses done standing, kneeling or seated: the band runs from posts behind.
+        case ("band", "seated"): (load, seated) = (.band, true)
+        case ("band", _) where has("standing", "kneeling", "low", "cross body", "one arm", "alternate"): load = .band
+        case ("suspension", "suspension"): load = .straps
         default: return nil
         }
         guard let first = guide.keyframes.first?.pose else { return nil }
@@ -62,14 +73,21 @@ struct BenchUprightStaging: BodyStaging {
         grips = ["r": r, "l": l]
         progress = PullProgress(guide.keyframes)
         oneArm = has("one arm", "single arm")
-        opposed = has("push and pull")
+        // Pushing against pulling, or alternating arms: one hand goes out as the other comes in.
+        opposed = has("push and pull", "alternat")
+        kneel = has("kneeling")
+        oneLeg = has("one leg")
+        across = has("cross body")
         under = has("supinated", "underhand")
         // Hands pressed palm to palm on a chair, dumbbells pressed together, or a cable's
         // handles meeting in the middle.
         close = has("close") || guide.subtypeID?.hasPrefix("chair") == true
         neutral = close || load == .landmine
+        // Suspension straps: the body leans forward, so the press runs square to the chest,
+        // forward and down.
         tilt = guide.subtypeID == "chair-incline" ? 30 : guide.subtypeID == "chair-decline" ? -25
-            : load == .landmine ? 40 : has("diagonal", "low") ? 20 : 0
+            : load == .landmine ? 40 : load == .straps ? -(first.angles["trunk"] ?? 35)
+            : has("incline") ? 30 : has("diagonal", "low") ? 20 : 0
         chair = seated ? MachineChair(body, lean: 8) : nil
         if seated, chair == nil { return nil }
         var kinds: [PropKind]
@@ -79,6 +97,8 @@ struct BenchUprightStaging: BodyStaging {
         case .landmine: kinds = [.landmine]
         case .dumbbells: kinds = [.dumbbell]
         case .hands: kinds = []
+        case .band: kinds = [.band]
+        case .straps: kinds = [.suspension]
         }
         if seated { kinds.append(.bench) }
         self.kinds = kinds
@@ -122,6 +142,27 @@ struct BenchUprightStaging: BodyStaging {
                 pieces.append(Plan.box(V(side * (x + 0.06), axle.y, 0.02), (0.1, 0.8, 0.04), .metal))
             }
             pieces.append(Plan.rod(axle - V(x + 0.1, 0, 0), axle + V(x + 0.1, 0, 0), 0.03, .metal))
+        case .band:
+            // A post on each working side behind the shoulders, the band tied at chest height
+            // (near the floor for a low press).
+            let tie = V(0, mid.y + Self.postBehind, has("low") ? 0.25 : mid.z)
+            for (s, side) in [("r", 1.0), ("l", -1.0)] where !(oneArm && s == "l") {
+                let x = -side * Self.postOut
+                wheels[s] = V(x, tie.y, tie.z)
+                pieces.append(Plan.box(V(x, tie.y, 0.8), (0.07, 0.07, 1.6), .metal))
+                pieces.append(Plan.box(V(x, tie.y, 0.02), (0.3, 0.3, 0.04), .metal))
+                pieces.append(Plan.rod(V(x, tie.y, tie.z), V(x, tie.y - 0.06, tie.z), 0.02, .dark))
+            }
+        case .straps:
+            // A bar overhead behind the lifter on two posts; both straps hang from its middle.
+            let anchor = V(0, mid.y + Self.strapBehind, Self.strapTop)
+            wheels["r"] = anchor
+            wheels["l"] = anchor
+            pieces.append(Plan.rod(anchor - V(0.75, 0, 0), anchor + V(0.75, 0, 0), 0.02, .metal))
+            for x in [-0.75, 0.75] {
+                pieces.append(Plan.box(V(x, anchor.y, anchor.z / 2), (0.06, 0.06, anchor.z + 0.02), .metal))
+                pieces.append(Plan.box(V(x, anchor.y, 0.02), (0.08, 0.6, 0.04), .metal))
+            }
         case .dumbbells, .hands:
             break
         }
@@ -158,11 +199,23 @@ struct BenchUprightStaging: BodyStaging {
                 pose.angles[key + "L"] = value
             }
         }
+        if kneel {
+            // Tall kneeling: thighs upright, shins and toes on the floor.
+            for (key, value) in [("hipFlex", 0.0), ("kneeFlex", 95), ("hipFlexL", 0), ("kneeFlexL", 95), ("ankleDorsi", -30)] {
+                pose.angles[key] = value
+            }
+        }
+        if oneLeg {
+            // The left foot lifted off the floor behind.
+            pose.angles["hipFlexL"] = 0
+            pose.angles["kneeFlexL"] = 70
+        }
         if let chair {
             let (g, h, _) = chair.sit(pose)
             return (g, h)
         }
-        let p = body.posed(pose, contacts: ["feet"])
+        let contacts = kneel ? ["knees", "toes"] : load == .straps ? [oneLeg ? "right toes" : "toes"] : ["feet"]
+        let p = body.posed(pose, contacts: contacts)
         // Stand over the middle of the floor.
         guard let pelvis = p.h["pelvis"] else { return (p.g, p.h) }
         let shift = V(-pelvis.x, -pelvis.y, -(p.floor ?? 0))
@@ -174,7 +227,7 @@ struct BenchUprightStaging: BodyStaging {
         guard let shoulder = h["humerus.\(s)"], let grip = grips[s] else { return (V(0, 0, 0), V(0, 0, 0)) }
         let t = tilt * .pi / 180
         let dir = V(0, -cos(t), sin(t))
-        let x = close ? -m * 0.05 : load == .landmine ? -m * 0.04 : shoulder.x
+        let x = close ? -m * 0.05 : load == .landmine ? -m * 0.04 : across ? m * 0.12 : shoulder.x
         let reach = body.reach(s, grip, bend: 8)
         let aside = x - shoulder.x
         var outside = V(x, shoulder.y, shoulder.z) + dir * max(0.05, reach * reach - aside * aside).squareRoot()
@@ -256,6 +309,13 @@ struct BenchUprightStaging: BodyStaging {
             p.append(Plan.rod(pivot, end - dir * 0.45, 0.014, .metal))
             p.append(Plan.rod(end - dir * 0.45, end, 0.025, .metal))
             p.append(Plan.disc(end - dir * 0.35, axis: dir, radius: Self.minePlate, thickness: 0.04, .dark))
+        case .band, .straps:
+            for (i, hold) in holds.enumerated() {
+                guard let tie = wheels[i == 0 ? "r" : "l"] else { continue }
+                // A handle across the palm, the band (or strap) back to its anchor.
+                p.append(Plan.rod(hold.at - hold.across * 0.06, hold.at + hold.across * 0.06, CableHandlesStaging.gripRadius, .dark))
+                p.append(Plan.rod(hold.at, tie, load == .band ? 0.008 : 0.012, load == .band ? .accent : .dark))
+            }
         case .dumbbells:
             for hold in holds { p += BenchStagings.dumbbell(hold.at, axis: hold.across) }
         case .hands:

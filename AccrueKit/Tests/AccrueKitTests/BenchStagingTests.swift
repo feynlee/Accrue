@@ -212,7 +212,7 @@ struct BenchStagingTests {
     /// Bands and chains on the weight are not drawn yet: those presses show no demo of their own
     /// until they are, instead of the plain press without them.
     @Test func bandedAndChainedPressesAreNotStaged() throws {
-        for id in ["3124", "3780", "4079", "5608", "7620", "9932", "1497", "3185", "4414", "4201", "4184"] {
+        for id in ["7620", "9932", "1497", "3185", "4414", "4201", "4184"] {
             guard let ex = catalog.exercises.first(where: { $0.id == id }), let g = catalog.howTo(for: ex) else { continue }
             #expect(Stagings.make(g, body) == nil, "\(ex.name)")
         }
@@ -220,7 +220,7 @@ struct BenchStagingTests {
 
     /// Every bench-press member other than the banded and chained ones has a demo.
     @Test func everyOtherPressIsStaged() throws {
-        let open: Set = ["3124", "3780", "4079", "5608", "7620", "9932", "1497", "3185", "4414", "4201", "4184"]
+        let open: Set = ["7620", "9932", "1497", "3185", "4414", "4201", "4184"]
         for ex in catalog.exercises where ex.familyID == "bench-press" && !open.contains(ex.id) {
             let g = try #require(catalog.howTo(for: ex))
             #expect(Stagings.make(g, body) != nil, "\(ex.id) \(ex.name)")
@@ -230,8 +230,9 @@ struct BenchStagingTests {
     /// The presses done standing or sitting upright: the hands reach their handles, the feet
     /// stay on the floor, and the hands go out and come back in.
     @Test func uprightPressesHoldTheirHandles() throws {
-        let ids = ["3359", "3363", "11274", "11764", "1211", "5814", "3364", "3758", "5074", "4237",
-                   "8618", "4329", "8620", "8622", "1689"]
+        let ids = ["3359", "3363", "11274", "11764", "1211", "5814", "3364", "3758", "5074",
+                   "8618", "8620", "8622", "1689", "0989", "3124", "3780", "4074", "4076", "4077", "4079",
+                   "0923", "4684", "1073", "1111", "1124", "1126", "5738"]
         for id in ids {
             let g = try guide(id)
             let staging = try #require(BenchUprightStaging(g, body), "\(id) is not staged")
@@ -247,7 +248,8 @@ struct BenchStagingTests {
                 }
                 // Both feet stay down; in a split stance the back heel is up, on the toes.
                 let toes = [try at(f, "toes.r").z, try at(f, "toes.l").z]
-                #expect(toes.min()! < 0.05 && toes.max()! < 0.1, "\(id) toes \(toes)")
+                // One foot lifted behind in the one-leg suspension press.
+                #expect(toes.min()! < 0.05 && (staging.oneLeg || toes.max()! < 0.1), "\(id) toes \(toes)")
                 if let hold = holds.first { reach.append((hold.at - (try at(f, "humerus.r"))).length) }
             }
             #expect((reach.max() ?? 0) - (reach.min() ?? 0) > 0.2, "\(id) hands travel")

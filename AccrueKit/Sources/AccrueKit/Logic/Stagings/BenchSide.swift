@@ -12,7 +12,7 @@ struct BenchSideStaging: BodyStaging {
     /// onto the lower one (degrees).
     static let top = 0.45, sink = 0.01, stack = 6.0
     /// What lies on the pad: the trunk, the lower leg and the lower arm under the head.
-    static let rests = FloorSkin.trunk + ["femur.l", "shin.l", "humerus.l", "ulna.l"]
+    static let rests = FloorSkin.trunk + ["femur.l", "shin.l", "foot.l", "humerus.l", "ulna.l"]
 
     let body: Body3D
     /// The plain picture of the same exercise: the dumbbell in the top hand.
@@ -32,8 +32,8 @@ struct BenchSideStaging: BodyStaging {
         lowerKnee = first.angles["kneeFlexL"] ?? first.angles["kneeFlex"] ?? 0
         kinds = plan.kinds.filter { ![.mat, .stabilityBall, .box, .step, .bench].contains($0) } + [.bench]
         let h = settle(first).h
-        // The pad runs from below the knees to past the elbow above the head.
-        let ends = ["head", "ulna.l", "humerus.l", "shin.l", "shin.r"].compactMap { h[$0]?.x }
+        // The pad runs the whole body's length, the feet on it too.
+        let ends = ["head", "ulna.l", "humerus.l", "toes.l", "toes.r"].compactMap { h[$0]?.x }
         let low = (ends.min() ?? -0.8) - 0.15, high = (ends.max() ?? 0.8) + 0.1
         let y = ((h["pelvis"]?.y ?? 0) + (h["thorax"]?.y ?? 0)) / 2
         let pad = 0.07, mid = (low + high) / 2, length = high - low
