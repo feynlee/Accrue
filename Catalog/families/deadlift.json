@@ -255,7 +255,7 @@
     {
       "id": "sumo",
       "name": "Sumo deadlift",
-      "match": "sumo|frog stance|jefferson",
+      "match": "^(?!.*romanian).*(sumo|frog stance|jefferson)",
       "change": "Wide stance, toes out, more upright trunk, hands inside knees. Jefferson is an asymmetric straddle version.",
       "keyframes": [
         {

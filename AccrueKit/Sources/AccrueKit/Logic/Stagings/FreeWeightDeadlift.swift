@@ -380,11 +380,14 @@ struct FreeWeightHingeStaging: BodyStaging {
 
     init?(_ guide: HowToGuide, _ body: Body3D) {
         let words = LegLoad.words(guide)
-        // A wide stance: the feet well outside the hips, the toes out, the hands wide.
-        let wide = words.contains("wide")
-        guard let tool = Self.tool(for: guide), let hip = body.head["femur.l"], let knee = body.head["shin.l"],
-              let lifter = FreeWeightLifter(body, tool, stance: hip.x + (wide ? 0.17 : 0.015), turnout: wide ? 25 : 10,
-                                            grip: tool == .barbell ? (wide ? 0.42 : 0.26) : 0.2),
+        // A wide stance: the feet well outside the hips, the toes out, the hands wide. A sumo
+        // stance: the feet wider still, the toes further out, the hands inside the legs.
+        let wide = words.contains("wide"), sumo = words.contains("sumo")
+        guard let hip = body.head["femur.l"] else { return nil }
+        let stance = hip.x + (sumo ? 0.25 : wide ? 0.17 : 0.015), turnout = sumo ? 30.0 : wide ? 25 : 10
+        guard let tool = Self.tool(for: guide), let knee = body.head["shin.l"],
+              let lifter = FreeWeightLifter(body, tool, stance: stance, turnout: turnout,
+                                            grip: tool == .barbell ? (sumo ? 0.17 : wide ? 0.42 : 0.26) : 0.2),
               let bottom = guide.keyframes.max(by: { ($0.pose.angles["hipFlex"] ?? 0) < ($1.pose.angles["hipFlex"] ?? 0) })?.pose
         else { return nil }
         self.lifter = lifter
@@ -417,8 +420,8 @@ struct FreeWeightHingeStaging: BodyStaging {
         switch guide.equipment {
         case "barbell":
             // From a deficit, with bands, or with the feet and hands wide.
-            return words.isSubset(of: plain.union(["barbell", "from", "deficit", "banded", "wide", "stance"])) ? .barbell : nil
-        case "dumbbell": return words.isSubset(of: plain.union(["dumbbell", "v", "2", "3"])) ? .dumbbells : nil
+            return words.isSubset(of: plain.union(["barbell", "from", "deficit", "banded", "wide", "stance", "sumo"])) ? .barbell : nil
+        case "dumbbell": return words.isSubset(of: plain.union(["dumbbell", "v", "2", "3", "stretch"])) ? .dumbbells : nil
         default: return nil
         }
     }
@@ -579,12 +582,14 @@ struct DeadliftStandInStaging: BodyStaging {
     typealias V = Body3D.V
     typealias Plan = PropPlan
 
-    enum Look: Sendable { case band, cable, jugs }
+    enum Look: Sendable { case band, cable, jugs, sandbag }
 
     /// How far in front of the bar's line the low pulley is, and how high; the station's height.
     static let ahead = 0.5, low = 0.12, top = 2.2
     /// Half the length of the cable's straight bar.
     static let shortBar = 0.3
+    /// The sandbag: half its length, its radius, and how far its middle is under the handles.
+    static let bagHalf = 0.3, bagRadius = 0.1, bagDrop = 0.08
 
     let inner: any BodyStaging
     let look: Look
@@ -609,6 +614,10 @@ struct DeadliftStandInStaging: BodyStaging {
             return words == ["cable", "deadlift"] ? ("barbell deadlift", "barbell", .cable) : nil
         case ("cable-stack", "romanian"):
             return words == ["cable", "romanian", "deadlift"] ? ("barbell romanian deadlift", "barbell", .cable) : nil
+        case ("sandbag", nil):
+            return words == ["weighted", "sandbag", "deadlift"] ? ("dumbbell deadlift", "dumbbell", .sandbag) : nil
+        case ("sandbag", "romanian"):
+            return words == ["weighted", "sandbag", "romanian", "deadlift"] ? ("dumbbell romanian deadlift", "dumbbell", .sandbag) : nil
         case ("weighted", let sub):
             guard words.contains("bottle"), words.isSubset(of: ["bottle", "weighted", "deadlift", "romanian", "straight", "legs"]) else { return nil }
             switch sub {
@@ -634,6 +643,7 @@ struct DeadliftStandInStaging: BodyStaging {
         case .band: kinds = [.band]
         case .cable: kinds = [.cable]
         case .jugs: kinds = []
+        case .sandbag: kinds = [.sandbag]
         }
         let loop = (0...24).map { Figure.smooth(guide.keyframes, at: Double($0) / 24) }
         let first = inner.frame(loop[0])
@@ -681,6 +691,14 @@ struct DeadliftStandInStaging: BodyStaging {
                 p.append(Plan.rod(c - V(0.05, 0, 0), c + V(0.05, 0, 0), LegWeights.dumbbellGrip, .accent))
                 p.append(Plan.box(c - V(0, 0, 0.03 + 0.075), (0.13, 0.13, 0.15), .accent))
             }
+        case .sandbag:
+            // One bag across the front of the shins, a handle on top of it in each fist.
+            let hands = Self.handles(made.props)
+            guard hands.count == 2 else { return made }
+            let mid = (hands[0] + hands[1]) * 0.5
+            for c in hands { p.append(Plan.rod(c - V(0.05, 0, 0), c + V(0.05, 0, 0), LegWeights.dumbbellGrip, .dark)) }
+            let centre = mid - V(0, 0, Self.bagDrop)
+            p.append(Plan.rod(centre - V(Self.bagHalf, 0, 0), centre + V(Self.bagHalf, 0, 0), Self.bagRadius, .dark))
         case .cable:
             guard let mid = Self.bar(made.props) else { return made }
             p.append(Plan.rod(mid - V(Self.shortBar, 0, 0), mid + V(Self.shortBar, 0, 0), LegWeights.barRadius, .metal))
@@ -718,10 +736,14 @@ struct DeadliftBellStaging: BodyStaging {
     static let drawn = 25.0
     /// The furthest the trunk leans to bring the bell to the floor.
     static let flat = 80.0
+    /// Hip or knee centre to the handle, forward: thigh half-depth plus the ball's (or a head's) radius.
+    static let clear = 0.17
 
     let lifter: FreeWeightLifter
     let weight: Weight
     let through: Bool
+    /// A Romanian or straight-leg hinge: the bell is not taken down to the floor.
+    private(set) var hinge = false
     let hips: FreeWeightRange
     /// The handle's height with the weight on the floor (kettlebell), or the lowest it goes.
     let rest: Double
@@ -745,6 +767,13 @@ struct DeadliftBellStaging: BodyStaging {
             weight = .kettlebell
             through = false
             (stance, turnout) = (sumoStance, sumoTurn)
+        case ("romanian", "kettlebell"), ("stiff-leg", "kettlebell"):
+            // One bell in both hands, the arms hanging straight down in front of the legs as the
+            // hips go back; it stops where the keyframes' hinge takes it, short of the floor.
+            guard words == ["kettlebell", "romanian", "deadlift"] || words == ["kettlebell", "straight", "leg", "deadlift"] else { return nil }
+            weight = .kettlebell
+            through = false
+            hinge = true
         case ("sumo", "dumbbell"):
             guard words == ["dumbbell", "sumo", "deadlift"] || words == ["dumbbell", "sumo", "pull", "through"] else { return nil }
             weight = .dumbbell
@@ -761,7 +790,7 @@ struct DeadliftBellStaging: BodyStaging {
         // A kettlebell rests on its ball; a dumbbell across goes as low as the arms take it, as in
         // the dumbbell deadlift (mid-shin), never through the floor.
         rest = weight == .kettlebell ? 0.145 + 0.1 : 0.2
-        guard weight == .kettlebell, !through else { return }
+        guard weight == .kettlebell, !through, !hinge else { return }
         var little = 0.0, much = max(0, Self.flat - (bottom.angles["trunk"] ?? 0))
         if solve(bottom).handle.z > rest + 0.005 {
             for _ in 0..<10 {
@@ -788,6 +817,11 @@ struct DeadliftBellStaging: BodyStaging {
         var handle = lifter.shoulders(h).mid + down * reach
         handle.x = 0
         handle.z = max(handle.z, rest)
+        if let hip = h["femur.l"], let knee = h["shin.l"] {
+            // The ball or the heads hang in front of the thighs, never between them: near the top the arms
+            // angle forward a little to carry it clear.
+            handle.y = min(handle.y, min(hip.y, knee.y) - Self.clear)
+        }
         lifter.close(&g, h, on: handle) { m in V(-m, 0.3, 0) }
         h = body.place(g, root: root)
         return (body.made(g, h, floor: 0), handle)

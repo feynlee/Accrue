@@ -333,7 +333,7 @@ struct FreeWeightStagingTests {
 
     @Test func bandCableAndJugDeadliftsHoldTheirOwnEquipment() throws {
         for (id, kinds) in [("1009", [PropKind.band]), ("4618", [.band]), ("0157", [.cable]), ("6552", [.cable]),
-                            ("5988", []), ("6041", []), ("6049", [])] {
+                            ("5988", []), ("6041", []), ("6049", []), ("10383", [.sandbag]), ("10730", [.sandbag])] {
             let plan = try staged(id)
             #expect(plan.staging is DeadliftStandInStaging, "\(id)")
             #expect(plan.kinds == kinds, "\(id)")
@@ -357,7 +357,7 @@ struct FreeWeightStagingTests {
     }
 
     @Test func oneWeightHangsBetweenTheLegs() throws {
-        for id in ["3322", "4046", "8192", "2808"] {
+        for id in ["3322", "4046", "8192", "2808", "4861", "3733"] {
             let plan = try staged(id)
             #expect(plan.staging is DeadliftBellStaging, "\(id)")
             let frames = loop(plan)
@@ -365,7 +365,10 @@ struct FreeWeightStagingTests {
             var lowest = Double.infinity
             for f in frames {
                 let r = try at(f.body, "foot.r"), l = try at(f.body, "foot.l")
+                let thigh = min(try at(f.body, "femur.l").y, try at(f.body, "shin.l").y)
                 for p in f.props {
+                    // In front of the thighs, not through them.
+                    #expect(p.center[1] < thigh - 0.15, "\(id) in front at \(f.t)")
                     // Between the feet, never below the floor.
                     #expect(abs(p.center[0]) < min(abs(r.x), abs(l.x)) + 0.02, "\(id) at \(f.t)")
                     lowest = min(lowest, p.center[2] - (p.shape == .sphere ? p.size[0] / 2 : 0))
@@ -374,6 +377,22 @@ struct FreeWeightStagingTests {
             // A kettlebell comes down onto the floor.
             if id == "3322" || id == "4046" { #expect(abs(lowest) < 0.01, "\(id) bell \(lowest)") }
             #expect(lowest > -0.005, "\(id)")
+        }
+    }
+
+    @Test func sumoAndStretchRomanianDeadliftsHinge() throws {
+        for id in ["3731", "1445"] {
+            let plan = try staged(id)
+            #expect(plan.staging is FreeWeightHingeStaging, "\(id)")
+            let frames = loop(plan)
+            try planted(frames)
+            guard id == "3731" else { continue }
+            for f in frames {
+                // A wide stance, the hands on the bar inside the knees.
+                let ankle = try at(f.body, "foot.l"), knee = try at(f.body, "shin.l"), hand = try at(f.body, "f3a.l")
+                #expect(abs(ankle.x) > 0.3, "stance at \(f.t)")
+                #expect(abs(hand.x) < abs(knee.x), "grip inside the knees at \(f.t)")
+            }
         }
     }
 
