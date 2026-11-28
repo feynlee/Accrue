@@ -194,7 +194,7 @@ struct BenchStagingTests {
                 }
                 #expect(elbow > BenchPressStaging.elbowRoom - 0.003, "\(ex.name)")
                 // Planted feet are flat on the floor.
-                if staging.recline.kind != .decline, !staging.recline.legsOut {
+                if staging.recline.kind != .decline, !staging.recline.legsOut, !staging.recline.legsUp {
                     for s in ["r", "l"] { #expect(try at(f, "toes.\(s)").z < 0.03, "\(ex.name)") }
                 }
             }
@@ -203,8 +203,8 @@ struct BenchStagingTests {
     }
 
     @Test func otherPressesKeepThePlainEquipment() throws {
-        for name in ["dumbbell press on exercise ball", "barbell jm bench press", "smith bench press",
-                     "dumbbell alternate bench press (high start)", "cable bench press"] {
+        for name in ["smith bench press", "cable bench press", "dumbbell one arm side lying bench press",
+                     "barbell bench press catch"] {
             guard let ex = catalog.exercises.first(where: { $0.name == name }), let g = catalog.howTo(for: ex) else { continue }
             #expect(BenchStagings.make(g, body) == nil, "\(name)")
         }

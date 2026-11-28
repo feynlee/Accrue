@@ -161,6 +161,8 @@ enum CableStagings {
             // A handle in each hand between two pulleys: sitting upright with the wheels at
             // chest height behind, or lying on a bench with them near the floor either side.
             // One arm, a ball and a decline are other pictures.
+            // "v. 3" names another version of the same setup.
+            let said = said.subtracting(["v", "3"])
             let flat = said.isSubset(of: ["cable", "bench", "press", "lying", "close"]) && has("bench", "lying")
             switch guide.subtypeID {
             case "seated" where said == ["cable", "seated", "chest", "press"]:

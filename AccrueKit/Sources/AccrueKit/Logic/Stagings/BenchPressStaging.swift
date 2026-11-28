@@ -1,21 +1,30 @@
 import Foundation
 
-/// A bench press with a barbell, dumbbells or kettlebells: lying on a flat, inclined or declined
-/// bench (or on the floor) with the feet planted, the weight travelling from straight arms over
-/// the shoulders down to the chest.
+/// A bench press with a barbell, dumbbells, kettlebells or a band: lying on a flat, inclined or
+/// declined bench, on the floor or on a ball, with the feet planted, the weight travelling from
+/// straight arms over the shoulders down to the chest. Also the shorter presses that stop on
+/// boards or pins, the JM press, presses with the hips up in a bridge, and presses with the
+/// legs held up.
 struct BenchPressStaging: BodyStaging {
     typealias V = Body3D.V
     typealias M = Body3D.M
     typealias Plan = PropPlan
     typealias Skin = BenchStagings.Skin
 
-    enum Load: Sendable, Equatable { case barbell, ezBar, dumbbells, kettlebells }
+    enum Load: Sendable, Equatable { case barbell, ezBar, dumbbells, kettlebells, band }
 
     static let barRadius = 0.014
     /// How close the elbow joint may come to the floor: the thickness of the arm behind it.
     static let elbowRoom = 0.045
     /// A plate's radius, which keeps the bar that far off the floor.
     static let plate = 0.225
+    /// One press board (a 2x4 or 2x6 laid flat), and a stability ball's radius.
+    static let board = 0.045, ballRadius = 0.275
+    /// How far above the chest the pins stop the bar: about where the elbows are at a right angle.
+    static let pinGap = 0.12
+    /// How far the hips tip up off the floor in a glute bridge; how far the body slopes down
+    /// from the ball under the upper back to the hips, in line with the thighs.
+    static let bridgeLift = 30.0, ballSlope = -18.0
 
     let body: Body3D
     let travel: BenchStagings.Travel
@@ -32,10 +41,21 @@ struct BenchPressStaging: BodyStaging {
     let reverse, neutral, twist, squeeze: Bool
     /// A kettlebell held with its bell up over the fist instead of resting on the forearm.
     let bottomsUp: Bool
-    /// Only the right arm presses.
-    let oneArm: Bool
+    /// Only the right arm presses; the right arm presses while the left holds its weight up.
+    let oneArm, alternate: Bool
+    /// The bar comes down over the throat with the elbows kept high (a JM press).
+    let jm: Bool
+    /// The legs held up with hips and knees at right angles.
+    let legsUp: Bool
+    /// The hips held up off the floor in a glute bridge.
+    let bridge: Bool
     /// The height on the chest (standing, at rest) where the bar comes down.
     let touch: Double
+    /// How far above the chest the bar stops: on boards, or on pins.
+    let stop: Double
+    let pins: Bool
+    /// The back lies on a stability ball instead of a bench.
+    let ball: Bool
     /// The share of the way down to the chest the weight may go before the elbows meet the floor.
     private(set) var depth = 1.0
     let kinds: [PropKind]
@@ -46,26 +66,39 @@ struct BenchPressStaging: BodyStaging {
         func has(_ words: String...) -> Bool { words.contains { name.contains($0) } }
         guard guide.familyID == "bench-press", let first = guide.keyframes.first?.pose else { return nil }
         switch guide.subtypeID {
-        case nil, "close", "incline", "decline", "floor": break
+        case nil, "close", "jm", "board", "pin", "legs-up", "ball", "incline-ball", "bridge", "incline", "decline", "floor": break
         default: return nil
         }
-        // Presses that are not this picture: on a ball or a chair, one arm after the other, in
-        // a machine, or stopped short on boards or pins.
-        guard !has("ball", "chair", "bridge", "side lying", "sprinter", "catch", "alternat", "jm", "pin", "board",
-                   "knees at 90", "smith") else { return nil }
+        // Presses that are not this picture: on a chair, lying on the side, from a lunge, a
+        // thrown bar, or in a machine.
+        guard !has("chair", "side lying", "sprinter", "catch", "smith") else { return nil }
         switch guide.equipment {
         case "barbell": load = .barbell
         case "ez-bar": load = .ezBar
         case "dumbbell": load = .dumbbells
         case "kettlebell": load = .kettlebells
+        case "band": load = .band
         default: return nil
         }
+        let bar = load == .barbell || load == .ezBar
         oneArm = has("one arm", "single arm")
-        if oneArm && load == .barbell || oneArm && load == .ezBar { return nil }
+        alternate = has("alternat")
+        jm = has("jm")
+        ball = has("ball")
+        legsUp = has("knees at 90")
+        pins = name.range(of: #"\bpins?\b"#, options: .regularExpression) != nil
+        let boards: Double = [1.0, 2, 3].last { name.contains("\(Int($0)) board") } ?? 0
+        // A bar in one hand only on the floor, where it can rest; one band end in each hand;
+        // alternating needs a weight in each hand; a JM press needs a bar.
+        if oneArm && (load == .ezBar || load == .band || load == .barbell && guide.subtypeID != "floor") { return nil }
+        if alternate && bar || jm && !bar || (boards > 0 || pins) && !bar { return nil }
+        stop = boards > 0 ? boards * Self.board : pins ? Self.pinGap : 0
         // Kettlebells press like dumbbells here; each bell's handle lies across the palm.
         let bells = load == .kettlebells
-        let onFloor = guide.subtypeID == "floor"
-        let free = load == .dumbbells || bells
+        let bridged = has("bridge")
+        bridge = bridged
+        let onFloor = guide.subtypeID == "floor" && stop == 0 || bridged
+        let free = load == .dumbbells || bells || load == .band
         let radius = free ? BenchStagings.dumbbellHandle : Self.barRadius
         guard let r = body.grip("r", radius: radius, square: free ? 0 : 0.5),
               let l = body.grip("l", radius: radius, square: free ? 0 : 0.5),
@@ -76,34 +109,91 @@ struct BenchPressStaging: BodyStaging {
         travel = BenchStagings.Travel("elbowFlex", guide.keyframes)
         flare = BenchStagings.Expected("shoulderAbd", guide.keyframes, along: travel)
         hipFlex = first.angles["hipFlex"] ?? 0
-        recline = BenchStagings.Recline(body, lying: first, onFloor: onFloor, knees: onFloor ? 95 : 85,
-                                        legsOut: has("larsen"))
+        let lying = Self.flatBack(first, legsUp || ball || bridged), larsen = has("larsen"), up = legsUp, onBall = ball
+        let knees = onFloor ? (bridged ? 90.0 : 95) : onBall ? 90 : 85
+        // On a ball the body slopes down to the hips; on an incline ball the slope is the incline.
+        let ballSlope = guide.subtypeID == "incline-ball" ? 0 : Self.ballSlope
+        func lie(raise: Double) -> BenchStagings.Recline {
+            BenchStagings.Recline(body, lying: lying, onFloor: onFloor, knees: knees, legsOut: larsen,
+                                  legsUp: up, bridge: bridged ? Self.bridgeLift : onBall ? ballSlope : 0, raise: raise,
+                                  restsHead: !onBall)
+        }
+        var recline = lie(raise: 0)
+        if onBall {
+            // Raise the pad's line until a ball under the middle of the back stands on the floor.
+            let contact = Self.backContact(recline, lying)
+            recline = lie(raise: Self.ballRadius * (1 + recline.normal.z) - contact.z)
+        }
+        self.recline = recline
         reverse = has("reverse")
         squeeze = has("squeeze") || load == .dumbbells && has("close")
         bottomsUp = bells && has("bottom")
         twist = has("twist", "rotational")
         neutral = squeeze || bells || has("hammer", "neutral", "palm-in", "palms in", "palm in")
-        halfGrip = shoulder.x * (has("wide") ? 2.2 : has("close") ? 1.1 : 1.75)
-        touch = has("guillotine") ? 1.38 : recline.kind == .incline ? 1.33 : recline.kind == .decline ? 1.21 : 1.22
-        var kinds: [PropKind] = [load == .barbell ? .barbell : load == .ezBar ? .ezBar : bells ? .kettlebell : .dumbbell]
-        if !onFloor { kinds.append(.bench) }
+        halfGrip = shoulder.x * (has("wide") ? 2.2 : has("close") || jm ? 1.1 : 1.75)
+        touch = jm ? 1.45 : has("guillotine") ? 1.38 : recline.kind == .incline ? 1.33 : recline.kind == .decline ? 1.21 : 1.22
+        var kinds: [PropKind] = [load == .barbell ? .barbell : load == .ezBar ? .ezBar : bells ? .kettlebell
+                                    : load == .band ? .band : .dumbbell]
+        if ball { kinds.append(.stabilityBall) } else if !onFloor { kinds.append(.bench) }
         self.kinds = kinds
 
         if onFloor, let deep = guide.keyframes.max(by: { travel($0.pose) < travel($1.pose) })?.pose {
             depth = reachable(deep, within: 1)
         }
-        var pieces = recline.bench()
-        if load == .barbell, !onFloor, let hand = solve(first, depth: depth).holds.first?.at {
+        var pieces: [PropPiece] = []
+        if ball {
+            let contact = Self.backContact(recline, Self.flatBack(first, true))
+            pieces.append(Plan.ball(contact - recline.normal * Self.ballRadius, Self.ballRadius, .rubber))
+        } else {
+            pieces = recline.bench()
+        }
+        let low = staged(guide.keyframes.max { travel($0.pose) < travel($1.pose) }?.pose ?? first, depth: depth)
+        if bar, !onFloor, !ball, let hand = solve(first, depth: depth).holds.first?.at {
             // The rack stands behind the bar's highest place, its hooks just under the bar there.
-            pieces += BenchStagings.rack(y: hand.y + 0.15, height: hand.z - 0.05,
-                                         from: recline.point(recline.headFoot).y)
+            let rackY = hand.y + 0.15
+            pieces += BenchStagings.rack(y: rackY, height: hand.z - 0.05, from: recline.point(recline.headFoot).y)
+            if pins, let at = low.holds.first?.at {
+                // Safety pins from the rack toward the feet, the bar resting on them at the bottom.
+                let top = at.z - Self.barRadius, far = at.y - 0.25
+                for x in [-0.56, 0.56] {
+                    pieces.append(Plan.rod(V(x, rackY, top - 0.015), V(x, far, top - 0.015), 0.015, .metal))
+                    pieces.append(Plan.box(V(x, far, (top - 0.03) / 2), (0.05, 0.05, top - 0.03), .metal))
+                }
+            }
+        }
+        if boards > 0, let board = low.board {
+            // The boards stand on the chest under the bar, along the breastbone.
+            pieces.append(Plan.box(board.at, (0.14, 0.38, stop), x: V(1, 0, 0), z: board.up, .wood))
         }
         fixed = pieces
     }
 
+    /// The pose with the lower back flat, as it lies with the legs held up, on a ball or in a bridge.
+    static func flatBack(_ pose: JointPose, _ flat: Bool) -> JointPose {
+        guard flat else { return pose }
+        var p = pose
+        p.angles["lumbar"] = 0
+        return p
+    }
+
+    /// Where the upper back, between the shoulder blades, meets the pad's line.
+    static func backContact(_ recline: BenchStagings.Recline, _ pose: JointPose) -> V {
+        let (_, h) = recline.settle(pose)
+        let mid = ((h["thorax"] ?? V(0, 0, 0)) + (h["neck"] ?? V(0, 0, 0))) * 0.5
+        return recline.point((mid - recline.hinge).dot(recline.along))
+    }
+
     /// The body for one pose, where each hand holds its weight (right then left) and along
-    /// which line, and how low the lower elbow is.
+    /// which line, how low the lower elbow is, the boards' place on the chest, and the band.
     func solve(_ pose: JointPose, depth: Double) -> (frame: BodyFrame, holds: [(at: V, across: V)], elbow: Double) {
+        let all = staged(pose, depth: depth)
+        return (all.frame, all.holds, all.elbow)
+    }
+
+    /// `solve`, with the boards' place on the chest and the band.
+    func staged(_ pose: JointPose, depth: Double)
+        -> (frame: BodyFrame, holds: [(at: V, across: V)], elbow: Double, board: (at: V, up: V)?, band: [PropPiece]) {
+        let pose = Self.flatBack(pose, legsUp || ball || bridge)
         let u = travel(pose)
         // Hips pushed straighter than the keyframes have them lift off the pad.
         let rise = max(0, min(1, (hipFlex - (pose.angles["hipFlex"] ?? hipFlex)) / 25))
@@ -115,6 +205,7 @@ struct BenchPressStaging: BodyStaging {
         let wide = max(0, min(1, (flare.excess(pose, at: u) - 8) / 22))
         let feetward = thorax * V(0, 0, -1), outOfChest = thorax * V(0, -1, 0)
         var holds: [(at: V, across: V)] = []
+        var board: (at: V, up: V)?
         if let rs = h["humerus.r"], let ls = h["humerus.l"], let chest = h["thorax"], let rChest = body.head["thorax"] {
             /// The point `clear` off the chest at the height where the weight comes down, or `low` below it.
             func onChest(_ clear: Double, low: Double = 0) -> V {
@@ -128,15 +219,20 @@ struct BenchPressStaging: BodyStaging {
                 let reach = ["r", "l"].compactMap { s in grips[s].map { body.reach(s, $0, bend: 8) } }.reduce(0, +) / 2
                 let aside = halfGrip - abs(rs.x - ls.x) / 2
                 let top = V(0, mid.y, mid.z + max(0.01, reach * reach - aside * aside).squareRoot())
-                // The bottom: the bar just on the chest, its plates clear of the floor.
-                var low = onChest(Self.barRadius + 0.006)
+                // The bottom: the bar just on the chest (or on the boards or pins above it, or
+                // over the throat with the forearms folded in a JM press), its plates clear of
+                // the floor.
+                var low = onChest(Self.barRadius + 0.006 + stop + (jm ? 0.08 : 0))
                 low = V(0, low.y, max(low.z, Self.plate + 0.01))
+                if stop > 0, !pins { board = (onChest(stop / 2), outOfChest) }
                 let bar = mix(top, mix(top, low, depth), u)
                 for m in [1.0, -1.0] {
                     holds.append((bar + V(-m * halfGrip, 0, 0), V(reverse ? m : -m, 0, 0)))
                 }
-            case .dumbbells, .kettlebells:
+            case .dumbbells, .kettlebells, .band:
                 for (s, m, shoulder) in [("r", 1.0, rs), ("l", -1.0, ls)] {
+                    // Alternating: the left arm holds its weight up while the right presses.
+                    let u = alternate && s == "l" ? 0 : u
                     let reach = grips[s].map { body.reach(s, $0, bend: 8) } ?? 0.6
                     // Arms straight: the dumbbells side by side over the shoulders.
                     let near = squeeze ? BenchStagings.dumbbellHead + 0.002 : neutral ? 0.075 : 0.155
@@ -165,13 +261,29 @@ struct BenchPressStaging: BodyStaging {
                 if let idle { BenchStagings.rest(body, idle, &g, h) }
                 continue
             }
-            body.hold(s, grip, at: holds[i].at, across: holds[i].across,
-                      pole: thorax * V(-m * (0.6 + 0.8 * wide), 1, -tuck * (1 - wide)), &g, h)
+            // A JM press keeps the elbows up, pointing toward the feet, instead of under the bar.
+            let pole = jm ? thorax * V(-m * 0.45, -0.6, -1) : thorax * V(-m * (0.6 + 0.8 * wide), 1, -tuck * (1 - wide))
+            body.hold(s, grip, at: holds[i].at, across: holds[i].across, pole: pole, &g, h)
         }
         if oneArm { holds.removeLast(max(0, holds.count - 1)) }
         h = body.place(g, root: root)
         let elbow = ["r", "l"].compactMap { h["ulna.\($0)"]?.z }.min() ?? 1
-        return (body.made(g, h, floor: 0), holds, elbow)
+        var band: [PropPiece] = []
+        if load == .band {
+            // The band runs from each hand under the arm and round the upper back.
+            var corners: [V] = []
+            for (i, (s, m)) in [("r", 1.0), ("l", -1.0)].enumerated() where i < holds.count {
+                guard let joint = h["humerus.\(s)"] else { continue }
+                let hand = holds[i].at
+                let pit = joint + thorax * V(m * 0.03, 0.06, -0.09)
+                let corner = joint + thorax * V(m * 0.1, 0.14, -0.1)
+                band += [Plan.rod(hand, pit, 0.008, .accent), Plan.rod(pit, corner, 0.008, .accent),
+                         Plan.rod(hand - holds[i].across * 0.06, hand + holds[i].across * 0.06, 0.016, .dark)]
+                corners.append(corner)
+            }
+            if corners.count == 2 { band.append(Plan.rod(corners[0], corners[1], 0.008, .accent)) }
+        }
+        return (body.made(g, h, floor: 0), holds, elbow, board, band)
     }
 
     /// The share of the way down the weight can go in this pose with the elbows off the floor.
@@ -187,16 +299,24 @@ struct BenchPressStaging: BodyStaging {
 
     /// The pose as it is shown: on the floor, a mistake that drops the elbows stops higher.
     func shown(_ pose: JointPose) -> (frame: BodyFrame, holds: [(at: V, across: V)], elbow: Double) {
-        let whole = solve(pose, depth: depth)
+        let all = staged(pose)
+        return (all.frame, all.holds, all.elbow)
+    }
+
+    /// `shown`, with the boards' place on the chest and the band.
+    func staged(_ pose: JointPose) -> (frame: BodyFrame, holds: [(at: V, across: V)], elbow: Double, board: (at: V, up: V)?, band: [PropPiece]) {
+        let whole = staged(pose, depth: depth)
         guard recline.kind == .floor, whole.elbow < Self.elbowRoom - 0.002 else { return whole }
-        return solve(pose, depth: reachable(pose, within: depth))
+        return staged(pose, depth: reachable(pose, within: depth))
     }
 
     func frame(_ pose: JointPose) -> (body: BodyFrame, props: [PropPiece]) {
-        let (frame, holds, _) = shown(pose)
+        let (frame, holds, _, _, band) = staged(pose)
         var p: [PropPiece] = []
         switch load {
         case .barbell:
+            // One hand holds the bar at its middle.
+            if oneArm, let hold = holds.first { p += BenchStagings.barbell(hold.at) }
             if holds.count == 2 { p += BenchStagings.barbell((holds[0].at + holds[1].at) * 0.5) }
         case .ezBar:
             if holds.count == 2 { p += BenchStagings.barbell((holds[0].at + holds[1].at) * 0.5, length: 1.3, plate: 0.15) }
@@ -213,6 +333,8 @@ struct BenchPressStaging: BodyStaging {
                 let toward = bottomsUp ? down * -1 : (outside * 0.85 + down * 0.53).unit
                 p += Plan.kettlebell(handle: hold.at, across: hold.across, half: 0.06, toward: toward)
             }
+        case .band:
+            p += band
         }
         return (frame, p)
     }

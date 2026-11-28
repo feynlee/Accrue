@@ -124,7 +124,8 @@
       "refs": [
         "noteboom2024",
         "fees1998"
-      ]
+      ],
+      "phase": "Bottom"
     },
     {
       "id": "lost-retraction",
@@ -144,7 +145,8 @@
       },
       "refs": [
         "noteboom2024"
-      ]
+      ],
+      "phase": "Bottom"
     },
     {
       "id": "butt-lift",
@@ -162,7 +164,8 @@
       },
       "refs": [
         "haff2016"
-      ]
+      ],
+      "phase": "Press"
     },
     {
       "id": "bounce",
@@ -179,7 +182,8 @@
       },
       "refs": [
         "kolber2010"
-      ]
+      ],
+      "phase": "Bottom"
     }
   ],
   "safety": [
@@ -457,9 +461,433 @@
       ]
     },
     {
+      "id": "incline-ball",
+      "name": "Incline press on a stability ball",
+      "match": "incline.*ball",
+      "change": "Hips lowered toward the floor so the back lies on the ball at an incline, feet flat; no bench.",
+      "keyframes": [
+        {
+          "t": 0.0,
+          "phase": "Top",
+          "trunk": -60,
+          "lumbar": -10,
+          "hipFlex": 45,
+          "kneeFlex": 90,
+          "shoulderFlex": 120,
+          "shoulderAbd": 20,
+          "shoulderRot": 0,
+          "elbowFlex": 8,
+          "forearm": 80,
+          "wristExt": 10,
+          "scapula": {
+            "protraction": -0.5,
+            "elevation": -0.3,
+            "upRot": 22
+          },
+          "note": "Hips low, back on the ball at an incline, feet flat and wide; arms straight, the weight over the shoulders.",
+          "refs": [
+            "wtguide-ballpress",
+            "cscca-incline"
+          ]
+        },
+        {
+          "t": 0.3,
+          "phase": "Lower",
+          "trunk": -60,
+          "lumbar": -10,
+          "hipFlex": 45,
+          "kneeFlex": 90,
+          "shoulderFlex": 60,
+          "shoulderAbd": 45,
+          "shoulderRot": 0,
+          "elbowFlex": 55,
+          "forearm": 80,
+          "wristExt": 12,
+          "scapula": {
+            "protraction": -0.7,
+            "elevation": -0.3,
+            "upRot": 18
+          },
+          "note": "Halfway down: lower straight down toward the upper chest; elbows move down under the weight.",
+          "refs": [
+            "cscca-incline"
+          ]
+        },
+        {
+          "t": 0.6,
+          "phase": "Bottom",
+          "trunk": -60,
+          "lumbar": -10,
+          "hipFlex": 45,
+          "kneeFlex": 90,
+          "shoulderFlex": 0,
+          "shoulderAbd": 50,
+          "shoulderRot": -5,
+          "elbowFlex": 90,
+          "forearm": 80,
+          "wristExt": 15,
+          "scapula": {
+            "protraction": -0.8,
+            "elevation": -0.3,
+            "upRot": 14
+          },
+          "note": "Weight beside the upper chest; forearms vertical, elbows about 45-60° out; back still on the ball.",
+          "refs": [
+            "wtguide-ballpress",
+            "cscca-incline"
+          ]
+        },
+        {
+          "t": 0.8,
+          "phase": "Press",
+          "trunk": -60,
+          "lumbar": -10,
+          "hipFlex": 45,
+          "kneeFlex": 90,
+          "shoulderFlex": 60,
+          "shoulderAbd": 45,
+          "shoulderRot": 0,
+          "elbowFlex": 55,
+          "forearm": 80,
+          "wristExt": 12,
+          "scapula": {
+            "protraction": -0.7,
+            "elevation": -0.3,
+            "upRot": 18
+          },
+          "note": "Halfway up: press straight up over the shoulders; hips and ball stay still.",
+          "refs": [
+            "wtguide-ballpress"
+          ]
+        },
+        {
+          "t": 1.0,
+          "trunk": -60,
+          "lumbar": -10,
+          "hipFlex": 45,
+          "kneeFlex": 90,
+          "shoulderFlex": 120,
+          "shoulderAbd": 20,
+          "shoulderRot": 0,
+          "elbowFlex": 8,
+          "forearm": 80,
+          "wristExt": 10,
+          "scapula": {
+            "protraction": -0.5,
+            "elevation": -0.3,
+            "upRot": 22
+          }
+        }
+      ],
+      "steps": [
+        {
+          "phase": "Top",
+          "text": "Sit on the ball and walk your feet out only a little, so your back lies on the ball at an incline, hips low. Start with straight arms."
+        },
+        {
+          "phase": "Lower",
+          "text": "Lower the weight under control toward your upper chest, elbows moving down under it."
+        },
+        {
+          "phase": "Bottom",
+          "text": "Stop beside the upper chest, forearms vertical. Keep the ball still."
+        },
+        {
+          "phase": "Press",
+          "text": "Press the weight straight up over your shoulders."
+        }
+      ]
+    },
+    {
+      "id": "ball",
+      "name": "Press on a stability ball",
+      "match": "ball",
+      "change": "Upper back and head on a stability ball, hips held up nearly in line with the knees, knees about 90°, feet flat; no bench.",
+      "keyframes": [
+        {
+          "t": 0.0,
+          "phase": "Top",
+          "trunk": -90,
+          "lumbar": 0,
+          "hipFlex": 15,
+          "kneeFlex": 90,
+          "ankleDorsi": 0,
+          "shoulderFlex": 85,
+          "shoulderAbd": 20,
+          "shoulderRot": 0,
+          "elbowFlex": 8,
+          "forearm": 80,
+          "wristExt": 10,
+          "scapula": {
+            "protraction": -0.5,
+            "elevation": -0.3,
+            "upRot": 15
+          },
+          "note": "Upper back and head on the ball, hips up nearly in line with the knees, feet flat; arms straight over the shoulders.",
+          "refs": [
+            "mands-ballpress",
+            "wtguide-ballpress"
+          ]
+        },
+        {
+          "t": 0.3,
+          "phase": "Lower",
+          "trunk": -90,
+          "lumbar": 0,
+          "hipFlex": 15,
+          "kneeFlex": 90,
+          "ankleDorsi": 0,
+          "shoulderFlex": 40,
+          "shoulderAbd": 45,
+          "shoulderRot": -10,
+          "elbowFlex": 55,
+          "forearm": 80,
+          "wristExt": 12,
+          "scapula": {
+            "protraction": -0.7,
+            "elevation": -0.3,
+            "upRot": 12
+          },
+          "note": "Halfway down: lower under control toward the chest; elbows about 45-60° from the sides; hips stay up.",
+          "refs": [
+            "wtguide-ballpress"
+          ]
+        },
+        {
+          "t": 0.6,
+          "phase": "Bottom",
+          "trunk": -90,
+          "lumbar": 0,
+          "hipFlex": 15,
+          "kneeFlex": 90,
+          "ankleDorsi": 0,
+          "shoulderFlex": -20,
+          "shoulderAbd": 50,
+          "shoulderRot": -20,
+          "elbowFlex": 90,
+          "forearm": 80,
+          "wristExt": 15,
+          "scapula": {
+            "protraction": -0.8,
+            "elevation": -0.3,
+            "upRot": 10
+          },
+          "note": "Weight just above the chest; forearms vertical, elbows about 45-60° from the sides; hips up, the ball still.",
+          "refs": [
+            "mands-ballpress",
+            "wtguide-ballpress"
+          ]
+        },
+        {
+          "t": 0.8,
+          "phase": "Press",
+          "trunk": -90,
+          "lumbar": 0,
+          "hipFlex": 15,
+          "kneeFlex": 90,
+          "ankleDorsi": 0,
+          "shoulderFlex": 40,
+          "shoulderAbd": 45,
+          "shoulderRot": -10,
+          "elbowFlex": 55,
+          "forearm": 80,
+          "wristExt": 12,
+          "scapula": {
+            "protraction": -0.7,
+            "elevation": -0.3,
+            "upRot": 12
+          },
+          "note": "Halfway up: press up over the shoulders; the hips stay up and the ball does not roll.",
+          "refs": [
+            "mands-ballpress"
+          ]
+        },
+        {
+          "t": 1.0,
+          "trunk": -90,
+          "lumbar": 0,
+          "hipFlex": 15,
+          "kneeFlex": 90,
+          "ankleDorsi": 0,
+          "shoulderFlex": 85,
+          "shoulderAbd": 20,
+          "shoulderRot": 0,
+          "elbowFlex": 8,
+          "forearm": 80,
+          "wristExt": 10,
+          "scapula": {
+            "protraction": -0.5,
+            "elevation": -0.3,
+            "upRot": 15
+          }
+        }
+      ],
+      "steps": [
+        {
+          "phase": "Top",
+          "text": "Sit on the ball, walk your feet out and roll down until your upper back and head rest on it, hips up, knees about 90°, feet flat. Start with straight arms."
+        },
+        {
+          "phase": "Lower",
+          "text": "Lower the weight under control toward your chest, elbows about 45-60° from your sides. Keep your hips up."
+        },
+        {
+          "phase": "Bottom",
+          "text": "Stop with the weight just above your chest, forearms vertical. Do not let the hips sag or the ball roll."
+        },
+        {
+          "phase": "Press",
+          "text": "Press the weight up over your shoulders, hips and ball still."
+        }
+      ]
+    },
+    {
+      "id": "bridge",
+      "name": "Glute-bridge floor press",
+      "match": "bridge",
+      "change": "On the floor, the hips held up in a glute bridge: shoulders down, hips lifted toward the line of the thighs, knees about 90°, feet flat.",
+      "keyframes": [
+        {
+          "t": 0.0,
+          "phase": "Top",
+          "trunk": -90,
+          "lumbar": 0,
+          "hipFlex": 10,
+          "kneeFlex": 90,
+          "ankleDorsi": 0,
+          "shoulderFlex": 85,
+          "shoulderAbd": 20,
+          "shoulderRot": 0,
+          "elbowFlex": 8,
+          "forearm": 80,
+          "wristExt": 10,
+          "scapula": {
+            "protraction": -0.4,
+            "elevation": -0.2,
+            "upRot": 15
+          },
+          "note": "Shoulders on the floor, hips up toward the line of the thighs, knees about 90°, feet flat; arms straight over the shoulders.",
+          "refs": [
+            "coachweb-bridgepress",
+            "nike-bridge"
+          ]
+        },
+        {
+          "t": 0.3,
+          "phase": "Lower",
+          "trunk": -90,
+          "lumbar": 0,
+          "hipFlex": 10,
+          "kneeFlex": 90,
+          "ankleDorsi": 0,
+          "shoulderFlex": 40,
+          "shoulderAbd": 40,
+          "shoulderRot": -10,
+          "elbowFlex": 50,
+          "forearm": 80,
+          "wristExt": 12,
+          "scapula": {
+            "protraction": -0.5,
+            "elevation": -0.2,
+            "upRot": 12
+          },
+          "note": "Halfway down: lower under control; elbows about 45° out; glutes tight, hips stay up.",
+          "refs": [
+            "coachweb-bridgepress"
+          ]
+        },
+        {
+          "t": 0.6,
+          "phase": "Bottom",
+          "trunk": -90,
+          "lumbar": 0,
+          "hipFlex": 10,
+          "kneeFlex": 90,
+          "ankleDorsi": 0,
+          "shoulderFlex": 0,
+          "shoulderAbd": 45,
+          "shoulderRot": -10,
+          "elbowFlex": 80,
+          "forearm": 80,
+          "wristExt": 15,
+          "scapula": {
+            "protraction": -0.6,
+            "elevation": -0.2,
+            "upRot": 10
+          },
+          "note": "Upper arms near the floor about 45° from the sides; the weight above the chest; hips stay up.",
+          "refs": [
+            "coachweb-bridgepress",
+            "nike-bridge"
+          ]
+        },
+        {
+          "t": 0.8,
+          "phase": "Press",
+          "trunk": -90,
+          "lumbar": 0,
+          "hipFlex": 10,
+          "kneeFlex": 90,
+          "ankleDorsi": 0,
+          "shoulderFlex": 40,
+          "shoulderAbd": 40,
+          "shoulderRot": -10,
+          "elbowFlex": 50,
+          "forearm": 80,
+          "wristExt": 12,
+          "scapula": {
+            "protraction": -0.5,
+            "elevation": -0.2,
+            "upRot": 12
+          },
+          "note": "Halfway up: press up over the shoulders; the hips do not sag.",
+          "refs": [
+            "nike-bridge"
+          ]
+        },
+        {
+          "t": 1.0,
+          "trunk": -90,
+          "lumbar": 0,
+          "hipFlex": 10,
+          "kneeFlex": 90,
+          "ankleDorsi": 0,
+          "shoulderFlex": 85,
+          "shoulderAbd": 20,
+          "shoulderRot": 0,
+          "elbowFlex": 8,
+          "forearm": 80,
+          "wristExt": 10,
+          "scapula": {
+            "protraction": -0.4,
+            "elevation": -0.2,
+            "upRot": 15
+          }
+        }
+      ],
+      "steps": [
+        {
+          "phase": "Top",
+          "text": "Lie on your back, knees bent about 90°, feet flat, hip-width apart. Squeeze your glutes and lift your hips. Start with straight arms over your shoulders."
+        },
+        {
+          "phase": "Lower",
+          "text": "Lower the weights under control, elbows about 45° from your sides, hips up."
+        },
+        {
+          "phase": "Bottom",
+          "text": "Stop when the upper arms come near the floor. Keep the glutes tight."
+        },
+        {
+          "phase": "Press",
+          "text": "Press the weights up over your shoulders without letting the hips drop."
+        }
+      ]
+    },
+    {
       "id": "floor",
       "name": "Floor press",
-      "match": "floor|board|\\bpin\\b",
+      "match": "floor",
       "change": "Lying on the floor (or bar stopped on boards or pins): the upper arms stop at the floor, about 0° shoulder extension, so the range is shorter.",
       "keyframes": [
         {
@@ -577,6 +1005,292 @@
             "elevation": -0.2,
             "upRot": 15
           }
+        }
+      ]
+    },
+    {
+      "id": "board",
+      "name": "Board press",
+      "match": "board",
+      "change": "Boards held on the chest stop the bar 1.5-2 inches (4-5 cm) above it per board; the rest is a bench press.",
+      "keyframes": [
+        {
+          "t": 0.0,
+          "phase": "Top",
+          "trunk": -90,
+          "lumbar": -15,
+          "hipFlex": 30,
+          "kneeFlex": 95,
+          "ankleDorsi": 10,
+          "shoulderFlex": 85,
+          "shoulderAbd": 20,
+          "shoulderRot": 0,
+          "elbowFlex": 8,
+          "forearm": 80,
+          "wristExt": 10,
+          "scapula": {
+            "protraction": -0.5,
+            "elevation": -0.3,
+            "upRot": 15
+          },
+          "note": "Arms straight, bar over the shoulders; the boards lie along the breastbone, held on the lower chest.",
+          "refs": [
+            "ptech-boards",
+            "elitefts-board"
+          ]
+        },
+        {
+          "t": 0.3,
+          "phase": "Lower",
+          "trunk": -90,
+          "lumbar": -15,
+          "hipFlex": 30,
+          "kneeFlex": 95,
+          "ankleDorsi": 10,
+          "shoulderFlex": 40,
+          "shoulderAbd": 45,
+          "shoulderRot": -10,
+          "elbowFlex": 55,
+          "forearm": 80,
+          "wristExt": 12,
+          "scapula": {
+            "protraction": -0.7,
+            "elevation": -0.3,
+            "upRot": 12
+          },
+          "note": "Halfway down: the bar moves down and toward the boards on the lower chest; elbows about 45-60° from the sides.",
+          "refs": [
+            "ptech-boards"
+          ]
+        },
+        {
+          "t": 0.6,
+          "phase": "Bottom",
+          "trunk": -90,
+          "lumbar": -15,
+          "hipFlex": 30,
+          "kneeFlex": 95,
+          "ankleDorsi": 10,
+          "shoulderFlex": -20,
+          "shoulderAbd": 50,
+          "shoulderRot": -20,
+          "elbowFlex": 90,
+          "forearm": 80,
+          "wristExt": 15,
+          "scapula": {
+            "protraction": -0.8,
+            "elevation": -0.3,
+            "upRot": 10
+          },
+          "note": "Bar touches the boards, a few centimetres above the chest; forearms vertical, elbows about 45-60° from the sides.",
+          "refs": [
+            "ptech-boards",
+            "elitefts-board"
+          ]
+        },
+        {
+          "t": 0.8,
+          "phase": "Press",
+          "trunk": -90,
+          "lumbar": -15,
+          "hipFlex": 30,
+          "kneeFlex": 95,
+          "ankleDorsi": 10,
+          "shoulderFlex": 40,
+          "shoulderAbd": 45,
+          "shoulderRot": -10,
+          "elbowFlex": 55,
+          "forearm": 80,
+          "wristExt": 12,
+          "scapula": {
+            "protraction": -0.7,
+            "elevation": -0.3,
+            "upRot": 12
+          },
+          "note": "Halfway up: press off the boards up and back toward the shoulders; butt and shoulder blades stay down.",
+          "refs": [
+            "elitefts-board"
+          ]
+        },
+        {
+          "t": 1.0,
+          "trunk": -90,
+          "lumbar": -15,
+          "hipFlex": 30,
+          "kneeFlex": 95,
+          "ankleDorsi": 10,
+          "shoulderFlex": 85,
+          "shoulderAbd": 20,
+          "shoulderRot": 0,
+          "elbowFlex": 8,
+          "forearm": 80,
+          "wristExt": 10,
+          "scapula": {
+            "protraction": -0.5,
+            "elevation": -0.3,
+            "upRot": 15
+          }
+        }
+      ],
+      "steps": [
+        {
+          "phase": "Top",
+          "text": "Lie as for a bench press, the boards held on your lower chest, and start with straight arms, the bar over your shoulders."
+        },
+        {
+          "phase": "Lower",
+          "text": "Bend your elbows and lower the bar under control to the boards, elbows about 45-60° from your sides."
+        },
+        {
+          "phase": "Bottom",
+          "text": "Touch the boards lightly, forearms vertical. Do not let the bar sink into them or bounce."
+        },
+        {
+          "phase": "Press",
+          "text": "Drive your feet into the floor and press the bar up and slightly back over your shoulders."
+        }
+      ]
+    },
+    {
+      "id": "pin",
+      "name": "Pin press",
+      "match": "\\bpins?\\b",
+      "change": "The bar starts and stops on pins in a power rack, set a few inches above the chest, about where the elbows are at a right angle.",
+      "keyframes": [
+        {
+          "t": 0.0,
+          "phase": "Top",
+          "trunk": -90,
+          "lumbar": -15,
+          "hipFlex": 30,
+          "kneeFlex": 95,
+          "ankleDorsi": 10,
+          "shoulderFlex": 85,
+          "shoulderAbd": 20,
+          "shoulderRot": 0,
+          "elbowFlex": 8,
+          "forearm": 80,
+          "wristExt": 10,
+          "scapula": {
+            "protraction": -0.5,
+            "elevation": -0.3,
+            "upRot": 15
+          },
+          "note": "Arms straight, bar over the shoulders; safety pins set in the rack a few inches above the chest.",
+          "refs": [
+            "barbend-pin",
+            "westside-pin"
+          ]
+        },
+        {
+          "t": 0.3,
+          "phase": "Lower",
+          "trunk": -90,
+          "lumbar": -15,
+          "hipFlex": 30,
+          "kneeFlex": 95,
+          "ankleDorsi": 10,
+          "shoulderFlex": 40,
+          "shoulderAbd": 45,
+          "shoulderRot": -10,
+          "elbowFlex": 55,
+          "forearm": 80,
+          "wristExt": 12,
+          "scapula": {
+            "protraction": -0.7,
+            "elevation": -0.3,
+            "upRot": 12
+          },
+          "note": "Halfway down: the bar moves down toward the pins over the lower chest; elbows about 45-60° from the sides.",
+          "refs": [
+            "barbend-pin"
+          ]
+        },
+        {
+          "t": 0.6,
+          "phase": "Bottom",
+          "trunk": -90,
+          "lumbar": -15,
+          "hipFlex": 30,
+          "kneeFlex": 95,
+          "ankleDorsi": 10,
+          "shoulderFlex": -20,
+          "shoulderAbd": 50,
+          "shoulderRot": -20,
+          "elbowFlex": 90,
+          "forearm": 80,
+          "wristExt": 15,
+          "scapula": {
+            "protraction": -0.8,
+            "elevation": -0.3,
+            "upRot": 10
+          },
+          "note": "Bar rests on the pins above the lower chest, elbows near a right angle; forearms vertical, elbows 45-60° out.",
+          "refs": [
+            "barbend-pin",
+            "westside-pin"
+          ]
+        },
+        {
+          "t": 0.8,
+          "phase": "Press",
+          "trunk": -90,
+          "lumbar": -15,
+          "hipFlex": 30,
+          "kneeFlex": 95,
+          "ankleDorsi": 10,
+          "shoulderFlex": 40,
+          "shoulderAbd": 45,
+          "shoulderRot": -10,
+          "elbowFlex": 55,
+          "forearm": 80,
+          "wristExt": 12,
+          "scapula": {
+            "protraction": -0.7,
+            "elevation": -0.3,
+            "upRot": 12
+          },
+          "note": "Halfway up: press the bar off the pins without a bounce, up and back over the shoulders; butt stays down.",
+          "refs": [
+            "westside-pin"
+          ]
+        },
+        {
+          "t": 1.0,
+          "trunk": -90,
+          "lumbar": -15,
+          "hipFlex": 30,
+          "kneeFlex": 95,
+          "ankleDorsi": 10,
+          "shoulderFlex": 85,
+          "shoulderAbd": 20,
+          "shoulderRot": 0,
+          "elbowFlex": 8,
+          "forearm": 80,
+          "wristExt": 10,
+          "scapula": {
+            "protraction": -0.5,
+            "elevation": -0.3,
+            "upRot": 15
+          }
+        }
+      ],
+      "steps": [
+        {
+          "phase": "Top",
+          "text": "Set the pins in the rack a few inches above your chest. Start with straight arms, the bar over your shoulders."
+        },
+        {
+          "phase": "Lower",
+          "text": "Bend your elbows and lower the bar under control onto the pins, elbows about 45-60° from your sides."
+        },
+        {
+          "phase": "Bottom",
+          "text": "Let the bar settle on the pins for a moment, forearms vertical, your back and shoulder blades kept tight."
+        },
+        {
+          "phase": "Press",
+          "text": "Press the bar off the pins without a bounce, up and slightly back over your shoulders."
         }
       ]
     },
@@ -747,10 +1461,297 @@
       ]
     },
     {
+      "id": "jm",
+      "name": "JM press",
+      "match": "jm",
+      "change": "Hands about shoulder width; the elbows stay high and point up while the bar comes down toward the throat, until the forearms meet the biceps.",
+      "keyframes": [
+        {
+          "t": 0.0,
+          "phase": "Top",
+          "trunk": -90,
+          "lumbar": -15,
+          "hipFlex": 30,
+          "kneeFlex": 95,
+          "ankleDorsi": 10,
+          "shoulderFlex": 85,
+          "shoulderAbd": 20,
+          "shoulderRot": 0,
+          "elbowFlex": 8,
+          "forearm": 80,
+          "wristExt": 10,
+          "scapula": {
+            "protraction": -0.5,
+            "elevation": -0.3,
+            "upRot": 15
+          },
+          "note": "Hands about shoulder width; arms straight, bar over the shoulders; shoulder blades back and down; butt and feet down.",
+          "refs": [
+            "blakley-jm",
+            "catalyst-jm"
+          ]
+        },
+        {
+          "t": 0.3,
+          "phase": "Lower",
+          "trunk": -90,
+          "lumbar": -15,
+          "hipFlex": 30,
+          "kneeFlex": 95,
+          "ankleDorsi": 10,
+          "shoulderFlex": 70,
+          "shoulderAbd": 25,
+          "shoulderRot": 0,
+          "elbowFlex": 75,
+          "forearm": 80,
+          "wristExt": 20,
+          "scapula": {
+            "protraction": -0.6,
+            "elevation": -0.3,
+            "upRot": 12
+          },
+          "note": "Halfway down: elbows bend and stay high, pointing up; the bar comes down and back toward the throat.",
+          "refs": [
+            "blakley-jm"
+          ]
+        },
+        {
+          "t": 0.6,
+          "phase": "Bottom",
+          "trunk": -90,
+          "lumbar": -15,
+          "hipFlex": 30,
+          "kneeFlex": 95,
+          "ankleDorsi": 10,
+          "shoulderFlex": 55,
+          "shoulderAbd": 25,
+          "shoulderRot": 0,
+          "elbowFlex": 135,
+          "forearm": 80,
+          "wristExt": 30,
+          "scapula": {
+            "protraction": -0.6,
+            "elevation": -0.3,
+            "upRot": 10
+          },
+          "note": "Bar over the throat, between chin and upper chest; forearms on the biceps, elbows above the shoulders.",
+          "refs": [
+            "blakley-jm",
+            "catalyst-jm"
+          ]
+        },
+        {
+          "t": 0.8,
+          "phase": "Press",
+          "trunk": -90,
+          "lumbar": -15,
+          "hipFlex": 30,
+          "kneeFlex": 95,
+          "ankleDorsi": 10,
+          "shoulderFlex": 70,
+          "shoulderAbd": 25,
+          "shoulderRot": 0,
+          "elbowFlex": 75,
+          "forearm": 80,
+          "wristExt": 20,
+          "scapula": {
+            "protraction": -0.6,
+            "elevation": -0.3,
+            "upRot": 12
+          },
+          "note": "Halfway up: elbows stay up while they straighten; the bar goes up over the shoulders. Butt stays down.",
+          "refs": [
+            "blakley-jm",
+            "catalyst-jm"
+          ]
+        },
+        {
+          "t": 1.0,
+          "trunk": -90,
+          "lumbar": -15,
+          "hipFlex": 30,
+          "kneeFlex": 95,
+          "ankleDorsi": 10,
+          "shoulderFlex": 85,
+          "shoulderAbd": 20,
+          "shoulderRot": 0,
+          "elbowFlex": 8,
+          "forearm": 80,
+          "wristExt": 10,
+          "scapula": {
+            "protraction": -0.5,
+            "elevation": -0.3,
+            "upRot": 15
+          }
+        }
+      ],
+      "steps": [
+        {
+          "phase": "Top",
+          "text": "Grip the bar about shoulder width and start with straight arms, the bar over your shoulders."
+        },
+        {
+          "phase": "Lower",
+          "text": "Bend your elbows and let the bar come down and back toward your throat. Keep the elbows high, pointing up."
+        },
+        {
+          "phase": "Bottom",
+          "text": "Stop when your forearms meet your biceps, the bar above the throat. Do not let the elbows drop toward your sides."
+        },
+        {
+          "phase": "Press",
+          "text": "Straighten your elbows and press the bar back up over your shoulders, the elbows staying up."
+        }
+      ]
+    },
+    {
       "id": "close",
-      "name": "Close-grip and JM press",
-      "match": "close|jm|larsen",
-      "change": "Hands about shoulder width, elbows 20-35° from your sides; the JM press lets the elbows drift forward so the bar comes to the chin."
+      "name": "Close-grip and Larsen press",
+      "match": "close|larsen",
+      "change": "Hands about shoulder width, elbows 20-35° from your sides; the Larsen press keeps the feet off the floor, legs straight out."
+    },
+    {
+      "id": "legs-up",
+      "name": "Legs-up bench press",
+      "match": "knees at 90",
+      "change": "Hips and knees held at 90° with the feet off the floor; the lower back stays flat, with no arch and no leg drive.",
+      "keyframes": [
+        {
+          "t": 0.0,
+          "phase": "Top",
+          "trunk": -90,
+          "lumbar": 0,
+          "hipFlex": 90,
+          "kneeFlex": 90,
+          "ankleDorsi": 10,
+          "shoulderFlex": 85,
+          "shoulderAbd": 20,
+          "shoulderRot": 0,
+          "elbowFlex": 8,
+          "forearm": 80,
+          "wristExt": 10,
+          "scapula": {
+            "protraction": -0.5,
+            "elevation": -0.3,
+            "upRot": 15
+          },
+          "note": "Hips and knees at 90°, feet up off the floor, lower back flat on the pad; arms straight, bar over the shoulders.",
+          "refs": [
+            "muyor2019",
+            "ptech-legsup"
+          ]
+        },
+        {
+          "t": 0.3,
+          "phase": "Lower",
+          "trunk": -90,
+          "lumbar": 0,
+          "hipFlex": 90,
+          "kneeFlex": 90,
+          "ankleDorsi": 10,
+          "shoulderFlex": 40,
+          "shoulderAbd": 45,
+          "shoulderRot": -10,
+          "elbowFlex": 55,
+          "forearm": 80,
+          "wristExt": 12,
+          "scapula": {
+            "protraction": -0.7,
+            "elevation": -0.3,
+            "upRot": 12
+          },
+          "note": "Halfway down: the bar moves down toward the lower chest; elbows about 45-60° from the sides; legs stay still.",
+          "refs": [
+            "muyor2019"
+          ]
+        },
+        {
+          "t": 0.6,
+          "phase": "Bottom",
+          "trunk": -90,
+          "lumbar": 0,
+          "hipFlex": 90,
+          "kneeFlex": 90,
+          "ankleDorsi": 10,
+          "shoulderFlex": -20,
+          "shoulderAbd": 50,
+          "shoulderRot": -20,
+          "elbowFlex": 90,
+          "forearm": 80,
+          "wristExt": 15,
+          "scapula": {
+            "protraction": -0.8,
+            "elevation": -0.3,
+            "upRot": 10
+          },
+          "note": "Bar touches the lower chest; forearms vertical, elbows about 45-60° out; lower back flat, legs still at 90°.",
+          "refs": [
+            "muyor2019",
+            "ptech-legsup"
+          ]
+        },
+        {
+          "t": 0.8,
+          "phase": "Press",
+          "trunk": -90,
+          "lumbar": 0,
+          "hipFlex": 90,
+          "kneeFlex": 90,
+          "ankleDorsi": 10,
+          "shoulderFlex": 40,
+          "shoulderAbd": 45,
+          "shoulderRot": -10,
+          "elbowFlex": 55,
+          "forearm": 80,
+          "wristExt": 12,
+          "scapula": {
+            "protraction": -0.7,
+            "elevation": -0.3,
+            "upRot": 12
+          },
+          "note": "Halfway up: press up and back toward the shoulders with no leg drive; back and butt stay on the pad.",
+          "refs": [
+            "ptech-legsup"
+          ]
+        },
+        {
+          "t": 1.0,
+          "trunk": -90,
+          "lumbar": 0,
+          "hipFlex": 90,
+          "kneeFlex": 90,
+          "ankleDorsi": 10,
+          "shoulderFlex": 85,
+          "shoulderAbd": 20,
+          "shoulderRot": 0,
+          "elbowFlex": 8,
+          "forearm": 80,
+          "wristExt": 10,
+          "scapula": {
+            "protraction": -0.5,
+            "elevation": -0.3,
+            "upRot": 15
+          }
+        }
+      ],
+      "steps": [
+        {
+          "phase": "Top",
+          "text": "Lie on the bench and lift your legs: hips and knees bent to 90°, feet off the floor. Start with straight arms, the bar over your shoulders."
+        },
+        {
+          "phase": "Lower",
+          "text": "Keep your lower back flat on the pad and lower the bar under control to your lower chest, elbows about 45-60° from your sides."
+        },
+        {
+          "phase": "Bottom",
+          "text": "Touch the chest, forearms vertical. Keep the legs still."
+        },
+        {
+          "phase": "Press",
+          "text": "Press the bar up and slightly back over your shoulders without kicking the legs."
+        }
+      ]
     }
   ],
   "easier": [
@@ -1272,6 +2273,66 @@
       "key": "pallares2014",
       "cite": "Pallarés JG, Sánchez-Medina L, Pérez CE, De La Cruz-Sánchez E, Mora-Rodríguez R. Imposing a pause between the eccentric and concentric phases increases the reliability of isoinertial strength assessments. J Sports Sci. 2014;32(12):1165-1175.",
       "url": "https://pubmed.ncbi.nlm.nih.gov/24575723/"
+    },
+    {
+      "key": "blakley-jm",
+      "cite": "Tate D, Blakley JM. How to perform the JM press: a step-by-step guide from the inventor. EliteFTS.",
+      "url": "https://elitefts.com/blogs/training/how-to-perform-the-jm-press-a-step-by-step-guide-from-the-inventor"
+    },
+    {
+      "key": "catalyst-jm",
+      "cite": "Catalyst Athletics. JM press. Exercise library.",
+      "url": "https://catalystathletics.com/exercise/801/JM-Press/"
+    },
+    {
+      "key": "ptech-boards",
+      "cite": "Powerlifting Technique. Boards for bench press: what they are and how to use them.",
+      "url": "https://powerliftingtechnique.com/boards-for-bench-press/"
+    },
+    {
+      "key": "elitefts-board",
+      "cite": "EliteFTS. 2-board press. Exercise index.",
+      "url": "https://www.elitefts.com/education/exercise-index/2-board-press"
+    },
+    {
+      "key": "barbend-pin",
+      "cite": "BarBend. Pin press guide: how to do it, benefits, and variations.",
+      "url": "https://barbend.com/pin-press-guide"
+    },
+    {
+      "key": "westside-pin",
+      "cite": "Westside Barbell. Pin press bench.",
+      "url": "https://www.westside-barbell.com/blogs/the-blog/pin-press-bench"
+    },
+    {
+      "key": "muyor2019",
+      "cite": "Muyor JM, Rodríguez-Ridao D, Martín-Fuentes I, Antequera-Vique JA. Evaluation and comparison of electromyographic activity in bench press with feet on the ground and active hip flexion. PLoS ONE. 2019;14(6):e0218209.",
+      "url": "https://doi.org/10.1371/journal.pone.0218209"
+    },
+    {
+      "key": "ptech-legsup",
+      "cite": "Powerlifting Technique. Bench press with legs up: benefits and how to do it.",
+      "url": "https://powerliftingtechnique.com/bench-press-with-legs-up/"
+    },
+    {
+      "key": "mands-ballpress",
+      "cite": "Muscle & Strength. Swiss ball dumbbell bench press. Exercise guide.",
+      "url": "https://www.muscleandstrength.com/exercises/swiss-ball-dumbbell-bench-press.html"
+    },
+    {
+      "key": "wtguide-ballpress",
+      "cite": "Weight Training Guide. Dumbbell press on a stability ball.",
+      "url": "https://weighttraining.guide/exercises/dumbbell-press-on-a-stability-ball"
+    },
+    {
+      "key": "coachweb-bridgepress",
+      "cite": "Coach. The glute bridge floor press.",
+      "url": "https://coachweb.com/exercises/shoulder-exercises/4321/the-glute-bridge-floor-press"
+    },
+    {
+      "key": "nike-bridge",
+      "cite": "Nike. How to do a glute bridge, with proper form.",
+      "url": "https://www.nike.com/a/glute-bridges-exercise"
     }
   ],
   "confidence": "high"

@@ -108,14 +108,26 @@ enum BenchStagings {
         private(set) var knees: [String: V] = [:]
         /// Legs held straight out in the air instead of planted (a Larsen press).
         let legsOut: Bool
+        /// Hips and knees bent to a right angle with the feet up off the floor.
+        let legsUp: Bool
+        /// How far (degrees) the body tips up about the upper back so the hips stay up off
+        /// the floor in a bridge; below zero, how far the hips drop from a ball under the upper back.
+        let bridge: Double
+        /// The head lies back on the pad; on a ball under the upper back it is held in line instead.
+        let restsHead: Bool
 
         static let padWidth = 0.3, padThick = 0.07
 
         /// `lean` is the pad's slope when the pose does not say (families whose keyframes all lie flat).
+        /// `raise` lifts the pad's top above a bench's height (the top of a ball the back lies on).
         init(_ body: Body3D, lying pose: JointPose, onFloor: Bool, knees bend: Double = 85, legsOut: Bool = false,
-             lean slope: Double? = nil) {
+             legsUp: Bool = false, bridge: Double = 0, raise: Double = 0, lean slope: Double? = nil,
+             restsHead: Bool = true) {
             self.body = body
             self.legsOut = legsOut
+            self.legsUp = legsUp
+            self.bridge = bridge
+            self.restsHead = restsHead
             let lean = slope ?? 90 + (pose.angles["trunk"] ?? -90)
             if onFloor {
                 kind = .floor
@@ -125,17 +137,17 @@ enum BenchStagings {
             } else if lean > 8 {
                 kind = .incline
                 tilt = min(60, lean)
-                hinge = V(0, 0, 0.4)
+                hinge = V(0, 0, 0.4 + raise)
                 sink = 0.015
             } else if lean < -8 {
                 kind = .decline
                 tilt = max(-25, lean)
-                hinge = V(0, 0, 0.66)
+                hinge = V(0, 0, 0.66 + raise)
                 sink = 0.015
             } else {
                 kind = .flat
                 tilt = 0
-                hinge = V(0, 0, 0.43)
+                hinge = V(0, 0, 0.43 + raise)
                 sink = 0.015
             }
             hips = kind == .floor ? 0 : 0.11
@@ -190,14 +202,14 @@ enum BenchStagings {
             let seat = lowest("pelvis", Skin.hips, .identity)
             var root = hinge + along * hips - n * (sink + seat.dot(n))
             h = body.place(g, root: root)
-            if lift > 0 {
+            if lift + bridge != 0 {
                 let pivot = lowest("thorax", Skin.back, .identity)
-                let up = M.x(-lift)
+                let up = M.x(-(lift + bridge))
                 for (k, m) in g { g[k] = up * m }
                 root = pivot + up * (root - pivot)
                 h = body.place(g, root: root)
             }
-            restHead(&g, &h)
+            if restsHead { restHead(&g, &h) }
             return (g, h)
         }
 
@@ -240,6 +252,11 @@ enum BenchStagings {
                 let thigh = (rKnee - rHip).length, shin = (rAnkle - rKnee).length
                 if legsOut {
                     ankles[s] = V(hip.x, hip.y - (thigh + shin) * 0.995, hip.z - 0.03)
+                } else if legsUp {
+                    // Thigh straight up out of the pad, shin level toward the feet.
+                    let knee = hip + normal * thigh
+                    knees[s] = knee
+                    ankles[s] = knee - along * shin
                 } else if kind == .decline {
                     // Thighs a little above the pad's own line, shins hanging from the knees.
                     let rise = (10 - tilt) * .pi / 180, hang = rise - Self.hookedKnee * .pi / 180
@@ -263,8 +280,8 @@ enum BenchStagings {
         func plant(_ g: inout [String: M], _ h: [String: V]) {
             for (s, m) in [("r", 1.0), ("l", -1.0)] {
                 guard let ankle = ankles[s] else { continue }
-                if kind == .decline || legsOut {
-                    body.plant(s, ankle: ankle, foot: .identity, pole: V(0, -0.3, 1), &g, h)
+                if kind == .decline || legsOut || legsUp {
+                    body.plant(s, ankle: ankle, foot: .identity, pole: legsUp ? normal + along : V(0, -0.3, 1), &g, h)
                     // The feet hang square to the shins, toes pulled up a little.
                     if let shin = g["shin.\(s)"] {
                         g["foot.\(s)"] = shin * M.x(-8)
@@ -309,7 +326,7 @@ enum BenchStagings {
             for post in posts {
                 p.append(Plan.box(V(0, post.y, post.z / 2), (0.06, 0.06, post.z), .metal))
             }
-            if kind == .decline, !legsOut, let knee = knees["l"], let ankle = ankles["l"] {
+            if kind == .decline, !legsOut, !legsUp, let knee = knees["l"], let ankle = ankles["l"] {
                 // A roller under the knees and one in front of the shins, on a post between the legs.
                 let shin = (ankle - knee).unit
                 let pit = (V(0, cos((10 - tilt) * .pi / 180), -sin((10 - tilt) * .pi / 180)) + shin).unit
