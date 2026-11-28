@@ -221,7 +221,7 @@ struct BarHangStaging: BodyStaging {
             body.hold(s, hand, at: hold(s), across: across, pole: pole, &g, h)
         }
         h = body.place(g, root: root)
-        var props = loaded ? BodyweightStagings.beltPlate(g, h) : []
+        var props = loaded ? BarHoldKit.beltPlate(body, g, h) : []
         if let band { props += bandPieces(band, g, h) }
         return (body.made(g, h, floor: 0), props)
     }
@@ -232,8 +232,17 @@ struct BarHangStaging: BodyStaging {
     /// body to a loop under both feet (or the right knee). Each strand lies on the body where
     /// the straight line would go through it.
     func bandPieces(_ band: Band, _ g: [String: M], _ h: [String: V]) -> [PropPiece] {
+        Self.bandPieces(band, body: body, barHeight: barHeight, g, h)
+    }
+
+    /// The band of `bandPieces` for any body hanging from (or over) a bar at `barHeight`.
+    /// `at` is where the band hitches round the bar (the middle of the bar by default), and
+    /// `axis` the way the bar runs there.
+    static func bandPieces(_ band: Band, body: Body3D, barHeight: Double, _ g: [String: M], _ h: [String: V],
+                           at: V? = nil, axis: V = V(1, 0, 0)) -> [PropPiece] {
         let z = barHeight, width = 0.012
-        var pieces = Plan.ring(V(0, 0, z), axis: V(1, 0, 0), radius: Self.barRadius + 0.012, .accent)
+        let hitch = at ?? V(0, 0, z)
+        var pieces = Plan.ring(hitch, axis: axis, radius: Self.barRadius + 0.012, .accent)
         // Where the loop carries the body, on the outside of each side of it.
         var ends: [V] = []
         switch band {
@@ -252,8 +261,9 @@ struct BarHangStaging: BodyStaging {
         }
         let rods = body.bulk(g, h, walls: false)
         for (i, end) in ends.enumerated() {
-            let top = V(i == 0 ? -0.015 : 0.015, -Self.barRadius - width, z)
-            let path = Self.wrap(from: top, to: end, over: rods, clear: width + 0.004)
+            let side = axis.cross(V(0, 0, 1)).unit
+            let top = hitch + axis.unit * (i == 0 ? -0.015 : 0.015) + side * (Self.barRadius + width) * (side.y > 0 ? -1 : 1)
+            let path = wrap(from: top, to: end, over: rods, clear: width + 0.004)
             for (a, b) in zip(path, path.dropFirst()) { pieces.append(Plan.rod(a, b, width, .accent)) }
         }
         pieces.append(Plan.rod(ends[0], ends[1], width, .accent))

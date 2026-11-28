@@ -3735,7 +3735,7 @@
  "0558": {
   "family": "pull-up",
   "name": "kipping muscle up",
-  "subtype": "muscle-up"
+  "subtype": "kipping-muscle-up"
  },
  "0559": {
   "family": "stretch-glute-hip",
@@ -32296,7 +32296,7 @@
  "5801": {
   "family": "pull-up",
   "name": "band assisted muscle up",
-  "subtype": "assisted",
+  "subtype": "muscle-up",
   "equipment": "band"
  },
  "5803": {

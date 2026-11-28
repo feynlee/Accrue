@@ -249,6 +249,634 @@
   ],
   "subtypes": [
     {
+      "id": "kipping-muscle-up",
+      "name": "Kipping muscle-up",
+      "match": "kipping muscle",
+      "change": "A different skill from the strict muscle-up: a swing (arch, then hollow) and a hip snap carry the body up, so the pull is shorter. Learn the strict pull-up and the kip swing first.",
+      "keyframes": [
+        {
+          "t": 0,
+          "trunk": 0,
+          "hipFlex": 5,
+          "kneeFlex": 0,
+          "ankleDorsi": -30,
+          "shoulderFlex": 165,
+          "shoulderAbd": 25,
+          "elbowFlex": 3,
+          "forearm": 80,
+          "wristExt": 0,
+          "scapula": {
+            "protraction": 0.2,
+            "elevation": 0.8,
+            "upRot": 50
+          },
+          "phase": "Hang",
+          "note": "Hands just outside the shoulders, thumbs round the bar, arms straight, body still. A false grip is optional on a bar.",
+          "refs": [
+            "gymshark-muscleup",
+            "barbend-muscleup",
+            "strengthlog-muscleup"
+          ]
+        },
+        {
+          "t": 0.1,
+          "trunk": 8,
+          "lumbar": -15,
+          "hipFlex": -12,
+          "kneeFlex": 5,
+          "ankleDorsi": -30,
+          "shoulderFlex": 185,
+          "shoulderAbd": 20,
+          "elbowFlex": 3,
+          "forearm": 80,
+          "wristExt": 0,
+          "scapula": {
+            "protraction": 0.2,
+            "elevation": 0.7,
+            "upRot": 50
+          },
+          "phase": "Arch",
+          "note": "Swing forward on straight arms: chest in front of the bar, hips open, legs long and together behind.",
+          "refs": [
+            "masterclass-kipping",
+            "barbend-muscleup"
+          ]
+        },
+        {
+          "t": 0.2,
+          "trunk": -25,
+          "lumbar": 10,
+          "hipFlex": 30,
+          "kneeFlex": 0,
+          "ankleDorsi": -30,
+          "shoulderFlex": 140,
+          "shoulderAbd": 20,
+          "elbowFlex": 5,
+          "forearm": 80,
+          "wristExt": 0,
+          "scapula": {
+            "protraction": 0.1,
+            "elevation": -0.3,
+            "upRot": 35
+          },
+          "phase": "Kip",
+          "note": "Swing back to a hollow on straight arms: legs long and ahead of the hips, arms press the bar down toward the thighs.",
+          "refs": [
+            "masterclass-kipping",
+            "barbend-muscleup"
+          ]
+        },
+        {
+          "t": 0.32,
+          "trunk": -25,
+          "hipFlex": 40,
+          "kneeFlex": 0,
+          "ankleDorsi": -30,
+          "shoulderFlex": -40,
+          "shoulderAbd": 15,
+          "elbowFlex": 110,
+          "forearm": 80,
+          "wristExt": 10,
+          "scapula": {
+            "protraction": -0.6,
+            "elevation": -0.4,
+            "upRot": 10
+          },
+          "phase": "Pull",
+          "note": "Snap the hips up toward the bar and pull: lean back so the lower chest or belly reaches the bar, legs together.",
+          "refs": [
+            "barbend-muscleup",
+            "gymshark-muscleup",
+            "strengthlog-muscleup"
+          ]
+        },
+        {
+          "t": 0.44,
+          "trunk": 30,
+          "hipFlex": 40,
+          "kneeFlex": 0,
+          "ankleDorsi": -30,
+          "shoulderFlex": -60,
+          "shoulderAbd": 15,
+          "elbowFlex": 145,
+          "forearm": 80,
+          "wristExt": 40,
+          "scapula": {
+            "protraction": 0.0,
+            "elevation": 0.1,
+            "upRot": 0
+          },
+          "phase": "Transition",
+          "note": "Chest over the bar fast: lean forward, shoulders over the hands, elbows go up behind. The bar touches the belly.",
+          "refs": [
+            "strengthlog-muscleup",
+            "gymshark-muscleup",
+            "barbend-muscleup"
+          ]
+        },
+        {
+          "t": 0.54,
+          "trunk": 25,
+          "hipFlex": 25,
+          "kneeFlex": 0,
+          "ankleDorsi": -30,
+          "shoulderFlex": -50,
+          "shoulderAbd": 10,
+          "elbowFlex": 95,
+          "forearm": 80,
+          "wristExt": 40,
+          "scapula": {
+            "protraction": 0.2,
+            "elevation": 0.2,
+            "upRot": 0
+          },
+          "phase": "Dip",
+          "note": "Bottom of a straight-bar dip: chest over the bar, elbows about 90 degrees and pointing back.",
+          "refs": [
+            "pullupdip-bardip",
+            "barbend-muscleup",
+            "walker2023"
+          ]
+        },
+        {
+          "t": 0.64,
+          "trunk": 10,
+          "hipFlex": 15,
+          "kneeFlex": 0,
+          "ankleDorsi": -30,
+          "shoulderFlex": 5,
+          "shoulderAbd": 10,
+          "elbowFlex": 0,
+          "forearm": 80,
+          "wristExt": 30,
+          "scapula": {
+            "protraction": 0.2,
+            "elevation": -0.6,
+            "upRot": 5
+          },
+          "phase": "Lockout",
+          "note": "Arms straight, the bar at the waist, shoulders down, chest tall, legs a little forward for balance.",
+          "refs": [
+            "pullupdip-bardip",
+            "gymshark-muscleup",
+            "strengthlog-muscleup"
+          ]
+        },
+        {
+          "t": 0.74,
+          "trunk": 10,
+          "hipFlex": 15,
+          "kneeFlex": 0,
+          "ankleDorsi": -30,
+          "shoulderFlex": 5,
+          "shoulderAbd": 10,
+          "elbowFlex": 0,
+          "forearm": 80,
+          "wristExt": 30,
+          "scapula": {
+            "protraction": 0.2,
+            "elevation": -0.6,
+            "upRot": 5
+          }
+        },
+        {
+          "t": 0.82,
+          "trunk": 25,
+          "hipFlex": 25,
+          "kneeFlex": 0,
+          "ankleDorsi": -30,
+          "shoulderFlex": -50,
+          "shoulderAbd": 10,
+          "elbowFlex": 95,
+          "forearm": 80,
+          "wristExt": 40,
+          "scapula": {
+            "protraction": 0.2,
+            "elevation": 0.2,
+            "upRot": 0
+          }
+        },
+        {
+          "t": 0.9,
+          "trunk": -25,
+          "hipFlex": 40,
+          "kneeFlex": 0,
+          "ankleDorsi": -30,
+          "shoulderFlex": -40,
+          "shoulderAbd": 15,
+          "elbowFlex": 110,
+          "forearm": 80,
+          "wristExt": 10,
+          "scapula": {
+            "protraction": -0.6,
+            "elevation": -0.4,
+            "upRot": 10
+          },
+          "phase": "Lower",
+          "note": "Lower under control: back through the dip, round the bar to the top of a pull, then down to a dead hang.",
+          "refs": [
+            "gymshark-muscleup",
+            "strengthlog-muscleup"
+          ]
+        },
+        {
+          "t": 1.0,
+          "trunk": 0,
+          "hipFlex": 5,
+          "kneeFlex": 0,
+          "ankleDorsi": -30,
+          "shoulderFlex": 165,
+          "shoulderAbd": 25,
+          "elbowFlex": 3,
+          "forearm": 80,
+          "wristExt": 0,
+          "scapula": {
+            "protraction": 0.2,
+            "elevation": 0.8,
+            "upRot": 50
+          }
+        }
+      ],
+      "steps": [
+        {
+          "phase": "Hang",
+          "text": "Hang with straight arms, hands just outside your shoulders, thumbs round the bar."
+        },
+        {
+          "phase": "Arch",
+          "text": "Swing forward with straight arms: chest through in front of the bar, legs together behind."
+        },
+        {
+          "phase": "Kip",
+          "text": "Swing back to a hollow: legs ahead of the hips, press the bar down with straight arms."
+        },
+        {
+          "phase": "Pull",
+          "text": "Snap the hips up toward the bar and pull the lower chest to it."
+        },
+        {
+          "phase": "Transition",
+          "text": "As the chest reaches the bar, lean forward fast and bring the shoulders over your hands."
+        },
+        {
+          "phase": "Dip",
+          "text": "From the bottom of the dip, press down on the bar, elbows pointing back."
+        },
+        {
+          "phase": "Lockout",
+          "text": "Lock the arms straight with the bar at your waist, shoulders down."
+        },
+        {
+          "phase": "Lower",
+          "text": "Lower under control through the dip and back round the bar to a dead hang."
+        }
+      ],
+      "mistakes": [
+        {
+          "id": "bent",
+          "name": "Arms bend in the swing",
+          "looks": "The elbows bend while the body swings, before the hip snap.",
+          "fix": "Keep the arms long through the arch and the hollow; bend them only to pull.",
+          "why": "Bent arms in the swing waste the kip and limit the height you reach.",
+          "pose": {
+            "elbowFlex": 50
+          },
+          "refs": [
+            "masterclass-kipping",
+            "barbend-muscleup"
+          ],
+          "phase": "Kip"
+        },
+        {
+          "id": "low",
+          "name": "Pull too low",
+          "looks": "The pull stops with the bar at the chin or neck, so the chest cannot get over it.",
+          "fix": "Pull higher, toward the belly, before you lean over.",
+          "why": "The transition needs the bar near the lower chest.",
+          "pose": {
+            "elbowFlex": 25,
+            "shoulderFlex": 60
+          },
+          "detect": {
+            "metric": "elbowFlex",
+            "bad": "< 90"
+          },
+          "refs": [
+            "gymshark-muscleup",
+            "strengthlog-muscleup"
+          ],
+          "phase": "Pull"
+        },
+        {
+          "id": "shrug",
+          "name": "Shoulders shrug at the top",
+          "looks": "At lockout the shoulders ride up to the ears.",
+          "fix": "Push the bar down and away; shoulders down.",
+          "why": "A shrugged support puts the shoulders in a weak, pinched position.",
+          "pose": {
+            "scapula": {
+              "elevation": 1.4
+            }
+          },
+          "detect": {
+            "metric": "scapElevation",
+            "bad": "> 0.3"
+          },
+          "refs": [
+            "pullupdip-bardip",
+            "strengthlog-muscleup"
+          ],
+          "phase": "Lockout"
+        }
+      ]
+    },
+    {
+      "id": "muscle-up",
+      "name": "Muscle-up",
+      "match": "muscle up|muscle-up",
+      "change": "Pull high to the lower chest, lean the chest over the bar, then press up like a straight-bar dip to straight arms. Strict: no swing. Learn it on a bar before rings.",
+      "keyframes": [
+        {
+          "t": 0,
+          "trunk": 0,
+          "hipFlex": 5,
+          "kneeFlex": 0,
+          "ankleDorsi": -30,
+          "shoulderFlex": 165,
+          "shoulderAbd": 25,
+          "elbowFlex": 3,
+          "forearm": 80,
+          "wristExt": 0,
+          "scapula": {
+            "protraction": 0.2,
+            "elevation": 0.8,
+            "upRot": 50
+          },
+          "phase": "Hang",
+          "note": "Hands just outside the shoulders, thumbs round the bar, arms straight, body still. A false grip is optional on a bar.",
+          "refs": [
+            "gymshark-muscleup",
+            "barbend-muscleup",
+            "strengthlog-muscleup"
+          ]
+        },
+        {
+          "t": 0.15,
+          "trunk": -12,
+          "hipFlex": 12,
+          "kneeFlex": 0,
+          "ankleDorsi": -30,
+          "shoulderFlex": -40,
+          "shoulderAbd": 15,
+          "elbowFlex": 110,
+          "forearm": 80,
+          "wristExt": 10,
+          "scapula": {
+            "protraction": -0.6,
+            "elevation": -0.4,
+            "upRot": 10
+          },
+          "phase": "Pull",
+          "note": "Pull hard and high: the bar comes to the lower chest or upper belly. Lean back a little and pull round the bar, not into it.",
+          "refs": [
+            "gymshark-muscleup",
+            "strengthlog-muscleup",
+            "barbend-muscleup",
+            "walker2023"
+          ]
+        },
+        {
+          "t": 0.3,
+          "trunk": 30,
+          "hipFlex": 40,
+          "kneeFlex": 0,
+          "ankleDorsi": -30,
+          "shoulderFlex": -60,
+          "shoulderAbd": 15,
+          "elbowFlex": 145,
+          "forearm": 80,
+          "wristExt": 40,
+          "scapula": {
+            "protraction": 0.0,
+            "elevation": 0.1,
+            "upRot": 0
+          },
+          "phase": "Transition",
+          "note": "Chest over the bar fast: lean forward, shoulders over the hands, elbows go up behind. The bar touches the belly.",
+          "refs": [
+            "strengthlog-muscleup",
+            "gymshark-muscleup",
+            "barbend-muscleup"
+          ]
+        },
+        {
+          "t": 0.42,
+          "trunk": 25,
+          "hipFlex": 25,
+          "kneeFlex": 0,
+          "ankleDorsi": -30,
+          "shoulderFlex": -50,
+          "shoulderAbd": 10,
+          "elbowFlex": 95,
+          "forearm": 80,
+          "wristExt": 40,
+          "scapula": {
+            "protraction": 0.2,
+            "elevation": 0.2,
+            "upRot": 0
+          },
+          "phase": "Dip",
+          "note": "Bottom of a straight-bar dip: chest over the bar, elbows about 90 degrees and pointing back.",
+          "refs": [
+            "pullupdip-bardip",
+            "barbend-muscleup",
+            "walker2023"
+          ]
+        },
+        {
+          "t": 0.55,
+          "trunk": 10,
+          "hipFlex": 15,
+          "kneeFlex": 0,
+          "ankleDorsi": -30,
+          "shoulderFlex": 5,
+          "shoulderAbd": 10,
+          "elbowFlex": 0,
+          "forearm": 80,
+          "wristExt": 30,
+          "scapula": {
+            "protraction": 0.2,
+            "elevation": -0.6,
+            "upRot": 5
+          },
+          "phase": "Lockout",
+          "note": "Arms straight, the bar at the waist, shoulders down, chest tall, legs a little forward for balance.",
+          "refs": [
+            "pullupdip-bardip",
+            "gymshark-muscleup",
+            "strengthlog-muscleup"
+          ]
+        },
+        {
+          "t": 0.68,
+          "trunk": 10,
+          "hipFlex": 15,
+          "kneeFlex": 0,
+          "ankleDorsi": -30,
+          "shoulderFlex": 5,
+          "shoulderAbd": 10,
+          "elbowFlex": 0,
+          "forearm": 80,
+          "wristExt": 30,
+          "scapula": {
+            "protraction": 0.2,
+            "elevation": -0.6,
+            "upRot": 5
+          }
+        },
+        {
+          "t": 0.78,
+          "trunk": 25,
+          "hipFlex": 25,
+          "kneeFlex": 0,
+          "ankleDorsi": -30,
+          "shoulderFlex": -50,
+          "shoulderAbd": 10,
+          "elbowFlex": 95,
+          "forearm": 80,
+          "wristExt": 40,
+          "scapula": {
+            "protraction": 0.2,
+            "elevation": 0.2,
+            "upRot": 0
+          }
+        },
+        {
+          "t": 0.88,
+          "trunk": -12,
+          "hipFlex": 12,
+          "kneeFlex": 0,
+          "ankleDorsi": -30,
+          "shoulderFlex": -40,
+          "shoulderAbd": 15,
+          "elbowFlex": 110,
+          "forearm": 80,
+          "wristExt": 10,
+          "scapula": {
+            "protraction": -0.6,
+            "elevation": -0.4,
+            "upRot": 10
+          },
+          "phase": "Lower",
+          "note": "Lower under control: back through the dip, round the bar to the top of a pull, then down to a dead hang.",
+          "refs": [
+            "gymshark-muscleup",
+            "strengthlog-muscleup"
+          ]
+        },
+        {
+          "t": 1.0,
+          "trunk": 0,
+          "hipFlex": 5,
+          "kneeFlex": 0,
+          "ankleDorsi": -30,
+          "shoulderFlex": 165,
+          "shoulderAbd": 25,
+          "elbowFlex": 3,
+          "forearm": 80,
+          "wristExt": 0,
+          "scapula": {
+            "protraction": 0.2,
+            "elevation": 0.8,
+            "upRot": 50
+          }
+        }
+      ],
+      "steps": [
+        {
+          "phase": "Hang",
+          "text": "Hang with straight arms, hands just outside your shoulders, thumbs round the bar."
+        },
+        {
+          "phase": "Pull",
+          "text": "Pull hard and high, the bar toward your lower chest or belly, round the bar, not into it."
+        },
+        {
+          "phase": "Transition",
+          "text": "As the chest reaches the bar, lean forward fast and bring the shoulders over your hands."
+        },
+        {
+          "phase": "Dip",
+          "text": "From the bottom of the dip, press down on the bar, elbows pointing back."
+        },
+        {
+          "phase": "Lockout",
+          "text": "Lock the arms straight with the bar at your waist, shoulders down."
+        },
+        {
+          "phase": "Lower",
+          "text": "Lower under control through the dip and back round the bar to a dead hang."
+        }
+      ],
+      "mistakes": [
+        {
+          "id": "low",
+          "name": "Pull too low",
+          "looks": "The pull stops with the bar at the chin or neck, so the chest cannot get over it.",
+          "fix": "Pull higher, toward the belly, before you lean over.",
+          "why": "The transition needs the bar near the lower chest.",
+          "pose": {
+            "elbowFlex": 25,
+            "shoulderFlex": 60
+          },
+          "detect": {
+            "metric": "elbowFlex",
+            "bad": "< 90"
+          },
+          "refs": [
+            "gymshark-muscleup",
+            "strengthlog-muscleup"
+          ],
+          "phase": "Pull"
+        },
+        {
+          "id": "shrug",
+          "name": "Shoulders shrug at the top",
+          "looks": "At lockout the shoulders ride up to the ears.",
+          "fix": "Push the bar down and away; shoulders down.",
+          "why": "A shrugged support puts the shoulders in a weak, pinched position.",
+          "pose": {
+            "scapula": {
+              "elevation": 1.4
+            }
+          },
+          "detect": {
+            "metric": "scapElevation",
+            "bad": "> 0.3"
+          },
+          "refs": [
+            "pullupdip-bardip",
+            "strengthlog-muscleup"
+          ],
+          "phase": "Lockout"
+        },
+        {
+          "id": "flare",
+          "name": "Elbows flare out in the dip",
+          "looks": "In the dip the elbows point out to the sides, not back.",
+          "fix": "Keep the elbows pointing straight back as you press.",
+          "why": "Elbows back keep the shoulders in a strong, safe line over the bar.",
+          "pose": {
+            "shoulderAbd": 45
+          },
+          "refs": [
+            "pullupdip-bardip"
+          ],
+          "phase": "Dip"
+        }
+      ]
+    },
+    {
       "id": "assisted",
       "name": "Assisted pull-up",
       "match": "assist|band assisted|seated.*pull|seated.*chin|between chairs|bench pull|box|partner|jumping|sliding",
@@ -1193,194 +1821,6 @@
             "marines-pullup"
           ],
           "phase": "Hang"
-        }
-      ]
-    },
-    {
-      "id": "muscle-up",
-      "name": "Muscle-up",
-      "match": "muscle up|muscle-up",
-      "change": "Explosive pull to the lower chest, wrists turn over the bar or rings, then press up like a dip to straight arms. A kipping muscle-up uses a hip swing: a different skill. Learn on a bar before rings.",
-      "keyframes": [
-        {
-          "t": 0.0,
-          "phase": "Hang",
-          "trunk": 0,
-          "hipFlex": 0,
-          "shoulderFlex": 165,
-          "shoulderAbd": 15,
-          "elbowFlex": 5,
-          "forearm": 80,
-          "wristExt": 0,
-          "scapula": {
-            "protraction": 0.1,
-            "elevation": 0.3,
-            "upRot": 42
-          },
-          "note": "False grip, arms straight, body hollow.",
-          "refs": [
-            "strengthlog-muscleup"
-          ]
-        },
-        {
-          "t": 0.3,
-          "phase": "Pull",
-          "trunk": -10,
-          "hipFlex": 20,
-          "shoulderFlex": 30,
-          "shoulderAbd": 15,
-          "elbowFlex": 110,
-          "forearm": 80,
-          "wristExt": 10,
-          "scapula": {
-            "protraction": -0.6,
-            "elevation": -0.4,
-            "upRot": 10
-          },
-          "note": "Pull hard and high, the bar toward the lower chest or belly, around the bar, not straight into it.",
-          "refs": [
-            "strengthlog-muscleup",
-            "walker2023"
-          ]
-        },
-        {
-          "t": 0.45,
-          "phase": "Transition",
-          "trunk": 25,
-          "hipFlex": 30,
-          "shoulderFlex": -40,
-          "shoulderAbd": 15,
-          "elbowFlex": 130,
-          "forearm": 80,
-          "wristExt": 60,
-          "scapula": {
-            "protraction": 0.0,
-            "elevation": 0.1,
-            "upRot": 0
-          },
-          "note": "Lean forward over the bar; the wrists turn over it, chest above the hands.",
-          "refs": [
-            "strengthlog-muscleup"
-          ]
-        },
-        {
-          "t": 0.65,
-          "phase": "Dip",
-          "trunk": 15,
-          "hipFlex": 15,
-          "shoulderFlex": -45,
-          "shoulderAbd": 10,
-          "elbowFlex": 100,
-          "forearm": 80,
-          "wristExt": 60,
-          "scapula": {
-            "protraction": 0.2,
-            "elevation": 0.2,
-            "upRot": 0
-          },
-          "note": "Press down like a dip, chest over the bar.",
-          "refs": [
-            "strengthlog-muscleup",
-            "walker2023"
-          ]
-        },
-        {
-          "t": 0.85,
-          "phase": "Lockout",
-          "trunk": 5,
-          "hipFlex": 5,
-          "shoulderFlex": -5,
-          "shoulderAbd": 10,
-          "elbowFlex": 0,
-          "forearm": 80,
-          "wristExt": 50,
-          "scapula": {
-            "protraction": 0.3,
-            "elevation": -0.6,
-            "upRot": 5
-          },
-          "note": "Arms straight above the bar, shoulders down.",
-          "refs": [
-            "strengthlog-muscleup"
-          ]
-        },
-        {
-          "t": 1.0,
-          "trunk": 0,
-          "hipFlex": 0,
-          "shoulderFlex": 165,
-          "shoulderAbd": 15,
-          "elbowFlex": 5,
-          "forearm": 80,
-          "wristExt": 0,
-          "scapula": {
-            "protraction": 0.1,
-            "elevation": 0.3,
-            "upRot": 42
-          }
-        }
-      ],
-      "steps": [
-        {
-          "phase": "Hang",
-          "text": "Hang with a false grip (wrists over the bar), body hollow."
-        },
-        {
-          "phase": "Pull",
-          "text": "Pull hard toward your lower chest, the body moving around the bar."
-        },
-        {
-          "phase": "Transition",
-          "text": "Lean forward and turn the wrists over the bar."
-        },
-        {
-          "phase": "Dip",
-          "text": "Press down like a dip."
-        },
-        {
-          "phase": "Lockout",
-          "text": "Lock the arms straight above the bar, then lower under control."
-        }
-      ],
-      "mistakes": [
-        {
-          "id": "low",
-          "name": "Pull too low",
-          "looks": "The bar stops at the chin, so you cannot get over it.",
-          "fix": "Pull higher, toward the belly, before you lean over.",
-          "why": "The transition needs the bar near the lower chest.",
-          "pose": {
-            "elbowFlex": -30,
-            "shoulderFlex": 40
-          },
-          "detect": {
-            "metric": "elbowFlex",
-            "bad": "< 90"
-          },
-          "refs": [
-            "strengthlog-muscleup"
-          ],
-          "phase": "Pull"
-        },
-        {
-          "id": "shrug",
-          "name": "Shoulders shrug at the top",
-          "looks": "At lockout the shoulders ride up to the ears.",
-          "fix": "Push the bar down and away; shoulders down.",
-          "why": "A shrugged support puts the shoulders in a weak, pinched position.",
-          "pose": {
-            "scapula": {
-              "elevation": 0.8
-            }
-          },
-          "detect": {
-            "metric": "scapElevation",
-            "bad": "> 0.3"
-          },
-          "refs": [
-            "strengthlog-muscleup"
-          ],
-          "phase": "Lockout"
         }
       ]
     },

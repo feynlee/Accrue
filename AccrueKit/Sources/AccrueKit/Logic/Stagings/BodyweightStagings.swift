@@ -67,6 +67,13 @@ enum BodyweightStagings {
             let band = guide.equipment == "band" || guide.equipment == "assisted" && name.contains("band")
             // Rings only when the name says so; other suspension trainers have handles.
             let rings = guide.equipment == "suspension" && name.contains("ring")
+            if guide.subtypeID == "muscle-up" || guide.subtypeID == "kipping-muscle-up" {
+                // Over a fixed bar; a band from the bar may carry the feet.
+                guard plain || band, words(name).isSubset(of: ["muscle", "up", "kipping", "weighted", "on", "bar",
+                                                                "vertical", "bodyweight", "v", "2", "band", "assisted"])
+                else { return nil }
+                return OverBarStaging(guide, body, band: band ? .feet : nil)
+            }
             guard plain || band || rings else { return nil }
             let said = words(name)
             let grips: Set<String> = ["grip", "wide", "close", "narrow", "reverse", "supinated", "biceps", "neutral",
