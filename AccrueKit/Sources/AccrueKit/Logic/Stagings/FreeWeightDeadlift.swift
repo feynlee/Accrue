@@ -137,6 +137,8 @@ struct FreeWeightDeadliftStaging: BodyStaging {
     /// The elbow bend, in degrees, past which an arm rows its handle instead of hanging long;
     /// and from the wrist to the middle of a closed hand's handle.
     static let rowing = 20.0, palm = 0.075
+    /// How much further the elbow bends before the rowing hand is fully where the arm puts it.
+    static let rowed = 50.0
 
     /// The body fitted to the bar for one pose.
     struct Pull: Sendable {
@@ -254,15 +256,22 @@ struct FreeWeightDeadliftStaging: BodyStaging {
             // A one-arm row at the top (band deadlift with a single-arm row): an arm the pose
             // bends past `rowing` keeps the pose's arm and closes its hand on its handle there,
             // a palm's length past the wrist along the forearm. The other hand stays on its weight.
-            var rows: [String: V] = [:]
-            for (side, _) in FreeWeightLifter.sides where (pose.angles[side == "r" ? "elbowFlex" : "elbowFlexL"] ?? 0) > FreeWeightDeadliftStaging.rowing {
-                guard let wrist = h["hand.\(side)"], let elbow = h["ulna.\(side)"] else { continue }
-                rows[side] = wrist + (wrist - elbow).unit * FreeWeightDeadliftStaging.palm
+            // On the way into the row the handle moves from where it hangs to that point as the
+            // elbow bends, so it never jumps.
+            var rows: [String: V] = [:], tuck: [String: Double] = [:]
+            for (side, m) in FreeWeightLifter.sides {
+                let bend = pose.angles[side == "r" ? "elbowFlex" : "elbowFlexL"] ?? 0
+                guard bend > FreeWeightDeadliftStaging.rowing, let wrist = h["hand.\(side)"], let elbow = h["ulna.\(side)"] else { continue }
+                let w = min(1, (bend - FreeWeightDeadliftStaging.rowing) / FreeWeightDeadliftStaging.rowed)
+                let hang = bar + V(-m * lifter.half, 0, 0)
+                rows[side] = hang + (wrist + (wrist - elbow).unit * FreeWeightDeadliftStaging.palm - hang) * w
+                tuck[side] = w
             }
             for (side, m) in FreeWeightLifter.sides {
                 guard let grip = lifter.grips[side] else { continue }
                 if let at = rows[side] {
-                    body.hold(side, grip, at: at, across: V(-m, 0, 0), pole: V(-m * 0.1, 1, 0), &g, h)
+                    // The elbow tucks in to the side as the row goes on.
+                    body.hold(side, grip, at: at, across: V(-m, 0, 0), pole: V(-m * (0.3 - 0.2 * (tuck[side] ?? 0)), 1, 0), &g, h)
                 } else {
                     body.hold(side, grip, at: bar + V(-m * lifter.half, 0, 0), across: V(-m, 0, 0), pole: V(-m * 0.3, 1, 0), &g, h)
                 }

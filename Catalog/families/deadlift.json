@@ -857,6 +857,7 @@
       "id": "deadlift-arm-row",
       "name": "Band deadlift with single-arm row",
       "match": "deadlift with single arm row",
+      "seconds": 10.0,
       "change": "A band deadlift with a one-arm row at the top: standing tall, one hand pulls its handle to the side of the waist while the other holds; the arms change each rep.",
       "keyframes": [
         {

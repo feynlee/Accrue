@@ -957,8 +957,12 @@ struct FreeWeightStagingTests {
                 #expect(try at(f.body, "foot.l").y < at(f.body, "foot.r").y - 0.05, "\(id) stagger")
                 #expect(try at(f.body, "f3a.r").y < at(f.body, "f3a.l").y - 0.1, "\(id) hand in front, hand behind at \(f.t)")
                 for s in ["r", "l"] {
-                    let d = try at(f.body, "f3a.\(s)") - mid
-                    #expect((d - axis * d.dot(axis)).length < 0.06, "\(id) \(s) hand on the bar at \(f.t)")
+                    for bone in ["f3a", "f3c"] {
+                        let d = try at(f.body, "\(bone).\(s)") - mid
+                        let off = (d - axis * d.dot(axis)).length
+                        // The bar lies square across the palm, so the knuckle sits a little further from it.
+                        #expect(off < (bone == "f3a" ? 0.065 : 0.05), "\(id) \(s) \(bone) on the bar \(off) at \(f.t)")
+                    }
                 }
                 // The bar stays under the hips, between the legs.
                 #expect(mid.z < (try at(f.body, "pelvis")).z, "\(id) bar under the hips at \(f.t)")
@@ -1029,7 +1033,10 @@ struct FreeWeightStagingTests {
         for id in ["3771", "3787"] {
             let plan = try staged(id)
             #expect(plan.staging is DeadliftStandInStaging, "\(id)")
-            try planted(loop(plan))
+            // Two reps and two rows in one loop: a hand or the head covers up to some 10 cm in a
+            // hundredth of it (the loop runs 10 s, so that is no faster than a 4 s single rep).
+            #expect(plan.guide.seconds == 10)
+            try planted(loop(plan), jump: 0.11)
             let keys = plan.guide.keyframes
             for (phase, rowing, holding) in [("Row", "r", "l"), ("Other side", "l", "r")] {
                 let k = try #require(keys.first { $0.phase == phase }, "\(phase)")

@@ -29,6 +29,8 @@ struct DeadliftStraddleStaging: BodyStaging {
     static let mass = 0.6
     /// The furthest the trunk leans to bring the hands to a bar on the floor.
     static let flat = 70.0
+    /// The reach the back hand loses by closing on the bar the other way round.
+    static let turned = 0.03
     /// How far below the hip joints the bar stays, under the crotch.
     static let crotch = 0.11
 
@@ -43,6 +45,8 @@ struct DeadliftStraddleStaging: BodyStaging {
     /// From the shoulder to the middle of the handle with the arm long.
     let arm: Double
     let hips: FreeWeightRange
+    /// The longest each leg reaches with the knee two degrees short of straight.
+    let leg: [String: Double]
     private(set) var sink = 0.0
     let kinds: [PropKind] = [.barbell]
     let fixed: [PropPiece] = []
@@ -66,8 +70,16 @@ struct DeadliftStraddleStaging: BodyStaging {
         let middle = feet.map { $0.ankle + $0.toe * 0.055 }.reduce(V(0, 0, 0), +) * 0.5
         line = V(0, middle.y, 0)
         grips = ["r": r, "l": l]
-        arm = (body.reach("r", r, bend: 5) + body.reach("l", l, bend: 5)) / 2
+        // The back hand closes on the bar turned round from the front hand, which costs it some
+        // reach: the bar is set for that hand, a little short of a long arm.
+        arm = min(body.reach("r", r, bend: 5), body.reach("l", l, bend: 5)) - Self.turned
         hips = FreeWeightRange(guide.keyframes, "kneeFlex")
+        var leg: [String: Double] = [:]
+        for s in ["r", "l"] {
+            guard let hip = body.head["femur.\(s)"], let knee = body.head["shin.\(s)"], let ankle = body.head["foot.\(s)"] else { return nil }
+            leg[s] = Body3D.span((knee - hip).length, (ankle - knee).length, bend: 2)
+        }
+        self.leg = leg
         // The bar on the floor: lean as much further as brings the hands down to it.
         if solve(bottom, lean: 0).reach > LegWeights.plateRadius + 0.005 {
             var little = 0.0, much = max(0, Self.flat - (bottom.angles["trunk"] ?? 0))
@@ -110,6 +122,21 @@ struct DeadliftStraddleStaging: BodyStaging {
         for _ in 0..<3 {
             h = body.stand(&g, on: feet, knee: knee, kneeTurn: Self.frontTurn, load: (bar - root, Self.mass), over: line.y, sitBack: 0.3)
             root = h["pelvis"] ?? root
+            // Body3D.stand sets the hips at the mean height the two legs allow; with the feet
+            // staggered one leg may be a few millimetres short of its foot. Lower the hips so
+            // both feet stay planted.
+            var drop = 0.0
+            for f in feet {
+                guard let hip = h["femur.\(f.side)"], let most = leg[f.side] else { continue }
+                // Lowered by `drop`, the hip is `most` from the ankle.
+                let d = f.ankle - hip, flat = d.x * d.x + d.y * d.y
+                guard d.length > most, most * most > flat else { continue }
+                drop = max(drop, -d.z - (most * most - flat).squareRoot())
+            }
+            if drop > 0 {
+                root.z -= drop
+                h = body.place(g, root: root)
+            }
             for f in feet {
                 let m = f.side == "r" ? 1.0 : -1.0, a = ((turns[f.side] ?? 0) + twist) * .pi / 180
                 body.plant(f.side, ankle: f.ankle, foot: f.turn, pole: V(-m * sin(a), -cos(a), 0), &g, h)
