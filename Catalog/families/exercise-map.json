@@ -9408,7 +9408,7 @@
  "11274": {
   "family": "bench-press",
   "name": "cable standing alternating diagonal chest press v. 3",
-  "subtype": "standing",
+  "subtype": "standing-low",
   "equipment": "cable-stack",
   "mods": {
    "position": "standing",
@@ -10548,7 +10548,7 @@
  "1211": {
   "family": "bench-press",
   "name": "cable twisting standing one arm chest press",
-  "subtype": "standing",
+  "subtype": "twisting",
   "equipment": "cable-stack",
   "mods": {
    "position": "standing",
@@ -32321,7 +32321,7 @@
  "5814": {
   "family": "bench-press",
   "name": "cable low chest press",
-  "subtype": "standing",
+  "subtype": "standing-low",
   "equipment": "cable-stack"
  },
  "5815": {
