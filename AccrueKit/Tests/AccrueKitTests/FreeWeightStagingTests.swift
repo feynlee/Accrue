@@ -219,7 +219,7 @@ struct FreeWeightStagingTests {
     @Test func onlyDeadliftsItKnowsAreStaged() throws {
         // "2 3 deadlift", Jefferson, deficit, kettlebell, one arm, band, a trap bar from a
         // deficit or with bands: left to the plain equipment.
-        for id in ["11093", "5706", "0066", "4841"] {
+        for id in ["11093", "5706", "0066"] {
             #expect(FreeWeightStagings.make(try guide(id), body) == nil, "\(id)")
         }
         for id in ["0966", "7237", "5577", "1543", "0116", "0432", "5119", "0074", "6034", "0811", "0196", "1206", "0991", "5837"] {
@@ -505,6 +505,23 @@ struct FreeWeightStagingTests {
             #expect(spread < 0.01, "\(id) bar length changes by \(spread)")
             #expect(lowest > -0.005, "\(id) plate above the floor")
             if id == "7883" { #expect(lowest < 0.04, "plate down to the floor \(lowest)") }
+        }
+    }
+
+    @Test func assistingBandsHangFromTheRackTop() throws {
+        let plan = try staged("4841")
+        #expect(plan.staging is FreeWeightDeadliftStaging)
+        #expect(plan.fixed.filter { $0.shape == .box && $0.size[2] > 2 }.count == 4, "four uprights")
+        for f in loop(plan, steps: 12) {
+            let bands = f.props.filter { $0.finish == .accent }
+            #expect(bands.count == 2, "two bands at \(f.t)")
+            for b in bands {
+                let axis = Body3D.M(b.rotation) * V(0, 0, 1)
+                let ends = [V(b.center) + axis * (b.size[2] / 2), V(b.center) - axis * (b.size[2] / 2)]
+                // One end at the rack's top, the other on the bar.
+                #expect(ends.contains { abs($0.z - 2.1) < 0.01 }, "band to the rack top at \(f.t)")
+                #expect(ends.contains { $0.z < 1.0 }, "band on the bar at \(f.t)")
+            }
         }
     }
 

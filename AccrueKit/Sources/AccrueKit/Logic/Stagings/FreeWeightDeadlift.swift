@@ -10,7 +10,7 @@ struct DeadliftDress: Sendable {
     typealias V = Body3D.V
     typealias Plan = PropPlan
 
-    enum Extra: Sendable { case none, chains, bands }
+    enum Extra: Sendable { case none, chains, bands, assist }
 
     /// How high the platform is that the lifter stands on, 0 for none.
     var raise = 0.0
@@ -29,10 +29,17 @@ struct DeadliftDress: Sendable {
         if words.contains("deficit") { raise = Self.deficit }
         if !words.isDisjoint(with: ["chain", "chains"]) { extra = .chains }
         if words.contains("banded") { extra = .bands }
+        // Band-assisted (reverse band): bands from the top of a power rack to the bar, taut at
+        // the floor and slack at lockout (powerliftingtechnique-reverse-band, rusin-reverse-band).
+        if words.contains("assisted") { extra = .assist }
     }
 
     /// The words this dress takes out of a name.
-    static let words: Set<String> = ["from", "deficit", "against", "chain", "chains", "weighted", "banded"]
+    static let words: Set<String> = ["from", "deficit", "against", "chain", "chains", "weighted", "banded", "band", "assisted"]
+    /// The power rack the assisting bands hang from: its uprights either side, and its top.
+    static let rackSide = 0.55, rackTop = 2.1, rackFront = 0.55, rackBack = 0.6
+    /// Where on the bar an assisting band holds it, just inside the plates.
+    static let assistAt = 0.61
 
     /// The platform under feet whose ankles are at `ankle` (y), the bar's plates clear of it.
     func platform(ankle: Double) -> [PropPiece] {
@@ -42,6 +49,17 @@ struct DeadliftDress: Sendable {
 
     /// The anchors on the floor that bands pull down to, under the bar's line `y`.
     func anchors(y: Double, out: Double = DeadliftDress.sleeve) -> [PropPiece] {
+        if extra == .assist {
+            // A power rack round the lifter, as for a rack pull, without its pins.
+            var p: [PropPiece] = []
+            let front = y - Self.rackFront, back = y + Self.rackBack, high = Self.rackTop
+            for x in [-Self.rackSide, Self.rackSide] {
+                for at in [front, back] { p.append(Plan.box(V(x, at, high / 2), (0.075, 0.075, high), .metal)) }
+                p.append(Plan.rod(V(x, front, high), V(x, back, high), 0.03, .metal))
+            }
+            for at in [front, back] { p.append(Plan.rod(V(-Self.rackSide, at, high), V(Self.rackSide, at, high), 0.03, .metal)) }
+            return p
+        }
         guard extra == .bands else { return [] }
         return [-1.0, 1.0].map { Plan.box(V($0 * out, y, 0.03), (0.12, 0.12, 0.06), .metal) }
     }
@@ -64,6 +82,9 @@ struct DeadliftDress: Sendable {
                 p.append(Plan.disc(V(top.x, top.y, heap / 2), axis: V(0, 0, 1), radius: 0.08, thickness: heap, .dark))
             case .bands:
                 p.append(Plan.rod(top, V(top.x, y, 0.06), 0.008, .accent))
+            case .assist:
+                // Up from the bar just inside the plates to the rack's top rail above the bar's start.
+                p.append(Plan.rod(mid + V(m * Self.assistAt, 0, 0), V(m * Self.rackSide, y, Self.rackTop), 0.008, .accent))
             }
         }
         return p
