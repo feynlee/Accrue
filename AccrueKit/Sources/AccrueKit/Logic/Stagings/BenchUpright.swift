@@ -91,7 +91,7 @@ struct BenchUprightStaging: BodyStaging {
         // forward and down.
         tilt = guide.subtypeID == "chair-incline" ? 30 : guide.subtypeID == "chair-decline" ? -25
             : load == .landmine ? 40 : load == .straps ? -(first.angles["trunk"] ?? 35)
-            : has("incline") ? 30 : has("diagonal", "low") ? 10 : 0
+            : has("incline") ? 30 : has("low") ? 0 : has("diagonal") ? 20 : 0
         chair = seated ? MachineChair(body, lean: 8) : nil
         if seated, chair == nil { return nil }
         var kinds: [PropKind]

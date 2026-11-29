@@ -258,6 +258,45 @@ struct BenchStagingTests {
         }
     }
 
+    /// A suspension press pivots on fixed toes, and each strap runs clear of the shoulders, the
+    /// neck and the head (the close-grip press, 1111, is pending).
+    @Test func suspensionPressPivotsOnItsToesWithTheStrapsClear() throws {
+        for id in ["1073", "1124", "1126", "5738"] {
+            let g = try guide(id)
+            let staging = try #require(BenchUprightStaging(g, body), "\(id) is not staged")
+            #expect(staging.load == .straps, "\(id)")
+            var toes: [V] = []
+            for pose in poses(g, steps: 8) {
+                let (f, holds) = staging.solve(pose)
+                toes.append(try at(f, "toes.r"))
+                for (i, hold) in holds.enumerated() {
+                    let tie = try #require(staging.wheels[i == 0 ? "r" : "l"])
+                    let run = (tie - hold.at).unit
+                    for bone in ["humerus.r", "humerus.l", "neck"] {
+                        #expect(off(try at(f, bone), handle: hold.at + (tie - hold.at) * 0.5, along: run,
+                                    length: (tie - hold.at).length) > 0.09, "\(id) strap near \(bone)")
+                    }
+                    #expect(off(try at(f, "head"), handle: hold.at + (tie - hold.at) * 0.5, along: run,
+                                length: (tie - hold.at).length) > 0.13, "\(id) strap near the head")
+                }
+            }
+            #expect(toes.allSatisfy { ($0 - toes[0]).length < 0.015 }, "\(id) toes slide")
+            #expect(staging.fixed.allSatisfy { $0.center[2] - $0.size[2] / 2 > -0.001 || $0.shape == .cylinder }, "\(id) frame below the floor")
+        }
+    }
+
+    /// A seated chest press machine keeps the handles at mid-chest height at arm's length.
+    @Test func seatedChestPressStaysAtMidChest() throws {
+        for id in ["0576", "10671", "4213"] {
+            let g = try guide(id)
+            let staging = try #require(MachinePressStaging(g, body), "\(id) is not staged")
+            let out = try #require(g.keyframes.first?.pose)
+            let f = staging.solve(out).frame
+            let rise = try at(f, "hand.r").z - (try at(f, "humerus.r")).z
+            #expect(rise < 0 && rise > -0.16, "\(id) hands \(rise) from the shoulders")
+        }
+    }
+
     /// The one-arm side-lying press lies along a bench, the top arm straight at the top.
     @Test func sideLyingPressLiesOnTheBench() throws {
         let g = try guide("5816")

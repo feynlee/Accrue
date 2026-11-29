@@ -130,7 +130,7 @@
     {
       "id": "lost-retraction",
       "name": "Shoulders roll forward",
-      "looks": "Shoulder blades come off the bench and the shoulders rise toward the ears and forward.",
+      "looks": "Shoulder blades come off the bench and the shoulders rise toward the ears and forward (clearest from the front and the side: the shoulders ride up toward the bar).",
       "fix": "Reset: pull the blades back and down before each rep.",
       "why": "Losing retraction raises shear on the shoulder joint and rotator cuff demand.",
       "pose": {
@@ -768,7 +768,7 @@
         {
           "id": "lost-retraction",
           "name": "Shoulders roll forward",
-          "looks": "Shoulder blades come off the bench and the shoulders rise toward the ears and forward.",
+          "looks": "Shoulder blades come off the bench and the shoulders rise toward the ears and forward (clearest from the front and the side: the shoulders ride up toward the bar).",
           "fix": "Reset: pull the blades back and down before each rep.",
           "why": "Losing retraction raises shear on the shoulder joint and rotator cuff demand.",
           "pose": {
@@ -820,6 +820,24 @@
             "kolber2010"
           ],
           "phase": "Bottom"
+        }
+      ],
+      "steps": [
+        {
+          "phase": "Top",
+          "text": "Start with straight arms, the weight over your shoulders and upper chest, shoulder blades pulled back and down."
+        },
+        {
+          "phase": "Lower",
+          "text": "Bend your elbows and lower the weight under control straight down toward your upper chest, elbows about 45-60° from your sides."
+        },
+        {
+          "phase": "Bottom",
+          "text": "Bring the weight to the upper chest, just below the collarbones (a bar touches it), forearms vertical. Do not bounce."
+        },
+        {
+          "phase": "Press",
+          "text": "Press the weight straight up over your shoulders, butt on the seat."
         }
       ]
     },
@@ -1013,7 +1031,7 @@
         {
           "id": "lost-retraction",
           "name": "Shoulders roll forward",
-          "looks": "Shoulder blades come off the bench and the shoulders rise toward the ears and forward.",
+          "looks": "Shoulder blades come off the bench and the shoulders rise toward the ears and forward (clearest from the front and the side: the shoulders ride up toward the bar).",
           "fix": "Reset: pull the blades back and down before each rep.",
           "why": "Losing retraction raises shear on the shoulder joint and rotator cuff demand.",
           "pose": {
@@ -2304,7 +2322,7 @@
         {
           "id": "lost-retraction",
           "name": "Shoulders roll forward",
-          "looks": "Shoulder blades come off the bench and the shoulders rise toward the ears and forward.",
+          "looks": "Shoulder blades come off the bench and the shoulders rise toward the ears and forward (clearest from the front and the side: the shoulders ride up toward the bar).",
           "fix": "Reset: pull the blades back and down before each rep.",
           "why": "Losing retraction raises shear on the shoulder joint and rotator cuff demand.",
           "pose": {
@@ -2577,7 +2595,7 @@
         {
           "id": "lost-retraction",
           "name": "Shoulders roll forward",
-          "looks": "Shoulder blades come off the bench and the shoulders rise toward the ears and forward.",
+          "looks": "Shoulder blades come off the bench and the shoulders rise toward the ears and forward (clearest from the front and the side: the shoulders ride up toward the bar).",
           "fix": "Reset: pull the blades back and down before each rep.",
           "why": "Losing retraction raises shear on the shoulder joint and rotator cuff demand.",
           "pose": {
@@ -2802,6 +2820,97 @@
             "elevation": -0.3,
             "upRot": 15
           }
+        }
+      ],
+      "steps": [
+        {
+          "phase": "Top",
+          "text": "Start with straight arms, the handles over your shoulders, shoulder blades pulled back and down."
+        },
+        {
+          "phase": "Lower",
+          "text": "Let the handles come down along their arc under control, elbows about 45-60° from your sides."
+        },
+        {
+          "phase": "Bottom",
+          "text": "Stop with the handles beside your lower chest, forearms vertical. Do not let the weight stack slam."
+        },
+        {
+          "phase": "Press",
+          "text": "Press the handles up along their arc until your arms are straight over your shoulders."
+        }
+      ],
+      "mistakes": [
+        {
+          "id": "flare",
+          "name": "Elbows flare out",
+          "looks": "Upper arms go straight out to the sides, like a T, with the handles up by the shoulders.",
+          "fix": "Tuck elbows to about 45-60°; keep the handles beside the lower chest.",
+          "why": "Wide elbows load the front of the shoulder and the AC joint.",
+          "pose": {
+            "shoulderAbd": 30
+          },
+          "detect": {
+            "metric": "elbowFlare",
+            "bad": "> 80"
+          },
+          "refs": [
+            "noteboom2024",
+            "fees1998"
+          ],
+          "phase": "Bottom"
+        },
+        {
+          "id": "lost-retraction",
+          "name": "Shoulders roll forward",
+          "looks": "Shoulder blades come off the bench and the shoulders rise toward the ears and forward (clearest from the front and the side: the shoulders ride up toward the bar).",
+          "fix": "Reset: pull the blades back and down before each rep.",
+          "why": "Losing retraction raises shear on the shoulder joint and rotator cuff demand.",
+          "pose": {
+            "scapula": {
+              "protraction": 2.6,
+              "elevation": 1.5
+            }
+          },
+          "detect": {
+            "metric": "scapRetraction",
+            "bad": "> -0.2"
+          },
+          "refs": [
+            "noteboom2024"
+          ],
+          "phase": "Bottom"
+        },
+        {
+          "id": "butt-lift",
+          "name": "Butt lifts off the bench",
+          "looks": "The butt lifts off the bench and the lower back arches as you press.",
+          "fix": "Drive the feet down and back and keep the butt down; use a lighter weight.",
+          "why": "It turns the lift into a decline and stresses the lower back.",
+          "pose": {
+            "hipFlex": -25,
+            "lumbar": -15
+          },
+          "detect": {
+            "metric": "hipContact",
+            "bad": "off bench"
+          },
+          "refs": [
+            "haff2016"
+          ],
+          "phase": "Press"
+        },
+        {
+          "id": "slam",
+          "name": "Weight stack slams",
+          "looks": "The handles drop fast and the plates crash at the bottom (a timing fault: the held picture looks the same).",
+          "fix": "Lower under control and stop just before the plates touch.",
+          "why": "A fast drop at the bottom loads the front of the shoulder and the pec tendon.",
+          "pose": null,
+          "refs": [
+            "kolber2010"
+          ],
+          "phase": "Bottom"
         }
       ]
     },
@@ -5252,7 +5361,7 @@
         {
           "id": "lost-retraction",
           "name": "Shoulders roll forward",
-          "looks": "Shoulder blades come off the bench and the shoulders rise toward the ears and forward.",
+          "looks": "Shoulder blades come off the bench and the shoulders rise toward the ears and forward (clearest from the front and the side: the shoulders ride up toward the bar).",
           "fix": "Reset: pull the blades back and down before each rep.",
           "why": "Losing retraction raises shear on the shoulder joint and rotator cuff demand.",
           "pose": {
@@ -5571,7 +5680,7 @@
         {
           "id": "lost-retraction",
           "name": "Shoulders roll forward",
-          "looks": "Shoulder blades come off the bench and the shoulders rise toward the ears and forward.",
+          "looks": "Shoulder blades come off the bench and the shoulders rise toward the ears and forward (clearest from the front and the side: the shoulders ride up toward the bar).",
           "fix": "Reset: pull the blades back and down before each rep.",
           "why": "Losing retraction raises shear on the shoulder joint and rotator cuff demand.",
           "pose": {
@@ -5709,7 +5818,7 @@
         {
           "id": "lost-retraction",
           "name": "Shoulders roll forward",
-          "looks": "Shoulder blades come off the bench and the shoulders rise toward the ears and forward.",
+          "looks": "Shoulder blades come off the bench and the shoulders rise toward the ears and forward (clearest from the front and the side: the shoulders ride up toward the bar).",
           "fix": "Reset: pull the blades back and down before each rep.",
           "why": "Losing retraction raises shear on the shoulder joint and rotator cuff demand.",
           "pose": {
@@ -5837,7 +5946,7 @@
         {
           "id": "lost-retraction",
           "name": "Shoulders roll forward",
-          "looks": "Shoulder blades come off the bench and the shoulders rise toward the ears and forward.",
+          "looks": "Shoulder blades come off the bench and the shoulders rise toward the ears and forward (clearest from the front and the side: the shoulders ride up toward the bar).",
           "fix": "Reset: pull the blades back and down before each rep.",
           "why": "Losing retraction raises shear on the shoulder joint and rotator cuff demand.",
           "pose": {
