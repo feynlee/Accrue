@@ -88,9 +88,11 @@ enum BodyweightStagings {
                   words(name).isSubset(of: ["hanging", "leg", "hip", "raise", "knee", "straight"]) else { return nil }
             return BarHangStaging(guide, body, grip: .over, halfGrip: 0.28)
         case "overhead-press":
+            // A handstand held on flat hands, with the chest to the wall or free, and a wall walk.
+            if let hold = HandstandStaging(guide, body) { return hold }
             // A press or handstand with nothing in the hands: no bar is drawn. On the hands for
             // a handstand, on the feet for the rest. Between benches and seated are staged elsewhere.
-            guard guide.equipment == nil, guide.subtypeID == nil || guide.subtypeID == "handstand",
+            guard guide.equipment == nil, guide.subtypeID == nil || guide.subtypeID == "handstand" || guide.subtypeID == "bodyweight",
                   !has("bench", "chair", "lying", "suspender") else { return nil }
             return EmptyHandsStaging(body, contacts: guide.subtypeID == "handstand" ? ["hands"] : ["feet"])
         default:

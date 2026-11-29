@@ -25,6 +25,8 @@ struct FreeWeightLandmineStaging: BodyStaging {
     let body: Body3D
     let oneArm: Bool
     let standing: Bool
+    /// A band looped over the sleeve and stood on (a banded landmine press).
+    let banded: Bool
     let grips: [String: HandGrip]
     /// The arm's full reach from the shoulder to the middle of the grip.
     let reach: Double
@@ -44,6 +46,7 @@ struct FreeWeightLandmineStaging: BodyStaging {
         self.body = body
         oneArm = !words.isDisjoint(with: ["one", "single"])
         standing = !words.contains("kneeling")
+        banded = !words.isDisjoint(with: ["band", "banded"])
         grips = ["r": r, "l": l]
         reach = body.reach("r", r, bend: 0)
         let elbows = guide.keyframes.map { $0.pose.angles["elbowFlex"] ?? 0 }
@@ -113,9 +116,22 @@ struct FreeWeightLandmineStaging: BodyStaging {
         h = body.place(g, root: root)
         let tip = hand + axis * Self.pastHand
         let collar = hand - axis * (Self.toPlate + 0.05)
-        return (body.made(g, h, floor: floor),
-                [PropPlan.rod(pivot + V(0, 0, 0.08), collar, Self.shaft, .metal),
-                 PropPlan.rod(collar, tip, Self.sleeve, .metal),
-                 PropPlan.disc(hand - axis * Self.toPlate, axis: axis, radius: Self.plate, thickness: 0.05, .plate)])
+        // The shaft in two lengths that meet in the middle, so it is not taken for a free bar
+        // whose sleeves would get bands of their own.
+        let base = pivot + V(0, 0, 0.08), middle = (base + collar) * 0.5
+        var props = [PropPlan.rod(base, middle, Self.shaft, .metal), PropPlan.rod(middle, collar, Self.shaft, .metal),
+                     PropPlan.rod(collar, tip, Self.sleeve, .metal),
+                     PropPlan.disc(hand - axis * Self.toPlate, axis: axis, radius: Self.plate, thickness: 0.05, .plate)]
+        if banded, let ankle = h["foot.r"], let toes = h["toes.r"] {
+            // The band loops over the collar, by the plate, and runs down to under the middle of
+            // the right foot, which stands on it.
+            let on = hand - axis * (Self.toPlate + 0.08)
+            let sole = (ankle + toes) * 0.5
+            let under = V(sole.x, sole.y, max(0.005, (floor ?? 0) + 0.005))
+            for dx in [-0.012, 0.012] {
+                props.append(PropPlan.rod(on + V(dx, 0, 0), under + V(dx, 0, 0), 0.006, .accent))
+            }
+        }
+        return (body.made(g, h, floor: floor), props)
     }
 }

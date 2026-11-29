@@ -373,7 +373,7 @@ struct FreeWeightStagingTests {
             let frames = loop(plan, steps: 24)
             var lengths: [Double] = []
             for f in frames {
-                let shaft = try #require(f.props.first), sleeve = try #require(f.props.dropFirst().first)
+                let shaft = try #require(f.props.first), sleeve = try #require(f.props.dropFirst(2).first)
                 let a = V(shaft.center) - (Body3D.M(shaft.rotation) * V(0, 0, 1)) * (shaft.size[2] / 2)
                 #expect((a - base).length < 0.12 && a.z < 0.12, "\(id) pivot at \(f.t)")
                 #expect(base.y < (try at(f.body, "toes.r")).y - 0.6, "\(id)")
@@ -388,10 +388,24 @@ struct FreeWeightStagingTests {
                 #expect(kneeling ? knee.z < 0.1 : knee.z > 0.3, "\(id) knee at \(f.t)")
             }
             // The bar the hands hold rises up and forward from the chest.
-            let low = V(try #require(frames[0].props.dropFirst().first).center)
-            let high = frames.map { V(try! #require($0.props.dropFirst().first).center) }.max { $0.z < $1.z }!
+            let low = V(try #require(frames[0].props.dropFirst(2).first).center)
+            let high = frames.map { V(try! #require($0.props.dropFirst(2).first).center) }.max { $0.z < $1.z }!
             #expect(high.z > low.z + 0.2 && high.y < low.y - 0.15, "\(id)")
             #expect((lengths.max() ?? 0) - (lengths.min() ?? 0) < 0.5, "\(id)")
+        }
+        // A banded press: the band runs from the sleeve to under the right foot, which stays put;
+        // the bar is not taken for a free bar with bands on both sleeves.
+        let banded = try staged("10056")
+        #expect(banded.staging is FreeWeightLandmineStaging)
+        for f in loop(banded, steps: 8) {
+            let bands = f.props.filter { $0.finish == .accent }
+            #expect(bands.count == 2, "band pieces at \(f.t)")
+            let ankle = try at(f.body, "foot.r"), toes = try at(f.body, "toes.r")
+            for band in bands {
+                let axis = Body3D.M(band.rotation) * V(0, 0, 1), c = V(band.center)
+                let low = [c + axis * (band.size[2] / 2), c - axis * (band.size[2] / 2)].min { $0.z < $1.z }!
+                #expect(low.z < 0.02 && abs(low.y - (ankle.y + toes.y) / 2) < 0.03, "band under the foot at \(f.t)")
+            }
         }
     }
 

@@ -276,16 +276,41 @@ struct BodyweightStagingTests {
     }
 
     @Test func handstandAndBodyweightPressHoldNothing() throws {
-        // Upside down on the hands: no bar on the floor, the hands on the floor, the feet up.
-        for id in ["3302", "6545"] {
+        // Upside down on flat hands: no bar, the hands flat on the floor under the shoulders with
+        // the fingers toward the chest side, the feet up. On the wall, the chest is to the wall
+        // and the hands are a hand-span out from it.
+        for (id, wall) in [("3302", false), ("6545", true)] {
             let plan = try staged(id)
-            #expect(plan.staging is EmptyHandsStaging && plan.kinds.isEmpty && plan.fixed.isEmpty, "\(id)")
+            #expect(plan.staging is HandstandStaging && plan.kinds.isEmpty, "\(id)")
+            #expect(plan.fixed.isEmpty != wall, "\(id) wall")
             for i in 0...8 {
                 let (f, props) = plan.frame(at: Double(i) / 8)
-                #expect(props.isEmpty)
-                let hand = try #require(f.heads["hand.r"]), foot = try #require(f.heads["foot.r"])
-                #expect(hand[2] < 0.1 && foot[2] > 1.3, "\(id) at \(i)")
+                #expect(props.count == plan.fixed.count, "\(id) nothing moves but the body")
+                for s in ["r", "l"] {
+                    let wrist = try #require(f.heads["hand.\(s)"]), knuckle = try #require(f.heads["f3a.\(s)"])
+                    #expect(wrist[2] < 0.06 && knuckle[2] < 0.04 && knuckle[2] > 0, "\(id) hand at \(i)")
+                    #expect(knuckle[1] > wrist[1], "\(id) fingers toward the chest")
+                }
+                let foot = try #require(f.heads["foot.r"])
+                #expect(foot[2] > 1.3, "\(id) at \(i)")
+                if wall, let face = plan.fixed.first {
+                    let front = face.center[1] - face.size[1] / 2
+                    let hand = try #require(f.heads["f3a.r"])
+                    #expect(front - hand[1] > 0.1 && front - hand[1] < 0.25, "\(id) hands from the wall")
+                    for b in f.heads.values { #expect(b[1] < front + 0.005, "\(id) through the wall") }
+                }
             }
+        }
+        // A wall walk: from a plank with the heels on the wall up to the handstand, chest to it.
+        let walk = try staged("5234")
+        #expect(walk.staging is HandstandStaging)
+        let face = try #require(walk.fixed.first)
+        let front = face.center[1] - face.size[1] / 2
+        for shot in KeyPoses(try guide("5234")).shots {
+            let (f, _) = walk.frame(shot.pose, at: shot.start)
+            for b in f.heads.values { #expect(b[1] < front + 0.005 && b[2] > -0.01, "through the wall or floor") }
+            let toes = try #require(f.heads["toes.r"])
+            #expect(front - toes[1] < 0.12, "\(shot.keyframe.phase ?? "") feet at the wall")
         }
         // Standing with nothing in the hands.
         let plan = try staged("4346")
