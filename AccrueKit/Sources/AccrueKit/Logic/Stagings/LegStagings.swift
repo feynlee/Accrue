@@ -313,8 +313,11 @@ enum LegLoad: Sendable, Equatable {
             pose.angles.merge(["shoulderAbdL": 70, "shoulderFlexL": 10 + 0.9 * (pose.angles["trunk"] ?? 0),
                                "shoulderRotL": 0, "elbowFlexL": 10, "forearmL": 0]) { $1 }
         case .overhead(.hands):
-            // Empty arms stay straight up as the trunk leans under them.
+            // Empty arms stay straight up as the trunk leans under them, the shoulder blades
+            // turned up under them as for a bar overhead.
+            pose.scapula = Scapula(protraction: 0, elevation: 0.5, upRot: 30)
             pose.angles["shoulderFlex"] = 172 + 0.9 * (pose.angles["trunk"] ?? 0)
+            pose.angles["elbowFlex"] = 0
         case .free:
             guard let reach else { break }
             pose.scapula = nil
@@ -490,6 +493,13 @@ struct SquatStaging: BodyStaging {
         var support: V?
         /// A landmine bar end pressed up and forward along its arc as the keyframes' `path` goes to 1.
         var landminePress = false
+        /// A low-bar back squat: the bar lower on the back, on the rear deltoids, with a wider grip.
+        var lowBar = false
+        /// A low bar sits this much lower and further back than a high bar, from the neck in the
+        /// rib cage's axes (Glassbrook et al. 2017: on the rear deltoids, about 5 cm under the high bar).
+        static let lowBack = V(0, 0.087, -0.055)
+        /// Half the distance between the hands on a low bar: wider than a high bar's grip.
+        static let lowGrip = 0.43
 
         /// How far outside the line of its foot (from the ankle through the ball) each knee is,
         /// in metres, on average.
@@ -561,6 +571,9 @@ struct SquatStaging: BodyStaging {
             // A loaded bar outweighs the share LegLoad gives it for lighter work, which keeps the
             // bar over the middle of the feet, as a balanced barbell squat has it.
             if let bar = barMass, let c = carried { carried = (c.at, max(c.mass, bar)) }
+            if lowBar, carry == .back, let c = carried, let thorax = g["thorax"] {
+                carried = (c.at + thorax * (Self.lowBack - LegLoad.onBack), c.mass)
+            }
             let knee = pose.angles["kneeFlex"] ?? 0
             let heel = raise + min(30, max(0, -depth.off("ankleDorsi", pose) - 3) * 1.5)
             // Where along the feet the weight is: their middle, unless the hands must keep to a
@@ -615,7 +628,28 @@ struct SquatStaging: BodyStaging {
             var at = carried.map { root + $0.at }
             // A landmine bar is rigid: its end stays on the arc round the pivot. The hands keep to
             // it, a few centimetres along the bar from where they would hold it at the chest.
-            if landminePress, let a = at, let thorax = g["thorax"] { at = a + thorax * V(0, -0.42, 0.3) * min(1, max(0, u)) }
+            // Pressed, the bar end goes up and forward along the arc to where the arms are straight:
+            // the point on the arc as far from the shoulders as the arms reach (elbows 5 degrees).
+            if landminePress, let a = at, let pivot, let rs = h["humerus.r"], let ls = h["humerus.l"], let grip = grips["r"] {
+                let share = min(1, max(0, u))
+                if share > 0 {
+                    let mid = (rs + ls) * 0.5
+                    let reach = (body.reach("r", grip, bend: 5) * body.reach("r", grip, bend: 5) - 0.03 * 0.03).squareRoot()
+                    // The bar turns in the plane through the pivot along the body's forward line.
+                    let c = V(a.x, pivot.at.y, pivot.at.z), s = V(a.x, mid.y, mid.z)
+                    let r2 = max(0.01, reach * reach - (mid.x - a.x) * (mid.x - a.x)).squareRoot()
+                    let d = (s - c).length
+                    if d > 1e-6, d < pivot.length + r2, d > abs(pivot.length - r2) {
+                        let along = (pivot.length * pivot.length - r2 * r2 + d * d) / (2 * d)
+                        let off = max(0, pivot.length * pivot.length - along * along).squareRoot()
+                        let e = (s - c) * (1 / d), n = V(0, -e.z, e.y)
+                        // Of the two crossings, the one above the line from the pivot to the shoulders.
+                        let p1 = c + e * along + n * off, p2 = c + e * along - n * off
+                        let top = p1.z > p2.z ? p1 : p2
+                        at = a + (top - a) * share
+                    }
+                }
+            }
             if let pivot, let a = at { at = pivot.at + (a - pivot.at).unit * pivot.length }
             if let support { at = support }
             // Straps keep their length: the hands are on them where the arms point.
@@ -628,6 +662,15 @@ struct SquatStaging: BodyStaging {
             let held: [V]
             if case .path(let path) = carry {
                 held = path.take(body, grips, at: at ?? root, u: u, &g, h)
+            } else if lowBar, carry == .back, let at {
+                // Hands wider than for a high bar, wrists straight, elbows back and up behind the bar.
+                let thorax = g["thorax"] ?? .identity
+                for (s, m) in [("r", 1.0), ("l", -1.0)] {
+                    guard let grip = grips[s] else { continue }
+                    body.hold(s, grip, at: at + V(-m * Self.lowGrip, 0, 0), across: V(-m, 0, 0),
+                              pole: thorax * V(-m * 0.3, 0.6, -1), &g, h)
+                }
+                held = [at]
             } else {
                 held = carry.take(body, grips, at: at, &g, h)
             }
@@ -671,6 +714,8 @@ struct SquatStaging: BodyStaging {
         // front keeps it as upright as a front squat.
         if guide.subtypeID == nil || guide.subtypeID == "box", carry.inFront { lifter.upright = LegLoad.uprightTrunk }
         if carry == .trapBar { lifter.lowest = LegWeights.plateRadius + 0.005 }
+        // The bar held on long arms in front stops with its plates clear of the floor.
+        if guide.subtypeID == "upright-row" { lifter.lowest = LegWeights.plateRadius + 0.06 }
         // A bottle held by its neck between the legs stops just off the floor.
         if carry == .bottle(hang: true) { lifter.lowest = 0.29 }
         // Raised heels let the knees travel further forward and the trunk stand more upright
@@ -686,6 +731,9 @@ struct SquatStaging: BodyStaging {
             lifter.deeper = 25
             lifter.lowest = kettlebell ? 0.31 : 0.245
         }
+        // On the floor, a weight that hangs between the legs stops just as it would touch the
+        // floor (a rounded back or a deep sumo squat would otherwise put it through).
+        if case .hang(let kettlebell) = carry, setup.deficit == nil { lifter.lowest = kettlebell ? 0.31 : 0.245 }
         // A front squat to a bench sits down onto a bench of the usual height.
         if guide.subtypeID == "front", setup.seat == .bench { lifter.seated = SquatGear.benchTop + 0.105 }
         // A low cable in front pulls the weight forward: the lifter sits back against it.
@@ -727,6 +775,7 @@ struct SquatStaging: BodyStaging {
             lifter.upright = 0.3
         }
         if guide.subtypeID == "landmine-press" { lifter.landminePress = true }
+        if guide.subtypeID == "low-bar", carry == .back { lifter.lowBar = true }
         self.lifter = lifter
 
         var kinds = carry.kinds
@@ -978,9 +1027,10 @@ struct WallSitStaging: BodyStaging {
         }
         h = body.place(g, root: root)
         var props = carry.props(held)
-        if let ball, let waist = h["thorax"] {
-            // The ball against the wall, at the height of the small of the back, rolling with it.
-            props.append(PropPlan.ball(V(0, face - ball, waist.z), ball, .accent))
+        if let ball, let chest = h["thorax"], let pelvis = h["pelvis"] {
+            // The ball against the wall, at the height of the small of the back (between the
+            // pelvis and the lower ribs), rolling with it.
+            props.append(PropPlan.ball(V(0, face - ball, pelvis.z + 0.45 * (chest.z - pelvis.z)), ball, .accent))
         }
         if band, let r = h["shin.r"], let l = h["shin.l"], let fr = h["femur.r"], let fl = h["femur.l"] {
             let a = r + (fr - r).unit * 0.08, b = l + (fl - l).unit * 0.08, out = (a - b).unit * 0.065

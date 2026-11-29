@@ -25,9 +25,13 @@ struct MachineSmithStaging: LoopStaging {
     let grips: [String: HandGrip]
     let kinds: [PropKind] = [.smith]
     let fixed: [PropPiece]
+    /// A squat's pieces on the floor (the pegs its bands are tied to) stay on the floor when
+    /// the body drops to the rails.
+    let floorStays: Bool
 
     init?(_ guide: HowToGuide, _ body: Body3D) {
         guard guide.equipment == "smith-machine", let (inner, follow) = Self.freeBar(guide, body) else { return nil }
+        floorStays = guide.familyID == "squat"
         self.body = body
         self.inner = inner
         self.follow = follow
@@ -169,7 +173,7 @@ struct MachineSmithStaging: LoopStaging {
                 g["toes.\(leg.s)"] = leg.toes
             }
             h = body.place(g, root: root + move)
-            props = props.map { Self.moved($0, by: move) }
+            props = props.map { floorStays && $0.center[2] < 0.06 ? Self.moved($0, by: V(move.x, move.y, 0)) : Self.moved($0, by: move) }
 
         case .arms:
             // The body stays; the hands carry the bar on the rails' line, as high as the

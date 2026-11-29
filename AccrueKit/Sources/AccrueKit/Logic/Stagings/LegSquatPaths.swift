@@ -123,7 +123,7 @@ enum LegPath: Sendable, Equatable {
             if press { pts.append(shoulders + V(0, 0.03, up)) }
             return between(pts)
         case .mace: return neck + thorax * V(0, -0.3, -0.27)
-        case .bellBehind: return neck + thorax * V(0, 0.16, 0.13)
+        case .bellBehind: return neck + thorax * V(0, 0.17, 0.13)
         case .behind(let bar):
             // Straight down from the shoulders, behind the backs of the thighs.
             let half = bar ? Self.behindBar : Self.behindBells
@@ -219,7 +219,8 @@ enum LegPath: Sendable, Equatable {
                 guard let grip = grips[s] else { continue }
                 body.hold(s, grip, at: at + V(-m * LegLoad.halfHorns, 0, 0.055), across: V(0, 0, 1), pole: V(-m * 0.7, -0.8, -0.3), &g, h)
             }
-            return [at]
+            // The bell lies down the upper back from its handle, clear of the neck as the trunk leans.
+            return [at, at + thorax * V(0, 0.35, -1).unit]
         }
     }
 
@@ -231,8 +232,11 @@ enum LegPath: Sendable, Equatable {
             return [PropPlan.disc(at, axis: V(0, -1, 0), radius: LegLoad.plateRadius, thickness: 0.03, .plate),
                     PropPlan.disc(at, axis: V(0, -1, 0), radius: 0.03, thickness: 0.04, .metal)]
         case .gobletCurl: return LegWeights.dumbbell(at - V(0, 0, 0.1), along: V(0, 0, 1))
-        case .swingClean, .bellBehind:
+        case .swingClean:
             return LegWeights.kettlebell(handle: at, halfHorns: LegLoad.halfHorns, radius: LegLoad.hornRadius)
+        case .bellBehind:
+            let toward = held.count > 1 ? (held[1] - at).unit : V(0, 0, -1)
+            return PropPlan.kettlebell(handle: at + V(0, 0, 0.055), across: V(1, 0, 0), half: LegLoad.halfHorns, toward: toward)
         case .behind(let bar):
             return bar ? LegWeights.barbell(at) : held.flatMap { LegWeights.dumbbell($0, along: V(1, 0, 0)) }
         case .mace:

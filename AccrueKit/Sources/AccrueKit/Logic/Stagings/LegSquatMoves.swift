@@ -10,6 +10,8 @@ import Foundation
 /// - `kneelR`, `kneelL`: 1 with the knee down on the floor and the shin and instep along it
 ///   behind; between 0 and 1 the leg is on its way between kneeling and standing.
 /// - `sit`: 1 with the hips down on the floor behind the heels, as in the roll back of a deck squat.
+/// - `roll`: 1 rolled back onto the upper back from the seat on the floor, the feet off it and
+///   the legs where the keyframe's angles hold them (knees to the chest).
 enum LegMoves {
     typealias V = Body3D.V
     typealias M = Body3D.M
@@ -18,7 +20,7 @@ enum LegMoves {
 
     /// Whether the pose kneels or sits, and needs `SquatStaging.Lifter.kneeling`.
     static func lowered(_ pose: JointPose) -> Bool {
-        value(pose, "kneelR") > 0 || value(pose, "kneelL") > 0 || value(pose, "sit") > 0
+        value(pose, "kneelR") > 0 || value(pose, "kneelL") > 0 || value(pose, "sit") > 0 || value(pose, "roll") > 0
     }
 
     /// The feet where the keyframes move them, on the floor, and how high each is lifted.
@@ -35,6 +37,8 @@ enum LegMoves {
     /// How high the middle of the hip joints is when sitting on the floor, and how far behind
     /// the ankles they are.
     static let sitHip = 0.1, sitBehind = 0.3
+    /// How far the bone heads of the back are above the floor when lying on it.
+    static let backDepth = 0.11
 }
 
 extension LegFootprint {
@@ -94,14 +98,24 @@ extension SquatStaging.Lifter {
             let floor = V(0, heel + LegMoves.sitBehind - hips.y, LegMoves.sitHip - hips.z)
             root = root + (floor - root) * sit
         }
+        // Rolled back: the back of the rib cage and the shoulder blades down on the floor.
+        let roll = min(1, max(0, LegMoves.value(pose, "roll")))
+        if roll > 0 {
+            let placed = body.place(g, root: root)
+            let back = ["thorax", "scapula.r", "scapula.l", "pelvis"].compactMap { placed[$0]?.z }.min() ?? 0
+            root = root + V(0, 0, (LegMoves.backDepth - back) * roll)
+        }
         var h = body.place(g, root: root)
         for f in prints {
+            // Rolled all the way back, the legs stay as the angles hold them, the feet in the air.
+            if roll >= 0.999 { continue }
             let k = min(1, max(0, LegMoves.value(pose, f.side == "r" ? "kneelR" : "kneelL")))
             let m = f.side == "r" ? 1.0 : -1.0, a = turnout * .pi / 180
             let stand = f.ankle + V(0, 0, lift[f.side] ?? 0)
             let kneel = V(f.ankle.x, f.ankle.y + back, instep)
             // On its way the foot comes up off the floor, clear of it.
-            let ankle = stand + (kneel - stand) * k + V(0, 0, 4 * k * (1 - k) * 0.2)
+            var ankle = stand + (kneel - stand) * k + V(0, 0, 4 * k * (1 - k) * 0.2)
+            if roll > 0, let free = h["foot.\(f.side)"] { ankle = ankle + (free - ankle) * roll }
             let foot = M.x(PostureStaging.footOver * k) * f.turn
             let pole = V(-m * sin(a) * (1 - k), -cos(a) * (1 - k) - k, -k).unit
             body.plant(f.side, ankle: ankle, foot: foot, pole: pole, &g, h)

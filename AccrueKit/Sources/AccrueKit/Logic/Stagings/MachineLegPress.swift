@@ -128,7 +128,7 @@ struct MachineLegPressStaging: BodyStaging {
         case "squat", "single-leg-squat":
             // A seated squat machine: upright against the back pad, pushing a plate that is
             // below the hips and in front of them.
-            guard guide.subtypeID == nil || guide.subtypeID == "sumo", words.isSuperset(of: ["lever", "seated", "squat"])
+            guard [nil, "sumo", "lever-seated"].contains(guide.subtypeID), words.isSuperset(of: ["lever", "seated", "squat"])
             else { return nil }
             known = ["lever", "seated", "squat", "wide", "one", "leg"]
             (setup.rise, setup.recline, setup.hipHeight) = (-20, 18, 0.85)

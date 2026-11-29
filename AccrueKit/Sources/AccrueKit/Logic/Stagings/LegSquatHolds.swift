@@ -56,7 +56,7 @@ struct SquatSetup: Sendable {
     init?(_ guide: HowToGuide) {
         var words = LegLoad.words(guide)
         let subtype = guide.subtypeID
-        guard [nil, "sumo", "box", "front", "overhead", "press", "curl", "reach", "reach-twist", "hold", "supported", "half", "tiptoe",
+        guard [nil, "sumo", "box", "front", "overhead", "low-bar", "quarter", "press", "curl", "reach", "reach-twist", "hold", "supported", "half", "tiptoe",
                "row", "row-single", "upright-row", "goblet-curl", "swing-clean", "swing-clean-press", "landmine-press", "twist",
                "band-twist", "side-reach", "floor-touch", "pulse", "frog", "waves", "extension", "explosive",
                "kneel-stand", "kneel", "deck", "duck-walk", "side-to-wide", "step-out", "lateral-step", "side-bench", "power-pull"]
