@@ -11,9 +11,10 @@ import Foundation
 /// the other behind (usawa-jefferson), close together. The hips stay square and the chest faces
 /// forward (barbend-jefferson); the lift is closer to a squat than a hinge.
 ///
-/// The bar's line is fixed under the middle of the feet and goes straight up. The body stands on
-/// its flat feet with the knees and the trunk as the keyframes bend them, balanced over the bar;
-/// the bar is as high as the arms, long, reach from the shoulders to both hands. On the floor the
+/// The bar leaves the floor under the middle of the feet. The body stands on its flat feet with
+/// the knees and the trunk as the keyframes bend them, balanced over the bar; standing up, the
+/// hips come over the middle of the ankles and the bar, under them, comes with them. The bar is
+/// as high as the arms, long, reach from the shoulders to both hands. On the floor the
 /// trunk leans as much further as brings the hands down to the bar.
 struct DeadliftStraddleStaging: BodyStaging {
     typealias V = Body3D.V
@@ -42,7 +43,7 @@ struct DeadliftStraddleStaging: BodyStaging {
     let along: V
     let line: V
     let grips: [String: HandGrip]
-    /// From the shoulder to the middle of the handle with the arm long.
+    /// From the shoulder to the middle of the hand on the bar with the arm long.
     let arm: Double
     let hips: FreeWeightRange
     /// The longest each leg reaches with the knee two degrees short of straight.
@@ -119,23 +120,38 @@ struct DeadliftStraddleStaging: BodyStaging {
         var bar = line + V(0, 0, 1)
         var h: [String: V] = [:]
         var root = V(0, 0, 0)
+        var shift = 0.0
         for _ in 0..<3 {
             h = body.stand(&g, on: feet, knee: knee, kneeTurn: Self.frontTurn, load: (bar - root, Self.mass), over: line.y, sitBack: 0.3)
             root = h["pelvis"] ?? root
+            // Standing up, the hips come over the middle of the two ankles, so the front leg
+            // straightens as fully as the back one; down in the squat the balance over the bar
+            // sets them.
+            if let r = h["femur.r"], let l = h["femur.l"] {
+                shift = ((feet[0].ankle.y + feet[1].ankle.y) - (r.y + l.y)) / 2 * (1 - hips(pose))
+                if abs(shift) > 1e-9 {
+                    root.y += shift
+                    h = body.place(g, root: root)
+                }
+            }
             // Body3D.stand sets the hips at the mean height the two legs allow; with the feet
             // staggered one leg may be a few millimetres short of its foot. Lower the hips so
-            // both feet stay planted.
-            var drop = 0.0
+            // both feet stay planted. Near lockout, raise them as far as the legs allow, so
+            // both knees straighten.
+            var rise = Double.infinity
             for f in feet {
                 guard let hip = h["femur.\(f.side)"], let most = leg[f.side] else { continue }
-                // Lowered by `drop`, the hip is `most` from the ankle.
+                // Moved up by `rise`, the hip is `most` from the ankle.
                 let d = f.ankle - hip, flat = d.x * d.x + d.y * d.y
-                guard d.length > most, most * most > flat else { continue }
-                drop = max(drop, -d.z - (most * most - flat).squareRoot())
+                guard most * most > flat else { continue }
+                rise = min(rise, (most * most - flat).squareRoot() + d.z)
             }
-            if drop > 0 {
-                root.z -= drop
-                h = body.place(g, root: root)
+            if rise.isFinite {
+                if rise > 0 { rise *= max(0, 1 - (pose.angles["kneeFlex"] ?? 0) / Self.straight) }
+                if abs(rise) > 1e-12 {
+                    root.z += rise
+                    h = body.place(g, root: root)
+                }
             }
             for f in feet {
                 let m = f.side == "r" ? 1.0 : -1.0, a = ((turns[f.side] ?? 0) + twist) * .pi / 180
@@ -143,7 +159,7 @@ struct DeadliftStraddleStaging: BodyStaging {
                 g["toes.\(f.side)"] = f.turn
             }
             h = body.place(g, root: root)
-            bar = V(line.x, line.y, height(h))
+            bar = V(line.x, line.y + shift, height(h, shift))
         }
         let reach = bar.z
         // Standing tall the bar comes up under the crotch, never into it: the hands may be a
@@ -162,13 +178,15 @@ struct DeadliftStraddleStaging: BodyStaging {
 
     /// The hip rotation the keyframes give: the feet's own turn.
     static let clean = 30.0
+    /// Below this knee bend the hips rise until the legs are straight.
+    static let straight = 20.0
 
     /// The highest the bar can be with both arms long from the shoulders to their hands on it.
-    func height(_ h: [String: V]) -> Double {
+    func height(_ h: [String: V], _ shift: Double) -> Double {
         var z = Double.infinity
         for (s, m) in FreeWeightLifter.sides {
             guard let shoulder = h["humerus.\(s)"] else { continue }
-            let at = line + along * (-m * Self.hand)
+            let at = line + V(0, shift, 0) + along * (-m * Self.hand)
             let dx = shoulder.x - at.x, dy = shoulder.y - at.y
             z = min(z, shoulder.z - max(0.01, arm * arm - dx * dx - dy * dy).squareRoot())
         }
