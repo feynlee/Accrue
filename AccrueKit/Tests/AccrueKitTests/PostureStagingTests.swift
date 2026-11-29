@@ -135,9 +135,9 @@ struct PostureStagingTests {
     }
 
     @Test func faceDownLiesOnThePadWithTheArmsHanging() throws {
-        // Dumbbell row on an incline and barbell row on one. (The flat seal rows have their
-        // own LyingRowStaging, checked below.)
-        for id in ["1331", "0049"] {
+        // Dumbbell row on an incline. (The incline bar and lever rows have their own
+        // InclineRowStaging, and the flat seal rows their own LyingRowStaging.)
+        for id in ["1331"] {
             let (g, s) = try staged(id)
             guard case .prone(let lean) = s.support else { Issue.record("\(id) is not face down"); continue }
             let pad = try #require(s.fixed.first)

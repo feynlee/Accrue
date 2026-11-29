@@ -156,7 +156,7 @@ struct OneArmRowStaging: BodyStaging {
         // The knee under the left hip; the trunk leaned until the left hand reaches the bench.
         let knee = V(relHip.x, 0, benchTop + Self.kneePad)
         self.knee = knee
-        let want = benchTop + hand.wristLift + body.armSpan("l", bend: 16)
+        let want = benchTop + hand.wristLift + body.armSpan("l", bend: 35)
         func shoulder(_ extra: Double) -> V {
             var pose = first
             pose.angles["trunk"] = (pose.angles["trunk"] ?? 0) + extra
@@ -1143,7 +1143,11 @@ struct StandingRowStaging: BodyStaging {
             let mid = (r + l) * 0.5
             ats = ["r": mid - V(Self.vHalf, 0, 0), "l": mid + V(Self.vHalf, 0, 0)]
             if let tie = ties["r"] {
-                let eye = mid + (tie - mid).unit * 0.16
+                // The eye straight out from the grips' middle, square to the grips' line, so the
+                // V-bar's two arms keep their length.
+                var toward = tie - mid
+                toward.x = 0
+                let eye = mid + toward.unit * 0.16
                 p.append(Plan.ball(eye, 0.016, .metal))
                 p.append(Plan.rod(eye, CableKit.rim(tie, from: eye, side: V(0, 0, 1)), CableKit.cable, .cable))
                 for at in [ats["r"], ats["l"]].compactMap({ $0 }) { p.append(Plan.rod(at, eye, 0.008, .dark)) }
@@ -1268,8 +1272,9 @@ struct OneArmBentRowStaging: BodyStaging {
         let stood = Self.stand(first, body: body, ankles: ankles)
         var p: [PropPiece] = []
         if racked, let shoulder = stood.h["humerus.l"] {
-            // A rack's safety arm, running front to back under the free hand, on a post in front.
-            let r = shoulder + V(0.01, -0.04, -body.reach("l", free, bend: 10))
+            // A rack's safety arm, running front to back under the free hand (the elbow a little
+            // soft), on a post in front.
+            let r = shoulder + V(0.01, -0.04, -body.reach("l", free, bend: 30))
             rail = r
             let post = V(r.x + 0.02, r.y - 0.4, 0)
             p.append(Plan.box(V(post.x, post.y, (r.z + 0.4) / 2), (0.08, 0.08, r.z + 0.4), .metal))
@@ -1281,7 +1286,7 @@ struct OneArmBentRowStaging: BodyStaging {
         if words.contains("bench"), let shoulder = stood.h["humerus.l"] {
             // A flat bench in front of the left foot; the free hand flat on it under the shoulder,
             // the elbow a little soft so the hand stays put.
-            let top = shoulder.z - hand.wristLift - body.armSpan("l", bend: 18)
+            let top = shoulder.z - hand.wristLift - body.armSpan("l", bend: 30)
             let palm = V(shoulder.x + 0.02, shoulder.y - 0.03, top)
             benchPalm = palm
             let cy = palm.y - 0.05, length = 0.9

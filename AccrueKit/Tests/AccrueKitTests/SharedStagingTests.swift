@@ -148,9 +148,12 @@ struct SharedStagingTests {
 
     @Test func inclinePadComesUpUnderTheChestAndTheArmsHang() throws {
         let g = try guide("barbell incline row")
-        let s = try #require(Stagings.make(g, body) as? PostureStaging)
+        // The row family stages its bar rows on the incline with InclineRowStaging, which lies
+        // the body on the pad with the same PostureStaging and puts the hands on the bar.
+        let made = try #require(Stagings.make(g, body))
+        let s = try #require((made as? InclineRowStaging)?.posture ?? made as? PostureStaging)
         let pad = try #require(s.fixed.first { $0.finish == .pad })
-        let (f, _) = s.frame(g.keyframes[0].pose)
+        let (f, _) = made.frame(g.keyframes[0].pose)
         let shoulders = (try at(f, "humerus.r") + (try at(f, "humerus.l"))) * 0.5
         // The pad's top edge: its far end up the trunk.
         let along = Body3D.M(pad.rotation) * V(0, 1, 0)

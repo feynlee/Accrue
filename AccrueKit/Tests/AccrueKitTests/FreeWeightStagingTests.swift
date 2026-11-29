@@ -275,6 +275,25 @@ struct FreeWeightStagingTests {
         #expect(FreeWeightStagings.make(try guide("0861"), body) == nil)
     }
 
+    @Test func rigidRowLeversKeepTheirLength() throws {
+        // The incline bar, Smith and lever rows lie on the pad; the T-bar's lever turns on its
+        // axle. Every rigid rod long enough to be a lever or a bar keeps its length.
+        for (id, inclined) in [("0049", true), ("11762", true), ("10646", true), ("4062", true), ("0606", false),
+                               ("4899", false), ("4038", false), ("4039", false), ("10866", false), ("6515", false)] {
+            let plan = try staged(id)
+            if inclined { #expect(plan.staging is InclineRowStaging, "\(id)") }
+            let frames = loop(plan, steps: 24)
+            let first = frames[0].props
+            for f in frames {
+                #expect(f.props.count == first.count, "\(id)")
+                for (a, b) in zip(first, f.props) where a.shape == .cylinder && a.finish != .cable && a.finish != .accent
+                    && a.size[2] > 0.15 {
+                    #expect(abs(a.size[2] - b.size[2]) < 0.01, "\(id) rod length at \(f.t)")
+                }
+            }
+        }
+    }
+
     @Test func rowMistakesShow() throws {
         let g = try guide("0027")
         let plan = PropPlan(guide: g, body: body)

@@ -532,28 +532,26 @@ struct SeatedBandRowStaging: BodyStaging {
 // MARK: - Rows staged as another row
 
 /// A row that is another staged row's movement with different equipment in the hand: the body
-/// is staged as that row (by its name). The one-arm barbell row holds a barbell at its middle
-/// in place of the kettlebell, along the body's line; the lever one-arm row is the landmine
-/// row; the reverse-grip vertical row is the reverse-grip high row machine.
+/// is staged as that row (by its name). The lever one-arm row is the landmine row; the
+/// reverse-grip vertical row is the reverse-grip high row machine. (The one-arm barbell row is
+/// left to the shared hand hold, which holds the bar at its middle with the free hand on the
+/// thigh.)
 struct RowProxyStaging: BodyStaging {
     typealias V = Body3D.V
     typealias M = Body3D.M
     typealias Plan = PropPlan
 
     let inner: any BodyStaging
-    /// Swap the kettlebell for a barbell held at its middle.
-    let barbell: Bool
     let kinds: [PropKind]
     let fixed: [PropPiece]
 
     init?(_ guide: HowToGuide, _ body: Body3D) {
-        let plan: (name: String, equipment: String, barbell: Bool)
+        let plan: (name: String, equipment: String)
         switch guide.exerciseName {
-        case "barbell one arm bent over row": plan = ("kettlebell one arm row", "kettlebell", true)
-        case "lever one arm bent over row": plan = ("landmine one arm bent over row", "landmine", false)
+        case "lever one arm bent over row": plan = ("landmine one arm bent over row", "landmine")
         // A seated lever row with the handles pulled down and back, palms up: the reverse-grip
         // high row machine.
-        case "lever reverse grip vertical row": plan = ("lever reverse grip high row (plate loaded)", "machine", false)
+        case "lever reverse grip vertical row": plan = ("lever reverse grip high row (plate loaded)", "machine")
         default: return nil
         }
         var stand = guide
@@ -561,25 +559,11 @@ struct RowProxyStaging: BodyStaging {
         stand.equipment = plan.equipment
         guard let inner = Stagings.make(stand, body), !(inner is RowProxyStaging) else { return nil }
         self.inner = inner
-        barbell = plan.barbell
-        kinds = barbell ? inner.kinds.filter { $0 != .kettlebell } + [.barbell] : inner.kinds
+        kinds = inner.kinds
         fixed = inner.fixed
     }
 
-    /// The kettlebells' handles in the stand-in row's frame.
-    static func handles(_ props: [PropPiece]) -> [V] {
-        props.filter { $0.shape == .sphere && abs($0.size[0] - 0.2) < 0.01 }.map { V($0.center) + V(0, 0, 0.14) }
-    }
-
-    func frame(_ pose: JointPose) -> (body: BodyFrame, props: [PropPiece]) {
-        let made = inner.frame(pose)
-        guard barbell else { return made }
-        let at = Self.handles(made.props)
-        // The kettlebell goes; the bar is held at its middle, along the body's line.
-        var p = made.props.filter { piece in !at.contains { (V(piece.center) - $0).length < 0.32 } }
-        for h in at { p += LegWeights.barbell(h, along: V(0, 1, 0)) }
-        return (made.body, p)
-    }
+    func frame(_ pose: JointPose) -> (body: BodyFrame, props: [PropPiece]) { inner.frame(pose) }
 }
 
 // MARK: - Supine floor row
@@ -894,7 +878,7 @@ struct ChestCableRowStaging: BodyStaging {
         if oneArm, let shoulder = h["humerus.l"] {
             // A grip on a post under the left shoulder, where the arm hangs with the elbow a
             // little soft, so the hand stays on it as the shoulder blades move.
-            let at = shoulder + V(0.02, 0, -body.reach("l", l, bend: 18))
+            let at = shoulder + V(0.02, 0, -body.reach("l", l, bend: 32))
             rest = at
             p.append(Plan.rod(at - V(0, 0.07, 0), at + V(0, 0.07, 0), 0.016, .dark))
             p.append(Plan.rod(at + V(0.03, 0, 0), V(at.x + 0.03, at.y, 0), 0.02, .metal))

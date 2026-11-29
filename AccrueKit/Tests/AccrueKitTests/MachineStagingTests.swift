@@ -483,8 +483,9 @@ struct MachineStagingTests {
     }
 
     @Test func forkLeverTakesTheFreeBarsPlace() throws {
-        // A T-bar row, a chest-supported lever row, a lever deadlift and a lever hip thrust.
-        for id in ["0606", "10646", "0578", "2146"] {
+        // A lever deadlift and a lever hip thrust. (The lever rows keep the lever's length on
+        // their own stagings: BentRowStaging and InclineRowStaging.)
+        for id in ["0578", "2146"] {
             let plan = try staged(id)
             let staging = try #require(plan.staging as? MachineForkLeverStaging)
             let frames = loop(plan)
@@ -846,7 +847,7 @@ struct MachineStagingTests {
         // Squat, front squat, box squat, calf raise, deadlifts, step-up, standing press,
         // bench presses, rows.
         for id in ["0770", "1595", "0750", "0773", "0752", "1597", "11879", "0774", "0748", "0757", "0753",
-                   "1359", "11762", "3110"] {
+                   "1359", "3110"] {
             let g = try guide(id)
             let staging = try #require(MachineSmithStaging(g, body), "\(id)")
             #expect(PropPlan(guide: g, body: body).staging is MachineSmithStaging, "\(id)")
@@ -989,7 +990,7 @@ struct MachineStagingTests {
             guard let g = catalog.howTo(for: ex), g.equipment == "smith-machine", MachineSmithStaging(g, body) != nil else { continue }
             counts[g.familyID, default: 0] += 1
         }
-        #expect(counts == ["bench-press": 13, "squat": 9, "row": 6, "overhead-press": 3, "calf-raise": 4, "deadlift": 3,
+        #expect(counts == ["bench-press": 13, "squat": 9, "row": 5, "overhead-press": 3, "calf-raise": 4, "deadlift": 3,
                            "step-up": 1, "lunge-split-squat": 3, "hip-thrust-bridge": 1])
         for name in ["smith hip raise", "smith seated shoulder press", "smith one arm row", "smith behind neck press", "smith zercher squat", "smith shrug",
                      "resistance band smith squat", "smith seated single arm neutral grip shoulders press"] {

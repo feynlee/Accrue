@@ -187,7 +187,8 @@
       "refs": [
         "lehman2004",
         "moseley1992"
-      ]
+      ],
+      "phase": "Squeeze"
     }
   ],
   "safety": [
@@ -1345,7 +1346,7 @@
             "elevation": 0.1,
             "upRot": 10
           },
-          "note": "Leaning back, body straight; working arm long to the handle, chest turned away, free arm reaching back toward the floor.",
+          "note": "Leaning back, body straight; working arm long to the handle, chest turned away, free arm reaching out and back, chest open.",
           "refs": [
             "trx-powerpull",
             "fitbod-powerpull"
