@@ -138,7 +138,7 @@
       "name": "Heels lift",
       "looks": "The heels come off the floor and weight shifts to the toes.",
       "fix": "Sit back a little more, or squat with your heels on small plates.",
-      "why": "Limited ankle bend; it pushes the bar forward and the knees inward.",
+      "why": "Limited ankle bend; it tips you and any weight forward and lets the knees cave in.",
       "pose": {
         "ankleDorsi": -12,
         "kneeFlex": 5
@@ -157,7 +157,7 @@
       "name": "Lower back rounds at the bottom",
       "looks": "The pelvis tucks under and the lower back curls at the deepest point.",
       "fix": "Stop just above the depth where your back starts to round, and brace harder.",
-      "why": "Rounding under load moves stress from the muscles to the discs and ligaments.",
+      "why": "Rounding at the bottom moves stress from the muscles to the discs and ligaments, more so with a weight.",
       "pose": {
         "lumbar": 50,
         "trunk": -8,
@@ -423,6 +423,42 @@
           "text": "Press the plate away through the whole foot without locking the knees."
         }
       ],
+      "cues": [
+        {
+          "joint": "back",
+          "cue": "Keep your back and hips flat on the pad.",
+          "why": "Hips that lift off the pad at the bottom round the lower back under the load.",
+          "refs": [
+            "puregym-seatedlegpress",
+            "liftosaur-seatedlegpress"
+          ]
+        },
+        {
+          "joint": "feet",
+          "cue": "Push the plate away through the whole foot.",
+          "why": "Pushing through the toes lifts the heels and loads the knees.",
+          "refs": [
+            "puregym-seatedlegpress"
+          ]
+        },
+        {
+          "joint": "knees",
+          "cue": "Knees track over your toes, not inward.",
+          "why": "Knees caving in is the most common fault and puts sideways stress on the knee.",
+          "refs": [
+            "myer2014",
+            "schoenfeld2010"
+          ]
+        },
+        {
+          "joint": "lockout",
+          "cue": "Stop just short of locking the knees at the top.",
+          "why": "The load stays on the muscles, not on the locked joint.",
+          "refs": [
+            "liftosaur-seatedlegpress"
+          ]
+        }
+      ],
       "mistakes": [
         {
           "id": "valgus",
@@ -472,7 +508,6 @@
       "refs": [
         "ace-ballwall"
       ],
-      "seconds": 4,
       "keyframes": [
         {
           "t": 0.0,
@@ -533,7 +568,7 @@
           "forearm": 0
         }
       ],
-      "variations": [],
+      "seconds": 4,
       "setup": [
         "Put a stability ball against the wall and lean the small of your back on it.",
         "Walk the feet a little forward, hip width apart."
@@ -600,7 +635,8 @@
           ],
           "phase": "Bottom"
         }
-      ]
+      ],
+      "variations": []
     },
     {
       "id": "wall-slide",
@@ -611,7 +647,6 @@
         "ace-wallsquat",
         "wiles2017"
       ],
-      "seconds": 5,
       "keyframes": [
         {
           "t": 0.0,
@@ -696,7 +731,7 @@
           "forearm": 0
         }
       ],
-      "variations": [],
+      "seconds": 5,
       "setup": [
         "Stand with your back flat against a wall, feet about hip width and a step out from it."
       ],
@@ -745,7 +780,8 @@
           ],
           "phase": "Hold"
         }
-      ]
+      ],
+      "variations": []
     },
     {
       "id": "wall-march",
@@ -757,7 +793,6 @@
         "catalyst-wallmarch",
         "wiles2017"
       ],
-      "seconds": 4,
       "keyframes": [
         {
           "t": 0.0,
@@ -881,7 +916,7 @@
           "forearm": 0
         }
       ],
-      "variations": [],
+      "seconds": 4,
       "setup": [
         "Stand with your back against a wall, feet about hip width and two foot lengths out from it.",
         "Slide down the wall until your thighs are level with the floor."
@@ -973,7 +1008,8 @@
           ],
           "phase": "Hold"
         }
-      ]
+      ],
+      "variations": []
     },
     {
       "id": "wall-sit",
@@ -1021,7 +1057,6 @@
           ]
         }
       ],
-      "variations": [],
       "mistakes": [
         {
           "id": "high",
@@ -1085,12 +1120,12 @@
           ],
           "phase": "Hold"
         }
-      ]
+      ],
+      "variations": []
     },
     {
       "id": "press",
       "name": "Squat to press",
-      "seconds": 4.5,
       "match": "^(?!.*(landmine|swing)).*squat (to|with) (shoulder |overhead )?press|dumbbell press squat",
       "change": "The hands (and any weights) stay at the front of the shoulders on the way down; the press overhead starts as you stand up, in one motion, and the hands come back to the shoulders before the next squat.",
       "refs": [
@@ -1226,6 +1261,12 @@
           "path": 0
         }
       ],
+      "seconds": 4.5,
+      "setup": [
+        "Feet about shoulder width, toes turned out a little.",
+        "Hands at the front of your shoulders, elbows under them; with weights, a bar across the front of the shoulders or a dumbbell in each hand.",
+        "Breathe in and brace before each rep."
+      ],
       "steps": [
         {
           "phase": "Top",
@@ -1248,12 +1289,145 @@
           "text": "Finish with the legs straight and the arms locked overhead, then lower the hands to the shoulders."
         }
       ],
+      "cues": [
+        {
+          "joint": "knees",
+          "cue": "Knees track over your toes, not inward.",
+          "why": "Knees caving in is the most common fault and puts sideways stress on the knee.",
+          "refs": [
+            "myer2014",
+            "schoenfeld2010"
+          ]
+        },
+        {
+          "joint": "feet",
+          "cue": "Whole foot down: heel, big toe, little toe.",
+          "why": "Stiff ankles make the heels rise and the knees cave; raise your heels on plates if needed.",
+          "refs": [
+            "macrum2012"
+          ]
+        },
+        {
+          "joint": "spine",
+          "cue": "Brace and keep your back flat to the bottom.",
+          "why": "A braced, neutral spine handles the load; rounding at the bottom raises stress on the lower back.",
+          "refs": [
+            "hartmann2013",
+            "hackett2013"
+          ]
+        },
+        {
+          "joint": "depth",
+          "cue": "Thighs to parallel or below, if your back stays flat.",
+          "why": "Full squats grew the glutes and adductors more than half squats, and do not raise knee risk with good form.",
+          "refs": [
+            "kubo2019",
+            "hartmann2013"
+          ]
+        },
+        {
+          "joint": "press",
+          "cue": "Start the press as your legs straighten, in one motion.",
+          "why": "The drive of the legs helps move the weight up, so the shoulders do less.",
+          "refs": [
+            "ace-squatpress"
+          ]
+        },
+        {
+          "joint": "overhead",
+          "cue": "Finish with straight arms, biceps by your ears, ribs down.",
+          "why": "Arching the lower back to get the arms up loads the spine.",
+          "refs": [
+            "ace-squatpress"
+          ]
+        }
+      ],
+      "mistakes": [
+        {
+          "id": "valgus",
+          "name": "Knees cave in",
+          "looks": "The knees move inside the line of the feet, often on the way up.",
+          "fix": "Push your knees out over your little toes; lighten the load.",
+          "why": "Weak or late hip abductors let the thigh roll in, which stresses the knee.",
+          "pose": {
+            "hipAbd": -15,
+            "hipRot": -22
+          },
+          "detect": {
+            "metric": "kneeValgus",
+            "bad": "> 10"
+          },
+          "refs": [
+            "myer2014"
+          ],
+          "phase": "Stand"
+        },
+        {
+          "id": "heels",
+          "name": "Heels lift",
+          "looks": "The heels come off the floor and weight shifts to the toes.",
+          "fix": "Sit back a little more, or squat with your heels on small plates.",
+          "why": "Limited ankle bend; it tips you and any weight forward and lets the knees cave in.",
+          "pose": {
+            "ankleDorsi": -12,
+            "kneeFlex": 5
+          },
+          "detect": {
+            "metric": "heelLift",
+            "bad": "> 1"
+          },
+          "refs": [
+            "macrum2012"
+          ],
+          "phase": "Bottom"
+        },
+        {
+          "id": "round",
+          "name": "Lower back rounds at the bottom",
+          "looks": "The pelvis tucks under and the lower back curls at the deepest point.",
+          "fix": "Stop just above the depth where your back starts to round, and brace harder.",
+          "why": "Rounding at the bottom moves stress from the muscles to the discs and ligaments, more so with a weight.",
+          "pose": {
+            "lumbar": 50,
+            "trunk": -8,
+            "neck": -10
+          },
+          "detect": {
+            "metric": "lumbar",
+            "bad": "> 15"
+          },
+          "refs": [
+            "hartmann2013",
+            "myer2014"
+          ],
+          "phase": "Bottom"
+        },
+        {
+          "id": "goodmorning",
+          "name": "Hips shoot up first",
+          "looks": "On the way up the hips rise but the chest stays down, turning the squat into a bend-over.",
+          "fix": "Lead with your chest; hips and shoulders rise together.",
+          "why": "It moves the work off the quads onto the lower back.",
+          "pose": {
+            "trunk": 25,
+            "kneeFlex": -20
+          },
+          "detect": {
+            "metric": "trunkShin",
+            "bad": "> 15"
+          },
+          "refs": [
+            "myer2014",
+            "schoenfeld2010"
+          ],
+          "phase": "Stand"
+        }
+      ],
       "variations": []
     },
     {
       "id": "curl",
       "name": "Squat to curl",
-      "seconds": 4.5,
       "match": "^(?!.*goblet).*(biceps? curl squat|squat (to|with|and) (biceps? )?curl)",
       "change": "Arms hang straight with a dumbbell in each hand while you squat; you curl the weights up to the shoulders as you stand, then lower them before the next squat.",
       "refs": [
@@ -1383,6 +1557,12 @@
           "forearm": -90
         }
       ],
+      "seconds": 4.5,
+      "setup": [
+        "Feet about shoulder width, toes turned out a little.",
+        "A dumbbell in each hand, arms hanging at your sides, palms forward.",
+        "Breathe in and brace before each rep."
+      ],
       "steps": [
         {
           "phase": "Top",
@@ -1405,12 +1585,137 @@
           "text": "Finish with the weights at the shoulders, then lower them under control."
         }
       ],
+      "cues": [
+        {
+          "joint": "knees",
+          "cue": "Knees track over your toes, not inward.",
+          "why": "Knees caving in is the most common fault and puts sideways stress on the knee.",
+          "refs": [
+            "myer2014",
+            "schoenfeld2010"
+          ]
+        },
+        {
+          "joint": "feet",
+          "cue": "Whole foot down: heel, big toe, little toe.",
+          "why": "Stiff ankles make the heels rise and the knees cave; raise your heels on plates if needed.",
+          "refs": [
+            "macrum2012"
+          ]
+        },
+        {
+          "joint": "spine",
+          "cue": "Brace and keep your back flat to the bottom.",
+          "why": "A braced, neutral spine handles the load; rounding at the bottom raises stress on the lower back.",
+          "refs": [
+            "hartmann2013",
+            "hackett2013"
+          ]
+        },
+        {
+          "joint": "depth",
+          "cue": "Thighs to parallel or below, if your back stays flat.",
+          "why": "Full squats grew the glutes and adductors more than half squats, and do not raise knee risk with good form.",
+          "refs": [
+            "kubo2019",
+            "hartmann2013"
+          ]
+        },
+        {
+          "joint": "elbows",
+          "cue": "Keep the elbows at your sides as you curl.",
+          "why": "With the upper arms still the biceps do the curl; swinging the elbows forward moves it to the shoulders.",
+          "refs": [
+            "jefit-squatcurl"
+          ]
+        }
+      ],
+      "mistakes": [
+        {
+          "id": "valgus",
+          "name": "Knees cave in",
+          "looks": "The knees move inside the line of the feet, often on the way up.",
+          "fix": "Push your knees out over your little toes; lighten the load.",
+          "why": "Weak or late hip abductors let the thigh roll in, which stresses the knee.",
+          "pose": {
+            "hipAbd": -15,
+            "hipRot": -22
+          },
+          "detect": {
+            "metric": "kneeValgus",
+            "bad": "> 10"
+          },
+          "refs": [
+            "myer2014"
+          ],
+          "phase": "Stand"
+        },
+        {
+          "id": "heels",
+          "name": "Heels lift",
+          "looks": "The heels come off the floor and weight shifts to the toes.",
+          "fix": "Sit back a little more, or squat with your heels on small plates.",
+          "why": "Limited ankle bend; it tips you and any weight forward and lets the knees cave in.",
+          "pose": {
+            "ankleDorsi": -12,
+            "kneeFlex": 5
+          },
+          "detect": {
+            "metric": "heelLift",
+            "bad": "> 1"
+          },
+          "refs": [
+            "macrum2012"
+          ],
+          "phase": "Bottom"
+        },
+        {
+          "id": "round",
+          "name": "Lower back rounds at the bottom",
+          "looks": "The pelvis tucks under and the lower back curls at the deepest point.",
+          "fix": "Stop just above the depth where your back starts to round, and brace harder.",
+          "why": "Rounding at the bottom moves stress from the muscles to the discs and ligaments, more so with a weight.",
+          "pose": {
+            "lumbar": 50,
+            "trunk": -8,
+            "neck": -10
+          },
+          "detect": {
+            "metric": "lumbar",
+            "bad": "> 15"
+          },
+          "refs": [
+            "hartmann2013",
+            "myer2014"
+          ],
+          "phase": "Bottom"
+        },
+        {
+          "id": "goodmorning",
+          "name": "Hips shoot up first",
+          "looks": "On the way up the hips rise but the chest stays down, turning the squat into a bend-over.",
+          "fix": "Lead with your chest; hips and shoulders rise together.",
+          "why": "It moves the work off the quads onto the lower back.",
+          "pose": {
+            "trunk": 25,
+            "kneeFlex": -20
+          },
+          "detect": {
+            "metric": "trunkShin",
+            "bad": "> 15"
+          },
+          "refs": [
+            "myer2014",
+            "schoenfeld2010"
+          ],
+          "phase": "Stand"
+        }
+      ],
       "variations": []
     },
     {
       "id": "reach-twist",
       "name": "Squat to overhead reach with twist",
-      "seconds": 8.0,
       "match": "squat to overhead reach with twist",
       "change": "As the squat to overhead reach, and at the top the trunk turns to one side above still hips; the next rep turns to the other side.",
       "refs": [
@@ -1648,6 +1953,11 @@
           "forearm": 0
         }
       ],
+      "seconds": 8.0,
+      "setup": [
+        "Feet about shoulder width, toes turned out a little.",
+        "Arms hanging in front of you."
+      ],
       "steps": [
         {
           "phase": "Top",
@@ -1670,12 +1980,137 @@
           "text": "Reach overhead and turn the chest to one side; the knees and feet stay facing forward. Turn to the other side on the next rep."
         }
       ],
+      "cues": [
+        {
+          "joint": "knees",
+          "cue": "Knees track over your toes, not inward.",
+          "why": "Knees caving in is the most common fault and puts sideways stress on the knee.",
+          "refs": [
+            "myer2014",
+            "schoenfeld2010"
+          ]
+        },
+        {
+          "joint": "feet",
+          "cue": "Whole foot down: heel, big toe, little toe.",
+          "why": "Stiff ankles make the heels rise and the knees cave; raise your heels on plates if needed.",
+          "refs": [
+            "macrum2012"
+          ]
+        },
+        {
+          "joint": "spine",
+          "cue": "Brace and keep your back flat to the bottom.",
+          "why": "A braced, neutral spine handles the load; rounding at the bottom raises stress on the lower back.",
+          "refs": [
+            "hartmann2013",
+            "hackett2013"
+          ]
+        },
+        {
+          "joint": "depth",
+          "cue": "Thighs to parallel or below, if your back stays flat.",
+          "why": "Full squats grew the glutes and adductors more than half squats, and do not raise knee risk with good form.",
+          "refs": [
+            "kubo2019",
+            "hartmann2013"
+          ]
+        },
+        {
+          "joint": "twist",
+          "cue": "Turn the chest, not the hips; the knees stay over the toes.",
+          "why": "Hips square over the feet keep the twist out of the knees.",
+          "refs": [
+            "ace-squatraise"
+          ]
+        }
+      ],
+      "mistakes": [
+        {
+          "id": "valgus",
+          "name": "Knees cave in",
+          "looks": "The knees move inside the line of the feet, often on the way up.",
+          "fix": "Push your knees out over your little toes; lighten the load.",
+          "why": "Weak or late hip abductors let the thigh roll in, which stresses the knee.",
+          "pose": {
+            "hipAbd": -15,
+            "hipRot": -22
+          },
+          "detect": {
+            "metric": "kneeValgus",
+            "bad": "> 10"
+          },
+          "refs": [
+            "myer2014"
+          ],
+          "phase": "Stand"
+        },
+        {
+          "id": "heels",
+          "name": "Heels lift",
+          "looks": "The heels come off the floor and weight shifts to the toes.",
+          "fix": "Sit back a little more, or squat with your heels on small plates.",
+          "why": "Limited ankle bend; it tips you and any weight forward and lets the knees cave in.",
+          "pose": {
+            "ankleDorsi": -12,
+            "kneeFlex": 5
+          },
+          "detect": {
+            "metric": "heelLift",
+            "bad": "> 1"
+          },
+          "refs": [
+            "macrum2012"
+          ],
+          "phase": "Bottom"
+        },
+        {
+          "id": "round",
+          "name": "Lower back rounds at the bottom",
+          "looks": "The pelvis tucks under and the lower back curls at the deepest point.",
+          "fix": "Stop just above the depth where your back starts to round, and brace harder.",
+          "why": "Rounding at the bottom moves stress from the muscles to the discs and ligaments, more so with a weight.",
+          "pose": {
+            "lumbar": 50,
+            "trunk": -8,
+            "neck": -10
+          },
+          "detect": {
+            "metric": "lumbar",
+            "bad": "> 15"
+          },
+          "refs": [
+            "hartmann2013",
+            "myer2014"
+          ],
+          "phase": "Bottom"
+        },
+        {
+          "id": "goodmorning",
+          "name": "Hips shoot up first",
+          "looks": "On the way up the hips rise but the chest stays down, turning the squat into a bend-over.",
+          "fix": "Lead with your chest; hips and shoulders rise together.",
+          "why": "It moves the work off the quads onto the lower back.",
+          "pose": {
+            "trunk": 25,
+            "kneeFlex": -20
+          },
+          "detect": {
+            "metric": "trunkShin",
+            "bad": "> 15"
+          },
+          "refs": [
+            "myer2014",
+            "schoenfeld2010"
+          ],
+          "phase": "Stand"
+        }
+      ],
       "variations": []
     },
     {
       "id": "reach",
       "name": "Squat to overhead reach",
-      "seconds": 4.0,
       "match": "squat to overhead reach(?! with twist)",
       "change": "Arms hang in front while you squat; on the way up you sweep the straight arms forward and overhead, then bring them down before the next squat.",
       "refs": [
@@ -1805,6 +2240,11 @@
           "forearm": 0
         }
       ],
+      "seconds": 4.0,
+      "setup": [
+        "Feet about shoulder width, toes turned out a little.",
+        "Arms hanging in front of you."
+      ],
       "steps": [
         {
           "phase": "Top",
@@ -1827,13 +2267,137 @@
           "text": "Reach overhead with the legs straight, then lower the arms."
         }
       ],
+      "cues": [
+        {
+          "joint": "knees",
+          "cue": "Knees track over your toes, not inward.",
+          "why": "Knees caving in is the most common fault and puts sideways stress on the knee.",
+          "refs": [
+            "myer2014",
+            "schoenfeld2010"
+          ]
+        },
+        {
+          "joint": "feet",
+          "cue": "Whole foot down: heel, big toe, little toe.",
+          "why": "Stiff ankles make the heels rise and the knees cave; raise your heels on plates if needed.",
+          "refs": [
+            "macrum2012"
+          ]
+        },
+        {
+          "joint": "spine",
+          "cue": "Brace and keep your back flat to the bottom.",
+          "why": "A braced, neutral spine handles the load; rounding at the bottom raises stress on the lower back.",
+          "refs": [
+            "hartmann2013",
+            "hackett2013"
+          ]
+        },
+        {
+          "joint": "depth",
+          "cue": "Thighs to parallel or below, if your back stays flat.",
+          "why": "Full squats grew the glutes and adductors more than half squats, and do not raise knee risk with good form.",
+          "refs": [
+            "kubo2019",
+            "hartmann2013"
+          ]
+        },
+        {
+          "joint": "arms",
+          "cue": "Sweep the straight arms up until the biceps are by your ears as you stand.",
+          "why": "A full reach overhead works the shoulders through their range without arching the back.",
+          "refs": [
+            "ace-squatraise"
+          ]
+        }
+      ],
+      "mistakes": [
+        {
+          "id": "valgus",
+          "name": "Knees cave in",
+          "looks": "The knees move inside the line of the feet, often on the way up.",
+          "fix": "Push your knees out over your little toes; lighten the load.",
+          "why": "Weak or late hip abductors let the thigh roll in, which stresses the knee.",
+          "pose": {
+            "hipAbd": -15,
+            "hipRot": -22
+          },
+          "detect": {
+            "metric": "kneeValgus",
+            "bad": "> 10"
+          },
+          "refs": [
+            "myer2014"
+          ],
+          "phase": "Stand"
+        },
+        {
+          "id": "heels",
+          "name": "Heels lift",
+          "looks": "The heels come off the floor and weight shifts to the toes.",
+          "fix": "Sit back a little more, or squat with your heels on small plates.",
+          "why": "Limited ankle bend; it tips you and any weight forward and lets the knees cave in.",
+          "pose": {
+            "ankleDorsi": -12,
+            "kneeFlex": 5
+          },
+          "detect": {
+            "metric": "heelLift",
+            "bad": "> 1"
+          },
+          "refs": [
+            "macrum2012"
+          ],
+          "phase": "Bottom"
+        },
+        {
+          "id": "round",
+          "name": "Lower back rounds at the bottom",
+          "looks": "The pelvis tucks under and the lower back curls at the deepest point.",
+          "fix": "Stop just above the depth where your back starts to round, and brace harder.",
+          "why": "Rounding at the bottom moves stress from the muscles to the discs and ligaments, more so with a weight.",
+          "pose": {
+            "lumbar": 50,
+            "trunk": -8,
+            "neck": -10
+          },
+          "detect": {
+            "metric": "lumbar",
+            "bad": "> 15"
+          },
+          "refs": [
+            "hartmann2013",
+            "myer2014"
+          ],
+          "phase": "Bottom"
+        },
+        {
+          "id": "goodmorning",
+          "name": "Hips shoot up first",
+          "looks": "On the way up the hips rise but the chest stays down, turning the squat into a bend-over.",
+          "fix": "Lead with your chest; hips and shoulders rise together.",
+          "why": "It moves the work off the quads onto the lower back.",
+          "pose": {
+            "trunk": 25,
+            "kneeFlex": -20
+          },
+          "detect": {
+            "metric": "trunkShin",
+            "bad": "> 15"
+          },
+          "refs": [
+            "myer2014",
+            "schoenfeld2010"
+          ],
+          "phase": "Stand"
+        }
+      ],
       "variations": []
     },
     {
       "id": "hold",
       "name": "Deep squat hold",
-      "tracking": "hold",
-      "loop": "hold",
       "match": "potty squat|holding squat",
       "change": "A deep squat held still: feet a little wider with the toes turned further out, hips as low as they go, whole foot down, arms out in front at chest level to balance (or holding a support).",
       "refs": [
@@ -1882,7 +2446,6 @@
           ]
         }
       ],
-      "variations": [],
       "mistakes": [
         {
           "id": "heels",
@@ -1943,7 +2506,10 @@
           ],
           "phase": "Hold"
         }
-      ]
+      ],
+      "variations": [],
+      "tracking": "hold",
+      "loop": "hold"
     },
     {
       "id": "supported",
@@ -2055,6 +2621,129 @@
           "shoulderRot": 0,
           "elbowFlex": 5,
           "forearm": 0
+        }
+      ],
+      "setup": [
+        "Stand about an arm's length from a sturdy support (door frame, rack upright or pole).",
+        "Hold it at about chest height with one or both hands; feet about shoulder width.",
+        "With a dumbbell, hold it close to the body in the free hand."
+      ],
+      "cues": [
+        {
+          "joint": "knees",
+          "cue": "Knees track over your toes, not inward.",
+          "why": "Knees caving in is the most common fault and puts sideways stress on the knee.",
+          "refs": [
+            "myer2014",
+            "schoenfeld2010"
+          ]
+        },
+        {
+          "joint": "feet",
+          "cue": "Whole foot down: heel, big toe, little toe.",
+          "why": "Stiff ankles make the heels rise and the knees cave; raise your heels on plates if needed.",
+          "refs": [
+            "macrum2012"
+          ]
+        },
+        {
+          "joint": "depth",
+          "cue": "Thighs to parallel or below, if your back stays flat.",
+          "why": "Full squats grew the glutes and adductors more than half squats, and do not raise knee risk with good form.",
+          "refs": [
+            "kubo2019",
+            "hartmann2013"
+          ]
+        },
+        {
+          "joint": "support",
+          "cue": "Use the support for balance, not to pull yourself up.",
+          "why": "The legs do the work; the support only lets the hips sit further back.",
+          "refs": [
+            "liftosaur-assisted",
+            "hinge-deepsquat"
+          ]
+        }
+      ],
+      "mistakes": [
+        {
+          "id": "valgus",
+          "name": "Knees cave in",
+          "looks": "The knees move inside the line of the feet, often on the way up.",
+          "fix": "Push your knees out over your little toes; lighten the load.",
+          "why": "Weak or late hip abductors let the thigh roll in, which stresses the knee.",
+          "pose": {
+            "hipAbd": -15,
+            "hipRot": -22
+          },
+          "detect": {
+            "metric": "kneeValgus",
+            "bad": "> 10"
+          },
+          "refs": [
+            "myer2014"
+          ],
+          "phase": "Stand"
+        },
+        {
+          "id": "heels",
+          "name": "Heels lift",
+          "looks": "The heels come off the floor and weight shifts to the toes.",
+          "fix": "Sit back a little more, or squat with your heels on small plates.",
+          "why": "Limited ankle bend; it tips you and any weight forward and lets the knees cave in.",
+          "pose": {
+            "ankleDorsi": -12,
+            "kneeFlex": 5
+          },
+          "detect": {
+            "metric": "heelLift",
+            "bad": "> 1"
+          },
+          "refs": [
+            "macrum2012"
+          ],
+          "phase": "Bottom"
+        },
+        {
+          "id": "round",
+          "name": "Lower back rounds at the bottom",
+          "looks": "The pelvis tucks under and the lower back curls at the deepest point.",
+          "fix": "Stop just above the depth where your back starts to round, and brace harder.",
+          "why": "Rounding at the bottom moves stress from the muscles to the discs and ligaments, more so with a weight.",
+          "pose": {
+            "lumbar": 50,
+            "trunk": -8,
+            "neck": -10
+          },
+          "detect": {
+            "metric": "lumbar",
+            "bad": "> 15"
+          },
+          "refs": [
+            "hartmann2013",
+            "myer2014"
+          ],
+          "phase": "Bottom"
+        },
+        {
+          "id": "goodmorning",
+          "name": "Hips shoot up first",
+          "looks": "On the way up the hips rise but the chest stays down, turning the squat into a bend-over.",
+          "fix": "Lead with your chest; hips and shoulders rise together.",
+          "why": "It moves the work off the quads onto the lower back.",
+          "pose": {
+            "trunk": 25,
+            "kneeFlex": -20
+          },
+          "detect": {
+            "metric": "trunkShin",
+            "bad": "> 15"
+          },
+          "refs": [
+            "myer2014",
+            "schoenfeld2010"
+          ],
+          "phase": "Stand"
         }
       ],
       "variations": []
@@ -2169,6 +2858,106 @@
           "forearm": 0
         }
       ],
+      "setup": [
+        "Feet about shoulder width, toes turned out a little.",
+        "Arms in front or hands on the hips for balance."
+      ],
+      "cues": [
+        {
+          "joint": "knees",
+          "cue": "Knees track over your toes, not inward.",
+          "why": "Knees caving in is the most common fault and puts sideways stress on the knee.",
+          "refs": [
+            "myer2014",
+            "schoenfeld2010"
+          ]
+        },
+        {
+          "joint": "feet",
+          "cue": "Whole foot down: heel, big toe, little toe.",
+          "why": "Stiff ankles make the heels rise and the knees cave; raise your heels on plates if needed.",
+          "refs": [
+            "macrum2012"
+          ]
+        },
+        {
+          "joint": "spine",
+          "cue": "Brace and keep your back flat to the bottom.",
+          "why": "A braced, neutral spine handles the load; rounding at the bottom raises stress on the lower back.",
+          "refs": [
+            "hartmann2013",
+            "hackett2013"
+          ]
+        },
+        {
+          "joint": "depth",
+          "cue": "Stop with the knees at about 90 degrees, thighs above level.",
+          "why": "A half squat is a shorter range; full squats grow the glutes and adductors more.",
+          "refs": [
+            "kubo2019"
+          ]
+        }
+      ],
+      "mistakes": [
+        {
+          "id": "valgus",
+          "name": "Knees cave in",
+          "looks": "The knees move inside the line of the feet, often on the way up.",
+          "fix": "Push your knees out over your little toes; lighten the load.",
+          "why": "Weak or late hip abductors let the thigh roll in, which stresses the knee.",
+          "pose": {
+            "hipAbd": -15,
+            "hipRot": -22
+          },
+          "detect": {
+            "metric": "kneeValgus",
+            "bad": "> 10"
+          },
+          "refs": [
+            "myer2014"
+          ],
+          "phase": "Stand"
+        },
+        {
+          "id": "heels",
+          "name": "Heels lift",
+          "looks": "The heels come off the floor and weight shifts to the toes.",
+          "fix": "Sit back a little more, or squat with your heels on small plates.",
+          "why": "Limited ankle bend; it tips you and any weight forward and lets the knees cave in.",
+          "pose": {
+            "ankleDorsi": -12,
+            "kneeFlex": 5
+          },
+          "detect": {
+            "metric": "heelLift",
+            "bad": "> 1"
+          },
+          "refs": [
+            "macrum2012"
+          ],
+          "phase": "Bottom"
+        },
+        {
+          "id": "goodmorning",
+          "name": "Hips shoot up first",
+          "looks": "On the way up the hips rise but the chest stays down, turning the squat into a bend-over.",
+          "fix": "Lead with your chest; hips and shoulders rise together.",
+          "why": "It moves the work off the quads onto the lower back.",
+          "pose": {
+            "trunk": 25,
+            "kneeFlex": -20
+          },
+          "detect": {
+            "metric": "trunkShin",
+            "bad": "> 15"
+          },
+          "refs": [
+            "myer2014",
+            "schoenfeld2010"
+          ],
+          "phase": "Stand"
+        }
+      ],
       "variations": []
     },
     {
@@ -2281,6 +3070,10 @@
           "forearm": 0
         }
       ],
+      "setup": [
+        "Feet about hip width; rise onto the balls of the feet.",
+        "Arms in front for balance."
+      ],
       "steps": [
         {
           "phase": "Top",
@@ -2299,7 +3092,42 @@
           "text": "Stand back up without dropping the heels."
         }
       ],
-      "variations": [],
+      "cues": [
+        {
+          "joint": "knees",
+          "cue": "Knees track over your toes, not inward.",
+          "why": "Knees caving in is the most common fault and puts sideways stress on the knee.",
+          "refs": [
+            "myer2014",
+            "schoenfeld2010"
+          ]
+        },
+        {
+          "joint": "spine",
+          "cue": "Brace and keep your back flat to the bottom.",
+          "why": "A braced, neutral spine handles the load; rounding at the bottom raises stress on the lower back.",
+          "refs": [
+            "hartmann2013",
+            "hackett2013"
+          ]
+        },
+        {
+          "joint": "heels",
+          "cue": "Stay high on the balls of the feet for the whole set.",
+          "why": "The raised heels are the point: they work the calves and the balance.",
+          "refs": [
+            "rehabhero-tiptoe"
+          ]
+        },
+        {
+          "joint": "knees forward",
+          "cue": "Let the knees travel past the toes.",
+          "why": "With the heels up the knees must go forward to keep you balanced.",
+          "refs": [
+            "rehabhero-tiptoe"
+          ]
+        }
+      ],
       "mistakes": [
         {
           "id": "valgus",
@@ -2341,7 +3169,8 @@
           ],
           "phase": "Bottom"
         }
-      ]
+      ],
+      "variations": []
     },
     {
       "id": "row-single",
@@ -2351,7 +3180,6 @@
       "refs": [
         "ace-squatrow"
       ],
-      "seconds": 4.5,
       "keyframes": [
         {
           "t": 0.0,
@@ -2532,7 +3360,12 @@
           "shoulderRotL": 0
         }
       ],
-      "variations": [],
+      "seconds": 4.5,
+      "setup": [
+        "Anchor a band or cable handle at about waist height in front of you.",
+        "Hold it in one hand, arm straight; the other arm hangs at the side.",
+        "Step back until it is tight; feet about shoulder width."
+      ],
       "steps": [
         {
           "phase": "Top",
@@ -2558,7 +3391,125 @@
           "phase": "Row",
           "text": "Standing, pull the handle to the stomach, elbows close to the sides; let the arms go straight again."
         }
-      ]
+      ],
+      "cues": [
+        {
+          "joint": "knees",
+          "cue": "Knees track over your toes, not inward.",
+          "why": "Knees caving in is the most common fault and puts sideways stress on the knee.",
+          "refs": [
+            "myer2014",
+            "schoenfeld2010"
+          ]
+        },
+        {
+          "joint": "feet",
+          "cue": "Whole foot down: heel, big toe, little toe.",
+          "why": "Stiff ankles make the heels rise and the knees cave; raise your heels on plates if needed.",
+          "refs": [
+            "macrum2012"
+          ]
+        },
+        {
+          "joint": "spine",
+          "cue": "Brace and keep your back flat to the bottom.",
+          "why": "A braced, neutral spine handles the load; rounding at the bottom raises stress on the lower back.",
+          "refs": [
+            "hartmann2013",
+            "hackett2013"
+          ]
+        },
+        {
+          "joint": "row",
+          "cue": "Row the elbow back past the ribs; keep the shoulders square.",
+          "why": "Turning the trunk to pull takes the work off the back muscles.",
+          "refs": [
+            "ace-squatrow"
+          ]
+        }
+      ],
+      "mistakes": [
+        {
+          "id": "valgus",
+          "name": "Knees cave in",
+          "looks": "The knees move inside the line of the feet, often on the way up.",
+          "fix": "Push your knees out over your little toes; lighten the load.",
+          "why": "Weak or late hip abductors let the thigh roll in, which stresses the knee.",
+          "pose": {
+            "hipAbd": -15,
+            "hipRot": -22
+          },
+          "detect": {
+            "metric": "kneeValgus",
+            "bad": "> 10"
+          },
+          "refs": [
+            "myer2014"
+          ],
+          "phase": "Stand"
+        },
+        {
+          "id": "heels",
+          "name": "Heels lift",
+          "looks": "The heels come off the floor and weight shifts to the toes.",
+          "fix": "Sit back a little more, or squat with your heels on small plates.",
+          "why": "Limited ankle bend; it tips you and any weight forward and lets the knees cave in.",
+          "pose": {
+            "ankleDorsi": -12,
+            "kneeFlex": 5
+          },
+          "detect": {
+            "metric": "heelLift",
+            "bad": "> 1"
+          },
+          "refs": [
+            "macrum2012"
+          ],
+          "phase": "Bottom"
+        },
+        {
+          "id": "round",
+          "name": "Lower back rounds at the bottom",
+          "looks": "The pelvis tucks under and the lower back curls at the deepest point.",
+          "fix": "Stop just above the depth where your back starts to round, and brace harder.",
+          "why": "Rounding at the bottom moves stress from the muscles to the discs and ligaments, more so with a weight.",
+          "pose": {
+            "lumbar": 50,
+            "trunk": -8,
+            "neck": -10
+          },
+          "detect": {
+            "metric": "lumbar",
+            "bad": "> 15"
+          },
+          "refs": [
+            "hartmann2013",
+            "myer2014"
+          ],
+          "phase": "Bottom"
+        },
+        {
+          "id": "goodmorning",
+          "name": "Hips shoot up first",
+          "looks": "On the way up the hips rise but the chest stays down, turning the squat into a bend-over.",
+          "fix": "Lead with your chest; hips and shoulders rise together.",
+          "why": "It moves the work off the quads onto the lower back.",
+          "pose": {
+            "trunk": 25,
+            "kneeFlex": -20
+          },
+          "detect": {
+            "metric": "trunkShin",
+            "bad": "> 15"
+          },
+          "refs": [
+            "myer2014",
+            "schoenfeld2010"
+          ],
+          "phase": "Stand"
+        }
+      ],
+      "variations": []
     },
     {
       "id": "row",
@@ -2568,7 +3519,6 @@
       "refs": [
         "ace-squatrow"
       ],
-      "seconds": 4.5,
       "keyframes": [
         {
           "t": 0.0,
@@ -2714,7 +3664,12 @@
           "forearm": 0
         }
       ],
-      "variations": [],
+      "seconds": 4.5,
+      "setup": [
+        "Anchor a band, cable rope or towel at about waist height in front of you.",
+        "Hold it in both hands, arms straight; step back until it is tight.",
+        "Feet about shoulder width, toes turned out a little."
+      ],
       "steps": [
         {
           "phase": "Top",
@@ -2740,7 +3695,125 @@
           "phase": "Row",
           "text": "Standing, pull the handle to the stomach, elbows close to the sides; let the arms go straight again."
         }
-      ]
+      ],
+      "cues": [
+        {
+          "joint": "knees",
+          "cue": "Knees track over your toes, not inward.",
+          "why": "Knees caving in is the most common fault and puts sideways stress on the knee.",
+          "refs": [
+            "myer2014",
+            "schoenfeld2010"
+          ]
+        },
+        {
+          "joint": "feet",
+          "cue": "Whole foot down: heel, big toe, little toe.",
+          "why": "Stiff ankles make the heels rise and the knees cave; raise your heels on plates if needed.",
+          "refs": [
+            "macrum2012"
+          ]
+        },
+        {
+          "joint": "spine",
+          "cue": "Brace and keep your back flat to the bottom.",
+          "why": "A braced, neutral spine handles the load; rounding at the bottom raises stress on the lower back.",
+          "refs": [
+            "hartmann2013",
+            "hackett2013"
+          ]
+        },
+        {
+          "joint": "row",
+          "cue": "Pull the elbows back past the ribs as you stand; squeeze the shoulder blades.",
+          "why": "The legs and the back work together in one motion.",
+          "refs": [
+            "ace-squatrow"
+          ]
+        }
+      ],
+      "mistakes": [
+        {
+          "id": "valgus",
+          "name": "Knees cave in",
+          "looks": "The knees move inside the line of the feet, often on the way up.",
+          "fix": "Push your knees out over your little toes; lighten the load.",
+          "why": "Weak or late hip abductors let the thigh roll in, which stresses the knee.",
+          "pose": {
+            "hipAbd": -15,
+            "hipRot": -22
+          },
+          "detect": {
+            "metric": "kneeValgus",
+            "bad": "> 10"
+          },
+          "refs": [
+            "myer2014"
+          ],
+          "phase": "Stand"
+        },
+        {
+          "id": "heels",
+          "name": "Heels lift",
+          "looks": "The heels come off the floor and weight shifts to the toes.",
+          "fix": "Sit back a little more, or squat with your heels on small plates.",
+          "why": "Limited ankle bend; it tips you and any weight forward and lets the knees cave in.",
+          "pose": {
+            "ankleDorsi": -12,
+            "kneeFlex": 5
+          },
+          "detect": {
+            "metric": "heelLift",
+            "bad": "> 1"
+          },
+          "refs": [
+            "macrum2012"
+          ],
+          "phase": "Bottom"
+        },
+        {
+          "id": "round",
+          "name": "Lower back rounds at the bottom",
+          "looks": "The pelvis tucks under and the lower back curls at the deepest point.",
+          "fix": "Stop just above the depth where your back starts to round, and brace harder.",
+          "why": "Rounding at the bottom moves stress from the muscles to the discs and ligaments, more so with a weight.",
+          "pose": {
+            "lumbar": 50,
+            "trunk": -8,
+            "neck": -10
+          },
+          "detect": {
+            "metric": "lumbar",
+            "bad": "> 15"
+          },
+          "refs": [
+            "hartmann2013",
+            "myer2014"
+          ],
+          "phase": "Bottom"
+        },
+        {
+          "id": "goodmorning",
+          "name": "Hips shoot up first",
+          "looks": "On the way up the hips rise but the chest stays down, turning the squat into a bend-over.",
+          "fix": "Lead with your chest; hips and shoulders rise together.",
+          "why": "It moves the work off the quads onto the lower back.",
+          "pose": {
+            "trunk": 25,
+            "kneeFlex": -20
+          },
+          "detect": {
+            "metric": "trunkShin",
+            "bad": "> 15"
+          },
+          "refs": [
+            "myer2014",
+            "schoenfeld2010"
+          ],
+          "phase": "Stand"
+        }
+      ],
+      "variations": []
     },
     {
       "id": "upright-row",
@@ -2751,7 +3824,6 @@
         "ace-squatrow",
         "ace-uprightrow"
       ],
-      "seconds": 4.5,
       "keyframes": [
         {
           "t": 0.0,
@@ -2903,7 +3975,12 @@
           "path": 0
         }
       ],
-      "variations": [],
+      "seconds": 4.5,
+      "setup": [
+        "Feet about shoulder width, toes turned out a little.",
+        "Hold the bar in front of your thighs on long arms, hands about shoulder width, palms toward you.",
+        "Breathe in and brace before each rep."
+      ],
       "steps": [
         {
           "phase": "Top",
@@ -2925,7 +4002,126 @@
           "phase": "Row",
           "text": "Standing tall, pull the bar close up the body to the lower chest, elbows leading high; lower it under control."
         }
-      ]
+      ],
+      "cues": [
+        {
+          "joint": "knees",
+          "cue": "Knees track over your toes, not inward.",
+          "why": "Knees caving in is the most common fault and puts sideways stress on the knee.",
+          "refs": [
+            "myer2014",
+            "schoenfeld2010"
+          ]
+        },
+        {
+          "joint": "feet",
+          "cue": "Whole foot down: heel, big toe, little toe.",
+          "why": "Stiff ankles make the heels rise and the knees cave; raise your heels on plates if needed.",
+          "refs": [
+            "macrum2012"
+          ]
+        },
+        {
+          "joint": "spine",
+          "cue": "Brace and keep your back flat to the bottom.",
+          "why": "A braced, neutral spine handles the load; rounding at the bottom raises stress on the lower back.",
+          "refs": [
+            "hartmann2013",
+            "hackett2013"
+          ]
+        },
+        {
+          "joint": "row",
+          "cue": "Keep the bar close; lead with the elbows, no higher than the shoulders.",
+          "why": "Elbows above the shoulders with the arms turned in can pinch the shoulder.",
+          "refs": [
+            "schoenfeld2011",
+            "ace-uprightrow"
+          ]
+        }
+      ],
+      "mistakes": [
+        {
+          "id": "valgus",
+          "name": "Knees cave in",
+          "looks": "The knees move inside the line of the feet, often on the way up.",
+          "fix": "Push your knees out over your little toes; lighten the load.",
+          "why": "Weak or late hip abductors let the thigh roll in, which stresses the knee.",
+          "pose": {
+            "hipAbd": -15,
+            "hipRot": -22
+          },
+          "detect": {
+            "metric": "kneeValgus",
+            "bad": "> 10"
+          },
+          "refs": [
+            "myer2014"
+          ],
+          "phase": "Stand"
+        },
+        {
+          "id": "heels",
+          "name": "Heels lift",
+          "looks": "The heels come off the floor and weight shifts to the toes.",
+          "fix": "Sit back a little more, or squat with your heels on small plates.",
+          "why": "Limited ankle bend; it tips you and any weight forward and lets the knees cave in.",
+          "pose": {
+            "ankleDorsi": -12,
+            "kneeFlex": 5
+          },
+          "detect": {
+            "metric": "heelLift",
+            "bad": "> 1"
+          },
+          "refs": [
+            "macrum2012"
+          ],
+          "phase": "Bottom"
+        },
+        {
+          "id": "round",
+          "name": "Lower back rounds at the bottom",
+          "looks": "The pelvis tucks under and the lower back curls at the deepest point.",
+          "fix": "Stop just above the depth where your back starts to round, and brace harder.",
+          "why": "Rounding at the bottom moves stress from the muscles to the discs and ligaments, more so with a weight.",
+          "pose": {
+            "lumbar": 50,
+            "trunk": -8,
+            "neck": -10
+          },
+          "detect": {
+            "metric": "lumbar",
+            "bad": "> 15"
+          },
+          "refs": [
+            "hartmann2013",
+            "myer2014"
+          ],
+          "phase": "Bottom"
+        },
+        {
+          "id": "goodmorning",
+          "name": "Hips shoot up first",
+          "looks": "On the way up the hips rise but the chest stays down, turning the squat into a bend-over.",
+          "fix": "Lead with your chest; hips and shoulders rise together.",
+          "why": "It moves the work off the quads onto the lower back.",
+          "pose": {
+            "trunk": 25,
+            "kneeFlex": -20
+          },
+          "detect": {
+            "metric": "trunkShin",
+            "bad": "> 15"
+          },
+          "refs": [
+            "myer2014",
+            "schoenfeld2010"
+          ],
+          "phase": "Stand"
+        }
+      ],
+      "variations": []
     },
     {
       "id": "goblet-curl",
@@ -2936,7 +4132,6 @@
         "nasm-goblet",
         "jefit-squatcurl"
       ],
-      "seconds": 5.0,
       "keyframes": [
         {
           "t": 0.0,
@@ -3094,7 +4289,12 @@
           "path": 0
         }
       ],
-      "variations": [],
+      "seconds": 5.0,
+      "setup": [
+        "Feet about shoulder width, toes turned out a little.",
+        "Hold one dumbbell upright by its top end against your chest, both hands cupped under it.",
+        "Breathe in and brace before each rep."
+      ],
       "steps": [
         {
           "phase": "Top",
@@ -3120,7 +4320,134 @@
           "phase": "Curl",
           "text": "Curl it back up to the chest with both hands, elbows at your sides."
         }
-      ]
+      ],
+      "cues": [
+        {
+          "joint": "knees",
+          "cue": "Knees track over your toes, not inward.",
+          "why": "Knees caving in is the most common fault and puts sideways stress on the knee.",
+          "refs": [
+            "myer2014",
+            "schoenfeld2010"
+          ]
+        },
+        {
+          "joint": "feet",
+          "cue": "Whole foot down: heel, big toe, little toe.",
+          "why": "Stiff ankles make the heels rise and the knees cave; raise your heels on plates if needed.",
+          "refs": [
+            "macrum2012"
+          ]
+        },
+        {
+          "joint": "spine",
+          "cue": "Brace and keep your back flat to the bottom.",
+          "why": "A braced, neutral spine handles the load; rounding at the bottom raises stress on the lower back.",
+          "refs": [
+            "hartmann2013",
+            "hackett2013"
+          ]
+        },
+        {
+          "joint": "depth",
+          "cue": "Thighs to parallel or below, if your back stays flat.",
+          "why": "Full squats grew the glutes and adductors more than half squats, and do not raise knee risk with good form.",
+          "refs": [
+            "kubo2019",
+            "hartmann2013"
+          ]
+        },
+        {
+          "joint": "elbows",
+          "cue": "Keep the elbows at your sides as you curl the weight back up.",
+          "why": "With the upper arms still the biceps do the curl.",
+          "refs": [
+            "jefit-squatcurl"
+          ]
+        }
+      ],
+      "mistakes": [
+        {
+          "id": "valgus",
+          "name": "Knees cave in",
+          "looks": "The knees move inside the line of the feet, often on the way up.",
+          "fix": "Push your knees out over your little toes; lighten the load.",
+          "why": "Weak or late hip abductors let the thigh roll in, which stresses the knee.",
+          "pose": {
+            "hipAbd": -15,
+            "hipRot": -22
+          },
+          "detect": {
+            "metric": "kneeValgus",
+            "bad": "> 10"
+          },
+          "refs": [
+            "myer2014"
+          ],
+          "phase": "Stand"
+        },
+        {
+          "id": "heels",
+          "name": "Heels lift",
+          "looks": "The heels come off the floor and weight shifts to the toes.",
+          "fix": "Sit back a little more, or squat with your heels on small plates.",
+          "why": "Limited ankle bend; it tips you and any weight forward and lets the knees cave in.",
+          "pose": {
+            "ankleDorsi": -12,
+            "kneeFlex": 5
+          },
+          "detect": {
+            "metric": "heelLift",
+            "bad": "> 1"
+          },
+          "refs": [
+            "macrum2012"
+          ],
+          "phase": "Bottom"
+        },
+        {
+          "id": "round",
+          "name": "Lower back rounds at the bottom",
+          "looks": "The pelvis tucks under and the lower back curls at the deepest point.",
+          "fix": "Stop just above the depth where your back starts to round, and brace harder.",
+          "why": "Rounding at the bottom moves stress from the muscles to the discs and ligaments, more so with a weight.",
+          "pose": {
+            "lumbar": 50,
+            "trunk": -8,
+            "neck": -10
+          },
+          "detect": {
+            "metric": "lumbar",
+            "bad": "> 15"
+          },
+          "refs": [
+            "hartmann2013",
+            "myer2014"
+          ],
+          "phase": "Bottom"
+        },
+        {
+          "id": "goodmorning",
+          "name": "Hips shoot up first",
+          "looks": "On the way up the hips rise but the chest stays down, turning the squat into a bend-over.",
+          "fix": "Lead with your chest; hips and shoulders rise together.",
+          "why": "It moves the work off the quads onto the lower back.",
+          "pose": {
+            "trunk": 25,
+            "kneeFlex": -20
+          },
+          "detect": {
+            "metric": "trunkShin",
+            "bad": "> 15"
+          },
+          "refs": [
+            "myer2014",
+            "schoenfeld2010"
+          ],
+          "phase": "Stand"
+        }
+      ],
+      "variations": []
     },
     {
       "id": "swing-clean-press",
@@ -3130,7 +4457,6 @@
       "refs": [
         "ace-kbswing"
       ],
-      "seconds": 6.0,
       "keyframes": [
         {
           "t": 0.0,
@@ -3339,7 +4665,11 @@
           "path": 0
         }
       ],
-      "variations": [],
+      "seconds": 6.0,
+      "setup": [
+        "Feet a little wider than the shoulders, the kettlebell on the floor just in front.",
+        "Hinge and take the handle in both hands; back flat."
+      ],
       "steps": [
         {
           "phase": "Hike",
@@ -3369,7 +4699,121 @@
           "phase": "Press",
           "text": "Press the bell overhead to straight arms, then let it back down into the next swing."
         }
-      ]
+      ],
+      "cues": [
+        {
+          "joint": "hips",
+          "cue": "Swing with the hips, not the arms.",
+          "why": "The snap of the hips drives the bell; the arms only guide it.",
+          "refs": [
+            "ace-kbswing"
+          ]
+        },
+        {
+          "joint": "clean",
+          "cue": "Bring the bell in close to the chest before you squat.",
+          "why": "A bell held away from the body pulls the trunk forward.",
+          "refs": [
+            "ace-kbswing"
+          ]
+        },
+        {
+          "joint": "knees",
+          "cue": "Knees track over your toes, not inward.",
+          "why": "Knees caving in is the most common fault and puts sideways stress on the knee.",
+          "refs": [
+            "myer2014",
+            "schoenfeld2010"
+          ]
+        },
+        {
+          "joint": "feet",
+          "cue": "Whole foot down: heel, big toe, little toe.",
+          "why": "Stiff ankles make the heels rise and the knees cave; raise your heels on plates if needed.",
+          "refs": [
+            "macrum2012"
+          ]
+        },
+        {
+          "joint": "spine",
+          "cue": "Brace and keep your back flat to the bottom.",
+          "why": "A braced, neutral spine handles the load; rounding at the bottom raises stress on the lower back.",
+          "refs": [
+            "hartmann2013",
+            "hackett2013"
+          ]
+        },
+        {
+          "joint": "press",
+          "cue": "Press up to straight arms, biceps by your ears.",
+          "why": "Arching the back to get the bell up loads the spine.",
+          "refs": [
+            "ace-kbswing"
+          ]
+        }
+      ],
+      "mistakes": [
+        {
+          "id": "valgus",
+          "name": "Knees cave in",
+          "looks": "The knees move inside the line of the feet, often on the way up.",
+          "fix": "Push your knees out over your little toes; lighten the load.",
+          "why": "Weak or late hip abductors let the thigh roll in, which stresses the knee.",
+          "pose": {
+            "hipAbd": -15,
+            "hipRot": -22
+          },
+          "detect": {
+            "metric": "kneeValgus",
+            "bad": "> 10"
+          },
+          "refs": [
+            "myer2014"
+          ],
+          "phase": "Stand"
+        },
+        {
+          "id": "heels",
+          "name": "Heels lift",
+          "looks": "The heels come off the floor and weight shifts to the toes.",
+          "fix": "Sit back a little more, or squat with your heels on small plates.",
+          "why": "Limited ankle bend; it tips you and any weight forward and lets the knees cave in.",
+          "pose": {
+            "ankleDorsi": -12,
+            "kneeFlex": 5
+          },
+          "detect": {
+            "metric": "heelLift",
+            "bad": "> 1"
+          },
+          "refs": [
+            "macrum2012"
+          ],
+          "phase": "Bottom"
+        },
+        {
+          "id": "round",
+          "name": "Lower back rounds at the bottom",
+          "looks": "The pelvis tucks under and the lower back curls at the deepest point.",
+          "fix": "Stop just above the depth where your back starts to round, and brace harder.",
+          "why": "Rounding at the bottom moves stress from the muscles to the discs and ligaments, more so with a weight.",
+          "pose": {
+            "lumbar": 50,
+            "trunk": -8,
+            "neck": -10
+          },
+          "detect": {
+            "metric": "lumbar",
+            "bad": "> 15"
+          },
+          "refs": [
+            "hartmann2013",
+            "myer2014"
+          ],
+          "phase": "Bottom"
+        }
+      ],
+      "variations": []
     },
     {
       "id": "swing-clean",
@@ -3379,7 +4823,6 @@
       "refs": [
         "ace-kbswing"
       ],
-      "seconds": 5.5,
       "keyframes": [
         {
           "t": 0.0,
@@ -3566,7 +5009,11 @@
           "path": 0
         }
       ],
-      "variations": [],
+      "seconds": 5.5,
+      "setup": [
+        "Feet a little wider than the shoulders, the kettlebell on the floor just in front.",
+        "Hinge and take the handle in both hands; back flat."
+      ],
       "steps": [
         {
           "phase": "Hike",
@@ -3592,7 +5039,113 @@
           "phase": "Stand",
           "text": "Drive up through the whole foot."
         }
-      ]
+      ],
+      "cues": [
+        {
+          "joint": "hips",
+          "cue": "Swing with the hips, not the arms.",
+          "why": "The snap of the hips drives the bell; the arms only guide it.",
+          "refs": [
+            "ace-kbswing"
+          ]
+        },
+        {
+          "joint": "clean",
+          "cue": "Bring the bell in close to the chest before you squat.",
+          "why": "A bell held away from the body pulls the trunk forward.",
+          "refs": [
+            "ace-kbswing"
+          ]
+        },
+        {
+          "joint": "knees",
+          "cue": "Knees track over your toes, not inward.",
+          "why": "Knees caving in is the most common fault and puts sideways stress on the knee.",
+          "refs": [
+            "myer2014",
+            "schoenfeld2010"
+          ]
+        },
+        {
+          "joint": "feet",
+          "cue": "Whole foot down: heel, big toe, little toe.",
+          "why": "Stiff ankles make the heels rise and the knees cave; raise your heels on plates if needed.",
+          "refs": [
+            "macrum2012"
+          ]
+        },
+        {
+          "joint": "spine",
+          "cue": "Brace and keep your back flat to the bottom.",
+          "why": "A braced, neutral spine handles the load; rounding at the bottom raises stress on the lower back.",
+          "refs": [
+            "hartmann2013",
+            "hackett2013"
+          ]
+        }
+      ],
+      "mistakes": [
+        {
+          "id": "valgus",
+          "name": "Knees cave in",
+          "looks": "The knees move inside the line of the feet, often on the way up.",
+          "fix": "Push your knees out over your little toes; lighten the load.",
+          "why": "Weak or late hip abductors let the thigh roll in, which stresses the knee.",
+          "pose": {
+            "hipAbd": -15,
+            "hipRot": -22
+          },
+          "detect": {
+            "metric": "kneeValgus",
+            "bad": "> 10"
+          },
+          "refs": [
+            "myer2014"
+          ],
+          "phase": "Stand"
+        },
+        {
+          "id": "heels",
+          "name": "Heels lift",
+          "looks": "The heels come off the floor and weight shifts to the toes.",
+          "fix": "Sit back a little more, or squat with your heels on small plates.",
+          "why": "Limited ankle bend; it tips you and any weight forward and lets the knees cave in.",
+          "pose": {
+            "ankleDorsi": -12,
+            "kneeFlex": 5
+          },
+          "detect": {
+            "metric": "heelLift",
+            "bad": "> 1"
+          },
+          "refs": [
+            "macrum2012"
+          ],
+          "phase": "Bottom"
+        },
+        {
+          "id": "round",
+          "name": "Lower back rounds at the bottom",
+          "looks": "The pelvis tucks under and the lower back curls at the deepest point.",
+          "fix": "Stop just above the depth where your back starts to round, and brace harder.",
+          "why": "Rounding at the bottom moves stress from the muscles to the discs and ligaments, more so with a weight.",
+          "pose": {
+            "lumbar": 50,
+            "trunk": -8,
+            "neck": -10
+          },
+          "detect": {
+            "metric": "lumbar",
+            "bad": "> 15"
+          },
+          "refs": [
+            "hartmann2013",
+            "myer2014"
+          ],
+          "phase": "Bottom"
+        }
+      ],
+      "variations": []
     },
     {
       "id": "landmine-press",
@@ -3603,7 +5156,6 @@
         "onnit-landmine",
         "sweat-landminepress"
       ],
-      "seconds": 4.5,
       "keyframes": [
         {
           "t": 0.0,
@@ -3755,7 +5307,12 @@
           "path": 0
         }
       ],
-      "variations": [],
+      "seconds": 4.5,
+      "setup": [
+        "Set one end of the bar in a landmine or a corner; load the other end.",
+        "Hold the loaded end at your chest with both hands; feet about shoulder width.",
+        "Breathe in and brace before each rep."
+      ],
       "steps": [
         {
           "phase": "Top",
@@ -3777,7 +5334,135 @@
           "phase": "Press",
           "text": "Finish with the legs and arms straight, the bar end pressed up and forward along its arc; bring it back to the chest."
         }
-      ]
+      ],
+      "cues": [
+        {
+          "joint": "knees",
+          "cue": "Knees track over your toes, not inward.",
+          "why": "Knees caving in is the most common fault and puts sideways stress on the knee.",
+          "refs": [
+            "myer2014",
+            "schoenfeld2010"
+          ]
+        },
+        {
+          "joint": "feet",
+          "cue": "Whole foot down: heel, big toe, little toe.",
+          "why": "Stiff ankles make the heels rise and the knees cave; raise your heels on plates if needed.",
+          "refs": [
+            "macrum2012"
+          ]
+        },
+        {
+          "joint": "spine",
+          "cue": "Brace and keep your back flat to the bottom.",
+          "why": "A braced, neutral spine handles the load; rounding at the bottom raises stress on the lower back.",
+          "refs": [
+            "hartmann2013",
+            "hackett2013"
+          ]
+        },
+        {
+          "joint": "depth",
+          "cue": "Thighs to parallel or below, if your back stays flat.",
+          "why": "Full squats grew the glutes and adductors more than half squats, and do not raise knee risk with good form.",
+          "refs": [
+            "kubo2019",
+            "hartmann2013"
+          ]
+        },
+        {
+          "joint": "press",
+          "cue": "Press up and forward along the bar's arc until the arms are straight.",
+          "why": "The bar moves on an arc, so the press goes forward as well as up.",
+          "refs": [
+            "onnit-landmine",
+            "sweat-landminepress"
+          ]
+        }
+      ],
+      "mistakes": [
+        {
+          "id": "valgus",
+          "name": "Knees cave in",
+          "looks": "The knees move inside the line of the feet, often on the way up.",
+          "fix": "Push your knees out over your little toes; lighten the load.",
+          "why": "Weak or late hip abductors let the thigh roll in, which stresses the knee.",
+          "pose": {
+            "hipAbd": -15,
+            "hipRot": -22
+          },
+          "detect": {
+            "metric": "kneeValgus",
+            "bad": "> 10"
+          },
+          "refs": [
+            "myer2014"
+          ],
+          "phase": "Stand"
+        },
+        {
+          "id": "heels",
+          "name": "Heels lift",
+          "looks": "The heels come off the floor and weight shifts to the toes.",
+          "fix": "Sit back a little more, or squat with your heels on small plates.",
+          "why": "Limited ankle bend; it tips you and any weight forward and lets the knees cave in.",
+          "pose": {
+            "ankleDorsi": -12,
+            "kneeFlex": 5
+          },
+          "detect": {
+            "metric": "heelLift",
+            "bad": "> 1"
+          },
+          "refs": [
+            "macrum2012"
+          ],
+          "phase": "Bottom"
+        },
+        {
+          "id": "round",
+          "name": "Lower back rounds at the bottom",
+          "looks": "The pelvis tucks under and the lower back curls at the deepest point.",
+          "fix": "Stop just above the depth where your back starts to round, and brace harder.",
+          "why": "Rounding at the bottom moves stress from the muscles to the discs and ligaments, more so with a weight.",
+          "pose": {
+            "lumbar": 50,
+            "trunk": -8,
+            "neck": -10
+          },
+          "detect": {
+            "metric": "lumbar",
+            "bad": "> 15"
+          },
+          "refs": [
+            "hartmann2013",
+            "myer2014"
+          ],
+          "phase": "Bottom"
+        },
+        {
+          "id": "goodmorning",
+          "name": "Hips shoot up first",
+          "looks": "On the way up the hips rise but the chest stays down, turning the squat into a bend-over.",
+          "fix": "Lead with your chest; hips and shoulders rise together.",
+          "why": "It moves the work off the quads onto the lower back.",
+          "pose": {
+            "trunk": 25,
+            "kneeFlex": -20
+          },
+          "detect": {
+            "metric": "trunkShin",
+            "bad": "> 15"
+          },
+          "refs": [
+            "myer2014",
+            "schoenfeld2010"
+          ],
+          "phase": "Stand"
+        }
+      ],
+      "variations": []
     },
     {
       "id": "twist",
@@ -3809,7 +5494,6 @@
         "physitrack-sidebend",
         "kubo2019"
       ],
-      "seconds": 6.0,
       "keyframes": [
         {
           "t": 0.0,
@@ -4010,7 +5694,11 @@
           "forearm": 0
         }
       ],
-      "variations": [],
+      "seconds": 6.0,
+      "setup": [
+        "Feet about shoulder width, toes turned out a little.",
+        "Arms at your sides."
+      ],
       "steps": [
         {
           "phase": "Top",
@@ -4023,6 +5711,42 @@
         {
           "phase": "Reach",
           "text": "Reach one arm up and over the head and bend the trunk to the other side; come back to the middle and stand. Switch sides each rep."
+        }
+      ],
+      "cues": [
+        {
+          "joint": "knees",
+          "cue": "Knees track over your toes, not inward.",
+          "why": "Knees caving in is the most common fault and puts sideways stress on the knee.",
+          "refs": [
+            "myer2014",
+            "schoenfeld2010"
+          ]
+        },
+        {
+          "joint": "feet",
+          "cue": "Whole foot down: heel, big toe, little toe.",
+          "why": "Stiff ankles make the heels rise and the knees cave; raise your heels on plates if needed.",
+          "refs": [
+            "macrum2012"
+          ]
+        },
+        {
+          "joint": "side bend",
+          "cue": "Bend straight to the side; the chest keeps facing forward.",
+          "why": "Leaning forward or turning takes the stretch off the side of the trunk.",
+          "refs": [
+            "loadmuscle-sidereach",
+            "physitrack-sidebend"
+          ]
+        },
+        {
+          "joint": "depth",
+          "cue": "Hold the half squat while you reach.",
+          "why": "The legs keep working while the arm and trunk move.",
+          "refs": [
+            "loadmuscle-sidereach"
+          ]
         }
       ],
       "mistakes": [
@@ -4064,7 +5788,8 @@
           ],
           "phase": "Lower"
         }
-      ]
+      ],
+      "variations": []
     },
     {
       "id": "floor-touch",
@@ -4074,7 +5799,6 @@
       "refs": [
         "hinge-deepsquat"
       ],
-      "seconds": 3.5,
       "keyframes": [
         {
           "t": 0.0,
@@ -4177,7 +5901,11 @@
           "forearm": 0
         }
       ],
-      "variations": [],
+      "seconds": 3.5,
+      "setup": [
+        "Feet wide, toes turned well out.",
+        "Arms hanging in front."
+      ],
       "steps": [
         {
           "phase": "Top",
@@ -4194,6 +5922,42 @@
         {
           "phase": "Stand",
           "text": "Push the floor away and stand tall."
+        }
+      ],
+      "cues": [
+        {
+          "joint": "knees",
+          "cue": "Knees track over your toes, not inward.",
+          "why": "Knees caving in is the most common fault and puts sideways stress on the knee.",
+          "refs": [
+            "myer2014",
+            "schoenfeld2010"
+          ]
+        },
+        {
+          "joint": "feet",
+          "cue": "Whole foot down: heel, big toe, little toe.",
+          "why": "Stiff ankles make the heels rise and the knees cave; raise your heels on plates if needed.",
+          "refs": [
+            "macrum2012"
+          ]
+        },
+        {
+          "joint": "spine",
+          "cue": "Brace and keep your back flat to the bottom.",
+          "why": "A braced, neutral spine handles the load; rounding at the bottom raises stress on the lower back.",
+          "refs": [
+            "hartmann2013",
+            "hackett2013"
+          ]
+        },
+        {
+          "joint": "depth",
+          "cue": "Reach the floor by squatting deeper, not by rounding the back.",
+          "why": "The legs take you down; a rounded back only looks deeper.",
+          "refs": [
+            "hinge-deepsquat"
+          ]
         }
       ],
       "mistakes": [
@@ -4277,7 +6041,8 @@
           ],
           "phase": "Stand"
         }
-      ]
+      ],
+      "variations": []
     },
     {
       "id": "pulse",
@@ -4287,7 +6052,6 @@
       "refs": [
         "nasm-goblet"
       ],
-      "seconds": 4.5,
       "keyframes": [
         {
           "t": 0.0,
@@ -4459,7 +6223,11 @@
           "forearm": 0
         }
       ],
-      "variations": [],
+      "seconds": 4.5,
+      "setup": [
+        "Feet about shoulder width, toes turned out a little.",
+        "Hands together at your chest, elbows down."
+      ],
       "steps": [
         {
           "phase": "Top",
@@ -4481,7 +6249,134 @@
           "phase": "Stand",
           "text": "Drive up through the whole foot to standing."
         }
-      ]
+      ],
+      "cues": [
+        {
+          "joint": "knees",
+          "cue": "Knees track over your toes, not inward.",
+          "why": "Knees caving in is the most common fault and puts sideways stress on the knee.",
+          "refs": [
+            "myer2014",
+            "schoenfeld2010"
+          ]
+        },
+        {
+          "joint": "feet",
+          "cue": "Whole foot down: heel, big toe, little toe.",
+          "why": "Stiff ankles make the heels rise and the knees cave; raise your heels on plates if needed.",
+          "refs": [
+            "macrum2012"
+          ]
+        },
+        {
+          "joint": "spine",
+          "cue": "Brace and keep your back flat to the bottom.",
+          "why": "A braced, neutral spine handles the load; rounding at the bottom raises stress on the lower back.",
+          "refs": [
+            "hartmann2013",
+            "hackett2013"
+          ]
+        },
+        {
+          "joint": "depth",
+          "cue": "Thighs to parallel or below, if your back stays flat.",
+          "why": "Full squats grew the glutes and adductors more than half squats, and do not raise knee risk with good form.",
+          "refs": [
+            "kubo2019",
+            "hartmann2013"
+          ]
+        },
+        {
+          "joint": "pulse",
+          "cue": "Keep the pulses small, a few centimetres, and stay low.",
+          "why": "The muscles work longer at the bottom without a rest at the top.",
+          "refs": [
+            "nasm-goblet"
+          ]
+        }
+      ],
+      "mistakes": [
+        {
+          "id": "valgus",
+          "name": "Knees cave in",
+          "looks": "The knees move inside the line of the feet, often on the way up.",
+          "fix": "Push your knees out over your little toes; lighten the load.",
+          "why": "Weak or late hip abductors let the thigh roll in, which stresses the knee.",
+          "pose": {
+            "hipAbd": -15,
+            "hipRot": -22
+          },
+          "detect": {
+            "metric": "kneeValgus",
+            "bad": "> 10"
+          },
+          "refs": [
+            "myer2014"
+          ],
+          "phase": "Stand"
+        },
+        {
+          "id": "heels",
+          "name": "Heels lift",
+          "looks": "The heels come off the floor and weight shifts to the toes.",
+          "fix": "Sit back a little more, or squat with your heels on small plates.",
+          "why": "Limited ankle bend; it tips you and any weight forward and lets the knees cave in.",
+          "pose": {
+            "ankleDorsi": -12,
+            "kneeFlex": 5
+          },
+          "detect": {
+            "metric": "heelLift",
+            "bad": "> 1"
+          },
+          "refs": [
+            "macrum2012"
+          ],
+          "phase": "Bottom"
+        },
+        {
+          "id": "round",
+          "name": "Lower back rounds at the bottom",
+          "looks": "The pelvis tucks under and the lower back curls at the deepest point.",
+          "fix": "Stop just above the depth where your back starts to round, and brace harder.",
+          "why": "Rounding at the bottom moves stress from the muscles to the discs and ligaments, more so with a weight.",
+          "pose": {
+            "lumbar": 50,
+            "trunk": -8,
+            "neck": -10
+          },
+          "detect": {
+            "metric": "lumbar",
+            "bad": "> 15"
+          },
+          "refs": [
+            "hartmann2013",
+            "myer2014"
+          ],
+          "phase": "Bottom"
+        },
+        {
+          "id": "goodmorning",
+          "name": "Hips shoot up first",
+          "looks": "On the way up the hips rise but the chest stays down, turning the squat into a bend-over.",
+          "fix": "Lead with your chest; hips and shoulders rise together.",
+          "why": "It moves the work off the quads onto the lower back.",
+          "pose": {
+            "trunk": 25,
+            "kneeFlex": -20
+          },
+          "detect": {
+            "metric": "trunkShin",
+            "bad": "> 15"
+          },
+          "refs": [
+            "myer2014",
+            "schoenfeld2010"
+          ],
+          "phase": "Stand"
+        }
+      ],
+      "variations": []
     },
     {
       "id": "frog",
@@ -4491,7 +6386,6 @@
       "refs": [
         "tg-frogsquat"
       ],
-      "seconds": 2.5,
       "keyframes": [
         {
           "t": 0.0,
@@ -4552,7 +6446,11 @@
           "forearm": 0
         }
       ],
-      "variations": [],
+      "seconds": 2.5,
+      "setup": [
+        "Feet wide, toes turned well out.",
+        "Hands clasped at your chest."
+      ],
       "steps": [
         {
           "phase": "Bottom",
@@ -4561,6 +6459,33 @@
         {
           "phase": "Rise",
           "text": "Drive the hips up until the knees are bent about 75 degrees, then sink back down without standing up."
+        }
+      ],
+      "cues": [
+        {
+          "joint": "knees",
+          "cue": "Knees track over your toes, not inward.",
+          "why": "Knees caving in is the most common fault and puts sideways stress on the knee.",
+          "refs": [
+            "myer2014",
+            "schoenfeld2010"
+          ]
+        },
+        {
+          "joint": "feet",
+          "cue": "Whole foot down: heel, big toe, little toe.",
+          "why": "Stiff ankles make the heels rise and the knees cave; raise your heels on plates if needed.",
+          "refs": [
+            "macrum2012"
+          ]
+        },
+        {
+          "joint": "rise",
+          "cue": "Keep the knees bent at the top; do not stand up.",
+          "why": "The legs stay under tension for the whole set.",
+          "refs": [
+            "tg-frogsquat"
+          ]
         }
       ],
       "mistakes": [
@@ -4623,7 +6548,8 @@
           ],
           "phase": "Rise"
         }
-      ]
+      ],
+      "variations": []
     },
     {
       "id": "waves",
@@ -4663,7 +6589,6 @@
       "refs": [
         "hinge-kneel"
       ],
-      "seconds": 9,
       "keyframes": [
         {
           "t": 0.0,
@@ -4847,7 +6772,11 @@
           "forearm": 0
         }
       ],
-      "variations": [],
+      "seconds": 9,
+      "setup": [
+        "Kneel upright on a mat on both knees, feet behind you.",
+        "Arms in front for balance."
+      ],
       "steps": [
         {
           "phase": "Kneel",
@@ -4868,6 +6797,42 @@
         {
           "phase": "Back down",
           "text": "Step one foot back and lower that knee softly to the floor, then the other."
+        }
+      ],
+      "cues": [
+        {
+          "joint": "step",
+          "cue": "Step the foot far enough forward that the knee is over the ankle.",
+          "why": "A short step puts the knee far past the toes and makes standing up harder.",
+          "refs": [
+            "hinge-kneel"
+          ]
+        },
+        {
+          "joint": "knees",
+          "cue": "Knees track over your toes, not inward.",
+          "why": "Knees caving in is the most common fault and puts sideways stress on the knee.",
+          "refs": [
+            "myer2014",
+            "schoenfeld2010"
+          ]
+        },
+        {
+          "joint": "feet",
+          "cue": "Whole foot down: heel, big toe, little toe.",
+          "why": "Stiff ankles make the heels rise and the knees cave; raise your heels on plates if needed.",
+          "refs": [
+            "macrum2012"
+          ]
+        },
+        {
+          "joint": "spine",
+          "cue": "Brace and keep your back flat to the bottom.",
+          "why": "A braced, neutral spine handles the load; rounding at the bottom raises stress on the lower back.",
+          "refs": [
+            "hartmann2013",
+            "hackett2013"
+          ]
         }
       ],
       "mistakes": [
@@ -4930,7 +6895,8 @@
           ],
           "phase": "Squat"
         }
-      ]
+      ],
+      "variations": []
     },
     {
       "id": "kneel",
@@ -4940,7 +6906,6 @@
       "refs": [
         "hinge-kneel"
       ],
-      "seconds": 3.5,
       "keyframes": [
         {
           "t": 0.0,
@@ -5030,7 +6995,11 @@
           "forearm": 0
         }
       ],
-      "variations": [],
+      "seconds": 3.5,
+      "setup": [
+        "Kneel on a mat, knees about hip width, insteps flat behind you.",
+        "Hold the bar on your upper back, or a weight at each shoulder."
+      ],
       "steps": [
         {
           "phase": "Top",
@@ -5043,6 +7012,33 @@
         {
           "phase": "Drive",
           "text": "Squeeze the glutes and drive the hips forward until the body is straight again; do not lean back."
+        }
+      ],
+      "cues": [
+        {
+          "joint": "spine",
+          "cue": "Brace and keep your back flat to the bottom.",
+          "why": "A braced, neutral spine handles the load; rounding at the bottom raises stress on the lower back.",
+          "refs": [
+            "hartmann2013",
+            "hackett2013"
+          ]
+        },
+        {
+          "joint": "hips",
+          "cue": "Drive the hips forward until the body is straight from the knees to the head.",
+          "why": "The glutes finish the movement; stopping short leaves the hips bent.",
+          "refs": [
+            "hinge-kneel"
+          ]
+        },
+        {
+          "joint": "top",
+          "cue": "Squeeze the glutes at the top; do not lean back.",
+          "why": "Leaning back arches the lower back.",
+          "refs": [
+            "hinge-kneel"
+          ]
         }
       ],
       "mistakes": [
@@ -5085,7 +7081,8 @@
           ],
           "phase": "Drive"
         }
-      ]
+      ],
+      "variations": []
     },
     {
       "id": "deck",
@@ -5097,7 +7094,6 @@
         "motra-deck",
         "liftmanual-deck"
       ],
-      "seconds": 6,
       "keyframes": [
         {
           "t": 0.0,
@@ -5304,7 +7300,11 @@
           "forearm": 0
         }
       ],
-      "variations": [],
+      "seconds": 6,
+      "setup": [
+        "Stand on a mat with room behind you, feet about shoulder width.",
+        "Hold the kettlebell by the horns at your chest."
+      ],
       "steps": [
         {
           "phase": "Top",
@@ -5333,6 +7333,42 @@
         {
           "phase": "Stand",
           "text": "Drive up out of the bottom of the squat and stand tall."
+        }
+      ],
+      "cues": [
+        {
+          "joint": "knees",
+          "cue": "Knees track over your toes, not inward.",
+          "why": "Knees caving in is the most common fault and puts sideways stress on the knee.",
+          "refs": [
+            "myer2014",
+            "schoenfeld2010"
+          ]
+        },
+        {
+          "joint": "feet",
+          "cue": "Whole foot down: heel, big toe, little toe.",
+          "why": "Stiff ankles make the heels rise and the knees cave; raise your heels on plates if needed.",
+          "refs": [
+            "macrum2012"
+          ]
+        },
+        {
+          "joint": "roll",
+          "cue": "Tuck the chin and keep the back rounded as you roll.",
+          "why": "A rounded back rolls smoothly and the head stays off the floor.",
+          "refs": [
+            "fitnessdrum-deck",
+            "motra-deck"
+          ]
+        },
+        {
+          "joint": "stand",
+          "cue": "Roll forward with momentum and plant the feet close to the hips.",
+          "why": "Feet close to the hips let you come straight up into the squat.",
+          "refs": [
+            "liftmanual-deck"
+          ]
         }
       ],
       "mistakes": [
@@ -5374,7 +7410,8 @@
           ],
           "phase": "Stand"
         }
-      ]
+      ],
+      "variations": []
     },
     {
       "id": "duck-walk",
@@ -5384,7 +7421,6 @@
       "refs": [
         "liftmanual-duck"
       ],
-      "seconds": 2.4,
       "keyframes": [
         {
           "t": 0.0,
@@ -5499,7 +7535,11 @@
           "forearm": 0
         }
       ],
-      "variations": [],
+      "seconds": 2.4,
+      "setup": [
+        "Squat down until the thighs are level or below.",
+        "Hands on the hips or in front for balance."
+      ],
       "steps": [
         {
           "phase": "Right ahead",
@@ -5512,6 +7552,34 @@
         {
           "phase": "Left ahead",
           "text": "The left foot is now ahead; keep stepping, one short step at a time."
+        }
+      ],
+      "cues": [
+        {
+          "joint": "knees",
+          "cue": "Knees track over your toes, not inward.",
+          "why": "Knees caving in is the most common fault and puts sideways stress on the knee.",
+          "refs": [
+            "myer2014",
+            "schoenfeld2010"
+          ]
+        },
+        {
+          "joint": "spine",
+          "cue": "Brace and keep your back flat to the bottom.",
+          "why": "A braced, neutral spine handles the load; rounding at the bottom raises stress on the lower back.",
+          "refs": [
+            "hartmann2013",
+            "hackett2013"
+          ]
+        },
+        {
+          "joint": "hips",
+          "cue": "Keep the hips low as you step.",
+          "why": "Rising between steps takes the work off the legs.",
+          "refs": [
+            "liftmanual-duck"
+          ]
         }
       ],
       "mistakes": [
@@ -5556,7 +7624,8 @@
           ],
           "phase": "Right ahead"
         }
-      ]
+      ],
+      "variations": []
     },
     {
       "id": "side-to-wide",
@@ -5567,7 +7636,6 @@
         "greenphysique-stepout",
         "f24-stepout"
       ],
-      "seconds": 8,
       "keyframes": [
         {
           "t": 0.0,
@@ -5834,7 +7902,11 @@
           "forearm": 0
         }
       ],
-      "variations": [],
+      "seconds": 8,
+      "setup": [
+        "Stand with the feet together.",
+        "Arms at your sides."
+      ],
       "steps": [
         {
           "phase": "Together",
@@ -5860,7 +7932,126 @@
           "phase": "Other side",
           "text": "Repeat, stepping out with the other foot."
         }
-      ]
+      ],
+      "cues": [
+        {
+          "joint": "knees",
+          "cue": "Knees track over your toes, not inward.",
+          "why": "Knees caving in is the most common fault and puts sideways stress on the knee.",
+          "refs": [
+            "myer2014",
+            "schoenfeld2010"
+          ]
+        },
+        {
+          "joint": "feet",
+          "cue": "Whole foot down: heel, big toe, little toe.",
+          "why": "Stiff ankles make the heels rise and the knees cave; raise your heels on plates if needed.",
+          "refs": [
+            "macrum2012"
+          ]
+        },
+        {
+          "joint": "spine",
+          "cue": "Brace and keep your back flat to the bottom.",
+          "why": "A braced, neutral spine handles the load; rounding at the bottom raises stress on the lower back.",
+          "refs": [
+            "hartmann2013",
+            "hackett2013"
+          ]
+        },
+        {
+          "joint": "depth",
+          "cue": "Thighs to parallel or below, if your back stays flat.",
+          "why": "Full squats grew the glutes and adductors more than half squats, and do not raise knee risk with good form.",
+          "refs": [
+            "kubo2019",
+            "hartmann2013"
+          ]
+        }
+      ],
+      "mistakes": [
+        {
+          "id": "valgus",
+          "name": "Knees cave in",
+          "looks": "The knees move inside the line of the feet, often on the way up.",
+          "fix": "Push your knees out over your little toes; lighten the load.",
+          "why": "Weak or late hip abductors let the thigh roll in, which stresses the knee.",
+          "pose": {
+            "hipAbd": -15,
+            "hipRot": -22
+          },
+          "detect": {
+            "metric": "kneeValgus",
+            "bad": "> 10"
+          },
+          "refs": [
+            "myer2014"
+          ],
+          "phase": "Stand"
+        },
+        {
+          "id": "heels",
+          "name": "Heels lift",
+          "looks": "The heels come off the floor and weight shifts to the toes.",
+          "fix": "Sit back a little more, or squat with your heels on small plates.",
+          "why": "Limited ankle bend; it tips you and any weight forward and lets the knees cave in.",
+          "pose": {
+            "ankleDorsi": -12,
+            "kneeFlex": 5
+          },
+          "detect": {
+            "metric": "heelLift",
+            "bad": "> 1"
+          },
+          "refs": [
+            "macrum2012"
+          ],
+          "phase": "Bottom"
+        },
+        {
+          "id": "round",
+          "name": "Lower back rounds at the bottom",
+          "looks": "The pelvis tucks under and the lower back curls at the deepest point.",
+          "fix": "Stop just above the depth where your back starts to round, and brace harder.",
+          "why": "Rounding at the bottom moves stress from the muscles to the discs and ligaments, more so with a weight.",
+          "pose": {
+            "lumbar": 50,
+            "trunk": -8,
+            "neck": -10
+          },
+          "detect": {
+            "metric": "lumbar",
+            "bad": "> 15"
+          },
+          "refs": [
+            "hartmann2013",
+            "myer2014"
+          ],
+          "phase": "Bottom"
+        },
+        {
+          "id": "goodmorning",
+          "name": "Hips shoot up first",
+          "looks": "On the way up the hips rise but the chest stays down, turning the squat into a bend-over.",
+          "fix": "Lead with your chest; hips and shoulders rise together.",
+          "why": "It moves the work off the quads onto the lower back.",
+          "pose": {
+            "trunk": 25,
+            "kneeFlex": -20
+          },
+          "detect": {
+            "metric": "trunkShin",
+            "bad": "> 15"
+          },
+          "refs": [
+            "myer2014",
+            "schoenfeld2010"
+          ],
+          "phase": "Stand"
+        }
+      ],
+      "variations": []
     },
     {
       "id": "step-out",
@@ -5871,7 +8062,6 @@
         "greenphysique-stepout",
         "f24-stepout"
       ],
-      "seconds": 7,
       "keyframes": [
         {
           "t": 0.0,
@@ -6120,7 +8310,11 @@
           "forearm": 0
         }
       ],
-      "variations": [],
+      "seconds": 7,
+      "setup": [
+        "Put a band round the thighs just above the knees.",
+        "Stand with the feet together in a quarter squat."
+      ],
       "steps": [
         {
           "phase": "Together",
@@ -6145,6 +8339,43 @@
         {
           "phase": "Step in",
           "text": "Step back in one foot at a time, keeping tension on the band."
+        }
+      ],
+      "cues": [
+        {
+          "joint": "band",
+          "cue": "Keep the band tight: the knees push out the whole time.",
+          "why": "The band works the hip muscles that keep the knees from caving in.",
+          "refs": [
+            "greenphysique-stepout",
+            "f24-stepout"
+          ]
+        },
+        {
+          "joint": "knees",
+          "cue": "Knees track over your toes, not inward.",
+          "why": "Knees caving in is the most common fault and puts sideways stress on the knee.",
+          "refs": [
+            "myer2014",
+            "schoenfeld2010"
+          ]
+        },
+        {
+          "joint": "feet",
+          "cue": "Whole foot down: heel, big toe, little toe.",
+          "why": "Stiff ankles make the heels rise and the knees cave; raise your heels on plates if needed.",
+          "refs": [
+            "macrum2012"
+          ]
+        },
+        {
+          "joint": "spine",
+          "cue": "Brace and keep your back flat to the bottom.",
+          "why": "A braced, neutral spine handles the load; rounding at the bottom raises stress on the lower back.",
+          "refs": [
+            "hartmann2013",
+            "hackett2013"
+          ]
         }
       ],
       "mistakes": [
@@ -6207,7 +8438,8 @@
           ],
           "phase": "Squat"
         }
-      ]
+      ],
+      "variations": []
     },
     {
       "id": "lateral-step",
@@ -6218,7 +8450,6 @@
         "greenphysique-stepout",
         "f24-stepout"
       ],
-      "seconds": 8,
       "keyframes": [
         {
           "t": 0.0,
@@ -6489,7 +8720,11 @@
           "forearm": 0
         }
       ],
-      "variations": [],
+      "seconds": 8,
+      "setup": [
+        "Feet together; with a band, put it round the thighs above the knees.",
+        "Arms in front for balance."
+      ],
       "steps": [
         {
           "phase": "Top",
@@ -6514,6 +8749,43 @@
         {
           "phase": "Step back",
           "text": "Step back the other way and squat again."
+        }
+      ],
+      "cues": [
+        {
+          "joint": "knees",
+          "cue": "Knees track over your toes, not inward.",
+          "why": "Knees caving in is the most common fault and puts sideways stress on the knee.",
+          "refs": [
+            "myer2014",
+            "schoenfeld2010"
+          ]
+        },
+        {
+          "joint": "feet",
+          "cue": "Whole foot down: heel, big toe, little toe.",
+          "why": "Stiff ankles make the heels rise and the knees cave; raise your heels on plates if needed.",
+          "refs": [
+            "macrum2012"
+          ]
+        },
+        {
+          "joint": "spine",
+          "cue": "Brace and keep your back flat to the bottom.",
+          "why": "A braced, neutral spine handles the load; rounding at the bottom raises stress on the lower back.",
+          "refs": [
+            "hartmann2013",
+            "hackett2013"
+          ]
+        },
+        {
+          "joint": "depth",
+          "cue": "Thighs to parallel or below, if your back stays flat.",
+          "why": "Full squats grew the glutes and adductors more than half squats, and do not raise knee risk with good form.",
+          "refs": [
+            "kubo2019",
+            "hartmann2013"
+          ]
         }
       ],
       "mistakes": [
@@ -6576,7 +8848,8 @@
           ],
           "phase": "Squat"
         }
-      ]
+      ],
+      "variations": []
     },
     {
       "id": "side-bench",
@@ -6586,7 +8859,6 @@
       "refs": [
         "myer2014"
       ],
-      "seconds": 3.5,
       "keyframes": [
         {
           "t": 0.0,
@@ -6655,7 +8927,11 @@
           "forearm": 0
         }
       ],
-      "variations": [],
+      "seconds": 3.5,
+      "setup": [
+        "Stand side-on to a bench, the near foot up on it, the far foot on the floor.",
+        "Hold a dumbbell at your chest, or hands in front."
+      ],
       "steps": [
         {
           "phase": "Top",
@@ -6664,6 +8940,33 @@
         {
           "phase": "Bottom",
           "text": "Squat down on the floor leg, hips level, knee over the toes; stand back up."
+        }
+      ],
+      "cues": [
+        {
+          "joint": "knees",
+          "cue": "Knees track over your toes, not inward.",
+          "why": "Knees caving in is the most common fault and puts sideways stress on the knee.",
+          "refs": [
+            "myer2014",
+            "schoenfeld2010"
+          ]
+        },
+        {
+          "joint": "feet",
+          "cue": "Whole foot down: heel, big toe, little toe.",
+          "why": "Stiff ankles make the heels rise and the knees cave; raise your heels on plates if needed.",
+          "refs": [
+            "macrum2012"
+          ]
+        },
+        {
+          "joint": "hips",
+          "cue": "Keep the hips level; sit down on the floor leg.",
+          "why": "Hips that tip toward the bench move the work off the floor leg.",
+          "refs": [
+            "myer2014"
+          ]
         }
       ],
       "mistakes": [
@@ -6707,7 +9010,8 @@
           ],
           "phase": "Bottom"
         }
-      ]
+      ],
+      "variations": []
     },
     {
       "id": "power-pull",
@@ -6717,7 +9021,6 @@
       "refs": [
         "ace-squatrow"
       ],
-      "seconds": 4.5,
       "keyframes": [
         {
           "t": 0.0,
@@ -6850,7 +9153,12 @@
           "trunkRot": 30
         }
       ],
-      "variations": [],
+      "seconds": 4.5,
+      "setup": [
+        "Set the straps to mid length and face the anchor.",
+        "Hold one handle in the right hand, arm straight; feet about shoulder width.",
+        "Lean back a little until the strap is tight."
+      ],
       "steps": [
         {
           "phase": "Top",
@@ -6867,6 +9175,41 @@
         {
           "phase": "Row",
           "text": "Row the handle to the ribs as the chest turns to the right and the free arm reaches forward."
+        }
+      ],
+      "cues": [
+        {
+          "joint": "knees",
+          "cue": "Knees track over your toes, not inward.",
+          "why": "Knees caving in is the most common fault and puts sideways stress on the knee.",
+          "refs": [
+            "myer2014",
+            "schoenfeld2010"
+          ]
+        },
+        {
+          "joint": "feet",
+          "cue": "Whole foot down: heel, big toe, little toe.",
+          "why": "Stiff ankles make the heels rise and the knees cave; raise your heels on plates if needed.",
+          "refs": [
+            "macrum2012"
+          ]
+        },
+        {
+          "joint": "pull",
+          "cue": "Drive with the legs, then row; the chest turns toward the working arm.",
+          "why": "Legs and back work in one motion.",
+          "refs": [
+            "ace-squatrow"
+          ]
+        },
+        {
+          "joint": "body",
+          "cue": "Keep the body straight from head to heels as you pull.",
+          "why": "A sagging hip or rounded back leaks the force of the legs.",
+          "refs": [
+            "ace-squatrow"
+          ]
         }
       ],
       "mistakes": [
@@ -6910,7 +9253,8 @@
           ],
           "phase": "Bottom"
         }
-      ]
+      ],
+      "variations": []
     },
     {
       "id": "low-bar",
@@ -7042,6 +9386,11 @@
           }
         }
       ],
+      "setup": [
+        "Feet about shoulder width, toes turned out a little.",
+        "Bar low on the back, on the rear shoulders below the ridge of the shoulder blades; hands close enough to keep the wrists straight.",
+        "Breathe in and brace before each rep."
+      ],
       "steps": [
         {
           "phase": "Top",
@@ -7058,6 +9407,133 @@
         {
           "phase": "Stand",
           "text": "Drive the hips up; chest and hips rise together."
+        }
+      ],
+      "cues": [
+        {
+          "joint": "knees",
+          "cue": "Knees track over your toes, not inward.",
+          "why": "Knees caving in is the most common fault and puts sideways stress on the knee.",
+          "refs": [
+            "myer2014",
+            "schoenfeld2010"
+          ]
+        },
+        {
+          "joint": "feet",
+          "cue": "Whole foot down: heel, big toe, little toe.",
+          "why": "Stiff ankles make the heels rise and the knees cave; raise your heels on plates if needed.",
+          "refs": [
+            "macrum2012"
+          ]
+        },
+        {
+          "joint": "spine",
+          "cue": "Brace and keep your back flat to the bottom.",
+          "why": "A braced, neutral spine handles the load; rounding at the bottom raises stress on the lower back.",
+          "refs": [
+            "hartmann2013",
+            "hackett2013"
+          ]
+        },
+        {
+          "joint": "depth",
+          "cue": "Thighs to parallel or below, if your back stays flat.",
+          "why": "Full squats grew the glutes and adductors more than half squats, and do not raise knee risk with good form.",
+          "refs": [
+            "kubo2019",
+            "hartmann2013"
+          ]
+        },
+        {
+          "joint": "lean",
+          "cue": "Lean the chest forward to keep the bar over the middle of the foot.",
+          "why": "The lower bar needs more forward lean to stay balanced.",
+          "refs": [
+            "glassbrook2017",
+            "barbelllogic-squat"
+          ]
+        }
+      ],
+      "mistakes": [
+        {
+          "id": "valgus",
+          "name": "Knees cave in",
+          "looks": "The knees move inside the line of the feet, often on the way up.",
+          "fix": "Push your knees out over your little toes; lighten the load.",
+          "why": "Weak or late hip abductors let the thigh roll in, which stresses the knee.",
+          "pose": {
+            "hipAbd": -15,
+            "hipRot": -22
+          },
+          "detect": {
+            "metric": "kneeValgus",
+            "bad": "> 10"
+          },
+          "refs": [
+            "myer2014"
+          ],
+          "phase": "Stand"
+        },
+        {
+          "id": "heels",
+          "name": "Heels lift",
+          "looks": "The heels come off the floor and weight shifts to the toes.",
+          "fix": "Sit back a little more, or squat with your heels on small plates.",
+          "why": "Limited ankle bend; it tips you and any weight forward and lets the knees cave in.",
+          "pose": {
+            "ankleDorsi": -12,
+            "kneeFlex": 5
+          },
+          "detect": {
+            "metric": "heelLift",
+            "bad": "> 1"
+          },
+          "refs": [
+            "macrum2012"
+          ],
+          "phase": "Bottom"
+        },
+        {
+          "id": "round",
+          "name": "Lower back rounds at the bottom",
+          "looks": "The pelvis tucks under and the lower back curls at the deepest point.",
+          "fix": "Stop just above the depth where your back starts to round, and brace harder.",
+          "why": "Rounding at the bottom moves stress from the muscles to the discs and ligaments, more so with a weight.",
+          "pose": {
+            "lumbar": 50,
+            "trunk": -8,
+            "neck": -10
+          },
+          "detect": {
+            "metric": "lumbar",
+            "bad": "> 15"
+          },
+          "refs": [
+            "hartmann2013",
+            "myer2014"
+          ],
+          "phase": "Bottom"
+        },
+        {
+          "id": "goodmorning",
+          "name": "Hips shoot up first",
+          "looks": "On the way up the hips rise but the chest stays down, turning the squat into a bend-over.",
+          "fix": "Lead with your chest; hips and shoulders rise together.",
+          "why": "It moves the work off the quads onto the lower back.",
+          "pose": {
+            "trunk": 25,
+            "kneeFlex": -20
+          },
+          "detect": {
+            "metric": "trunkShin",
+            "bad": "> 15"
+          },
+          "refs": [
+            "myer2014",
+            "schoenfeld2010"
+          ],
+          "phase": "Stand"
         }
       ],
       "variations": []
@@ -7192,6 +9668,11 @@
           }
         }
       ],
+      "setup": [
+        "Feet about shoulder width, toes turned out a little.",
+        "Bodyweight: hands in front. Barbell: bar on the upper back.",
+        "Breathe in and brace before each rep."
+      ],
       "steps": [
         {
           "phase": "Top",
@@ -7208,6 +9689,43 @@
         {
           "phase": "Stand",
           "text": "Push the floor away with your whole foot and stand tall."
+        }
+      ],
+      "cues": [
+        {
+          "joint": "knees",
+          "cue": "Knees track over your toes, not inward.",
+          "why": "Knees caving in is the most common fault and puts sideways stress on the knee.",
+          "refs": [
+            "myer2014",
+            "schoenfeld2010"
+          ]
+        },
+        {
+          "joint": "feet",
+          "cue": "Whole foot down: heel, big toe, little toe.",
+          "why": "Stiff ankles make the heels rise and the knees cave; raise your heels on plates if needed.",
+          "refs": [
+            "macrum2012"
+          ]
+        },
+        {
+          "joint": "spine",
+          "cue": "Brace and keep your back flat to the bottom.",
+          "why": "A braced, neutral spine handles the load; rounding at the bottom raises stress on the lower back.",
+          "refs": [
+            "hartmann2013",
+            "hackett2013"
+          ]
+        },
+        {
+          "joint": "depth",
+          "cue": "Go only about a quarter of the way down, knees bent about 50-60 degrees.",
+          "why": "A partial squat is a shorter range than a full squat.",
+          "refs": [
+            "unc-partialsquat",
+            "hartmann2013"
+          ]
         }
       ],
       "mistakes": [
@@ -7277,6 +9795,10 @@
       "name": "Front or goblet squat",
       "match": "^(?!.*safety).*(front|goblet|zercher|front rack|clean grip)",
       "change": "Weight held at the chest or front of the shoulders; trunk stays more upright. A front squat is more upright than a back squat with similar muscle work and less knee compression; a low-bar back squat leans the most.",
+      "refs": [
+        "gullett2009",
+        "glassbrook2017"
+      ],
       "keyframes": [
         {
           "t": 0.0,
@@ -7371,9 +9893,136 @@
           "elbowFlex": 135
         }
       ],
-      "refs": [
-        "gullett2009",
-        "glassbrook2017"
+      "setup": [
+        "Feet about shoulder width, toes turned out a little.",
+        "Hold the weight in front: a bar across the front of the shoulders, in the crooks of the elbows (zercher), or a kettlebell or dumbbell at the chest (goblet).",
+        "Breathe in and brace before each rep."
+      ],
+      "cues": [
+        {
+          "joint": "knees",
+          "cue": "Knees track over your toes, not inward.",
+          "why": "Knees caving in is the most common fault and puts sideways stress on the knee.",
+          "refs": [
+            "myer2014",
+            "schoenfeld2010"
+          ]
+        },
+        {
+          "joint": "feet",
+          "cue": "Whole foot down: heel, big toe, little toe.",
+          "why": "Stiff ankles make the heels rise and the knees cave; raise your heels on plates if needed.",
+          "refs": [
+            "macrum2012"
+          ]
+        },
+        {
+          "joint": "spine",
+          "cue": "Brace and keep your back flat to the bottom.",
+          "why": "A braced, neutral spine handles the load; rounding at the bottom raises stress on the lower back.",
+          "refs": [
+            "hartmann2013",
+            "hackett2013"
+          ]
+        },
+        {
+          "joint": "depth",
+          "cue": "Thighs to parallel or below, if your back stays flat.",
+          "why": "Full squats grew the glutes and adductors more than half squats, and do not raise knee risk with good form.",
+          "refs": [
+            "kubo2019",
+            "hartmann2013"
+          ]
+        },
+        {
+          "joint": "elbows",
+          "cue": "Keep the elbows up and the chest tall.",
+          "why": "Dropped elbows let the weight roll forward and pull the trunk down.",
+          "refs": [
+            "gullett2009"
+          ]
+        }
+      ],
+      "mistakes": [
+        {
+          "id": "valgus",
+          "name": "Knees cave in",
+          "looks": "The knees move inside the line of the feet, often on the way up.",
+          "fix": "Push your knees out over your little toes; lighten the load.",
+          "why": "Weak or late hip abductors let the thigh roll in, which stresses the knee.",
+          "pose": {
+            "hipAbd": -15,
+            "hipRot": -22
+          },
+          "detect": {
+            "metric": "kneeValgus",
+            "bad": "> 10"
+          },
+          "refs": [
+            "myer2014"
+          ],
+          "phase": "Stand"
+        },
+        {
+          "id": "heels",
+          "name": "Heels lift",
+          "looks": "The heels come off the floor and weight shifts to the toes.",
+          "fix": "Sit back a little more, or squat with your heels on small plates.",
+          "why": "Limited ankle bend; it tips you and any weight forward and lets the knees cave in.",
+          "pose": {
+            "ankleDorsi": -12,
+            "kneeFlex": 5
+          },
+          "detect": {
+            "metric": "heelLift",
+            "bad": "> 1"
+          },
+          "refs": [
+            "macrum2012"
+          ],
+          "phase": "Bottom"
+        },
+        {
+          "id": "round",
+          "name": "Lower back rounds at the bottom",
+          "looks": "The pelvis tucks under and the lower back curls at the deepest point.",
+          "fix": "Stop just above the depth where your back starts to round, and brace harder.",
+          "why": "Rounding at the bottom moves stress from the muscles to the discs and ligaments, more so with a weight.",
+          "pose": {
+            "lumbar": 50,
+            "trunk": -8,
+            "neck": -10
+          },
+          "detect": {
+            "metric": "lumbar",
+            "bad": "> 15"
+          },
+          "refs": [
+            "hartmann2013",
+            "myer2014"
+          ],
+          "phase": "Bottom"
+        },
+        {
+          "id": "goodmorning",
+          "name": "Hips shoot up first",
+          "looks": "On the way up the hips rise but the chest stays down, turning the squat into a bend-over.",
+          "fix": "Lead with your chest; hips and shoulders rise together.",
+          "why": "It moves the work off the quads onto the lower back.",
+          "pose": {
+            "trunk": 25,
+            "kneeFlex": -20
+          },
+          "detect": {
+            "metric": "trunkShin",
+            "bad": "> 15"
+          },
+          "refs": [
+            "myer2014",
+            "schoenfeld2010"
+          ],
+          "phase": "Stand"
+        }
       ],
       "variations": []
     },
@@ -7469,6 +10118,129 @@
           "ankleDorsi": 2,
           "shoulderFlex": 0,
           "elbowFlex": 5
+        }
+      ],
+      "setup": [
+        "Feet wide, toes turned well out (about 30-45 degrees).",
+        "A weight hangs between the legs on long arms, or a bar sits on the upper back; without a weight, hands in front.",
+        "Breathe in and brace before each rep."
+      ],
+      "cues": [
+        {
+          "joint": "knees",
+          "cue": "Push the knees out over the toes the whole way.",
+          "why": "A wide stance needs the knees out to stay in line with the turned-out feet.",
+          "refs": [
+            "escamilla2001b",
+            "myer2014"
+          ]
+        },
+        {
+          "joint": "feet",
+          "cue": "Whole foot down: heel, big toe, little toe.",
+          "why": "Stiff ankles make the heels rise and the knees cave; raise your heels on plates if needed.",
+          "refs": [
+            "macrum2012"
+          ]
+        },
+        {
+          "joint": "spine",
+          "cue": "Brace and keep your back flat to the bottom.",
+          "why": "A braced, neutral spine handles the load; rounding at the bottom raises stress on the lower back.",
+          "refs": [
+            "hartmann2013",
+            "hackett2013"
+          ]
+        },
+        {
+          "joint": "depth",
+          "cue": "Thighs to parallel or below, if your back stays flat.",
+          "why": "Full squats grew the glutes and adductors more than half squats, and do not raise knee risk with good form.",
+          "refs": [
+            "kubo2019",
+            "hartmann2013"
+          ]
+        }
+      ],
+      "mistakes": [
+        {
+          "id": "valgus",
+          "name": "Knees cave in",
+          "looks": "The knees move inside the line of the feet, often on the way up.",
+          "fix": "Push your knees out over your little toes; lighten the load.",
+          "why": "Weak or late hip abductors let the thigh roll in, which stresses the knee.",
+          "pose": {
+            "hipAbd": -15,
+            "hipRot": -22
+          },
+          "detect": {
+            "metric": "kneeValgus",
+            "bad": "> 10"
+          },
+          "refs": [
+            "myer2014"
+          ],
+          "phase": "Stand"
+        },
+        {
+          "id": "heels",
+          "name": "Heels lift",
+          "looks": "The heels come off the floor and weight shifts to the toes.",
+          "fix": "Sit back a little more, or squat with your heels on small plates.",
+          "why": "Limited ankle bend; it tips you and any weight forward and lets the knees cave in.",
+          "pose": {
+            "ankleDorsi": -12,
+            "kneeFlex": 5
+          },
+          "detect": {
+            "metric": "heelLift",
+            "bad": "> 1"
+          },
+          "refs": [
+            "macrum2012"
+          ],
+          "phase": "Bottom"
+        },
+        {
+          "id": "round",
+          "name": "Lower back rounds at the bottom",
+          "looks": "The pelvis tucks under and the lower back curls at the deepest point.",
+          "fix": "Stop just above the depth where your back starts to round, and brace harder.",
+          "why": "Rounding at the bottom moves stress from the muscles to the discs and ligaments, more so with a weight.",
+          "pose": {
+            "lumbar": 50,
+            "trunk": -8,
+            "neck": -10
+          },
+          "detect": {
+            "metric": "lumbar",
+            "bad": "> 15"
+          },
+          "refs": [
+            "hartmann2013",
+            "myer2014"
+          ],
+          "phase": "Bottom"
+        },
+        {
+          "id": "goodmorning",
+          "name": "Hips shoot up first",
+          "looks": "On the way up the hips rise but the chest stays down, turning the squat into a bend-over.",
+          "fix": "Lead with your chest; hips and shoulders rise together.",
+          "why": "It moves the work off the quads onto the lower back.",
+          "pose": {
+            "trunk": 25,
+            "kneeFlex": -20
+          },
+          "detect": {
+            "metric": "trunkShin",
+            "bad": "> 15"
+          },
+          "refs": [
+            "myer2014",
+            "schoenfeld2010"
+          ],
+          "phase": "Stand"
         }
       ],
       "variations": []
@@ -7571,6 +10343,128 @@
           "elbowFlex": 0
         }
       ],
+      "setup": [
+        "Feet about shoulder width, toes turned out a little.",
+        "Lock the weight overhead on straight arms: a bar or two weights in both hands, or one weight in one hand; without a weight, arms straight up.",
+        "Breathe in and brace before each rep."
+      ],
+      "cues": [
+        {
+          "joint": "knees",
+          "cue": "Knees track over your toes, not inward.",
+          "why": "Knees caving in is the most common fault and puts sideways stress on the knee.",
+          "refs": [
+            "myer2014",
+            "schoenfeld2010"
+          ]
+        },
+        {
+          "joint": "feet",
+          "cue": "Whole foot down: heel, big toe, little toe.",
+          "why": "Stiff ankles make the heels rise and the knees cave; raise your heels on plates if needed.",
+          "refs": [
+            "macrum2012"
+          ]
+        },
+        {
+          "joint": "spine",
+          "cue": "Brace and keep your back flat to the bottom.",
+          "why": "A braced, neutral spine handles the load; rounding at the bottom raises stress on the lower back.",
+          "refs": [
+            "hartmann2013",
+            "hackett2013"
+          ]
+        },
+        {
+          "joint": "arms",
+          "cue": "Keep the arms locked and the weight over the middle of the foot.",
+          "why": "The weight stays balanced only when it is over the feet.",
+          "refs": [
+            "schoenfeld2010"
+          ]
+        }
+      ],
+      "mistakes": [
+        {
+          "id": "valgus",
+          "name": "Knees cave in",
+          "looks": "The knees move inside the line of the feet, often on the way up.",
+          "fix": "Push your knees out over your little toes; lighten the load.",
+          "why": "Weak or late hip abductors let the thigh roll in, which stresses the knee.",
+          "pose": {
+            "hipAbd": -15,
+            "hipRot": -22
+          },
+          "detect": {
+            "metric": "kneeValgus",
+            "bad": "> 10"
+          },
+          "refs": [
+            "myer2014"
+          ],
+          "phase": "Stand"
+        },
+        {
+          "id": "heels",
+          "name": "Heels lift",
+          "looks": "The heels come off the floor and weight shifts to the toes.",
+          "fix": "Sit back a little more, or squat with your heels on small plates.",
+          "why": "Limited ankle bend; it tips you and any weight forward and lets the knees cave in.",
+          "pose": {
+            "ankleDorsi": -12,
+            "kneeFlex": 5
+          },
+          "detect": {
+            "metric": "heelLift",
+            "bad": "> 1"
+          },
+          "refs": [
+            "macrum2012"
+          ],
+          "phase": "Bottom"
+        },
+        {
+          "id": "round",
+          "name": "Lower back rounds at the bottom",
+          "looks": "The pelvis tucks under and the lower back curls at the deepest point.",
+          "fix": "Stop just above the depth where your back starts to round, and brace harder.",
+          "why": "Rounding at the bottom moves stress from the muscles to the discs and ligaments, more so with a weight.",
+          "pose": {
+            "lumbar": 50,
+            "trunk": -8,
+            "neck": -10
+          },
+          "detect": {
+            "metric": "lumbar",
+            "bad": "> 15"
+          },
+          "refs": [
+            "hartmann2013",
+            "myer2014"
+          ],
+          "phase": "Bottom"
+        },
+        {
+          "id": "goodmorning",
+          "name": "Hips shoot up first",
+          "looks": "On the way up the hips rise but the chest stays down, turning the squat into a bend-over.",
+          "fix": "Lead with your chest; hips and shoulders rise together.",
+          "why": "It moves the work off the quads onto the lower back.",
+          "pose": {
+            "trunk": 25,
+            "kneeFlex": -20
+          },
+          "detect": {
+            "metric": "trunkShin",
+            "bad": "> 15"
+          },
+          "refs": [
+            "myer2014",
+            "schoenfeld2010"
+          ],
+          "phase": "Stand"
+        }
+      ],
       "variations": []
     },
     {
@@ -7578,6 +10472,9 @@
       "name": "Box squat",
       "match": "box|bench|chair|to bench",
       "change": "Sit back to a box or bench at about knee height, touch without relaxing, stand up. Wider stance and more upright shins than a free squat; with a bar on the back the trunk leans further, with a weight at the chest it stays more upright.",
+      "refs": [
+        "swinton2012"
+      ],
       "keyframes": [
         {
           "t": 0.0,
@@ -7691,8 +10588,127 @@
           }
         }
       ],
-      "refs": [
-        "swinton2012"
+      "setup": [
+        "Set a box or bench at about knee height behind you.",
+        "Feet a little wider than the shoulders, heels a short step in front of it.",
+        "Hold any weight as for a free squat: a bar on your back, or a weight at your chest or in your hands."
+      ],
+      "cues": [
+        {
+          "joint": "knees",
+          "cue": "Knees track over your toes, not inward.",
+          "why": "Knees caving in is the most common fault and puts sideways stress on the knee.",
+          "refs": [
+            "myer2014",
+            "schoenfeld2010"
+          ]
+        },
+        {
+          "joint": "feet",
+          "cue": "Whole foot down: heel, big toe, little toe.",
+          "why": "Stiff ankles make the heels rise and the knees cave; raise your heels on plates if needed.",
+          "refs": [
+            "macrum2012"
+          ]
+        },
+        {
+          "joint": "spine",
+          "cue": "Brace and keep your back flat to the bottom.",
+          "why": "A braced, neutral spine handles the load; rounding at the bottom raises stress on the lower back.",
+          "refs": [
+            "hartmann2013",
+            "hackett2013"
+          ]
+        },
+        {
+          "joint": "box",
+          "cue": "Touch the box lightly; do not relax onto it.",
+          "why": "Sitting down unloads the legs and drops the spine onto the box.",
+          "refs": [
+            "swinton2012"
+          ]
+        }
+      ],
+      "mistakes": [
+        {
+          "id": "valgus",
+          "name": "Knees cave in",
+          "looks": "The knees move inside the line of the feet, often on the way up.",
+          "fix": "Push your knees out over your little toes; lighten the load.",
+          "why": "Weak or late hip abductors let the thigh roll in, which stresses the knee.",
+          "pose": {
+            "hipAbd": -15,
+            "hipRot": -22
+          },
+          "detect": {
+            "metric": "kneeValgus",
+            "bad": "> 10"
+          },
+          "refs": [
+            "myer2014"
+          ],
+          "phase": "Stand"
+        },
+        {
+          "id": "heels",
+          "name": "Heels lift",
+          "looks": "The heels come off the floor and weight shifts to the toes.",
+          "fix": "Sit back a little more, or squat with your heels on small plates.",
+          "why": "Limited ankle bend; it tips you and any weight forward and lets the knees cave in.",
+          "pose": {
+            "ankleDorsi": -12,
+            "kneeFlex": 5
+          },
+          "detect": {
+            "metric": "heelLift",
+            "bad": "> 1"
+          },
+          "refs": [
+            "macrum2012"
+          ],
+          "phase": "Bottom"
+        },
+        {
+          "id": "round",
+          "name": "Lower back rounds at the bottom",
+          "looks": "The pelvis tucks under and the lower back curls at the deepest point.",
+          "fix": "Stop just above the depth where your back starts to round, and brace harder.",
+          "why": "Rounding at the bottom moves stress from the muscles to the discs and ligaments, more so with a weight.",
+          "pose": {
+            "lumbar": 50,
+            "trunk": -8,
+            "neck": -10
+          },
+          "detect": {
+            "metric": "lumbar",
+            "bad": "> 15"
+          },
+          "refs": [
+            "hartmann2013",
+            "myer2014"
+          ],
+          "phase": "Bottom"
+        },
+        {
+          "id": "goodmorning",
+          "name": "Hips shoot up first",
+          "looks": "On the way up the hips rise but the chest stays down, turning the squat into a bend-over.",
+          "fix": "Lead with your chest; hips and shoulders rise together.",
+          "why": "It moves the work off the quads onto the lower back.",
+          "pose": {
+            "trunk": 25,
+            "kneeFlex": -20
+          },
+          "detect": {
+            "metric": "trunkShin",
+            "bad": "> 15"
+          },
+          "refs": [
+            "myer2014",
+            "schoenfeld2010"
+          ],
+          "phase": "Stand"
+        }
       ],
       "variations": []
     }
