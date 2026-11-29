@@ -8561,7 +8561,8 @@
  },
  "10914": {
   "family": "squat",
-  "name": "bodyweight quarter squat"
+  "name": "bodyweight quarter squat",
+  "subtype": "quarter"
  },
  "10915": {
   "family": "single-leg-rdl",
@@ -10706,7 +10707,8 @@
   "equipment": "machine",
   "mods": {
    "position": "seated"
-  }
+  },
+  "subtype": "lever-seated"
  },
  "1233": {
   "family": "biceps-curl",
@@ -12112,12 +12114,14 @@
  "1434": {
   "family": "squat",
   "name": "smith low bar squat",
-  "equipment": "smith-machine"
+  "equipment": "smith-machine",
+  "subtype": "low-bar"
  },
  "1435": {
   "family": "squat",
   "name": "barbell low bar squat",
-  "equipment": "barbell"
+  "equipment": "barbell",
+  "subtype": "low-bar"
  },
  "1436": {
   "family": "squat",
@@ -12582,7 +12586,8 @@
  "1514": {
   "family": "squat",
   "name": "barbell quarter squat",
-  "equipment": "barbell"
+  "equipment": "barbell",
+  "subtype": "quarter"
  },
  "1515": {
   "family": "deadlift",
@@ -12968,7 +12973,7 @@
  "1572": {
   "family": "squat",
   "name": "lever seated one leg wide squat",
-  "subtype": "sumo",
+  "subtype": "lever-seated",
   "equipment": "machine",
   "mods": {
    "position": "seated",
@@ -12988,7 +12993,7 @@
  "1574": {
   "family": "squat",
   "name": "lever seated wide squat",
-  "subtype": "sumo",
+  "subtype": "lever-seated",
   "equipment": "machine",
   "mods": {
    "position": "seated",
@@ -15004,7 +15009,8 @@
  "1868": {
   "family": "squat",
   "name": "barbell low bar squat (with rack)",
-  "equipment": "barbell"
+  "equipment": "barbell",
+  "subtype": "low-bar"
  },
  "1869": {
   "family": "hip-abduction",

@@ -1699,5 +1699,41 @@
  "ace-wallsquat": {
   "cite": "American Council on Exercise. Wall squat. ACE Exercise Library.",
   "url": "https://www.acefitness.org/resources/everyone/exercise-library/69/wall-squat/"
+ },
+ "catalyst-wallmarch": {
+  "cite": "Catalyst Athletics. Wall sit march. Exercise library.",
+  "url": "https://catalystathletics.com/exercise/750/Wall-Sit-March/"
+ },
+ "loadmuscle-sidereach": {
+  "cite": "LoadMuscle. Half squat side reach. Exercise library.",
+  "url": "https://loadmuscle.com/exercises/half-squat-side-reach"
+ },
+ "physitrack-sidebend": {
+  "cite": "Physitrack. Overhead reach with side bend. Home exercise library.",
+  "url": "https://au.physitrack.com/home-exercise-video/overhead-reach---with-side-bend"
+ },
+ "fitnessdrum-deck": {
+  "cite": "Fitness Drum. Deck squats: how (and why) you should do them.",
+  "url": "https://fitnessdrum.com/deck-squats/"
+ },
+ "motra-deck": {
+  "cite": "Motra (Train Fitness). Kettlebell deck squat. Exercise library.",
+  "url": "https://motra.com/exercises/kettlebellDeckSquat"
+ },
+ "barbelllogic-squat": {
+  "cite": "Barbell Logic. How to squat: a beginner's guide (low-bar back squat).",
+  "url": "https://barbell-logic.com/how-to-squat-a-beginners-guide/"
+ },
+ "unc-partialsquat": {
+  "cite": "McClure C. Squat depth and knee loading (half and partial squats at 30-60 degrees of knee flexion). UNC Doctor of Physical Therapy portfolio, 2020.",
+  "url": "https://dptportfolios.web.unc.edu/wp-content/uploads/sites/2565/2020/05/McClureC_AdvOrtho.pdf"
+ },
+ "puregym-seatedlegpress": {
+  "cite": "PureGym. Seated leg press: how to do it. Exercise library.",
+  "url": "https://www.puregym.com/exercises/legs/quad-exercises/leg-presses/seated-leg-press/"
+ },
+ "liftosaur-seatedlegpress": {
+  "cite": "Liftosaur. Leverage machine seated leg press. Exercise library.",
+  "url": "https://liftosaur.com/exercises/leverage-machine-seated-leg-press"
  }
 }

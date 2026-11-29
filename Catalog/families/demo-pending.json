@@ -18,5 +18,11 @@
  "11058": "deadlift: hip support not described (Li)",
  "1038": "squat: lever chair squat machine not identified; shows the generic machine demo",
  "1583": "squat: sled reverse hack squat (facing the pad) not built; shows the generic machine demo",
- "3867": "squat: duck walk cannot step forward for real in a looping demo; the planted foot would have to slide"
+ "3867": "squat: duck walk cannot step forward for real in a looping demo; the planted foot would have to slide",
+ "0822": "squat: 'twist squat' reading not confirmed by good sources (when the trunk turns)",
+ "4137": "squat: 'band squat twist' reading not confirmed; sources disagree on the band path",
+ "6056": "squat: 'squatting alternate waves' reading not confirmed by good sources",
+ "4560": "squat: 'body extension' reading not confirmed by good sources",
+ "11784": "squat: 'explosive hang squat' reading not confirmed by good sources",
+ "1141": "squat: suspension straps held overhead: straps of fixed length from a high anchor do not reach hands held overhead through a full squat as staged"
 }
