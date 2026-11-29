@@ -87,8 +87,12 @@ struct HangHoldStaging: BodyStaging {
     let grips: [String: HandGrip]
     /// The hand round a towel or a forearm.
     let soft: HandGrip?
+    /// The most the working elbows bend in the keyframes: the top of the pull.
+    let end: Double
     private(set) var barHeight = PullUpStaging.barHeight
     private(set) var fixed: [PropPiece] = []
+    /// The extra lean back at the top, degrees.
+    private(set) var topLean = 0.0
 
     init?(_ guide: HowToGuide, _ body: Body3D, gear: Gear = .bar, hands: Hands, grip: Grip = .over,
           halfGrip: Double = 0.3, band: BarHangStaging.Band? = nil, neck: Neck = .front, resisted: Bool = false) {
@@ -111,6 +115,10 @@ struct HangHoldStaging: BodyStaging {
         self.resisted = resisted
         grips = ["r": r, "l": l]
         soft = body.grip("l", radius: hands == .towel ? 0.022 : 0.032, square: 0.3)
+        end = guide.keyframes.map { key in
+            let bends = BarHoldKit.bends(key.pose)
+            return hands == .both || hands == .either ? max(bends["r"] ?? 0, bends["l"] ?? 0) : bends["r"] ?? 0
+        }.max() ?? 0
         loaded = guide.equipment == "weighted" || guide.exerciseName.contains("weighted")
         switch gear {
         case .rings: kinds = band != nil ? [.rings, .band] : [.rings]
@@ -120,6 +128,19 @@ struct HangHoldStaging: BodyStaging {
         var low = Double.infinity
         for key in guide.keyframes { low = min(low, BarHoldKit.toes(body, frame(key.pose).body)) }
         if low < BarHangStaging.toesClear { barHeight += BarHangStaging.toesClear - low }
+        // When the arms alone cannot bring the chin over the bar, the body leans back a little
+        // more at the top (up to 18 degrees), which lifts the chin.
+        // The lean that every top posture (each keyframe with the whole chin target) needs.
+        for key in guide.keyframes {
+            let made = frame(key.pose, lean: 0)
+            guard let want = made.want, made.share > 0.99, made.chin < want else { continue }
+            var lean = 0.0
+            while lean < 18 {
+                lean += 3
+                if frame(key.pose, lean: lean).chin >= want { break }
+            }
+            topLean = max(topLean, lean)
+        }
         fixed = pieces()
     }
 
@@ -260,6 +281,15 @@ struct HangHoldStaging: BodyStaging {
     // MARK: The body
 
     func frame(_ pose: JointPose) -> (body: BodyFrame, props: [PropPiece]) {
+        let lean = topLean > 0 ? frame(pose, lean: 0).share * topLean : 0
+        let made = frame(pose, lean: lean)
+        return (made.body, made.props)
+    }
+
+    func frame(_ pose: JointPose, lean: Double)
+        -> (body: BodyFrame, props: [PropPiece], chin: Double, want: Double?, share: Double) {
+        var pose = pose
+        pose.angles["trunk"] = (pose.angles["trunk"] ?? 0) - lean
         var g = body.rotations(pose)
         let holds = holds(pose)
         let bends = BarHoldKit.bends(pose)
@@ -305,9 +335,43 @@ struct HangHoldStaging: BodyStaging {
         }
         // With a towel, the bar hand carries most of the weight.
         let centre: V? = hands == .towel ? mix(barHold("r"), towelHold(), 0.3) : nil
+        // The chin comes over the bar (or up to the hands on rings) at the top of the pull;
+        // the face stays behind the bar and clear of the working fist. Not for a pull behind
+        // the neck, a hang from a board, or a rope.
+        var chin: HoldFit.Chin?
+        var face = rods
+        let behind = neck == .behind || neck == .either && forward
+        switch gear {
+        case .bar, .lengthwise, .rings, .handles:
+            guard !behind else { break }
+            let working = holds.filter { !loose.contains($0.side) && $0.at.z >= z - 0.01 }
+            let bend = working.map { bends[$0.side] ?? 0 }.max() ?? 0
+            let top = gear == .rings || gear == .handles ? z : z + Self.barRadius
+            chin = HoldFit.Chin(top: top, bend: bend, end: end)
+            face += working.map(HoldFit.fist)
+            if gear == .handles {
+                // The strap above each handle.
+                face += working.map { HoldFit.Rod(a: $0.at + V(0, 0, 0.05), b: $0.at + V(0, 0, 1), radius: 0.03) }
+            }
+            if gear == .rings {
+                // The whole ring above the hand, and its strap.
+                let r = BarHangStaging.ringRadius
+                face += working.map { HoldFit.Rod(a: $0.at + V(0, -r, r), b: $0.at + V(0, r, r), radius: r + 0.02) }
+                face += working.map { HoldFit.Rod(a: $0.at + V(0, 0, 2 * r), b: $0.at + V(0, 0, 1), radius: 0.03) }
+            }
+        default:
+            break
+        }
+        // Near the top of a one-arm pull the head goes beside the working hand (to the free
+        // side) and behind it. Lower down the body hangs as before, the face away from nothing.
+        let top = (chin?.share ?? 0) > 0
+        if top, holds.count == 1 || hands == .towel, gear != .lengthwise, !behind {
+            away = V(0.95, 0.3, 0)
+        }
         let root = HoldFit.place(body, g, holds: holds, grips: grips, bends: bends,
                                  balance: hands == .towel ? [V(1, 0, 0), V(0, 1, 0)] : balance,
-                                 rods: rods, away: away, loose: loose, centre: centre, hanging: true)
+                                 rods: rods, away: away, loose: loose, centre: centre, hanging: true,
+                                 face: top ? face : [], chin: chin)
         var h = body.place(g, root: root)
         let thorax = g["thorax"] ?? .identity
         for hold in holds {
@@ -338,7 +402,8 @@ struct HangHoldStaging: BodyStaging {
             props += BarHangStaging.bandPieces(band, body: body, barHeight: barHeight, g, h, at: at,
                                                axis: gear == .rings ? V(0, 1, 0) : V(1, 0, 0))
         }
-        return (body.made(g, h, floor: 0), props)
+        return (body.made(g, h, floor: 0), props, HoldFit.chin(g, h)?.z ?? 0,
+                chin.flatMap { $0.share > 0 ? $0.want : nil }, chin?.share ?? 0)
     }
 
     /// Two bands, each from a kettlebell on the floor beside the body up to a belt at the hips:

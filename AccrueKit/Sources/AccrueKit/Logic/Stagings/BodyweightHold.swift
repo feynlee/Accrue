@@ -135,10 +135,14 @@ enum HoldFit {
     /// - `loose`: sides whose arm may bend more than its keyframe asks (a straight arm that only
     ///   helps, as in an archer pull), so the other arm sets the height.
     /// - `centre`: where the weight goes, if not under the middle of the holds.
-    /// Returns the root and the placed bone heads (before the arms are fitted).
+    /// - `face`: what the face must stay out of (the rods, and the working fist), if not `rods`.
+    /// - `chin`: a height the chin must reach at the top: the working elbows bend further (up to
+    ///   `deepest`) until it is there.
+    /// Returns the root (before the arms are fitted).
     static func place(_ body: Body3D, _ g: [String: M], holds: [Hold], grips: [String: HandGrip],
                       bends: [String: Double], balance: [V], rods: [Rod], away: V,
-                      loose: Set<String> = [], centre: V? = nil, hanging: Bool = false) -> V {
+                      loose: Set<String> = [], centre: V? = nil, hanging: Bool = false,
+                      face: [Rod]? = nil, chin: Chin? = nil) -> V {
         let rel = body.place(g, root: V(0, 0, 0))
         // The weight without the arms; each working arm adds a twentieth halfway to its hold.
         let w = body.balance(g, rel)
@@ -157,21 +161,23 @@ enum HoldFit {
         // the hanging solution, not the one over the bar.
         var under: [(V) -> Double] = []
         if hanging {
-            for hold in holds {
+            // Only the holds that carry the body: a helping hand well below the others (a
+            // towel) does not.
+            let highest = holds.map(\.at.z).max() ?? 0
+            for hold in holds where hold.at.z > highest - 0.1 {
                 guard let shoulder = rel["humerus.\(hold.side)"] else { continue }
                 guess.z = min(guess.z, hold.at.z - 0.3 - shoulder.z)
                 under.append { r in max(0, shoulder.z + r.z - hold.at.z) * 3 }
             }
         }
 
-        func reach(_ hold: Hold) -> ((V) -> Double)? {
+        func reach(_ hold: Hold, _ bends: [String: Double]) -> ((V) -> Double)? {
             guard let shoulder = rel["humerus.\(hold.side)"], let grip = grips[hold.side] else { return nil }
             let d = body.reach(hold.side, grip, bend: bends[hold.side] ?? 0)
             // A loose arm only must not be too short: it bends as far as the others need.
             if loose.contains(hold.side) { return { r in max(0, (shoulder + r - hold.at).length - d) } }
             return { r in (shoulder + r - hold.at).length - d }
         }
-        let reaches = holds.compactMap(reach) + under
         func weight(_ r: V) -> V {
             var sum = (w + r) * 0.9, mass = 0.9
             for hold in holds {
@@ -185,19 +191,96 @@ enum HoldFit {
             balance.filter { except == nil || abs($0.unit.dot(except!.unit)) < 0.5 }
                 .map { dir in { r in (weight(r) - centre).dot(dir.unit) } }
         }
-        var root = solve(guess, reaches + balancing(except: nil))
-        guard !rods.isEmpty else { return root }
-        var held: Double?
-        for _ in 0..<16 {
-            let h = body.place(g, root: root)
-            let deep = depth(rods, in: body.bulk(g, h, walls: false), clear: 0.004)
-            if deep <= 0 { break }
-            let at = root.dot(away.unit) + deep + 0.002
-            held = max(held ?? at, at)
-            let hold = held!
-            root = solve(root, reaches + balancing(except: away) + [{ r in (r.dot(away.unit) - hold) * 3 }])
+        let face = face ?? rods
+        func fit(_ bends: [String: Double]) -> V {
+            let reaches = holds.compactMap { reach($0, bends) } + under
+            var root = solve(guess, reaches + balancing(except: nil))
+            guard !rods.isEmpty || !face.isEmpty else { return root }
+            var held: Double?
+            // The body gives way by 12 cm at most.
+            let limit = root.dot(away.unit) + 0.12
+            for _ in 0..<16 {
+                let h = body.place(g, root: root)
+                let deep = max(depth(rods, in: body.bulk(g, h, walls: false), clear: 0.004),
+                               faceDepth(face, g, h, clear: 0.012))
+                if deep <= 0 { break }
+                let at = root.dot(away.unit) + deep + 0.002
+                held = min(limit, max(held ?? at, at))
+                let hold = held!
+                root = solve(root, reaches + balancing(except: away) + [{ r in (r.dot(away.unit) - hold) * 3 }])
+            }
+            return root
         }
-        return root
+        let root = fit(bends)
+        guard let chin, chin.share > 0 else { return root }
+        func height(_ r: V) -> Double { Self.chin(g, body.place(g, root: r))?.z ?? 0 }
+        let natural = height(root)
+        guard natural < chin.want else { return root }
+        let target = natural + (chin.want - natural) * chin.share
+        // Bend the working elbows further, as little as reaches the target.
+        let working = holds.map(\.side).filter { !loose.contains($0) }
+        func bent(_ k: Double) -> [String: Double] {
+            var b = bends
+            for s in working { let b0 = bends[s] ?? 0; b[s] = b0 + max(0, chin.deepest - b0) * k }
+            return b
+        }
+        let full = fit(bent(1))
+        if height(full) <= target { return full }
+        var lo = 0.0, hi = 1.0, best = full
+        for _ in 0..<10 {
+            let k = (lo + hi) / 2
+            let r = fit(bent(k))
+            if height(r) >= target { hi = k; best = r } else { lo = k }
+        }
+        return best
+    }
+
+    /// Where the chin comes up to at the top of a pull.
+    struct Chin: Sendable {
+        /// The height the chin should reach (the top of the bar and a little over).
+        var want: Double
+        /// How far into the top the posture is: 0 below it, 1 at it.
+        var share: Double
+        /// The most the working elbows may bend, degrees.
+        var deepest = PullUpStaging.deepest
+
+        /// The chin over the bar at `top` (the bar's top) by `over`, for a posture whose working
+        /// elbows bend `bend` in a pull that ends at `end`: it comes in over the last 40 degrees.
+        init(top: Double, over: Double = 0.03, bend: Double, end: Double) {
+            want = top + over
+            // Only a pull that reaches the top (its keyframes bend the elbows 90 or more).
+            let u = end < 90 ? 0 : min(1, max(0, (bend - (end - 40)) / 40))
+            share = u * u * (3 - 2 * u)
+        }
+    }
+
+    /// The chin: in front of and a little above the base of the neck, in the head's own axes.
+    static func chin(_ g: [String: M], _ h: [String: V]) -> V? {
+        guard let neck = h["neck"] else { return nil }
+        return neck + (g["head"] ?? g["thorax"] ?? .identity) * V(0, -0.114, 0.03)
+    }
+
+    /// How deep the rods go into the face, from the chin to the brow, at most (metres; 0 or
+    /// less when clear by `clear`).
+    static func faceDepth(_ rods: [Rod], _ g: [String: M], _ h: [String: V], clear: Double) -> Double {
+        guard !rods.isEmpty, let neck = h["neck"] else { return -1 }
+        let turn = g["head"] ?? g["thorax"] ?? .identity
+        var worst = -1.0
+        for (forward, up) in PullUpStaging.face {
+            let p = neck + turn * V(0, -forward, up)
+            for rod in rods {
+                let ab = rod.b - rod.a
+                let t = min(1, max(0, (p - rod.a).dot(ab) / max(1e-12, ab.dot(ab))))
+                worst = max(worst, rod.radius + clear - (p - (rod.a + ab * t)).length)
+            }
+        }
+        return worst
+    }
+
+    /// The fist round a hold, as a rod the face must stay out of.
+    static func fist(_ hold: Hold) -> Rod {
+        Rod(a: hold.at - hold.across.unit * 0.05 + V(0, 0, 0.015),
+            b: hold.at + hold.across.unit * 0.05 + V(0, 0, 0.015), radius: 0.045)
     }
 
     /// The elbow's way for a hand on a hold: the keyframe's own elbow, square to the line

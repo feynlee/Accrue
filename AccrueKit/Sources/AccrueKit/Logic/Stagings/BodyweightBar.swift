@@ -25,6 +25,10 @@ struct BarHangStaging: BodyStaging {
     static let toesClear = 0.1
     /// How far in front of the bar a hand holds a handle of the neutral grip.
     static let handleOut = 0.21
+    /// How far the top of the chin comes over the top of the bar.
+    static let chinOver = 0.03
+    /// A pull whose lowest keyframe bends the elbows this far (degrees) or more is a top-half rep.
+    static let halfStart = 45.0
     /// The rings: inner radius of the round, and how far above the hands the straps tie on.
     static let ringRadius = 0.09, strapTop = 0.75
     /// How far back of the rings the body may hang at the top, metres.
@@ -117,7 +121,11 @@ struct BarHangStaging: BodyStaging {
             }
             return pieces
         }
-        var pieces = [Plan.rod(V(-0.66, 0, z), V(0.66, 0, z), Self.barRadius, .metal)]
+        // With handles the bar stops at each handle: nothing crosses behind the head.
+        var pieces = grip == .neutral
+            ? [Plan.rod(V(-0.66, 0, z), V(-halfGrip, 0, z), Self.barRadius, .metal),
+               Plan.rod(V(halfGrip, 0, z), V(0.66, 0, z), Self.barRadius, .metal)]
+            : [Plan.rod(V(-0.66, 0, z), V(0.66, 0, z), Self.barRadius, .metal)]
         for x in [-0.62, 0.62] {
             pieces.append(Plan.rod(V(x, 0, 0), V(x, 0, z + 0.04), 0.03, .metal))
             pieces.append(Plan.box(V(x, 0, 0.02), (0.09, 1.0, 0.04), .metal))
@@ -178,7 +186,7 @@ struct BarHangStaging: BodyStaging {
         // At the top the chin is over the bar, as far as the arms can fold.
         let headTurn = g["head"] ?? thorax
         let chin = neck + headTurn * V(0, -0.114, 0.03)
-        let want = z0 + Self.barRadius + 0.014 - chin.z
+        let want = z0 + Self.barRadius + Self.chinOver - chin.z
         let deepest = PullUpStaging.deepest
         let hang = hips(bend: 6, y: y)
         var z = hang + (min(want, hips(bend: deepest, y: y)) - hang) * u
@@ -197,6 +205,17 @@ struct BarHangStaging: BodyStaging {
             while lean < 0.05, hips(bend: deepest, y: y + lean) < want { lean += 0.005 }
             y += lean * u * u
             z = hang + (min(want, hips(bend: deepest, y: y)) - hang) * u
+        } else if gear == .bar {
+            // Handles: nothing passes in front of the face. The body moves forward or back
+            // under the handles, as little as lets the arms bring the chin over them.
+            var best = 0.0
+            for k in 1...30 {
+                for lean in [0.005 * Double(k), -0.005 * Double(k)] where hips(bend: deepest, y: y + best) < want {
+                    if hips(bend: deepest, y: y + lean) > hips(bend: deepest, y: y + best) { best = lean }
+                }
+            }
+            y += best * u * u
+            z = hang + (min(want, hips(bend: deepest, y: y)) - hang) * u
         } else if gear == .rings {
             // Nothing passes in front of the face: the rings come down beside it, in front of
             // the shoulders, and the body hangs back behind them as far as the chin needs.
@@ -206,6 +225,14 @@ struct BarHangStaging: BodyStaging {
             z = hang + (min(want, hips(bend: deepest, y: y)) - hang) * u
         }
 
+        if held == nil, progress.low >= Self.halfStart {
+            // A pull that never straightens the arms (a top-half rep): each posture keeps its
+            // own elbow bend, and the top still brings the chin over the bar.
+            let top = progress.high
+            let w = min(1, max(0, (bend - progress.low) / max(1, top - progress.low)))
+            let high = min(want, hips(bend: deepest, y: y))
+            z = hips(bend: bend, y: y) + (high - hips(bend: top, y: y)) * w
+        }
         let root = V(0, y, z)
         var h = body.place(g, root: root)
         for (s, m) in [("r", 1.0), ("l", -1.0)] {

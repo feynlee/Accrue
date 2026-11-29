@@ -82,7 +82,7 @@ enum BodyweightStagings {
                                       "parallel", "hammer", "shoulder", "width", "chin", "chins", "mixed"]
             var known: Set<String> = ["pull", "up", "ups"]
             switch guide.subtypeID {
-            case nil:
+            case nil, "rings":
                 known.formUnion(["weighted", "hang", "on", "dip", "cage", "ring"])
             case "negative", "top-hold", "top-half":
                 known.formUnion(["negative", "isometric", "and", "hold", "top", "half", "bent", "arms", "eccentric"])
@@ -101,7 +101,8 @@ enum BodyweightStagings {
             }
             guard said.isSubset(of: known.union(grips)) else { return nil }
             // Rings take only plain, wide and chin-up pulls; a band only the plain lift.
-            if rings && guide.subtypeID != nil { return nil }
+            if rings && guide.subtypeID != nil && guide.subtypeID != "rings" { return nil }
+            if guide.subtypeID == "rings" && !rings { return nil }
             if band && guide.subtypeID != "assisted" { return nil }
             let under = !said.isDisjoint(with: ["chin", "chins", "reverse", "supinated", "biceps"])
             let neutral = !said.isDisjoint(with: ["neutral", "parallel", "hammer"])
@@ -176,7 +177,7 @@ enum BodyweightStagings {
         case "board-90", "board-135":
             guard plain, only(["handboard", "hangboard", "hang", "with", "90", "135", "degree", "elbow"]) else { return nil }
             return HangHoldStaging(guide, body, gear: .board(radius: 0.012), hands: .both, halfGrip: 0.2)
-        case "seated", "seated-hold", "seated-raised":
+        case "seated", "seated-commando", "seated-hold", "seated-raised":
             // On the floor under a low bar; the heels up on a box with the legs elevated.
             guard plain, only(["seated", "narrow", "wide", "low", "bar", "position", "legs", "elevated", "commando",
                                "isometric", "hold"]) else { return nil }

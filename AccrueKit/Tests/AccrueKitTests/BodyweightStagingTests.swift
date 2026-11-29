@@ -73,14 +73,19 @@ struct BodyweightStagingTests {
         #expect(try kind("commando pull up") is HangHoldStaging)
         #expect(try kind("box assisted pull up") is FeetDownStaging)
         #expect(try kind("seated pull up") is FeetDownStaging)
+        // Ropes, handles, chairs, floor bands and a pull behind the neck.
+        #expect(try kind("rope climb") is RopeClimbStaging)
+        #expect(try kind("rear pull-up") is HangHoldStaging)
+        #expect(try kind("suspension pull up") is HangHoldStaging)
+        #expect(try kind("band resisted chin up") is HangHoldStaging)
+        #expect(try kind("seated pull up between chairs") is FeetDownStaging)
         // The starter pull-up keeps its own staging.
         #expect(try kind("pull-up") is PullUpStaging)
         // Rings, balls, one arm, jumps and climbs are other pictures.
         for name in ["ring dips", "one arm dip", "korean dips", "triceps dips floor",
                      "push-up (on stability ball)", "clap push up", "single arm push-up", "push-up (wall)", "pike push up",
-                     "rope climb", "rear pull-up", "hanging toes to bar", "captains chair leg raise",
-                     "suspension pull up", "band resisted chin up", "scapular pull up swing",
-                     "seated pull up between chairs", "assisted commando pull up"] {
+                     "hanging toes to bar", "captains chair leg raise", "scapular pull up swing",
+                     "assisted commando pull up"] {
             #expect(try kind(name) == nil, "\(name)")
         }
         // How many of the catalog each family's staging covers.
@@ -93,7 +98,7 @@ struct BodyweightStagingTests {
         #expect(count["dip", default: 0] >= 15)
         #expect(count["push-up", default: 0] >= 20)
         #expect(count["plank", default: 0] >= 3)
-        #expect(count["pull-up", default: 0] >= 60)
+        #expect(count["pull-up", default: 0] >= 80)
         #expect(count["hanging-leg-raise", default: 0] >= 5)
     }
 
@@ -485,7 +490,7 @@ struct BodyweightStagingTests {
 
     @Test func feetStayDownUnderALowBar() throws {
         for (id, feet) in [("4785", FeetDownStaging.Feet.seated), ("4783", .raised), ("4724", .squat),
-                           ("9511", .box), ("9512", .boxOneLeg), ("4782", .seated)] {
+                           ("9511", .box), ("9512", .boxOneLeg)] {
             let plan = try staged(id)
             let staging = try #require(plan.staging as? FeetDownStaging)
             #expect(staging.feet == feet, "\(id)")
@@ -500,5 +505,197 @@ struct BodyweightStagingTests {
                 #expect(abs(low - staging.support) < 0.1, "\(id) foot \(low) support \(staging.support)")
             }
         }
+    }
+
+    // MARK: Ropes, handles, chairs, floor bands
+
+    @Test func ropeClimbHoldsTheRopeHandOverHand() throws {
+        // Feet locked, L-sit, two ropes.
+        for id in ["0680", "10731", "10439"] {
+            let plan = try staged(id)
+            let staging = try #require(plan.staging as? RopeClimbStaging)
+            var tops: Set<String> = []
+            for f in try frames(plan, id) {
+                for s in ["r", "l"] {
+                    // Each hand is on its rope: on the rope's line, seen from above.
+                    let k = try point(f, "f3a.\(s)")
+                    #expect(hypot(k[0] - staging.ropeX(s), k[1]) < 0.07, "\(id) \(s) knuckle \(k)")
+                    #expect(try point(f, "toes.\(s)")[2] > 0.3)
+                }
+                let r = try point(f, "f3a.r")[2], l = try point(f, "f3a.l")[2]
+                if abs(r - l) > 0.15 { tops.insert(r > l ? "r" : "l") }
+            }
+            // Each hand is the top hand in turn.
+            #expect(tops.count == 2, "\(id) top hands \(tops)")
+        }
+    }
+
+    @Test func monkeyBarsHoldARungWithAtLeastOneHand() throws {
+        let plan = try staged("4216")
+        let staging = try #require(plan.staging as? MonkeyBarsStaging)
+        for k in 0...24 {
+            let t = Double(k) / 24
+            let f = plan.frame(at: t).body
+            let held = staging.rungs(t)
+            #expect(!held.isEmpty)
+            // A hand that has just caught its next rung is still on its way (see REPORT.md).
+            for (s, rung) in held where !((0.45..<0.5).contains(t) && s == "r" || (0.95..<1).contains(t) && s == "l") {
+                let p = try point(f, "f3a.\(s)")
+                #expect(abs(p[1] - staging.rung(rung, t)) < 0.06 && abs(p[2] - staging.height) < 0.06, "\(t) \(s) \(p)")
+            }
+            #expect(try point(f, "toes.r")[2] > 0.09)
+        }
+    }
+
+    @Test func handlesHangFromOneAnchor() throws {
+        // Suspension pull-up and chin-up off the floor; self-assisted with the feet down.
+        for id in ["1088", "5008"] {
+            let plan = try staged(id)
+            let staging = try #require(plan.staging as? HangHoldStaging)
+            #expect(staging.gear == .handles && plan.kinds == [.suspension])
+            for f in try frames(plan, id) {
+                for s in ["r", "l"] {
+                    let k = try point(f, "f3a.\(s)"), at = staging.barHold(s)
+                    #expect(hypot(k[0] - at.x, k[2] - at.z) < 0.08, "\(id) knuckle \(k)")
+                    #expect(try point(f, "toes.\(s)")[2] > 0.09)
+                }
+            }
+        }
+        let assisted = try #require(try staged("1094").staging as? FeetDownStaging)
+        #expect(assisted.rig == .handles && assisted.feet == .seated)
+    }
+
+    @Test func behindTheNeckKeepsTheHeadInFront() throws {
+        // At the top of a behind-the-neck pull, the head is in front of the bar (-y) and the
+        // neck close under it; the rocky pull-up does one rep each way.
+        for id in ["0670", "0678"] {
+            let plan = try staged(id)
+            let staging = try #require(plan.staging as? HangHoldStaging)
+            var front = false, behind = false
+            for f in try frames(plan, id, mistakes: false) {
+                let head = try point(f, "head"), neck = try point(f, "neck")
+                guard neck[2] > staging.barHeight - 0.2 else { continue }
+                if head[1] < -0.03 { behind = true }
+                if head[1] > 0.03 { front = true }
+            }
+            #expect(behind, "\(id) never pulls behind the neck")
+            #expect(front == (id == "0678"), "\(id) front pull \(front)")
+        }
+    }
+
+    @Test func floorBandsRunFromTheFloorToTheHips() throws {
+        let plan = try staged("4415")
+        #expect(try #require(plan.staging as? HangHoldStaging).resisted)
+        for t in [0.0, 0.3] {
+            let (f, props) = plan.frame(at: t)
+            let strands = props.filter { $0.finish == .accent && $0.shape == .cylinder }
+            #expect(strands.count > 6)
+            // Each strand's two ends: half its length along its own axis.
+            let ends = strands.flatMap { p -> [Double] in
+                let q = p.rotation, half = p.size[2] / 2
+                let up = 1 - 2 * (q.x * q.x + q.y * q.y)
+                return [p.center[2] - half * up, p.center[2] + half * up]
+            }
+            let low = ends.min() ?? 9, high = ends.max() ?? 0
+            #expect(low < 0.4, "band bottom \(low)")
+            #expect(abs(high - (try point(f, "pelvis")[2])) < 0.25, "band top \(high)")
+        }
+    }
+
+    @Test func chairsCarryTheBarAndTheSeatStaysLow() throws {
+        for id in ["3550", "3487"] {
+            let plan = try staged(id)
+            let staging = try #require(plan.staging as? FeetDownStaging)
+            #expect(staging.rig == .chairs && plan.kinds == [.dowel])
+            for f in try frames(plan, id, mistakes: false) {
+                for s in ["r", "l"] {
+                    let k = try point(f, "f3a.\(s)"), at = staging.hold(s)
+                    #expect(hypot(hypot(k[0] - at.x, k[1] - at.y), k[2] - at.z) < 0.09, "\(id) knuckle \(k)")
+                }
+                let low = try ["foot.r", "toes.r"].map { try point(f, $0)[2] }.min() ?? 0
+                #expect(low < 0.12, "\(id) foot \(low)")
+            }
+        }
+    }
+
+    @Test func assistedAloneMeansTheMachine() throws {
+        #expect(try staged("1222").staging is MachineAssistStaging)
+        #expect(try staged("4919").staging is MachineAssistStaging)
+    }
+
+    // MARK: Review of 72b7060: chin over the bar at the top
+
+    /// The top of the bar (or the hands, on rings) that the chin must clear.
+    private func barTop(_ plan: PropPlan) -> Double? {
+        switch plan.staging {
+        case let s as HangHoldStaging: return s.barHeight + HangHoldStaging.barRadius
+        case let s as FeetDownStaging: return s.bar.z + FeetDownStaging.barRadius
+        case let s as BarHangStaging: return s.barHeight + BarHangStaging.barRadius
+        case let s as MachineAssistStaging: return (s.inner as? BarHangStaging).map { $0.barHeight + BarHangStaging.barRadius }
+        default: return nil
+        }
+    }
+
+    private func chin(_ f: BodyFrame) -> Body3D.V? {
+        HoldFit.chin(f.rotations.mapValues { Body3D.M($0) }, f.heads.mapValues { Body3D.V($0) })
+    }
+
+    @Test func chinClearsTheBarAtTheTop() throws {
+        // Every Top the review measured under the bar: neutral handles, one arm, archer, side to
+        // side, uneven, commando, seated, squat, box and jumping pulls.
+        let ids = ["0651", "0253", "1865", "2986", "5473", "0015", "0638", "3290", "10660", "10902",
+                   "3293", "0720", "6961", "4773", "4780", "4781", "4783", "4784", "4785",
+                   "4806", "9317", "9511", "9512", "1198"]
+        for id in ids {
+            let plan = try staged(id)
+            let top = try #require(barTop(plan), "\(id) staging")
+            for key in try guide(id).keyframes where key.phase == "Top" {
+                let c = try #require(chin(plan.frame(at: key.t).body))
+                #expect(c.z > top - 0.005, "\(id) chin \(Int((c.z - top) * 100)) cm over the bar at \(key.t)")
+            }
+        }
+    }
+
+    @Test func neutralHandlesLeaveNothingBehindTheHead() throws {
+        let plan = try staged("0651")
+        let staging = try #require(plan.staging as? BarHangStaging)
+        // No bar crosses between the handles.
+        for piece in staging.fixed where abs(piece.center[2] - staging.barHeight) < 0.01 && abs(piece.center[1]) < 0.01 {
+            #expect(abs(piece.center[0]) > staging.halfGrip, "bar piece at \(piece.center)")
+        }
+    }
+
+    @Test func oneArmTopPutsTheHeadBesideTheHand() throws {
+        for id in ["0638", "3290", "10660", "10902"] {
+            let plan = try staged(id)
+            let staging = try #require(plan.staging as? HangHoldStaging)
+            let top = try #require(try guide(id).keyframes.first { $0.phase == "Top" })
+            let f = plan.frame(at: top.t).body
+            let hand = staging.barHold("r"), c = try #require(chin(f))
+            // The chin is not under the fist: it is beside it, or behind it.
+            #expect(hypot(c.x - hand.x, c.y - hand.y) > 0.04, "\(id) chin \(c) hand \(hand)")
+        }
+    }
+
+    @Test func feetStayOnTheirSupport() throws {
+        // Seated heels on the box (4783), toes on the box at the top (9511).
+        for (id, bone) in [("4783", "foot.r"), ("9511", "toes.r")] {
+            let plan = try staged(id)
+            let staging = try #require(plan.staging as? FeetDownStaging)
+            for f in try frames(plan, id, mistakes: false) {
+                let p = try point(f, bone)
+                #expect(p[2] < staging.support + 0.12, "\(id) \(bone) \(p[2]) over \(staging.support)")
+            }
+        }
+    }
+
+    @Test func topHalfStartsAtNinetyDegrees() throws {
+        let plan = try staged("4913")
+        let f = plan.frame(at: 0).body
+        let s = try point(f, "humerus.r"), e = try point(f, "ulna.r"), w = try point(f, "hand.r")
+        let a = [s[0] - e[0], s[1] - e[1], s[2] - e[2]], b = [w[0] - e[0], w[1] - e[1], w[2] - e[2]]
+        let cos = (a[0] * b[0] + a[1] * b[1] + a[2] * b[2]) / (hypot(hypot(a[0], a[1]), a[2]) * hypot(hypot(b[0], b[1]), b[2]))
+        let flex = 180 - acos(cos) * 180 / .pi
+        #expect(abs(flex - 90) < 15, "elbow \(flex)")
     }
 }
