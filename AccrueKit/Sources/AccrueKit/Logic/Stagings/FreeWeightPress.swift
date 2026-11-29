@@ -12,8 +12,9 @@ struct FreeWeightPressStaging: BodyStaging {
     typealias M = Body3D.M
 
     /// The bar's middle at the start, from the joint at the base of the neck, in the rib
-    /// cage's own axes: on the front of the deltoids at the top of the chest, under the chin.
-    static let onChest = V(0, -0.09, -0.015)
+    /// cage's own axes: high on the front of the deltoids at the top of the chest, under the
+    /// chin. High enough that the elbows come under the bar or a little in front of it.
+    static let onChest = V(0, -0.09, 0.0)
     /// How near the bar may come to the face and the head.
     static let clear = 0.02
     /// How near the bar may come to the rods of the shoulders where it rests on them.
@@ -102,7 +103,7 @@ struct FreeWeightPressStaging: BodyStaging {
         for (s, m) in FreeWeightLifter.sides {
             guard var grip = lifter.grips[s] else { continue }
             grip.wristBack += bend
-            let clean = thorax * (behind ? V(-m, 0.1, -0.6) : V(-m * 0.6, -0.6, -1))
+            let clean = thorax * (behind ? V(-m, 0.1, -0.6) : V(-m * 0.6, -0.9, -1))
             let flared = thorax * V(-m, 0.1, -0.35)
             body.hold(s, grip, at: bar + V(-m * lifter.half, 0, 0), across: V(-m, 0, 0), pole: clean + (flared - clean) * flare, &g, h)
         }

@@ -301,7 +301,9 @@ struct FreeWeightStagingTests {
             let plan = try staged(id)
             #expect(plan.staging is FreeWeightPressStaging)
             let frames = loop(plan)
-            try planted(frames)
+            // The elbows start in front of the bar in the rack and swing under it as the press
+            // starts, so the forearms move a little more than the 5.5 cm of other lifts.
+            try planted(frames, jump: 0.06)
             var top = V(0, 0, 0)
             for f in frames {
                 let bar = try #require(f.props.first)
