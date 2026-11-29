@@ -411,7 +411,8 @@
           ],
           "phase": "Lockout"
         }
-      ]
+      ],
+      "variations": []
     },
     {
       "id": "arnold",
@@ -579,7 +580,8 @@
           ],
           "phase": "Lockout"
         }
-      ]
+      ],
+      "variations": []
     },
     {
       "id": "landmine",
@@ -606,7 +608,7 @@
             "elevation": 0,
             "upRot": 10
           },
-          "note": "Bar end in front of the upper chest, hand(s) at the midline; tall half-kneeling, glute of the down leg squeezed.",
+          "note": "Bar end in front of the upper chest, hand(s) at the midline; stand tall in a split stance or half-kneel, glute of the back leg squeezed.",
           "refs": [
             "wellman-landmine",
             "szelog2016"
@@ -687,7 +689,8 @@
           ],
           "phase": "Press"
         }
-      ]
+      ],
+      "variations": []
     },
     {
       "id": "pike",
@@ -804,7 +807,210 @@
           ],
           "phase": "Bottom"
         }
-      ]
+      ],
+      "variations": []
+    },
+    {
+      "id": "handstand-hold",
+      "name": "Handstand hold",
+      "match": "handstand hold|^handstand$",
+      "change": "Hold a handstand: hands flat just outside the shoulders, arms straight by the ears, body stacked in one line over the hands; against a wall, chest to the wall with the hands a hand-span out from it.",
+      "keyframes": [
+        {
+          "t": 0.0,
+          "phase": "Hold",
+          "trunk": 176,
+          "lumbar": 0,
+          "hipFlex": 0,
+          "kneeFlex": 0,
+          "ankleDorsi": -30,
+          "shoulderFlex": 175,
+          "shoulderAbd": 15,
+          "shoulderRot": 30,
+          "elbowFlex": 0,
+          "wristExt": 85,
+          "scapula": {
+            "protraction": 0.2,
+            "elevation": 0.6,
+            "upRot": 50
+          },
+          "note": "Shoulders over the hands, hips over the shoulders, heels over the hips; arms straight by the ears, push tall; chest to the wall if used.",
+          "refs": [
+            "mcdonald2025",
+            "torokhtiy-wall-handstand",
+            "gmb-handstand"
+          ]
+        },
+        {
+          "t": 1.0,
+          "trunk": 176,
+          "lumbar": 0,
+          "hipFlex": 0,
+          "kneeFlex": 0,
+          "ankleDorsi": -30,
+          "shoulderFlex": 175,
+          "shoulderAbd": 15,
+          "shoulderRot": 30,
+          "elbowFlex": 0,
+          "wristExt": 85,
+          "scapula": {
+            "protraction": 0.2,
+            "elevation": 0.6,
+            "upRot": 50
+          }
+        }
+      ],
+      "steps": [
+        {
+          "phase": "Hold",
+          "text": "Hands flat just outside your shoulders, fingers spread. Against a wall, walk or kick up with your chest to the wall, hands about 15-20 cm from it. Push tall and hold one straight line."
+        }
+      ],
+      "mistakes": [
+        {
+          "id": "banana",
+          "name": "Arched back",
+          "looks": "The lower back arches and the legs hang behind the hands like a banana.",
+          "fix": "Ribs in, glutes tight, push tall through the shoulders.",
+          "why": "An arched line moves the load off the hands and strains the lower back.",
+          "pose": {
+            "lumbar": -25
+          },
+          "detect": {
+            "metric": "lumbar",
+            "bad": "< -15"
+          },
+          "refs": [
+            "mcdonald2025"
+          ],
+          "phase": "Hold"
+        },
+        {
+          "id": "short-arms",
+          "name": "Shoulders not open",
+          "looks": "The arms are angled in front of the head; the body is not stacked over the hands.",
+          "fix": "Push the floor away and bring the arms by the ears.",
+          "why": "Closed shoulders move the body off the base of support and make balance much harder.",
+          "pose": {
+            "shoulderFlex": -25
+          },
+          "detect": {
+            "metric": "armElevation",
+            "bad": "< 150"
+          },
+          "refs": [
+            "mcdonald2025"
+          ],
+          "phase": "Hold"
+        }
+      ],
+      "variations": []
+    },
+    {
+      "id": "wall-walk",
+      "name": "Wall walk",
+      "match": "wall walk",
+      "change": "From a plank with the feet against the wall, walk the feet up the wall and the hands back toward it until the chest is to the wall in a handstand, then walk back down.",
+      "keyframes": [
+        {
+          "t": 0.0,
+          "phase": "Plank",
+          "trunk": 75,
+          "lumbar": 0,
+          "hipFlex": 0,
+          "kneeFlex": 0,
+          "ankleDorsi": 0,
+          "shoulderFlex": 72,
+          "shoulderAbd": 20,
+          "shoulderRot": 30,
+          "elbowFlex": 5,
+          "wristExt": 90,
+          "scapula": {
+            "protraction": 0.3,
+            "elevation": 0,
+            "upRot": 14
+          },
+          "note": "Plank with the feet against the wall: hands under the shoulders, arms straight, body in one line.",
+          "refs": [
+            "gmb-handstand",
+            "torokhtiy-wall-handstand"
+          ]
+        },
+        {
+          "t": 0.5,
+          "phase": "Top",
+          "trunk": 176,
+          "lumbar": 0,
+          "hipFlex": 0,
+          "kneeFlex": 0,
+          "ankleDorsi": -30,
+          "shoulderFlex": 175,
+          "shoulderAbd": 15,
+          "shoulderRot": 30,
+          "elbowFlex": 0,
+          "wristExt": 85,
+          "scapula": {
+            "protraction": 0.2,
+            "elevation": 0.6,
+            "upRot": 50
+          },
+          "note": "Chest to the wall, hands about 15-20 cm from it under the shoulders; arms straight by the ears, body in one line.",
+          "refs": [
+            "torokhtiy-wall-handstand",
+            "gmb-handstand",
+            "mcdonald2025"
+          ]
+        },
+        {
+          "t": 1.0,
+          "trunk": 75,
+          "lumbar": 0,
+          "hipFlex": 0,
+          "kneeFlex": 0,
+          "ankleDorsi": 0,
+          "shoulderFlex": 72,
+          "shoulderAbd": 20,
+          "shoulderRot": 30,
+          "elbowFlex": 5,
+          "wristExt": 90,
+          "scapula": {
+            "protraction": 0.3,
+            "elevation": 0,
+            "upRot": 14
+          }
+        }
+      ],
+      "steps": [
+        {
+          "phase": "Plank",
+          "text": "Start in a plank with your feet against the wall, hands under your shoulders."
+        },
+        {
+          "phase": "Top",
+          "text": "Walk your feet up the wall and your hands back toward it, small steps, until your chest is to the wall and your body is straight. Walk back down the same way."
+        }
+      ],
+      "mistakes": [
+        {
+          "id": "banana",
+          "name": "Arched back",
+          "looks": "The lower back arches and the legs hang behind the hands like a banana.",
+          "fix": "Ribs in, glutes tight, push tall through the shoulders.",
+          "why": "An arched line moves the load off the hands and strains the lower back.",
+          "pose": {
+            "lumbar": -25
+          },
+          "detect": {
+            "metric": "lumbar",
+            "bad": "< -15"
+          },
+          "refs": [
+            "mcdonald2025"
+          ],
+          "phase": "Top"
+        }
+      ],
+      "variations": []
     },
     {
       "id": "handstand",
@@ -924,25 +1130,628 @@
           ],
           "phase": "Top"
         }
-      ]
+      ],
+      "variations": []
     },
     {
-      "id": "seated",
-      "name": "Seated press",
-      "match": "seated|bench seated|lever|machine|chair|smith seated",
-      "change": "Sitting with back support, hips and knees about 90°: same arm keyframes as the standing press."
-    },
-    {
-      "id": "dumbbell",
-      "name": "Dumbbell press",
-      "match": "dumbbell|kettlebell",
-      "change": "Dumbbells start at ear height, elbows about 30° in front of the body line; press up and slightly in. Same arm keyframes."
+      "id": "bodyweight",
+      "name": "Bodyweight press pattern",
+      "match": "^bodyweight standing military press$",
+      "change": "The press done with no load, to learn the pattern: the hands start at the front of the shoulders and press straight up.",
+      "keyframes": [
+        {
+          "t": 0.0,
+          "phase": "Rack",
+          "trunk": -3,
+          "lumbar": -5,
+          "neck": 0,
+          "shoulderFlex": 30,
+          "shoulderAbd": 15,
+          "shoulderRot": 65,
+          "elbowFlex": 148,
+          "forearm": 85,
+          "wristExt": 20,
+          "scapula": {
+            "protraction": 0,
+            "elevation": 0,
+            "upRot": 8
+          },
+          "note": "Hands at the front of the shoulders under the chin, just outside shoulder width; forearms near vertical, elbows under the hands.",
+          "refs": [
+            "stronglifts-ohp",
+            "lewis2022press",
+            "nsca-proficiency"
+          ]
+        },
+        {
+          "t": 0.15,
+          "phase": "Press",
+          "trunk": -6,
+          "lumbar": -8,
+          "neck": -12,
+          "shoulderFlex": 70,
+          "shoulderAbd": 40,
+          "shoulderRot": 70,
+          "elbowFlex": 110,
+          "forearm": 85,
+          "wristExt": 15,
+          "scapula": {
+            "protraction": 0.1,
+            "elevation": 0.15,
+            "upRot": 25
+          },
+          "note": "Chin back: the hands go straight up close past the chin and nose; elbows under the hands; hips stay over the feet.",
+          "refs": [
+            "flagg-hk",
+            "lewis2022press",
+            "stronglifts-ohp"
+          ]
+        },
+        {
+          "t": 0.45,
+          "phase": "Lockout",
+          "trunk": 2,
+          "lumbar": -4,
+          "neck": 0,
+          "shoulderFlex": 180,
+          "shoulderAbd": 10,
+          "shoulderRot": 40,
+          "elbowFlex": 0,
+          "forearm": 85,
+          "wristExt": 10,
+          "scapula": {
+            "protraction": 0.1,
+            "elevation": 0.4,
+            "upRot": 48
+          },
+          "note": "Arms straight by the ears, hands over the shoulders; head through, shoulders shrugged up; ribs down, glutes tight.",
+          "refs": [
+            "lewis2022press",
+            "cscca-military",
+            "mcclure2001"
+          ]
+        },
+        {
+          "t": 0.78,
+          "phase": "Lower",
+          "trunk": -6,
+          "lumbar": -8,
+          "neck": -12,
+          "shoulderFlex": 70,
+          "shoulderAbd": 40,
+          "shoulderRot": 70,
+          "elbowFlex": 110,
+          "forearm": 85,
+          "wristExt": 15,
+          "scapula": {
+            "protraction": 0.1,
+            "elevation": 0.15,
+            "upRot": 25
+          },
+          "note": "Chin back again and lower the hands the same straight line past the face to the shoulders.",
+          "refs": [
+            "flagg-hk",
+            "nsca-proficiency"
+          ]
+        },
+        {
+          "t": 1.0,
+          "trunk": -3,
+          "lumbar": -5,
+          "neck": 0,
+          "shoulderFlex": 30,
+          "shoulderAbd": 15,
+          "shoulderRot": 65,
+          "elbowFlex": 148,
+          "forearm": 85,
+          "wristExt": 20,
+          "scapula": {
+            "protraction": 0,
+            "elevation": 0,
+            "upRot": 8
+          }
+        }
+      ],
+      "setup": [
+        "Stand with heels about hip width, toes turned out a little.",
+        "Hands at the front of the shoulders, just outside shoulder width, as if holding a bar.",
+        "Squeeze glutes and brace, ribs down."
+      ],
+      "steps": [
+        {
+          "phase": "Rack",
+          "text": "Start with your hands at the front of your shoulders, forearms vertical."
+        },
+        {
+          "phase": "Press",
+          "text": "Pull your chin back and press your hands straight up past your face."
+        },
+        {
+          "phase": "Lockout",
+          "text": "Finish with straight arms by your ears, hands over your shoulders, shoulders shrugged up."
+        },
+        {
+          "phase": "Lower",
+          "text": "Lower your hands the same straight line to your shoulders."
+        }
+      ],
+      "mistakes": [
+        {
+          "id": "lean-back",
+          "name": "Leaning back",
+          "looks": "The lower back arches and the chest points up as you press.",
+          "fix": "Squeeze glutes, ribs down; use less weight.",
+          "why": "It turns the press into an incline press and loads the lower back.",
+          "pose": {
+            "trunk": -15,
+            "lumbar": -20
+          },
+          "detect": {
+            "metric": "lumbar",
+            "bad": "< -15"
+          },
+          "refs": [
+            "mckean2015"
+          ],
+          "phase": "Press"
+        },
+        {
+          "id": "short-lockout",
+          "name": "Bar stays in front",
+          "looks": "At the top the hands are in front of the head, arms angled forward.",
+          "fix": "Push your head through once the bar passes your forehead.",
+          "why": "The load sits forward of the shoulder and the arms never reach full elevation.",
+          "pose": {
+            "shoulderFlex": -25
+          },
+          "detect": {
+            "metric": "armElevation",
+            "bad": "< 150"
+          },
+          "refs": [
+            "mcclure2001",
+            "haff2016"
+          ],
+          "phase": "Lockout"
+        }
+      ],
+      "variations": []
     },
     {
       "id": "cuban",
       "name": "Cuban press",
       "match": "cuban",
-      "change": "Upright row to elbow height, rotate the forearms up to vertical, then press: light weight, a rotator cuff drill."
+      "change": "Upright row to elbow height, rotate the forearms up to vertical, then press: light weight, a rotator cuff drill.",
+      "variations": []
+    },
+    {
+      "id": "palms-in",
+      "name": "Palms-in (neutral grip) dumbbell press",
+      "match": "(dumbbell|kettlebell).*(palms? in|parallel grip|neutral grip)",
+      "change": "Palms face each other and the elbows stay in front of the body; the dumbbells start in front of the shoulders and finish over them.",
+      "keyframes": [
+        {
+          "t": 0.0,
+          "phase": "Rack",
+          "trunk": -2,
+          "lumbar": -4,
+          "neck": 0,
+          "shoulderFlex": 32,
+          "shoulderAbd": 15,
+          "shoulderRot": 50,
+          "elbowFlex": 140,
+          "forearm": 0,
+          "wristExt": 10,
+          "scapula": {
+            "protraction": 0,
+            "elevation": 0,
+            "upRot": 12
+          },
+          "note": "Dumbbells in front of the shoulders, palms facing each other; elbows down and forward, under or just in front of them.",
+          "refs": [
+            "coachweb-neutral-press",
+            "ace-seated-press"
+          ]
+        },
+        {
+          "t": 0.15,
+          "phase": "Press",
+          "trunk": -2,
+          "lumbar": -4,
+          "neck": 0,
+          "shoulderFlex": 110,
+          "shoulderAbd": 15,
+          "shoulderRot": 160,
+          "elbowFlex": 70,
+          "forearm": 0,
+          "wristExt": 10,
+          "scapula": {
+            "protraction": 0.1,
+            "elevation": 0.2,
+            "upRot": 35
+          },
+          "note": "Press straight up; the elbows stay in front of the body and do not flare out to the sides.",
+          "refs": [
+            "ace-seated-press",
+            "physionetwork-ohp"
+          ]
+        },
+        {
+          "t": 0.45,
+          "phase": "Lockout",
+          "trunk": 0,
+          "lumbar": -4,
+          "neck": 0,
+          "shoulderFlex": 185,
+          "shoulderAbd": 5,
+          "shoulderRot": 0,
+          "elbowFlex": 0,
+          "forearm": 0,
+          "wristExt": 10,
+          "scapula": {
+            "protraction": 0.1,
+            "elevation": 0.4,
+            "upRot": 48
+          },
+          "note": "Arms straight by the ears, dumbbells over the shoulders, palms still facing each other.",
+          "refs": [
+            "coachweb-neutral-press",
+            "garagegym-db-press",
+            "mcclure2001"
+          ]
+        },
+        {
+          "t": 0.78,
+          "phase": "Lower",
+          "trunk": -2,
+          "lumbar": -4,
+          "neck": 0,
+          "shoulderFlex": 110,
+          "shoulderAbd": 15,
+          "shoulderRot": 160,
+          "elbowFlex": 70,
+          "forearm": 0,
+          "wristExt": 10,
+          "scapula": {
+            "protraction": 0.1,
+            "elevation": 0.2,
+            "upRot": 35
+          },
+          "note": "Lower the dumbbells the same way to the front of the shoulders, elbows forward.",
+          "refs": [
+            "coachweb-neutral-press",
+            "ace-seated-press"
+          ]
+        },
+        {
+          "t": 1.0,
+          "trunk": -2,
+          "lumbar": -4,
+          "neck": 0,
+          "shoulderFlex": 32,
+          "shoulderAbd": 15,
+          "shoulderRot": 50,
+          "elbowFlex": 140,
+          "forearm": 0,
+          "wristExt": 10,
+          "scapula": {
+            "protraction": 0,
+            "elevation": 0,
+            "upRot": 12
+          }
+        }
+      ],
+      "setup": [
+        "Stand with feet about hip width, or sit tall against an upright backrest.",
+        "Dumbbells in front of the shoulders, palms facing each other, wrists straight.",
+        "Elbows down and forward, in front of the body.",
+        "Brace: ribs down, glutes tight."
+      ],
+      "steps": [
+        {
+          "phase": "Rack",
+          "text": "Hold the dumbbells in front of your shoulders, palms facing each other, elbows forward."
+        },
+        {
+          "phase": "Press",
+          "text": "Press straight up with the elbows staying in front of you."
+        },
+        {
+          "phase": "Lockout",
+          "text": "Finish with straight arms by your ears, dumbbells over your shoulders."
+        },
+        {
+          "phase": "Lower",
+          "text": "Lower under control to the front of your shoulders."
+        }
+      ],
+      "mistakes": [
+        {
+          "id": "lean-back",
+          "name": "Leaning back",
+          "looks": "The lower back arches and the chest points up as you press.",
+          "fix": "Brace: ribs down, glutes tight; use lighter dumbbells.",
+          "why": "It turns the press into an incline press and loads the lower back.",
+          "pose": {
+            "trunk": -15,
+            "lumbar": -20
+          },
+          "detect": {
+            "metric": "lumbar",
+            "bad": "< -15"
+          },
+          "refs": [
+            "ace-seated-press",
+            "mckean2015"
+          ],
+          "phase": "Press"
+        },
+        {
+          "id": "elbows-out",
+          "name": "Elbows flare out",
+          "looks": "The elbows swing out to the sides as you press, like a wide-elbow press.",
+          "fix": "Keep the elbows in front of you, under the dumbbells, and the palms facing each other.",
+          "why": "It turns the press into a wide-elbow press and loses the shoulder-friendly neutral position.",
+          "pose": {
+            "shoulderFlex": 20,
+            "shoulderAbd": 40,
+            "shoulderRot": -75
+          },
+          "detect": {
+            "metric": "shoulderAbd",
+            "bad": "> 45"
+          },
+          "refs": [
+            "ace-seated-press",
+            "physionetwork-ohp"
+          ],
+          "phase": "Press"
+        }
+      ],
+      "variations": []
+    },
+    {
+      "id": "kettlebell",
+      "name": "Kettlebell press",
+      "match": "kettlebell",
+      "change": "The kettlebell sits in the rack: handle low in the palm, bell resting on the back of the forearm, wrist straight, forearm vertical. Press it up with the elbow opening a little to the side; at the top the bell rests behind the forearm.",
+      "setup": [
+        "Clean the kettlebell to the rack: handle low in the palm, bell on the back of the forearm, close to the body.",
+        "Wrist straight, forearm vertical, elbow down near the ribs.",
+        "Brace: legs locked, glutes and abs tight."
+      ],
+      "steps": [
+        {
+          "phase": "Rack",
+          "text": "Start in the rack: bell on the back of your forearm, wrist straight, forearm vertical."
+        },
+        {
+          "phase": "Press",
+          "text": "Press up, letting the elbow open a little to the side so the forearm stays vertical."
+        },
+        {
+          "phase": "Lockout",
+          "text": "Finish with a straight arm by your ear, the bell resting behind the forearm."
+        },
+        {
+          "phase": "Lower",
+          "text": "Pull the bell back down to the rack under control."
+        }
+      ],
+      "mistakes": [
+        {
+          "id": "lean-back",
+          "name": "Leaning back",
+          "looks": "The lower back arches and the chest points up as you press.",
+          "fix": "Brace: ribs down, glutes tight; use lighter dumbbells.",
+          "why": "It turns the press into an incline press and loads the lower back.",
+          "pose": {
+            "trunk": -15,
+            "lumbar": -20
+          },
+          "detect": {
+            "metric": "lumbar",
+            "bad": "< -15"
+          },
+          "refs": [
+            "kbkings-press",
+            "breakingmuscle-kbpress"
+          ],
+          "phase": "Press"
+        }
+      ],
+      "variations": []
+    },
+    {
+      "id": "dumbbell",
+      "name": "Dumbbell press",
+      "match": "dumbbell",
+      "change": "A dumbbell in each hand, palms forward: they start just outside the shoulders at about ear height with the elbows under them, a little in front of the body line, and go up and slightly in to finish over the shoulders.",
+      "keyframes": [
+        {
+          "t": 0.0,
+          "phase": "Rack",
+          "trunk": -2,
+          "lumbar": -4,
+          "neck": 0,
+          "shoulderFlex": 50,
+          "shoulderAbd": 55,
+          "shoulderRot": 50,
+          "elbowFlex": 90,
+          "forearm": 85,
+          "wristExt": 10,
+          "scapula": {
+            "protraction": 0,
+            "elevation": 0,
+            "upRot": 12
+          },
+          "note": "Dumbbells just outside the shoulders at ear height, palms forward; elbows under them, a little in front of the body line.",
+          "refs": [
+            "ace-seated-press",
+            "barbend-db-press"
+          ]
+        },
+        {
+          "t": 0.15,
+          "phase": "Press",
+          "trunk": -2,
+          "lumbar": -4,
+          "neck": 0,
+          "shoulderFlex": 139,
+          "shoulderAbd": 49,
+          "shoulderRot": 100,
+          "elbowFlex": 60,
+          "forearm": 85,
+          "wristExt": 10,
+          "scapula": {
+            "protraction": 0.1,
+            "elevation": 0.2,
+            "upRot": 35
+          },
+          "note": "Press up and slightly in; forearms stay about vertical, elbows under the dumbbells; ribs down.",
+          "refs": [
+            "barbend-db-press",
+            "garagegym-db-press"
+          ]
+        },
+        {
+          "t": 0.45,
+          "phase": "Lockout",
+          "trunk": 0,
+          "lumbar": -4,
+          "neck": 0,
+          "shoulderFlex": 185,
+          "shoulderAbd": 5,
+          "shoulderRot": 40,
+          "elbowFlex": 0,
+          "forearm": 85,
+          "wristExt": 10,
+          "scapula": {
+            "protraction": 0.1,
+            "elevation": 0.4,
+            "upRot": 48
+          },
+          "note": "Arms straight by the ears, dumbbells over the shoulders; wrists straight, shoulders up a little.",
+          "refs": [
+            "barbend-db-press",
+            "garagegym-db-press",
+            "mcclure2001"
+          ]
+        },
+        {
+          "t": 0.78,
+          "phase": "Lower",
+          "trunk": -2,
+          "lumbar": -4,
+          "neck": 0,
+          "shoulderFlex": 139,
+          "shoulderAbd": 49,
+          "shoulderRot": 100,
+          "elbowFlex": 60,
+          "forearm": 85,
+          "wristExt": 10,
+          "scapula": {
+            "protraction": 0.1,
+            "elevation": 0.2,
+            "upRot": 35
+          },
+          "note": "Lower the same way under control until the dumbbells are back at ear height.",
+          "refs": [
+            "ace-seated-press",
+            "garagegym-db-press"
+          ]
+        },
+        {
+          "t": 1.0,
+          "trunk": -2,
+          "lumbar": -4,
+          "neck": 0,
+          "shoulderFlex": 50,
+          "shoulderAbd": 55,
+          "shoulderRot": 50,
+          "elbowFlex": 90,
+          "forearm": 85,
+          "wristExt": 10,
+          "scapula": {
+            "protraction": 0,
+            "elevation": 0,
+            "upRot": 12
+          }
+        }
+      ],
+      "setup": [
+        "Stand with feet about hip width, or sit tall against an upright backrest with the feet flat.",
+        "Bring the dumbbells to the shoulders: palms forward, just outside the shoulders at about ear height.",
+        "Elbows under the dumbbells and a little in front of the body; wrists straight.",
+        "Brace: ribs down, glutes tight."
+      ],
+      "steps": [
+        {
+          "phase": "Rack",
+          "text": "Start with the dumbbells just outside your shoulders at ear height, palms forward, elbows under them."
+        },
+        {
+          "phase": "Press",
+          "text": "Press both dumbbells up and slightly in, forearms vertical; keep your ribs down."
+        },
+        {
+          "phase": "Lockout",
+          "text": "Finish with straight arms by your ears and the dumbbells over your shoulders."
+        },
+        {
+          "phase": "Lower",
+          "text": "Lower them the same way, under control, back to ear height."
+        }
+      ],
+      "mistakes": [
+        {
+          "id": "lean-back",
+          "name": "Leaning back",
+          "looks": "The lower back arches and the chest points up as you press.",
+          "fix": "Brace: ribs down, glutes tight; use lighter dumbbells.",
+          "why": "It turns the press into an incline press and loads the lower back.",
+          "pose": {
+            "trunk": -15,
+            "lumbar": -20
+          },
+          "detect": {
+            "metric": "lumbar",
+            "bad": "< -15"
+          },
+          "refs": [
+            "ace-seated-press",
+            "mckean2015"
+          ],
+          "phase": "Press"
+        },
+        {
+          "id": "short-lockout",
+          "name": "Dumbbells stay in front",
+          "looks": "At the top the dumbbells are in front of the head, arms angled forward.",
+          "fix": "Press up and slightly back until the arms are by your ears.",
+          "why": "The load sits forward of the shoulder and the arms never reach full elevation.",
+          "pose": {
+            "shoulderFlex": -25
+          },
+          "detect": {
+            "metric": "armElevation",
+            "bad": "< 150"
+          },
+          "refs": [
+            "barbend-db-press",
+            "mcclure2001"
+          ],
+          "phase": "Lockout"
+        }
+      ],
+      "variations": []
+    },
+    {
+      "id": "seated",
+      "name": "Seated press",
+      "match": "seated|bench seated|lever|machine|chair|smith seated",
+      "change": "Sitting with back support, hips and knees about 90°: same arm keyframes as the standing press.",
+      "variations": []
     }
   ],
   "easier": [
@@ -1229,6 +2038,51 @@
       "key": "rippetoe2017press",
       "cite": "Rippetoe M. The standing overhead press. Starting Strength, June 9, 2017.",
       "url": "https://startingstrength.com/article/the-standing-overhead-press"
+    },
+    {
+      "key": "ace-seated-press",
+      "cite": "American Council on Exercise. Exercise library: seated overhead press (dumbbells). Accessed 2026-11-28.",
+      "url": "https://www.acefitness.org/resources/everyone/exercise-library/45/seated-overhead-press/"
+    },
+    {
+      "key": "barbend-db-press",
+      "cite": "BarBend. How to do the dumbbell shoulder press. Accessed 2026-11-28.",
+      "url": "https://barbend.com/dumbbell-shoulder-press/"
+    },
+    {
+      "key": "garagegym-db-press",
+      "cite": "Garage Gym Reviews. Dumbbell shoulder press: how to, muscles worked and benefits. Accessed 2026-11-28.",
+      "url": "https://www.garagegymreviews.com/dumbbell-shoulder-press"
+    },
+    {
+      "key": "coachweb-neutral-press",
+      "cite": "Coach. How to do the neutral-grip shoulder press. Accessed 2026-11-28.",
+      "url": "https://coachweb.com/exercises/shoulder-exercises/3190/1-neutral-grip-shoulder-press"
+    },
+    {
+      "key": "physionetwork-ohp",
+      "cite": "Bowman E. The best damn overhead press article for physios. Physio Network. Accessed 2026-11-28.",
+      "url": "https://www.physio-network.com/blog/best-damn-overhead-press-article-physios/"
+    },
+    {
+      "key": "kbkings-press",
+      "cite": "Kettlebell Kings. Kettlebell foundations: overhead press. Accessed 2026-11-28.",
+      "url": "https://kettlebellkings.com/blog/kettlebell-foundations-overhead-press/"
+    },
+    {
+      "key": "breakingmuscle-kbpress",
+      "cite": "Read A. How to do the perfect kettlebell press. Breaking Muscle, 2022.",
+      "url": "https://breakingmuscle.com/how-to-do-the-perfect-kettlebell-press/"
+    },
+    {
+      "key": "gmb-handstand",
+      "cite": "GMB Fitness. Freestanding handstand: chest-to-wall and back-to-wall drills. Accessed 2026-11-28.",
+      "url": "https://gmb.io/freestanding-handstand/"
+    },
+    {
+      "key": "torokhtiy-wall-handstand",
+      "cite": "Kononov O, Torokhtiy O. How to do a wall handstand. Torokhtiy. Accessed 2026-11-28.",
+      "url": "https://torokhtiy.com/blogs/guides/how-to-do-a-wall-handstand"
     }
   ],
   "confidence": "high"

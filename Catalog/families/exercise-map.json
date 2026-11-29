@@ -1900,7 +1900,7 @@
  "0290": {
   "family": "overhead-press",
   "name": "dumbbell bench seated press",
-  "subtype": "seated",
+  "subtype": "dumbbell",
   "equipment": "dumbbell",
   "mods": {
    "position": "seated"
@@ -1967,7 +1967,7 @@
  "0299": {
   "family": "overhead-press",
   "name": "dumbbell cuban press",
-  "subtype": "dumbbell",
+  "subtype": "cuban",
   "equipment": "dumbbell"
  },
  "0300": {
@@ -2657,7 +2657,7 @@
  "0388": {
   "family": "overhead-press",
   "name": "dumbbell seated alternate press",
-  "subtype": "seated",
+  "subtype": "dumbbell",
   "equipment": "dumbbell",
   "mods": {
    "position": "seated",
@@ -2799,7 +2799,7 @@
  "0404": {
   "family": "overhead-press",
   "name": "dumbbell seated shoulder press (parallel grip)",
-  "subtype": "seated",
+  "subtype": "palms-in",
   "equipment": "dumbbell",
   "mods": {
    "position": "seated"
@@ -2808,7 +2808,7 @@
  "0405": {
   "family": "overhead-press",
   "name": "dumbbell seated shoulder press",
-  "subtype": "seated",
+  "subtype": "dumbbell",
   "equipment": "dumbbell",
   "mods": {
    "position": "seated"
@@ -2964,7 +2964,7 @@
  "0424": {
   "family": "overhead-press",
   "name": "dumbbell standing one arm palm in press",
-  "subtype": "dumbbell",
+  "subtype": "palms-in",
   "equipment": "dumbbell",
   "mods": {
    "position": "standing",
@@ -2993,7 +2993,7 @@
  "0427": {
   "family": "overhead-press",
   "name": "dumbbell standing palms in press",
-  "subtype": "dumbbell",
+  "subtype": "palms-in",
   "equipment": "dumbbell",
   "mods": {
    "position": "standing"
@@ -3487,7 +3487,7 @@
  "0520": {
   "family": "overhead-press",
   "name": "kettlebell alternating press",
-  "subtype": "dumbbell",
+  "subtype": "kettlebell",
   "equipment": "kettlebell",
   "mods": {
    "side": "alternating"
@@ -3519,7 +3519,7 @@
  "0524": {
   "family": "overhead-press",
   "name": "kettlebell bent press",
-  "subtype": "dumbbell",
+  "subtype": "kettlebell",
   "equipment": "kettlebell"
  },
  "0525": {
@@ -3618,7 +3618,7 @@
  "0539": {
   "family": "overhead-press",
   "name": "kettlebell one arm military press to the side",
-  "subtype": "dumbbell",
+  "subtype": "kettlebell",
   "equipment": "kettlebell",
   "mods": {
    "side": "single"
@@ -3652,7 +3652,7 @@
  "0543": {
   "family": "overhead-press",
   "name": "kettlebell pirate supper legs",
-  "subtype": "dumbbell",
+  "subtype": "kettlebell",
   "equipment": "kettlebell"
  },
  "0544": {
@@ -3669,7 +3669,7 @@
  "0546": {
   "family": "overhead-press",
   "name": "kettlebell seated press",
-  "subtype": "seated",
+  "subtype": "kettlebell",
   "equipment": "kettlebell",
   "mods": {
    "position": "seated"
@@ -3678,7 +3678,7 @@
  "0547": {
   "family": "overhead-press",
   "name": "kettlebell seesaw press",
-  "subtype": "dumbbell",
+  "subtype": "kettlebell",
   "equipment": "kettlebell"
  },
  "0548": {
@@ -3715,7 +3715,7 @@
  "0553": {
   "family": "overhead-press",
   "name": "kettlebell two arm military press",
-  "subtype": "dumbbell",
+  "subtype": "kettlebell",
   "equipment": "kettlebell"
  },
  "0554": {
@@ -8827,7 +8827,7 @@
  "10998": {
   "family": "overhead-press",
   "name": "wall facing single leg split handstand hold",
-  "subtype": "handstand",
+  "subtype": "handstand-hold",
   "mods": {
    "side": "single",
    "stance": "split",
@@ -10691,7 +10691,7 @@
  "1231": {
   "family": "overhead-press",
   "name": "dumbbell seated one arm shoulder press",
-  "subtype": "seated",
+  "subtype": "dumbbell",
   "equipment": "dumbbell",
   "mods": {
    "position": "seated",
@@ -12130,7 +12130,7 @@
  "1438": {
   "family": "overhead-press",
   "name": "kettlebell seated two arm military press",
-  "subtype": "seated",
+  "subtype": "kettlebell",
   "equipment": "kettlebell",
   "mods": {
    "position": "seated"
@@ -16133,7 +16133,7 @@
  "2136": {
   "family": "overhead-press",
   "name": "dumbbell cuban press v. 2",
-  "subtype": "dumbbell",
+  "subtype": "cuban",
   "equipment": "dumbbell"
  },
  "2137": {
@@ -18802,7 +18802,7 @@
  "2927": {
   "family": "overhead-press",
   "name": "kettlebell kneeling one arm bottoms up press",
-  "subtype": "dumbbell",
+  "subtype": "kettlebell",
   "equipment": "kettlebell",
   "mods": {
    "position": "kneeling",
@@ -18837,7 +18837,7 @@
  "2932": {
   "family": "overhead-press",
   "name": "kettlebell kneeling one arm shoulder press",
-  "subtype": "dumbbell",
+  "subtype": "kettlebell",
   "equipment": "kettlebell",
   "mods": {
    "position": "kneeling",
@@ -18853,7 +18853,7 @@
  "2934": {
   "family": "overhead-press",
   "name": "kettlebell half kneeling shoulder press",
-  "subtype": "dumbbell",
+  "subtype": "kettlebell",
   "equipment": "kettlebell",
   "mods": {
    "position": "kneeling"
@@ -20266,7 +20266,7 @@
  "3302": {
   "family": "overhead-press",
   "name": "handstand",
-  "subtype": "handstand"
+  "subtype": "handstand-hold"
  },
  "3303": {
   "family": "lever-hold",
@@ -21672,7 +21672,7 @@
  "3546": {
   "family": "overhead-press",
   "name": "dumbbell seated alternate shoulder",
-  "subtype": "seated",
+  "subtype": "dumbbell",
   "equipment": "dumbbell",
   "mods": {
    "position": "seated",
@@ -21682,7 +21682,7 @@
  "3547": {
   "family": "overhead-press",
   "name": "dumbbell seated biceps curl to shoulder press",
-  "subtype": "seated",
+  "subtype": "dumbbell",
   "equipment": "dumbbell",
   "mods": {
    "position": "seated"
@@ -21843,13 +21843,13 @@
  "3572": {
   "family": "overhead-press",
   "name": "kettlebell strict press",
-  "subtype": "dumbbell",
+  "subtype": "kettlebell",
   "equipment": "kettlebell"
  },
  "3573": {
   "family": "overhead-press",
   "name": "kettlebell sots press",
-  "subtype": "dumbbell",
+  "subtype": "kettlebell",
   "equipment": "kettlebell"
  },
  "3574": {
@@ -21876,7 +21876,7 @@
  "3578": {
   "family": "overhead-press",
   "name": "kettlebell slingshot",
-  "subtype": "dumbbell",
+  "subtype": "kettlebell",
   "equipment": "kettlebell"
  },
  "3579": {
@@ -22410,7 +22410,7 @@
  "3690": {
   "family": "overhead-press",
   "name": "dumbbell seated on exercise ball shoulder press",
-  "subtype": "seated",
+  "subtype": "dumbbell",
   "equipment": "dumbbell",
   "mods": {
    "position": "seated"
@@ -22720,7 +22720,7 @@
  "3736": {
   "family": "overhead-press",
   "name": "kettlebell standing bottoms up one arm shoulder press",
-  "subtype": "dumbbell",
+  "subtype": "kettlebell",
   "equipment": "kettlebell",
   "mods": {
    "position": "standing",
@@ -22730,7 +22730,7 @@
  "3737": {
   "family": "overhead-press",
   "name": "kettlebell seated one arm military press",
-  "subtype": "seated",
+  "subtype": "kettlebell",
   "equipment": "kettlebell",
   "mods": {
    "position": "seated",
@@ -25364,7 +25364,7 @@
  "4183": {
   "family": "overhead-press",
   "name": "dumbbell seated cuban press",
-  "subtype": "seated",
+  "subtype": "cuban",
   "equipment": "dumbbell",
   "mods": {
    "position": "seated"
@@ -25746,9 +25746,9 @@
   }
  },
  "4237": {
-  "family": "bench-press",
+  "family": "overhead-press",
   "name": "dumbbell seated close grip press",
-  "subtype": "seated",
+  "subtype": "dumbbell",
   "equipment": "dumbbell",
   "mods": {
    "position": "seated",
@@ -26169,6 +26169,7 @@
  "4346": {
   "family": "overhead-press",
   "name": "bodyweight standing military press",
+  "subtype": "bodyweight",
   "mods": {
    "position": "standing"
   }
@@ -26809,7 +26810,7 @@
  "4446": {
   "family": "overhead-press",
   "name": "kettlebell half kneeling one arm bottoms up press",
-  "subtype": "dumbbell",
+  "subtype": "kettlebell",
   "equipment": "kettlebell",
   "mods": {
    "position": "kneeling",
@@ -27248,7 +27249,7 @@
  "4534": {
   "family": "overhead-press",
   "name": "kettlebell standing slingshots",
-  "subtype": "dumbbell",
+  "subtype": "kettlebell",
   "equipment": "kettlebell",
   "mods": {
    "position": "standing"
@@ -30935,7 +30936,7 @@
  "5234": {
   "family": "overhead-press",
   "name": "wall walks",
-  "subtype": "handstand"
+  "subtype": "wall-walk"
  },
  "5236": {
   "family": "pull-up",
@@ -34325,7 +34326,7 @@
  "6545": {
   "family": "overhead-press",
   "name": "handstand hold on wall",
-  "subtype": "handstand",
+  "subtype": "handstand-hold",
   "mods": {
    "tempo": "isometric"
   }
@@ -37853,7 +37854,7 @@
  "9703": {
   "family": "overhead-press",
   "name": "kettlebell z press",
-  "subtype": "dumbbell",
+  "subtype": "kettlebell",
   "equipment": "kettlebell"
  },
  "9704": {
