@@ -236,6 +236,9 @@ struct LegStagingTests {
                     // A kettlebell swing is thrown: the hips snap through and the bell flies up
                     // in about half a second, and the side reach throws the arm overhead.
                     if ["5335", "7563", "7751", "6006"].contains(id) { jump = bone.hasPrefix("hand") ? 0.3 : 0.15 }
+                    // The side reach lifts the straight arm from the side to overhead (about 155
+                    // degrees) in one quick move: the hand covers a little more in one step.
+                    if id == "6006", bone.hasPrefix("hand") { jump = 0.36 }
                     let step = far(try at(frames[i - 1].body, bone), try at(f.body, bone))
                     #expect(step < jump, "\(id) \(bone) jumps \(step) at \(f.t)")
                 }
@@ -277,6 +280,84 @@ struct LegStagingTests {
         for s in ["r", "l"] {
             let ankle = try at(first.body, "foot.\(s)")
             #expect(plates.contains { far([$0.center[0], $0.center[1]], [ankle[0], ankle[1]]) < 0.09 })
+        }
+    }
+
+    /// Each posture as the app holds it (KeyPoses), with its phase, the body and the pieces
+    /// that move.
+    private func postures(_ id: String) throws -> [(phase: String, body: BodyFrame, props: [PropPiece])] {
+        let g = try guide(id), plan = try staged(id), all = KeyPoses(g)
+        return all.shots.indices.map { i in
+            let end = i + 1 < all.shots.count ? all.shots[i + 1].start : 1 + all.shots[0].start
+            let (f, props) = plan.frame(all.shots[i].pose, at: (all.shots[i].start + end) / 2)
+            return (all.shots[i].keyframe.phase ?? "", f, Array(props.dropFirst(plan.fixed.count)))
+        }
+    }
+
+    private func kneeBend(_ f: BodyFrame, _ s: String) throws -> Double {
+        let hip = try at(f, "femur.\(s)"), knee = try at(f, "shin.\(s)"), ankle = try at(f, "foot.\(s)")
+        let a = zip(hip, knee).map { $0 - $1 }, b = zip(ankle, knee).map { $0 - $1 }
+        let dot = zip(a, b).reduce(0.0) { $0 + $1.0 * $1.1 }
+        return 180 - acos(dot / far(hip, knee) / far(ankle, knee)) * 180 / .pi
+    }
+
+    @Test func squatReviewTwoFixesHold() throws {
+        // Wall march: on "Right up" the right foot leaves the floor, the left stays where it
+        // stood, and the hips stay on the wall at the same height.
+        let march = try postures("0624")
+        let hold = try #require(march.first { $0.phase == "Hold" }), up = try #require(march.first { $0.phase == "Right up" })
+        #expect(far(try at(hold.body, "foot.l"), try at(up.body, "foot.l")) < 0.005)
+        #expect(try at(up.body, "foot.r")[2] - at(hold.body, "foot.r")[2] > 0.08)
+        #expect(abs(try at(up.body, "pelvis")[2] - at(hold.body, "pelvis")[2]) < 0.01)
+        // Quarter squats bend the knees about 50-60 degrees at the bottom, not to full depth.
+        for id in ["10914", "1514"] {
+            let bottom = try #require(try postures(id).first { $0.phase == "Bottom" })
+            let knee = try kneeBend(bottom.body, "r")
+            #expect(knee > 45 && knee < 62, "\(id) knee \(knee)")
+        }
+        // A low bar: lower on the back and the trunk leaning further than the high-bar squat.
+        let low = try #require(try postures("1435").first { $0.phase == "Bottom" })
+        let high = try #require(try postures(StarterIDs.squat).first { $0.phase == "Bottom" })
+        func lean(_ f: BodyFrame) throws -> Double {
+            let n = try at(f, "neck"), p = try at(f, "pelvis")
+            return atan2((pow(n[0] - p[0], 2) + pow(n[1] - p[1], 2)).squareRoot(), n[2] - p[2]) * 180 / .pi
+        }
+        #expect(try lean(low.body) > lean(high.body) + 8)
+        let lowBar = try #require(low.props.first).center, neck = try at(low.body, "neck")
+        #expect(far(lowBar, neck) > 0.09)
+        // Landmine press: the bar keeps its length and the hands stay on its end.
+        for f in try postures("2976") {
+            let bar = try #require(f.props.first { $0.shape == .cylinder && $0.size[2] > 1.5 })
+            #expect(abs(bar.size[2] - 2.19) < 0.02)
+            let q = bar.rotation, half = bar.size[2] / 2
+            let axis = Body3D.V(2 * (q.x * q.z + q.w * q.y), 2 * (q.y * q.z - q.w * q.x), 1 - 2 * (q.x * q.x + q.y * q.y))
+            let top = axis.z > 0 ? 1.0 : -1.0
+            let end = [bar.center[0] + axis.x * half * top, bar.center[1] + axis.y * half * top, bar.center[2] + axis.z * half * top]
+            for s in ["r", "l"] { #expect(far(try at(f.body, "f3a.\(s)"), end) < 0.13, "\(f.phase) \(s)") }
+        }
+        // Upright row: the plates stay clear of the floor at the bottom.
+        for f in try postures("1541") {
+            for p in f.props where p.shape == .cylinder && p.size[0] > 0.4 { #expect(p.center[2] - LegWeights.plateRadius > 0.03, "\(f.phase)") }
+        }
+        // Deck squat: rolled back, the feet are off the floor.
+        let roll = try #require(try postures("3579").first { $0.phase == "Roll back" })
+        for s in ["r", "l"] { #expect(try at(roll.body, "foot.\(s)")[2] > 0.25) }
+        // Kettlebell behind the head: the bell stays clear of the neck and head.
+        for f in try postures("10674") {
+            let bell = try #require(f.props.first { $0.shape == .sphere && $0.size[0] > 0.15 })
+            for bone in ["neck", "head"] { #expect(far(bell.center, try at(f.body, bone)) > 0.17, "\(f.phase) \(bone)") }
+        }
+        // Side reach: one hand overhead, the other low at the side.
+        let reach = try #require(try postures("6006").first { $0.phase == "Reach" })
+        let head = try at(reach.body, "head")
+        #expect(try at(reach.body, "hand.r")[2] > head[2] + 0.1)
+        #expect(try at(reach.body, "hand.l")[2] < head[2] - 0.5)
+        // Lever squat: the lever arm is rigid.
+        for id in ["1039", "1875"] {
+            let lengths = try postures(id).compactMap { f in
+                f.props.first { $0.shape == .cylinder && $0.size[2] > 1.0 && $0.size[0] < 0.05 }?.size[2]
+            }
+            #expect(!lengths.isEmpty && (lengths.max() ?? 0) - (lengths.min() ?? 9) < 0.04, "\(id) \(lengths)")
         }
     }
 
