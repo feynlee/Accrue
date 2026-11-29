@@ -54,6 +54,9 @@ def check_keys(where, keys, steps, problems):
             problems.append(f"{where}: step '{s['phase']}' has no keyframe with that phase")
 
 
+REVIEW = []
+
+
 def check(fid):
     d = json.loads((FAM / f"{fid}.json").read_text())
     problems = []
@@ -65,6 +68,9 @@ def check(fid):
             keys = sorted(sub["keyframes"], key=lambda k: k["t"])
             check_keys(f"{fid}/{sub['id']}", keys, sub.get("steps") or d.get("steps"), problems)
             check_mistakes(f"{fid}/{sub['id']}", keys, sub.get("mistakes") or d.get("mistakes"), problems)
+            missing = [f for f in ("setup", "cues", "mistakes") if not sub.get(f)]
+            if missing:
+                REVIEW.append(f"{fid}/{sub['id']}: uses the family {', '.join(missing)}; confirm the text fits")
     seen = set()
     for v in m.get("variations", []) + [v for s in d.get("subtypes", []) for v in s.get("variations", [])]:
         if v["id"] in seen:
@@ -87,5 +93,7 @@ for fid in sorted(ids):
     for p in check(fid):
         print(p)
         bad += 1
+for r in REVIEW:
+    print("review:", r)
 print("OK" if not bad else f"{bad} problems")
 sys.exit(1 if bad else 0)

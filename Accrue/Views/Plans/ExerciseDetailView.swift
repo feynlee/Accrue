@@ -74,12 +74,17 @@ struct ExerciseDetailView: View {
                 }
 
                 if let family {
-                    if !family.setup.isEmpty {
-                        block("Setup") { bullets(family.setup) }
+                    // A subtype with its own text replaces the family text, as in the how-to.
+                    let setup = subtype?.setup ?? family.setup
+                    let steps = subtype?.steps ?? family.steps
+                    let cues = subtype?.cues ?? family.cues
+                    let mistakes = subtype?.mistakes ?? family.mistakes
+                    if !setup.isEmpty {
+                        block("Setup") { bullets(setup) }
                     }
-                    if !family.steps.isEmpty {
+                    if !steps.isEmpty {
                         block("Steps") {
-                            ForEach(Array(family.steps.enumerated()), id: \.offset) { index, step in
+                            ForEach(Array(steps.enumerated()), id: \.offset) { index, step in
                                 HStack(alignment: .firstTextBaseline, spacing: 10) {
                                     Text("\(index + 1)")
                                         .font(.number(20))
@@ -93,9 +98,9 @@ struct ExerciseDetailView: View {
                             }
                         }
                     }
-                    if !family.cues.isEmpty {
+                    if !cues.isEmpty {
                         block("Cues") {
-                            ForEach(family.cues, id: \.cue) { cue in
+                            ForEach(cues, id: \.cue) { cue in
                                 VStack(alignment: .leading, spacing: 2) {
                                     Text("\(cue.joint.capitalized): \(cue.cue)").font(.inter(14, .bold))
                                     Text(cue.why).font(.inter(13)).foregroundStyle(palette.secondary)
@@ -107,9 +112,9 @@ struct ExerciseDetailView: View {
                         Text(family.breathing)
                         if let note = family.tempo?.note { Text("Tempo: \(note)").foregroundStyle(palette.secondary) }
                     }
-                    if !family.mistakes.isEmpty {
+                    if !mistakes.isEmpty {
                         block("Common mistakes") {
-                            ForEach(family.mistakes) { mistake in
+                            ForEach(mistakes) { mistake in
                                 VStack(alignment: .leading, spacing: 3) {
                                     Text(mistake.name).font(.inter(14, .bold)).foregroundStyle(palette.warmup)
                                     Text(mistake.looks).font(.inter(13)).foregroundStyle(palette.secondary)
