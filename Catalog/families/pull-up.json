@@ -100,7 +100,7 @@
     {
       "joint": "range",
       "cue": "Straight arms at the bottom, chin over the bar at the top.",
-      "why": "A full rep is a dead hang to chin over the bar; the elbow moves through about 90-100° in a strict rep.",
+      "why": "A full rep is a dead hang to chin over the bar; the elbow moves through about 135° in a strict rep, from straight to about 135-145° of bend.",
       "refs": [
         "marines-pullup",
         "youdas2010",
@@ -126,8 +126,7 @@
         "scapula": {
           "elevation": 0.7,
           "protraction": 0.3
-        },
-        "neck": -15
+        }
       },
       "detect": {
         "metric": "scapElevation",
@@ -144,7 +143,7 @@
       "name": "Half reps",
       "looks": "The chin stops below the bar, or the arms never straighten at the bottom.",
       "fix": "Lower to straight arms each rep; use a band if you cannot finish.",
-      "why": "Strict reps move the elbow through about 90-100°; short reps skip the hardest part.",
+      "why": "Strict reps move the elbow through about 135°, from straight to fully bent; short reps skip the hardest part.",
       "pose": {
         "elbowFlex": -60
       },
@@ -216,7 +215,7 @@
     },
     {
       "when": "wide",
-      "change": "Hands about 1.5 times shoulder width (about twice the bony shoulder width): shorter range and shoulder positions linked with more impingement risk."
+      "change": "Hands about twice the bony shoulder (biacromial) width, about 72-80 cm: shorter range and shoulder positions linked with more impingement risk."
     },
     {
       "when": "rear|behind",
@@ -588,6 +587,43 @@
           ],
           "phase": "Lockout"
         }
+      ],
+      "setup": [
+        "A bar you can hang from with straight arms, feet off the floor.",
+        "Overhand grip about shoulder width, a false grip if you can.",
+        "Start the swing from a still hang: chest through, then hollow."
+      ],
+      "cues": [
+        {
+          "joint": "body",
+          "cue": "Swing from the shoulders: arch, then snap to a hollow.",
+          "why": "The hip drive from the hollow lifts the body for the pull.",
+          "refs": [
+            "barbend-muscleup",
+            "gymshark-muscleup",
+            "masterclass-kipping"
+          ]
+        },
+        {
+          "joint": "elbows",
+          "cue": "Pull the bar to the lower chest, then turn the wrists over fast.",
+          "why": "A high pull gives the time to lean the chest over the bar.",
+          "refs": [
+            "barbend-muscleup",
+            "gymshark-muscleup",
+            "masterclass-kipping"
+          ]
+        },
+        {
+          "joint": "lockout",
+          "cue": "Finish with straight arms, the bar at the hips.",
+          "why": "The rep ends in a straight-bar support.",
+          "refs": [
+            "barbend-muscleup",
+            "gymshark-muscleup",
+            "masterclass-kipping"
+          ]
+        }
       ]
     },
     {
@@ -874,6 +910,43 @@
           ],
           "phase": "Dip"
         }
+      ],
+      "setup": [
+        "A bar you can hang from with straight arms, feet off the floor.",
+        "Overhand grip about shoulder width; a false grip helps the transition.",
+        "Hang still, shoulders set, legs together."
+      ],
+      "cues": [
+        {
+          "joint": "elbows",
+          "cue": "Pull high: the bar to the lower chest, not to the chin.",
+          "why": "A pull that stops at the chin leaves no room to get over the bar.",
+          "refs": [
+            "barbend-muscleup",
+            "gymshark-muscleup",
+            "pullupdip-bardip"
+          ]
+        },
+        {
+          "joint": "chest",
+          "cue": "Lean the chest over the bar as the wrists turn over.",
+          "why": "The transition puts the shoulders over the hands for the dip.",
+          "refs": [
+            "barbend-muscleup",
+            "gymshark-muscleup",
+            "pullupdip-bardip"
+          ]
+        },
+        {
+          "joint": "lockout",
+          "cue": "Press to straight arms, the bar at the hips; no chicken wing.",
+          "why": "One elbow first loads one shoulder.",
+          "refs": [
+            "barbend-muscleup",
+            "gymshark-muscleup",
+            "pullupdip-bardip"
+          ]
+        }
       ]
     },
     {
@@ -1045,6 +1118,40 @@
           ],
           "phase": "Pull"
         }
+      ],
+      "setup": [
+        "A thick climbing rope that hangs free to the floor.",
+        "Hands one above the other on the rope, legs straight out in front.",
+        "Lift the legs to an L before the first pull."
+      ],
+      "cues": [
+        {
+          "joint": "legs",
+          "cue": "Keep the legs straight at hip height the whole climb.",
+          "why": "The legs do not help: the arms and trunk do the work.",
+          "refs": [
+            "fitnessvolt-ropeclimb",
+            "stack-rope"
+          ]
+        },
+        {
+          "joint": "hands",
+          "cue": "Reach up with one hand while the other pulls you to it.",
+          "why": "Hand over hand keeps the body moving without a swing.",
+          "refs": [
+            "fitnessvolt-ropeclimb",
+            "stack-rope"
+          ]
+        },
+        {
+          "joint": "descent",
+          "cue": "Come down hand under hand; do not slide.",
+          "why": "Sliding burns the hands.",
+          "refs": [
+            "fitnessvolt-ropeclimb",
+            "stack-rope"
+          ]
+        }
       ]
     },
     {
@@ -1210,6 +1317,40 @@
             "exercisecom-doublerope"
           ],
           "phase": "Pull"
+        }
+      ],
+      "setup": [
+        "Two ropes hanging a little wider than the shoulders.",
+        "One rope in each hand; the legs hang.",
+        "Start from straight arms, shoulders set."
+      ],
+      "cues": [
+        {
+          "joint": "hands",
+          "cue": "Move one hand up, pull, then the other.",
+          "why": "Each arm pulls in turn; the body rises under the higher hand.",
+          "refs": [
+            "exercisecom-doublerope",
+            "fitnessvolt-ropeclimb"
+          ]
+        },
+        {
+          "joint": "body",
+          "cue": "Keep the legs still and together.",
+          "why": "Swinging takes work away from the arms.",
+          "refs": [
+            "exercisecom-doublerope",
+            "fitnessvolt-ropeclimb"
+          ]
+        },
+        {
+          "joint": "descent",
+          "cue": "Lower hand under hand with control.",
+          "why": "A controlled descent protects the hands and elbows.",
+          "refs": [
+            "exercisecom-doublerope",
+            "fitnessvolt-ropeclimb"
+          ]
         }
       ]
     },
@@ -1383,6 +1524,40 @@
             "fitnessvolt-ropeclimb"
           ],
           "phase": "Pull"
+        }
+      ],
+      "setup": [
+        "A rope hanging from overhead.",
+        "One hand above the other on the rope, arms straight, feet off the floor.",
+        "Shoulders down before you pull."
+      ],
+      "cues": [
+        {
+          "joint": "grip",
+          "cue": "Squeeze the rope hard with both hands.",
+          "why": "The rope grip is much harder on the forearms than a bar.",
+          "refs": [
+            "fitnessvolt-ropeclimb",
+            "stack-rope"
+          ]
+        },
+        {
+          "joint": "elbows",
+          "cue": "Pull the elbows down to the sides.",
+          "why": "The lats lift the body toward the hands.",
+          "refs": [
+            "fitnessvolt-ropeclimb",
+            "stack-rope"
+          ]
+        },
+        {
+          "joint": "top",
+          "cue": "Chin up to the lower hand, then lower to straight arms.",
+          "why": "The full range is the same as on a bar.",
+          "refs": [
+            "fitnessvolt-ropeclimb",
+            "stack-rope"
+          ]
         }
       ]
     },
@@ -1565,6 +1740,43 @@
           ],
           "phase": "Reach"
         }
+      ],
+      "setup": [
+        "A climbing rope that hangs free to the floor.",
+        "Hands one above the other; the rope runs between the feet.",
+        "Learn the foot lock on the floor first."
+      ],
+      "cues": [
+        {
+          "joint": "feet",
+          "cue": "Lock the rope: down the outside of one leg, under that foot, the other foot on top (J-hook).",
+          "why": "The foot lock carries the body while the hands move up.",
+          "refs": [
+            "aom-ropeclimb",
+            "boxrox-footlocks",
+            "fitnessvolt-ropeclimb"
+          ]
+        },
+        {
+          "joint": "legs",
+          "cue": "Bring the knees up, lock, then stand up on the rope.",
+          "why": "The legs do the climbing; the arms hold and reach.",
+          "refs": [
+            "aom-ropeclimb",
+            "boxrox-footlocks",
+            "fitnessvolt-ropeclimb"
+          ]
+        },
+        {
+          "joint": "descent",
+          "cue": "Come down hand under hand with the feet loose on the rope; never slide.",
+          "why": "Sliding burns the hands and legs.",
+          "refs": [
+            "aom-ropeclimb",
+            "boxrox-footlocks",
+            "fitnessvolt-ropeclimb"
+          ]
+        }
       ]
     },
     {
@@ -1725,6 +1937,40 @@
             "aom-monkeybars"
           ],
           "phase": "Catch"
+        }
+      ],
+      "setup": [
+        "An overhead ladder you can hang from with straight arms.",
+        "Both hands on the first rung, palms forward.",
+        "Swing a little in the direction of travel."
+      ],
+      "cues": [
+        {
+          "joint": "hands",
+          "cue": "Reach to the next rung only when the swing carries you there.",
+          "why": "Timing with the swing saves the arms.",
+          "refs": [
+            "aom-monkeybars",
+            "spartan-monkeybars"
+          ]
+        },
+        {
+          "joint": "shoulders",
+          "cue": "Keep the holding shoulder active, not slack.",
+          "why": "A set shoulder carries the swing safely.",
+          "refs": [
+            "aom-monkeybars",
+            "spartan-monkeybars"
+          ]
+        },
+        {
+          "joint": "body",
+          "cue": "Let the body swing under the holding hand; keep the legs together.",
+          "why": "A small swing moves you; a big one makes you lose the rung.",
+          "refs": [
+            "aom-monkeybars",
+            "spartan-monkeybars"
+          ]
         }
       ]
     },
@@ -1898,6 +2144,40 @@
             "lifetime-trxpullup"
           ],
           "phase": "Top"
+        }
+      ],
+      "setup": [
+        "A suspension trainer anchored overhead; handles at arms' reach above you when seated.",
+        "Sit on the floor under the anchor, knees bent, feet flat.",
+        "Palms face each other."
+      ],
+      "cues": [
+        {
+          "joint": "feet",
+          "cue": "Keep the feet flat; push with the legs only as much as needed.",
+          "why": "The legs take part of the weight so the arms can finish.",
+          "refs": [
+            "lifetime-trxpullup",
+            "trx-advanced"
+          ]
+        },
+        {
+          "joint": "elbows",
+          "cue": "Pull the elbows down to the ribs.",
+          "why": "Same arm path as the pull-up.",
+          "refs": [
+            "lifetime-trxpullup",
+            "trx-advanced"
+          ]
+        },
+        {
+          "joint": "top",
+          "cue": "Hands to the shoulders at the top, chin over them.",
+          "why": "A full range builds the pull-up.",
+          "refs": [
+            "lifetime-trxpullup",
+            "trx-advanced"
+          ]
         }
       ]
     },
@@ -2088,6 +2368,40 @@
           ],
           "phase": "Top"
         }
+      ],
+      "setup": [
+        "A suspension trainer anchored high, handles on short straps.",
+        "Palms face each other; hang with straight arms, feet off the floor.",
+        "Shoulders down before you pull."
+      ],
+      "cues": [
+        {
+          "joint": "handles",
+          "cue": "Let the handles turn as you pull.",
+          "why": "The straps let the hands find a comfortable path.",
+          "refs": [
+            "lifetime-trxpullup",
+            "trx-advanced"
+          ]
+        },
+        {
+          "joint": "elbows",
+          "cue": "Pull the elbows down to the ribs.",
+          "why": "The lats do the work as on a bar.",
+          "refs": [
+            "lifetime-trxpullup",
+            "trx-advanced"
+          ]
+        },
+        {
+          "joint": "top",
+          "cue": "Chin over the hands, then lower to straight arms.",
+          "why": "Full range, no kick.",
+          "refs": [
+            "lifetime-trxpullup",
+            "trx-advanced"
+          ]
+        }
       ]
     },
     {
@@ -2264,6 +2578,40 @@
             "evofitness-supported"
           ],
           "phase": "Top"
+        }
+      ],
+      "setup": [
+        "Rings set at about head height when squatting.",
+        "Squat under them, feet flat a little in front, arms straight up.",
+        "Palms face each other."
+      ],
+      "cues": [
+        {
+          "joint": "feet",
+          "cue": "Feet stay flat; the legs help only as needed.",
+          "why": "Leg help lets you finish each rep with good form.",
+          "refs": [
+            "atg-pullscale",
+            "evofitness-supported"
+          ]
+        },
+        {
+          "joint": "elbows",
+          "cue": "Pull the elbows down; let the rings turn.",
+          "why": "Rings allow a natural hand path.",
+          "refs": [
+            "atg-pullscale",
+            "evofitness-supported"
+          ]
+        },
+        {
+          "joint": "top",
+          "cue": "Chin over the hands, then lower slowly.",
+          "why": "Full range on every rep.",
+          "refs": [
+            "atg-pullscale",
+            "evofitness-supported"
+          ]
         }
       ]
     },
@@ -2465,6 +2813,40 @@
           ],
           "phase": "Top"
         }
+      ],
+      "setup": [
+        "A bar you can hang from, underhand grip about shoulder width.",
+        "Hang with straight arms, chest up, a slight lean back.",
+        "Keep the head back the whole rep."
+      ],
+      "cues": [
+        {
+          "joint": "trunk",
+          "cue": "Lean back and arch as you pull.",
+          "why": "The lean brings the lower chest, not the chin, to the bar.",
+          "refs": [
+            "bb-gironda",
+            "hevy-gironda"
+          ]
+        },
+        {
+          "joint": "chest",
+          "cue": "Pull the lower chest (sternum) to the bar.",
+          "why": "This is what makes it a Gironda sternum pull.",
+          "refs": [
+            "bb-gironda",
+            "hevy-gironda"
+          ]
+        },
+        {
+          "joint": "legs",
+          "cue": "Let the legs come forward to about 45 degrees at the top.",
+          "why": "They balance the lean back.",
+          "refs": [
+            "bb-gironda",
+            "hevy-gironda"
+          ]
+        }
       ]
     },
     {
@@ -2657,6 +3039,40 @@
             "wtg-gorilla"
           ],
           "phase": "Pull"
+        }
+      ],
+      "setup": [
+        "A bar you can hang from, underhand grip about shoulder width.",
+        "Hang with straight arms, knees bent 90 degrees.",
+        "Brace the trunk before the first pull."
+      ],
+      "cues": [
+        {
+          "joint": "knees",
+          "cue": "Pull and bring the knees to the chest at the same time.",
+          "why": "The crunch and the pull end together.",
+          "refs": [
+            "bb-gorilla",
+            "wtg-gorilla"
+          ]
+        },
+        {
+          "joint": "top",
+          "cue": "Chin over the bar, knees at the chest; pause.",
+          "why": "The pause keeps it strict.",
+          "refs": [
+            "bb-gorilla",
+            "wtg-gorilla"
+          ]
+        },
+        {
+          "joint": "lower",
+          "cue": "Lower the legs and the body together under control.",
+          "why": "No swing between reps.",
+          "refs": [
+            "bb-gorilla",
+            "wtg-gorilla"
+          ]
         }
       ]
     },
@@ -2931,6 +3347,43 @@
           ],
           "phase": "Front top"
         }
+      ],
+      "setup": [
+        "A bar (or rings), wide overhand grip.",
+        "Hang with straight arms, shoulders down.",
+        "Plan one rep to the front, the next behind the neck."
+      ],
+      "cues": [
+        {
+          "joint": "front",
+          "cue": "Front rep: chin over the bar with a slight lean back.",
+          "why": "The usual top position.",
+          "refs": [
+            "bb-rocky",
+            "exercisecom-rocky",
+            "kolber2010"
+          ]
+        },
+        {
+          "joint": "back",
+          "cue": "Back rep: head forward, the bar comes down behind the head to the neck.",
+          "why": "This end range loads the shoulder; skip it if it hurts.",
+          "refs": [
+            "bb-rocky",
+            "exercisecom-rocky",
+            "kolber2010"
+          ]
+        },
+        {
+          "joint": "range",
+          "cue": "Straight arms between reps.",
+          "why": "Each rep starts from a full hang.",
+          "refs": [
+            "bb-rocky",
+            "exercisecom-rocky",
+            "kolber2010"
+          ]
+        }
       ]
     },
     {
@@ -3125,6 +3578,43 @@
           ],
           "phase": "Top"
         }
+      ],
+      "setup": [
+        "A bar, wide overhand grip.",
+        "Hang with straight arms; lean the head and torso a little forward.",
+        "Only with full, pain-free shoulder rotation."
+      ],
+      "cues": [
+        {
+          "joint": "head",
+          "cue": "Keep the head forward; the bar passes behind it.",
+          "why": "The bar comes down behind the head to the base of the neck.",
+          "refs": [
+            "bb-rearpullup",
+            "bb-rocky",
+            "kolber2010"
+          ]
+        },
+        {
+          "joint": "elbows",
+          "cue": "Elbows point down and out to the sides.",
+          "why": "This is the shoulder position of the movement.",
+          "refs": [
+            "bb-rearpullup",
+            "bb-rocky",
+            "kolber2010"
+          ]
+        },
+        {
+          "joint": "risk",
+          "cue": "Stop if the shoulder hurts; the front pull is the safer choice.",
+          "why": "Behind-the-neck positions put the shoulder at end-range external rotation.",
+          "refs": [
+            "bb-rearpullup",
+            "bb-rocky",
+            "kolber2010"
+          ]
+        }
       ]
     },
     {
@@ -3296,6 +3786,40 @@
             "breakingmuscle-banded"
           ],
           "phase": "Top"
+        }
+      ],
+      "setup": [
+        "A bar; a band each side, anchored low beside the body, looped to a belt or the hips.",
+        "Hang with straight arms, the bands just taut.",
+        "Shoulders down before you pull."
+      ],
+      "cues": [
+        {
+          "joint": "pull",
+          "cue": "Pull hardest at the top, where the bands pull most.",
+          "why": "The bands add load as the body rises.",
+          "refs": [
+            "breakingmuscle-banded",
+            "elitefts-bandresisted"
+          ]
+        },
+        {
+          "joint": "body",
+          "cue": "Keep the body still between the bands.",
+          "why": "Uneven bands twist the body.",
+          "refs": [
+            "breakingmuscle-banded",
+            "elitefts-bandresisted"
+          ]
+        },
+        {
+          "joint": "lower",
+          "cue": "Lower slowly against the bands.",
+          "why": "Control the whole range.",
+          "refs": [
+            "breakingmuscle-banded",
+            "elitefts-bandresisted"
+          ]
         }
       ]
     },
@@ -3492,6 +4016,43 @@
           ],
           "phase": "Top"
         }
+      ],
+      "setup": [
+        "Two sturdy chairs back to back, a strong bar across the tops of the backs.",
+        "Sit on the floor between them, legs straight, heels down.",
+        "Check that the chairs do not tip before you pull."
+      ],
+      "cues": [
+        {
+          "joint": "heels",
+          "cue": "Heels stay on the floor; the hips lift as you pull.",
+          "why": "The feet carry part of the weight.",
+          "refs": [
+            "atg-pullscale",
+            "puregym-seated",
+            "sportskeeda-nobar"
+          ]
+        },
+        {
+          "joint": "elbows",
+          "cue": "Elbows down to the ribs.",
+          "why": "Same arm path as the pull-up.",
+          "refs": [
+            "atg-pullscale",
+            "puregym-seated",
+            "sportskeeda-nobar"
+          ]
+        },
+        {
+          "joint": "safety",
+          "cue": "Keep the pull straight down on the bar.",
+          "why": "A sideways pull can tip a chair.",
+          "refs": [
+            "atg-pullscale",
+            "puregym-seated",
+            "sportskeeda-nobar"
+          ]
+        }
       ]
     },
     {
@@ -3669,6 +4230,43 @@
           ],
           "phase": "Top"
         }
+      ],
+      "setup": [
+        "Two sturdy chairs back to back, a strong bar across the tops of the backs.",
+        "Sit on the floor between them, knees bent, feet flat.",
+        "Check that the chairs do not tip before you pull."
+      ],
+      "cues": [
+        {
+          "joint": "feet",
+          "cue": "Feet stay flat; push with the legs only as needed.",
+          "why": "The legs take part of the weight.",
+          "refs": [
+            "atg-pullscale",
+            "puregym-seated",
+            "sportskeeda-nobar"
+          ]
+        },
+        {
+          "joint": "elbows",
+          "cue": "Elbows down to the ribs.",
+          "why": "Same arm path as the pull-up.",
+          "refs": [
+            "atg-pullscale",
+            "puregym-seated",
+            "sportskeeda-nobar"
+          ]
+        },
+        {
+          "joint": "safety",
+          "cue": "Keep the pull straight down on the bar.",
+          "why": "A sideways pull can tip a chair.",
+          "refs": [
+            "atg-pullscale",
+            "puregym-seated",
+            "sportskeeda-nobar"
+          ]
+        }
       ]
     },
     {
@@ -3840,6 +4438,40 @@
             "bb-rocky"
           ],
           "phase": "Top"
+        }
+      ],
+      "setup": [
+        "A bar you can hang from; a partner stands behind you.",
+        "Hang with straight arms, knees bent; the partner holds your feet.",
+        "Agree how much help before you start."
+      ],
+      "cues": [
+        {
+          "joint": "help",
+          "cue": "The partner lifts only as much as you need.",
+          "why": "Less help each set builds the pull-up.",
+          "refs": [
+            "bb-rearpullup",
+            "bb-rocky"
+          ]
+        },
+        {
+          "joint": "elbows",
+          "cue": "Elbows down to the ribs.",
+          "why": "Same arm path as the pull-up.",
+          "refs": [
+            "bb-rearpullup",
+            "bb-rocky"
+          ]
+        },
+        {
+          "joint": "lower",
+          "cue": "Lower slowly; the partner follows.",
+          "why": "The lower is where strength builds.",
+          "refs": [
+            "bb-rearpullup",
+            "bb-rocky"
+          ]
         }
       ]
     },
@@ -4035,6 +4667,43 @@
           ],
           "phase": "Top"
         }
+      ],
+      "setup": [
+        "A low bar; a box about 30 cm high in front of it.",
+        "Sit on the floor, heels up on the box, arms straight to the bar.",
+        "Torso upright, shoulders down."
+      ],
+      "cues": [
+        {
+          "joint": "heels",
+          "cue": "Heels stay on the box; the legs do not push.",
+          "why": "With the feet higher, the arms carry more weight.",
+          "refs": [
+            "atg-pullscale",
+            "fitnessvolt-seatedpike",
+            "puregym-seated"
+          ]
+        },
+        {
+          "joint": "hips",
+          "cue": "Let the hips lift as you pull.",
+          "why": "The body turns about the heels.",
+          "refs": [
+            "atg-pullscale",
+            "fitnessvolt-seatedpike",
+            "puregym-seated"
+          ]
+        },
+        {
+          "joint": "top",
+          "cue": "Chin over the bar, elbows by the ribs.",
+          "why": "Full range on every rep.",
+          "refs": [
+            "atg-pullscale",
+            "fitnessvolt-seatedpike",
+            "puregym-seated"
+          ]
+        }
       ]
     },
     {
@@ -4092,7 +4761,348 @@
           "phase": "Top"
         }
       ],
-      "loop": "hold"
+      "loop": "hold",
+      "setup": [
+        "A low bar you can reach seated, a little in front of you.",
+        "Sit on the floor, legs straight, heels down.",
+        "Pull up to the top first."
+      ],
+      "cues": [
+        {
+          "joint": "top",
+          "cue": "Hold the chin over the bar, elbows by the ribs.",
+          "why": "The hold builds strength at the top.",
+          "refs": [
+            "atg-pullscale",
+            "fitnessvolt-seatedpike",
+            "puregym-seated"
+          ]
+        },
+        {
+          "joint": "heels",
+          "cue": "Heels stay on the floor.",
+          "why": "The feet carry part of the weight.",
+          "refs": [
+            "atg-pullscale",
+            "fitnessvolt-seatedpike",
+            "puregym-seated"
+          ]
+        },
+        {
+          "joint": "shoulders",
+          "cue": "Keep the shoulders down for the whole hold.",
+          "why": "Shrugging moves the load off the back.",
+          "refs": [
+            "atg-pullscale",
+            "fitnessvolt-seatedpike",
+            "puregym-seated"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "seated-commando",
+      "name": "Seated commando pull-up",
+      "match": "seated commando",
+      "change": "Seated under a low bar that runs front to back, hands one in front of the other; the head passes the bar on alternate sides.",
+      "keyframes": [
+        {
+          "t": 0,
+          "trunk": 0,
+          "neck": 0,
+          "hipFlex": 90,
+          "kneeFlex": 0,
+          "ankleDorsi": 0,
+          "forearm": 80,
+          "wristExt": 0,
+          "shoulderFlex": 165,
+          "shoulderAbd": 25,
+          "elbowFlex": 3,
+          "scapula": {
+            "protraction": 0.1,
+            "elevation": 0.3,
+            "upRot": 45
+          },
+          "phase": "Sit",
+          "note": "Seated under the bar, arms straight, torso upright, legs straight, heels on the floor.",
+          "refs": [
+            "puregym-seated",
+            "fitnessvolt-seatedpike",
+            "atg-pullscale"
+          ]
+        },
+        {
+          "t": 0.12,
+          "trunk": 0,
+          "neck": 0,
+          "hipFlex": 75,
+          "kneeFlex": 0,
+          "ankleDorsi": 0,
+          "forearm": 80,
+          "wristExt": 5,
+          "shoulderFlex": 95,
+          "shoulderAbd": 35,
+          "elbowFlex": 90,
+          "scapula": {
+            "protraction": -0.5,
+            "elevation": -0.4,
+            "upRot": 25
+          },
+          "phase": "Pull",
+          "note": "Elbows drive down toward the floor; the hips lift, the heels stay down. Legs do not push.",
+          "refs": [
+            "puregym-seated",
+            "fitnessvolt-seatedpike",
+            "atg-pullscale"
+          ],
+          "trunkSide": -6,
+          "neckSide": -8
+        },
+        {
+          "t": 0.22,
+          "trunk": -5,
+          "neck": 0,
+          "hipFlex": 55,
+          "kneeFlex": 0,
+          "ankleDorsi": 0,
+          "forearm": 80,
+          "wristExt": 5,
+          "shoulderFlex": 20,
+          "shoulderAbd": 30,
+          "elbowFlex": 135,
+          "scapula": {
+            "protraction": -0.7,
+            "elevation": -0.5,
+            "upRot": 10
+          },
+          "phase": "Top",
+          "note": "Head beside the bar, chin over it; hips up, heels on the floor. The next rep goes to the other side.",
+          "refs": [
+            "puregym-seated",
+            "fitnessvolt-seatedpike",
+            "atg-pullscale"
+          ],
+          "trunkSide": -8,
+          "neckSide": -12
+        },
+        {
+          "t": 0.36,
+          "trunk": 0,
+          "neck": 0,
+          "hipFlex": 75,
+          "kneeFlex": 0,
+          "ankleDorsi": 0,
+          "forearm": 80,
+          "wristExt": 5,
+          "shoulderFlex": 95,
+          "shoulderAbd": 35,
+          "elbowFlex": 90,
+          "scapula": {
+            "protraction": -0.5,
+            "elevation": -0.4,
+            "upRot": 25
+          },
+          "phase": "Lower",
+          "note": "Lower under control through the same halfway point.",
+          "refs": [
+            "puregym-seated",
+            "fitnessvolt-seatedpike"
+          ],
+          "trunkSide": -6,
+          "neckSide": -8
+        },
+        {
+          "t": 0.5,
+          "trunk": 0,
+          "neck": 0,
+          "hipFlex": 90,
+          "kneeFlex": 0,
+          "ankleDorsi": 0,
+          "forearm": 80,
+          "wristExt": 0,
+          "shoulderFlex": 165,
+          "shoulderAbd": 25,
+          "elbowFlex": 3,
+          "scapula": {
+            "protraction": 0.1,
+            "elevation": 0.3,
+            "upRot": 45
+          }
+        },
+        {
+          "t": 0.62,
+          "trunk": 0,
+          "neck": 0,
+          "hipFlex": 75,
+          "kneeFlex": 0,
+          "ankleDorsi": 0,
+          "forearm": 80,
+          "wristExt": 5,
+          "shoulderFlex": 95,
+          "shoulderAbd": 35,
+          "elbowFlex": 90,
+          "scapula": {
+            "protraction": -0.5,
+            "elevation": -0.4,
+            "upRot": 25
+          },
+          "trunkSide": 6,
+          "neckSide": 8
+        },
+        {
+          "t": 0.72,
+          "trunk": -5,
+          "neck": 0,
+          "hipFlex": 55,
+          "kneeFlex": 0,
+          "ankleDorsi": 0,
+          "forearm": 80,
+          "wristExt": 5,
+          "shoulderFlex": 20,
+          "shoulderAbd": 30,
+          "elbowFlex": 135,
+          "scapula": {
+            "protraction": -0.7,
+            "elevation": -0.5,
+            "upRot": 10
+          },
+          "phase": "Top",
+          "note": "Head on the other side of the bar, chin over it; heels on the floor.",
+          "refs": [
+            "puregym-seated",
+            "fitnessvolt-seatedpike",
+            "atg-pullscale"
+          ],
+          "trunkSide": 8,
+          "neckSide": 12
+        },
+        {
+          "t": 0.86,
+          "trunk": 0,
+          "neck": 0,
+          "hipFlex": 75,
+          "kneeFlex": 0,
+          "ankleDorsi": 0,
+          "forearm": 80,
+          "wristExt": 5,
+          "shoulderFlex": 95,
+          "shoulderAbd": 35,
+          "elbowFlex": 90,
+          "scapula": {
+            "protraction": -0.5,
+            "elevation": -0.4,
+            "upRot": 25
+          },
+          "trunkSide": 6,
+          "neckSide": 8
+        },
+        {
+          "t": 1.0,
+          "trunk": 0,
+          "neck": 0,
+          "hipFlex": 90,
+          "kneeFlex": 0,
+          "ankleDorsi": 0,
+          "forearm": 80,
+          "wristExt": 0,
+          "shoulderFlex": 165,
+          "shoulderAbd": 25,
+          "elbowFlex": 3,
+          "scapula": {
+            "protraction": 0.1,
+            "elevation": 0.3,
+            "upRot": 45
+          }
+        }
+      ],
+      "steps": [
+        {
+          "phase": "Sit",
+          "text": "Sit under a low bar that runs front to back; hands one in front of the other, heels on the floor."
+        },
+        {
+          "phase": "Pull",
+          "text": "Pull one side of the upper body toward the bar."
+        },
+        {
+          "phase": "Top",
+          "text": "Bring the head beside the bar until the chin clears it."
+        },
+        {
+          "phase": "Lower",
+          "text": "Lower until your seat lightly touches the floor; the next rep goes to the other side."
+        }
+      ],
+      "mistakes": [
+        {
+          "id": "push",
+          "name": "Legs push",
+          "looks": "The knees bend and the feet push the body up.",
+          "fix": "Keep the legs straight and the heels light on the floor.",
+          "why": "The seated pull-up trains the back and arms, not the legs.",
+          "pose": {
+            "kneeFlex": 50,
+            "hipFlex": 20
+          },
+          "refs": [
+            "puregym-seated",
+            "fitnessvolt-seatedpike"
+          ],
+          "phase": "Pull"
+        },
+        {
+          "id": "half",
+          "name": "Half rep",
+          "looks": "The chin stops below the bar.",
+          "fix": "Pull until the chin is over the bar.",
+          "why": "Full range trains the top of the pull.",
+          "pose": {
+            "elbowFlex": -50,
+            "shoulderFlex": 50
+          },
+          "refs": [
+            "puregym-seated"
+          ],
+          "phase": "Top"
+        }
+      ],
+      "setup": [
+        "A low bar that runs front to back over you.",
+        "Sit on the floor, legs straight, heels down; hands one in front of the other.",
+        "Torso upright, shoulders down."
+      ],
+      "cues": [
+        {
+          "joint": "head",
+          "cue": "Bring the head to one side of the bar; the next rep, the other side.",
+          "why": "Alternating sides works both sides evenly.",
+          "refs": [
+            "atg-pullscale",
+            "fitnessvolt-seatedpike",
+            "puregym-seated"
+          ]
+        },
+        {
+          "joint": "heels",
+          "cue": "Heels stay on the floor; the hips lift.",
+          "why": "The feet carry part of the weight.",
+          "refs": [
+            "atg-pullscale",
+            "fitnessvolt-seatedpike",
+            "puregym-seated"
+          ]
+        },
+        {
+          "joint": "elbows",
+          "cue": "Elbows down to the ribs.",
+          "why": "Same arm path as the pull-up.",
+          "refs": [
+            "atg-pullscale",
+            "fitnessvolt-seatedpike",
+            "puregym-seated"
+          ]
+        }
+      ]
     },
     {
       "id": "seated",
@@ -4286,6 +5296,43 @@
           ],
           "phase": "Top"
         }
+      ],
+      "setup": [
+        "A low bar you can reach seated, a little in front of the shoulders.",
+        "Sit on the floor, legs straight, heels down, arms straight to the bar.",
+        "Torso upright, shoulders down."
+      ],
+      "cues": [
+        {
+          "joint": "heels",
+          "cue": "Heels stay on the floor; the legs do not push.",
+          "why": "The feet carry part of the weight, so the arms can finish.",
+          "refs": [
+            "atg-pullscale",
+            "fitnessvolt-seatedpike",
+            "puregym-seated"
+          ]
+        },
+        {
+          "joint": "hips",
+          "cue": "Let the hips lift as you pull.",
+          "why": "The body turns about the heels.",
+          "refs": [
+            "atg-pullscale",
+            "fitnessvolt-seatedpike",
+            "puregym-seated"
+          ]
+        },
+        {
+          "joint": "top",
+          "cue": "Chin over the bar, elbows by the ribs.",
+          "why": "Full range on every rep.",
+          "refs": [
+            "atg-pullscale",
+            "fitnessvolt-seatedpike",
+            "puregym-seated"
+          ]
+        }
       ]
     },
     {
@@ -4462,6 +5509,40 @@
             "evofitness-supported"
           ],
           "phase": "Top"
+        }
+      ],
+      "setup": [
+        "A bar at about chest height.",
+        "Squat under it, hips under the bar, feet flat a little in front, arms straight.",
+        "Shoulders down before you pull."
+      ],
+      "cues": [
+        {
+          "joint": "feet",
+          "cue": "Feet stay flat; the legs help only as much as needed.",
+          "why": "The legs take part of the weight.",
+          "refs": [
+            "atg-pullscale",
+            "evofitness-supported"
+          ]
+        },
+        {
+          "joint": "elbows",
+          "cue": "Elbows down to the ribs, chest up.",
+          "why": "Same arm path as the pull-up.",
+          "refs": [
+            "atg-pullscale",
+            "evofitness-supported"
+          ]
+        },
+        {
+          "joint": "top",
+          "cue": "Chin over the bar, then lower back to the squat.",
+          "why": "Full range on every rep.",
+          "refs": [
+            "atg-pullscale",
+            "evofitness-supported"
+          ]
         }
       ]
     },
@@ -4660,6 +5741,43 @@
           ],
           "phase": "Top"
         }
+      ],
+      "setup": [
+        "A pull-up bar with a box under it.",
+        "Right toes on the box, the left knee bent, arms straight.",
+        "Shoulders down before you pull."
+      ],
+      "cues": [
+        {
+          "joint": "leg",
+          "cue": "One foot presses only as much as needed.",
+          "why": "One leg helps less than two: the next step to an unassisted pull-up.",
+          "refs": [
+            "atg-pullscale",
+            "boxrox-scale",
+            "healthline-assisted"
+          ]
+        },
+        {
+          "joint": "elbows",
+          "cue": "Elbows down to the ribs.",
+          "why": "Same arm path as the pull-up.",
+          "refs": [
+            "atg-pullscale",
+            "boxrox-scale",
+            "healthline-assisted"
+          ]
+        },
+        {
+          "joint": "top",
+          "cue": "Chin over the bar, toes still on the box.",
+          "why": "Full range on every rep.",
+          "refs": [
+            "atg-pullscale",
+            "boxrox-scale",
+            "healthline-assisted"
+          ]
+        }
       ]
     },
     {
@@ -4839,6 +5957,43 @@
           ],
           "phase": "Top"
         }
+      ],
+      "setup": [
+        "A pull-up bar with a box under it.",
+        "Toes on the box, knees bent, arms straight.",
+        "Shoulders down before you pull."
+      ],
+      "cues": [
+        {
+          "joint": "legs",
+          "cue": "The legs press only as much as needed.",
+          "why": "The less they help, the more the arms work.",
+          "refs": [
+            "atg-pullscale",
+            "boxrox-scale",
+            "healthline-assisted"
+          ]
+        },
+        {
+          "joint": "elbows",
+          "cue": "Elbows down to the ribs.",
+          "why": "Same arm path as the pull-up.",
+          "refs": [
+            "atg-pullscale",
+            "boxrox-scale",
+            "healthline-assisted"
+          ]
+        },
+        {
+          "joint": "top",
+          "cue": "Chin over the bar, toes still on the box.",
+          "why": "Full range on every rep.",
+          "refs": [
+            "atg-pullscale",
+            "boxrox-scale",
+            "healthline-assisted"
+          ]
+        }
       ]
     },
     {
@@ -5014,6 +6169,40 @@
           ],
           "phase": "Lower"
         }
+      ],
+      "setup": [
+        "A bar slightly above head height.",
+        "Stand under it, hands on the bar.",
+        "Bend the knees until the arms are straight."
+      ],
+      "cues": [
+        {
+          "joint": "jump",
+          "cue": "Jump and pull together.",
+          "why": "The jump carries you through the hardest part.",
+          "refs": [
+            "boxrox-scale",
+            "fitnessvolt-jumping"
+          ]
+        },
+        {
+          "joint": "top",
+          "cue": "Chin over the bar for a moment.",
+          "why": "Practise the top position.",
+          "refs": [
+            "boxrox-scale",
+            "fitnessvolt-jumping"
+          ]
+        },
+        {
+          "joint": "lower",
+          "cue": "Lower slowly, then land softly with bent knees.",
+          "why": "The slow lower builds the pull; a soft landing protects the knees.",
+          "refs": [
+            "boxrox-scale",
+            "fitnessvolt-jumping"
+          ]
+        }
       ]
     },
     {
@@ -5183,6 +6372,43 @@
           ],
           "phase": "Lower"
         }
+      ],
+      "setup": [
+        "A bar; a step or a two-arm pull to get to the top.",
+        "Start with the chin over the bar, then let go with one hand.",
+        "Brace the trunk."
+      ],
+      "cues": [
+        {
+          "joint": "lower",
+          "cue": "Lower as slowly as you can on one arm.",
+          "why": "The lowering builds one-arm strength.",
+          "refs": [
+            "dummies-onearm",
+            "fitnessvolt-onearm",
+            "kavadlo-onearm"
+          ]
+        },
+        {
+          "joint": "shoulder",
+          "cue": "Keep the working shoulder down.",
+          "why": "A set shoulder protects the joint.",
+          "refs": [
+            "dummies-onearm",
+            "fitnessvolt-onearm",
+            "kavadlo-onearm"
+          ]
+        },
+        {
+          "joint": "free arm",
+          "cue": "Free arm out to the side for balance.",
+          "why": "It stops the body from turning.",
+          "refs": [
+            "dummies-onearm",
+            "fitnessvolt-onearm",
+            "kavadlo-onearm"
+          ]
+        }
       ]
     },
     {
@@ -5271,7 +6497,7 @@
           "elbowFlexL": 15,
           "forearmL": 80,
           "phase": "Top",
-          "note": "Chin or throat to the bar, upper arm tight to the side. Hold the top for a moment.",
+          "note": "Chin over the bar (or the ring) with the head beside the working hand, upper arm tight to the side. Hold the top for a moment.",
           "refs": [
             "fitnessvolt-onearm",
             "kavadlo-onearm",
@@ -5411,16 +6637,375 @@
           "refs": [
             "kavadlo-onearm",
             "fitnessvolt-onearm"
+          ],
+          "keyframes": [
+            {
+              "t": 0,
+              "trunk": 0,
+              "neck": 0,
+              "hipFlex": 5,
+              "kneeFlex": 0,
+              "ankleDorsi": -30,
+              "forearm": 80,
+              "wristExt": 0,
+              "shoulderFlex": 170,
+              "shoulderAbd": 10,
+              "elbowFlex": 3,
+              "scapula": {
+                "protraction": 0.0,
+                "elevation": 0.2,
+                "upRot": 45
+              },
+              "shoulderFlexL": 10,
+              "shoulderAbdL": 25,
+              "elbowFlexL": 15,
+              "forearmL": 80,
+              "phase": "Hang",
+              "note": "Hang from one straight arm, shoulder pulled down a little, body long and braced; the free hand round the working wrist.",
+              "refs": [
+                "fitnessvolt-onearm",
+                "kavadlo-onearm",
+                "dummies-onearm"
+              ]
+            },
+            {
+              "t": 0.15,
+              "trunk": -8,
+              "neck": 0,
+              "hipFlex": 5,
+              "kneeFlex": 0,
+              "ankleDorsi": -30,
+              "forearm": 80,
+              "wristExt": 5,
+              "shoulderFlex": 100,
+              "shoulderAbd": 15,
+              "elbowFlex": 90,
+              "scapula": {
+                "protraction": -0.4,
+                "elevation": -0.3,
+                "upRot": 25
+              },
+              "shoulderFlexL": 10,
+              "shoulderAbdL": 25,
+              "elbowFlexL": 15,
+              "forearmL": 80,
+              "phase": "Pull",
+              "note": "Pull the working shoulder down, then the elbow down to the ribs. Body still: no kick, no swing; the free hand round the working wrist.",
+              "refs": [
+                "fitnessvolt-onearm",
+                "kavadlo-onearm",
+                "dummies-onearm"
+              ]
+            },
+            {
+              "t": 0.3,
+              "trunk": -15,
+              "neck": 0,
+              "hipFlex": 5,
+              "kneeFlex": 0,
+              "ankleDorsi": -30,
+              "forearm": 80,
+              "wristExt": 5,
+              "shoulderFlex": 25,
+              "shoulderAbd": 10,
+              "elbowFlex": 140,
+              "scapula": {
+                "protraction": -0.6,
+                "elevation": -0.4,
+                "upRot": 10
+              },
+              "shoulderFlexL": 10,
+              "shoulderAbdL": 25,
+              "elbowFlexL": 15,
+              "forearmL": 80,
+              "phase": "Top",
+              "note": "Chin over the bar (or the ring), head beside the working hand, upper arm tight to the side; the free hand round the working wrist.",
+              "refs": [
+                "fitnessvolt-onearm",
+                "kavadlo-onearm",
+                "dummies-onearm"
+              ]
+            },
+            {
+              "t": 0.5,
+              "trunk": -15,
+              "neck": 0,
+              "hipFlex": 5,
+              "kneeFlex": 0,
+              "ankleDorsi": -30,
+              "forearm": 80,
+              "wristExt": 5,
+              "shoulderFlex": 25,
+              "shoulderAbd": 10,
+              "elbowFlex": 140,
+              "scapula": {
+                "protraction": -0.6,
+                "elevation": -0.4,
+                "upRot": 10
+              },
+              "shoulderFlexL": 10,
+              "shoulderAbdL": 25,
+              "elbowFlexL": 15,
+              "forearmL": 80
+            },
+            {
+              "t": 0.7,
+              "trunk": -8,
+              "neck": 0,
+              "hipFlex": 5,
+              "kneeFlex": 0,
+              "ankleDorsi": -30,
+              "forearm": 80,
+              "wristExt": 5,
+              "shoulderFlex": 100,
+              "shoulderAbd": 15,
+              "elbowFlex": 90,
+              "scapula": {
+                "protraction": -0.4,
+                "elevation": -0.3,
+                "upRot": 25
+              },
+              "shoulderFlexL": 10,
+              "shoulderAbdL": 25,
+              "elbowFlexL": 15,
+              "forearmL": 80,
+              "phase": "Lower",
+              "note": "Lower slowly, through the same halfway point, to a straight arm; the free hand round the working wrist.",
+              "refs": [
+                "fitnessvolt-onearm",
+                "kavadlo-onearm"
+              ]
+            },
+            {
+              "t": 1.0,
+              "trunk": 0,
+              "neck": 0,
+              "hipFlex": 5,
+              "kneeFlex": 0,
+              "ankleDorsi": -30,
+              "forearm": 80,
+              "wristExt": 0,
+              "shoulderFlex": 170,
+              "shoulderAbd": 10,
+              "elbowFlex": 3,
+              "scapula": {
+                "protraction": 0.0,
+                "elevation": 0.2,
+                "upRot": 45
+              },
+              "shoulderFlexL": 10,
+              "shoulderAbdL": 25,
+              "elbowFlexL": 15,
+              "forearmL": 80
+            }
           ]
         },
         {
           "id": "towel-assist",
           "name": "Free hand on a towel",
           "stage": "towel",
-          "note": "The free hand holds a towel over the bar, at eye level or lower, and helps only as much as needed.",
+          "note": "The free hand holds a towel hung over the bar, at eye level or lower, and helps only as much as needed.",
           "why": "The lower the towel hand, the less it helps.",
           "refs": [
             "fitnessvolt-onearm"
+          ],
+          "keyframes": [
+            {
+              "t": 0,
+              "trunk": 0,
+              "neck": 0,
+              "hipFlex": 5,
+              "kneeFlex": 0,
+              "ankleDorsi": -30,
+              "forearm": 80,
+              "wristExt": 0,
+              "shoulderFlex": 170,
+              "shoulderAbd": 10,
+              "elbowFlex": 3,
+              "scapula": {
+                "protraction": 0.0,
+                "elevation": 0.2,
+                "upRot": 45
+              },
+              "shoulderFlexL": 10,
+              "shoulderAbdL": 25,
+              "elbowFlexL": 15,
+              "forearmL": 80,
+              "phase": "Hang",
+              "note": "Hang from one straight arm, shoulder pulled down a little, body long and braced; the free hand low on a towel hung over the bar.",
+              "refs": [
+                "fitnessvolt-onearm",
+                "kavadlo-onearm",
+                "dummies-onearm"
+              ]
+            },
+            {
+              "t": 0.15,
+              "trunk": -8,
+              "neck": 0,
+              "hipFlex": 5,
+              "kneeFlex": 0,
+              "ankleDorsi": -30,
+              "forearm": 80,
+              "wristExt": 5,
+              "shoulderFlex": 100,
+              "shoulderAbd": 15,
+              "elbowFlex": 90,
+              "scapula": {
+                "protraction": -0.4,
+                "elevation": -0.3,
+                "upRot": 25
+              },
+              "shoulderFlexL": 10,
+              "shoulderAbdL": 25,
+              "elbowFlexL": 15,
+              "forearmL": 80,
+              "phase": "Pull",
+              "note": "Pull the working shoulder down, then the elbow down to the ribs. Body still: no kick, no swing; the free hand low on a towel hung over the bar.",
+              "refs": [
+                "fitnessvolt-onearm",
+                "kavadlo-onearm",
+                "dummies-onearm"
+              ]
+            },
+            {
+              "t": 0.3,
+              "trunk": -15,
+              "neck": 0,
+              "hipFlex": 5,
+              "kneeFlex": 0,
+              "ankleDorsi": -30,
+              "forearm": 80,
+              "wristExt": 5,
+              "shoulderFlex": 25,
+              "shoulderAbd": 10,
+              "elbowFlex": 140,
+              "scapula": {
+                "protraction": -0.6,
+                "elevation": -0.4,
+                "upRot": 10
+              },
+              "shoulderFlexL": 10,
+              "shoulderAbdL": 25,
+              "elbowFlexL": 15,
+              "forearmL": 80,
+              "phase": "Top",
+              "note": "Chin over the bar (or the ring), head beside the working hand, upper arm tight to the side; the free hand low on the towel.",
+              "refs": [
+                "fitnessvolt-onearm",
+                "kavadlo-onearm",
+                "dummies-onearm"
+              ]
+            },
+            {
+              "t": 0.5,
+              "trunk": -15,
+              "neck": 0,
+              "hipFlex": 5,
+              "kneeFlex": 0,
+              "ankleDorsi": -30,
+              "forearm": 80,
+              "wristExt": 5,
+              "shoulderFlex": 25,
+              "shoulderAbd": 10,
+              "elbowFlex": 140,
+              "scapula": {
+                "protraction": -0.6,
+                "elevation": -0.4,
+                "upRot": 10
+              },
+              "shoulderFlexL": 10,
+              "shoulderAbdL": 25,
+              "elbowFlexL": 15,
+              "forearmL": 80
+            },
+            {
+              "t": 0.7,
+              "trunk": -8,
+              "neck": 0,
+              "hipFlex": 5,
+              "kneeFlex": 0,
+              "ankleDorsi": -30,
+              "forearm": 80,
+              "wristExt": 5,
+              "shoulderFlex": 100,
+              "shoulderAbd": 15,
+              "elbowFlex": 90,
+              "scapula": {
+                "protraction": -0.4,
+                "elevation": -0.3,
+                "upRot": 25
+              },
+              "shoulderFlexL": 10,
+              "shoulderAbdL": 25,
+              "elbowFlexL": 15,
+              "forearmL": 80,
+              "phase": "Lower",
+              "note": "Lower slowly, through the same halfway point, to a straight arm; the free hand low on a towel hung over the bar.",
+              "refs": [
+                "fitnessvolt-onearm",
+                "kavadlo-onearm"
+              ]
+            },
+            {
+              "t": 1.0,
+              "trunk": 0,
+              "neck": 0,
+              "hipFlex": 5,
+              "kneeFlex": 0,
+              "ankleDorsi": -30,
+              "forearm": 80,
+              "wristExt": 0,
+              "shoulderFlex": 170,
+              "shoulderAbd": 10,
+              "elbowFlex": 3,
+              "scapula": {
+                "protraction": 0.0,
+                "elevation": 0.2,
+                "upRot": 45
+              },
+              "shoulderFlexL": 10,
+              "shoulderAbdL": 25,
+              "elbowFlexL": 15,
+              "forearmL": 80
+            }
+          ]
+        }
+      ],
+      "setup": [
+        "A bar; one hand over the middle of the body.",
+        "Hang from one straight arm, the free arm out to the side.",
+        "Pull the working shoulder down before you pull."
+      ],
+      "cues": [
+        {
+          "joint": "shoulder",
+          "cue": "Shoulder down first, then elbow down to the ribs.",
+          "why": "The lats start the pull.",
+          "refs": [
+            "dummies-onearm",
+            "fitnessvolt-onearm",
+            "kavadlo-onearm"
+          ]
+        },
+        {
+          "joint": "body",
+          "cue": "Brace the body; no kick, no swing.",
+          "why": "A still body stops the turn under one hand.",
+          "refs": [
+            "dummies-onearm",
+            "fitnessvolt-onearm",
+            "kavadlo-onearm"
+          ]
+        },
+        {
+          "joint": "top",
+          "cue": "Head beside the working hand, chin over the bar.",
+          "why": "The full top of a one-arm pull.",
+          "refs": [
+            "dummies-onearm",
+            "fitnessvolt-onearm",
+            "kavadlo-onearm"
           ]
         }
       ]
@@ -5484,6 +7069,43 @@
             "gmb-hanging"
           ],
           "phase": "Hang"
+        }
+      ],
+      "setup": [
+        "A bar you can hang from with one arm.",
+        "Hang from one straight arm, the free arm at the side.",
+        "Pull the shoulder down a little."
+      ],
+      "cues": [
+        {
+          "joint": "shoulder",
+          "cue": "Keep the shoulder active, not slack.",
+          "why": "An active hang protects the shoulder.",
+          "refs": [
+            "fitnessvolt-onearm",
+            "gmb-hanging",
+            "kavadlo-onearm"
+          ]
+        },
+        {
+          "joint": "body",
+          "cue": "Body long and still.",
+          "why": "Turning loads the shoulder unevenly.",
+          "refs": [
+            "fitnessvolt-onearm",
+            "gmb-hanging",
+            "kavadlo-onearm"
+          ]
+        },
+        {
+          "joint": "time",
+          "cue": "Change hands each set.",
+          "why": "Both sides get the same work.",
+          "refs": [
+            "fitnessvolt-onearm",
+            "gmb-hanging",
+            "kavadlo-onearm"
+          ]
         }
       ]
     },
@@ -5639,6 +7261,43 @@
           ],
           "phase": "One hand"
         }
+      ],
+      "setup": [
+        "A bar you can hang from.",
+        "Hang from both hands, arms straight.",
+        "Shoulders set."
+      ],
+      "cues": [
+        {
+          "joint": "hands",
+          "cue": "Let go with one hand for a few seconds, then the other.",
+          "why": "Each arm carries the weight alone in turn.",
+          "refs": [
+            "fitnessvolt-onearm",
+            "gmb-hanging",
+            "kavadlo-onearm"
+          ]
+        },
+        {
+          "joint": "shoulder",
+          "cue": "Set the shoulder before you let go.",
+          "why": "A sudden load on a slack shoulder strains it.",
+          "refs": [
+            "fitnessvolt-onearm",
+            "gmb-hanging",
+            "kavadlo-onearm"
+          ]
+        },
+        {
+          "joint": "body",
+          "cue": "Keep the body still.",
+          "why": "Swinging makes the change harder.",
+          "refs": [
+            "fitnessvolt-onearm",
+            "gmb-hanging",
+            "kavadlo-onearm"
+          ]
+        }
       ]
     },
     {
@@ -5698,6 +7357,43 @@
           ],
           "phase": "Hang"
         }
+      ],
+      "setup": [
+        "A finger board with a sloper.",
+        "Open hands on the sloper, arms nearly straight.",
+        "Shoulders down."
+      ],
+      "cues": [
+        {
+          "joint": "fingers",
+          "cue": "Open hands; do not crimp.",
+          "why": "An open hand is easier on the finger pulleys.",
+          "refs": [
+            "exel2023",
+            "gmb-hanging",
+            "rei-hangboard"
+          ]
+        },
+        {
+          "joint": "elbows",
+          "cue": "Elbows slightly bent.",
+          "why": "Slightly bent elbows keep tension in the arms.",
+          "refs": [
+            "exel2023",
+            "gmb-hanging",
+            "rei-hangboard"
+          ]
+        },
+        {
+          "joint": "time",
+          "cue": "Short hangs with full rests.",
+          "why": "Fingers adapt slowly.",
+          "refs": [
+            "exel2023",
+            "gmb-hanging",
+            "rei-hangboard"
+          ]
+        }
       ]
     },
     {
@@ -5755,6 +7451,43 @@
           ],
           "phase": "Hang"
         }
+      ],
+      "setup": [
+        "A finger board with edges you can hold.",
+        "Hands on the edges; pull up until the elbows are at 90 degrees.",
+        "Shoulders down."
+      ],
+      "cues": [
+        {
+          "joint": "elbows",
+          "cue": "Hold the elbows at 90 degrees.",
+          "why": "The lock-off is the strength being trained.",
+          "refs": [
+            "exel2023",
+            "gmb-hanging",
+            "rei-hangboard"
+          ]
+        },
+        {
+          "joint": "fingers",
+          "cue": "Open hands on the edges.",
+          "why": "Easier on the finger pulleys.",
+          "refs": [
+            "exel2023",
+            "gmb-hanging",
+            "rei-hangboard"
+          ]
+        },
+        {
+          "joint": "time",
+          "cue": "Short holds with full rests.",
+          "why": "Fingers adapt slowly.",
+          "refs": [
+            "exel2023",
+            "gmb-hanging",
+            "rei-hangboard"
+          ]
+        }
       ]
     },
     {
@@ -5811,6 +7544,43 @@
             "exel2023"
           ],
           "phase": "Hang"
+        }
+      ],
+      "setup": [
+        "A finger board with edges you can hold.",
+        "Hands on the edges; pull up until the elbows are at 135 degrees (inside).",
+        "Shoulders down."
+      ],
+      "cues": [
+        {
+          "joint": "elbows",
+          "cue": "Hold the elbows at 135 degrees inside, a shallow bend.",
+          "why": "This lock-off angle is between a hang and 90 degrees.",
+          "refs": [
+            "exel2023",
+            "gmb-hanging",
+            "rei-hangboard"
+          ]
+        },
+        {
+          "joint": "fingers",
+          "cue": "Open hands on the edges.",
+          "why": "Easier on the finger pulleys.",
+          "refs": [
+            "exel2023",
+            "gmb-hanging",
+            "rei-hangboard"
+          ]
+        },
+        {
+          "joint": "time",
+          "cue": "Short holds with full rests.",
+          "why": "Fingers adapt slowly.",
+          "refs": [
+            "exel2023",
+            "gmb-hanging",
+            "rei-hangboard"
+          ]
         }
       ]
     },
@@ -6069,6 +7839,43 @@
           ],
           "phase": "Top"
         }
+      ],
+      "setup": [
+        "A bar, wide overhand grip (about twice shoulder width).",
+        "Hang with straight arms.",
+        "Choose the side for the first rep."
+      ],
+      "cues": [
+        {
+          "joint": "straight arm",
+          "cue": "The helping arm stays straight.",
+          "why": "It only helps; the bent arm does the work.",
+          "refs": [
+            "fitnessvolt-onearm",
+            "ggr-pullvariations",
+            "kavadlo-onearm"
+          ]
+        },
+        {
+          "joint": "body",
+          "cue": "Pull the body toward the working hand.",
+          "why": "The chin goes over the bar beside that hand.",
+          "refs": [
+            "fitnessvolt-onearm",
+            "ggr-pullvariations",
+            "kavadlo-onearm"
+          ]
+        },
+        {
+          "joint": "sides",
+          "cue": "Change sides each rep or each set.",
+          "why": "Both arms get the same work.",
+          "refs": [
+            "fitnessvolt-onearm",
+            "ggr-pullvariations",
+            "kavadlo-onearm"
+          ]
+        }
       ]
     },
     {
@@ -6316,6 +8123,43 @@
           ],
           "phase": "Top"
         }
+      ],
+      "setup": [
+        "A bar, wide overhand grip.",
+        "Hang with straight arms, shoulders down.",
+        "Pull straight up first, then move across."
+      ],
+      "cues": [
+        {
+          "joint": "path",
+          "cue": "Pull the upper chest toward one hand, then across to the other.",
+          "why": "The working arm changes as you move across.",
+          "refs": [
+            "bb-sidetoside",
+            "gornation-typewriter",
+            "kavadlo-onearm"
+          ]
+        },
+        {
+          "joint": "body",
+          "cue": "Keep the body still; no swing.",
+          "why": "The arms move the body, not momentum.",
+          "refs": [
+            "bb-sidetoside",
+            "gornation-typewriter",
+            "kavadlo-onearm"
+          ]
+        },
+        {
+          "joint": "top",
+          "cue": "Chin over the bar on each side.",
+          "why": "Full range on each side.",
+          "refs": [
+            "bb-sidetoside",
+            "gornation-typewriter",
+            "kavadlo-onearm"
+          ]
+        }
       ]
     },
     {
@@ -6510,6 +8354,43 @@
             "fitnessvolt-onearm"
           ],
           "phase": "Top"
+        }
+      ],
+      "setup": [
+        "A bar and a towel hung over it.",
+        "One hand on the bar, the other on the towel at eye level or lower.",
+        "Hang with straight arms."
+      ],
+      "cues": [
+        {
+          "joint": "bar arm",
+          "cue": "The bar arm does most of the work.",
+          "why": "The lower towel hand helps less.",
+          "refs": [
+            "exercisecom-uneven",
+            "fitnessvolt-onearm",
+            "kavadlo-onearm"
+          ]
+        },
+        {
+          "joint": "towel",
+          "cue": "Lower the towel hand to make it harder.",
+          "why": "The lower the towel hand, the less it helps.",
+          "refs": [
+            "exercisecom-uneven",
+            "fitnessvolt-onearm",
+            "kavadlo-onearm"
+          ]
+        },
+        {
+          "joint": "sides",
+          "cue": "Change sides each set.",
+          "why": "Both arms get the same work.",
+          "refs": [
+            "exercisecom-uneven",
+            "fitnessvolt-onearm",
+            "kavadlo-onearm"
+          ]
         }
       ]
     },
@@ -6778,6 +8659,365 @@
           ],
           "phase": "Top"
         }
+      ],
+      "setup": [
+        "A bar that runs front to back over your head.",
+        "Hands next to each other, one in front of the other, palms facing.",
+        "Hang with straight arms."
+      ],
+      "cues": [
+        {
+          "joint": "head",
+          "cue": "Bring the head to one side of the bar; next rep, the other side.",
+          "why": "Alternating sides works both sides evenly.",
+          "refs": [
+            "gornation-commando",
+            "masterclass-commando"
+          ]
+        },
+        {
+          "joint": "chin",
+          "cue": "Chin clears the bar, the shoulder near it.",
+          "why": "Full range on each side.",
+          "refs": [
+            "gornation-commando",
+            "masterclass-commando"
+          ]
+        },
+        {
+          "joint": "body",
+          "cue": "Keep the body still; no swing.",
+          "why": "Turning makes the head hit the bar.",
+          "refs": [
+            "gornation-commando",
+            "masterclass-commando"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rings",
+      "name": "Ring pull-up",
+      "match": "^ring (wide )?pull up$",
+      "change": "Two rings on straps instead of a bar: the hands turn freely, palms facing at the top, and the rings come down beside the chest.",
+      "keyframes": [
+        {
+          "t": 0.0,
+          "phase": "Hang",
+          "trunk": 0,
+          "neck": 0,
+          "hipFlex": 5,
+          "kneeFlex": 0,
+          "ankleDorsi": -30,
+          "shoulderFlex": 165,
+          "shoulderAbd": 30,
+          "elbowFlex": 3,
+          "forearm": 80,
+          "wristExt": 0,
+          "scapula": {
+            "protraction": 0.2,
+            "elevation": 0.8,
+            "upRot": 50
+          },
+          "note": "Hang from the rings with straight arms, palms facing each other, feet off the floor.",
+          "refs": [
+            "marines-pullup",
+            "nasm-pullup",
+            "prinold2016"
+          ]
+        },
+        {
+          "t": 0.1,
+          "phase": "Set",
+          "trunk": -3,
+          "neck": 0,
+          "hipFlex": 5,
+          "kneeFlex": 0,
+          "ankleDorsi": -30,
+          "shoulderFlex": 160,
+          "shoulderAbd": 30,
+          "elbowFlex": 5,
+          "forearm": 80,
+          "wristExt": 0,
+          "scapula": {
+            "protraction": -0.2,
+            "elevation": -0.2,
+            "upRot": 40
+          },
+          "note": "Shoulder blades pull down and back with straight arms; the body rises a few cm.",
+          "refs": [
+            "marines-pullup",
+            "nasm-chinpull",
+            "ace-pullup"
+          ]
+        },
+        {
+          "t": 0.22,
+          "phase": "Pull",
+          "trunk": -8,
+          "neck": 0,
+          "hipFlex": 5,
+          "kneeFlex": 0,
+          "ankleDorsi": -30,
+          "shoulderFlex": 95,
+          "shoulderAbd": 40,
+          "elbowFlex": 90,
+          "forearm": 80,
+          "wristExt": 5,
+          "scapula": {
+            "protraction": -0.5,
+            "elevation": -0.4,
+            "upRot": 25
+          },
+          "note": "Elbows drive down by the ribs; the rings turn and come down beside the chest.",
+          "refs": [
+            "ace-pullup",
+            "marines-pullup",
+            "youdas2010"
+          ]
+        },
+        {
+          "t": 0.32,
+          "phase": "Top",
+          "trunk": -12,
+          "neck": 0,
+          "hipFlex": 5,
+          "kneeFlex": 0,
+          "ankleDorsi": -30,
+          "shoulderFlex": 20,
+          "shoulderAbd": 30,
+          "elbowFlex": 135,
+          "forearm": 80,
+          "wristExt": 5,
+          "scapula": {
+            "protraction": -0.7,
+            "elevation": -0.5,
+            "upRot": 10
+          },
+          "note": "Chin over the hands, rings beside the upper chest, head neutral. Elbows down by the ribs.",
+          "refs": [
+            "marines-pullup",
+            "ace-pullup",
+            "ortega2021"
+          ]
+        },
+        {
+          "t": 0.55,
+          "trunk": -12,
+          "neck": 0,
+          "hipFlex": 5,
+          "kneeFlex": 0,
+          "ankleDorsi": -30,
+          "shoulderFlex": 20,
+          "shoulderAbd": 30,
+          "elbowFlex": 135,
+          "forearm": 80,
+          "wristExt": 5,
+          "scapula": {
+            "protraction": -0.7,
+            "elevation": -0.5,
+            "upRot": 10
+          }
+        },
+        {
+          "t": 0.75,
+          "phase": "Lower",
+          "trunk": -8,
+          "neck": 0,
+          "hipFlex": 5,
+          "kneeFlex": 0,
+          "ankleDorsi": -30,
+          "shoulderFlex": 95,
+          "shoulderAbd": 40,
+          "elbowFlex": 90,
+          "forearm": 80,
+          "wristExt": 5,
+          "scapula": {
+            "protraction": -0.5,
+            "elevation": -0.4,
+            "upRot": 25
+          },
+          "note": "Lower under control to straight arms; the rings turn back.",
+          "refs": [
+            "nasm-pullup",
+            "marines-pullup"
+          ]
+        },
+        {
+          "t": 0.9,
+          "trunk": -3,
+          "neck": 0,
+          "hipFlex": 5,
+          "kneeFlex": 0,
+          "ankleDorsi": -30,
+          "shoulderFlex": 160,
+          "shoulderAbd": 30,
+          "elbowFlex": 5,
+          "forearm": 80,
+          "wristExt": 0,
+          "scapula": {
+            "protraction": -0.2,
+            "elevation": -0.2,
+            "upRot": 40
+          }
+        },
+        {
+          "t": 1.0,
+          "trunk": 0,
+          "neck": 0,
+          "hipFlex": 5,
+          "kneeFlex": 0,
+          "ankleDorsi": -30,
+          "shoulderFlex": 165,
+          "shoulderAbd": 30,
+          "elbowFlex": 3,
+          "forearm": 80,
+          "wristExt": 0,
+          "scapula": {
+            "protraction": 0.2,
+            "elevation": 0.8,
+            "upRot": 50
+          }
+        }
+      ],
+      "steps": [
+        {
+          "phase": "Hang",
+          "text": "Hang from the rings, arms straight, palms facing."
+        },
+        {
+          "phase": "Pull",
+          "text": "Pull the elbows down to the ribs; let the rings turn."
+        },
+        {
+          "phase": "Top",
+          "text": "Chin over the hands, rings beside the upper chest."
+        },
+        {
+          "phase": "Lower",
+          "text": "Lower to straight arms."
+        }
+      ],
+      "setup": [
+        "Two rings on straps, set high enough to hang with straight arms.",
+        "Hands in the rings, palms facing.",
+        "Shoulders down before you pull."
+      ],
+      "cues": [
+        {
+          "joint": "rings",
+          "cue": "Let the rings turn as you pull.",
+          "why": "Free rings let the wrists and elbows find their own path.",
+          "refs": [
+            "ace-pullup",
+            "marines-pullup",
+            "nasm-chinpull"
+          ]
+        },
+        {
+          "joint": "elbows",
+          "cue": "Elbows down to the ribs, rings beside the chest.",
+          "why": "The lats finish the pull.",
+          "refs": [
+            "ace-pullup",
+            "marines-pullup",
+            "nasm-chinpull"
+          ]
+        },
+        {
+          "joint": "top",
+          "cue": "Chin over the hands, then lower to straight arms.",
+          "why": "Full range, no kick.",
+          "refs": [
+            "ace-pullup",
+            "marines-pullup",
+            "nasm-chinpull"
+          ]
+        }
+      ],
+      "mistakes": [
+        {
+          "id": "shrug",
+          "name": "Shoulders shrug up",
+          "looks": "Shoulders ride up to the ears and the neck disappears at the top.",
+          "fix": "Pull your shoulders down first and keep them down.",
+          "why": "Pulling with elevated shoulder blades reduces space under the acromion at high arm angles.",
+          "pose": {
+            "scapula": {
+              "elevation": 0.7,
+              "protraction": 0.3
+            }
+          },
+          "detect": {
+            "metric": "scapElevation",
+            "bad": "> 0.4 at top"
+          },
+          "refs": [
+            "prinold2016",
+            "escamilla2009"
+          ],
+          "phase": "Top"
+        },
+        {
+          "id": "half",
+          "name": "Half reps",
+          "looks": "The chin stops below the hands, or the arms never straighten at the bottom.",
+          "fix": "Lower to straight arms each rep; use a band if you cannot finish.",
+          "why": "Strict reps move the elbow through about 135°, from straight to fully bent; short reps skip the hardest part.",
+          "pose": {
+            "elbowFlex": -60
+          },
+          "detect": {
+            "metric": "elbowFlex",
+            "bad": "> 30 at bottom"
+          },
+          "refs": [
+            "marines-pullup",
+            "youdas2010"
+          ],
+          "phase": "Top"
+        },
+        {
+          "id": "swing",
+          "name": "Kipping and swinging",
+          "looks": "Knees drive up and the hips swing to throw the body to the rings.",
+          "fix": "Legs together, glutes tight, slow down; use a band or negatives if needed.",
+          "why": "Momentum shifts load away from the back muscles and adds sudden stress on the shoulder.",
+          "pose": {
+            "hipFlex": 45,
+            "kneeFlex": 60,
+            "lumbar": -15
+          },
+          "detect": {
+            "metric": "hipFlex",
+            "bad": "> 30"
+          },
+          "refs": [
+            "marines-pullup",
+            "prinold2016",
+            "garavaglia2024"
+          ],
+          "phase": "Pull"
+        },
+        {
+          "id": "chin",
+          "name": "Chin reaches",
+          "looks": "The head pokes forward and up to get the chin over the hands.",
+          "fix": "Keep a long neck and bring your chest to the rings.",
+          "why": "Reaching with the neck fakes the last few centimetres and strains the neck.",
+          "pose": {
+            "neck": -30
+          },
+          "detect": {
+            "metric": "neck",
+            "bad": "< -20"
+          },
+          "refs": [
+            "marines-pullup",
+            "nsca2016"
+          ],
+          "phase": "Top"
+        }
       ]
     },
     {
@@ -6796,8 +9036,7 @@
             "scapula": {
               "elevation": 0.7,
               "protraction": 0.3
-            },
-            "neck": -15
+            }
           },
           "detect": {
             "metric": "scapElevation",
@@ -6814,7 +9053,7 @@
           "name": "Half reps",
           "looks": "The chin stops below the bar, or the arms never straighten at the bottom.",
           "fix": "Lower to straight arms each rep; use a band if you cannot finish.",
-          "why": "Strict reps move the elbow through about 90-100°; short reps skip the hardest part.",
+          "why": "Strict reps move the elbow through about 135°, from straight to fully bent; short reps skip the hardest part.",
           "pose": {
             "elbowFlex": -60
           },
@@ -6846,6 +9085,241 @@
             "nsca2016"
           ],
           "phase": "Top"
+        }
+      ],
+      "keyframes": [
+        {
+          "t": 0.0,
+          "phase": "Hang",
+          "trunk": 0,
+          "neck": 0,
+          "hipFlex": 5,
+          "kneeFlex": 0,
+          "ankleDorsi": -30,
+          "shoulderFlex": 165,
+          "shoulderAbd": 30,
+          "elbowFlex": 3,
+          "forearm": 80,
+          "wristExt": 0,
+          "scapula": {
+            "protraction": 0.2,
+            "elevation": 0.8,
+            "upRot": 50
+          },
+          "note": "Straight arms; knees on the machine pad (or feet on its step), or one foot or knee in a band over the bar. Shoulders may rise toward the ears.",
+          "refs": [
+            "marines-pullup",
+            "nasm-pullup",
+            "prinold2016"
+          ]
+        },
+        {
+          "t": 0.1,
+          "phase": "Set",
+          "trunk": -3,
+          "neck": 0,
+          "hipFlex": 5,
+          "kneeFlex": 0,
+          "ankleDorsi": -30,
+          "shoulderFlex": 160,
+          "shoulderAbd": 30,
+          "elbowFlex": 5,
+          "forearm": 80,
+          "wristExt": 0,
+          "scapula": {
+            "protraction": -0.2,
+            "elevation": -0.2,
+            "upRot": 40
+          },
+          "note": "Shoulder blades pull down and back with straight arms; the pad or band rises with you. Ribs down.",
+          "refs": [
+            "marines-pullup",
+            "nasm-chinpull",
+            "ace-pullup"
+          ]
+        },
+        {
+          "t": 0.22,
+          "phase": "Pull",
+          "trunk": -8,
+          "neck": 0,
+          "hipFlex": 5,
+          "kneeFlex": 0,
+          "ankleDorsi": -30,
+          "shoulderFlex": 95,
+          "shoulderAbd": 40,
+          "elbowFlex": 90,
+          "forearm": 80,
+          "wristExt": 5,
+          "scapula": {
+            "protraction": -0.5,
+            "elevation": -0.4,
+            "upRot": 25
+          },
+          "note": "Elbows drive down toward the ribs, chest leads up; the pad or band helps only as much as needed.",
+          "refs": [
+            "ace-pullup",
+            "marines-pullup",
+            "youdas2010"
+          ]
+        },
+        {
+          "t": 0.32,
+          "phase": "Top",
+          "trunk": -12,
+          "neck": 0,
+          "hipFlex": 5,
+          "kneeFlex": 0,
+          "ankleDorsi": -30,
+          "shoulderFlex": 20,
+          "shoulderAbd": 30,
+          "elbowFlex": 135,
+          "forearm": 80,
+          "wristExt": 5,
+          "scapula": {
+            "protraction": -0.7,
+            "elevation": -0.5,
+            "upRot": 10
+          },
+          "note": "Chin over the bar (or the handles), head neutral, chest toward the bar. Elbows down by the ribs; knees still on the pad or in the band.",
+          "refs": [
+            "marines-pullup",
+            "ace-pullup",
+            "ortega2021"
+          ]
+        },
+        {
+          "t": 0.55,
+          "trunk": -12,
+          "neck": 0,
+          "hipFlex": 5,
+          "kneeFlex": 0,
+          "ankleDorsi": -30,
+          "shoulderFlex": 20,
+          "shoulderAbd": 30,
+          "elbowFlex": 135,
+          "forearm": 80,
+          "wristExt": 5,
+          "scapula": {
+            "protraction": -0.7,
+            "elevation": -0.5,
+            "upRot": 10
+          }
+        },
+        {
+          "t": 0.75,
+          "phase": "Lower",
+          "trunk": -8,
+          "neck": 0,
+          "hipFlex": 5,
+          "kneeFlex": 0,
+          "ankleDorsi": -30,
+          "shoulderFlex": 95,
+          "shoulderAbd": 40,
+          "elbowFlex": 90,
+          "forearm": 80,
+          "wristExt": 5,
+          "scapula": {
+            "protraction": -0.5,
+            "elevation": -0.4,
+            "upRot": 25
+          },
+          "note": "Lower under control to straight arms; the pad or band follows you down.",
+          "refs": [
+            "nasm-pullup",
+            "marines-pullup"
+          ]
+        },
+        {
+          "t": 0.9,
+          "trunk": -3,
+          "neck": 0,
+          "hipFlex": 5,
+          "kneeFlex": 0,
+          "ankleDorsi": -30,
+          "shoulderFlex": 160,
+          "shoulderAbd": 30,
+          "elbowFlex": 5,
+          "forearm": 80,
+          "wristExt": 0,
+          "scapula": {
+            "protraction": -0.2,
+            "elevation": -0.2,
+            "upRot": 40
+          }
+        },
+        {
+          "t": 1.0,
+          "trunk": 0,
+          "neck": 0,
+          "hipFlex": 5,
+          "kneeFlex": 0,
+          "ankleDorsi": -30,
+          "shoulderFlex": 165,
+          "shoulderAbd": 30,
+          "elbowFlex": 3,
+          "forearm": 80,
+          "wristExt": 0,
+          "scapula": {
+            "protraction": 0.2,
+            "elevation": 0.8,
+            "upRot": 50
+          }
+        }
+      ],
+      "steps": [
+        {
+          "phase": "Hang",
+          "text": "Kneel on the pad (or stand on the step), or put one foot or knee in the band; take the bar."
+        },
+        {
+          "phase": "Pull",
+          "text": "Drive the elbows down toward the ribs; let the assistance help only as needed."
+        },
+        {
+          "phase": "Top",
+          "text": "Chin over the bar, shoulders down."
+        },
+        {
+          "phase": "Lower",
+          "text": "Lower under control to straight arms."
+        }
+      ],
+      "setup": [
+        "An assisted pull-up machine (kneel on the pad or stand on the step), or a band looped over the bar under one foot or knee.",
+        "Set the help so you can do full reps.",
+        "Hands on the bar or handles, arms straight."
+      ],
+      "cues": [
+        {
+          "joint": "help",
+          "cue": "Use as little help as lets you do full reps.",
+          "why": "Less help each week builds the pull-up.",
+          "refs": [
+            "ace-pullup",
+            "marines-pullup",
+            "nasm-chinpull"
+          ]
+        },
+        {
+          "joint": "elbows",
+          "cue": "Elbows down to the ribs.",
+          "why": "Same arm path as the pull-up.",
+          "refs": [
+            "ace-pullup",
+            "marines-pullup",
+            "nasm-chinpull"
+          ]
+        },
+        {
+          "joint": "top",
+          "cue": "Chin over the bar, then lower slowly to straight arms.",
+          "why": "Full range on every rep.",
+          "refs": [
+            "ace-pullup",
+            "marines-pullup",
+            "nasm-chinpull"
+          ]
         }
       ]
     },
@@ -6991,6 +9465,43 @@
             "marines-pullup"
           ],
           "phase": "Set"
+        }
+      ],
+      "setup": [
+        "A bar you can hang from with straight arms.",
+        "Overhand grip a little wider than the shoulders.",
+        "Start from a relaxed hang."
+      ],
+      "cues": [
+        {
+          "joint": "arms",
+          "cue": "Arms stay straight the whole rep.",
+          "why": "Only the shoulder blades move.",
+          "refs": [
+            "catalyst-scappull",
+            "masterclass-scappull",
+            "prinold2016"
+          ]
+        },
+        {
+          "joint": "shoulders",
+          "cue": "Pull the shoulder blades down and back; the body rises a few cm.",
+          "why": "This is the first part of every pull-up.",
+          "refs": [
+            "catalyst-scappull",
+            "masterclass-scappull",
+            "prinold2016"
+          ]
+        },
+        {
+          "joint": "lower",
+          "cue": "Let the shoulders rise again slowly.",
+          "why": "Control both ways.",
+          "refs": [
+            "catalyst-scappull",
+            "masterclass-scappull",
+            "prinold2016"
+          ]
         }
       ]
     },
@@ -7215,8 +9726,7 @@
             "scapula": {
               "elevation": 0.7,
               "protraction": 0.3
-            },
-            "neck": -15
+            }
           },
           "detect": {
             "metric": "scapElevation",
@@ -7226,6 +9736,43 @@
             "prinold2016"
           ],
           "phase": "Top"
+        }
+      ],
+      "setup": [
+        "A bar you can hang from with the legs held out in front.",
+        "Overhand grip a little wider than the shoulders.",
+        "Lift the legs to an L before the first pull."
+      ],
+      "cues": [
+        {
+          "joint": "legs",
+          "cue": "Legs straight at hip height the whole rep.",
+          "why": "The L adds hip flexor and abdominal work.",
+          "refs": [
+            "ace-pullup",
+            "dummies-lsit",
+            "gornation-lpullup"
+          ]
+        },
+        {
+          "joint": "elbows",
+          "cue": "Elbows down to the ribs.",
+          "why": "Same arm path as the pull-up.",
+          "refs": [
+            "ace-pullup",
+            "dummies-lsit",
+            "gornation-lpullup"
+          ]
+        },
+        {
+          "joint": "top",
+          "cue": "Chin over the bar, legs still in the L.",
+          "why": "Full range on every rep.",
+          "refs": [
+            "ace-pullup",
+            "dummies-lsit",
+            "gornation-lpullup"
+          ]
         }
       ]
     },
@@ -7279,8 +9826,7 @@
             "scapula": {
               "elevation": 0.7,
               "protraction": 0.3
-            },
-            "neck": -15
+            }
           },
           "detect": {
             "metric": "scapElevation",
@@ -7308,6 +9854,40 @@
             "marines-pullup"
           ],
           "phase": "Top"
+        }
+      ],
+      "setup": [
+        "A bar; a step or a jump to reach the top.",
+        "Step or jump up so the chin is over the bar.",
+        "Elbows by the ribs."
+      ],
+      "cues": [
+        {
+          "joint": "top",
+          "cue": "Hold the chin over the bar, head neutral.",
+          "why": "The hold builds strength at the top.",
+          "refs": [
+            "healthline-negative",
+            "marines-pullup"
+          ]
+        },
+        {
+          "joint": "shoulders",
+          "cue": "Shoulders down for the whole hold.",
+          "why": "Shrugging moves the load off the back.",
+          "refs": [
+            "healthline-negative",
+            "marines-pullup"
+          ]
+        },
+        {
+          "joint": "legs",
+          "cue": "Legs still and together.",
+          "why": "No kick to stay up.",
+          "refs": [
+            "healthline-negative",
+            "marines-pullup"
+          ]
         }
       ]
     },
@@ -7423,8 +10003,7 @@
             "scapula": {
               "elevation": 0.7,
               "protraction": 0.3
-            },
-            "neck": -15
+            }
           },
           "detect": {
             "metric": "scapElevation",
@@ -7454,6 +10033,43 @@
             "nsca2016"
           ],
           "phase": "Top"
+        }
+      ],
+      "setup": [
+        "A bar you can hang from.",
+        "Pull up until the elbows are at about 90 degrees.",
+        "Shoulders down."
+      ],
+      "cues": [
+        {
+          "joint": "range",
+          "cue": "Work between elbows at 90 degrees and chin over the bar.",
+          "why": "The top half is the part being trained.",
+          "refs": [
+            "ace-pullup",
+            "marines-pullup",
+            "youdas2010"
+          ]
+        },
+        {
+          "joint": "elbows",
+          "cue": "Elbows down to the ribs at the top.",
+          "why": "The lats finish the pull.",
+          "refs": [
+            "ace-pullup",
+            "marines-pullup",
+            "youdas2010"
+          ]
+        },
+        {
+          "joint": "control",
+          "cue": "Do not drop below 90 degrees between reps.",
+          "why": "Staying in the range keeps the muscles under tension.",
+          "refs": [
+            "ace-pullup",
+            "marines-pullup",
+            "youdas2010"
+          ]
         }
       ]
     },
@@ -7616,8 +10232,7 @@
             "scapula": {
               "elevation": 0.7,
               "protraction": 0.3
-            },
-            "neck": -15
+            }
           },
           "detect": {
             "metric": "scapElevation",
@@ -7647,6 +10262,40 @@
             "nsca2016"
           ],
           "phase": "Top"
+        }
+      ],
+      "setup": [
+        "A bar; a step or a jump to reach the top.",
+        "Start with the chin over the bar.",
+        "Brace the trunk."
+      ],
+      "cues": [
+        {
+          "joint": "lower",
+          "cue": "Lower slowly, 3 to 7 seconds, to straight arms.",
+          "why": "The slow lower builds pull-up strength.",
+          "refs": [
+            "healthline-negative",
+            "marines-pullup"
+          ]
+        },
+        {
+          "joint": "shoulders",
+          "cue": "Keep the shoulders down until the arms are straight.",
+          "why": "A set shoulder protects the joint.",
+          "refs": [
+            "healthline-negative",
+            "marines-pullup"
+          ]
+        },
+        {
+          "joint": "reset",
+          "cue": "Step back up; do not pull up.",
+          "why": "Each rep is a lowering only.",
+          "refs": [
+            "healthline-negative",
+            "marines-pullup"
+          ]
         }
       ]
     },
@@ -7725,6 +10374,40 @@
             "marines-pullup"
           ],
           "phase": "Hang"
+        }
+      ],
+      "setup": [
+        "A bar you can hang from with straight arms, feet off the floor.",
+        "Overhand grip a little wider than the shoulders.",
+        "Choose a passive or an active hang."
+      ],
+      "cues": [
+        {
+          "joint": "shoulders",
+          "cue": "Passive: let the shoulders rise. Active: pull them down a little.",
+          "why": "An active hang keeps some tone in the shoulder.",
+          "refs": [
+            "catalyst-scappull",
+            "marines-pullup"
+          ]
+        },
+        {
+          "joint": "body",
+          "cue": "Body long and still.",
+          "why": "No swing.",
+          "refs": [
+            "catalyst-scappull",
+            "marines-pullup"
+          ]
+        },
+        {
+          "joint": "time",
+          "cue": "Build the time slowly.",
+          "why": "Grip and shoulders adapt over weeks.",
+          "refs": [
+            "catalyst-scappull",
+            "marines-pullup"
+          ]
         }
       ]
     }

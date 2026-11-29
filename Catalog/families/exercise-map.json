@@ -28603,7 +28603,7 @@
  "4782": {
   "family": "pull-up",
   "name": "seated commando pull up",
-  "subtype": "seated",
+  "subtype": "seated-commando",
   "mods": {
    "position": "seated"
   }
@@ -31825,7 +31825,8 @@
  "5522": {
   "family": "pull-up",
   "name": "ring pull up",
-  "equipment": "suspension"
+  "equipment": "suspension",
+  "subtype": "rings"
  },
  "5524": {
   "family": "face-pull",
@@ -35372,7 +35373,8 @@
   "equipment": "suspension",
   "mods": {
    "grip": "wide"
-  }
+  },
+  "subtype": "rings"
  },
  "7229": {
   "family": "plank",
