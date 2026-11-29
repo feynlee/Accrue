@@ -20,8 +20,12 @@ struct BenchUprightStaging: BodyStaging {
     static let mineLength = 2.0, minePlate = 0.15
     /// A band's anchor post: how far out to each side and behind the shoulders it stands.
     static let postOut = 0.55, postBehind = 0.45
-    /// The suspension straps' anchor: behind the shoulders and its height.
-    static let strapBehind = 0.7, strapTop = 2.4
+    /// The suspension straps' anchors: behind the shoulders, their height, and how far out to
+    /// each side of the middle they hang from the bar, so each strap runs outside its shoulder.
+    static let strapBehind = 0.7, strapTop = 2.4, strapOut = 0.45
+    /// Where the toes stay on the floor in a suspension press, behind the middle: the body
+    /// pivots on them as it leans.
+    static let strapToes = 0.5
 
     let body: Body3D
     let load: Load
@@ -87,7 +91,7 @@ struct BenchUprightStaging: BodyStaging {
         // forward and down.
         tilt = guide.subtypeID == "chair-incline" ? 30 : guide.subtypeID == "chair-decline" ? -25
             : load == .landmine ? 40 : load == .straps ? -(first.angles["trunk"] ?? 35)
-            : has("incline") ? 30 : has("diagonal", "low") ? 20 : 0
+            : has("incline") ? 30 : has("diagonal", "low") ? 10 : 0
         chair = seated ? MachineChair(body, lean: 8) : nil
         if seated, chair == nil { return nil }
         var kinds: [PropKind]
@@ -154,13 +158,14 @@ struct BenchUprightStaging: BodyStaging {
                 pieces.append(Plan.rod(V(x, tie.y, tie.z), V(x, tie.y - 0.06, tie.z), 0.02, .dark))
             }
         case .straps:
-            // A bar overhead behind the lifter on two posts; both straps hang from its middle.
+            // A bar overhead behind the lifter on two posts; each strap hangs from it a little
+            // outside its shoulder.
             let anchor = V(0, mid.y + Self.strapBehind, Self.strapTop)
-            wheels["r"] = anchor
-            wheels["l"] = anchor
+            wheels["r"] = anchor - V(Self.strapOut, 0, 0)
+            wheels["l"] = anchor + V(Self.strapOut, 0, 0)
             pieces.append(Plan.rod(anchor - V(0.75, 0, 0), anchor + V(0.75, 0, 0), 0.02, .metal))
             for x in [-0.75, 0.75] {
-                pieces.append(Plan.box(V(x, anchor.y, anchor.z / 2), (0.06, 0.06, anchor.z + 0.02), .metal))
+                pieces.append(Plan.box(V(x, anchor.y, anchor.z / 2), (0.06, 0.06, anchor.z), .metal))
                 pieces.append(Plan.box(V(x, anchor.y, 0.02), (0.08, 0.6, 0.04), .metal))
             }
         case .dumbbells, .hands:
@@ -216,6 +221,16 @@ struct BenchUprightStaging: BodyStaging {
         }
         let contacts = kneel ? ["knees", "toes"] : load == .straps ? [oneLeg ? "right toes" : "toes"] : ["feet"]
         let p = body.posed(pose, contacts: contacts)
+        if load == .straps {
+            // The toes stay in one place on the floor, and the body pivots on them as it leans.
+            let toes = (oneLeg ? ["toes.r"] : ["toes.r", "toes.l"]).compactMap { p.h[$0] }
+            if !toes.isEmpty {
+                let at = toes.reduce(V(0, 0, 0), +) * (1 / Double(toes.count))
+                // Centred across on the hips, so a one-leg stance does not put a strap through a shoulder.
+                let shift = V(-(p.h["pelvis"]?.x ?? at.x), Self.strapToes - at.y, -(p.floor ?? 0))
+                return (p.g, p.h.mapValues { $0 + shift })
+            }
+        }
         // Stand over the middle of the floor.
         guard let pelvis = p.h["pelvis"] else { return (p.g, p.h) }
         let shift = V(-pelvis.x, -pelvis.y, -(p.floor ?? 0))
@@ -227,14 +242,15 @@ struct BenchUprightStaging: BodyStaging {
         guard let shoulder = h["humerus.\(s)"], let grip = grips[s] else { return (V(0, 0, 0), V(0, 0, 0)) }
         let t = tilt * .pi / 180
         let dir = V(0, -cos(t), sin(t))
-        let x = close ? -m * 0.05 : load == .landmine ? -m * 0.04 : across ? m * 0.12 : shoulder.x
+        // Suspension handles a little outside the shoulders, so the straps clear them.
+        let x = close ? -m * 0.05 : load == .landmine ? -m * 0.04 : across ? m * 0.12 : load == .straps ? shoulder.x * 1.5 : shoulder.x
         let reach = body.reach(s, grip, bend: 8)
         let aside = x - shoulder.x
         var outside = V(x, shoulder.y, shoulder.z) + dir * max(0.05, reach * reach - aside * aside).squareRoot()
         if load == .landmine { outside.x = x }
         let z = shoulder.z - 0.1 + sin(t) * 0.08
         let front = CableKit.front(h, at: z)
-        let inside = V(close || load == .landmine ? x : shoulder.x * 1.15, min(front, shoulder.y) - (close ? 0.1 : 0.07), z)
+        let inside = V(close || load == .landmine ? x : shoulder.x * (load == .straps ? 1.9 : 1.15), min(front, shoulder.y) - (close ? 0.1 : 0.07), z)
         return (inside, outside)
     }
 

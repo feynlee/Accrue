@@ -77,7 +77,7 @@ struct BenchPressStaging: BodyStaging {
         func has(_ words: String...) -> Bool { words.contains { name.contains($0) } }
         guard guide.familyID == "bench-press", let first = guide.keyframes.first?.pose else { return nil }
         switch guide.subtypeID {
-        case nil, "close", "jm", "board", "pin", "legs-up", "ball", "incline-ball", "bridge", "incline", "decline", "floor",
+        case nil, "close", "larsen", "jm", "board", "pin", "legs-up", "ball", "incline-ball", "bridge", "incline", "decline", "floor",
              "lever-lying", "sprinter", "guillotine": break
         default: return nil
         }
@@ -152,7 +152,7 @@ struct BenchPressStaging: BodyStaging {
         bottomsUp = bells && has("bottom")
         twist = has("twist", "rotational")
         neutral = squeeze || bells || has("hammer", "neutral", "palm-in", "palms in", "palm in")
-        halfGrip = shoulder.x * (has("wide") ? 2.2 : has("close") || jm ? 1.1 : 1.75)
+        halfGrip = shoulder.x * (has("guillotine") ? 2.4 : has("wide") ? 2.2 : has("close") || jm ? 1.1 : 1.75)
         touch = jm ? 1.48 : has("guillotine") ? 1.38 : recline.kind == .incline ? 1.33 : recline.kind == .decline ? 1.21 : 1.22
         var kinds: [PropKind]
         switch load {

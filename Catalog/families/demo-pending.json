@@ -20,5 +20,7 @@
  "5284": "bench-press: 'sprinter thrust chest press' has no form source; most likely reading staged (Li)",
  "2919": "bench-press: smith hex press shows a plain Smith press, the hex grip is not drawn",
  "0989": "bench-press: band one-arm twisting press, the trunk twist is not shown",
- "11285": "bench-press: band anchor parts 5-6 cm under the floor"
+ "11285": "bench-press: band anchor parts 5-6 cm under the floor",
+ "0531": "bench-press: 'extended range' starts lying on the side and rolls onto the back while pressing; not staged (shown as a plain floor press)",
+ "1111": "bench-press: close-grip suspension press, at the bottom the straps pass 7 cm from the shoulder joints (through the deltoids)"
 }

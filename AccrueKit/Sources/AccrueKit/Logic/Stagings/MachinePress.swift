@@ -213,9 +213,11 @@ struct MachinePressStaging: BodyStaging {
                                       "incline", "decline", "parallel", "one", "arm", "single", "hammer", "outdoor",
                                       "side", "inner", "banded"]) else { return nil }
             switch guide.subtypeID {
-            case "seated": break
-            case "incline": (setup.lean, setup.pitch, setup.headRest) = (32, 6, true)
-            case "decline": (setup.lean, setup.pitch, setup.drop) = (8, -22, 0.13)
+            // The handles at mid-chest at both ends: the press line tips down to make up for
+            // the back pad's lean and the rise of the handles' arc.
+            case "seated": (setup.pitch, setup.drop) = (-15, 0.12)
+            case "seated-incline": (setup.lean, setup.pitch, setup.headRest) = (32, 6, true)
+            case "seated-decline": (setup.lean, setup.pitch, setup.drop) = (8, -22, 0.13)
             default: return nil
             }
             if words.contains("parallel") { (setup.neutral, setup.half) = (true, 0.25) }

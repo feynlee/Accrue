@@ -2091,9 +2091,8 @@
   }
  },
  "0316": {
-  "family": "bench-press",
+  "family": "chest-fly",
   "name": "dumbbell incline breeding",
-  "subtype": "incline",
   "equipment": "dumbbell",
   "mods": {
    "position": "incline"
@@ -7711,7 +7710,7 @@
  "10669": {
   "family": "bench-press",
   "name": "lever stack seated incline chest press",
-  "subtype": "incline",
+  "subtype": "seated-incline",
   "equipment": "machine",
   "mods": {
    "position": "incline"
@@ -7726,7 +7725,7 @@
  "10670": {
   "family": "bench-press",
   "name": "lever stack seated incline single arm chest press",
-  "subtype": "incline",
+  "subtype": "seated-incline",
   "equipment": "machine",
   "mods": {
    "position": "incline",
@@ -10419,7 +10418,7 @@
  "1195": {
   "family": "bench-press",
   "name": "lever incline hammer chest press",
-  "subtype": "incline",
+  "subtype": "seated-incline",
   "equipment": "machine",
   "mods": {
    "position": "incline",
@@ -11165,7 +11164,7 @@
  "1299": {
   "family": "bench-press",
   "name": "lever incline chest press",
-  "subtype": "incline",
+  "subtype": "seated-incline",
   "equipment": "machine",
   "mods": {
    "position": "incline"
@@ -11174,7 +11173,7 @@
  "1300": {
   "family": "bench-press",
   "name": "lever decline chest press",
-  "subtype": "decline",
+  "subtype": "seated-decline",
   "equipment": "machine",
   "mods": {
    "position": "decline"
@@ -12378,7 +12377,7 @@
  "1479": {
   "family": "bench-press",
   "name": "lever incline chest press v. 2",
-  "subtype": "incline",
+  "subtype": "seated-incline",
   "equipment": "machine",
   "mods": {
    "position": "incline"
@@ -16535,7 +16534,7 @@
  "2278": {
   "family": "bench-press",
   "name": "lever decline chest press v. 2",
-  "subtype": "decline",
+  "subtype": "seated-decline",
   "equipment": "machine",
   "mods": {
    "position": "decline"
@@ -17571,7 +17570,7 @@
  "2659": {
   "family": "bench-press",
   "name": "lever incline chest press (plate loaded)",
-  "subtype": "incline",
+  "subtype": "seated-incline",
   "equipment": "machine",
   "mods": {
    "position": "incline"
@@ -26337,7 +26336,7 @@
  "4371": {
   "family": "bench-press",
   "name": "lever incline one arm chest press (plate loaded)",
-  "subtype": "incline",
+  "subtype": "seated-incline",
   "equipment": "machine",
   "mods": {
    "position": "incline",
@@ -27958,7 +27957,7 @@
  "4684": {
   "family": "bench-press",
   "name": "band kneeling incline press",
-  "subtype": "standing",
+  "subtype": "kneeling",
   "equipment": "band",
   "mods": {
    "position": "incline"
@@ -31889,7 +31888,7 @@
  "5576": {
   "family": "bench-press",
   "name": "lever one arm incline chest press (plate loaded)",
-  "subtype": "incline",
+  "subtype": "seated-incline",
   "equipment": "machine",
   "mods": {
    "position": "incline",
@@ -33780,13 +33779,13 @@
  "6270": {
   "family": "bench-press",
   "name": "barbell larsen press",
-  "subtype": "close",
+  "subtype": "larsen",
   "equipment": "barbell"
  },
  "6271": {
   "family": "bench-press",
   "name": "barbell close grip larsen press",
-  "subtype": "close",
+  "subtype": "larsen",
   "equipment": "barbell",
   "mods": {
    "grip": "close"
@@ -33795,7 +33794,7 @@
  "6272": {
   "family": "bench-press",
   "name": "dumbbell larsen press",
-  "subtype": "close",
+  "subtype": "larsen",
   "equipment": "dumbbell"
  },
  "6288": {
