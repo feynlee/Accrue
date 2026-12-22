@@ -45,8 +45,6 @@ struct FeetDownStaging: BodyStaging {
     }
 
     static let barRadius = PullUpStaging.barRadius
-    /// The box under the heels of a seated pull with the legs up, metres.
-    static let heelBox = 0.3
     /// In a jumping pull, the feet are off the floor once the elbows bend this far, degrees.
     static let airborne = 60.0
     /// Seated on the floor, how far in front of the shoulders the bar is, metres.
@@ -122,7 +120,7 @@ struct FeetDownStaging: BodyStaging {
         case .raised:
             // Buttocks on the floor; the box comes up to the heels.
             root.z = Self.seat - buttocks(g, rel)
-            support = feetPoint(g, rel).z + root.z - 0.03
+            support = feetPoint(g, rel).z + root.z
         case .box, .boxOneLeg, .squat, .bent:
             fitFeet(low: pose, keys: guide.keyframes)
             fixed = pieces()
