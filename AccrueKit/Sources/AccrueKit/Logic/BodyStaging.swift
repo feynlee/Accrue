@@ -39,7 +39,6 @@ enum Stagings {
     static func make(_ guide: HowToGuide, _ body: Body3D) -> (any BodyStaging)? {
         switch guide.exerciseID {
         case StarterIDs.pullUp: return PullUpStaging(guide, body)
-        case StarterIDs.pulldown: return PulldownStaging(guide, body)
         case StarterIDs.seatedRow: return SeatedRowStaging(guide, body)
         default: break
         }
