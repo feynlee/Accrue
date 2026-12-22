@@ -588,6 +588,9 @@ struct SquatStaging: BodyStaging {
             return best
         }
 
+        /// How far behind the middle of the feet the weight may go in a squat that two straps steady.
+        static let steadyBack = 0.08
+
         /// The lifter standing tall with the load, for a hold whose keyframes never stand: the rack
         /// it is taken from is as high as it is carried standing.
         func standing(_ guide: HowToGuide) -> (frame: BodyFrame, held: [V])? {
@@ -662,22 +665,27 @@ struct SquatStaging: BodyStaging {
 
             // Hanging from a strap or a towel on long arms: the body sits as far back as the strap and
             // the straight arm let it, so shoulder, hand and anchor are on one line.
+            // Two straps only steady a squat: its weight stays over the feet, and the hips go back only
+            // the few centimetres that make the arms long.
+            let both = carry == .straps(.both)
             let hang = min(1, max(0, LegMoves.value(pose, "taut")))
-            if hang > 0, case .straps(let strap) = carry, let grip = grips["r"] {
+            func hung(_ turn: Double) -> Double? {
+                guard hang > 0, case .straps(let strap) = carry, let grip = grips["r"] else { return nil }
                 let middle = feet.map { $0.ankle.y - 0.055 * abs($0.toe.y) }.reduce(0, +) / Double(max(1, feet.count))
                 let reach = body.reach("r", grip, bend: 5)
                 let (from, far) = strap == .towel ? (SquatGear.towelGrip, reach) : (strap.anchor.at, strap.anchor.length + reach)
-                var (shift, most) = (0.0, sitBack)
+                var (shift, most) = (0.0, both ? Self.steadyBack : sitBack)
                 for _ in 0..<12 {
                     var t = g
                     let mid = (shift + most) / 2
-                    let h = body.stand(&t, on: feet, knee: knee, kneeTurn: turnout, heel: heel, over: middle + mid, sitBack: sitBack)
+                    let h = body.stand(&t, on: feet, knee: knee, kneeTurn: turn, heel: heel, over: middle + mid, sitBack: sitBack)
                     guard let rs = h["humerus.r"], let ls = h["humerus.l"] else { break }
                     let d = (strap == .towel || strap == .both ? (rs + ls) * 0.5 : rs) - from
                     if d.length < far { shift = mid } else { most = mid }
                 }
-                over = middle + lean + (shift - lean) * hang
+                return middle + lean + (shift - lean) * hang
             }
+            over = hung(turnout) ?? over
 
             // Weights on straight arms stay close to the legs, wherever the legs have come to.
             if case .path(let path) = carry, path.followsLegs, u < 1 {
@@ -711,6 +719,8 @@ struct SquatStaging: BodyStaging {
                     good = turnout + (over - turnout) * min(1, (knee - 10) / 30)
                 }
             }
+            // Knees turned out bring the shoulders closer to the anchor: the arms are fitted again.
+            if both { over = hung(good) ?? over }
             // Knees that cave in point inside the toes; heels that lift leave the floor.
             let inward = depth.off("hipAbd", pose) + depth.off("hipRot", pose)
             var turn = min(80, max(-25, good + inward))
@@ -916,9 +926,8 @@ struct SquatStaging: BodyStaging {
         }
         // Straps take a little of the weight: the hips sit further back.
         if case .straps(let strap) = carry, strap != .towel { lifter.leanBack = 0.1 }
-        // Both straps: the arms go long as the hips go back, until shoulder, hand and anchor are on
-        // one line at the bottom.
-        if carry == .straps(.both) { (lifter.leanWithDepth, lifter.sitBack) = (true, 0.65) }
+        // Both straps only steady the lifter: the weight stays over the feet, as in a free squat.
+        if carry == .straps(.both) { lifter.leanBack = 0 }
         // One strap for a pull: the lifter hangs back from it on a long arm at the bottom.
         if carry == .straps(.pull) {
             (lifter.leanBack, lifter.leanWithDepth, lifter.sitBack) = (0.23, true, 0.65)

@@ -3950,7 +3950,7 @@
           "fix": "Sit back a little more, hold on to something in front, or put your heels on small plates.",
           "why": "Limited ankle bend; it tips you and any weight forward and lets the knees cave in.",
           "pose": {
-            "ankleDorsi": -18
+            "ankleDorsi": -27
           },
           "detect": {
             "metric": "heelLift",
@@ -8287,10 +8287,10 @@
           "ankleDorsi": 0,
           "kneelR": 1,
           "kneelL": 1,
-          "shoulderFlex": 35,
+          "shoulderFlex": 12,
           "shoulderAbd": 30,
-          "shoulderRot": 0,
-          "elbowFlex": 125,
+          "shoulderRot": -15,
+          "elbowFlex": 116,
           "forearm": 0,
           "note": "Kneel upright on both knees, hips over the knees, hands together at the chest.",
           "refs": [
@@ -8313,10 +8313,10 @@
           "kneelR": 0,
           "kneelL": 1,
           "fwdR": 0.45,
-          "shoulderFlex": 35,
+          "shoulderFlex": 12,
           "shoulderAbd": 30,
-          "shoulderRot": 0,
-          "elbowFlex": 125,
+          "shoulderRot": -15,
+          "elbowFlex": 116,
           "forearm": 0,
           "note": "Step the right foot forward, flat on the floor, knee over the ankle, chest up.",
           "refs": [
@@ -8336,10 +8336,10 @@
           "ankleDorsi": 2,
           "fwdR": 0.45,
           "fwdL": 0.45,
-          "shoulderFlex": 35,
+          "shoulderFlex": 12,
           "shoulderAbd": 30,
-          "shoulderRot": 0,
-          "elbowFlex": 125,
+          "shoulderRot": -15,
+          "elbowFlex": 116,
           "forearm": 0,
           "note": "Push through the front foot and stand up, bringing the back foot through beside it.",
           "refs": [
@@ -8362,10 +8362,10 @@
           "kneelR": 0,
           "kneelL": 1,
           "fwdR": 0.45,
-          "shoulderFlex": 35,
+          "shoulderFlex": 12,
           "shoulderAbd": 30,
-          "shoulderRot": 0,
-          "elbowFlex": 125,
+          "shoulderRot": -15,
+          "elbowFlex": 116,
           "forearm": 0,
           "note": "Step the left foot back and lower the left knee to the floor under control.",
           "refs": [
@@ -8384,10 +8384,10 @@
           "ankleDorsi": 0,
           "kneelR": 1,
           "kneelL": 1,
-          "shoulderFlex": 35,
+          "shoulderFlex": 12,
           "shoulderAbd": 30,
-          "shoulderRot": 0,
-          "elbowFlex": 125,
+          "shoulderRot": -15,
+          "elbowFlex": 116,
           "forearm": 0
         },
         {
@@ -8403,10 +8403,10 @@
           "ankleDorsi": 0,
           "kneelR": 1,
           "kneelL": 0,
-          "shoulderFlex": 35,
+          "shoulderFlex": 12,
           "shoulderAbd": 30,
-          "shoulderRot": 0,
-          "elbowFlex": 125,
+          "shoulderRot": -15,
+          "elbowFlex": 116,
           "forearm": 0,
           "note": "Next rep: step the left foot forward, flat on the floor, knee over the ankle.",
           "refs": [
@@ -8429,10 +8429,10 @@
           "ankleDorsi": 2,
           "fwdR": 0.45,
           "fwdL": 0.45,
-          "shoulderFlex": 35,
+          "shoulderFlex": 12,
           "shoulderAbd": 30,
-          "shoulderRot": 0,
-          "elbowFlex": 125,
+          "shoulderRot": -15,
+          "elbowFlex": 116,
           "forearm": 0,
           "note": "Push through the front foot and stand up, bringing the back foot through beside it.",
           "refs": [
@@ -8452,10 +8452,10 @@
           "ankleDorsi": 0,
           "kneelR": 1,
           "kneelL": 0,
-          "shoulderFlex": 35,
+          "shoulderFlex": 12,
           "shoulderAbd": 30,
-          "shoulderRot": 0,
-          "elbowFlex": 125,
+          "shoulderRot": -15,
+          "elbowFlex": 116,
           "forearm": 0,
           "note": "Step the right foot back and lower the right knee to the floor under control.",
           "refs": [
@@ -8477,10 +8477,10 @@
           "ankleDorsi": 0,
           "kneelR": 1,
           "kneelL": 1,
-          "shoulderFlex": 35,
+          "shoulderFlex": 12,
           "shoulderAbd": 30,
-          "shoulderRot": 0,
-          "elbowFlex": 125,
+          "shoulderRot": -15,
+          "elbowFlex": 116,
           "forearm": 0
         },
         {
@@ -8495,10 +8495,10 @@
           "ankleDorsi": 0,
           "kneelR": 1,
           "kneelL": 1,
-          "shoulderFlex": 35,
+          "shoulderFlex": 12,
           "shoulderAbd": 30,
-          "shoulderRot": 0,
-          "elbowFlex": 125,
+          "shoulderRot": -15,
+          "elbowFlex": 116,
           "forearm": 0
         }
       ],
@@ -12297,7 +12297,7 @@
           "ankleDorsi": 22,
           "shoulderFlex": 0,
           "elbowFlex": 5,
-          "note": "Thighs level with the foot plate, back and hips still flat on the pad; knees in line with the toes, heels down.",
+          "note": "Thighs level with the foot plate or just below, back and hips still flat on the pad; knees in line with the toes, heels down.",
           "refs": [
             "fitwill-widehack",
             "puregym-hacksquat"
@@ -13071,7 +13071,7 @@
       "id": "suspension",
       "name": "Suspension squat",
       "match": "^(suspender\\ squat)$",
-      "change": "A bodyweight squat facing a suspension trainer: the hands hold the straps for balance, so the hips can sit further back.",
+      "change": "A bodyweight squat facing a suspension trainer: the hands hold the straps for balance, and the weight stays over the feet.",
       "refs": [
         "trx-squat",
         "liftosaur-assisted",
@@ -13080,7 +13080,7 @@
       "variations": [],
       "setup": [
         "Set the straps so the handles hang at about waist height; stand facing the anchor.",
-        "Hold a handle in each hand and step back until the straps are tight.",
+        "Hold a handle in each hand and step back until the straps are tight, a long step or two from the anchor.",
         "Feet about shoulder width, toes turned out a little."
       ],
       "steps": [
@@ -13090,11 +13090,11 @@
         },
         {
           "phase": "Lower",
-          "text": "Sit your hips back and down and let your arms go long; the straps stay tight."
+          "text": "Sit your hips back and down and let your arms go long; the straps stay tight and your weight stays over your feet."
         },
         {
           "phase": "Bottom",
-          "text": "Go until your thighs are level or below: arms long and in line with the straps, chest up, whole foot down."
+          "text": "Go until your thighs are about level, or lower if your back stays flat: arms long and in line with the straps, chest up, whole foot down."
         },
         {
           "phase": "Stand",
@@ -13104,11 +13104,11 @@
       "cues": [
         {
           "joint": "straps",
-          "cue": "Use the straps for balance; let the legs do the work.",
-          "why": "They let you sit further back and keep the chest up. Pulling with the arms takes the work off the legs.",
+          "cue": "Use the straps for balance; do not hang on them.",
+          "why": "Your weight stays over your feet, so the legs do the work. Leaning back or pulling with the arms turns the squat into a row.",
           "refs": [
-            "liftosaur-assisted",
-            "hinge-deepsquat"
+            "trx-squat",
+            "liftosaur-assisted"
           ]
         },
         {
@@ -13245,8 +13245,8 @@
           "hipFlex": 58,
           "hipAbd": 22,
           "hipRot": 10,
-          "kneeFlex": 52,
-          "ankleDorsi": 17,
+          "kneeFlex": 76,
+          "ankleDorsi": 21,
           "shoulderAbd": 70,
           "shoulderRot": 60,
           "elbowFlex": 110,
@@ -13254,13 +13254,13 @@
             "protraction": -0.6,
             "elevation": -0.2
           },
-          "note": "Sit the hips back and down; the elbows open slowly and the straps stay tight.",
+          "note": "Hips back and down, weight over the feet; the elbows open slowly and the straps stay tight.",
           "refs": [
             "trx-squat",
             "liftosaur-assisted",
             "myer2014"
           ],
-          "taut": 0.8
+          "taut": 1
         },
         {
           "t": 0.67,
@@ -13271,7 +13271,7 @@
           "hipFlex": 133,
           "hipAbd": 30,
           "hipRot": 0,
-          "kneeFlex": 94,
+          "kneeFlex": 122,
           "ankleDorsi": 34,
           "shoulderAbd": 70,
           "shoulderRot": 60,
@@ -13280,7 +13280,7 @@
             "protraction": -0.6,
             "elevation": -0.2
           },
-          "note": "Thighs level or below, hips well back; arms long and up in line with the straps, straps tight, chest up, whole foot down.",
+          "note": "Thighs about level, weight over the middle of your feet; arms long and in line with the straps, chest up, whole foot down.",
           "refs": [
             "trx-squat",
             "liftosaur-assisted",
@@ -13297,8 +13297,8 @@
           "hipFlex": 61,
           "hipAbd": 22,
           "hipRot": 10,
-          "kneeFlex": 52,
-          "ankleDorsi": 17,
+          "kneeFlex": 76,
+          "ankleDorsi": 21,
           "shoulderAbd": 70,
           "shoulderRot": 60,
           "elbowFlex": 110,
@@ -13312,7 +13312,7 @@
             "liftosaur-assisted",
             "myer2014"
           ],
-          "taut": 0.8
+          "taut": 1
         },
         {
           "t": 1.0,
@@ -13347,7 +13347,7 @@
       "variations": [],
       "setup": [
         "Set the straps so the handles hang at about waist height; stand facing the anchor.",
-        "Hold a handle in each hand and step back until the straps are tight.",
+        "Hold a handle in each hand and step back until the straps are tight, a long step or two from the anchor.",
         "Feet wide, toes turned well out (about 30-45 degrees)."
       ],
       "steps": [
@@ -13357,11 +13357,11 @@
         },
         {
           "phase": "Lower",
-          "text": "Sit your hips back and down and let your arms go long; the straps stay tight."
+          "text": "Sit your hips back and down and let your arms go long; the straps stay tight and your weight stays over your feet."
         },
         {
           "phase": "Bottom",
-          "text": "Go until your thighs are level or below: arms long and in line with the straps, chest up, whole foot down."
+          "text": "Go until your thighs are about level, or lower if your back stays flat: arms long and in line with the straps, chest up, whole foot down."
         },
         {
           "phase": "Stand",
@@ -13371,11 +13371,11 @@
       "cues": [
         {
           "joint": "straps",
-          "cue": "Use the straps for balance; let the legs do the work.",
-          "why": "They let you sit further back and keep the chest up. Pulling with the arms takes the work off the legs.",
+          "cue": "Use the straps for balance; do not hang on them.",
+          "why": "Your weight stays over your feet, so the legs do the work. Leaning back or pulling with the arms turns the squat into a row.",
           "refs": [
-            "liftosaur-assisted",
-            "hinge-deepsquat"
+            "trx-squat",
+            "liftosaur-assisted"
           ]
         },
         {
@@ -13506,17 +13506,17 @@
           "hipFlex": 56,
           "hipAbd": 37,
           "hipRot": 35,
-          "kneeFlex": 52,
+          "kneeFlex": 76,
           "ankleDorsi": 12,
           "shoulderFlex": 0,
           "elbowFlex": 5,
-          "note": "Sit the hips back and down, knees out over the toes; the elbows open slowly and the straps stay tight.",
+          "note": "Hips back and down, weight over the feet, knees out over the toes; the elbows open slowly and the straps stay tight.",
           "refs": [
             "trx-squat",
             "liftosaur-assisted",
             "lifetime-sumo"
           ],
-          "taut": 0.8
+          "taut": 1
         },
         {
           "t": 0.67,
@@ -13527,11 +13527,11 @@
           "hipFlex": 118,
           "hipAbd": 45,
           "hipRot": 30,
-          "kneeFlex": 92,
+          "kneeFlex": 118,
           "ankleDorsi": 22,
           "shoulderFlex": 0,
           "elbowFlex": 5,
-          "note": "Thighs level or below, hips well back; arms long and up in line with the straps, straps tight, chest up, whole foot down.",
+          "note": "Thighs about level, weight over the middle of your feet; arms long and in line with the straps, chest up, whole foot down.",
           "refs": [
             "trx-squat",
             "liftosaur-assisted",
@@ -13548,7 +13548,7 @@
           "hipFlex": 58,
           "hipAbd": 37,
           "hipRot": 35,
-          "kneeFlex": 52,
+          "kneeFlex": 76,
           "ankleDorsi": 12,
           "shoulderFlex": 0,
           "elbowFlex": 5,
@@ -13558,7 +13558,7 @@
             "liftosaur-assisted",
             "lifetime-sumo"
           ],
-          "taut": 0.8
+          "taut": 1
         },
         {
           "t": 1.0,
@@ -15468,7 +15468,7 @@
           "shoulderRot": 0,
           "elbowFlex": 125,
           "forearm": 0,
-          "note": "Start in a half squat: feet about shoulder width, thighs a little above level, chest up, whole foot down.",
+          "note": "Start in a half squat: feet about shoulder width, thighs clearly above level, knees bent about 90-100 degrees, chest up, whole foot down.",
           "refs": [
             "fitwill-stepout",
             "loadmuscle-stepout"
@@ -15480,7 +15480,7 @@
           "hipFlex": 95,
           "hipAbd": 15,
           "hipRot": 20,
-          "kneeFlex": 96,
+          "kneeFlex": 99,
           "ankleDorsi": 26,
           "lumbar": 0,
           "neck": -8,
@@ -15523,7 +15523,7 @@
           "hipFlex": 95,
           "hipAbd": 15,
           "hipRot": 20,
-          "kneeFlex": 96,
+          "kneeFlex": 99,
           "ankleDorsi": 26,
           "lumbar": 0,
           "neck": -8,
@@ -15564,7 +15564,7 @@
           "hipFlex": 95,
           "hipAbd": 15,
           "hipRot": 20,
-          "kneeFlex": 96,
+          "kneeFlex": 99,
           "ankleDorsi": 26,
           "lumbar": 0,
           "neck": -8,
@@ -15607,7 +15607,7 @@
           "hipFlex": 95,
           "hipAbd": 15,
           "hipRot": 20,
-          "kneeFlex": 96,
+          "kneeFlex": 99,
           "ankleDorsi": 26,
           "lumbar": 0,
           "neck": -8,
@@ -15640,7 +15640,7 @@
       "seconds": 6,
       "setup": [
         "Feet about shoulder width, toes turned out a little, arms out in front for balance.",
-        "Squat about halfway down, thighs a little above level. This is where you start, and you stay at this height."
+        "Squat about halfway down: thighs clearly above level, knees bent about 90-100 degrees. This is where you start, and you stay at this height."
       ],
       "steps": [
         {
@@ -15663,10 +15663,11 @@
       "cues": [
         {
           "joint": "hips",
-          "cue": "Stay low: the head travels level, not up and down.",
+          "cue": "Stay low: do not stand up between the steps.",
           "why": "Standing up between the steps gives the legs a rest.",
           "refs": [
-            "loadmuscle-stepout"
+            "loadmuscle-stepout",
+            "fitwill-stepout"
           ]
         },
         {
@@ -16681,6 +16682,7 @@
       "change": "A bodyweight squat on the dome of a BOSU ball: the unstable surface trains balance, so go slowly and use no weight at first.",
       "refs": [
         "ace-bosu",
+        "fitwill-bosu",
         "bosu-manual",
         "myer2014"
       ],
@@ -16713,8 +16715,8 @@
           "id": "heels",
           "name": "Heels lift",
           "looks": "The heels come off the floor and weight shifts to the toes.",
-          "fix": "Sit back a little more, or squat with your heels on small plates.",
-          "why": "Limited ankle bend; it tips you and any weight forward and lets the knees cave in.",
+          "fix": "Go less deep and sit back a little more.",
+          "why": "Your weight moves onto the toes and the dome tips forward.",
           "pose": {
             "ankleDorsi": -18,
             "kneeFlex": 5
@@ -16724,7 +16726,8 @@
             "bad": "> 1"
           },
           "refs": [
-            "macrum2012"
+            "macrum2012",
+            "fitwill-bosu"
           ],
           "phase": "Bottom"
         },
@@ -16825,12 +16828,10 @@
             "protraction": -0.6,
             "elevation": -0.2
           },
-          "note": "Thighs about level or a little above, only as low as you stay steady; knees over the toes, whole foot down, arms in front.",
+          "note": "About a half squat, thighs still above level, only as low as you stay steady; knees over the toes, whole foot down.",
           "refs": [
-            "myer2014",
-            "swinton2012",
-            "straub2024",
-            "kubo2019"
+            "fitwill-bosu",
+            "myer2014"
           ]
         },
         {
@@ -16905,9 +16906,9 @@
         {
           "joint": "feet",
           "cue": "Whole foot down: heel, big toe, little toe.",
-          "why": "Stiff ankles make the heels rise and the knees cave; raise your heels on plates if needed.",
+          "why": "Both feet stay planted, so the dome stays under control. If your heels lift, go less deep.",
           "refs": [
-            "macrum2012"
+            "fitwill-bosu"
           ]
         },
         {
@@ -16922,10 +16923,28 @@
         {
           "joint": "depth",
           "cue": "Go only as low as you stay steady.",
-          "why": "A deeper squat needs more balance; add depth when the dome feels steady.",
+          "why": "Going deep before you can balance makes you stumble; add depth when the dome feels steady.",
           "refs": [
-            "ace-bosu"
+            "fitwill-bosu"
           ]
+        }
+      ],
+      "steps": [
+        {
+          "phase": "Top",
+          "text": "Stand tall on the dome, weight over the middle of your feet, arms in front."
+        },
+        {
+          "phase": "Lower",
+          "text": "Bend hips and knees together, slowly; push your knees out over your toes."
+        },
+        {
+          "phase": "Bottom",
+          "text": "Go down to about a half squat, thighs still above level, only as low as you stay steady."
+        },
+        {
+          "phase": "Stand",
+          "text": "Push down through your whole foot and stand up slowly. Find your balance before the next rep."
         }
       ]
     },
@@ -22569,6 +22588,11 @@
       "key": "charlton2017",
       "cite": "Charlton JM, Hammond CA, Cochrane CK, Hatfield GL, Hunt MA. The effects of a heel wedge on hip, pelvis and trunk biomechanics during squatting in resistance trained individuals. J Strength Cond Res. 2017;31(6):1678-1687.",
       "url": "https://pubmed.ncbi.nlm.nih.gov/28538320/"
+    },
+    {
+      "key": "fitwill-bosu",
+      "cite": "Fitwill. Squat on BOSU ball. Accessed 2026-12-22.",
+      "url": "https://fitwill.app/exercise/8373/squat-on-bosu-ball/"
     }
   ],
   "confidence": "high"

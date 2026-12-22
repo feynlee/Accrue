@@ -571,9 +571,11 @@ extension LegLoad {
                     // The fist in front of the collarbone, the wrist straight, the elbow in at the
                     // ribs; the bell lies on the back of the forearm (KettlebellHold).
                     // However far the trunk leans, the forearm stays upright, so the bell stays on it.
-                    let point = neck + V(-m * 0.11, -0.16, -0.03)
+                    // Here the outside of the forearm is clear of the upper arm at every lean, so the
+                    // bell stays at one place on the arm for the whole rep.
+                    let point = neck + V(-m * 0.1, -0.2, -0.03)
                     guard let bell = KettlebellHold(body, bottomsUp: false)?
-                        .hold(s, body, at: point, pole: V(m * 0.3, -0.5, -1), &g, h) else { continue }
+                        .hold(s, body, at: point, pole: V(m * 0.1, -0.7, -1), &g, h) else { continue }
                     held += [bell.grip.point, bell.grip.point + bell.grip.across, bell.grip.point + bell.toward]
                 } else {
                     // The handle in front of the shoulder, its back head resting on the top of it,

@@ -1124,6 +1124,54 @@ struct LegStagingTests {
         }
     }
 
+    @Test func rackedBellsStayAtOnePlaceOnTheForearm() throws {
+        /// Where the ball lies round the forearm: 0 straight ahead of it, 90 at its outside, in degrees.
+        func place(_ b: BodyFrame, _ s: String, _ props: [PropPiece]) throws -> Double {
+            let elbow = try at(b, "ulna.\(s)"), wrist = try at(b, "hand.\(s)"), m = s == "r" ? -1.0 : 1.0
+            let ball = try #require(props.filter { $0.shape == .sphere && $0.size[0] > 0.1 }.min { far($0.center, wrist) < far($1.center, wrist) }).center
+            let arm = zip(wrist, elbow).map { ($0 - $1) / far(wrist, elbow) }
+            func across(_ v: [Double]) -> [Double] {
+                let along = zip(v, arm).reduce(0.0) { $0 + $1.0 * $1.1 }
+                return zip(v, arm).map { $0 - $1 * along }
+            }
+            let out = across(zip(ball, wrist).map { $0 - $1 }), ahead = across([0, -1, 0])
+            let cosine = zip(out, ahead).reduce(0.0) { $0 + $1.0 * $1.1 } / far(out, [0, 0, 0]) / far(ahead, [0, 0, 0])
+            return acos(min(1, max(-1, cosine))) * 180 / .pi * (out[0] * m > 0 ? 1 : -1)
+        }
+        for (id, sides) in [("0533", ["r", "l"]), ("4123", ["r"])] {
+            let g = try guide(id), plan = try staged(id), all = KeyPoses(g)
+            var seen: [Double] = []
+            // The held postures and the quick moves between them.
+            for i in 0..<144 {
+                let t = Double(i) / 144, (body, props) = plan.frame(all.pose(at: t), at: t)
+                for s in sides { seen.append(try place(body, s, props)) }
+            }
+            // The mistakes, on the posture each one shows.
+            for mistake in g.steps.flatMap(\.mistakes) {
+                guard let change = mistake.pose else { continue }
+                let t = g.hold(of: mistake.phase)?.lowerBound ?? g.middleHold
+                let (body, props) = plan.frame(Figure.applying(change, to: all.pose(at: t)), at: t)
+                for s in sides { seen.append(try place(body, s, props)) }
+            }
+            let low = seen.min() ?? 0, high = seen.max() ?? 0
+            #expect(low > 75 && high < 100 && high - low < 6, "\(id): \(low) to \(high)")
+        }
+    }
+
+    @Test func suspensionSquatsKeepTheWeightOverTheFeet() throws {
+        for id in ["1143", "5004"] {
+            for p in try postures(id) {
+                let ankles = (try at(p.body, "foot.r")[1] + at(p.body, "foot.l")[1]) / 2
+                #expect(try at(p.body, "pelvis")[1] - ankles < 0.2, "\(id) \(p.phase)")
+                guard p.phase != "Top" else { continue }
+                // Shoulder, hand and anchor on one line.
+                let middle = { (bone: String) in try zip(at(p.body, bone + ".r"), at(p.body, bone + ".l")).map { ($0 + $1) / 2 } }
+                let shoulder = try middle("humerus"), hand = try middle("hand"), anchor = [0, -2.0, 2.4]
+                #expect(far(shoulder, hand) + far(hand, anchor) - far(shoulder, anchor) < 0.005, "\(id) \(p.phase)")
+            }
+        }
+    }
+
     @Test func stagesOnlyWhatItKnows() throws {
         var counts: [String: Int] = [:]
         for ex in catalog.exercises {
