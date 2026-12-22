@@ -196,7 +196,7 @@ struct LegStagingTests {
                                         // Round 4: rows, presses, curls, swings, twists and reaches.
                                         "1540", "1541", "5529", "4738", "5335", "7563", "7751", "2976", "0822", "4137", "6006",
                                         "4417", "9702", "0461", "6056", "4560", "11784", "1003", "1717", "3167", "3168", "3770",
-                                        "3786", "7279", "3707"]
+                                        "3786", "7279", "3707", "10097"]
     /// Round 4 members whose feet stay planted.
     static let round4: [String] = ["1540", "1541", "5529", "4738", "5335", "7563", "7751", "2976", "0822", "4137", "6006",
                                    "4417", "9702", "0461", "6056", "4560", "11784", "1003", "1717", "3167", "3168", "3770",
@@ -213,12 +213,14 @@ struct LegStagingTests {
             let plan = try staged(id)
             // Two squats in one loop (a twist to each side) take twice the steps.
             // A swing, a pulse or a twist is quick for its loop: it is looked at in twice the steps.
-            let quick = ["1686", "0822", "4137", "5335", "7563", "7751", "9702", "4560", "6006", "1540", "1141"].contains(id)
+            let quick = ["1686", "0822", "4137", "5335", "7563", "7751", "9702", "4560", "6006", "1540", "1141", "10097"].contains(id)
             let frames = loop(plan, steps: quick ? 96 : 48)
             let first = try #require(frames.first).body
             for (i, f) in frames.enumerated() {
                 for bone in ["foot.r", "foot.l", "toes.r", "toes.l"] {
-                    #expect(far(try at(first, bone), try at(f.body, bone)) < 1e-6, "\(id) \(bone) at \(f.t)")
+                    // The clock squat shifts over each planted foot in turn (each leg is fitted to it).
+                    let still = far(try at(first, bone), try at(f.body, bone))
+                    #expect(still < (id == "10191" ? 0.005 : 1e-6), "\(id) \(bone) \(still) at \(f.t)")
                 }
                 guard i > 0 else { continue }
                 // Free arms (3392, 3001, 3927, 3221, and on the bosu 10868, 1705) swing up with the fast rise out of the bottom: the hands go
@@ -416,6 +418,56 @@ struct LegStagingTests {
             let bag = try #require(p.props.first).center
             for s in ["r", "l"] { #expect(far(try at(p.body, "hand.\(s)"), bag) < 0.32, "\(p.phase)") }
         }
+    }
+
+    @Test func squatReviewFourFixesHold() throws {
+        func bottom(_ id: String) throws -> (phase: String, body: BodyFrame, props: [PropPiece]) {
+            try #require(try postures(id).min { ($0.body.heads["pelvis"]?[2] ?? 9) < ($1.body.heads["pelvis"]?[2] ?? 9) })
+        }
+        func thigh(_ f: BodyFrame, _ s: String) throws -> Double {
+            let hip = try at(f, "femur.\(s)"), knee = try at(f, "shin.\(s)")
+            return asin((hip[2] - knee[2]) / far(hip, knee)) * 180 / .pi
+        }
+        func elbow(_ f: BodyFrame, _ s: String) throws -> Double {
+            let a = try at(f, "humerus.\(s)"), b = try at(f, "ulna.\(s)"), c = try at(f, "hand.\(s)")
+            let u = zip(a, b).map { $0 - $1 }, v = zip(c, b).map { $0 - $1 }
+            return 180 - acos(zip(u, v).reduce(0.0) { $0 + $1.0 * $1.1 } / far(a, b) / far(b, c)) * 180 / .pi
+        }
+        // Squat rows and the power pull: a straight arm at the bottom.
+        for id in ["1003", "1717", "3770", "3786", "3167", "3168", "7279"] {
+            #expect(try elbow(bottom(id).body, "r") < 6, "\(id)")
+        }
+        // A towel row finishes with the elbows bent and behind the trunk.
+        for id in ["3167", "3168"] {
+            let row = try #require(try postures(id).first { $0.phase == "Top" }).body
+            #expect(try elbow(row, "r") > 80 && at(row, "ulna.r")[1] > at(row, "humerus.r")[1] + 0.03, "\(id)")
+        }
+        // A deep hold sits well below level with the heels down; the parallel seats are level.
+        for id in ["3119", "3132", "6344", "9691"] { #expect(try thigh(bottom(id).body, "r") < -4, "\(id)") }
+        for id in ["0291", "2835"] { #expect(try abs(thigh(bottom(id).body, "r")) < 12, "\(id)") }
+        // The clock squat keeps both feet planted, one leg bent and the other straight.
+        let clock = try postures("10191"), start = try #require(clock.first).body
+        for p in clock {
+            for s in ["r", "l"] { #expect(far(try at(start, "foot.\(s)"), try at(p.body, "foot.\(s)")) < 0.01, "\(p.phase)") }
+        }
+        for (phase, bent, long) in [("3 o'clock", "r", "l"), ("9 o'clock", "l", "r")] {
+            let p = try #require(clock.first { $0.phase == phase }).body
+            #expect(try kneeBend(p, bent) > 100 && kneeBend(p, long) < 15, "\(phase)")
+        }
+        // The step out starts in the squat and the hips stay low.
+        let low = try postures("8374").map { try at($0.body, "pelvis")[2] }
+        #expect((low.max() ?? 9) - (low.min() ?? 0) < 0.06 && (low.max() ?? 9) < 0.62, "\(low)")
+        // The plate ends above one shoulder and then above the other.
+        for (phase, m) in [("Up right", -1.0), ("Up left", 1.0)] {
+            let p = try #require(try postures("10097").first { $0.phase == phase })
+            let plate = try #require(p.props.first).center
+            let neck = try at(p.body, "neck")[2]
+            #expect(plate[0] * m > 0.1 && plate[2] > neck, "\(phase) \(plate)")
+        }
+        // The rack of the zercher hold is as high as the crooks of the elbows of a standing lifter.
+        #expect((try staged("1446").fixed.map { $0.center[2] + $0.size[2] / 2 }.max() ?? 0) > 1)
+        // The band of the banded wall sit is round the thighs, not on the floor.
+        #expect(try bottom("6558").props.allSatisfy { $0.center[2] > 0.1 })
     }
 
     // MARK: Good morning
