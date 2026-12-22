@@ -81,7 +81,7 @@ extension SquatStaging.Lifter {
 
     /// The body with its hips shifted over one of its planted feet, the other leg long (a side
     /// shift). The whole foot of both stays where it stands.
-    func shifted(_ pose: JointPose, _ shift: Double, turnout: Double, load: (at: V, mass: Double)?, over: Double?, heel: Double,
+    func shifted(_ pose: JointPose, _ shift: Double, on feet: [LegFootprint], turnout: Double, load: (at: V, mass: Double)?, over: Double?, heel: Double,
                  _ g: inout [String: M]) -> [String: V] {
         let side = shift > 0 ? "r" : "l", across = V(shift, 0, 0)
         guard let work = feet.first(where: { $0.side == side })?.moved(by: across),

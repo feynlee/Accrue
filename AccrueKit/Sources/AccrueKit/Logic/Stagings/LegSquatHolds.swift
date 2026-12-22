@@ -744,7 +744,7 @@ enum SquatGear {
 
     static let benchTop = 0.42, pinRadius = 0.016
     /// Half the stance (between the ankles) of a squat that shifts from side to side.
-    static let clockHalf = 0.47
+    static let clockHalf = 0.467
     /// Two uprights in front to hold for balance (a narrow door frame or a rack's uprights):
     /// half the gap between them, their radius, and the middle between the hands on them, at
     /// about chest height (Liftosaur; Hinge Health), an arm's length in front of the feet.

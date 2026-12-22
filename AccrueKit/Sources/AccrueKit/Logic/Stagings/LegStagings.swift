@@ -732,7 +732,7 @@ struct SquatStaging: BodyStaging {
                 }
             }
             let shift = LegMoves.value(pose, "shift")
-            var h = shift != 0 ? shifted(pose, shift, turnout: turnout, load: carried, over: over, heel: heel, &g) : body.stand(&g, on: feet, knee: knee, kneeTurn: turn, heel: heel,
+            var h = shift != 0 ? shifted(pose, shift, on: feet, turnout: turnout, load: carried, over: over, heel: heel, &g) : body.stand(&g, on: feet, knee: knee, kneeTurn: turn, heel: heel,
                                load: carried, over: over, sitBack: sitBack)
             if lift.values.contains(where: { $0 > 0 }) {
                 lifting(feet, lift, &g, h)
