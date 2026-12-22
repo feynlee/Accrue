@@ -52,13 +52,32 @@ struct SquatSetup: Sendable {
 
     init(carry: LegLoad) { self.carry = carry }
 
+    /// Subtypes that do the same movement with the same hold as another one, and differ in what
+    /// they stand on, hold or time, or only in their text: each is staged as the one it names
+    /// (an empty name is the plain squat).
+    static let sameAs: [String: String] = [
+        "bosu": "", "deficit": "", "deficit-hang": "", "deficit-band": "", "deficit-narrow": "", "heels": "", "band": "",
+        "band-low": "", "bar-bands": "", "bar-chains": "", "bar-bells": "", "pause": "", "speed": "", "slow-explosive": "",
+        "suspension": "", "plate-side-up": "", "safety-bar-heels": "",
+        "front-heels": "front", "front-heels-body": "front", "goblet-box": "front", "goblet-pause": "front", "clock": "front",
+        "chair": "box",
+        "suspension-sumo": "sumo", "sumo-bench": "sumo", "sumo-raised": "sumo", "band-sumo": "sumo",
+        "row-towel": "row", "step-from-squat": "lateral-step",
+        "ball-wall-sumo": "ball-wall", "wall-sit-band": "wall-sit", "wall-sit-raised": "wall-sit",
+    ]
+    /// The subtype a guide is staged as.
+    static func base(_ subtype: String?) -> String? {
+        guard let subtype, let same = sameAs[subtype] else { return subtype }
+        return same.isEmpty ? nil : same
+    }
+
     /// The subtypes whose weight is in front of the shoulders or at the chest.
     static let fronts: Set<String> = ["front", "front-box", "pin-front", "zercher-hold"]
 
     /// The squat a guide is, or nil for one this staging does not show honestly.
     init?(_ guide: HowToGuide) {
         var words = LegLoad.words(guide)
-        let subtype = guide.subtypeID
+        let subtype = Self.base(guide.subtypeID)
         guard [nil, "sumo", "box", "front-box", "pin", "pin-front", "zercher-hold", "hack", "bear-hug", "front", "overhead", "low-bar", "quarter", "press", "curl", "reach", "reach-twist", "hold", "supported", "half", "tiptoe",
                "row", "row-single", "upright-row", "goblet-curl", "swing-clean", "swing-clean-press", "landmine-press", "twist",
                "band-twist", "side-reach", "floor-touch", "pulse", "frog", "waves", "extension", "explosive",
@@ -117,7 +136,7 @@ struct SquatSetup: Sendable {
 
     /// What the lifter holds, from the rest of the name's words.
     private static func carry(_ guide: HowToGuide, _ words: Set<String>) -> LegLoad? {
-        let subtype = guide.subtypeID
+        let subtype = base(guide.subtypeID)
         func exactly(_ all: String...) -> Bool { words.isSubset(of: Set(all)) }
         switch subtype {
         // Arms that press, curl or reach as the keyframes move them.
@@ -219,16 +238,17 @@ struct SquatSetup: Sendable {
         func only(_ more: String...) -> Bool { words.isSubset(of: plain.union(more)) }
         switch guide.equipment {
         case "barbell":
-            // A safety squat bar: on the upper back, held by its handles in front. ("Front" in
-            // a name of one is not a front squat: the bar cannot be held on the front.)
+            // A safety squat bar: on the upper back, held by its handles in front. (The safety bar
+            // front squat waits on the pending list: no source shows where the hands go when the
+            // bar is turned round.)
             if words.isSuperset(of: ["safety", "bar"]) { return only("barbell", "safety", "bar", "front") ? .safetyBar : nil }
             if words.contains("zercher") { return only("barbell", "zercher") ? .zercher : nil }
             // A hack squat with a free bar: held behind the legs on straight arms.
             if words.contains("hack") { return only("barbell", "hack") ? .path(.behind(bar: true)) : nil }
             if words.subtracting(["barbell"]) == ["frankenstein", "squat"] { return .frankenstein }
             if front {
-                let named = words.contains("front") || words.isSuperset(of: ["clean", "grip"])
-                return named && only("barbell", "front", "clean", "grip", "chest", "weighted") ? .front : nil
+                let named = words.contains("front") || words.contains("core") || words.isSuperset(of: ["clean", "grip"])
+                return named && only("barbell", "front", "clean", "grip", "chest", "weighted", "core") ? .front : nil
             }
             return only("barbell", "speed", "olympic", "high", "low", "bar", "with", "rack", "back", "side", "pov", "form", "core",
                         "check", "knees", "hips", "end", "middle", "position") ? .back : nil
@@ -264,8 +284,10 @@ struct SquatSetup: Sendable {
             if sumo { return only("bottle", "weighted") ? .bottle(hang: true) : nil }
             return nil
         case "plate":
+            // A plate on straight arms between the legs, swept up over one shoulder.
+            if guide.subtypeID == "plate-side-up" { return words.isSubset(of: ["weighted", "plate", "side", "up", "squat"]) ? .path(.plateSide) : nil }
             // A plate hugged to the chest.
-            if !front { return words.isSubset(of: ["strongman", "squats", "squat", "weighted", "plate", "side", "up"]) ? .plate(reach: false) : nil }
+            if !front { return words.isSubset(of: ["strongman", "squats", "squat", "weighted", "plate"]) ? .plate(reach: false) : nil }
             return front && words.isSubset(of: ["strongman", "front", "chest", "squat", "plate"]) ? .plate(reach: false) : nil
         case "sandbag":
             // A sandbag hugged in the crooks of the elbows.
@@ -717,6 +739,8 @@ enum SquatGear {
     typealias Plan = PropPlan
 
     static let benchTop = 0.42, pinRadius = 0.016
+    /// Half the stance (between the ankles) of a squat that shifts from side to side.
+    static let clockHalf = 0.44
     /// Two uprights in front to hold for balance (a narrow door frame or a rack's uprights):
     /// half the gap between them, their radius, and the middle between the hands on them, at
     /// about chest height (Liftosaur; Hinge Health), an arm's length in front of the feet.
@@ -725,9 +749,9 @@ enum SquatGear {
     /// The foot's tilt on tiptoe, in degrees.
     static let tiptoe = 32.0
     /// Where the hands hold the two ends of a towel looped round a post in front, from the
-    /// middle of the feet: a little below chest height, a long arm in front of the hips at the
-    /// bottom of the squat.
-    static let towelGrip = V(0, -0.38, 1.0)
+    /// middle of the feet: at the height of the navel, just in front of the stomach when the lifter
+    /// stands tall at the end of the row, a long arm in front of the shoulders at the bottom.
+    static let towelGrip = V(0, -0.2, 1.05)
 
     static func uprights() -> [PropPiece] {
         let y = supportGrip.y

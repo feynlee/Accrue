@@ -8,6 +8,9 @@ import Foundation
 /// - `fwdR`, `fwdL`: the foot forward (metres; less than 0 is back).
 /// - `turnR`, `turnL`: the toes turned further out (degrees), for a stance that widens on the way.
 /// - `liftR`, `liftL`: the foot up off the floor (metres), for a step.
+/// - `shift`: the hips moved sideways over one planted foot (metres; more than 0 to the right):
+///   that knee takes the keyframe's bend and the other leg stretches out to its own planted foot.
+/// - `taut`: 1 with the arms long and in line with the band, cable or strap they hold.
 /// - `kneelR`, `kneelL`: 1 with the knee down on the floor and the shin and instep along it
 ///   behind; between 0 and 1 the leg is on its way between kneeling and standing.
 /// - `sit`: 1 with the hips down on the floor behind the heels, as in the roll back of a deck squat.
@@ -74,6 +77,57 @@ extension SquatStaging.Lifter {
             body.plant(f.side, ankle: f.ankle + V(0, 0, up), foot: f.turn, pole: V(-m * sin(a), -cos(a), 0), &g, h)
             g["toes.\(f.side)"] = f.turn
         }
+    }
+
+    /// The body with its hips shifted over one of its planted feet, the other leg long (a side
+    /// shift). The whole foot of both stays where it stands.
+    func shifted(_ pose: JointPose, _ shift: Double, turnout: Double, load: (at: V, mass: Double)?, over: Double?, heel: Double,
+                 _ g: inout [String: M]) -> [String: V] {
+        let side = shift > 0 ? "r" : "l", across = V(shift, 0, 0)
+        guard let work = feet.first(where: { $0.side == side })?.moved(by: across),
+              let free = feet.first(where: { $0.side != side })?.moved(by: across) else { return body.place(g, root: V(0, 0, 0)) }
+        /// Stands on the bent leg with this much knee bend, the knee over its foot as in a squat on two feet.
+        func bent(_ knee: Double) -> (g: [String: M], h: [String: V]) {
+            func outside(_ turn: Double) -> Double {
+                var t = g
+                return kneesOutside(body.stand(&t, on: [work], knee: knee, kneeTurn: turn, heel: heel, load: load, over: over, sitBack: sitBack), [work])
+            }
+            var good = turnout
+            if knee > 10 {
+                let a = outside(turnout), b = outside(turnout + 15)
+                if abs(b - a) > 1e-4 {
+                    let out = min(turnout + 45, max(turnout - 20, turnout - 15 * a / (b - a)))
+                    good = turnout + (out - turnout) * min(1, (knee - 10) / 30)
+                }
+            }
+            let turn = min(80, max(-25, good + depth.off("hipAbd", pose) + depth.off("hipRot", pose)))
+            var t = g
+            let h = body.stand(&t, on: [work], knee: knee, kneeTurn: turn, heel: heel, load: load, over: over, sitBack: sitBack)
+            return (t, h)
+        }
+        // The hips can only go as far sideways as the long leg reaches its planted foot: on the way
+        // over, the other knee bends as much as that takes.
+        var knee = pose.angles["kneeFlex"] ?? 0
+        var long = 0.0
+        if let hip = body.head["femur.\(free.side)"], let k = body.head["shin.\(free.side)"], let ankle = body.head["foot.\(free.side)"] {
+            long = Body3D.span((k - hip).length, (ankle - k).length, bend: 2)
+        }
+        func short(_ knee: Double) -> Bool { bent(knee).h["femur.\(free.side)"].map { (free.ankle - $0).length > long } ?? false }
+        if short(knee) {
+            var (low, high) = (knee, 130.0)
+            for _ in 0..<14 {
+                let mid = (low + high) / 2
+                if short(mid) { low = mid } else { high = mid }
+            }
+            knee = high
+        }
+        var h: [String: V]
+        (g, h) = bent(knee)
+        let m = free.side == "r" ? 1.0 : -1.0, a = turnout * .pi / 180
+        body.plant(free.side, ankle: free.ankle, foot: free.turn, pole: V(-m * sin(a), -cos(a), 0), &g, h)
+        g["toes.\(free.side)"] = free.turn
+        h = body.place(g, root: (h["pelvis"] ?? V(0, 0, 0)) - across)
+        return h
     }
 
     /// The body kneeling on one or both knees, on its way between kneeling and standing, or
