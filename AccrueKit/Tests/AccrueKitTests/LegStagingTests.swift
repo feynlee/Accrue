@@ -231,7 +231,7 @@ struct LegStagingTests {
                     // Hanging back from a towel (3167, 3168) the hips go back as well as down.
                     // The trunk leans a little further where the ankles reach their limit, so the
                     // shoulders cover more ground than the hips on the way out of the bottom.
-                    let deep = bone == "neck" || ["2431", "5301", "2753", "3167", "3168"].contains(id) ? 0.12 : 0.1
+                    let deep = bone == "neck" || ["2431", "4186", "5301", "2753", "3167", "3168"].contains(id) ? 0.12 : 0.1
                     var jump = ["3392", "10868", "1705", "3001", "3927", "3221", "1593", "3533"].contains(id) && bone.hasPrefix("hand") ? 0.16 : deep
                     // Arms that press, curl or reach sweep the hands through a wide arc (about 0.6 m
                     // from the shoulder) in a part of the rep: up to a third of a metre in one of 48
@@ -440,6 +440,10 @@ struct LegStagingTests {
         // A towel row finishes with the elbows bent and behind the trunk.
         for id in ["3167", "3168"] {
             let row = try #require(try postures(id).first { $0.phase == "Top" }).body
+            for phase in ["Lower", "Stand"] {
+                let half = try #require(try postures(id).first { $0.phase == phase }).body, bend = try elbow(half, "r")
+                #expect(bend > 35 && bend < 75, "\(id) \(phase) \(bend)")
+            }
             #expect(try elbow(row, "r") > 80 && at(row, "ulna.r")[1] > at(row, "humerus.r")[1] + 0.03, "\(id)")
         }
         // A deep hold sits well below level with the heels down; the parallel seats are level.

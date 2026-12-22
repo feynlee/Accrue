@@ -14077,7 +14077,8 @@
           "refs": [
             "ace-squatrow",
             "liftosaur-assisted"
-          ]
+          ],
+          "taut": 0.7
         },
         {
           "t": 0.48,
@@ -14105,13 +14106,13 @@
         {
           "t": 0.66,
           "phase": "Stand",
-          "trunk": 17,
+          "trunk": 6,
           "lumbar": 0,
           "neck": -4,
-          "hipFlex": 57,
+          "hipFlex": 50,
           "hipAbd": 22,
           "hipRot": 10,
-          "kneeFlex": 66,
+          "kneeFlex": 55,
           "ankleDorsi": 18,
           "shoulderFlex": 40,
           "shoulderAbd": 10,
@@ -14122,7 +14123,8 @@
           "refs": [
             "ace-squatrow",
             "liftosaur-assisted"
-          ]
+          ],
+          "taut": 0.6
         },
         {
           "t": 0.82,
