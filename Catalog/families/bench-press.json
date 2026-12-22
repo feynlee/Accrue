@@ -225,6 +225,1665 @@
   ],
   "subtypes": [
     {
+      "id": "incline-alternate",
+      "name": "Alternating incline press",
+      "match": "incline.*alternat|alternat.*incline",
+      "change": "Bench at an incline; both weights start over the shoulders and one arm at a time goes down to the upper chest while the other stays straight.",
+      "keyframes": [
+        {
+          "t": 0.0,
+          "phase": "Top",
+          "trunk": -60,
+          "lumbar": -10,
+          "hipFlex": 45,
+          "kneeFlex": 90,
+          "shoulderFlex": 120,
+          "shoulderAbd": 20,
+          "shoulderRot": 0,
+          "elbowFlex": 8,
+          "forearm": 80,
+          "wristExt": 10,
+          "scapula": {
+            "protraction": -0.5,
+            "elevation": -0.3,
+            "upRot": 22
+          },
+          "shoulderFlexL": 120,
+          "shoulderAbdL": 20,
+          "shoulderRotL": 0,
+          "elbowFlexL": 8,
+          "forearmL": 80,
+          "wristExtL": 10,
+          "note": "Both arms straight, the weights over the shoulders; shoulder blades back and down.",
+          "refs": [
+            "rodriguezridao2020",
+            "cscca-incline",
+            "barbend-altdb"
+          ]
+        },
+        {
+          "t": 0.25,
+          "phase": "Right bottom",
+          "trunk": -60,
+          "lumbar": -10,
+          "hipFlex": 45,
+          "kneeFlex": 90,
+          "shoulderFlex": 0,
+          "shoulderAbd": 50,
+          "shoulderRot": -5,
+          "elbowFlex": 90,
+          "forearm": 80,
+          "wristExt": 15,
+          "scapula": {
+            "protraction": -0.8,
+            "elevation": -0.3,
+            "upRot": 14
+          },
+          "shoulderFlexL": 120,
+          "shoulderAbdL": 20,
+          "shoulderRotL": 0,
+          "elbowFlexL": 8,
+          "forearmL": 80,
+          "wristExtL": 10,
+          "note": "Right weight beside the upper chest, forearm vertical, elbow 45-60° out; the left arm stays straight up.",
+          "refs": [
+            "cscca-incline",
+            "faigenbaum2009",
+            "hk-dbbench",
+            "barbend-altdb",
+            "motra-altdb"
+          ]
+        },
+        {
+          "t": 0.5,
+          "phase": "Both up",
+          "trunk": -60,
+          "lumbar": -10,
+          "hipFlex": 45,
+          "kneeFlex": 90,
+          "shoulderFlex": 120,
+          "shoulderAbd": 20,
+          "shoulderRot": 0,
+          "elbowFlex": 8,
+          "forearm": 80,
+          "wristExt": 10,
+          "scapula": {
+            "protraction": -0.5,
+            "elevation": -0.3,
+            "upRot": 22
+          },
+          "shoulderFlexL": 120,
+          "shoulderAbdL": 20,
+          "shoulderRotL": 0,
+          "elbowFlexL": 8,
+          "forearmL": 80,
+          "wristExtL": 10,
+          "note": "Right arm pressed back up; both arms straight over the shoulders before the switch.",
+          "refs": [
+            "hk-dbbench",
+            "barbend-altdb",
+            "motra-altdb"
+          ]
+        },
+        {
+          "t": 0.75,
+          "phase": "Left bottom",
+          "trunk": -60,
+          "lumbar": -10,
+          "hipFlex": 45,
+          "kneeFlex": 90,
+          "shoulderFlex": 120,
+          "shoulderAbd": 20,
+          "shoulderRot": 0,
+          "elbowFlex": 8,
+          "forearm": 80,
+          "wristExt": 10,
+          "scapula": {
+            "protraction": -0.8,
+            "elevation": -0.3,
+            "upRot": 14
+          },
+          "shoulderFlexL": 0,
+          "shoulderAbdL": 50,
+          "shoulderRotL": -5,
+          "elbowFlexL": 90,
+          "forearmL": 80,
+          "wristExtL": 15,
+          "note": "Left weight beside the upper chest, forearm vertical; the right arm stays straight up and the trunk does not twist.",
+          "refs": [
+            "cscca-incline",
+            "faigenbaum2009",
+            "hk-dbbench",
+            "barbend-altdb",
+            "motra-altdb"
+          ]
+        },
+        {
+          "t": 1.0,
+          "trunk": -60,
+          "lumbar": -10,
+          "hipFlex": 45,
+          "kneeFlex": 90,
+          "shoulderFlex": 120,
+          "shoulderAbd": 20,
+          "shoulderRot": 0,
+          "elbowFlex": 8,
+          "forearm": 80,
+          "wristExt": 10,
+          "scapula": {
+            "protraction": -0.5,
+            "elevation": -0.3,
+            "upRot": 22
+          },
+          "shoulderFlexL": 120,
+          "shoulderAbdL": 20,
+          "shoulderRotL": 0,
+          "elbowFlexL": 8,
+          "forearmL": 80,
+          "wristExtL": 10
+        }
+      ],
+      "steps": [
+        {
+          "phase": "Top",
+          "text": "Start with straight arms, both weights over your shoulders and upper chest, shoulder blades pulled back and down."
+        },
+        {
+          "phase": "Right bottom",
+          "text": "Keep the left arm straight. Lower the right weight under control to the upper chest, elbow about 45-60° from your side, forearm vertical. Keep the butt on the seat."
+        },
+        {
+          "phase": "Both up",
+          "text": "Press the right weight back up until both arms are straight over your shoulders."
+        },
+        {
+          "phase": "Left bottom",
+          "text": "Keep the right arm straight. Lower the left weight the same way, then press it up. Do not let the trunk twist toward the moving arm."
+        }
+      ],
+      "setup": [
+        "Set the bench to about 30-45° and lie back, a dumbbell in each hand, feet flat and planted.",
+        "Press both weights up over your shoulders, palms toward your feet.",
+        "Pull your shoulder blades back and down into the bench.",
+        "Head, upper back and butt stay on the pad the whole set."
+      ],
+      "cues": [
+        {
+          "joint": "shoulder blades",
+          "cue": "Squeeze them back and down, keep them there.",
+          "why": "A retracted scapula lowers shear across the shoulder joint and rotator cuff effort.",
+          "refs": [
+            "noteboom2024",
+            "haff2016"
+          ]
+        },
+        {
+          "joint": "grip",
+          "cue": "Hands about 1.5 shoulder widths apart, not ultra wide.",
+          "why": "Grips wider than about 1.5 shoulder widths raise load on the AC joint; wide grip is linked to shoulder pain.",
+          "refs": [
+            "noteboom2024",
+            "kolber2010"
+          ]
+        },
+        {
+          "joint": "elbows",
+          "cue": "Elbows about 45-60° from your sides, under the weight.",
+          "why": "Less abduction keeps the shoulder out of the end range where pain and injury are reported.",
+          "refs": [
+            "noteboom2024",
+            "fees1998",
+            "faigenbaum2009"
+          ]
+        },
+        {
+          "joint": "bar path",
+          "cue": "Touch the upper chest, just below the collarbones; press straight up over your shoulders.",
+          "why": "On an incline the shoulders sit over the upper chest, so the weight moves straight up and down there.",
+          "refs": [
+            "cscca-incline",
+            "rodriguezridao2020"
+          ]
+        },
+        {
+          "joint": "body",
+          "cue": "Head, upper back and butt on the pad; both feet flat.",
+          "why": "A stable base lets you press more and keeps the lower back from over-arching.",
+          "refs": [
+            "haff2016"
+          ]
+        },
+        {
+          "joint": "trunk",
+          "cue": "Brace and keep both shoulders on the support while one arm moves.",
+          "why": "Holding one weight up while the other moves asks the trunk to resist rotation.",
+          "refs": [
+            "hk-dbbench",
+            "barbend-altdb"
+          ]
+        }
+      ],
+      "mistakes": [
+        {
+          "id": "flare",
+          "name": "Elbows flare out",
+          "looks": "Upper arms go straight out to the sides, like a T, with the weight near the neck.",
+          "fix": "Tuck the elbow to about 45-60° from your side and lower the weight beside the upper chest, not the neck.",
+          "why": "Wide elbows load the front of the shoulder and the AC joint.",
+          "pose": {
+            "shoulderAbd": 30
+          },
+          "detect": {
+            "metric": "elbowFlare",
+            "bad": "> 80"
+          },
+          "refs": [
+            "noteboom2024",
+            "fees1998"
+          ],
+          "phase": "Right bottom"
+        },
+        {
+          "id": "lost-retraction",
+          "name": "Shoulders roll forward",
+          "looks": "Shoulder blades come off the bench and the shoulders rise toward the ears and forward (clearest from the front and the side: the shoulders ride up toward the bar).",
+          "fix": "Reset: pull the blades back and down before each rep.",
+          "why": "Losing retraction raises shear on the shoulder joint and rotator cuff demand.",
+          "pose": {
+            "scapula": {
+              "protraction": 2.6,
+              "elevation": 1.5
+            }
+          },
+          "detect": {
+            "metric": "scapRetraction",
+            "bad": "> -0.2"
+          },
+          "refs": [
+            "noteboom2024"
+          ],
+          "phase": "Right bottom"
+        },
+        {
+          "id": "butt-lift",
+          "name": "Butt lifts off the bench",
+          "looks": "The butt slides or lifts off the seat and the lower back arches as you press.",
+          "fix": "Keep the butt on the seat and the feet planted; use a lighter weight.",
+          "why": "It flattens the incline into a flat press and stresses the lower back.",
+          "pose": {
+            "hipFlex": -25,
+            "lumbar": -15
+          },
+          "detect": {
+            "metric": "hipContact",
+            "bad": "off bench"
+          },
+          "refs": [
+            "haff2016"
+          ],
+          "phase": "Right bottom"
+        },
+        {
+          "id": "bounce",
+          "name": "Bouncing off the chest",
+          "looks": "The weight drops fast and stops hard at the bottom.",
+          "fix": "Lower under control and stop the weight beside the chest without a rebound.",
+          "why": "The fast drop at the bottom is the phase linked to pec tears and AC joint pain.",
+          "pose": null,
+          "detect": {
+            "metric": "bottomPause",
+            "bad": "< 0.1 s"
+          },
+          "refs": [
+            "kolber2010"
+          ],
+          "phase": "Right bottom"
+        },
+        {
+          "id": "twist",
+          "name": "Trunk twists",
+          "looks": "The trunk rolls toward the lowered weight, and the shoulder on the straight-arm side lifts off the support.",
+          "fix": "Brace, keep both shoulder blades down on the support, and use a lighter weight.",
+          "why": "The twist shifts the load off the chest and onto the low back.",
+          "pose": {
+            "trunkRot": 15
+          },
+          "refs": [
+            "hk-dbbench",
+            "barbend-altdb"
+          ],
+          "phase": "Right bottom"
+        }
+      ]
+    },
+    {
+      "id": "decline-alternate",
+      "name": "Alternating decline press",
+      "match": "decline.*alternat|alternat.*decline",
+      "change": "Head-down decline bench; both weights start over the shoulders and one arm at a time goes down while the other stays straight.",
+      "keyframes": [
+        {
+          "t": 0.0,
+          "phase": "Top",
+          "trunk": -105,
+          "hipFlex": 60,
+          "kneeFlex": 100,
+          "shoulderFlex": 75,
+          "shoulderAbd": 20,
+          "shoulderRot": 0,
+          "elbowFlex": 8,
+          "forearm": 80,
+          "wristExt": 10,
+          "scapula": {
+            "protraction": -0.5,
+            "elevation": -0.3,
+            "upRot": 12
+          },
+          "shoulderFlexL": 75,
+          "shoulderAbdL": 20,
+          "shoulderRotL": 0,
+          "elbowFlexL": 8,
+          "forearmL": 80,
+          "wristExtL": 10,
+          "note": "Both arms straight, the weights over the shoulders; shoulder blades back and down.",
+          "refs": [
+            "barnett1995",
+            "barbend-altdb"
+          ]
+        },
+        {
+          "t": 0.25,
+          "phase": "Right bottom",
+          "trunk": -105,
+          "hipFlex": 60,
+          "kneeFlex": 100,
+          "shoulderFlex": -25,
+          "shoulderAbd": 50,
+          "shoulderRot": -20,
+          "elbowFlex": 90,
+          "forearm": 80,
+          "wristExt": 15,
+          "scapula": {
+            "protraction": -0.8,
+            "elevation": -0.3,
+            "upRot": 8
+          },
+          "shoulderFlexL": 75,
+          "shoulderAbdL": 20,
+          "shoulderRotL": 0,
+          "elbowFlexL": 8,
+          "forearmL": 80,
+          "wristExtL": 10,
+          "note": "Right weight beside the lower chest, forearm vertical, elbow 45-60° out; the left arm stays straight up.",
+          "refs": [
+            "barnett1995",
+            "faigenbaum2009",
+            "hk-dbbench",
+            "barbend-altdb",
+            "motra-altdb"
+          ]
+        },
+        {
+          "t": 0.5,
+          "phase": "Both up",
+          "trunk": -105,
+          "hipFlex": 60,
+          "kneeFlex": 100,
+          "shoulderFlex": 75,
+          "shoulderAbd": 20,
+          "shoulderRot": 0,
+          "elbowFlex": 8,
+          "forearm": 80,
+          "wristExt": 10,
+          "scapula": {
+            "protraction": -0.5,
+            "elevation": -0.3,
+            "upRot": 12
+          },
+          "shoulderFlexL": 75,
+          "shoulderAbdL": 20,
+          "shoulderRotL": 0,
+          "elbowFlexL": 8,
+          "forearmL": 80,
+          "wristExtL": 10,
+          "note": "Right arm pressed back up; both arms straight over the shoulders before the switch.",
+          "refs": [
+            "hk-dbbench",
+            "barbend-altdb",
+            "motra-altdb"
+          ]
+        },
+        {
+          "t": 0.75,
+          "phase": "Left bottom",
+          "trunk": -105,
+          "hipFlex": 60,
+          "kneeFlex": 100,
+          "shoulderFlex": 75,
+          "shoulderAbd": 20,
+          "shoulderRot": 0,
+          "elbowFlex": 8,
+          "forearm": 80,
+          "wristExt": 10,
+          "scapula": {
+            "protraction": -0.8,
+            "elevation": -0.3,
+            "upRot": 8
+          },
+          "shoulderFlexL": -25,
+          "shoulderAbdL": 50,
+          "shoulderRotL": -20,
+          "elbowFlexL": 90,
+          "forearmL": 80,
+          "wristExtL": 15,
+          "note": "Left weight beside the lower chest, forearm vertical; the right arm stays straight up and the trunk does not twist.",
+          "refs": [
+            "barnett1995",
+            "faigenbaum2009",
+            "hk-dbbench",
+            "barbend-altdb",
+            "motra-altdb"
+          ]
+        },
+        {
+          "t": 1.0,
+          "trunk": -105,
+          "hipFlex": 60,
+          "kneeFlex": 100,
+          "shoulderFlex": 75,
+          "shoulderAbd": 20,
+          "shoulderRot": 0,
+          "elbowFlex": 8,
+          "forearm": 80,
+          "wristExt": 10,
+          "scapula": {
+            "protraction": -0.5,
+            "elevation": -0.3,
+            "upRot": 12
+          },
+          "shoulderFlexL": 75,
+          "shoulderAbdL": 20,
+          "shoulderRotL": 0,
+          "elbowFlexL": 8,
+          "forearmL": 80,
+          "wristExtL": 10
+        }
+      ],
+      "steps": [
+        {
+          "phase": "Top",
+          "text": "Start with straight arms, both weights over your shoulders, shoulder blades pulled back and down."
+        },
+        {
+          "phase": "Right bottom",
+          "text": "Keep the left arm straight. Lower the right weight under control to the lower chest, elbow about 45-60° from your side, forearm vertical. Keep the legs locked under the pads."
+        },
+        {
+          "phase": "Both up",
+          "text": "Press the right weight back up until both arms are straight over your shoulders."
+        },
+        {
+          "phase": "Left bottom",
+          "text": "Keep the right arm straight. Lower the left weight the same way, then press it up. Do not let the trunk twist toward the moving arm."
+        }
+      ],
+      "setup": [
+        "Lie on the decline, shins hooked under the rollers, a dumbbell in each hand.",
+        "Press both weights up over your shoulders, palms toward your feet.",
+        "Pull your shoulder blades back and down into the bench.",
+        "Head, upper back and butt stay on the bench the whole set."
+      ],
+      "cues": [
+        {
+          "joint": "shoulder blades",
+          "cue": "Squeeze them back and down, keep them there.",
+          "why": "A retracted scapula lowers shear across the shoulder joint and rotator cuff effort.",
+          "refs": [
+            "noteboom2024",
+            "haff2016"
+          ]
+        },
+        {
+          "joint": "grip",
+          "cue": "Hands about 1.5 shoulder widths apart, not ultra wide.",
+          "why": "Grips wider than about 1.5 shoulder widths raise load on the AC joint; wide grip is linked to shoulder pain.",
+          "refs": [
+            "noteboom2024",
+            "kolber2010"
+          ]
+        },
+        {
+          "joint": "elbows",
+          "cue": "Elbows about 45-60° from your sides, under the weight.",
+          "why": "Less abduction keeps the shoulder out of the end range where pain and injury are reported.",
+          "refs": [
+            "noteboom2024",
+            "fees1998",
+            "faigenbaum2009"
+          ]
+        },
+        {
+          "joint": "bar path",
+          "cue": "Touch the lower chest, press up and back over your shoulders.",
+          "why": "This keeps forearms vertical at the bottom and the bar balanced over the shoulder at the top.",
+          "refs": [
+            "larsen2021",
+            "madsen1984",
+            "cscca-bench"
+          ]
+        },
+        {
+          "joint": "body",
+          "cue": "Head, upper back and butt on the pad; shins hooked under the rollers.",
+          "why": "A stable base lets you press more and keeps the lower back from over-arching.",
+          "refs": [
+            "haff2016"
+          ]
+        },
+        {
+          "joint": "trunk",
+          "cue": "Brace and keep both shoulders on the support while one arm moves.",
+          "why": "Holding one weight up while the other moves asks the trunk to resist rotation.",
+          "refs": [
+            "hk-dbbench",
+            "barbend-altdb"
+          ]
+        }
+      ],
+      "mistakes": [
+        {
+          "id": "flare",
+          "name": "Elbows flare out",
+          "looks": "Upper arms go straight out to the sides, like a T, with the weight near the neck.",
+          "fix": "Tuck the elbow to about 45-60° from your side and lower the weight beside the lower chest, not the neck.",
+          "why": "Wide elbows load the front of the shoulder and the AC joint.",
+          "pose": {
+            "shoulderAbd": 30
+          },
+          "detect": {
+            "metric": "elbowFlare",
+            "bad": "> 80"
+          },
+          "refs": [
+            "noteboom2024",
+            "fees1998"
+          ],
+          "phase": "Right bottom"
+        },
+        {
+          "id": "lost-retraction",
+          "name": "Shoulders roll forward",
+          "looks": "Shoulder blades come off the bench and the shoulders rise toward the ears and forward (clearest from the front and the side: the shoulders ride up toward the bar).",
+          "fix": "Reset: pull the blades back and down before each rep.",
+          "why": "Losing retraction raises shear on the shoulder joint and rotator cuff demand.",
+          "pose": {
+            "scapula": {
+              "protraction": 2.6,
+              "elevation": 1.5
+            }
+          },
+          "detect": {
+            "metric": "scapRetraction",
+            "bad": "> -0.2"
+          },
+          "refs": [
+            "noteboom2024"
+          ],
+          "phase": "Right bottom"
+        },
+        {
+          "id": "butt-lift",
+          "name": "Butt lifts off the bench",
+          "looks": "The butt lifts off the pad and the lower back arches as you press.",
+          "fix": "Keep the butt on the pad, shins hooked; use a lighter weight.",
+          "why": "It turns the lift into a decline and stresses the lower back.",
+          "pose": {
+            "hipFlex": -25,
+            "lumbar": -15
+          },
+          "detect": {
+            "metric": "hipContact",
+            "bad": "off bench"
+          },
+          "refs": [
+            "haff2016"
+          ],
+          "phase": "Right bottom"
+        },
+        {
+          "id": "bounce",
+          "name": "Bouncing off the chest",
+          "looks": "The weight drops fast and stops hard at the bottom.",
+          "fix": "Lower under control and stop the weight beside the chest without a rebound.",
+          "why": "The fast drop at the bottom is the phase linked to pec tears and AC joint pain.",
+          "pose": null,
+          "detect": {
+            "metric": "bottomPause",
+            "bad": "< 0.1 s"
+          },
+          "refs": [
+            "kolber2010"
+          ],
+          "phase": "Right bottom"
+        },
+        {
+          "id": "twist",
+          "name": "Trunk twists",
+          "looks": "The trunk rolls toward the lowered weight, and the shoulder on the straight-arm side lifts off the support.",
+          "fix": "Brace, keep both shoulder blades down on the support, and use a lighter weight.",
+          "why": "The twist shifts the load off the chest and onto the low back.",
+          "pose": {
+            "trunkRot": 15
+          },
+          "refs": [
+            "hk-dbbench",
+            "barbend-altdb"
+          ],
+          "phase": "Right bottom"
+        }
+      ]
+    },
+    {
+      "id": "ball-alternate",
+      "name": "Alternating press on a stability ball",
+      "match": "alternat.*ball",
+      "change": "Head and upper back on a stability ball, hips up; one arm at a time goes down and up while the other stays straight.",
+      "keyframes": [
+        {
+          "t": 0.0,
+          "phase": "Top",
+          "trunk": -90,
+          "lumbar": 0,
+          "hipFlex": 15,
+          "kneeFlex": 90,
+          "ankleDorsi": 0,
+          "shoulderFlex": 85,
+          "shoulderAbd": 20,
+          "shoulderRot": 0,
+          "elbowFlex": 8,
+          "forearm": 80,
+          "wristExt": 10,
+          "scapula": {
+            "protraction": -0.5,
+            "elevation": -0.3,
+            "upRot": 15
+          },
+          "shoulderFlexL": 85,
+          "shoulderAbdL": 20,
+          "shoulderRotL": 0,
+          "elbowFlexL": 8,
+          "forearmL": 80,
+          "wristExtL": 10,
+          "note": "Both arms straight, the weights over the shoulders; shoulder blades back and down.",
+          "refs": [
+            "mands-ballpress",
+            "wtguide-ballpress",
+            "barbend-altdb"
+          ]
+        },
+        {
+          "t": 0.25,
+          "phase": "Right bottom",
+          "trunk": -90,
+          "lumbar": 0,
+          "hipFlex": 15,
+          "kneeFlex": 90,
+          "ankleDorsi": 0,
+          "shoulderFlex": -20,
+          "shoulderAbd": 50,
+          "shoulderRot": -20,
+          "elbowFlex": 90,
+          "forearm": 80,
+          "wristExt": 15,
+          "scapula": {
+            "protraction": -0.8,
+            "elevation": -0.3,
+            "upRot": 10
+          },
+          "shoulderFlexL": 85,
+          "shoulderAbdL": 20,
+          "shoulderRotL": 0,
+          "elbowFlexL": 8,
+          "forearmL": 80,
+          "wristExtL": 10,
+          "note": "Right weight just above the chest, forearm vertical, elbow 45-60° out; the left arm stays straight up.",
+          "refs": [
+            "mands-ballpress",
+            "wtguide-ballpress",
+            "hk-dbbench",
+            "barbend-altdb",
+            "motra-altdb"
+          ]
+        },
+        {
+          "t": 0.5,
+          "phase": "Both up",
+          "trunk": -90,
+          "lumbar": 0,
+          "hipFlex": 15,
+          "kneeFlex": 90,
+          "ankleDorsi": 0,
+          "shoulderFlex": 85,
+          "shoulderAbd": 20,
+          "shoulderRot": 0,
+          "elbowFlex": 8,
+          "forearm": 80,
+          "wristExt": 10,
+          "scapula": {
+            "protraction": -0.5,
+            "elevation": -0.3,
+            "upRot": 15
+          },
+          "shoulderFlexL": 85,
+          "shoulderAbdL": 20,
+          "shoulderRotL": 0,
+          "elbowFlexL": 8,
+          "forearmL": 80,
+          "wristExtL": 10,
+          "note": "Right arm pressed back up; both arms straight over the shoulders before the switch.",
+          "refs": [
+            "hk-dbbench",
+            "barbend-altdb",
+            "motra-altdb"
+          ]
+        },
+        {
+          "t": 0.75,
+          "phase": "Left bottom",
+          "trunk": -90,
+          "lumbar": 0,
+          "hipFlex": 15,
+          "kneeFlex": 90,
+          "ankleDorsi": 0,
+          "shoulderFlex": 85,
+          "shoulderAbd": 20,
+          "shoulderRot": 0,
+          "elbowFlex": 8,
+          "forearm": 80,
+          "wristExt": 10,
+          "scapula": {
+            "protraction": -0.8,
+            "elevation": -0.3,
+            "upRot": 10
+          },
+          "shoulderFlexL": -20,
+          "shoulderAbdL": 50,
+          "shoulderRotL": -20,
+          "elbowFlexL": 90,
+          "forearmL": 80,
+          "wristExtL": 15,
+          "note": "Left weight just above the chest, forearm vertical; the right arm stays straight up and the trunk does not twist.",
+          "refs": [
+            "mands-ballpress",
+            "wtguide-ballpress",
+            "hk-dbbench",
+            "barbend-altdb",
+            "motra-altdb"
+          ]
+        },
+        {
+          "t": 1.0,
+          "trunk": -90,
+          "lumbar": 0,
+          "hipFlex": 15,
+          "kneeFlex": 90,
+          "ankleDorsi": 0,
+          "shoulderFlex": 85,
+          "shoulderAbd": 20,
+          "shoulderRot": 0,
+          "elbowFlex": 8,
+          "forearm": 80,
+          "wristExt": 10,
+          "scapula": {
+            "protraction": -0.5,
+            "elevation": -0.3,
+            "upRot": 15
+          },
+          "shoulderFlexL": 85,
+          "shoulderAbdL": 20,
+          "shoulderRotL": 0,
+          "elbowFlexL": 8,
+          "forearmL": 80,
+          "wristExtL": 10
+        }
+      ],
+      "steps": [
+        {
+          "phase": "Top",
+          "text": "Sit on the ball, walk your feet out and roll down until your upper back and head rest on it, hips up, knees about 90°, feet flat. Start with straight arms."
+        },
+        {
+          "phase": "Right bottom",
+          "text": "Keep the left arm straight. Lower the right weight under control to the chest, elbow about 45-60° from your side, forearm vertical. Keep the hips up and the ball still."
+        },
+        {
+          "phase": "Both up",
+          "text": "Press the right weight back up until both arms are straight over your shoulders."
+        },
+        {
+          "phase": "Left bottom",
+          "text": "Keep the right arm straight. Lower the left weight the same way, then press it up. Do not let the trunk twist toward the moving arm."
+        }
+      ],
+      "setup": [
+        "Sit on the ball, walk your feet out and roll down until your head and upper back rest on it.",
+        "Hips up, knees about 90°, feet flat and hip-width apart.",
+        "Hold a weight in each hand over your shoulders, shoulder blades pulled back and down into the ball."
+      ],
+      "cues": [
+        {
+          "joint": "shoulder blades",
+          "cue": "Squeeze them back and down, keep them there.",
+          "why": "A retracted scapula lowers shear across the shoulder joint and rotator cuff effort.",
+          "refs": [
+            "noteboom2024",
+            "haff2016"
+          ]
+        },
+        {
+          "joint": "elbows",
+          "cue": "Elbows about 45-60° from your sides, under the weight.",
+          "why": "Less abduction keeps the shoulder out of the end range where pain and injury are reported.",
+          "refs": [
+            "noteboom2024",
+            "fees1998",
+            "faigenbaum2009"
+          ]
+        },
+        {
+          "joint": "hips",
+          "cue": "Squeeze the glutes and keep the hips up; the ball stays still.",
+          "why": "The hips held up give the ball press its core and glute work; letting them sag rolls the ball.",
+          "refs": [
+            "mands-ballpress",
+            "wtguide-ballpress"
+          ]
+        },
+        {
+          "joint": "body",
+          "cue": "Head and upper back on the ball, feet flat and planted.",
+          "why": "The ball is unstable; planted feet keep it still.",
+          "refs": [
+            "mands-ballpress"
+          ]
+        },
+        {
+          "joint": "trunk",
+          "cue": "Brace and keep both shoulders on the support while one arm moves.",
+          "why": "Holding one weight up while the other moves asks the trunk to resist rotation.",
+          "refs": [
+            "hk-dbbench",
+            "barbend-altdb"
+          ]
+        }
+      ],
+      "mistakes": [
+        {
+          "id": "flare",
+          "name": "Elbows flare out",
+          "looks": "Upper arms go straight out to the sides, like a T, with the weight near the neck.",
+          "fix": "Tuck the elbow to about 45-60° from your side and lower the weight beside the mid-chest, not the neck.",
+          "why": "Wide elbows load the front of the shoulder and the AC joint.",
+          "pose": {
+            "shoulderAbd": 30
+          },
+          "detect": {
+            "metric": "elbowFlare",
+            "bad": "> 80"
+          },
+          "refs": [
+            "noteboom2024",
+            "fees1998"
+          ],
+          "phase": "Right bottom"
+        },
+        {
+          "id": "lost-retraction",
+          "name": "Shoulders roll forward",
+          "looks": "Shoulder blades slide forward on the ball and the shoulders rise toward the ears.",
+          "fix": "Reset: pull the blades back and down before each rep.",
+          "why": "Losing retraction raises shear on the shoulder joint and rotator cuff demand.",
+          "pose": {
+            "scapula": {
+              "protraction": 2.6,
+              "elevation": 1.5
+            }
+          },
+          "detect": {
+            "metric": "scapRetraction",
+            "bad": "> -0.2"
+          },
+          "refs": [
+            "noteboom2024"
+          ],
+          "phase": "Right bottom"
+        },
+        {
+          "id": "hips-sag",
+          "name": "Hips sag",
+          "looks": "The hips drop toward the floor as you press and the body folds at the hips; the ball may roll.",
+          "fix": "Squeeze the glutes and hold the hips up in line with the knees; use a lighter weight.",
+          "why": "Sagging hips lose the stable base, and the press turns into a sit-up position under load.",
+          "pose": {
+            "hipFlex": 25
+          },
+          "refs": [
+            "mands-ballpress",
+            "wtguide-ballpress"
+          ],
+          "phase": "Right bottom"
+        },
+        {
+          "id": "bounce",
+          "name": "Bouncing off the chest",
+          "looks": "The weight drops fast and stops hard at the bottom.",
+          "fix": "Lower under control and stop the weight beside the chest without a rebound.",
+          "why": "The fast drop at the bottom is the phase linked to pec tears and AC joint pain.",
+          "pose": null,
+          "detect": {
+            "metric": "bottomPause",
+            "bad": "< 0.1 s"
+          },
+          "refs": [
+            "kolber2010"
+          ],
+          "phase": "Right bottom"
+        },
+        {
+          "id": "twist",
+          "name": "Trunk twists",
+          "looks": "The trunk rolls toward the lowered weight, and the shoulder on the straight-arm side lifts off the support.",
+          "fix": "Brace, keep both shoulder blades down on the support, and use a lighter weight.",
+          "why": "The twist shifts the load off the chest and onto the low back.",
+          "pose": {
+            "trunkRot": 15
+          },
+          "refs": [
+            "hk-dbbench",
+            "barbend-altdb"
+          ],
+          "phase": "Right bottom"
+        }
+      ]
+    },
+    {
+      "id": "floor-alternate",
+      "name": "Alternating floor press",
+      "match": "alternat.*floor|floor.*alternat",
+      "change": "Lying on the floor, knees bent; one arm at a time lowers until the upper arm rests on the floor while the other stays straight.",
+      "keyframes": [
+        {
+          "t": 0.0,
+          "phase": "Top",
+          "trunk": -90,
+          "lumbar": 0,
+          "hipFlex": 45,
+          "kneeFlex": 90,
+          "ankleDorsi": 0,
+          "shoulderFlex": 85,
+          "shoulderAbd": 20,
+          "shoulderRot": 0,
+          "elbowFlex": 8,
+          "forearm": 80,
+          "wristExt": 10,
+          "scapula": {
+            "protraction": -0.4,
+            "elevation": -0.2,
+            "upRot": 15
+          },
+          "shoulderFlexL": 85,
+          "shoulderAbdL": 20,
+          "shoulderRotL": 0,
+          "elbowFlexL": 8,
+          "forearmL": 80,
+          "wristExtL": 10,
+          "note": "Both arms straight, the weights over the shoulders; shoulder blades back and down.",
+          "refs": [
+            "fees1998",
+            "barbend-altdb"
+          ]
+        },
+        {
+          "t": 0.25,
+          "phase": "Right bottom",
+          "trunk": -90,
+          "lumbar": 0,
+          "hipFlex": 45,
+          "kneeFlex": 90,
+          "ankleDorsi": 0,
+          "shoulderFlex": 0,
+          "shoulderAbd": 45,
+          "shoulderRot": -10,
+          "elbowFlex": 80,
+          "forearm": 80,
+          "wristExt": 15,
+          "scapula": {
+            "protraction": -0.6,
+            "elevation": -0.2,
+            "upRot": 10
+          },
+          "shoulderFlexL": 85,
+          "shoulderAbdL": 20,
+          "shoulderRotL": 0,
+          "elbowFlexL": 8,
+          "forearmL": 80,
+          "wristExtL": 10,
+          "note": "Right weight above the chest, the upper arm on the floor, forearm vertical, elbow 45-60° out; the left arm stays straight up.",
+          "refs": [
+            "fees1998",
+            "noteboom2024",
+            "hk-dbbench",
+            "barbend-altdb",
+            "motra-altdb"
+          ]
+        },
+        {
+          "t": 0.5,
+          "phase": "Both up",
+          "trunk": -90,
+          "lumbar": 0,
+          "hipFlex": 45,
+          "kneeFlex": 90,
+          "ankleDorsi": 0,
+          "shoulderFlex": 85,
+          "shoulderAbd": 20,
+          "shoulderRot": 0,
+          "elbowFlex": 8,
+          "forearm": 80,
+          "wristExt": 10,
+          "scapula": {
+            "protraction": -0.4,
+            "elevation": -0.2,
+            "upRot": 15
+          },
+          "shoulderFlexL": 85,
+          "shoulderAbdL": 20,
+          "shoulderRotL": 0,
+          "elbowFlexL": 8,
+          "forearmL": 80,
+          "wristExtL": 10,
+          "note": "Right arm pressed back up; both arms straight over the shoulders before the switch.",
+          "refs": [
+            "hk-dbbench",
+            "barbend-altdb",
+            "motra-altdb"
+          ]
+        },
+        {
+          "t": 0.75,
+          "phase": "Left bottom",
+          "trunk": -90,
+          "lumbar": 0,
+          "hipFlex": 45,
+          "kneeFlex": 90,
+          "ankleDorsi": 0,
+          "shoulderFlex": 85,
+          "shoulderAbd": 20,
+          "shoulderRot": 0,
+          "elbowFlex": 8,
+          "forearm": 80,
+          "wristExt": 10,
+          "scapula": {
+            "protraction": -0.6,
+            "elevation": -0.2,
+            "upRot": 10
+          },
+          "shoulderFlexL": 0,
+          "shoulderAbdL": 45,
+          "shoulderRotL": -10,
+          "elbowFlexL": 80,
+          "forearmL": 80,
+          "wristExtL": 15,
+          "note": "Left weight above the chest, the upper arm on the floor, forearm vertical; the right arm stays straight up and the trunk does not twist.",
+          "refs": [
+            "fees1998",
+            "noteboom2024",
+            "hk-dbbench",
+            "barbend-altdb",
+            "motra-altdb"
+          ]
+        },
+        {
+          "t": 1.0,
+          "trunk": -90,
+          "lumbar": 0,
+          "hipFlex": 45,
+          "kneeFlex": 90,
+          "ankleDorsi": 0,
+          "shoulderFlex": 85,
+          "shoulderAbd": 20,
+          "shoulderRot": 0,
+          "elbowFlex": 8,
+          "forearm": 80,
+          "wristExt": 10,
+          "scapula": {
+            "protraction": -0.4,
+            "elevation": -0.2,
+            "upRot": 15
+          },
+          "shoulderFlexL": 85,
+          "shoulderAbdL": 20,
+          "shoulderRotL": 0,
+          "elbowFlexL": 8,
+          "forearmL": 80,
+          "wristExtL": 10
+        }
+      ],
+      "steps": [
+        {
+          "phase": "Top",
+          "text": "Lie on the floor, knees bent, feet flat; start with straight arms, both weights over your shoulders."
+        },
+        {
+          "phase": "Right bottom",
+          "text": "Keep the left arm straight. Lower the right weight under control to the chest, elbow about 45-60° from your side, forearm vertical. Pause with the upper arm on the floor."
+        },
+        {
+          "phase": "Both up",
+          "text": "Press the right weight back up until both arms are straight over your shoulders."
+        },
+        {
+          "phase": "Left bottom",
+          "text": "Keep the right arm straight. Lower the left weight the same way, then press it up. Do not let the trunk twist toward the moving arm."
+        }
+      ],
+      "setup": [
+        "Lie on the floor, knees bent, feet flat, a weight in each hand.",
+        "Press both weights up over your shoulders.",
+        "Pull your shoulder blades back and down into the floor.",
+        "Head, upper back and butt stay on the floor the whole set."
+      ],
+      "cues": [
+        {
+          "joint": "shoulder blades",
+          "cue": "Squeeze them back and down, keep them there.",
+          "why": "A retracted scapula lowers shear across the shoulder joint and rotator cuff effort.",
+          "refs": [
+            "noteboom2024",
+            "haff2016"
+          ]
+        },
+        {
+          "joint": "grip",
+          "cue": "Hands about 1.5 shoulder widths apart, not ultra wide.",
+          "why": "Grips wider than about 1.5 shoulder widths raise load on the AC joint; wide grip is linked to shoulder pain.",
+          "refs": [
+            "noteboom2024",
+            "kolber2010"
+          ]
+        },
+        {
+          "joint": "elbows",
+          "cue": "Elbows about 45° from your sides; the upper arms touch the floor.",
+          "why": "The floor stops the upper arms at about level with the trunk, so the range is shorter and kinder to the shoulder.",
+          "refs": [
+            "noteboom2024",
+            "faigenbaum2009"
+          ]
+        },
+        {
+          "joint": "bar path",
+          "cue": "Lower until the upper arms rest on the floor, pause, press up over your shoulders.",
+          "why": "The pause on the floor removes the stretch reflex.",
+          "refs": [
+            "haff2016"
+          ]
+        },
+        {
+          "joint": "body",
+          "cue": "Head, upper back and butt on the floor; knees bent, feet flat.",
+          "why": "A stable base lets you press more and keeps the lower back from over-arching.",
+          "refs": [
+            "haff2016"
+          ]
+        },
+        {
+          "joint": "trunk",
+          "cue": "Brace and keep both shoulders on the support while one arm moves.",
+          "why": "Holding one weight up while the other moves asks the trunk to resist rotation.",
+          "refs": [
+            "hk-dbbench",
+            "barbend-altdb"
+          ]
+        }
+      ],
+      "mistakes": [
+        {
+          "id": "flare",
+          "name": "Elbows flare out",
+          "looks": "Upper arms go straight out to the sides, like a T, with the weight near the neck.",
+          "fix": "Tuck elbows to about 45° so the upper arms land beside the ribs.",
+          "why": "Wide elbows load the front of the shoulder and the AC joint.",
+          "pose": {
+            "shoulderAbd": 30
+          },
+          "detect": {
+            "metric": "elbowFlare",
+            "bad": "> 80"
+          },
+          "refs": [
+            "noteboom2024",
+            "fees1998"
+          ],
+          "phase": "Right bottom"
+        },
+        {
+          "id": "lost-retraction",
+          "name": "Shoulders roll forward",
+          "looks": "The shoulder blades come off the floor and the shoulders rise toward the ears and forward.",
+          "fix": "Pull the blades back and down into the floor before each rep.",
+          "why": "Losing retraction raises shear on the shoulder joint and rotator cuff demand.",
+          "pose": {
+            "scapula": {
+              "protraction": 2.6,
+              "elevation": 1.5
+            }
+          },
+          "detect": {
+            "metric": "scapRetraction",
+            "bad": "> -0.2"
+          },
+          "refs": [
+            "noteboom2024"
+          ],
+          "phase": "Right bottom"
+        },
+        {
+          "id": "butt-lift",
+          "name": "Butt lifts off the bench",
+          "looks": "The butt lifts off the floor and the lower back arches as you press.",
+          "fix": "Keep the butt on the floor; push through the feet without bridging.",
+          "why": "It turns the lift into a decline and stresses the lower back.",
+          "pose": {
+            "hipFlex": -25,
+            "lumbar": -15
+          },
+          "detect": {
+            "metric": "hipContact",
+            "bad": "off bench"
+          },
+          "refs": [
+            "haff2016"
+          ],
+          "phase": "Right bottom"
+        },
+        {
+          "id": "bounce",
+          "name": "Elbows bounce off the floor",
+          "looks": "The upper arms drop onto the floor and bounce (a timing fault: the held picture looks the same).",
+          "fix": "Lower under control and pause with the arms on the floor.",
+          "why": "The fast drop at the bottom is the phase linked to pec tears and AC joint pain.",
+          "pose": null,
+          "detect": {
+            "metric": "bottomPause",
+            "bad": "< 0.1 s"
+          },
+          "refs": [
+            "kolber2010"
+          ],
+          "phase": "Right bottom"
+        },
+        {
+          "id": "twist",
+          "name": "Trunk twists",
+          "looks": "The trunk rolls toward the lowered weight, and the shoulder on the straight-arm side lifts off the support.",
+          "fix": "Brace, keep both shoulder blades down on the support, and use a lighter weight.",
+          "why": "The twist shifts the load off the chest and onto the low back.",
+          "pose": {
+            "trunkRot": 15
+          },
+          "refs": [
+            "hk-dbbench",
+            "barbend-altdb"
+          ],
+          "phase": "Right bottom"
+        }
+      ]
+    },
+    {
+      "id": "alternate",
+      "name": "Alternating dumbbell bench press",
+      "match": "^dumbbell alternate bench press",
+      "change": "Flat bench; both weights start over the shoulders and one arm at a time goes down and up while the other stays straight.",
+      "keyframes": [
+        {
+          "t": 0.0,
+          "phase": "Top",
+          "trunk": -90,
+          "lumbar": -15,
+          "hipFlex": 30,
+          "kneeFlex": 95,
+          "ankleDorsi": 10,
+          "shoulderFlex": 85,
+          "shoulderAbd": 20,
+          "shoulderRot": 0,
+          "elbowFlex": 8,
+          "forearm": 80,
+          "wristExt": 10,
+          "scapula": {
+            "protraction": -0.5,
+            "elevation": -0.3,
+            "upRot": 15
+          },
+          "shoulderFlexL": 85,
+          "shoulderAbdL": 20,
+          "shoulderRotL": 0,
+          "elbowFlexL": 8,
+          "forearmL": 80,
+          "wristExtL": 10,
+          "note": "Both arms straight, the weights over the shoulders; shoulder blades back and down.",
+          "refs": [
+            "larsen2021",
+            "haff2016",
+            "noteboom2024",
+            "barbend-altdb"
+          ]
+        },
+        {
+          "t": 0.25,
+          "phase": "Right bottom",
+          "trunk": -90,
+          "lumbar": -15,
+          "hipFlex": 30,
+          "kneeFlex": 95,
+          "ankleDorsi": 10,
+          "shoulderFlex": -20,
+          "shoulderAbd": 50,
+          "shoulderRot": -20,
+          "elbowFlex": 90,
+          "forearm": 80,
+          "wristExt": 15,
+          "scapula": {
+            "protraction": -0.8,
+            "elevation": -0.3,
+            "upRot": 10
+          },
+          "shoulderFlexL": 85,
+          "shoulderAbdL": 20,
+          "shoulderRotL": 0,
+          "elbowFlexL": 8,
+          "forearmL": 80,
+          "wristExtL": 10,
+          "note": "Right weight beside the lower chest, forearm vertical, elbow 45-60° out; the left arm stays straight up.",
+          "refs": [
+            "cscca-bench",
+            "faigenbaum2009",
+            "larsen2021",
+            "williams2007",
+            "hk-dbbench",
+            "barbend-altdb",
+            "motra-altdb"
+          ]
+        },
+        {
+          "t": 0.5,
+          "phase": "Both up",
+          "trunk": -90,
+          "lumbar": -15,
+          "hipFlex": 30,
+          "kneeFlex": 95,
+          "ankleDorsi": 10,
+          "shoulderFlex": 85,
+          "shoulderAbd": 20,
+          "shoulderRot": 0,
+          "elbowFlex": 8,
+          "forearm": 80,
+          "wristExt": 10,
+          "scapula": {
+            "protraction": -0.5,
+            "elevation": -0.3,
+            "upRot": 15
+          },
+          "shoulderFlexL": 85,
+          "shoulderAbdL": 20,
+          "shoulderRotL": 0,
+          "elbowFlexL": 8,
+          "forearmL": 80,
+          "wristExtL": 10,
+          "note": "Right arm pressed back up; both arms straight over the shoulders before the switch.",
+          "refs": [
+            "hk-dbbench",
+            "barbend-altdb",
+            "motra-altdb"
+          ]
+        },
+        {
+          "t": 0.75,
+          "phase": "Left bottom",
+          "trunk": -90,
+          "lumbar": -15,
+          "hipFlex": 30,
+          "kneeFlex": 95,
+          "ankleDorsi": 10,
+          "shoulderFlex": 85,
+          "shoulderAbd": 20,
+          "shoulderRot": 0,
+          "elbowFlex": 8,
+          "forearm": 80,
+          "wristExt": 10,
+          "scapula": {
+            "protraction": -0.8,
+            "elevation": -0.3,
+            "upRot": 10
+          },
+          "shoulderFlexL": -20,
+          "shoulderAbdL": 50,
+          "shoulderRotL": -20,
+          "elbowFlexL": 90,
+          "forearmL": 80,
+          "wristExtL": 15,
+          "note": "Left weight beside the lower chest, forearm vertical; the right arm stays straight up and the trunk does not twist.",
+          "refs": [
+            "cscca-bench",
+            "faigenbaum2009",
+            "larsen2021",
+            "williams2007",
+            "hk-dbbench",
+            "barbend-altdb",
+            "motra-altdb"
+          ]
+        },
+        {
+          "t": 1.0,
+          "trunk": -90,
+          "lumbar": -15,
+          "hipFlex": 30,
+          "kneeFlex": 95,
+          "ankleDorsi": 10,
+          "shoulderFlex": 85,
+          "shoulderAbd": 20,
+          "shoulderRot": 0,
+          "elbowFlex": 8,
+          "forearm": 80,
+          "wristExt": 10,
+          "scapula": {
+            "protraction": -0.5,
+            "elevation": -0.3,
+            "upRot": 15
+          },
+          "shoulderFlexL": 85,
+          "shoulderAbdL": 20,
+          "shoulderRotL": 0,
+          "elbowFlexL": 8,
+          "forearmL": 80,
+          "wristExtL": 10
+        }
+      ],
+      "steps": [
+        {
+          "phase": "Top",
+          "text": "Start with straight arms, both weights over your shoulders, shoulder blades pulled back and down."
+        },
+        {
+          "phase": "Right bottom",
+          "text": "Keep the left arm straight. Lower the right weight under control to the lower chest, elbow about 45-60° from your side, forearm vertical. Brace so the body does not twist."
+        },
+        {
+          "phase": "Both up",
+          "text": "Press the right weight back up until both arms are straight over your shoulders."
+        },
+        {
+          "phase": "Left bottom",
+          "text": "Keep the right arm straight. Lower the left weight the same way, then press it up. Do not let the trunk twist toward the moving arm."
+        }
+      ],
+      "setup": [
+        "Lie on a flat bench, a dumbbell in each hand, feet flat and planted.",
+        "Press both weights up over your shoulders, palms toward your feet.",
+        "Pull your shoulder blades back and down into the bench, small arch in your lower back.",
+        "Head, upper back and butt stay on the bench the whole set."
+      ],
+      "cues": [
+        {
+          "joint": "shoulder blades",
+          "cue": "Squeeze them back and down, keep them there.",
+          "why": "A retracted scapula lowers shear across the shoulder joint and rotator cuff effort.",
+          "refs": [
+            "noteboom2024",
+            "haff2016"
+          ]
+        },
+        {
+          "joint": "grip",
+          "cue": "Hands about 1.5 shoulder widths apart, not ultra wide.",
+          "why": "Grips wider than about 1.5 shoulder widths raise load on the AC joint; wide grip is linked to shoulder pain.",
+          "refs": [
+            "noteboom2024",
+            "kolber2010"
+          ]
+        },
+        {
+          "joint": "elbows",
+          "cue": "Elbows about 45-60° from your sides, under the weight.",
+          "why": "Less abduction keeps the shoulder out of the end range where pain and injury are reported.",
+          "refs": [
+            "noteboom2024",
+            "fees1998",
+            "faigenbaum2009"
+          ]
+        },
+        {
+          "joint": "bar path",
+          "cue": "Touch the lower chest, press up and back over your shoulders.",
+          "why": "This keeps forearms vertical at the bottom and the bar balanced over the shoulder at the top.",
+          "refs": [
+            "larsen2021",
+            "madsen1984",
+            "cscca-bench"
+          ]
+        },
+        {
+          "joint": "body",
+          "cue": "Five points down: head, upper back, butt, both feet.",
+          "why": "A stable base lets you press more and keeps the lower back from over-arching.",
+          "refs": [
+            "haff2016"
+          ]
+        },
+        {
+          "joint": "trunk",
+          "cue": "Brace and keep both shoulders on the support while one arm moves.",
+          "why": "Holding one weight up while the other moves asks the trunk to resist rotation.",
+          "refs": [
+            "hk-dbbench",
+            "barbend-altdb"
+          ]
+        }
+      ],
+      "mistakes": [
+        {
+          "id": "flare",
+          "name": "Elbows flare out",
+          "looks": "Upper arms go straight out to the sides, like a T, with the weight near the neck.",
+          "fix": "Tuck the elbow to about 45-60° from your side and lower the weight beside the lower chest, not the neck.",
+          "why": "Wide elbows load the front of the shoulder and the AC joint.",
+          "pose": {
+            "shoulderAbd": 30
+          },
+          "detect": {
+            "metric": "elbowFlare",
+            "bad": "> 80"
+          },
+          "refs": [
+            "noteboom2024",
+            "fees1998"
+          ],
+          "phase": "Right bottom"
+        },
+        {
+          "id": "lost-retraction",
+          "name": "Shoulders roll forward",
+          "looks": "Shoulder blades come off the bench and the shoulders rise toward the ears and forward (clearest from the front and the side: the shoulders ride up toward the bar).",
+          "fix": "Reset: pull the blades back and down before each rep.",
+          "why": "Losing retraction raises shear on the shoulder joint and rotator cuff demand.",
+          "pose": {
+            "scapula": {
+              "protraction": 2.6,
+              "elevation": 1.5
+            }
+          },
+          "detect": {
+            "metric": "scapRetraction",
+            "bad": "> -0.2"
+          },
+          "refs": [
+            "noteboom2024"
+          ],
+          "phase": "Right bottom"
+        },
+        {
+          "id": "butt-lift",
+          "name": "Butt lifts off the bench",
+          "looks": "The butt lifts off the bench (or the floor) and the lower back arches as you press.",
+          "fix": "Drive the feet down and back and keep the butt down; use a lighter weight.",
+          "why": "It turns the lift into a decline and stresses the lower back.",
+          "pose": {
+            "hipFlex": -25,
+            "lumbar": -15
+          },
+          "detect": {
+            "metric": "hipContact",
+            "bad": "off bench"
+          },
+          "refs": [
+            "haff2016"
+          ],
+          "phase": "Right bottom"
+        },
+        {
+          "id": "bounce",
+          "name": "Bouncing off the chest",
+          "looks": "The weight drops fast and stops hard at the bottom.",
+          "fix": "Lower under control and stop the weight beside the chest without a rebound.",
+          "why": "The fast drop at the bottom is the phase linked to pec tears and AC joint pain.",
+          "pose": null,
+          "detect": {
+            "metric": "bottomPause",
+            "bad": "< 0.1 s"
+          },
+          "refs": [
+            "kolber2010"
+          ],
+          "phase": "Right bottom"
+        },
+        {
+          "id": "twist",
+          "name": "Trunk twists",
+          "looks": "The trunk rolls toward the lowered weight, and the shoulder on the straight-arm side lifts off the support.",
+          "fix": "Brace, keep both shoulder blades down on the support, and use a lighter weight.",
+          "why": "The twist shifts the load off the chest and onto the low back.",
+          "pose": {
+            "trunkRot": 15
+          },
+          "refs": [
+            "hk-dbbench",
+            "barbend-altdb"
+          ],
+          "phase": "Right bottom"
+        }
+      ]
+    },
+    {
       "id": "seated-incline",
       "name": "Seated incline machine press",
       "match": "^lever\\b.*incline",

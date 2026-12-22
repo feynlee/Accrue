@@ -78,7 +78,10 @@ struct BenchPressStaging: BodyStaging {
         let name = guide.exerciseName
         func has(_ words: String...) -> Bool { words.contains { name.contains($0) } }
         guard guide.familyID == "bench-press", let first = guide.keyframes.first?.pose else { return nil }
-        switch guide.subtypeID {
+        // An alternating press is staged as the press it alternates: "floor-alternate" as
+        // "floor", "alternate" as the flat press.
+        let subtype = guide.subtypeID.flatMap { $0 == "alternate" ? nil : $0.hasSuffix("-alternate") ? String($0.dropLast(10)) : $0 }
+        switch subtype {
         case nil, "close", "larsen", "jm", "board", "pin", "legs-up", "ball", "incline-ball", "bridge", "incline", "decline", "floor",
              "lever-lying", "sprinter", "guillotine": break
         default: return nil
@@ -92,7 +95,7 @@ struct BenchPressStaging: BodyStaging {
         case "kettlebell": load = .kettlebells
         case "band": load = .band
         // The cable presses the two-stack staging does not show: one arm, a decline, a ball.
-        case "cable-stack" where has("one arm", "ball") || guide.subtypeID == "decline": load = .cable
+        case "cable-stack" where has("one arm", "ball") || subtype == "decline": load = .cable
         case "machine" where has("lying"): load = .lever
         case "weighted" where has("bottle"): load = .bottles
         default: return nil
@@ -100,12 +103,13 @@ struct BenchPressStaging: BodyStaging {
         // Bands or chains on the bar or the dumbbells are not drawn yet: those presses are not this picture.
         if load != .band, has("band", "chain") { return nil }
         let bar = load == .barbell || load == .ezBar
-        oneArm = has("one arm", "single arm")
         alternate = has("alternat")
+        // "Single arm alternate": one arm at a time, both arms holding a weight.
+        oneArm = has("one arm", "single arm") && !alternate
         jm = has("jm")
         guillotine = has("guillotine")
         // A sprinter thrust press lies like a ball press, the upper back across a bench instead.
-        sprinter = guide.subtypeID == "sprinter"
+        sprinter = subtype == "sprinter"
         ball = has("ball") || sprinter
         legsUp = has("knees at 90")
         pins = name.range(of: #"\bpins?\b"#, options: .regularExpression) != nil
@@ -113,14 +117,14 @@ struct BenchPressStaging: BodyStaging {
         // A bar in one hand only on the floor, where it can rest; one band end in each hand;
         // alternating needs a weight in each hand; a JM press needs a bar.
         if oneArm && (load == .ezBar || load == .band || load == .lever || load == .bottles
-                      || load == .barbell && guide.subtypeID != "floor") { return nil }
+                      || load == .barbell && subtype != "floor") { return nil }
         if alternate && bar || jm && !bar || (boards > 0 || pins) && !bar { return nil }
         stop = boards > 0 ? boards * Self.board : pins ? Self.pinGap : 0
         // Kettlebells press like dumbbells here; each bell's handle lies across the palm.
         let bells = load == .kettlebells
         let bridged = has("bridge")
         bridge = bridged
-        let onFloor = guide.subtypeID == "floor" && stop == 0 || bridged
+        let onFloor = subtype == "floor" && stop == 0 || bridged
         let free = load == .dumbbells || bells || load == .band || load == .cable || load == .bottles
         let radius = free ? BenchStagings.dumbbellHandle : Self.barRadius
         guard let r = body.grip("r", radius: radius, square: free ? 0 : 0.5),
@@ -135,7 +139,7 @@ struct BenchPressStaging: BodyStaging {
         let lying = Self.flatBack(first, legsUp || ball || bridged), larsen = has("larsen"), up = legsUp, onBall = ball
         let knees = onFloor ? (bridged ? 90.0 : 95) : onBall ? 90 : 85
         // On a ball the body slopes down to the hips; on an incline ball the slope is the incline.
-        let ballSlope = guide.subtypeID == "incline-ball" || sprinter ? 0 : Self.ballSlope
+        let ballSlope = subtype == "incline-ball" || sprinter ? 0 : Self.ballSlope
         let lifted: String? = sprinter ? "l" : nil
         func lie(raise: Double) -> BenchStagings.Recline {
             BenchStagings.Recline(body, lying: lying, onFloor: onFloor, knees: knees, legsOut: larsen,
@@ -328,6 +332,15 @@ struct BenchPressStaging: BodyStaging {
         return (all.frame, all.holds, all.elbow)
     }
 
+    /// How far down the left arm is in an alternating press: its own elbow bend when the
+    /// posture gives one, else it holds its weight up.
+    func leftTravel(_ pose: JointPose) -> Double {
+        guard let bend = pose.angles["elbowFlexL"] else { return 0 }
+        var left = pose
+        left.angles["elbowFlex"] = bend
+        return travel(left)
+    }
+
     /// `solve`, with the boards' place on the chest and the band.
     func staged(_ pose: JointPose, depth: Double)
         -> (frame: BodyFrame, holds: [(at: V, across: V)], elbow: Double, board: (at: V, up: V)?, band: [PropPiece]) {
@@ -379,8 +392,9 @@ struct BenchPressStaging: BodyStaging {
                 }
             case .dumbbells, .kettlebells, .band, .cable, .bottles:
                 for (s, m, shoulder) in [("r", 1.0, rs), ("l", -1.0, ls)] {
-                    // Alternating: the left arm holds its weight up while the right presses.
-                    let u = alternate && s == "l" ? 0 : u
+                    // Alternating: the left arm holds its weight up while the right presses, and
+                    // goes down in its turn as far as its own elbow bend (elbowFlexL) says.
+                    let u = alternate && s == "l" ? leftTravel(pose) : u
                     let reach = grips[s].map { body.reach(s, $0, bend: 8) } ?? 0.6
                     // Arms straight: the dumbbells side by side over the shoulders.
                     let near = squeeze ? BenchStagings.dumbbellHead + 0.002 : neutral ? 0.075 : 0.155

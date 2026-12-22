@@ -3476,7 +3476,7 @@
  "0519": {
   "family": "bench-press",
   "name": "kettlebell alternating press on floor",
-  "subtype": "floor",
+  "subtype": "floor-alternate",
   "equipment": "kettlebell",
   "mods": {
    "side": "alternating"
@@ -19076,7 +19076,7 @@
  "2982": {
   "family": "bench-press",
   "name": "dumbbell alternating floor press",
-  "subtype": "floor",
+  "subtype": "floor-alternate",
   "equipment": "dumbbell",
   "mods": {
    "side": "alternating"
@@ -21656,7 +21656,7 @@
  "3545": {
   "family": "bench-press",
   "name": "dumbbell incline alternate press",
-  "subtype": "incline",
+  "subtype": "incline-alternate",
   "equipment": "dumbbell",
   "mods": {
    "position": "incline",
@@ -22446,7 +22446,8 @@
   "equipment": "dumbbell",
   "mods": {
    "side": "alternating"
-  }
+  },
+  "subtype": "alternate"
  },
  "3696": {
   "family": "rear-delt-fly",
@@ -28887,7 +28888,7 @@
   "mods": {
    "side": "alternating"
   },
-  "subtype": "ball"
+  "subtype": "ball-alternate"
  },
  "4835": {
   "family": "bench-press",
@@ -30385,7 +30386,7 @@
  "5097": {
   "family": "bench-press",
   "name": "dumbbell single arm alternate decline bench press",
-  "subtype": "decline",
+  "subtype": "decline-alternate",
   "equipment": "dumbbell",
   "mods": {
    "position": "decline",
