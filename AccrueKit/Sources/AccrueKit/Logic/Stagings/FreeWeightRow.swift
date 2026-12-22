@@ -663,8 +663,7 @@ struct InvertedRowStaging: BodyStaging {
     }
 
     init?(_ guide: HowToGuide, _ body: Body3D) {
-        // The standing shoulder-blade row holds a post the same way, arms kept straight.
-        guard guide.subtypeID?.hasPrefix("inverted") == true || guide.subtypeID == "scapular-inverted" || guide.subtypeID == "power-pull",
+        guard guide.subtypeID?.hasPrefix("inverted") == true || guide.subtypeID == "power-pull",
               [nil, "weighted", "battle-rope", "suspension", "band"].contains(guide.equipment) else { return nil }
         let words = LegLoad.words(guide)
         let known: Set<String> = ["inverted", "row", "underhand", "supinated", "grip", "back", "wide", "high", "bar",
@@ -672,7 +671,7 @@ struct InvertedRowStaging: BodyStaging {
                                   "parallel", "bars", "bodyweight", "in", "doorway", "standing", "close", "one", "arm",
                                   "with", "towel", "bed", "sheet", "straps", "rope", "weighted", "pulse", "on", "bench",
                                   "suspended", "suspender", "suspension", "power", "pull", "middle", "to", "narrow",
-                                  "ring", "rings", "slide", "floor", "scapula", "push", "aways", "resistance", "band"]
+                                  "ring", "rings", "slide", "floor", "push", "aways", "resistance", "band"]
         guard words.isSubset(of: known) else { return nil }
         let strapped = guide.equipment == "suspension" || !words.isDisjoint(with: ["suspended", "suspender", "suspension"])
         // Wide to narrow: the hands move in on one fixed bar.
@@ -746,7 +745,7 @@ struct InvertedRowStaging: BodyStaging {
             case .chairs: height = 0.88
             case .table: height = 0.76
             // With bent knees, or the heels on a bench, the body starts higher under the bar.
-            default: height = lie.knees || lie.heel > 0 ? 1.05 : words.contains("floor") ? 0.8 : words.contains("high") ? 1.2 : 0.95
+            default: height = lie.knees || lie.heel > 0 ? 1.05 : words.contains("floor") ? 0.8 : words.contains("high") ? 1.1 : 0.95
             }
             // With bent knees or raised heels the shoulders may hang lower than the knees or the
             // heels, down to just over the floor.
@@ -1316,7 +1315,7 @@ struct StandingRowStaging: BodyStaging {
         var p: [PropPiece] = []
         var column = 0.0
         if cable, let pulley = t["r"] {
-            let station = CableKit.mastStation(pulley: V(0, pulley.y, pulley.z), top: 2.2)
+            let station = CableKit.mastStation(pulley: V(0, pulley.y, pulley.z), top: max(2.2, pulley.z + 0.2))
             p = CableKit.moved(station.pieces, turn: .identity, by: V(pulley.x, 0, 0))
             column = station.column
         } else {

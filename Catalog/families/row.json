@@ -2300,64 +2300,65 @@
       ]
     },
     {
-      "id": "scapular-inverted",
+      "id": "scapular-standing",
       "name": "Standing shoulder-blade row",
       "match": "standing scapula row|inverted scapula|scapula(r)? pull.?up",
-      "change": "Lean back from the feet holding a post or bar with straight arms; only the shoulder blades pull back and let go, which lifts the chest a little. The elbows stay straight.",
+      "change": "Standing tall with straight arms held out in front at shoulder height; only the shoulder blades pull back and let go. The elbows stay straight.",
       "keyframes": [
         {
           "t": 0.0,
-          "trunk": -60,
-          "hipFlex": 0,
-          "kneeFlex": 0,
-          "ankleDorsi": -10,
-          "shoulderFlex": 85,
-          "shoulderAbd": 20,
-          "elbowFlex": 3,
-          "forearm": 70,
+          "trunk": 0,
+          "hipFlex": 2,
+          "kneeFlex": 4,
+          "ankleDorsi": 2,
+          "shoulderFlex": 88,
+          "shoulderAbd": 4,
+          "elbowFlex": 2,
+          "forearm": 80,
           "scapula": {
             "protraction": 0.6,
             "elevation": 0.1,
             "upRot": 8
           },
           "phase": "Spread",
-          "note": "Leaning back from the feet, arms straight to the hold; shoulder blades let forward, body straight.",
+          "note": "Standing tall, arms straight out in front at shoulder height; shoulder blades let forward, hands reaching.",
           "refs": [
-            "fitwill-scapulastanding"
+            "fitwill-scapulastanding",
+            "loadmuscle-standingscapula"
           ]
         },
         {
           "t": 0.35,
-          "trunk": -60,
-          "hipFlex": 0,
-          "kneeFlex": 0,
-          "ankleDorsi": -10,
-          "shoulderFlex": 85,
-          "shoulderAbd": 20,
-          "elbowFlex": 3,
-          "forearm": 70,
+          "trunk": 0,
+          "hipFlex": 2,
+          "kneeFlex": 4,
+          "ankleDorsi": 2,
+          "shoulderFlex": 88,
+          "shoulderAbd": 4,
+          "elbowFlex": 2,
+          "forearm": 80,
           "scapula": {
             "protraction": -0.9,
             "elevation": -0.1,
             "upRot": 0
           },
           "phase": "Squeeze",
-          "note": "Shoulder blades squeezed together; elbows still straight, the chest comes up a few centimetres.",
+          "note": "Shoulder blades drawn back and a little down; elbows still straight, so the hands move back only a few centimetres.",
           "refs": [
             "fitwill-scapulastanding",
-            "moseley1992"
+            "loadmuscle-standingscapula"
           ]
         },
         {
           "t": 0.65,
-          "trunk": -60,
-          "hipFlex": 0,
-          "kneeFlex": 0,
-          "ankleDorsi": -10,
-          "shoulderFlex": 85,
-          "shoulderAbd": 20,
-          "elbowFlex": 3,
-          "forearm": 70,
+          "trunk": 0,
+          "hipFlex": 2,
+          "kneeFlex": 4,
+          "ankleDorsi": 2,
+          "shoulderFlex": 88,
+          "shoulderAbd": 4,
+          "elbowFlex": 2,
+          "forearm": 80,
           "scapula": {
             "protraction": -0.9,
             "elevation": -0.1,
@@ -2367,14 +2368,14 @@
         },
         {
           "t": 1.0,
-          "trunk": -60,
-          "hipFlex": 0,
-          "kneeFlex": 0,
-          "ankleDorsi": -10,
-          "shoulderFlex": 85,
-          "shoulderAbd": 20,
-          "elbowFlex": 3,
-          "forearm": 70,
+          "trunk": 0,
+          "hipFlex": 2,
+          "kneeFlex": 4,
+          "ankleDorsi": 2,
+          "shoulderFlex": 88,
+          "shoulderAbd": 4,
+          "elbowFlex": 2,
+          "forearm": 80,
           "scapula": {
             "protraction": 0.6,
             "elevation": 0.1,
@@ -2386,7 +2387,7 @@
       "steps": [
         {
           "phase": "Spread",
-          "text": "Hold the post or bar and lean back with straight arms, body straight from heels to head."
+          "text": "Stand tall, arms straight out in front, and let the shoulder blades glide forward."
         },
         {
           "phase": "Squeeze",
@@ -2398,8 +2399,8 @@
           "id": "shrug",
           "name": "Shoulders shrug",
           "looks": "Shoulders ride up toward the ears at the top instead of squeezing back.",
-          "fix": "Pull your shoulder blades back and down, elbows toward your hips.",
-          "why": "The shrug works the upper trapezius most; a row is for the lats and the middle back.",
+          "fix": "Pull your shoulder blades back and down; keep the arms long.",
+          "why": "The shrug works the upper trapezius most; this drill is for the middle back.",
           "pose": {
             "scapula": {
               "elevation": 1.8
@@ -2440,9 +2441,9 @@
         }
       ],
       "setup": [
-        "Hold a fixed post, bar or straps at about chest height with both hands.",
-        "Walk the feet in and lean back until the arms are straight.",
-        "Brace so the body is straight from the heels to the head."
+        "Stand tall with your feet about hip width apart, ribs over your hips.",
+        "Lift your arms straight out in front to shoulder height.",
+        "Reach your hands forward and keep your shoulders low."
       ],
       "cues": [
         {
@@ -2451,7 +2452,7 @@
           "why": "The aim is shoulder-blade retraction; bending the elbows turns it into a row.",
           "refs": [
             "fitwill-scapulastanding",
-            "snarr-jep2013"
+            "loadmuscle-standingscapula"
           ]
         },
         {
@@ -2727,8 +2728,8 @@
     {
       "id": "inverted-standing",
       "name": "Standing bodyweight row",
-      "match": "bodyweight standing (close-grip )?row|bodyweight row in doorway|inverted row with bed sheet",
-      "change": "Standing close to a post, a door frame or a towel or sheet that cannot move, and leaning back on straight arms, body straight; the arms pull the chest up to the hands.",
+      "match": "bodyweight standing (close-grip )?row|bodyweight row in doorway",
+      "change": "Standing close to a post, a door frame or a towel that cannot move, and leaning back on straight arms, body straight; the arms pull the chest up to the hands.",
       "keyframes": [
         {
           "t": 0.0,
@@ -2836,8 +2837,7 @@
           "note": "Lean back through the same halfway position until the arms are straight.",
           "refs": [
             "fitwill-standingrow",
-            "fitwill-standingtowelrow",
-            "fitwill-bedsheetrow"
+            "fitwill-standingtowelrow"
           ]
         },
         {
@@ -2939,7 +2939,7 @@
         }
       ],
       "setup": [
-        "Choose a hold that cannot move, at about chest height: a post, both sides of a door frame, a towel round a post, or a sheet locked in the top of a shut door.",
+        "Choose a hold that cannot move, at about chest height: a post, both sides of a door frame, or a towel round a post.",
         "Stand close to it, feet hip width, and hold it with both hands.",
         "Straighten your arms and lean back with your feet flat, so your body is in one straight line."
       ],
@@ -2991,8 +2991,8 @@
     {
       "id": "inverted-standing-straps",
       "name": "Standing strap row",
-      "match": "^(suspended row|suspender (middle )?row|ring high row)$",
-      "change": "Standing under an anchor with a strap in each hand and leaning back on straight arms, body straight; the arms pull the chest up to the handles.",
+      "match": "^(suspended row|suspender (middle )?row|ring high row|inverted row with bed sheet)$",
+      "change": "Standing under an anchor with a strap, a ring or an end of a sheet in each hand and leaning back on straight arms, body straight; the arms pull the chest up to the hands.",
       "keyframes": [
         {
           "t": 0.0,
@@ -3013,7 +3013,8 @@
           "note": "Leaning back from the feet: arms and straps in one straight line to the anchor above, body straight from heels to head.",
           "refs": [
             "ace-trxrow",
-            "fitbod-trxrow"
+            "fitbod-trxrow",
+            "fitwill-bedsheetrow"
           ]
         },
         {
@@ -3054,11 +3055,12 @@
             "elevation": -0.1,
             "upRot": 0
           },
-          "note": "Nearly upright: handles beside the chest, elbows behind the body, shoulder blades squeezed; body still in one line.",
+          "note": "Nearly upright: hands beside the chest, elbows behind the body, shoulder blades squeezed; body still in one line.",
           "refs": [
             "ace-trxrow",
             "fitbod-trxrow",
-            "fitwill-ringhighrow"
+            "fitwill-ringhighrow",
+            "fitwill-bedsheetrow"
           ]
         },
         {
@@ -3142,11 +3144,11 @@
         },
         {
           "phase": "Pull",
-          "text": "Squeeze your shoulder blades back, then bend your elbows and pull your body toward the handles."
+          "text": "Squeeze your shoulder blades back, then bend your elbows and pull your body toward your hands."
         },
         {
           "phase": "Squeeze",
-          "text": "Bring your chest to the handles and hold for a moment; hips stay in line."
+          "text": "Bring your chest to your hands and hold for a moment; hips stay in line."
         },
         {
           "phase": "Lower",
@@ -3199,8 +3201,8 @@
         }
       ],
       "setup": [
-        "Tie the straps or rings to an anchor above head height.",
-        "Face the anchor, hold a handle in each hand and walk your feet forward under it.",
+        "Tie the straps or rings to an anchor above head height, or lock the middle of a sheet in the top of a shut door.",
+        "Face the anchor, hold an end in each hand and walk your feet forward under it.",
         "Straighten your arms and lean back, so the straps are tight and your body is in one straight line."
       ],
       "cues": [
@@ -3649,7 +3651,7 @@
       "id": "inverted-high-bar",
       "name": "Inverted row, high bar",
       "match": "high bar inverted row",
-      "change": "Hang under a bar at about chest height, body straight and face up, feet on the floor; pull the chest to the hands.",
+      "change": "Hang under a bar at about lower-chest height, body straight and face up, feet on the floor; pull the chest to the hands.",
       "keyframes": [
         {
           "t": 0.0,
@@ -3853,7 +3855,7 @@
         }
       ],
       "setup": [
-        "Set a fixed bar at about chest height; the higher the bar, the easier the row.",
+        "Set a fixed bar at about the height of your lower chest; the higher the bar, the easier the row.",
         "Hold it with straight arms, hands a little wider than the shoulders, so your chest comes up to the bar.",
         "Walk your feet under the bar, soles flat; brace so the body is in one straight line."
       ],
@@ -6331,7 +6333,7 @@
           },
           "note": "Hinged, back flat; arms hang straight under the shoulders, shoulder blades let forward.",
           "refs": [
-            "prehabguys-scapcable"
+            "prehabguys-bentscap"
           ]
         },
         {
@@ -6354,7 +6356,7 @@
           },
           "note": "Shoulder blades squeezed together; elbows still straight, the weights rise only a few centimetres.",
           "refs": [
-            "prehabguys-scapcable",
+            "prehabguys-bentscap",
             "moseley1992"
           ]
         },
@@ -6467,7 +6469,7 @@
             "bad": "> 20"
           },
           "refs": [
-            "prehabguys-scapcable",
+            "prehabguys-bentscap",
             "moseley1992"
           ]
         }
@@ -6491,7 +6493,7 @@
           "cue": "Arms stay straight; only the shoulder blades move.",
           "why": "The aim is shoulder-blade retraction; bending the elbows turns it into a row.",
           "refs": [
-            "prehabguys-scapcable"
+            "prehabguys-bentscap"
           ]
         },
         {
@@ -6863,8 +6865,8 @@
           },
           "note": "Sitting tall, elbows bent at the sides; shoulder blades relaxed forward.",
           "refs": [
-            "ummhealth-scapularpinch",
-            "moseley1992"
+            "hingehealth-scapsqueeze",
+            "ummhealth-scapularpinch"
           ]
         },
         {
@@ -6883,8 +6885,8 @@
           },
           "note": "Shoulder blades pulled back and down toward each other; shoulders stay low, elbows move only a little.",
           "refs": [
-            "ummhealth-scapularpinch",
-            "moseley1992"
+            "hingehealth-scapsqueeze",
+            "ummhealth-scapularpinch"
           ]
         },
         {
@@ -6977,7 +6979,7 @@
           "cue": "Sit tall; do not lean back or push the chest forward.",
           "why": "The trunk staying still keeps the movement in the shoulder blades.",
           "refs": [
-            "ummhealth-scapularpinch"
+            "hingehealth-scapsqueeze"
           ]
         }
       ]
@@ -10888,7 +10890,9 @@
           "note": "Sitting tall on the floor, legs out, knees a little bent, band round the feet; arms long, shoulder blades spread forward.",
           "refs": [
             "ace-seatedrow",
-            "unmc-cablerow"
+            "unmc-cablerow",
+            "fitwill-bandseated",
+            "fitwill-bandseatedwide"
           ]
         },
         {
@@ -10932,7 +10936,9 @@
           "note": "Hands at the belly just above the navel; elbows slightly behind the body, close to the ribs; chest tall, no lean back.",
           "refs": [
             "ace-seatedrow",
-            "unmc-cablerow"
+            "unmc-cablerow",
+            "fitwill-bandseated",
+            "fitwill-bandseatedwide"
           ]
         },
         {
@@ -16482,6 +16488,31 @@
       "key": "fitwill-landminerow",
       "cite": "Fitwill. Landmine one arm bent over row. Accessed 2026-12-22.",
       "url": "https://fitwill.app/exercise/4038/landmine-one-arm-bent-over-row"
+    },
+    {
+      "key": "fitwill-bandseated",
+      "cite": "Fitwill. Band seated row. Accessed 2026-12-22.",
+      "url": "https://fitwill.app/exercise/3896/band-seated-row/"
+    },
+    {
+      "key": "fitwill-bandseatedwide",
+      "cite": "Fitwill. Band seated wide-grip row. Accessed 2026-12-22.",
+      "url": "https://fitwill.app/exercise/4454/band-seated-wide-grip-row/"
+    },
+    {
+      "key": "loadmuscle-standingscapula",
+      "cite": "LoadMuscle. Bodyweight standing scapula row. Accessed 2026-12-22.",
+      "url": "https://loadmuscle.com/exercises/bodyweight-standing-scapula-row"
+    },
+    {
+      "key": "prehabguys-bentscap",
+      "cite": "The Prehab Guys. Bent-over scapular protraction and retraction (arm straight; move the shoulder blade only). Accessed 2026-12-22.",
+      "url": "https://theprehabguys.com/vimeo-video/bent-over-scapular-protraction-and-retraction/"
+    },
+    {
+      "key": "hingehealth-scapsqueeze",
+      "cite": "Hinge Health. Scapular squeezes (elbows bent at 90 degrees at the sides). Accessed 2026-12-22.",
+      "url": "https://www.hingehealth.com/gb/en/resources/articles/scapular-squeezes/"
     }
   ],
   "confidence": "medium"

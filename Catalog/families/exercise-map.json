@@ -22832,7 +22832,7 @@
  "3749": {
   "family": "row",
   "name": "inverted row with bed sheet",
-  "subtype": "inverted-standing"
+  "subtype": "inverted-standing-straps"
  },
  "3750": {
   "family": "mountain-climber",
@@ -33450,7 +33450,7 @@
  "6137": {
   "family": "row",
   "name": "bodyweight standing scapula row",
-  "subtype": "scapular-inverted",
+  "subtype": "scapular-standing",
   "mods": {
    "position": "standing"
   }
