@@ -31,7 +31,7 @@
   ],
   "setup": [
     "Feet about shoulder width, toes turned out a little (about 15-30°).",
-    "Hold the load tight: a bar on your upper back, or a weight at your chest or in your hands; keep it close.",
+    "Hold any load tight and close: a bar on your upper back, or a weight at your chest or in your hands.",
     "Big breath into your belly and brace before each rep."
   ],
   "steps": [
@@ -101,8 +101,7 @@
       "cue": "Pick the width and toe-out that lets you sit deep.",
       "why": "Wider stances and more toe-out shift load toward the hips; both are fine choices.",
       "refs": [
-        "lorenzetti2018",
-        "escamilla2001b"
+        "straub2024"
       ]
     }
   ],
@@ -195,7 +194,7 @@
     }
   ],
   "safety": [
-    "Use safety pins or spotter arms set just below your bottom position with a barbell.",
+    "With a barbell, set spotter arms or safety pins just below the bar's lowest point. Step back out of the rack, and walk forward to put the bar back.",
     "Knee pain: shorten the depth to a box and keep the shins more upright.",
     "Back pain: try a goblet or front squat, which keep the trunk more upright.",
     "High blood pressure: avoid long breath holds; breathe out on each rep."
@@ -203,7 +202,7 @@
   "variants": [
     {
       "when": "front|goblet|zercher|front rack",
-      "change": "Weight in front: trunk more upright (about 20-30° at the bottom), similar muscle work, less compressive load on the knee."
+      "change": "Weight in front: trunk more upright than with a bar on the back, similar muscle work, less compressive load on the knee."
     },
     {
       "when": "low bar",
@@ -215,7 +214,7 @@
     },
     {
       "when": "box|bench|chair|to bench",
-      "change": "Sit to a box or pins: shins more vertical, depth set by the box."
+      "change": "Sit back to a box or bench: shins near upright, depth set by the box."
     },
     {
       "when": "pin|anderson|from blocks",
@@ -276,6 +275,1377 @@
     "jump-squat-tuck"
   ],
   "subtypes": [
+    {
+      "id": "bear-hug",
+      "name": "Bear hug squat",
+      "match": "sandbag squat",
+      "change": "A sandbag hugged upright against the chest: the weight in front keeps the trunk upright, and the arms and upper back work to hold it.",
+      "refs": [
+        "fitnessvolt-bearhug"
+      ],
+      "keyframes": [
+        {
+          "t": 0.0,
+          "phase": "Top",
+          "trunk": 2,
+          "lumbar": 0,
+          "neck": 0,
+          "hipFlex": 3,
+          "hipAbd": 15,
+          "hipRot": 20,
+          "kneeFlex": 3,
+          "ankleDorsi": 2,
+          "shoulderAbd": 25,
+          "elbowFlex": 80,
+          "note": "Stand tall, the bag upright and tight against the chest, both arms wrapped round it, hands linked in front; feet shoulder width.",
+          "refs": [
+            "fitnessvolt-bearhug"
+          ],
+          "shoulderFlex": 45
+        },
+        {
+          "t": 0.33,
+          "phase": "Lower",
+          "trunk": 11,
+          "lumbar": 0,
+          "neck": -6,
+          "hipFlex": 58,
+          "hipAbd": 22,
+          "hipRot": 10,
+          "kneeFlex": 65,
+          "ankleDorsi": 17,
+          "shoulderAbd": 25,
+          "elbowFlex": 80,
+          "note": "Hips and knees bend together; trunk upright, the bag tight to the chest.",
+          "refs": [
+            "fitnessvolt-bearhug"
+          ],
+          "shoulderFlex": 45
+        },
+        {
+          "t": 0.67,
+          "phase": "Bottom",
+          "trunk": 20,
+          "lumbar": 0,
+          "neck": -12,
+          "hipFlex": 133,
+          "hipAbd": 30,
+          "hipRot": 0,
+          "kneeFlex": 128,
+          "ankleDorsi": 34,
+          "shoulderAbd": 25,
+          "elbowFlex": 80,
+          "note": "Thighs level or below, the bag between the knees and still tight to the chest; knees over the toes, whole foot down.",
+          "refs": [
+            "fitnessvolt-bearhug"
+          ],
+          "shoulderFlex": 45
+        },
+        {
+          "t": 0.83,
+          "phase": "Stand",
+          "trunk": 11,
+          "lumbar": 0,
+          "neck": -6,
+          "hipFlex": 61,
+          "hipAbd": 22,
+          "hipRot": 10,
+          "kneeFlex": 65,
+          "ankleDorsi": 17,
+          "shoulderAbd": 25,
+          "elbowFlex": 80,
+          "note": "Push the floor away; keep hugging the bag as the chest and hips rise together.",
+          "refs": [
+            "fitnessvolt-bearhug"
+          ],
+          "shoulderFlex": 45
+        },
+        {
+          "t": 1.0,
+          "trunk": 2,
+          "lumbar": 0,
+          "neck": 0,
+          "hipFlex": 3,
+          "hipAbd": 15,
+          "hipRot": 20,
+          "kneeFlex": 3,
+          "ankleDorsi": 2,
+          "shoulderAbd": 25,
+          "elbowFlex": 80,
+          "shoulderFlex": 45
+        }
+      ],
+      "setup": [
+        "Stand over the bag, feet about shoulder width, toes turned out a little.",
+        "Squat down, slide your hands under the bag, then stand up and pull it tight into your chest; link your hands."
+      ],
+      "steps": [
+        {
+          "phase": "Top",
+          "text": "Stand tall, hugging the bag to your chest."
+        },
+        {
+          "phase": "Lower",
+          "text": "Bend hips and knees together with the trunk upright."
+        },
+        {
+          "phase": "Bottom",
+          "text": "Go to thighs level or below, the bag still tight to the chest."
+        },
+        {
+          "phase": "Stand",
+          "text": "Drive up through the whole foot without letting the bag slip."
+        }
+      ],
+      "cues": [
+        {
+          "joint": "load",
+          "cue": "Hug the bag hard the whole time.",
+          "why": "A bag that slides down or away pulls the trunk forward.",
+          "refs": [
+            "fitnessvolt-bearhug"
+          ]
+        },
+        {
+          "joint": "knees",
+          "cue": "Knees track over your toes, not inward.",
+          "why": "Knees caving in is the most common fault and puts sideways stress on the knee.",
+          "refs": [
+            "myer2014",
+            "schoenfeld2010"
+          ]
+        },
+        {
+          "joint": "feet",
+          "cue": "Whole foot down: heel, big toe, little toe.",
+          "why": "Stiff ankles make the heels rise and the knees cave; raise your heels on plates if needed.",
+          "refs": [
+            "macrum2012"
+          ]
+        },
+        {
+          "joint": "spine",
+          "cue": "Brace and keep your back flat to the bottom.",
+          "why": "A braced, neutral spine handles the load; rounding at the bottom raises stress on the lower back.",
+          "refs": [
+            "hartmann2013",
+            "hackett2013"
+          ]
+        },
+        {
+          "joint": "depth",
+          "cue": "Thighs to parallel or below, if your back stays flat.",
+          "why": "Full squats grew the glutes and adductors more than half squats, and do not raise knee risk with good form.",
+          "refs": [
+            "kubo2019",
+            "hartmann2013"
+          ]
+        }
+      ],
+      "mistakes": [
+        {
+          "id": "valgus",
+          "name": "Knees cave in",
+          "looks": "The knees move inside the line of the feet, often on the way up.",
+          "fix": "Push your knees out over your little toes; lighten the load.",
+          "why": "Weak or late hip abductors let the thigh roll in, which stresses the knee.",
+          "pose": {
+            "hipAbd": -15,
+            "hipRot": -22
+          },
+          "detect": {
+            "metric": "kneeValgus",
+            "bad": "> 10"
+          },
+          "refs": [
+            "myer2014"
+          ],
+          "phase": "Stand"
+        },
+        {
+          "id": "heels",
+          "name": "Heels lift",
+          "looks": "The heels come off the floor and weight shifts to the toes.",
+          "fix": "Sit back a little more, or squat with your heels on small plates.",
+          "why": "Limited ankle bend; it tips you and any weight forward and lets the knees cave in.",
+          "pose": {
+            "ankleDorsi": -12,
+            "kneeFlex": 5
+          },
+          "detect": {
+            "metric": "heelLift",
+            "bad": "> 1"
+          },
+          "refs": [
+            "macrum2012"
+          ],
+          "phase": "Bottom"
+        },
+        {
+          "id": "round",
+          "name": "Lower back rounds at the bottom",
+          "looks": "The pelvis tucks under and the lower back curls at the deepest point.",
+          "fix": "Stop just above the depth where your back starts to round, and brace harder.",
+          "why": "Rounding at the bottom moves stress from the muscles to the discs and ligaments, more so with a weight.",
+          "pose": {
+            "lumbar": 50,
+            "trunk": -8,
+            "neck": -10
+          },
+          "detect": {
+            "metric": "lumbar",
+            "bad": "> 15"
+          },
+          "refs": [
+            "hartmann2013",
+            "myer2014"
+          ],
+          "phase": "Bottom"
+        },
+        {
+          "id": "goodmorning",
+          "name": "Hips shoot up first",
+          "looks": "On the way up the hips rise but the chest stays down, turning the squat into a bend-over.",
+          "fix": "Lead with your chest; hips and shoulders rise together.",
+          "why": "It moves the work off the quads onto the lower back.",
+          "pose": {
+            "trunk": 25,
+            "kneeFlex": -20
+          },
+          "detect": {
+            "metric": "trunkShin",
+            "bad": "> 15"
+          },
+          "refs": [
+            "myer2014",
+            "schoenfeld2010"
+          ],
+          "phase": "Stand"
+        }
+      ]
+    },
+    {
+      "id": "front-box",
+      "name": "Front squat to a bench",
+      "match": "bench front squat|front bench squat",
+      "change": "A front squat down to a bench: the bench sets the depth, and you touch it lightly without sitting down on it.",
+      "refs": [
+        "diggin2011",
+        "gullett2009"
+      ],
+      "keyframes": [
+        {
+          "t": 0.0,
+          "phase": "Top",
+          "trunk": 2,
+          "lumbar": 0,
+          "neck": 0,
+          "hipFlex": 3,
+          "hipAbd": 15,
+          "hipRot": 20,
+          "kneeFlex": 3,
+          "ankleDorsi": 2,
+          "shoulderFlex": 35,
+          "shoulderAbd": 20,
+          "elbowFlex": 135,
+          "note": "Stand tall, the bar on the front of the shoulders, elbows high, a bench close behind the heels.",
+          "refs": [
+            "hk-squat",
+            "gullett2009"
+          ]
+        },
+        {
+          "t": 0.33,
+          "phase": "Lower",
+          "trunk": 11,
+          "lumbar": 0,
+          "neck": -4,
+          "hipFlex": 55,
+          "hipAbd": 22,
+          "hipRot": 10,
+          "kneeFlex": 66,
+          "ankleDorsi": 18,
+          "shoulderFlex": 35,
+          "shoulderAbd": 20,
+          "elbowFlex": 135,
+          "note": "Hips and knees bend together; elbows up, chest tall, knees out over the toes.",
+          "refs": [
+            "myer2014"
+          ]
+        },
+        {
+          "t": 0.67,
+          "phase": "Bottom",
+          "trunk": 20,
+          "lumbar": 0,
+          "neck": -8,
+          "hipFlex": 106,
+          "hipAbd": 30,
+          "hipRot": 0,
+          "kneeFlex": 108,
+          "ankleDorsi": 35,
+          "shoulderFlex": 35,
+          "shoulderAbd": 20,
+          "elbowFlex": 135,
+          "note": "Touch the bench lightly with the hips; the bench sets the depth. Elbows high, trunk upright, whole foot down.",
+          "refs": [
+            "diggin2011",
+            "myer2014",
+            "straub2024"
+          ]
+        },
+        {
+          "t": 0.83,
+          "phase": "Stand",
+          "trunk": 11,
+          "lumbar": 0,
+          "neck": -4,
+          "hipFlex": 57,
+          "hipAbd": 22,
+          "hipRot": 10,
+          "kneeFlex": 66,
+          "ankleDorsi": 18,
+          "shoulderFlex": 35,
+          "shoulderAbd": 20,
+          "elbowFlex": 135,
+          "note": "Drive up off the bench with the elbows high; knees stay out over the toes.",
+          "refs": [
+            "myer2014"
+          ]
+        },
+        {
+          "t": 1.0,
+          "trunk": 2,
+          "lumbar": 0,
+          "neck": 0,
+          "hipFlex": 3,
+          "hipAbd": 15,
+          "hipRot": 20,
+          "kneeFlex": 3,
+          "ankleDorsi": 2,
+          "shoulderFlex": 35,
+          "shoulderAbd": 20,
+          "elbowFlex": 135
+        }
+      ],
+      "setup": [
+        "Set a bench behind you, its edge just behind your heels.",
+        "Bar across the front of the shoulders, elbows high; feet about shoulder width, toes turned out a little."
+      ],
+      "steps": [
+        {
+          "phase": "Top",
+          "text": "Stand tall with the bar on the front of your shoulders."
+        },
+        {
+          "phase": "Lower",
+          "text": "Bend hips and knees together, chest up."
+        },
+        {
+          "phase": "Bottom",
+          "text": "Touch the bench lightly; stay braced."
+        },
+        {
+          "phase": "Stand",
+          "text": "Drive up with the elbows high."
+        }
+      ],
+      "cues": [
+        {
+          "joint": "elbows",
+          "cue": "Keep the elbows up and the chest tall.",
+          "why": "Dropped elbows let the bar roll forward and pull the trunk down.",
+          "refs": [
+            "crossfit-thruster"
+          ]
+        },
+        {
+          "joint": "knees",
+          "cue": "Knees track over your toes, not inward.",
+          "why": "Knees caving in is the most common fault and puts sideways stress on the knee.",
+          "refs": [
+            "myer2014",
+            "schoenfeld2010"
+          ]
+        },
+        {
+          "joint": "feet",
+          "cue": "Whole foot down: heel, big toe, little toe.",
+          "why": "Stiff ankles make the heels rise and the knees cave; raise your heels on plates if needed.",
+          "refs": [
+            "macrum2012"
+          ]
+        },
+        {
+          "joint": "spine",
+          "cue": "Brace and keep your back flat to the bottom.",
+          "why": "A braced, neutral spine handles the load; rounding at the bottom raises stress on the lower back.",
+          "refs": [
+            "hartmann2013",
+            "hackett2013"
+          ]
+        }
+      ],
+      "mistakes": [
+        {
+          "id": "valgus",
+          "name": "Knees cave in",
+          "looks": "The knees move inside the line of the feet, often on the way up.",
+          "fix": "Push your knees out over your little toes; lighten the load.",
+          "why": "Weak or late hip abductors let the thigh roll in, which stresses the knee.",
+          "pose": {
+            "hipAbd": -15,
+            "hipRot": -22
+          },
+          "detect": {
+            "metric": "kneeValgus",
+            "bad": "> 10"
+          },
+          "refs": [
+            "myer2014"
+          ],
+          "phase": "Stand"
+        },
+        {
+          "id": "heels",
+          "name": "Heels lift",
+          "looks": "The heels come off the floor and weight shifts to the toes.",
+          "fix": "Sit back a little more, or squat with your heels on small plates.",
+          "why": "Limited ankle bend; it tips you and any weight forward and lets the knees cave in.",
+          "pose": {
+            "ankleDorsi": -12,
+            "kneeFlex": 5
+          },
+          "detect": {
+            "metric": "heelLift",
+            "bad": "> 1"
+          },
+          "refs": [
+            "macrum2012"
+          ],
+          "phase": "Bottom"
+        },
+        {
+          "id": "round",
+          "name": "Lower back rounds at the bottom",
+          "looks": "The pelvis tucks under and the lower back curls at the deepest point.",
+          "fix": "Stop just above the depth where your back starts to round, and brace harder.",
+          "why": "Rounding at the bottom moves stress from the muscles to the discs and ligaments, more so with a weight.",
+          "pose": {
+            "lumbar": 50,
+            "trunk": -8,
+            "neck": -10
+          },
+          "detect": {
+            "metric": "lumbar",
+            "bad": "> 15"
+          },
+          "refs": [
+            "hartmann2013",
+            "myer2014"
+          ],
+          "phase": "Bottom"
+        },
+        {
+          "id": "goodmorning",
+          "name": "Hips shoot up first",
+          "looks": "On the way up the hips rise but the chest stays down, turning the squat into a bend-over.",
+          "fix": "Lead with your chest; hips and shoulders rise together.",
+          "why": "It moves the work off the quads onto the lower back.",
+          "pose": {
+            "trunk": 25,
+            "kneeFlex": -20
+          },
+          "detect": {
+            "metric": "trunkShin",
+            "bad": "> 15"
+          },
+          "refs": [
+            "myer2014",
+            "schoenfeld2010"
+          ],
+          "phase": "Stand"
+        }
+      ]
+    },
+    {
+      "id": "zercher-hold",
+      "name": "Zercher squat hold",
+      "match": "zercher squat hold",
+      "change": "A zercher squat held still at the bottom: the bar lies in the crooks of the elbows and the trunk stays upright.",
+      "refs": [
+        "puregym-zercher"
+      ],
+      "keyframes": [
+        {
+          "t": 0.0,
+          "phase": "Hold",
+          "trunk": 20,
+          "lumbar": 0,
+          "neck": -8,
+          "hipFlex": 125,
+          "hipAbd": 30,
+          "hipRot": 0,
+          "kneeFlex": 130,
+          "ankleDorsi": 35,
+          "shoulderFlex": 35,
+          "shoulderAbd": 20,
+          "elbowFlex": 135,
+          "note": "Hold the bottom still: bar in the crooks of the elbows, close to the body; thighs level or just below, chest up, whole foot down.",
+          "refs": [
+            "puregym-zercher"
+          ]
+        }
+      ],
+      "setup": [
+        "Set the bar in the rack just below chest height and the spotter arms just below your bottom position.",
+        "Take the bar in the crooks of your elbows, close to the body, and step back out of the rack."
+      ],
+      "steps": [
+        {
+          "phase": "Hold",
+          "text": "Squat down until the thighs are level or just below and hold still: chest up, bar close, steady breaths. Stand up to finish."
+        }
+      ],
+      "cues": [
+        {
+          "joint": "load",
+          "cue": "Pull the bar in close and keep the chest up.",
+          "why": "A bar that drifts forward pulls the trunk down.",
+          "refs": [
+            "puregym-zercher"
+          ]
+        },
+        {
+          "joint": "knees",
+          "cue": "Knees track over your toes, not inward.",
+          "why": "Knees caving in is the most common fault and puts sideways stress on the knee.",
+          "refs": [
+            "myer2014",
+            "schoenfeld2010"
+          ]
+        },
+        {
+          "joint": "feet",
+          "cue": "Whole foot down: heel, big toe, little toe.",
+          "why": "Stiff ankles make the heels rise and the knees cave; raise your heels on plates if needed.",
+          "refs": [
+            "macrum2012"
+          ]
+        },
+        {
+          "joint": "spine",
+          "cue": "Brace and keep your back flat to the bottom.",
+          "why": "A braced, neutral spine handles the load; rounding at the bottom raises stress on the lower back.",
+          "refs": [
+            "hartmann2013",
+            "hackett2013"
+          ]
+        }
+      ],
+      "mistakes": [
+        {
+          "id": "valgus",
+          "name": "Knees cave in",
+          "looks": "The knees move inside the line of the feet, often on the way up.",
+          "fix": "Push your knees out over your little toes; lighten the load.",
+          "why": "Weak or late hip abductors let the thigh roll in, which stresses the knee.",
+          "pose": {
+            "hipAbd": -15,
+            "hipRot": -22
+          },
+          "detect": {
+            "metric": "kneeValgus",
+            "bad": "> 10"
+          },
+          "refs": [
+            "myer2014"
+          ],
+          "phase": "Hold"
+        },
+        {
+          "id": "heels",
+          "name": "Heels lift",
+          "looks": "The heels come off the floor and weight shifts to the toes.",
+          "fix": "Sit back a little more, or squat with your heels on small plates.",
+          "why": "Limited ankle bend; it tips you and any weight forward and lets the knees cave in.",
+          "pose": {
+            "ankleDorsi": -12,
+            "kneeFlex": 5
+          },
+          "detect": {
+            "metric": "heelLift",
+            "bad": "> 1"
+          },
+          "refs": [
+            "macrum2012"
+          ],
+          "phase": "Hold"
+        },
+        {
+          "id": "round",
+          "name": "Lower back rounds at the bottom",
+          "looks": "The pelvis tucks under and the lower back curls at the deepest point.",
+          "fix": "Stop just above the depth where your back starts to round, and brace harder.",
+          "why": "Rounding at the bottom moves stress from the muscles to the discs and ligaments, more so with a weight.",
+          "pose": {
+            "lumbar": 50,
+            "trunk": -8,
+            "neck": -10
+          },
+          "detect": {
+            "metric": "lumbar",
+            "bad": "> 15"
+          },
+          "refs": [
+            "hartmann2013",
+            "myer2014"
+          ],
+          "phase": "Hold"
+        }
+      ]
+    },
+    {
+      "id": "pin-front",
+      "name": "Pin front squat",
+      "match": "pin front squat|front squat .from blocks.",
+      "change": "A front squat where each rep starts and ends with the bar at rest on pins or blocks at the bottom: brace, drive up from the dead stop, lower and let the bar settle.",
+      "refs": [
+        "catalyst-pinsquat",
+        "plt-anderson"
+      ],
+      "keyframes": [
+        {
+          "t": 0.0,
+          "phase": "On the pins",
+          "trunk": 20,
+          "lumbar": 0,
+          "neck": -8,
+          "hipFlex": 125,
+          "hipAbd": 30,
+          "hipRot": 0,
+          "kneeFlex": 130,
+          "ankleDorsi": 35,
+          "shoulderFlex": 35,
+          "shoulderAbd": 20,
+          "elbowFlex": 135,
+          "note": "Start with the bar at rest on the pins: hip crease about level with the knees, whole foot down; brace hard before you push.",
+          "refs": [
+            "catalyst-pinsquat",
+            "plt-anderson"
+          ]
+        },
+        {
+          "t": 0.3,
+          "phase": "Stand",
+          "trunk": 11,
+          "lumbar": 0,
+          "neck": -4,
+          "hipFlex": 57,
+          "hipAbd": 22,
+          "hipRot": 10,
+          "kneeFlex": 66,
+          "ankleDorsi": 18,
+          "shoulderFlex": 35,
+          "shoulderAbd": 20,
+          "elbowFlex": 135,
+          "note": "Drive up from the dead stop; chest and hips rise together, knees out over the toes.",
+          "refs": [
+            "catalyst-pinsquat",
+            "plt-anderson"
+          ]
+        },
+        {
+          "t": 0.5,
+          "phase": "Top",
+          "trunk": 2,
+          "lumbar": 0,
+          "neck": 0,
+          "hipFlex": 3,
+          "hipAbd": 15,
+          "hipRot": 20,
+          "kneeFlex": 3,
+          "ankleDorsi": 2,
+          "shoulderFlex": 35,
+          "shoulderAbd": 20,
+          "elbowFlex": 135,
+          "note": "Stand tall with the bar over the middle of the feet, hips and knees straight.",
+          "refs": [
+            "catalyst-pinsquat",
+            "plt-anderson"
+          ]
+        },
+        {
+          "t": 0.75,
+          "phase": "Lower",
+          "trunk": 11,
+          "lumbar": 0,
+          "neck": -4,
+          "hipFlex": 55,
+          "hipAbd": 22,
+          "hipRot": 10,
+          "kneeFlex": 66,
+          "ankleDorsi": 18,
+          "shoulderFlex": 35,
+          "shoulderAbd": 20,
+          "elbowFlex": 135,
+          "note": "Lower the bar under control toward the pins; hips and knees bend together.",
+          "refs": [
+            "catalyst-pinsquat",
+            "plt-anderson"
+          ]
+        },
+        {
+          "t": 1.0,
+          "trunk": 20,
+          "lumbar": 0,
+          "neck": -8,
+          "hipFlex": 125,
+          "hipAbd": 30,
+          "hipRot": 0,
+          "kneeFlex": 130,
+          "ankleDorsi": 35,
+          "shoulderFlex": 35,
+          "shoulderAbd": 20,
+          "elbowFlex": 135
+        }
+      ],
+      "setup": [
+        "Set the pins in the rack so the bar rests at your bottom position.",
+        "Get under the bar and take it on the front of your shoulders, elbows up.",
+        "Feet about shoulder width under the bar, toes turned out a little."
+      ],
+      "steps": [
+        {
+          "phase": "On the pins",
+          "text": "With the bar at rest on the pins, set your feet, brace and pull tight against the bar."
+        },
+        {
+          "phase": "Stand",
+          "text": "Drive up from the dead stop."
+        },
+        {
+          "phase": "Top",
+          "text": "Stand tall."
+        },
+        {
+          "phase": "Lower",
+          "text": "Lower under control until the bar rests completely on the pins, then brace again."
+        }
+      ],
+      "cues": [
+        {
+          "joint": "start",
+          "cue": "Let the bar rest completely on the pins before each rep.",
+          "why": "Every rep then starts from a dead stop, with no help from a bounce.",
+          "refs": [
+            "catalyst-pinsquat"
+          ]
+        },
+        {
+          "joint": "knees",
+          "cue": "Knees track over your toes, not inward.",
+          "why": "Knees caving in is the most common fault and puts sideways stress on the knee.",
+          "refs": [
+            "myer2014",
+            "schoenfeld2010"
+          ]
+        },
+        {
+          "joint": "feet",
+          "cue": "Whole foot down: heel, big toe, little toe.",
+          "why": "Stiff ankles make the heels rise and the knees cave; raise your heels on plates if needed.",
+          "refs": [
+            "macrum2012"
+          ]
+        },
+        {
+          "joint": "spine",
+          "cue": "Brace and keep your back flat to the bottom.",
+          "why": "A braced, neutral spine handles the load; rounding at the bottom raises stress on the lower back.",
+          "refs": [
+            "hartmann2013",
+            "hackett2013"
+          ]
+        }
+      ],
+      "mistakes": [
+        {
+          "id": "valgus",
+          "name": "Knees cave in",
+          "looks": "The knees move inside the line of the feet, often on the way up.",
+          "fix": "Push your knees out over your little toes; lighten the load.",
+          "why": "Weak or late hip abductors let the thigh roll in, which stresses the knee.",
+          "pose": {
+            "hipAbd": -15,
+            "hipRot": -22
+          },
+          "detect": {
+            "metric": "kneeValgus",
+            "bad": "> 10"
+          },
+          "refs": [
+            "myer2014"
+          ],
+          "phase": "Stand"
+        },
+        {
+          "id": "round",
+          "name": "Lower back rounds at the bottom",
+          "looks": "The pelvis tucks under and the lower back curls at the deepest point.",
+          "fix": "Stop just above the depth where your back starts to round, and brace harder.",
+          "why": "Rounding at the bottom moves stress from the muscles to the discs and ligaments, more so with a weight.",
+          "pose": {
+            "lumbar": 50,
+            "trunk": -8,
+            "neck": -10
+          },
+          "detect": {
+            "metric": "lumbar",
+            "bad": "> 15"
+          },
+          "refs": [
+            "hartmann2013",
+            "myer2014"
+          ],
+          "phase": "On the pins"
+        },
+        {
+          "id": "goodmorning",
+          "name": "Hips shoot up first",
+          "looks": "On the way up the hips rise but the chest stays down, turning the squat into a bend-over.",
+          "fix": "Lead with your chest; hips and shoulders rise together.",
+          "why": "It moves the work off the quads onto the lower back.",
+          "pose": {
+            "trunk": 25,
+            "kneeFlex": -20
+          },
+          "detect": {
+            "metric": "trunkShin",
+            "bad": "> 15"
+          },
+          "refs": [
+            "myer2014",
+            "schoenfeld2010"
+          ],
+          "phase": "Stand"
+        },
+        {
+          "id": "bounce",
+          "name": "Bouncing off the pins",
+          "looks": "The bar drops onto the pins and rebounds straight into the next rep.",
+          "fix": "Set the bar down softly, let it come to rest, then drive up.",
+          "why": "The dead stop is the point of the lift; a bounce takes the work off the legs.",
+          "refs": [
+            "catalyst-pinsquat"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pin",
+      "name": "Pin squat",
+      "match": "^barbell (anderson|pin) squat",
+      "change": "Each rep starts and ends with the bar at rest on the rack pins at the bottom: brace, drive up from the dead stop, lower the bar and let it settle on the pins.",
+      "refs": [
+        "catalyst-pinsquat",
+        "plt-anderson"
+      ],
+      "keyframes": [
+        {
+          "t": 0.0,
+          "phase": "On the pins",
+          "trunk": 33,
+          "lumbar": 0,
+          "neck": -12,
+          "hipFlex": 133,
+          "hipAbd": 30,
+          "hipRot": 0,
+          "kneeFlex": 128,
+          "ankleDorsi": 34,
+          "shoulderAbd": 70,
+          "shoulderRot": 60,
+          "elbowFlex": 110,
+          "scapula": {
+            "protraction": -0.6,
+            "elevation": -0.2
+          },
+          "note": "Start with the bar at rest on the pins: hip crease about level with the knees, whole foot down; brace hard before you push.",
+          "refs": [
+            "catalyst-pinsquat",
+            "plt-anderson"
+          ]
+        },
+        {
+          "t": 0.3,
+          "phase": "Stand",
+          "trunk": 21,
+          "lumbar": 0,
+          "neck": -6,
+          "hipFlex": 61,
+          "hipAbd": 22,
+          "hipRot": 10,
+          "kneeFlex": 65,
+          "ankleDorsi": 17,
+          "shoulderAbd": 70,
+          "shoulderRot": 60,
+          "elbowFlex": 110,
+          "scapula": {
+            "protraction": -0.6,
+            "elevation": -0.2
+          },
+          "note": "Drive up from the dead stop; chest and hips rise together, knees out over the toes.",
+          "refs": [
+            "catalyst-pinsquat",
+            "plt-anderson"
+          ]
+        },
+        {
+          "t": 0.5,
+          "phase": "Top",
+          "trunk": 2,
+          "lumbar": 0,
+          "neck": 0,
+          "hipFlex": 3,
+          "hipAbd": 15,
+          "hipRot": 20,
+          "kneeFlex": 3,
+          "ankleDorsi": 2,
+          "shoulderAbd": 70,
+          "shoulderRot": 60,
+          "elbowFlex": 110,
+          "scapula": {
+            "protraction": -0.6,
+            "elevation": -0.2
+          },
+          "note": "Stand tall with the bar over the middle of the feet, hips and knees straight.",
+          "refs": [
+            "catalyst-pinsquat",
+            "plt-anderson"
+          ]
+        },
+        {
+          "t": 0.75,
+          "phase": "Lower",
+          "trunk": 19,
+          "lumbar": 0,
+          "neck": -6,
+          "hipFlex": 58,
+          "hipAbd": 22,
+          "hipRot": 10,
+          "kneeFlex": 65,
+          "ankleDorsi": 17,
+          "shoulderAbd": 70,
+          "shoulderRot": 60,
+          "elbowFlex": 110,
+          "scapula": {
+            "protraction": -0.6,
+            "elevation": -0.2
+          },
+          "note": "Lower the bar under control toward the pins; hips and knees bend together.",
+          "refs": [
+            "catalyst-pinsquat",
+            "plt-anderson"
+          ]
+        },
+        {
+          "t": 1.0,
+          "trunk": 33,
+          "lumbar": 0,
+          "neck": -12,
+          "hipFlex": 133,
+          "hipAbd": 30,
+          "hipRot": 0,
+          "kneeFlex": 128,
+          "ankleDorsi": 34,
+          "shoulderAbd": 70,
+          "shoulderRot": 60,
+          "elbowFlex": 110,
+          "scapula": {
+            "protraction": -0.6,
+            "elevation": -0.2
+          }
+        }
+      ],
+      "setup": [
+        "Set the pins in the rack so the bar rests at your bottom position.",
+        "Get under the bar and set it on your upper back.",
+        "Feet about shoulder width under the bar, toes turned out a little."
+      ],
+      "steps": [
+        {
+          "phase": "On the pins",
+          "text": "With the bar at rest on the pins, set your feet, brace and pull tight against the bar."
+        },
+        {
+          "phase": "Stand",
+          "text": "Drive up from the dead stop."
+        },
+        {
+          "phase": "Top",
+          "text": "Stand tall."
+        },
+        {
+          "phase": "Lower",
+          "text": "Lower under control until the bar rests completely on the pins, then brace again."
+        }
+      ],
+      "cues": [
+        {
+          "joint": "start",
+          "cue": "Let the bar rest completely on the pins before each rep.",
+          "why": "Every rep then starts from a dead stop, with no help from a bounce.",
+          "refs": [
+            "catalyst-pinsquat"
+          ]
+        },
+        {
+          "joint": "knees",
+          "cue": "Knees track over your toes, not inward.",
+          "why": "Knees caving in is the most common fault and puts sideways stress on the knee.",
+          "refs": [
+            "myer2014",
+            "schoenfeld2010"
+          ]
+        },
+        {
+          "joint": "feet",
+          "cue": "Whole foot down: heel, big toe, little toe.",
+          "why": "Stiff ankles make the heels rise and the knees cave; raise your heels on plates if needed.",
+          "refs": [
+            "macrum2012"
+          ]
+        },
+        {
+          "joint": "spine",
+          "cue": "Brace and keep your back flat to the bottom.",
+          "why": "A braced, neutral spine handles the load; rounding at the bottom raises stress on the lower back.",
+          "refs": [
+            "hartmann2013",
+            "hackett2013"
+          ]
+        }
+      ],
+      "mistakes": [
+        {
+          "id": "valgus",
+          "name": "Knees cave in",
+          "looks": "The knees move inside the line of the feet, often on the way up.",
+          "fix": "Push your knees out over your little toes; lighten the load.",
+          "why": "Weak or late hip abductors let the thigh roll in, which stresses the knee.",
+          "pose": {
+            "hipAbd": -15,
+            "hipRot": -22
+          },
+          "detect": {
+            "metric": "kneeValgus",
+            "bad": "> 10"
+          },
+          "refs": [
+            "myer2014"
+          ],
+          "phase": "Stand"
+        },
+        {
+          "id": "round",
+          "name": "Lower back rounds at the bottom",
+          "looks": "The pelvis tucks under and the lower back curls at the deepest point.",
+          "fix": "Stop just above the depth where your back starts to round, and brace harder.",
+          "why": "Rounding at the bottom moves stress from the muscles to the discs and ligaments, more so with a weight.",
+          "pose": {
+            "lumbar": 50,
+            "trunk": -8,
+            "neck": -10
+          },
+          "detect": {
+            "metric": "lumbar",
+            "bad": "> 15"
+          },
+          "refs": [
+            "hartmann2013",
+            "myer2014"
+          ],
+          "phase": "On the pins"
+        },
+        {
+          "id": "goodmorning",
+          "name": "Hips shoot up first",
+          "looks": "On the way up the hips rise but the chest stays down, turning the squat into a bend-over.",
+          "fix": "Lead with your chest; hips and shoulders rise together.",
+          "why": "It moves the work off the quads onto the lower back.",
+          "pose": {
+            "trunk": 25,
+            "kneeFlex": -20
+          },
+          "detect": {
+            "metric": "trunkShin",
+            "bad": "> 15"
+          },
+          "refs": [
+            "myer2014",
+            "schoenfeld2010"
+          ],
+          "phase": "Stand"
+        },
+        {
+          "id": "bounce",
+          "name": "Bouncing off the pins",
+          "looks": "The bar drops onto the pins and rebounds straight into the next rep.",
+          "fix": "Set the bar down softly, let it come to rest, then drive up.",
+          "why": "The dead stop is the point of the lift; a bounce takes the work off the legs.",
+          "refs": [
+            "catalyst-pinsquat"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hack",
+      "name": "Free-weight hack squat",
+      "match": "^(barbell|dumbbell) hack squat",
+      "change": "The weight hangs on straight arms behind the legs, close to the calves at the bottom and behind the thighs at the top.",
+      "refs": [
+        "mns-hacksquat",
+        "barbend-hacksquat"
+      ],
+      "keyframes": [
+        {
+          "t": 0.0,
+          "phase": "Top",
+          "trunk": 2,
+          "lumbar": 0,
+          "neck": 0,
+          "hipFlex": 3,
+          "hipAbd": 15,
+          "hipRot": 20,
+          "kneeFlex": 3,
+          "ankleDorsi": 2,
+          "shoulderAbd": 10,
+          "elbowFlex": 3,
+          "note": "Stand tall, the weight on straight arms behind the legs, palms back; feet about shoulder width.",
+          "refs": [
+            "mns-hacksquat",
+            "barbend-hacksquat"
+          ],
+          "shoulderFlex": -8
+        },
+        {
+          "t": 0.33,
+          "phase": "Lower",
+          "trunk": 19,
+          "lumbar": 0,
+          "neck": -6,
+          "hipFlex": 58,
+          "hipAbd": 22,
+          "hipRot": 10,
+          "kneeFlex": 65,
+          "ankleDorsi": 17,
+          "shoulderAbd": 10,
+          "elbowFlex": 3,
+          "note": "Bend hips and knees together; the weight slides down close behind the thighs on straight arms.",
+          "refs": [
+            "mns-hacksquat",
+            "barbend-hacksquat"
+          ],
+          "shoulderFlex": 5
+        },
+        {
+          "t": 0.67,
+          "phase": "Bottom",
+          "trunk": 38,
+          "lumbar": 0,
+          "neck": -12,
+          "hipFlex": 118,
+          "hipAbd": 30,
+          "hipRot": 0,
+          "kneeFlex": 112,
+          "ankleDorsi": 34,
+          "shoulderAbd": 10,
+          "elbowFlex": 3,
+          "note": "Thighs about level, the weight just behind the calves on straight arms; back flat, chest up, whole foot down.",
+          "refs": [
+            "mns-hacksquat",
+            "barbend-hacksquat"
+          ],
+          "shoulderFlex": 5
+        },
+        {
+          "t": 0.83,
+          "phase": "Stand",
+          "trunk": 21,
+          "lumbar": 0,
+          "neck": -6,
+          "hipFlex": 61,
+          "hipAbd": 22,
+          "hipRot": 10,
+          "kneeFlex": 65,
+          "ankleDorsi": 17,
+          "shoulderAbd": 10,
+          "elbowFlex": 3,
+          "note": "Push the floor away; the weight stays close behind the legs, chest and hips rise together.",
+          "refs": [
+            "mns-hacksquat",
+            "barbend-hacksquat"
+          ],
+          "shoulderFlex": 5
+        },
+        {
+          "t": 1.0,
+          "trunk": 2,
+          "lumbar": 0,
+          "neck": 0,
+          "hipFlex": 3,
+          "hipAbd": 15,
+          "hipRot": 20,
+          "kneeFlex": 3,
+          "ankleDorsi": 2,
+          "shoulderAbd": 10,
+          "elbowFlex": 3,
+          "shoulderFlex": -8
+        }
+      ],
+      "setup": [
+        "Stand just in front of the bar (or dumbbells), the weight close behind your calves, feet about shoulder width.",
+        "Squat down and grip the weight behind you, hands just outside the legs, palms back.",
+        "If your heels lift, stand with them on small plates."
+      ],
+      "steps": [
+        {
+          "phase": "Top",
+          "text": "Stand tall with the weight on straight arms behind your thighs."
+        },
+        {
+          "phase": "Lower",
+          "text": "Bend hips and knees together and let the weight slide down close behind the legs."
+        },
+        {
+          "phase": "Bottom",
+          "text": "Go until the thighs are about level, or until the plates are just off the floor; back flat."
+        },
+        {
+          "phase": "Stand",
+          "text": "Push the floor away and stand up, the weight close to the legs."
+        }
+      ],
+      "cues": [
+        {
+          "joint": "load",
+          "cue": "Keep the weight close to the back of your legs.",
+          "why": "A weight that swings away behind you pulls you off balance.",
+          "refs": [
+            "mns-hacksquat",
+            "barbend-hacksquat"
+          ]
+        },
+        {
+          "joint": "knees",
+          "cue": "Knees track over your toes, not inward.",
+          "why": "Knees caving in is the most common fault and puts sideways stress on the knee.",
+          "refs": [
+            "myer2014",
+            "schoenfeld2010"
+          ]
+        },
+        {
+          "joint": "feet",
+          "cue": "Whole foot down: heel, big toe, little toe.",
+          "why": "Stiff ankles make the heels rise and the knees cave; raise your heels on plates if needed.",
+          "refs": [
+            "macrum2012"
+          ]
+        },
+        {
+          "joint": "spine",
+          "cue": "Brace and keep your back flat to the bottom.",
+          "why": "A braced, neutral spine handles the load; rounding at the bottom raises stress on the lower back.",
+          "refs": [
+            "hartmann2013",
+            "hackett2013"
+          ]
+        }
+      ],
+      "mistakes": [
+        {
+          "id": "valgus",
+          "name": "Knees cave in",
+          "looks": "The knees move inside the line of the feet, often on the way up.",
+          "fix": "Push your knees out over your little toes; lighten the load.",
+          "why": "Weak or late hip abductors let the thigh roll in, which stresses the knee.",
+          "pose": {
+            "hipAbd": -15,
+            "hipRot": -22
+          },
+          "detect": {
+            "metric": "kneeValgus",
+            "bad": "> 10"
+          },
+          "refs": [
+            "myer2014"
+          ],
+          "phase": "Stand"
+        },
+        {
+          "id": "heels",
+          "name": "Heels lift",
+          "looks": "The heels come off the floor and weight shifts to the toes.",
+          "fix": "Sit back a little more, or squat with your heels on small plates.",
+          "why": "Limited ankle bend; it tips you and any weight forward and lets the knees cave in.",
+          "pose": {
+            "ankleDorsi": -12,
+            "kneeFlex": 5
+          },
+          "detect": {
+            "metric": "heelLift",
+            "bad": "> 1"
+          },
+          "refs": [
+            "macrum2012"
+          ],
+          "phase": "Bottom"
+        },
+        {
+          "id": "round",
+          "name": "Lower back rounds at the bottom",
+          "looks": "The pelvis tucks under and the lower back curls at the deepest point.",
+          "fix": "Stop just above the depth where your back starts to round, and brace harder.",
+          "why": "Rounding at the bottom moves stress from the muscles to the discs and ligaments, more so with a weight.",
+          "pose": {
+            "lumbar": 50,
+            "trunk": -8,
+            "neck": -10
+          },
+          "detect": {
+            "metric": "lumbar",
+            "bad": "> 15"
+          },
+          "refs": [
+            "hartmann2013",
+            "myer2014"
+          ],
+          "phase": "Bottom"
+        },
+        {
+          "id": "goodmorning",
+          "name": "Hips shoot up first",
+          "looks": "On the way up the hips rise but the chest stays down, turning the squat into a bend-over.",
+          "fix": "Lead with your chest; hips and shoulders rise together.",
+          "why": "It moves the work off the quads onto the lower back.",
+          "pose": {
+            "trunk": 25,
+            "kneeFlex": -20
+          },
+          "detect": {
+            "metric": "trunkShin",
+            "bad": "> 15"
+          },
+          "refs": [
+            "myer2014",
+            "schoenfeld2010"
+          ],
+          "phase": "Stand"
+        }
+      ]
+    },
     {
       "id": "lever-seated",
       "name": "Seated squat machine",
@@ -589,7 +1959,8 @@
           "cue": "Knees over the ankles, bent about 90 degrees.",
           "why": "Knees in front of the toes load the front of the knee more.",
           "refs": [
-            "wiles2017"
+            "ace-ballwall",
+            "hinge-wallsquat"
           ]
         }
       ],
@@ -644,8 +2015,7 @@
       "match": "wall slide|slide wall",
       "change": "The back flat on the wall and the feet a step in front: slide down the wall to a half squat (knees about 90 degrees) or a quarter squat, hold for a moment, and slide back up.",
       "refs": [
-        "ace-wallsquat",
-        "wiles2017"
+        "hinge-wallsquat"
       ],
       "keyframes": [
         {
@@ -666,8 +2036,7 @@
           "forearm": 0,
           "note": "Stand with the back flat on the wall, feet a step in front.",
           "refs": [
-            "ace-wallsquat",
-            "wiles2017"
+            "hinge-wallsquat"
           ]
         },
         {
@@ -688,8 +2057,7 @@
           "forearm": 0,
           "note": "Slide down the wall, back flat on it, to knees bent about 90 degrees (a quarter squat: about 55); knees over the ankles.",
           "refs": [
-            "ace-wallsquat",
-            "wiles2017"
+            "hinge-wallsquat"
           ]
         },
         {
@@ -710,8 +2078,7 @@
           "forearm": 0,
           "note": "Hold the bottom for a moment, back on the wall, feet flat.",
           "refs": [
-            "ace-wallsquat",
-            "wiles2017"
+            "hinge-wallsquat"
           ]
         },
         {
@@ -755,7 +2122,7 @@
           "cue": "Knees over the ankles, bent about 90 degrees.",
           "why": "Knees in front of the toes load the front of the knee more.",
           "refs": [
-            "wiles2017"
+            "hinge-wallsquat"
           ]
         }
       ],
@@ -790,8 +2157,7 @@
       "change": "A wall sit with the thighs level; one foot at a time is lifted a little off the floor and put down again, the upper body and hips staying still.",
       "refs": [
         "nasm-wallsit",
-        "catalyst-wallmarch",
-        "wiles2017"
+        "catalyst-wallmarch"
       ],
       "keyframes": [
         {
@@ -813,8 +2179,7 @@
           "note": "Wall sit: back flat on the wall, thighs level, knees over the ankles, both feet flat.",
           "refs": [
             "nasm-wallsit",
-            "catalyst-wallmarch",
-            "wiles2017"
+            "catalyst-wallmarch"
           ]
         },
         {
@@ -836,8 +2201,7 @@
           "note": "Lift the right foot a little off the floor; the left foot stays flat and the hips stay level on the wall.",
           "refs": [
             "nasm-wallsit",
-            "catalyst-wallmarch",
-            "wiles2017"
+            "catalyst-wallmarch"
           ],
           "hipFlexL": 90,
           "kneeFlexL": 90
@@ -879,8 +2243,7 @@
           "note": "Put the right foot down, then lift the left foot a little; the right foot stays flat, hips level.",
           "refs": [
             "nasm-wallsit",
-            "catalyst-wallmarch",
-            "wiles2017"
+            "catalyst-wallmarch"
           ]
         },
         {
@@ -941,7 +2304,7 @@
           "cue": "Knees over the ankles, bent about 90 degrees.",
           "why": "Knees in front of the toes load the front of the knee more.",
           "refs": [
-            "wiles2017"
+            "nasm-wallsit"
           ]
         }
       ],
@@ -1017,6 +2380,8 @@
       "match": "sit \\(wall\\)|wall sit|wall squat|wall slide|ball wall|on the wall|stability ball wall",
       "change": "Back flat on the wall, feet forward, thighs level, held still. Repeated wall-sit holds of about 2 minutes lowered resting blood pressure in a home training study.",
       "refs": [
+        "nasm-wallsit",
+        "issa-wallsit",
         "wiles2017"
       ],
       "keyframes": [
@@ -1033,7 +2398,7 @@
           "elbowFlex": 5,
           "note": "Back flat on the wall; thighs level, knees bent 90 degrees above the ankles; feet flat, hip width.",
           "refs": [
-            "wiles2017"
+            "nasm-wallsit"
           ]
         }
       ],
@@ -1053,7 +2418,7 @@
           "cue": "Knees over the ankles, bent about 90 degrees.",
           "why": "Knees in front of the toes load the front of the knee more.",
           "refs": [
-            "wiles2017"
+            "nasm-wallsit"
           ]
         }
       ],
@@ -1127,9 +2492,10 @@
       "id": "press",
       "name": "Squat to press",
       "match": "^(?!.*(landmine|swing)).*squat (to|with) (shoulder |overhead )?press|dumbbell press squat",
-      "change": "The hands (and any weights) stay at the front of the shoulders on the way down; the press overhead starts as you stand up, in one motion, and the hands come back to the shoulders before the next squat.",
+      "change": "The hands (and any weights) stay at the front of the shoulders on the way down and through the drive of the legs; the press overhead starts as the legs get straight, in one motion. The hands come back to the shoulders before the next squat.",
       "refs": [
-        "ace-squatpress"
+        "ace-squatpress",
+        "crossfit-thruster"
       ],
       "keyframes": [
         {
@@ -1143,14 +2509,15 @@
           "hipRot": 20,
           "kneeFlex": 3,
           "ankleDorsi": 2,
-          "shoulderFlex": 18,
-          "shoulderAbd": 30,
+          "shoulderFlex": 8,
+          "shoulderAbd": 32,
           "shoulderRot": 0,
-          "elbowFlex": 122,
+          "elbowFlex": 142,
           "forearm": 0,
-          "note": "Stand tall, the hands (and any weight) at the front of the shoulders, elbows under them and close to the sides.",
+          "note": "Stand tall, the weight on the front of the shoulders over the middle of the feet, elbows under the hands.",
           "refs": [
-            "ace-squatpress"
+            "ace-squatpress",
+            "crossfit-thruster"
           ],
           "path": 0
         },
@@ -1165,21 +2532,22 @@
           "hipRot": 10,
           "kneeFlex": 66,
           "ankleDorsi": 18,
-          "shoulderFlex": 18,
-          "shoulderAbd": 30,
+          "shoulderFlex": 8,
+          "shoulderAbd": 32,
           "shoulderRot": 0,
-          "elbowFlex": 122,
+          "elbowFlex": 142,
           "forearm": 0,
-          "note": "Send the hips back, trunk upright; the hands stay at the shoulders.",
+          "note": "Squat with the trunk upright; the weight stays on the shoulders.",
           "refs": [
-            "ace-squatpress"
+            "ace-squatpress",
+            "crossfit-thruster"
           ],
           "path": 0
         },
         {
           "t": 0.4,
           "phase": "Bottom",
-          "trunk": 25,
+          "trunk": 22,
           "lumbar": 0,
           "neck": -8,
           "hipFlex": 125,
@@ -1187,15 +2555,15 @@
           "hipRot": 0,
           "kneeFlex": 130,
           "ankleDorsi": 35,
-          "shoulderFlex": 18,
-          "shoulderAbd": 30,
+          "shoulderFlex": 8,
+          "shoulderAbd": 32,
           "shoulderRot": 0,
-          "elbowFlex": 122,
+          "elbowFlex": 142,
           "forearm": 0,
-          "note": "Thighs level or below, whole foot down, hands still at the shoulders.",
+          "note": "Hip crease below the top of the knees, whole foot down; the weight still on the shoulders.",
           "refs": [
             "ace-squatpress",
-            "myer2014"
+            "crossfit-thruster"
           ],
           "path": 0
         },
@@ -1210,16 +2578,16 @@
           "hipRot": 10,
           "kneeFlex": 66,
           "ankleDorsi": 18,
-          "shoulderFlex": 50,
-          "shoulderAbd": 80,
+          "shoulderFlex": 8,
+          "shoulderAbd": 32,
           "shoulderRot": 0,
-          "elbowFlex": 90,
+          "elbowFlex": 142,
           "forearm": 0,
-          "note": "Drive up through both feet and start the press as you rise, not after.",
+          "note": "Drive up with the legs first; the weight stays on the shoulders until the hips and knees are nearly straight.",
           "refs": [
-            "ace-squatpress"
+            "crossfit-thruster"
           ],
-          "path": 0.3
+          "path": 0
         },
         {
           "t": 0.72,
@@ -1237,8 +2605,9 @@
           "shoulderRot": 0,
           "elbowFlex": 0,
           "forearm": 0,
-          "note": "Legs and arms straighten together: arms locked overhead, biceps by the ears; then lower the hands slowly to the shoulders.",
+          "note": "The leg drive lifts the weight off the shoulders; then press to locked arms overhead, over the middle of the feet.",
           "refs": [
+            "crossfit-thruster",
             "ace-squatpress"
           ],
           "path": 1
@@ -1253,10 +2622,10 @@
           "hipRot": 20,
           "kneeFlex": 3,
           "ankleDorsi": 2,
-          "shoulderFlex": 18,
-          "shoulderAbd": 30,
+          "shoulderFlex": 8,
+          "shoulderAbd": 32,
           "shoulderRot": 0,
-          "elbowFlex": 122,
+          "elbowFlex": 142,
           "forearm": 0,
           "path": 0
         }
@@ -1282,11 +2651,11 @@
         },
         {
           "phase": "Stand",
-          "text": "Push the floor away and start pressing as you rise."
+          "text": "Push the floor away with the weight still on your shoulders."
         },
         {
           "phase": "Press",
-          "text": "Finish with the legs straight and the arms locked overhead, then lower the hands to the shoulders."
+          "text": "As your hips and knees straighten, let the drive lift the weight and press it to locked arms; then lower it to the shoulders."
         }
       ],
       "cues": [
@@ -1327,10 +2696,10 @@
         },
         {
           "joint": "press",
-          "cue": "Start the press as your legs straighten, in one motion.",
-          "why": "The drive of the legs helps move the weight up, so the shoulders do less.",
+          "cue": "Legs first, then press, in one motion.",
+          "why": "Pressing before the legs are nearly straight wastes their drive and lets the weight drift forward.",
           "refs": [
-            "ace-squatpress"
+            "crossfit-thruster"
           ]
         },
         {
@@ -1441,12 +2810,12 @@
           "lumbar": 0,
           "neck": 0,
           "hipFlex": 3,
-          "hipAbd": 15,
-          "hipRot": 20,
+          "hipAbd": 6,
+          "hipRot": 12,
           "kneeFlex": 3,
           "ankleDorsi": 2,
           "shoulderFlex": 0,
-          "shoulderAbd": 12,
+          "shoulderAbd": 20,
           "shoulderRot": 0,
           "elbowFlex": 5,
           "forearm": -90,
@@ -1458,16 +2827,16 @@
         {
           "t": 0.22,
           "phase": "Lower",
-          "trunk": 12,
+          "trunk": 19,
           "lumbar": 0,
           "neck": -4,
           "hipFlex": 55,
-          "hipAbd": 22,
-          "hipRot": 10,
+          "hipAbd": 10,
+          "hipRot": 8,
           "kneeFlex": 66,
           "ankleDorsi": 18,
-          "shoulderFlex": 0,
-          "shoulderAbd": 12,
+          "shoulderFlex": 16,
+          "shoulderAbd": 20,
           "shoulderRot": 0,
           "elbowFlex": 5,
           "forearm": -90,
@@ -1479,20 +2848,20 @@
         {
           "t": 0.45,
           "phase": "Bottom",
-          "trunk": 25,
+          "trunk": 35,
           "lumbar": 0,
           "neck": -8,
           "hipFlex": 125,
-          "hipAbd": 30,
-          "hipRot": 0,
+          "hipAbd": 14,
+          "hipRot": 4,
           "kneeFlex": 130,
           "ankleDorsi": 35,
-          "shoulderFlex": 0,
-          "shoulderAbd": 12,
+          "shoulderFlex": 30,
+          "shoulderAbd": 24,
           "shoulderRot": 0,
           "elbowFlex": 5,
           "forearm": -90,
-          "note": "Thighs level or below, whole foot down, arms straight.",
+          "note": "Thighs about level, whole foot down; arms straight, the dumbbells hanging outside the knees.",
           "refs": [
             "jefit-squatcurl",
             "myer2014"
@@ -1501,16 +2870,16 @@
         {
           "t": 0.62,
           "phase": "Stand",
-          "trunk": 14,
+          "trunk": 19,
           "lumbar": 0,
           "neck": -4,
           "hipFlex": 57,
-          "hipAbd": 22,
-          "hipRot": 10,
+          "hipAbd": 10,
+          "hipRot": 8,
           "kneeFlex": 66,
           "ankleDorsi": 18,
           "shoulderFlex": 0,
-          "shoulderAbd": 12,
+          "shoulderAbd": 20,
           "shoulderRot": 0,
           "elbowFlex": 60,
           "forearm": -90,
@@ -1526,12 +2895,12 @@
           "lumbar": 0,
           "neck": 0,
           "hipFlex": 3,
-          "hipAbd": 15,
-          "hipRot": 20,
+          "hipAbd": 6,
+          "hipRot": 12,
           "kneeFlex": 3,
           "ankleDorsi": 2,
           "shoulderFlex": 10,
-          "shoulderAbd": 12,
+          "shoulderAbd": 20,
           "shoulderRot": 0,
           "elbowFlex": 135,
           "forearm": -90,
@@ -1546,12 +2915,12 @@
           "lumbar": 0,
           "neck": 0,
           "hipFlex": 3,
-          "hipAbd": 15,
-          "hipRot": 20,
+          "hipAbd": 6,
+          "hipRot": 12,
           "kneeFlex": 3,
           "ankleDorsi": 2,
           "shoulderFlex": 0,
-          "shoulderAbd": 12,
+          "shoulderAbd": 20,
           "shoulderRot": 0,
           "elbowFlex": 5,
           "forearm": -90
@@ -1559,7 +2928,7 @@
       ],
       "seconds": 4.5,
       "setup": [
-        "Feet about shoulder width, toes turned out a little.",
+        "Feet about hip width, so the dumbbells hang outside your knees; toes turned out a little.",
         "A dumbbell in each hand, arms hanging at your sides, palms forward.",
         "Breathe in and brace before each rep."
       ],
@@ -1719,6 +3088,7 @@
       "match": "squat to overhead reach with twist",
       "change": "As the squat to overhead reach, and at the top the trunk turns to one side above still hips; the next rep turns to the other side.",
       "refs": [
+        "loadmuscle-reachtwist",
         "ace-squatraise"
       ],
       "keyframes": [
@@ -1740,13 +3110,13 @@
           "forearm": 0,
           "note": "Stand tall, arms down in front.",
           "refs": [
-            "ace-squatraise"
+            "loadmuscle-reachtwist"
           ]
         },
         {
           "t": 0.09,
           "phase": "Lower",
-          "trunk": 12,
+          "trunk": 17,
           "lumbar": 0,
           "neck": -4,
           "hipFlex": 55,
@@ -1761,13 +3131,13 @@
           "forearm": 0,
           "note": "Sit the hips back; the arms hang in front.",
           "refs": [
-            "ace-squatraise"
+            "loadmuscle-reachtwist"
           ]
         },
         {
           "t": 0.18,
           "phase": "Bottom",
-          "trunk": 25,
+          "trunk": 31,
           "lumbar": 0,
           "neck": -8,
           "hipFlex": 125,
@@ -1780,16 +3150,16 @@
           "shoulderRot": 0,
           "elbowFlex": 5,
           "forearm": 0,
-          "note": "Thighs level or below, hands between the knees, back flat.",
+          "note": "Thighs about level, hands between the knees, back flat, whole foot down.",
           "refs": [
-            "ace-squatraise",
+            "loadmuscle-reachtwist",
             "myer2014"
           ]
         },
         {
           "t": 0.25,
           "phase": "Stand",
-          "trunk": 14,
+          "trunk": 17,
           "lumbar": 0,
           "neck": -4,
           "hipFlex": 57,
@@ -1804,7 +3174,7 @@
           "forearm": 0,
           "note": "Stand up and sweep the straight arms forward and up.",
           "refs": [
-            "ace-squatraise"
+            "loadmuscle-reachtwist"
           ]
         },
         {
@@ -1825,7 +3195,7 @@
           "forearm": 0,
           "note": "Legs straight, arms reaching overhead, the trunk turned to one side; the next rep turns to the other.",
           "refs": [
-            "ace-squatraise"
+            "loadmuscle-reachtwist"
           ],
           "trunkRot": 35
         },
@@ -1847,13 +3217,13 @@
           "forearm": 0,
           "note": "Stand tall, arms down in front.",
           "refs": [
-            "ace-squatraise"
+            "loadmuscle-reachtwist"
           ]
         },
         {
           "t": 0.59,
           "phase": "Lower",
-          "trunk": 12,
+          "trunk": 17,
           "lumbar": 0,
           "neck": -4,
           "hipFlex": 55,
@@ -1868,13 +3238,13 @@
           "forearm": 0,
           "note": "Sit the hips back; the arms hang in front.",
           "refs": [
-            "ace-squatraise"
+            "loadmuscle-reachtwist"
           ]
         },
         {
           "t": 0.6799999999999999,
           "phase": "Bottom",
-          "trunk": 25,
+          "trunk": 31,
           "lumbar": 0,
           "neck": -8,
           "hipFlex": 125,
@@ -1887,16 +3257,16 @@
           "shoulderRot": 0,
           "elbowFlex": 5,
           "forearm": 0,
-          "note": "Thighs level or below, hands between the knees, back flat.",
+          "note": "Thighs about level, hands between the knees, back flat, whole foot down.",
           "refs": [
-            "ace-squatraise",
+            "loadmuscle-reachtwist",
             "myer2014"
           ]
         },
         {
           "t": 0.75,
           "phase": "Stand",
-          "trunk": 14,
+          "trunk": 17,
           "lumbar": 0,
           "neck": -4,
           "hipFlex": 57,
@@ -1911,7 +3281,7 @@
           "forearm": 0,
           "note": "Stand up and sweep the straight arms forward and up.",
           "refs": [
-            "ace-squatraise"
+            "loadmuscle-reachtwist"
           ]
         },
         {
@@ -1933,7 +3303,7 @@
           "trunkRot": -35,
           "note": "Legs straight, arms reaching overhead, the trunk turned to the other side.",
           "refs": [
-            "ace-squatraise"
+            "loadmuscle-reachtwist"
           ]
         },
         {
@@ -2019,9 +3389,9 @@
         {
           "joint": "twist",
           "cue": "Turn the chest, not the hips; the knees stay over the toes.",
-          "why": "Hips square over the feet keep the twist out of the knees.",
+          "why": "The turn comes from the trunk after the arms are up; feet and knees stay as they are.",
           "refs": [
-            "ace-squatraise"
+            "loadmuscle-reachtwist"
           ]
         }
       ],
@@ -2141,7 +3511,7 @@
         {
           "t": 0.18,
           "phase": "Lower",
-          "trunk": 12,
+          "trunk": 17,
           "lumbar": 0,
           "neck": -4,
           "hipFlex": 55,
@@ -2162,7 +3532,7 @@
         {
           "t": 0.36,
           "phase": "Bottom",
-          "trunk": 25,
+          "trunk": 31,
           "lumbar": 0,
           "neck": -8,
           "hipFlex": 125,
@@ -2175,7 +3545,7 @@
           "shoulderRot": 0,
           "elbowFlex": 5,
           "forearm": 0,
-          "note": "Thighs level or below, hands between the knees, back flat.",
+          "note": "Thighs about level, hands between the knees, back flat, whole foot down.",
           "refs": [
             "ace-squatraise",
             "myer2014"
@@ -2184,7 +3554,7 @@
         {
           "t": 0.5,
           "phase": "Stand",
-          "trunk": 14,
+          "trunk": 17,
           "lumbar": 0,
           "neck": -4,
           "hipFlex": 57,
@@ -2515,7 +3885,7 @@
       "id": "supported",
       "name": "Supported squat",
       "match": "supported squat",
-      "change": "The hands hold a sturdy support (door frame, rack upright or pole) at about chest height for balance; the hips can sit further back. Use the support to balance, not to pull yourself up.",
+      "change": "The hands hold a sturdy support (door frame, rack upright or pole) at about chest height, which lets the hips sit further back. Use it to balance, not to pull yourself up.",
       "refs": [
         "liftosaur-assisted",
         "hinge-deepsquat"
@@ -2566,7 +3936,7 @@
         {
           "t": 0.67,
           "phase": "Bottom",
-          "trunk": 12,
+          "trunk": 16,
           "lumbar": 0,
           "neck": -8,
           "hipFlex": 112,
@@ -2625,8 +3995,7 @@
       ],
       "setup": [
         "Stand about an arm's length from a sturdy support (door frame, rack upright or pole).",
-        "Hold it at about chest height with one or both hands; feet about shoulder width.",
-        "With a dumbbell, hold it close to the body in the free hand."
+        "Hold it at about chest height with one or both hands; feet about shoulder width."
       ],
       "cues": [
         {
@@ -2781,7 +4150,7 @@
         {
           "t": 0.33,
           "phase": "Lower",
-          "trunk": 10,
+          "trunk": 14,
           "lumbar": 0,
           "neck": -3,
           "hipFlex": 40,
@@ -2802,7 +4171,7 @@
         {
           "t": 0.67,
           "phase": "Bottom",
-          "trunk": 20,
+          "trunk": 26,
           "lumbar": 0,
           "neck": -6,
           "hipFlex": 80,
@@ -2817,13 +4186,14 @@
           "forearm": 0,
           "note": "Knees bent about 90 degrees, thighs above level; whole foot down.",
           "refs": [
+            "strengthlog-depth",
             "kubo2019"
           ]
         },
         {
           "t": 0.83,
           "phase": "Stand",
-          "trunk": 10,
+          "trunk": 14,
           "lumbar": 0,
           "neck": -3,
           "hipFlex": 40,
@@ -3176,8 +4546,9 @@
       "id": "row-single",
       "name": "Squat to single-arm row",
       "match": "squat with single arm row",
-      "change": "As the squat to row, with one handle in one hand; the other arm hangs at the side.",
+      "change": "As the squat to row, with one handle in one hand: the arm stays straight on the way down and rows as you stand up. The other arm hangs at the side.",
       "refs": [
+        "loadmuscle-bandrow",
         "ace-squatrow"
       ],
       "keyframes": [
@@ -3202,8 +4573,9 @@
           "elbowFlexL": 8,
           "forearmL": 0,
           "shoulderRotL": 0,
-          "note": "Standing tall, the handle pulled in to the front of the stomach, elbows close to the sides.",
+          "note": "Stand tall facing the anchor, the handle in your right hand at the front of the stomach, elbow close to the side; the left arm hangs.",
           "refs": [
+            "loadmuscle-bandrow",
             "ace-squatrow"
           ]
         },
@@ -3228,15 +4600,16 @@
           "elbowFlexL": 8,
           "forearmL": 0,
           "shoulderRotL": 0,
-          "note": "Straighten the arms in front of you, arms level with the floor.",
+          "note": "Straighten the right arm in front of you, level with the floor.",
           "refs": [
+            "loadmuscle-bandrow",
             "ace-squatrow"
           ]
         },
         {
           "t": 0.32,
           "phase": "Lower",
-          "trunk": 12,
+          "trunk": 17,
           "lumbar": 0,
           "neck": -4,
           "hipFlex": 55,
@@ -3254,15 +4627,15 @@
           "elbowFlexL": 8,
           "forearmL": 0,
           "shoulderRotL": 0,
-          "note": "Sit back and down with the arms straight in front.",
+          "note": "Sit back and down with the right arm straight in front.",
           "refs": [
-            "ace-squatrow"
+            "loadmuscle-bandrow"
           ]
         },
         {
           "t": 0.48,
           "phase": "Bottom",
-          "trunk": 25,
+          "trunk": 31,
           "lumbar": 0,
           "neck": -8,
           "hipFlex": 125,
@@ -3280,16 +4653,15 @@
           "elbowFlexL": 8,
           "forearmL": 0,
           "shoulderRotL": 0,
-          "note": "Thighs level or below, whole foot down, arms still straight.",
+          "note": "Thighs about level, whole foot down, the right arm still straight.",
           "refs": [
-            "ace-squatrow",
-            "myer2014"
+            "loadmuscle-bandrow"
           ]
         },
         {
           "t": 0.66,
           "phase": "Stand",
-          "trunk": 14,
+          "trunk": 17,
           "lumbar": 0,
           "neck": -4,
           "hipFlex": 57,
@@ -3309,7 +4681,7 @@
           "shoulderRotL": 0,
           "note": "Pull the handle toward you as you stand up.",
           "refs": [
-            "ace-squatrow"
+            "loadmuscle-bandrow"
           ]
         },
         {
@@ -3333,8 +4705,9 @@
           "elbowFlexL": 8,
           "forearmL": 0,
           "shoulderRotL": 0,
-          "note": "Standing tall with the elbows back at the sides and the hands at the stomach; pause.",
+          "note": "Standing tall, the right elbow back at the side, the hand at the stomach, shoulders square; pause. Change sides after the set.",
           "refs": [
+            "loadmuscle-bandrow",
             "ace-squatrow"
           ]
         },
@@ -3369,15 +4742,15 @@
       "steps": [
         {
           "phase": "Top",
-          "text": "Stand tall facing the anchor, holding the handle in front."
+          "text": "Stand tall facing the anchor, the handle in one hand."
         },
         {
           "phase": "Reach",
-          "text": "Arms straight in front, the line taut."
+          "text": "Straighten that arm in front, the line taut."
         },
         {
           "phase": "Lower",
-          "text": "Sit the hips back and down; the arms stay straight in front."
+          "text": "Sit the hips back and down; the arm stays straight in front."
         },
         {
           "phase": "Bottom",
@@ -3389,7 +4762,7 @@
         },
         {
           "phase": "Row",
-          "text": "Standing, pull the handle to the stomach, elbows close to the sides; let the arms go straight again."
+          "text": "Standing, pull the handle to the stomach, elbow close to the side; let the arm go straight again. Do all reps, then change sides."
         }
       ],
       "cues": [
@@ -3424,6 +4797,7 @@
           "cue": "Row the elbow back past the ribs; keep the shoulders square.",
           "why": "Turning the trunk to pull takes the work off the back muscles.",
           "refs": [
+            "loadmuscle-bandrow",
             "ace-squatrow"
           ]
         }
@@ -3565,7 +4939,7 @@
         {
           "t": 0.32,
           "phase": "Lower",
-          "trunk": 12,
+          "trunk": 17,
           "lumbar": 0,
           "neck": -4,
           "hipFlex": 55,
@@ -3586,7 +4960,7 @@
         {
           "t": 0.48,
           "phase": "Bottom",
-          "trunk": 25,
+          "trunk": 31,
           "lumbar": 0,
           "neck": -8,
           "hipFlex": 125,
@@ -3599,7 +4973,7 @@
           "shoulderRot": 0,
           "elbowFlex": 6,
           "forearm": 0,
-          "note": "Thighs level or below, whole foot down, arms still straight.",
+          "note": "Thighs about level, whole foot down, arms still straight.",
           "refs": [
             "ace-squatrow",
             "myer2014"
@@ -3608,7 +4982,7 @@
         {
           "t": 0.66,
           "phase": "Stand",
-          "trunk": 14,
+          "trunk": 17,
           "lumbar": 0,
           "neck": -4,
           "hipFlex": 57,
@@ -3819,10 +5193,11 @@
       "id": "upright-row",
       "name": "Squat to upright row",
       "match": "squat to upright row",
-      "change": "A bar held in front of the thighs on long arms while you squat; standing up, you pull it close up the body to under the chin, elbows leading high and out.",
+      "change": "A bar held in front of the thighs on long arms while you squat; as you finish standing up, you pull it close up the body to the lower chest, elbows leading out.",
       "refs": [
-        "ace-squatrow",
-        "ace-uprightrow"
+        "jefit-squatrow",
+        "sweat-squatrow",
+        "schoenfeld2011"
       ],
       "keyframes": [
         {
@@ -3842,16 +5217,16 @@
           "elbowFlex": 5,
           "forearm": 0,
           "path": 0,
-          "note": "Stand tall, the bar on long arms in front of the thighs, hands about shoulder width.",
+          "note": "Stand tall, the bar on long arms in front of the thighs, palms toward you, hands inside shoulder width.",
           "refs": [
-            "ace-squatrow",
-            "ace-uprightrow"
+            "jefit-squatrow",
+            "sweat-squatrow"
           ]
         },
         {
           "t": 0.2,
           "phase": "Lower",
-          "trunk": 12,
+          "trunk": 17,
           "lumbar": 0,
           "neck": -4,
           "hipFlex": 55,
@@ -3867,14 +5242,14 @@
           "path": 0,
           "note": "Sit back and down; the bar stays on long arms in front of the legs.",
           "refs": [
-            "ace-squatrow",
-            "ace-uprightrow"
+            "jefit-squatrow",
+            "sweat-squatrow"
           ]
         },
         {
           "t": 0.4,
           "phase": "Bottom",
-          "trunk": 25,
+          "trunk": 31,
           "lumbar": 0,
           "neck": -8,
           "hipFlex": 125,
@@ -3888,16 +5263,16 @@
           "elbowFlex": 5,
           "forearm": 0,
           "path": 0,
-          "note": "Squat as low as the bar allows: chest up, the bar on long arms in front of the shins, plates clear of the floor.",
+          "note": "Squat until the thighs are about level: chest up, the bar on long arms in front of the shins, plates clear of the floor.",
           "refs": [
-            "ace-squatrow",
-            "ace-uprightrow"
+            "jefit-squatrow",
+            "sweat-squatrow"
           ]
         },
         {
           "t": 0.56,
           "phase": "Stand",
-          "trunk": 14,
+          "trunk": 17,
           "lumbar": 0,
           "neck": -4,
           "hipFlex": 57,
@@ -3913,8 +5288,8 @@
           "path": 0,
           "note": "Drive up through the whole foot.",
           "refs": [
-            "ace-squatrow",
-            "ace-uprightrow"
+            "jefit-squatrow",
+            "sweat-squatrow"
           ]
         },
         {
@@ -3934,10 +5309,11 @@
           "elbowFlex": 5,
           "forearm": 0,
           "path": 1,
-          "note": "Standing tall, pull the bar up close to the body to the lower chest, elbows high and out.",
+          "note": "Standing tall, pull the bar close up the body to the lower chest, elbows out and no higher than the shoulders.",
           "refs": [
-            "ace-squatrow",
-            "ace-uprightrow"
+            "jefit-squatrow",
+            "sweat-squatrow",
+            "schoenfeld2011"
           ]
         },
         {
@@ -3978,13 +5354,13 @@
       "seconds": 4.5,
       "setup": [
         "Feet about shoulder width, toes turned out a little.",
-        "Hold the bar in front of your thighs on long arms, hands about shoulder width, palms toward you.",
+        "Hold the bar in front of your thighs on long arms, palms toward you, hands inside shoulder width.",
         "Breathe in and brace before each rep."
       ],
       "steps": [
         {
           "phase": "Top",
-          "text": "Stand tall, the bar on long arms in front of the thighs, hands about shoulder width."
+          "text": "Stand tall, the bar on long arms in front of the thighs."
         },
         {
           "phase": "Lower",
@@ -4000,7 +5376,7 @@
         },
         {
           "phase": "Row",
-          "text": "Standing tall, pull the bar close up the body to the lower chest, elbows leading high; lower it under control."
+          "text": "As you stand tall, pull the bar close up the body to the lower chest, elbows out; lower it under control."
         }
       ],
       "cues": [
@@ -4035,8 +5411,7 @@
           "cue": "Keep the bar close; lead with the elbows, no higher than the shoulders.",
           "why": "Elbows above the shoulders with the arms turned in can pinch the shoulder.",
           "refs": [
-            "schoenfeld2011",
-            "ace-uprightrow"
+            "schoenfeld2011"
           ]
         }
       ],
@@ -4182,7 +5557,7 @@
         {
           "t": 0.36,
           "phase": "Bottom",
-          "trunk": 25,
+          "trunk": 22,
           "lumbar": 0,
           "neck": -8,
           "hipFlex": 125,
@@ -4455,19 +5830,22 @@
       "match": "swing clean grip front squat overhead press",
       "change": "One kettlebell in both hands: swing it from between the legs to chest height, bring it in to the chest, front squat, press it overhead, and let it back down into the next swing.",
       "refs": [
-        "ace-kbswing"
+        "nsca-kbswing",
+        "nfpt-gobletclean",
+        "nasm-goblet",
+        "ace-squatpress"
       ],
       "keyframes": [
         {
           "t": 0.0,
           "phase": "Hike",
-          "trunk": 52,
+          "trunk": 64,
           "lumbar": 0,
           "neck": -15,
-          "hipFlex": 80,
-          "hipAbd": 15,
-          "hipRot": 15,
-          "kneeFlex": 28,
+          "hipFlex": 98,
+          "hipAbd": 22,
+          "hipRot": 20,
+          "kneeFlex": 34,
           "ankleDorsi": 10,
           "shoulderFlex": 0,
           "shoulderAbd": 8,
@@ -4475,9 +5853,9 @@
           "elbowFlex": 5,
           "forearm": 0,
           "path": 0,
-          "note": "Hips back, back flat, the bell back between the legs in both hands.",
+          "note": "Hips back, trunk almost level, back flat; straight arms, the bell high between the thighs and behind the feet.",
           "refs": [
-            "ace-kbswing"
+            "nsca-kbswing"
           ]
         },
         {
@@ -4487,7 +5865,7 @@
           "lumbar": 0,
           "neck": 0,
           "hipFlex": 3,
-          "hipAbd": 15,
+          "hipAbd": 22,
           "hipRot": 20,
           "kneeFlex": 3,
           "ankleDorsi": 2,
@@ -4497,9 +5875,9 @@
           "elbowFlex": 5,
           "forearm": 0,
           "path": 1,
-          "note": "Snap the hips forward; the bell floats up to chest height on long arms.",
+          "note": "Snap the hips forward to stand tall; the bell floats up to about chest height on straight arms.",
           "refs": [
-            "ace-kbswing"
+            "nsca-kbswing"
           ]
         },
         {
@@ -4509,7 +5887,7 @@
           "lumbar": 0,
           "neck": 0,
           "hipFlex": 3,
-          "hipAbd": 15,
+          "hipAbd": 22,
           "hipRot": 20,
           "kneeFlex": 3,
           "ankleDorsi": 2,
@@ -4519,9 +5897,9 @@
           "elbowFlex": 5,
           "forearm": 0,
           "path": 2,
-          "note": "Bring the bell in to the chest, elbows down, the handle in both fists.",
+          "note": "Draw the bell in to the chest and slide the hands down to the sides of the handle; elbows down, bell close.",
           "refs": [
-            "ace-kbswing"
+            "nfpt-gobletclean"
           ]
         },
         {
@@ -4543,13 +5921,14 @@
           "path": 2,
           "note": "Front squat down with the bell at the chest.",
           "refs": [
-            "ace-kbswing"
+            "nasm-goblet",
+            "myer2014"
           ]
         },
         {
           "t": 0.52,
           "phase": "Bottom",
-          "trunk": 25,
+          "trunk": 22,
           "lumbar": 0,
           "neck": -8,
           "hipFlex": 125,
@@ -4565,7 +5944,7 @@
           "path": 2,
           "note": "Thighs level or below, chest up.",
           "refs": [
-            "ace-kbswing",
+            "nasm-goblet",
             "myer2014"
           ]
         },
@@ -4588,7 +5967,8 @@
           "path": 2,
           "note": "Drive up through the whole foot.",
           "refs": [
-            "ace-kbswing"
+            "nasm-goblet",
+            "myer2014"
           ]
         },
         {
@@ -4598,7 +5978,7 @@
           "lumbar": 0,
           "neck": 0,
           "hipFlex": 3,
-          "hipAbd": 15,
+          "hipAbd": 22,
           "hipRot": 20,
           "kneeFlex": 3,
           "ankleDorsi": 2,
@@ -4608,9 +5988,9 @@
           "elbowFlex": 5,
           "forearm": 0,
           "path": 3,
-          "note": "Standing tall, press the bell straight overhead, arms locked.",
+          "note": "Standing tall, press the bell straight overhead to locked arms.",
           "refs": [
-            "ace-kbswing"
+            "ace-squatpress"
           ]
         },
         {
@@ -4619,7 +5999,7 @@
           "lumbar": 0,
           "neck": 0,
           "hipFlex": 3,
-          "hipAbd": 15,
+          "hipAbd": 22,
           "hipRot": 20,
           "kneeFlex": 3,
           "ankleDorsi": 2,
@@ -4636,7 +6016,7 @@
           "lumbar": 0,
           "neck": 0,
           "hipFlex": 3,
-          "hipAbd": 15,
+          "hipAbd": 22,
           "hipRot": 20,
           "kneeFlex": 3,
           "ankleDorsi": 2,
@@ -4649,13 +6029,13 @@
         },
         {
           "t": 1.0,
-          "trunk": 52,
+          "trunk": 64,
           "lumbar": 0,
           "neck": -15,
-          "hipFlex": 80,
-          "hipAbd": 15,
-          "hipRot": 15,
-          "kneeFlex": 28,
+          "hipFlex": 98,
+          "hipAbd": 22,
+          "hipRot": 20,
+          "kneeFlex": 34,
           "ankleDorsi": 10,
           "shoulderFlex": 0,
           "shoulderAbd": 8,
@@ -4667,13 +6047,13 @@
       ],
       "seconds": 6.0,
       "setup": [
-        "Feet a little wider than the shoulders, the kettlebell on the floor just in front.",
+        "Feet about shoulder width, the kettlebell on the floor just in front.",
         "Hinge and take the handle in both hands; back flat."
       ],
       "steps": [
         {
           "phase": "Hike",
-          "text": "Hinge at the hips, the bell hiked back between the legs on long arms."
+          "text": "Hinge at the hips and swing the bell back high between the thighs, behind the feet, on straight arms."
         },
         {
           "phase": "Swing",
@@ -4681,7 +6061,7 @@
         },
         {
           "phase": "Clean",
-          "text": "Bring the bell in to the chest, elbows down, hands round the horns."
+          "text": "Bring the bell in to the chest, elbows down, and slide the hands to the sides of the handle."
         },
         {
           "phase": "Lower",
@@ -4706,7 +6086,7 @@
           "cue": "Swing with the hips, not the arms.",
           "why": "The snap of the hips drives the bell; the arms only guide it.",
           "refs": [
-            "ace-kbswing"
+            "nsca-kbswing"
           ]
         },
         {
@@ -4714,7 +6094,7 @@
           "cue": "Bring the bell in close to the chest before you squat.",
           "why": "A bell held away from the body pulls the trunk forward.",
           "refs": [
-            "ace-kbswing"
+            "nfpt-gobletclean"
           ]
         },
         {
@@ -4748,7 +6128,7 @@
           "cue": "Press up to straight arms, biceps by your ears.",
           "why": "Arching the back to get the bell up loads the spine.",
           "refs": [
-            "ace-kbswing"
+            "ace-squatpress"
           ]
         }
       ],
@@ -4821,19 +6201,21 @@
       "match": "swing clean grip front squat",
       "change": "One kettlebell in both hands: swing it from between the legs to chest height, bring it in to the chest, front squat, and let it back down into the next swing.",
       "refs": [
-        "ace-kbswing"
+        "nsca-kbswing",
+        "nfpt-gobletclean",
+        "nasm-goblet"
       ],
       "keyframes": [
         {
           "t": 0.0,
           "phase": "Hike",
-          "trunk": 52,
+          "trunk": 64,
           "lumbar": 0,
           "neck": -15,
-          "hipFlex": 80,
-          "hipAbd": 15,
-          "hipRot": 15,
-          "kneeFlex": 28,
+          "hipFlex": 98,
+          "hipAbd": 22,
+          "hipRot": 20,
+          "kneeFlex": 34,
           "ankleDorsi": 10,
           "shoulderFlex": 0,
           "shoulderAbd": 8,
@@ -4841,9 +6223,9 @@
           "elbowFlex": 5,
           "forearm": 0,
           "path": 0,
-          "note": "Hips back, back flat, the bell back between the legs in both hands.",
+          "note": "Hips back, trunk almost level, back flat; straight arms, the bell high between the thighs and behind the feet.",
           "refs": [
-            "ace-kbswing"
+            "nsca-kbswing"
           ]
         },
         {
@@ -4853,7 +6235,7 @@
           "lumbar": 0,
           "neck": 0,
           "hipFlex": 3,
-          "hipAbd": 15,
+          "hipAbd": 22,
           "hipRot": 20,
           "kneeFlex": 3,
           "ankleDorsi": 2,
@@ -4863,9 +6245,9 @@
           "elbowFlex": 5,
           "forearm": 0,
           "path": 1,
-          "note": "Snap the hips forward; the bell floats up to chest height on long arms.",
+          "note": "Snap the hips forward to stand tall; the bell floats up to about chest height on straight arms.",
           "refs": [
-            "ace-kbswing"
+            "nsca-kbswing"
           ]
         },
         {
@@ -4875,7 +6257,7 @@
           "lumbar": 0,
           "neck": 0,
           "hipFlex": 3,
-          "hipAbd": 15,
+          "hipAbd": 22,
           "hipRot": 20,
           "kneeFlex": 3,
           "ankleDorsi": 2,
@@ -4885,9 +6267,9 @@
           "elbowFlex": 5,
           "forearm": 0,
           "path": 2,
-          "note": "Bring the bell in to the chest, elbows down, the handle in both fists.",
+          "note": "Draw the bell in to the chest and slide the hands down to the sides of the handle; elbows down, bell close.",
           "refs": [
-            "ace-kbswing"
+            "nfpt-gobletclean"
           ]
         },
         {
@@ -4909,13 +6291,14 @@
           "path": 2,
           "note": "Front squat down with the bell at the chest.",
           "refs": [
-            "ace-kbswing"
+            "nasm-goblet",
+            "myer2014"
           ]
         },
         {
           "t": 0.52,
           "phase": "Bottom",
-          "trunk": 25,
+          "trunk": 22,
           "lumbar": 0,
           "neck": -8,
           "hipFlex": 125,
@@ -4931,7 +6314,7 @@
           "path": 2,
           "note": "Thighs level or below, chest up.",
           "refs": [
-            "ace-kbswing",
+            "nasm-goblet",
             "myer2014"
           ]
         },
@@ -4954,7 +6337,8 @@
           "path": 2,
           "note": "Drive up through the whole foot.",
           "refs": [
-            "ace-kbswing"
+            "nasm-goblet",
+            "myer2014"
           ]
         },
         {
@@ -4963,7 +6347,7 @@
           "lumbar": 0,
           "neck": 0,
           "hipFlex": 3,
-          "hipAbd": 15,
+          "hipAbd": 22,
           "hipRot": 20,
           "kneeFlex": 3,
           "ankleDorsi": 2,
@@ -4980,7 +6364,7 @@
           "lumbar": 0,
           "neck": 0,
           "hipFlex": 3,
-          "hipAbd": 15,
+          "hipAbd": 22,
           "hipRot": 20,
           "kneeFlex": 3,
           "ankleDorsi": 2,
@@ -4993,13 +6377,13 @@
         },
         {
           "t": 1.0,
-          "trunk": 52,
+          "trunk": 64,
           "lumbar": 0,
           "neck": -15,
-          "hipFlex": 80,
-          "hipAbd": 15,
-          "hipRot": 15,
-          "kneeFlex": 28,
+          "hipFlex": 98,
+          "hipAbd": 22,
+          "hipRot": 20,
+          "kneeFlex": 34,
           "ankleDorsi": 10,
           "shoulderFlex": 0,
           "shoulderAbd": 8,
@@ -5011,13 +6395,13 @@
       ],
       "seconds": 5.5,
       "setup": [
-        "Feet a little wider than the shoulders, the kettlebell on the floor just in front.",
+        "Feet about shoulder width, the kettlebell on the floor just in front.",
         "Hinge and take the handle in both hands; back flat."
       ],
       "steps": [
         {
           "phase": "Hike",
-          "text": "Hinge at the hips, the bell hiked back between the legs on long arms."
+          "text": "Hinge at the hips and swing the bell back high between the thighs, behind the feet, on straight arms."
         },
         {
           "phase": "Swing",
@@ -5025,7 +6409,7 @@
         },
         {
           "phase": "Clean",
-          "text": "Bring the bell in to the chest, elbows down, hands round the horns."
+          "text": "Bring the bell in to the chest, elbows down, and slide the hands to the sides of the handle."
         },
         {
           "phase": "Lower",
@@ -5046,7 +6430,7 @@
           "cue": "Swing with the hips, not the arms.",
           "why": "The snap of the hips drives the bell; the arms only guide it.",
           "refs": [
-            "ace-kbswing"
+            "nsca-kbswing"
           ]
         },
         {
@@ -5054,7 +6438,7 @@
           "cue": "Bring the bell in close to the chest before you squat.",
           "why": "A bell held away from the body pulls the trunk forward.",
           "refs": [
-            "ace-kbswing"
+            "nfpt-gobletclean"
           ]
         },
         {
@@ -5153,8 +6537,8 @@
       "match": "landmine squat and press",
       "change": "Squat holding the end of a landmine bar at the chest; as you stand, press the bar end up and forward along its arc to straight arms, then bring it back to the chest.",
       "refs": [
-        "onnit-landmine",
-        "sweat-landminepress"
+        "sweat-landminepress",
+        "coach-landmine"
       ],
       "keyframes": [
         {
@@ -5176,7 +6560,6 @@
           "path": 0,
           "note": "Stand tall facing the landmine, the bar end at the chest in both hands.",
           "refs": [
-            "onnit-landmine",
             "sweat-landminepress"
           ]
         },
@@ -5199,7 +6582,6 @@
           "path": 0,
           "note": "Sit down with the bar end at the chest, trunk upright.",
           "refs": [
-            "onnit-landmine",
             "sweat-landminepress"
           ]
         },
@@ -5222,7 +6604,6 @@
           "path": 0,
           "note": "Thighs level or below, the bar end still at the chest.",
           "refs": [
-            "onnit-landmine",
             "sweat-landminepress"
           ]
         },
@@ -5245,7 +6626,6 @@
           "path": 0.4,
           "note": "Drive up and start pressing as you rise.",
           "refs": [
-            "onnit-landmine",
             "sweat-landminepress"
           ]
         },
@@ -5268,7 +6648,6 @@
           "path": 1,
           "note": "Legs straight, arms straight, the bar end up and forward along its arc.",
           "refs": [
-            "onnit-landmine",
             "sweat-landminepress"
           ]
         },
@@ -5376,7 +6755,6 @@
           "cue": "Press up and forward along the bar's arc until the arms are straight.",
           "why": "The bar moves on an arc, so the press goes forward as well as up.",
           "refs": [
-            "onnit-landmine",
             "sweat-landminepress"
           ]
         }
@@ -5797,7 +7175,8 @@
       "match": "sumo squat floor touch",
       "change": "A wide sumo squat taken low enough for the fingertips to touch the floor between the feet, back flat; then stand up tall.",
       "refs": [
-        "hinge-deepsquat"
+        "loadmuscle-floortouch",
+        "lifetime-sumo"
       ],
       "keyframes": [
         {
@@ -5818,7 +7197,8 @@
           "forearm": 0,
           "note": "Feet wide, toes out, arms hanging.",
           "refs": [
-            "hinge-deepsquat"
+            "loadmuscle-floortouch",
+            "lifetime-sumo"
           ]
         },
         {
@@ -5839,7 +7219,8 @@
           "forearm": 0,
           "note": "Sit straight down between the heels.",
           "refs": [
-            "hinge-deepsquat"
+            "loadmuscle-floortouch",
+            "lifetime-sumo"
           ]
         },
         {
@@ -5860,7 +7241,8 @@
           "forearm": 0,
           "note": "Fingertips touch the floor between the feet; back flat, heels down.",
           "refs": [
-            "hinge-deepsquat"
+            "loadmuscle-floortouch",
+            "lifetime-sumo"
           ]
         },
         {
@@ -5881,7 +7263,8 @@
           "forearm": 0,
           "note": "Push the floor away and stand tall.",
           "refs": [
-            "hinge-deepsquat"
+            "loadmuscle-floortouch",
+            "lifetime-sumo"
           ]
         },
         {
@@ -5956,7 +7339,7 @@
           "cue": "Reach the floor by squatting deeper, not by rounding the back.",
           "why": "The legs take you down; a rounded back only looks deeper.",
           "refs": [
-            "hinge-deepsquat"
+            "loadmuscle-floortouch"
           ]
         }
       ],
@@ -6047,10 +7430,10 @@
     {
       "id": "pulse",
       "name": "Pulse squat",
-      "match": "pulse goblet",
-      "change": "A goblet squat with the hands together at the chest, with two small pulses up and down at the bottom before standing.",
+      "match": "pulse (goblet|squat)",
+      "change": "A squat with the hands together at the chest: from the bottom, rise about a quarter of the way and sink back, twice, then stand up.",
       "refs": [
-        "nasm-goblet"
+        "puregym-pulse"
       ],
       "keyframes": [
         {
@@ -6071,13 +7454,13 @@
           "forearm": 0,
           "note": "Stand tall, hands together at the chest, elbows down.",
           "refs": [
-            "nasm-goblet"
+            "puregym-pulse"
           ]
         },
         {
           "t": 0.18,
           "phase": "Lower",
-          "trunk": 12,
+          "trunk": 17,
           "lumbar": 0,
           "neck": -4,
           "hipFlex": 55,
@@ -6092,13 +7475,14 @@
           "forearm": 0,
           "note": "Sit down between the legs.",
           "refs": [
-            "nasm-goblet"
+            "puregym-pulse",
+            "myer2014"
           ]
         },
         {
           "t": 0.32,
           "phase": "Bottom",
-          "trunk": 25,
+          "trunk": 31,
           "lumbar": 0,
           "neck": -8,
           "hipFlex": 125,
@@ -6111,35 +7495,36 @@
           "shoulderRot": 0,
           "elbowFlex": 125,
           "forearm": 0,
-          "note": "Thighs level or below.",
+          "note": "Thighs level or just below, whole foot down, chest up.",
           "refs": [
-            "nasm-goblet"
+            "puregym-pulse",
+            "myer2014"
           ]
         },
         {
           "t": 0.44,
           "phase": "Pulse",
-          "trunk": 20,
+          "trunk": 26,
           "lumbar": 0,
           "neck": -8,
           "hipFlex": 100,
           "hipAbd": 30,
           "hipRot": 0,
-          "kneeFlex": 105,
+          "kneeFlex": 100,
           "ankleDorsi": 28,
           "shoulderFlex": 35,
           "shoulderAbd": 30,
           "shoulderRot": 0,
           "elbowFlex": 125,
           "forearm": 0,
-          "note": "Rise a few centimetres and sink back, twice; stay low.",
+          "note": "Rise about a quarter of the way, then sink back to the bottom; do it twice, heels down.",
           "refs": [
-            "nasm-goblet"
+            "puregym-pulse"
           ]
         },
         {
           "t": 0.56,
-          "trunk": 25,
+          "trunk": 31,
           "lumbar": 0,
           "neck": -8,
           "hipFlex": 125,
@@ -6155,13 +7540,13 @@
         },
         {
           "t": 0.68,
-          "trunk": 20,
+          "trunk": 26,
           "lumbar": 0,
           "neck": -8,
           "hipFlex": 100,
           "hipAbd": 30,
           "hipRot": 0,
-          "kneeFlex": 105,
+          "kneeFlex": 100,
           "ankleDorsi": 28,
           "shoulderFlex": 35,
           "shoulderAbd": 30,
@@ -6171,7 +7556,7 @@
         },
         {
           "t": 0.8,
-          "trunk": 25,
+          "trunk": 31,
           "lumbar": 0,
           "neck": -8,
           "hipFlex": 125,
@@ -6188,7 +7573,7 @@
         {
           "t": 0.9,
           "phase": "Stand",
-          "trunk": 14,
+          "trunk": 17,
           "lumbar": 0,
           "neck": -4,
           "hipFlex": 57,
@@ -6203,7 +7588,8 @@
           "forearm": 0,
           "note": "Stand up tall.",
           "refs": [
-            "nasm-goblet"
+            "puregym-pulse",
+            "myer2014"
           ]
         },
         {
@@ -6239,11 +7625,11 @@
         },
         {
           "phase": "Bottom",
-          "text": "Thighs level, whole foot down, chest up."
+          "text": "Thighs level or just below, whole foot down, chest up."
         },
         {
           "phase": "Pulse",
-          "text": "Pulse up and down a few centimetres twice, staying low."
+          "text": "Rise about a quarter of the way and sink back down, twice, without standing up."
         },
         {
           "phase": "Stand",
@@ -6288,10 +7674,10 @@
         },
         {
           "joint": "pulse",
-          "cue": "Keep the pulses small, a few centimetres, and stay low.",
-          "why": "The muscles work longer at the bottom without a rest at the top.",
+          "cue": "Keep the pulses short: about a quarter of the way up.",
+          "why": "The legs work longer near the bottom without a rest at the top.",
           "refs": [
-            "nasm-goblet"
+            "puregym-pulse"
           ]
         }
       ],
@@ -6382,7 +7768,7 @@
       "id": "frog",
       "name": "Frog squat",
       "match": "^frog squat$",
-      "change": "A wide, deep squat, toes turned out further than a sumo squat, hands clasped at the chest: the hips drive up until the knees are bent about 75 degrees and sink back down, without standing up.",
+      "change": "A squat with the feet a little wider than the hips and the toes turned well out, hands clasped at the chest: rise until the knees are still bent, then sink back down without standing up.",
       "refs": [
         "tg-frogsquat"
       ],
@@ -6390,20 +7776,20 @@
         {
           "t": 0.0,
           "phase": "Bottom",
-          "trunk": 20,
+          "trunk": 22,
           "lumbar": 0,
           "neck": -8,
           "hipFlex": 118,
-          "hipAbd": 45,
-          "hipRot": 30,
-          "kneeFlex": 115,
+          "hipAbd": 24,
+          "hipRot": 45,
+          "kneeFlex": 122,
           "ankleDorsi": 22,
           "shoulderFlex": 35,
           "shoulderAbd": 30,
           "shoulderRot": 0,
           "elbowFlex": 125,
           "forearm": 0,
-          "note": "Deep wide squat, toes out, hands clasped at the chest, heels down.",
+          "note": "Feet a little wider than the hips, toes well out, hands clasped at the chest; sit deep, knees over the toes, heels down.",
           "refs": [
             "tg-frogsquat"
           ]
@@ -6415,8 +7801,8 @@
           "lumbar": 0,
           "neck": -8,
           "hipFlex": 80,
-          "hipAbd": 45,
-          "hipRot": 30,
+          "hipAbd": 24,
+          "hipRot": 45,
           "kneeFlex": 75,
           "ankleDorsi": 14,
           "shoulderFlex": 35,
@@ -6424,20 +7810,20 @@
           "shoulderRot": 0,
           "elbowFlex": 125,
           "forearm": 0,
-          "note": "Drive the hips up, knees still bent; do not stand up.",
+          "note": "Push up until the knees are still clearly bent; do not stand up, then sink back down.",
           "refs": [
             "tg-frogsquat"
           ]
         },
         {
           "t": 1.0,
-          "trunk": 20,
+          "trunk": 22,
           "lumbar": 0,
           "neck": -8,
           "hipFlex": 118,
-          "hipAbd": 45,
-          "hipRot": 30,
-          "kneeFlex": 115,
+          "hipAbd": 24,
+          "hipRot": 45,
+          "kneeFlex": 122,
           "ankleDorsi": 22,
           "shoulderFlex": 35,
           "shoulderAbd": 30,
@@ -6448,17 +7834,17 @@
       ],
       "seconds": 2.5,
       "setup": [
-        "Feet wide, toes turned well out.",
+        "Feet a little wider than your hips, toes turned well out to the sides.",
         "Hands clasped at your chest."
       ],
       "steps": [
         {
           "phase": "Bottom",
-          "text": "Feet wide, toes turned well out, hands clasped at the chest; sit deep with the elbows inside the knees."
+          "text": "Sit deep with the toes turned well out, knees over the toes, hands clasped at the chest."
         },
         {
           "phase": "Rise",
-          "text": "Drive the hips up until the knees are bent about 75 degrees, then sink back down without standing up."
+          "text": "Rise with the knees still bent, then sink back down without standing up."
         }
       ],
       "cues": [
@@ -6637,7 +8023,8 @@
           "note": "Step the right foot forward, flat on the floor, knee over the ankle.",
           "refs": [
             "hinge-kneel"
-          ]
+          ],
+          "turnR": 8
         },
         {
           "t": 0.26,
@@ -6660,18 +8047,22 @@
           "note": "Push through the front foot and stand up, bringing the back foot through beside it.",
           "refs": [
             "hinge-kneel"
-          ]
+          ],
+          "stepR": 0.05,
+          "stepL": 0.05,
+          "turnR": 20,
+          "turnL": 20
         },
         {
           "t": 0.4,
           "phase": "Squat",
-          "trunk": 25,
+          "trunk": 33,
           "lumbar": 0,
           "neck": -8,
           "hipFlex": 125,
           "hipAbd": 30,
           "hipRot": 0,
-          "kneeFlex": 130,
+          "kneeFlex": 126,
           "ankleDorsi": 35,
           "fwdR": 0.45,
           "fwdL": 0.45,
@@ -6680,11 +8071,15 @@
           "shoulderRot": 0,
           "elbowFlex": 5,
           "forearm": 0,
-          "note": "Squat down to thighs level with the whole foot down.",
+          "note": "Squat down until the thighs are about level, whole foot down, knees over the toes.",
           "refs": [
-            "hinge-kneel",
-            "myer2014"
-          ]
+            "myer2014",
+            "straub2024"
+          ],
+          "stepR": 0.05,
+          "stepL": 0.05,
+          "turnR": 20,
+          "turnL": 20
         },
         {
           "t": 0.54,
@@ -6707,7 +8102,11 @@
           "note": "Stand tall.",
           "refs": [
             "hinge-kneel"
-          ]
+          ],
+          "stepR": 0.05,
+          "stepL": 0.05,
+          "turnR": 20,
+          "turnL": 20
         },
         {
           "t": 0.68,
@@ -6902,8 +8301,9 @@
       "id": "kneel",
       "name": "Kneeling squat",
       "match": "squat \\(on knees\\)|kneeling squat",
-      "change": "Kneeling on both knees, insteps flat behind: the hips sit back toward the heels and drive forward until the body is upright from the knees to the head. Only the hips and knees move; the shins stay on the floor.",
+      "change": "Kneeling on both knees: the hips sit back toward the heels and drive forward until the body is upright from the knees to the head. Only the hips and knees move; the shins stay on the floor.",
       "refs": [
+        "masterclass-kneel",
         "hinge-kneel"
       ],
       "keyframes": [
@@ -7092,7 +8492,7 @@
       "refs": [
         "fitnessdrum-deck",
         "motra-deck",
-        "liftmanual-deck"
+        "kbw-deck"
       ],
       "keyframes": [
         {
@@ -7116,7 +8516,8 @@
             "fitnessdrum-deck",
             "motra-deck",
             "liftmanual-deck"
-          ]
+          ],
+          "path": 0
         },
         {
           "t": 0.14,
@@ -7139,7 +8540,8 @@
             "fitnessdrum-deck",
             "motra-deck",
             "liftmanual-deck"
-          ]
+          ],
+          "path": 0
         },
         {
           "t": 0.26,
@@ -7162,7 +8564,8 @@
             "fitnessdrum-deck",
             "motra-deck",
             "liftmanual-deck"
-          ]
+          ],
+          "path": 0
         },
         {
           "t": 0.38,
@@ -7181,12 +8584,12 @@
           "shoulderRot": 0,
           "elbowFlex": 5,
           "forearm": 0,
-          "note": "Sit down onto the floor behind the heels, knees apart, the bell at the chest.",
+          "note": "Sit down onto the floor behind the heels, knees apart; hold the bell out in front to balance.",
           "refs": [
             "fitnessdrum-deck",
-            "motra-deck",
-            "liftmanual-deck"
-          ]
+            "kbw-deck"
+          ],
+          "path": 1
         },
         {
           "t": 0.5,
@@ -7194,7 +8597,7 @@
           "trunk": -95,
           "lumbar": 0,
           "neck": 15,
-          "hipFlex": 125,
+          "hipFlex": 100,
           "hipAbd": 28,
           "hipRot": 5,
           "kneeFlex": 105,
@@ -7205,13 +8608,13 @@
           "shoulderRot": 0,
           "elbowFlex": 5,
           "forearm": 0,
-          "note": "Roll back onto the upper back, lower back off the floor; knees bent toward the chest, feet off the floor.",
+          "note": "Roll back onto the upper back, chin tucked, knees bent and feet off the floor, the bell at the chest.",
           "refs": [
-            "fitnessdrum-deck",
             "motra-deck",
-            "liftmanual-deck"
+            "fitnessdrum-deck"
           ],
-          "roll": 1
+          "roll": 1,
+          "path": 0
         },
         {
           "t": 0.62,
@@ -7230,12 +8633,12 @@
           "shoulderRot": 0,
           "elbowFlex": 5,
           "forearm": 0,
-          "note": "Roll forward with momentum and plant the feet close to the hips.",
+          "note": "Roll forward, reach the bell forward for momentum and plant the feet close to the hips.",
           "refs": [
-            "fitnessdrum-deck",
-            "motra-deck",
-            "liftmanual-deck"
-          ]
+            "kbw-deck",
+            "fitnessdrum-deck"
+          ],
+          "path": 1
         },
         {
           "t": 0.74,
@@ -7258,7 +8661,8 @@
             "fitnessdrum-deck",
             "motra-deck",
             "liftmanual-deck"
-          ]
+          ],
+          "path": 0
         },
         {
           "t": 0.88,
@@ -7281,7 +8685,8 @@
             "fitnessdrum-deck",
             "motra-deck",
             "liftmanual-deck"
-          ]
+          ],
+          "path": 0
         },
         {
           "t": 1.0,
@@ -7297,7 +8702,8 @@
           "shoulderAbd": 8,
           "shoulderRot": 0,
           "elbowFlex": 5,
-          "forearm": 0
+          "forearm": 0,
+          "path": 0
         }
       ],
       "seconds": 6,
@@ -7320,7 +8726,7 @@
         },
         {
           "phase": "Sit",
-          "text": "Sit down onto the floor behind the heels."
+          "text": "Sit down onto the floor behind the heels, knees apart, the bell held out in front to balance."
         },
         {
           "phase": "Roll back",
@@ -7328,7 +8734,7 @@
         },
         {
           "phase": "Roll forward",
-          "text": "Roll forward with momentum and plant the feet close to the hips."
+          "text": "Roll forward, reach the bell forward for momentum and plant the feet close to the hips."
         },
         {
           "phase": "Stand",
@@ -7367,7 +8773,7 @@
           "cue": "Roll forward with momentum and plant the feet close to the hips.",
           "why": "Feet close to the hips let you come straight up into the squat.",
           "refs": [
-            "liftmanual-deck"
+            "fitnessdrum-deck"
           ]
         }
       ],
@@ -7631,270 +9037,287 @@
       "id": "side-to-wide",
       "name": "Side to wide squat",
       "match": "side to wide squat",
-      "change": "Feet together; step one foot out to a wide stance, toes turned out, and squat; stand, bring the foot back in, and repeat to the other side.",
+      "change": "Step one foot out to the side into a wide stance, squat on both legs, stand up and bring the foot back in; then do the same to the other side.",
       "refs": [
         "greenphysique-stepout",
-        "f24-stepout"
+        "lifetime-sumo"
       ],
       "keyframes": [
         {
           "t": 0.0,
           "phase": "Together",
           "trunk": 2,
-          "lumbar": 0,
-          "neck": 0,
           "hipFlex": 3,
-          "hipAbd": 5,
-          "hipRot": 10,
+          "hipAbd": 8,
+          "hipRot": 15,
           "kneeFlex": 3,
           "ankleDorsi": 2,
+          "lumbar": 0,
+          "neck": 0,
           "shoulderFlex": 0,
           "shoulderAbd": 8,
           "shoulderRot": 0,
           "elbowFlex": 5,
           "forearm": 0,
-          "note": "Stand with the feet together.",
+          "note": "Stand tall, feet hip width or closer, arms at the sides.",
           "refs": [
-            "greenphysique-stepout",
-            "f24-stepout"
+            "greenphysique-stepout"
           ]
         },
         {
-          "t": 0.08,
+          "t": 0.07,
           "phase": "Step out",
           "trunk": 2,
-          "lumbar": 0,
-          "neck": 0,
           "hipFlex": 3,
-          "hipAbd": 5,
-          "hipRot": 10,
+          "hipAbd": 8,
+          "hipRot": 15,
           "kneeFlex": 3,
           "ankleDorsi": 2,
+          "lumbar": 0,
+          "neck": 0,
+          "shoulderFlex": 0,
+          "shoulderAbd": 8,
+          "shoulderRot": 0,
+          "elbowFlex": 5,
+          "forearm": 0,
           "stepR": 0.15,
           "liftR": 0.08,
-          "shoulderFlex": 0,
-          "shoulderAbd": 8,
-          "shoulderRot": 0,
-          "elbowFlex": 5,
-          "forearm": 0,
-          "note": "Step the right foot out to the side.",
+          "turnR": 17,
+          "note": "Step the right foot out to the side; let the left foot turn out too.",
           "refs": [
-            "greenphysique-stepout",
-            "f24-stepout"
+            "greenphysique-stepout"
           ]
         },
         {
-          "t": 0.16,
+          "t": 0.14,
           "phase": "Wide",
-          "trunk": 3,
-          "lumbar": 0,
-          "neck": 0,
+          "trunk": 2,
           "hipFlex": 3,
-          "hipAbd": 30,
-          "hipRot": 40,
+          "hipAbd": 8,
+          "hipRot": 15,
           "kneeFlex": 3,
           "ankleDorsi": 2,
-          "stepR": 0.3,
+          "lumbar": 0,
+          "neck": 0,
           "shoulderFlex": 0,
           "shoulderAbd": 8,
           "shoulderRot": 0,
           "elbowFlex": 5,
           "forearm": 0,
-          "note": "Wide stance, toes out.",
+          "stepR": 0.3,
+          "turnR": 17,
+          "turnL": 17,
+          "note": "Set the foot down in a wide stance, toes of both feet turned out.",
           "refs": [
             "greenphysique-stepout",
-            "f24-stepout"
+            "lifetime-sumo"
           ]
         },
         {
-          "t": 0.28,
-          "phase": "Bottom",
-          "trunk": 20,
+          "t": 0.26,
+          "phase": "Squat",
+          "trunk": 31,
+          "hipFlex": 120,
+          "hipAbd": 26,
+          "hipRot": 5,
+          "kneeFlex": 118,
+          "ankleDorsi": 32,
           "lumbar": 0,
           "neck": -8,
-          "hipFlex": 118,
-          "hipAbd": 45,
-          "hipRot": 30,
-          "kneeFlex": 115,
-          "ankleDorsi": 22,
-          "stepR": 0.3,
           "shoulderFlex": 35,
           "shoulderAbd": 30,
           "shoulderRot": 0,
           "elbowFlex": 125,
           "forearm": 0,
-          "note": "Squat down, knees over the toes.",
+          "stepR": 0.3,
+          "turnR": 17,
+          "turnL": 17,
+          "note": "Squat until the thighs are about level, whole foot down, knees out over the toes.",
           "refs": [
             "greenphysique-stepout",
-            "f24-stepout"
+            "lifetime-sumo"
           ]
         },
         {
-          "t": 0.4,
+          "t": 0.38,
           "phase": "Stand",
-          "trunk": 3,
-          "lumbar": 0,
-          "neck": 0,
+          "trunk": 2,
           "hipFlex": 3,
-          "hipAbd": 30,
-          "hipRot": 40,
+          "hipAbd": 8,
+          "hipRot": 15,
           "kneeFlex": 3,
           "ankleDorsi": 2,
-          "stepR": 0.3,
+          "lumbar": 0,
+          "neck": 0,
           "shoulderFlex": 0,
           "shoulderAbd": 8,
           "shoulderRot": 0,
           "elbowFlex": 5,
           "forearm": 0,
-          "note": "Stand up.",
+          "stepR": 0.3,
+          "turnR": 17,
+          "turnL": 17,
+          "note": "Push through both feet and stand up, knees still out over the toes.",
           "refs": [
-            "greenphysique-stepout",
-            "f24-stepout"
+            "greenphysique-stepout"
           ]
         },
         {
-          "t": 0.46,
+          "t": 0.45,
           "trunk": 2,
-          "lumbar": 0,
-          "neck": 0,
           "hipFlex": 3,
-          "hipAbd": 5,
-          "hipRot": 10,
+          "hipAbd": 8,
+          "hipRot": 15,
           "kneeFlex": 3,
           "ankleDorsi": 2,
-          "stepR": 0.15,
-          "liftR": 0.08,
+          "lumbar": 0,
+          "neck": 0,
           "shoulderFlex": 0,
           "shoulderAbd": 8,
           "shoulderRot": 0,
           "elbowFlex": 5,
-          "forearm": 0
+          "forearm": 0,
+          "stepR": 0.15,
+          "liftR": 0.08,
+          "turnR": 17
         },
         {
-          "t": 0.52,
+          "t": 0.5,
           "phase": "Together",
           "trunk": 2,
-          "lumbar": 0,
-          "neck": 0,
           "hipFlex": 3,
-          "hipAbd": 5,
-          "hipRot": 10,
+          "hipAbd": 8,
+          "hipRot": 15,
           "kneeFlex": 3,
           "ankleDorsi": 2,
+          "lumbar": 0,
+          "neck": 0,
           "shoulderFlex": 0,
           "shoulderAbd": 8,
           "shoulderRot": 0,
           "elbowFlex": 5,
           "forearm": 0,
-          "note": "Bring the foot back in.",
+          "note": "Bring the right foot back in; stand tall.",
           "refs": [
-            "greenphysique-stepout",
-            "f24-stepout"
+            "greenphysique-stepout"
           ]
         },
         {
-          "t": 0.6,
+          "t": 0.57,
           "phase": "Other side",
           "trunk": 2,
-          "lumbar": 0,
-          "neck": 0,
           "hipFlex": 3,
-          "hipAbd": 5,
-          "hipRot": 10,
+          "hipAbd": 8,
+          "hipRot": 15,
           "kneeFlex": 3,
           "ankleDorsi": 2,
-          "stepL": 0.15,
-          "liftL": 0.08,
+          "lumbar": 0,
+          "neck": 0,
           "shoulderFlex": 0,
           "shoulderAbd": 8,
           "shoulderRot": 0,
           "elbowFlex": 5,
           "forearm": 0,
-          "note": "Step the left foot out.",
+          "stepL": 0.15,
+          "liftL": 0.08,
+          "turnL": 17,
+          "note": "Step out with the left foot and do the same.",
           "refs": [
-            "greenphysique-stepout",
-            "f24-stepout"
+            "greenphysique-stepout"
           ]
         },
         {
-          "t": 0.68,
-          "trunk": 3,
-          "lumbar": 0,
-          "neck": 0,
+          "t": 0.64,
+          "trunk": 2,
           "hipFlex": 3,
-          "hipAbd": 30,
-          "hipRot": 40,
+          "hipAbd": 8,
+          "hipRot": 15,
           "kneeFlex": 3,
           "ankleDorsi": 2,
-          "stepL": 0.3,
+          "lumbar": 0,
+          "neck": 0,
           "shoulderFlex": 0,
           "shoulderAbd": 8,
           "shoulderRot": 0,
           "elbowFlex": 5,
-          "forearm": 0
+          "forearm": 0,
+          "stepL": 0.3,
+          "turnR": 17,
+          "turnL": 17
         },
         {
-          "t": 0.8,
-          "trunk": 20,
+          "t": 0.76,
+          "phase": "Squat",
+          "trunk": 31,
+          "hipFlex": 120,
+          "hipAbd": 26,
+          "hipRot": 5,
+          "kneeFlex": 118,
+          "ankleDorsi": 32,
           "lumbar": 0,
           "neck": -8,
-          "hipFlex": 118,
-          "hipAbd": 45,
-          "hipRot": 30,
-          "kneeFlex": 115,
-          "ankleDorsi": 22,
-          "stepL": 0.3,
           "shoulderFlex": 35,
           "shoulderAbd": 30,
           "shoulderRot": 0,
           "elbowFlex": 125,
-          "forearm": 0
+          "forearm": 0,
+          "stepL": 0.3,
+          "turnR": 17,
+          "turnL": 17,
+          "note": "Squat to the other side the same way: thighs about level, knees over the toes.",
+          "refs": [
+            "greenphysique-stepout",
+            "lifetime-sumo"
+          ]
         },
         {
-          "t": 0.92,
-          "trunk": 3,
-          "lumbar": 0,
-          "neck": 0,
+          "t": 0.88,
+          "trunk": 2,
           "hipFlex": 3,
-          "hipAbd": 30,
-          "hipRot": 40,
+          "hipAbd": 8,
+          "hipRot": 15,
           "kneeFlex": 3,
           "ankleDorsi": 2,
-          "stepL": 0.3,
+          "lumbar": 0,
+          "neck": 0,
           "shoulderFlex": 0,
           "shoulderAbd": 8,
           "shoulderRot": 0,
           "elbowFlex": 5,
-          "forearm": 0
+          "forearm": 0,
+          "stepL": 0.3,
+          "turnR": 17,
+          "turnL": 17
         },
         {
-          "t": 0.96,
+          "t": 0.95,
           "trunk": 2,
-          "lumbar": 0,
-          "neck": 0,
           "hipFlex": 3,
-          "hipAbd": 5,
-          "hipRot": 10,
+          "hipAbd": 8,
+          "hipRot": 15,
           "kneeFlex": 3,
           "ankleDorsi": 2,
+          "lumbar": 0,
+          "neck": 0,
+          "shoulderFlex": 0,
+          "shoulderAbd": 8,
+          "shoulderRot": 0,
+          "elbowFlex": 5,
+          "forearm": 0,
           "stepL": 0.15,
           "liftL": 0.08,
-          "shoulderFlex": 0,
-          "shoulderAbd": 8,
-          "shoulderRot": 0,
-          "elbowFlex": 5,
-          "forearm": 0
+          "turnL": 17
         },
         {
           "t": 1.0,
           "trunk": 2,
-          "lumbar": 0,
-          "neck": 0,
           "hipFlex": 3,
-          "hipAbd": 5,
-          "hipRot": 10,
+          "hipAbd": 8,
+          "hipRot": 15,
           "kneeFlex": 3,
           "ankleDorsi": 2,
+          "lumbar": 0,
+          "neck": 0,
           "shoulderFlex": 0,
           "shoulderAbd": 8,
           "shoulderRot": 0,
@@ -7904,13 +9327,12 @@
       ],
       "seconds": 8,
       "setup": [
-        "Stand with the feet together.",
-        "Arms at your sides."
+        "Stand with the feet hip width or closer, arms at your sides."
       ],
       "steps": [
         {
           "phase": "Together",
-          "text": "Stand tall, feet together."
+          "text": "Stand tall, feet hip width or closer."
         },
         {
           "phase": "Step out",
@@ -7921,8 +9343,8 @@
           "text": "Set it down in a wide stance, toes turned out."
         },
         {
-          "phase": "Bottom",
-          "text": "Squat until the thighs are level, knees out over the toes, whole foot down."
+          "phase": "Squat",
+          "text": "Squat on both legs until the thighs are about level, knees out over the toes, whole foot down."
         },
         {
           "phase": "Stand",
@@ -7995,7 +9417,7 @@
           "name": "Heels lift",
           "looks": "The heels come off the floor and weight shifts to the toes.",
           "fix": "Sit back a little more, or squat with your heels on small plates.",
-          "why": "Limited ankle bend; it tips you and any weight forward and lets the knees cave in.",
+          "why": "Limited ankle bend; the weight moves onto the toes and the knees cave in.",
           "pose": {
             "ankleDorsi": -12,
             "kneeFlex": 5
@@ -8007,7 +9429,7 @@
           "refs": [
             "macrum2012"
           ],
-          "phase": "Bottom"
+          "phase": "Squat"
         },
         {
           "id": "round",
@@ -8028,7 +9450,7 @@
             "hartmann2013",
             "myer2014"
           ],
-          "phase": "Bottom"
+          "phase": "Squat"
         },
         {
           "id": "goodmorning",
@@ -8057,252 +9479,287 @@
       "id": "step-out",
       "name": "Squat step out",
       "match": "squat step out",
-      "change": "A band round the thighs above the knees. From the feet together in a quarter squat, step out one foot then the other to a wide stance against the band, squat, and step back in the same way.",
+      "change": "A band round the thighs just above the knees. Step one foot out to the side into a wide stance, squat on both legs, stand up and bring the foot back in; then do the same to the other side.",
       "refs": [
         "greenphysique-stepout",
-        "f24-stepout"
+        "lifetime-sumo"
       ],
       "keyframes": [
         {
           "t": 0.0,
           "phase": "Together",
-          "trunk": 8,
-          "lumbar": 0,
-          "neck": -2,
-          "hipFlex": 30,
+          "trunk": 2,
+          "hipFlex": 3,
           "hipAbd": 8,
-          "hipRot": 10,
-          "kneeFlex": 35,
-          "ankleDorsi": 10,
+          "hipRot": 15,
+          "kneeFlex": 3,
+          "ankleDorsi": 2,
+          "lumbar": 0,
+          "neck": 0,
           "shoulderFlex": 0,
           "shoulderAbd": 8,
           "shoulderRot": 0,
           "elbowFlex": 5,
           "forearm": 0,
-          "note": "Feet together, knees a little bent, band above the knees.",
+          "note": "Stand tall, feet hip width or closer, the band just above the knees, arms at the sides.",
           "refs": [
-            "greenphysique-stepout",
-            "f24-stepout"
+            "greenphysique-stepout"
           ]
         },
         {
-          "t": 0.08,
-          "phase": "Step right",
-          "trunk": 8,
-          "lumbar": 0,
-          "neck": -2,
-          "hipFlex": 30,
+          "t": 0.07,
+          "phase": "Step out",
+          "trunk": 2,
+          "hipFlex": 3,
           "hipAbd": 8,
-          "hipRot": 10,
-          "kneeFlex": 35,
-          "ankleDorsi": 10,
-          "stepR": 0.11,
-          "liftR": 0.07,
+          "hipRot": 15,
+          "kneeFlex": 3,
+          "ankleDorsi": 2,
+          "lumbar": 0,
+          "neck": 0,
           "shoulderFlex": 0,
           "shoulderAbd": 8,
           "shoulderRot": 0,
           "elbowFlex": 5,
           "forearm": 0,
-          "note": "Step the right foot out.",
+          "stepR": 0.15,
+          "liftR": 0.08,
+          "turnR": 17,
+          "note": "Step the right foot out to the side against the band.",
           "refs": [
-            "greenphysique-stepout",
-            "f24-stepout"
+            "greenphysique-stepout"
           ]
         },
         {
-          "t": 0.16,
-          "trunk": 8,
-          "lumbar": 0,
-          "neck": -2,
-          "hipFlex": 30,
+          "t": 0.14,
+          "phase": "Wide",
+          "trunk": 2,
+          "hipFlex": 3,
           "hipAbd": 8,
-          "hipRot": 10,
-          "kneeFlex": 35,
-          "ankleDorsi": 10,
-          "stepR": 0.22,
-          "shoulderFlex": 0,
-          "shoulderAbd": 8,
-          "shoulderRot": 0,
-          "elbowFlex": 5,
-          "forearm": 0
-        },
-        {
-          "t": 0.24,
-          "phase": "Step left",
-          "trunk": 8,
+          "hipRot": 15,
+          "kneeFlex": 3,
+          "ankleDorsi": 2,
           "lumbar": 0,
-          "neck": -2,
-          "hipFlex": 30,
-          "hipAbd": 8,
-          "hipRot": 10,
-          "kneeFlex": 35,
-          "ankleDorsi": 10,
-          "stepR": 0.22,
-          "stepL": 0.11,
-          "liftL": 0.07,
+          "neck": 0,
           "shoulderFlex": 0,
           "shoulderAbd": 8,
           "shoulderRot": 0,
           "elbowFlex": 5,
           "forearm": 0,
-          "note": "Step the left foot out, keeping the band tight.",
+          "stepR": 0.3,
+          "turnR": 17,
+          "turnL": 17,
+          "note": "Set the foot down in a wide stance, toes of both feet turned out.",
           "refs": [
             "greenphysique-stepout",
-            "f24-stepout"
+            "lifetime-sumo"
           ]
         },
         {
-          "t": 0.32,
-          "trunk": 8,
-          "lumbar": 0,
-          "neck": -2,
-          "hipFlex": 30,
-          "hipAbd": 20,
-          "hipRot": 10,
-          "kneeFlex": 35,
-          "ankleDorsi": 10,
-          "stepR": 0.22,
-          "stepL": 0.22,
-          "shoulderFlex": 0,
-          "shoulderAbd": 8,
-          "shoulderRot": 0,
-          "elbowFlex": 5,
-          "forearm": 0
-        },
-        {
-          "t": 0.46,
+          "t": 0.26,
           "phase": "Squat",
-          "trunk": 25,
+          "trunk": 31,
+          "hipFlex": 120,
+          "hipAbd": 26,
+          "hipRot": 5,
+          "kneeFlex": 118,
+          "ankleDorsi": 32,
           "lumbar": 0,
           "neck": -8,
-          "hipFlex": 125,
-          "hipAbd": 30,
-          "hipRot": 0,
-          "kneeFlex": 130,
-          "ankleDorsi": 35,
-          "stepR": 0.22,
-          "stepL": 0.22,
           "shoulderFlex": 35,
           "shoulderAbd": 30,
           "shoulderRot": 0,
           "elbowFlex": 125,
           "forearm": 0,
-          "note": "Squat, pushing the knees out against the band.",
+          "stepR": 0.3,
+          "turnR": 17,
+          "turnL": 17,
+          "note": "Squat until the thighs are about level, whole foot down, knees pushed out against the band over the toes.",
           "refs": [
             "greenphysique-stepout",
-            "f24-stepout"
+            "lifetime-sumo"
           ]
         },
         {
-          "t": 0.6,
+          "t": 0.38,
           "phase": "Stand",
-          "trunk": 8,
+          "trunk": 2,
+          "hipFlex": 3,
+          "hipAbd": 8,
+          "hipRot": 15,
+          "kneeFlex": 3,
+          "ankleDorsi": 2,
           "lumbar": 0,
-          "neck": -2,
-          "hipFlex": 30,
-          "hipAbd": 20,
-          "hipRot": 10,
-          "kneeFlex": 35,
-          "ankleDorsi": 10,
-          "stepR": 0.22,
-          "stepL": 0.22,
+          "neck": 0,
           "shoulderFlex": 0,
           "shoulderAbd": 8,
           "shoulderRot": 0,
           "elbowFlex": 5,
           "forearm": 0,
-          "note": "Back up to the quarter squat.",
+          "stepR": 0.3,
+          "turnR": 17,
+          "turnL": 17,
+          "note": "Push through both feet and stand up, knees still out over the toes.",
           "refs": [
-            "greenphysique-stepout",
-            "f24-stepout"
+            "greenphysique-stepout"
           ]
         },
         {
-          "t": 0.68,
-          "phase": "Step in",
-          "trunk": 8,
-          "lumbar": 0,
-          "neck": -2,
-          "hipFlex": 30,
+          "t": 0.45,
+          "trunk": 2,
+          "hipFlex": 3,
           "hipAbd": 8,
-          "hipRot": 10,
-          "kneeFlex": 35,
-          "ankleDorsi": 10,
-          "stepR": 0.11,
-          "stepL": 0.22,
-          "liftR": 0.07,
+          "hipRot": 15,
+          "kneeFlex": 3,
+          "ankleDorsi": 2,
+          "lumbar": 0,
+          "neck": 0,
           "shoulderFlex": 0,
           "shoulderAbd": 8,
           "shoulderRot": 0,
           "elbowFlex": 5,
           "forearm": 0,
-          "note": "Step the right foot in, then the left.",
+          "stepR": 0.15,
+          "liftR": 0.08,
+          "turnR": 17
+        },
+        {
+          "t": 0.5,
+          "phase": "Together",
+          "trunk": 2,
+          "hipFlex": 3,
+          "hipAbd": 8,
+          "hipRot": 15,
+          "kneeFlex": 3,
+          "ankleDorsi": 2,
+          "lumbar": 0,
+          "neck": 0,
+          "shoulderFlex": 0,
+          "shoulderAbd": 8,
+          "shoulderRot": 0,
+          "elbowFlex": 5,
+          "forearm": 0,
+          "note": "Bring the right foot back in; stand tall.",
           "refs": [
-            "greenphysique-stepout",
-            "f24-stepout"
+            "greenphysique-stepout"
           ]
+        },
+        {
+          "t": 0.57,
+          "phase": "Other side",
+          "trunk": 2,
+          "hipFlex": 3,
+          "hipAbd": 8,
+          "hipRot": 15,
+          "kneeFlex": 3,
+          "ankleDorsi": 2,
+          "lumbar": 0,
+          "neck": 0,
+          "shoulderFlex": 0,
+          "shoulderAbd": 8,
+          "shoulderRot": 0,
+          "elbowFlex": 5,
+          "forearm": 0,
+          "stepL": 0.15,
+          "liftL": 0.08,
+          "turnL": 17,
+          "note": "Step out with the left foot and do the same.",
+          "refs": [
+            "greenphysique-stepout"
+          ]
+        },
+        {
+          "t": 0.64,
+          "trunk": 2,
+          "hipFlex": 3,
+          "hipAbd": 8,
+          "hipRot": 15,
+          "kneeFlex": 3,
+          "ankleDorsi": 2,
+          "lumbar": 0,
+          "neck": 0,
+          "shoulderFlex": 0,
+          "shoulderAbd": 8,
+          "shoulderRot": 0,
+          "elbowFlex": 5,
+          "forearm": 0,
+          "stepL": 0.3,
+          "turnR": 17,
+          "turnL": 17
         },
         {
           "t": 0.76,
-          "trunk": 8,
+          "phase": "Squat",
+          "trunk": 31,
+          "hipFlex": 120,
+          "hipAbd": 26,
+          "hipRot": 5,
+          "kneeFlex": 118,
+          "ankleDorsi": 32,
           "lumbar": 0,
-          "neck": -2,
-          "hipFlex": 30,
-          "hipAbd": 8,
-          "hipRot": 10,
-          "kneeFlex": 35,
-          "ankleDorsi": 10,
-          "stepL": 0.22,
-          "shoulderFlex": 0,
-          "shoulderAbd": 8,
+          "neck": -8,
+          "shoulderFlex": 35,
+          "shoulderAbd": 30,
           "shoulderRot": 0,
-          "elbowFlex": 5,
-          "forearm": 0
+          "elbowFlex": 125,
+          "forearm": 0,
+          "stepL": 0.3,
+          "turnR": 17,
+          "turnL": 17,
+          "note": "Squat to the other side the same way: thighs about level, knees over the toes.",
+          "refs": [
+            "greenphysique-stepout",
+            "lifetime-sumo"
+          ]
         },
         {
-          "t": 0.84,
-          "trunk": 8,
-          "lumbar": 0,
-          "neck": -2,
-          "hipFlex": 30,
+          "t": 0.88,
+          "trunk": 2,
+          "hipFlex": 3,
           "hipAbd": 8,
-          "hipRot": 10,
-          "kneeFlex": 35,
-          "ankleDorsi": 10,
-          "stepL": 0.11,
-          "liftL": 0.07,
+          "hipRot": 15,
+          "kneeFlex": 3,
+          "ankleDorsi": 2,
+          "lumbar": 0,
+          "neck": 0,
           "shoulderFlex": 0,
           "shoulderAbd": 8,
           "shoulderRot": 0,
           "elbowFlex": 5,
-          "forearm": 0
+          "forearm": 0,
+          "stepL": 0.3,
+          "turnR": 17,
+          "turnL": 17
         },
         {
-          "t": 0.92,
-          "trunk": 8,
-          "lumbar": 0,
-          "neck": -2,
-          "hipFlex": 30,
+          "t": 0.95,
+          "trunk": 2,
+          "hipFlex": 3,
           "hipAbd": 8,
-          "hipRot": 10,
-          "kneeFlex": 35,
-          "ankleDorsi": 10,
+          "hipRot": 15,
+          "kneeFlex": 3,
+          "ankleDorsi": 2,
+          "lumbar": 0,
+          "neck": 0,
           "shoulderFlex": 0,
           "shoulderAbd": 8,
           "shoulderRot": 0,
           "elbowFlex": 5,
-          "forearm": 0
+          "forearm": 0,
+          "stepL": 0.15,
+          "liftL": 0.08,
+          "turnL": 17
         },
         {
           "t": 1.0,
-          "trunk": 8,
-          "lumbar": 0,
-          "neck": -2,
-          "hipFlex": 30,
+          "trunk": 2,
+          "hipFlex": 3,
           "hipAbd": 8,
-          "hipRot": 10,
-          "kneeFlex": 35,
-          "ankleDorsi": 10,
+          "hipRot": 15,
+          "kneeFlex": 3,
+          "ankleDorsi": 2,
+          "lumbar": 0,
+          "neck": 0,
           "shoulderFlex": 0,
           "shoulderAbd": 8,
           "shoulderRot": 0,
@@ -8313,32 +9770,32 @@
       "seconds": 7,
       "setup": [
         "Put a band round the thighs just above the knees.",
-        "Stand with the feet together in a quarter squat."
+        "Stand with the feet hip width or closer, arms at your sides."
       ],
       "steps": [
         {
           "phase": "Together",
-          "text": "Feet together in a quarter squat, a band round the thighs above the knees."
+          "text": "Stand tall, feet hip width or closer."
         },
         {
-          "phase": "Step right",
-          "text": "Step the right foot out against the band, staying low."
+          "phase": "Step out",
+          "text": "Step one foot out to the side against the band."
         },
         {
-          "phase": "Step left",
-          "text": "Step the left foot out to a wide stance."
+          "phase": "Wide",
+          "text": "Set it down in a wide stance, toes turned out."
         },
         {
           "phase": "Squat",
-          "text": "Squat until the thighs are level, knees pushing out against the band."
+          "text": "Squat on both legs until the thighs are about level, knees out over the toes, whole foot down."
         },
         {
           "phase": "Stand",
-          "text": "Rise back to the quarter squat."
+          "text": "Stand up and bring the foot back in."
         },
         {
-          "phase": "Step in",
-          "text": "Step back in one foot at a time, keeping tension on the band."
+          "phase": "Other side",
+          "text": "Repeat, stepping out with the other foot."
         }
       ],
       "cues": [
@@ -8347,8 +9804,7 @@
           "cue": "Keep the band tight: the knees push out the whole time.",
           "why": "The band works the hip muscles that keep the knees from caving in.",
           "refs": [
-            "greenphysique-stepout",
-            "f24-stepout"
+            "greenphysique-stepout"
           ]
         },
         {
@@ -8403,7 +9859,7 @@
           "name": "Heels lift",
           "looks": "The heels come off the floor and weight shifts to the toes.",
           "fix": "Sit back a little more, or squat with your heels on small plates.",
-          "why": "Limited ankle bend; it pushes the bar forward and the knees inward.",
+          "why": "Limited ankle bend; the weight moves onto the toes and the knees cave in.",
           "pose": {
             "ankleDorsi": -12,
             "kneeFlex": 5
@@ -8445,274 +9901,287 @@
       "id": "lateral-step",
       "name": "Lateral step and squat",
       "match": "lateral step and squat|step out from squat",
-      "change": "Step sideways to a wide stance and squat; the trailing foot follows to a normal stance; then step back the other way and squat again.",
+      "change": "Step one foot out to the side into a wide stance, squat on both legs, stand up and bring the foot back in; then do the same to the other side.",
       "refs": [
         "greenphysique-stepout",
-        "f24-stepout"
+        "lifetime-sumo"
       ],
       "keyframes": [
         {
           "t": 0.0,
-          "phase": "Top",
+          "phase": "Together",
           "trunk": 2,
-          "lumbar": 0,
-          "neck": 0,
           "hipFlex": 3,
-          "hipAbd": 15,
-          "hipRot": 20,
+          "hipAbd": 8,
+          "hipRot": 15,
           "kneeFlex": 3,
           "ankleDorsi": 2,
+          "lumbar": 0,
+          "neck": 0,
           "shoulderFlex": 0,
           "shoulderAbd": 8,
           "shoulderRot": 0,
           "elbowFlex": 5,
           "forearm": 0,
-          "note": "Stand with the feet hip width apart.",
+          "note": "Stand tall, feet hip width or closer, arms at the sides.",
           "refs": [
-            "greenphysique-stepout",
-            "f24-stepout"
+            "greenphysique-stepout"
           ]
         },
         {
-          "t": 0.08,
-          "phase": "Step",
+          "t": 0.07,
+          "phase": "Step out",
           "trunk": 2,
-          "lumbar": 0,
-          "neck": 0,
           "hipFlex": 3,
-          "hipAbd": 15,
-          "hipRot": 20,
+          "hipAbd": 8,
+          "hipRot": 15,
           "kneeFlex": 3,
           "ankleDorsi": 2,
+          "lumbar": 0,
+          "neck": 0,
+          "shoulderFlex": 0,
+          "shoulderAbd": 8,
+          "shoulderRot": 0,
+          "elbowFlex": 5,
+          "forearm": 0,
           "stepR": 0.15,
           "liftR": 0.08,
+          "turnR": 17,
+          "note": "Step the right foot out to the side; let the left foot turn out too.",
+          "refs": [
+            "greenphysique-stepout"
+          ]
+        },
+        {
+          "t": 0.14,
+          "phase": "Wide",
+          "trunk": 2,
+          "hipFlex": 3,
+          "hipAbd": 8,
+          "hipRot": 15,
+          "kneeFlex": 3,
+          "ankleDorsi": 2,
+          "lumbar": 0,
+          "neck": 0,
           "shoulderFlex": 0,
           "shoulderAbd": 8,
           "shoulderRot": 0,
           "elbowFlex": 5,
           "forearm": 0,
-          "note": "Step the right foot out to the side.",
+          "stepR": 0.3,
+          "turnR": 17,
+          "turnL": 17,
+          "note": "Set the foot down in a wide stance, toes of both feet turned out.",
           "refs": [
             "greenphysique-stepout",
-            "f24-stepout"
+            "lifetime-sumo"
           ]
         },
         {
-          "t": 0.16,
-          "trunk": 2,
-          "lumbar": 0,
-          "neck": 0,
-          "hipFlex": 3,
-          "hipAbd": 15,
-          "hipRot": 20,
-          "kneeFlex": 3,
-          "ankleDorsi": 2,
-          "stepR": 0.3,
-          "shoulderFlex": 0,
-          "shoulderAbd": 8,
-          "shoulderRot": 0,
-          "elbowFlex": 5,
-          "forearm": 0
-        },
-        {
-          "t": 0.3,
+          "t": 0.26,
           "phase": "Squat",
-          "trunk": 25,
+          "trunk": 31,
+          "hipFlex": 120,
+          "hipAbd": 26,
+          "hipRot": 5,
+          "kneeFlex": 118,
+          "ankleDorsi": 32,
           "lumbar": 0,
           "neck": -8,
-          "hipFlex": 125,
-          "hipAbd": 30,
-          "hipRot": 0,
-          "kneeFlex": 130,
-          "ankleDorsi": 35,
-          "stepR": 0.3,
           "shoulderFlex": 35,
           "shoulderAbd": 30,
           "shoulderRot": 0,
           "elbowFlex": 125,
           "forearm": 0,
-          "note": "Squat in the wide stance.",
+          "stepR": 0.3,
+          "turnR": 17,
+          "turnL": 17,
+          "note": "Squat until the thighs are about level, whole foot down, knees out over the toes.",
           "refs": [
             "greenphysique-stepout",
-            "f24-stepout"
+            "lifetime-sumo"
           ]
         },
         {
-          "t": 0.42,
+          "t": 0.38,
           "phase": "Stand",
           "trunk": 2,
-          "lumbar": 0,
-          "neck": 0,
           "hipFlex": 3,
-          "hipAbd": 15,
-          "hipRot": 20,
+          "hipAbd": 8,
+          "hipRot": 15,
           "kneeFlex": 3,
           "ankleDorsi": 2,
-          "stepR": 0.3,
+          "lumbar": 0,
+          "neck": 0,
           "shoulderFlex": 0,
           "shoulderAbd": 8,
           "shoulderRot": 0,
           "elbowFlex": 5,
           "forearm": 0,
-          "note": "Stand up.",
+          "stepR": 0.3,
+          "turnR": 17,
+          "turnL": 17,
+          "note": "Push through both feet and stand up, knees still out over the toes.",
           "refs": [
-            "greenphysique-stepout",
-            "f24-stepout"
+            "greenphysique-stepout"
           ]
+        },
+        {
+          "t": 0.45,
+          "trunk": 2,
+          "hipFlex": 3,
+          "hipAbd": 8,
+          "hipRot": 15,
+          "kneeFlex": 3,
+          "ankleDorsi": 2,
+          "lumbar": 0,
+          "neck": 0,
+          "shoulderFlex": 0,
+          "shoulderAbd": 8,
+          "shoulderRot": 0,
+          "elbowFlex": 5,
+          "forearm": 0,
+          "stepR": 0.15,
+          "liftR": 0.08,
+          "turnR": 17
         },
         {
           "t": 0.5,
-          "phase": "Follow",
+          "phase": "Together",
           "trunk": 2,
-          "lumbar": 0,
-          "neck": 0,
           "hipFlex": 3,
-          "hipAbd": 15,
-          "hipRot": 20,
+          "hipAbd": 8,
+          "hipRot": 15,
           "kneeFlex": 3,
           "ankleDorsi": 2,
-          "stepR": 0.3,
-          "stepL": -0.15,
-          "liftL": 0.08,
+          "lumbar": 0,
+          "neck": 0,
           "shoulderFlex": 0,
           "shoulderAbd": 8,
           "shoulderRot": 0,
           "elbowFlex": 5,
           "forearm": 0,
-          "note": "Bring the left foot in after it.",
+          "note": "Bring the right foot back in; stand tall.",
           "refs": [
-            "greenphysique-stepout",
-            "f24-stepout"
+            "greenphysique-stepout"
           ]
         },
         {
-          "t": 0.58,
+          "t": 0.57,
+          "phase": "Other side",
           "trunk": 2,
-          "lumbar": 0,
-          "neck": 0,
           "hipFlex": 3,
-          "hipAbd": 15,
-          "hipRot": 20,
+          "hipAbd": 8,
+          "hipRot": 15,
           "kneeFlex": 3,
           "ankleDorsi": 2,
-          "stepR": 0.3,
-          "stepL": -0.3,
-          "shoulderFlex": 0,
-          "shoulderAbd": 8,
-          "shoulderRot": 0,
-          "elbowFlex": 5,
-          "forearm": 0
-        },
-        {
-          "t": 0.66,
-          "phase": "Step back",
-          "trunk": 2,
           "lumbar": 0,
           "neck": 0,
-          "hipFlex": 3,
-          "hipAbd": 15,
-          "hipRot": 20,
-          "kneeFlex": 3,
-          "ankleDorsi": 2,
-          "stepR": 0.3,
-          "stepL": -0.15,
-          "liftL": 0.08,
           "shoulderFlex": 0,
           "shoulderAbd": 8,
           "shoulderRot": 0,
           "elbowFlex": 5,
           "forearm": 0,
-          "note": "Step the left foot back out.",
+          "stepL": 0.15,
+          "liftL": 0.08,
+          "turnL": 17,
+          "note": "Step out with the left foot and do the same.",
           "refs": [
-            "greenphysique-stepout",
-            "f24-stepout"
+            "greenphysique-stepout"
           ]
         },
         {
-          "t": 0.72,
+          "t": 0.64,
           "trunk": 2,
-          "lumbar": 0,
-          "neck": 0,
           "hipFlex": 3,
-          "hipAbd": 15,
-          "hipRot": 20,
+          "hipAbd": 8,
+          "hipRot": 15,
           "kneeFlex": 3,
           "ankleDorsi": 2,
-          "stepR": 0.3,
+          "lumbar": 0,
+          "neck": 0,
           "shoulderFlex": 0,
           "shoulderAbd": 8,
           "shoulderRot": 0,
           "elbowFlex": 5,
-          "forearm": 0
+          "forearm": 0,
+          "stepL": 0.3,
+          "turnR": 17,
+          "turnL": 17
         },
         {
-          "t": 0.84,
+          "t": 0.76,
           "phase": "Squat",
-          "trunk": 25,
+          "trunk": 31,
+          "hipFlex": 120,
+          "hipAbd": 26,
+          "hipRot": 5,
+          "kneeFlex": 118,
+          "ankleDorsi": 32,
           "lumbar": 0,
           "neck": -8,
-          "hipFlex": 125,
-          "hipAbd": 30,
-          "hipRot": 0,
-          "kneeFlex": 130,
-          "ankleDorsi": 35,
-          "stepR": 0.3,
           "shoulderFlex": 35,
           "shoulderAbd": 30,
           "shoulderRot": 0,
           "elbowFlex": 125,
           "forearm": 0,
-          "note": "Squat again.",
+          "stepL": 0.3,
+          "turnR": 17,
+          "turnL": 17,
+          "note": "Squat to the other side the same way: thighs about level, knees over the toes.",
           "refs": [
             "greenphysique-stepout",
-            "f24-stepout"
+            "lifetime-sumo"
           ]
         },
         {
-          "t": 0.92,
+          "t": 0.88,
           "trunk": 2,
-          "lumbar": 0,
-          "neck": 0,
           "hipFlex": 3,
-          "hipAbd": 15,
-          "hipRot": 20,
+          "hipAbd": 8,
+          "hipRot": 15,
           "kneeFlex": 3,
           "ankleDorsi": 2,
-          "stepR": 0.3,
+          "lumbar": 0,
+          "neck": 0,
           "shoulderFlex": 0,
           "shoulderAbd": 8,
           "shoulderRot": 0,
           "elbowFlex": 5,
-          "forearm": 0
+          "forearm": 0,
+          "stepL": 0.3,
+          "turnR": 17,
+          "turnL": 17
         },
         {
-          "t": 0.96,
+          "t": 0.95,
           "trunk": 2,
-          "lumbar": 0,
-          "neck": 0,
           "hipFlex": 3,
-          "hipAbd": 15,
-          "hipRot": 20,
+          "hipAbd": 8,
+          "hipRot": 15,
           "kneeFlex": 3,
           "ankleDorsi": 2,
-          "stepR": 0.15,
-          "liftR": 0.08,
+          "lumbar": 0,
+          "neck": 0,
           "shoulderFlex": 0,
           "shoulderAbd": 8,
           "shoulderRot": 0,
           "elbowFlex": 5,
-          "forearm": 0
+          "forearm": 0,
+          "stepL": 0.15,
+          "liftL": 0.08,
+          "turnL": 17
         },
         {
           "t": 1.0,
           "trunk": 2,
-          "lumbar": 0,
-          "neck": 0,
           "hipFlex": 3,
-          "hipAbd": 15,
-          "hipRot": 20,
+          "hipAbd": 8,
+          "hipRot": 15,
           "kneeFlex": 3,
           "ankleDorsi": 2,
+          "lumbar": 0,
+          "neck": 0,
           "shoulderFlex": 0,
           "shoulderAbd": 8,
           "shoulderRot": 0,
@@ -8722,33 +10191,32 @@
       ],
       "seconds": 8,
       "setup": [
-        "Feet together; with a band, put it round the thighs above the knees.",
-        "Arms in front for balance."
+        "Stand with the feet hip width or closer, arms at your sides."
       ],
       "steps": [
         {
-          "phase": "Top",
-          "text": "Stand tall, feet about hip width."
+          "phase": "Together",
+          "text": "Stand tall, feet hip width or closer."
         },
         {
-          "phase": "Step",
-          "text": "Step sideways to a wide stance."
+          "phase": "Step out",
+          "text": "Step one foot out to the side."
+        },
+        {
+          "phase": "Wide",
+          "text": "Set it down in a wide stance, toes turned out."
         },
         {
           "phase": "Squat",
-          "text": "Squat until the thighs are level, knees out over the toes, whole foot down."
+          "text": "Squat on both legs until the thighs are about level, knees out over the toes, whole foot down."
         },
         {
           "phase": "Stand",
-          "text": "Stand up."
+          "text": "Stand up and bring the foot back in."
         },
         {
-          "phase": "Follow",
-          "text": "Bring the trailing foot in to a normal stance."
-        },
-        {
-          "phase": "Step back",
-          "text": "Step back the other way and squat again."
+          "phase": "Other side",
+          "text": "Repeat, stepping out with the other foot."
         }
       ],
       "cues": [
@@ -8813,7 +10281,7 @@
           "name": "Heels lift",
           "looks": "The heels come off the floor and weight shifts to the toes.",
           "fix": "Sit back a little more, or squat with your heels on small plates.",
-          "why": "Limited ankle bend; it pushes the bar forward and the knees inward.",
+          "why": "Limited ankle bend; the weight moves onto the toes and the knees cave in.",
           "pose": {
             "ankleDorsi": -12,
             "kneeFlex": 5
@@ -9019,7 +10487,8 @@
       "match": "power pull",
       "change": "One suspension handle in the right hand, facing the anchor. Squat with the right arm long; drive up and row the handle to the ribs as the chest turns to the right and the free arm reaches forward.",
       "refs": [
-        "ace-squatrow"
+        "motra-powerpull",
+        "myer2014"
       ],
       "keyframes": [
         {
@@ -9046,13 +10515,13 @@
           "trunkRot": 30,
           "note": "Standing tall, the right hand rowed in to the ribs, chest turned right, left arm reaching forward.",
           "refs": [
-            "ace-squatrow"
+            "motra-powerpull"
           ]
         },
         {
           "t": 0.4,
           "phase": "Bottom",
-          "trunk": 25,
+          "trunk": 31,
           "lumbar": 0,
           "neck": -8,
           "hipFlex": 125,
@@ -9072,14 +10541,14 @@
           "shoulderRotL": 0,
           "note": "Squat with the right arm straight toward the anchor, chest square to it.",
           "refs": [
-            "ace-squatrow",
+            "motra-powerpull",
             "myer2014"
           ]
         },
         {
           "t": 0.7,
           "phase": "Drive",
-          "trunk": 14,
+          "trunk": 17,
           "lumbar": 0,
           "neck": -4,
           "hipFlex": 57,
@@ -9100,7 +10569,8 @@
           "trunkRot": 15,
           "note": "Drive up and pull, turning the chest.",
           "refs": [
-            "ace-squatrow"
+            "motra-powerpull",
+            "myer2014"
           ]
         },
         {
@@ -9127,7 +10597,7 @@
           "trunkRot": 30,
           "note": "Finish tall, handle at the ribs.",
           "refs": [
-            "ace-squatrow"
+            "motra-powerpull"
           ]
         },
         {
@@ -9200,7 +10670,7 @@
           "cue": "Drive with the legs, then row; the chest turns toward the working arm.",
           "why": "Legs and back work in one motion.",
           "refs": [
-            "ace-squatrow"
+            "motra-powerpull"
           ]
         },
         {
@@ -9208,7 +10678,7 @@
           "cue": "Keep the body straight from head to heels as you pull.",
           "why": "A sagging hip or rounded back leaks the force of the legs.",
           "refs": [
-            "ace-squatrow"
+            "motra-powerpull"
           ]
         }
       ],
@@ -9262,7 +10732,7 @@
       "match": "low bar",
       "change": "The bar sits lower on the back, on the rear shoulders below the ridge of the shoulder blades: the trunk leans further forward and the knees bend a little less, which puts more of the work on the hips.",
       "refs": [
-        "glassbrook2017",
+        "glassbrook2019",
         "barbelllogic-squat",
         "hk-squat"
       ],
@@ -9287,7 +10757,7 @@
           },
           "note": "Bar low on the back, just below the ridge of the shoulder blades on the rear shoulders; hands a little wider, wrists straight.",
           "refs": [
-            "glassbrook2017",
+            "glassbrook2019",
             "barbelllogic-squat",
             "hk-squat"
           ]
@@ -9295,7 +10765,7 @@
         {
           "t": 0.33,
           "phase": "Lower",
-          "trunk": 28,
+          "trunk": 25,
           "lumbar": 0,
           "neck": -10,
           "hipFlex": 70,
@@ -9312,7 +10782,7 @@
           },
           "note": "Hips go back as the knees bend; the chest leans forward more than in a high-bar squat, bar over mid-foot.",
           "refs": [
-            "glassbrook2017",
+            "glassbrook2019",
             "barbelllogic-squat",
             "hk-squat"
           ]
@@ -9320,7 +10790,7 @@
         {
           "t": 0.67,
           "phase": "Bottom",
-          "trunk": 48,
+          "trunk": 42,
           "lumbar": 0,
           "neck": -20,
           "hipFlex": 142,
@@ -9335,17 +10805,17 @@
             "protraction": -0.6,
             "elevation": -0.2
           },
-          "note": "Hip crease just below the knees; trunk leans about 45-50 degrees, bar over mid-foot, whole foot down, back flat.",
+          "note": "Hip crease just below the top of the knees; trunk leans more than in a high-bar squat, bar over mid-foot, whole foot down, back flat.",
           "refs": [
-            "glassbrook2017",
+            "glassbrook2019",
             "barbelllogic-squat",
-            "hk-squat"
+            "myer2014"
           ]
         },
         {
           "t": 0.83,
           "phase": "Stand",
-          "trunk": 32,
+          "trunk": 28,
           "lumbar": 0,
           "neck": -10,
           "hipFlex": 74,
@@ -9362,7 +10832,7 @@
           },
           "note": "Drive the hips up and back toward the bar; chest and hips rise together.",
           "refs": [
-            "glassbrook2017",
+            "glassbrook2019",
             "barbelllogic-squat",
             "hk-squat"
           ]
@@ -9450,7 +10920,7 @@
           "cue": "Lean the chest forward to keep the bar over the middle of the foot.",
           "why": "The lower bar needs more forward lean to stay balanced.",
           "refs": [
-            "glassbrook2017",
+            "glassbrook2019",
             "barbelllogic-squat"
           ]
         }
@@ -9542,10 +11012,9 @@
       "id": "quarter",
       "name": "Quarter squat",
       "match": "quarter squat$",
-      "change": "A partial squat: only about a quarter of the way down, knees bent about 50-60 degrees and the thighs well above level, then stand up.",
+      "change": "A partial squat: only about a quarter of the way down, knees bent about 60 degrees and the thighs well above level, then stand up.",
       "refs": [
-        "unc-partialsquat",
-        "hartmann2013",
+        "strengthlog-depth",
         "myer2014"
       ],
       "keyframes": [
@@ -9569,8 +11038,8 @@
           },
           "note": "Stand tall, feet about shoulder width, toes out a little; brace and hold the load tight.",
           "refs": [
-            "unc-partialsquat",
-            "hartmann2013",
+            "strengthlog-depth",
+            "strengthlog-depth",
             "myer2014"
           ]
         },
@@ -9594,8 +11063,8 @@
           },
           "note": "Hips and knees start to bend together; knees forward and out over the toes.",
           "refs": [
-            "unc-partialsquat",
-            "hartmann2013",
+            "strengthlog-depth",
+            "strengthlog-depth",
             "myer2014"
           ]
         },
@@ -9605,10 +11074,10 @@
           "trunk": 15,
           "lumbar": 0,
           "neck": -4,
-          "hipFlex": 50,
+          "hipFlex": 54,
           "hipAbd": 20,
           "hipRot": 14,
-          "kneeFlex": 55,
+          "kneeFlex": 60,
           "ankleDorsi": 15,
           "shoulderAbd": 70,
           "shoulderRot": 60,
@@ -9617,10 +11086,10 @@
             "protraction": -0.6,
             "elevation": -0.2
           },
-          "note": "Only about a quarter of the way down: knees bent about 50-60 degrees, thighs well above level, whole foot down.",
+          "note": "Only about a quarter of the way down: knees bent about 60 degrees, thighs well above level, whole foot down.",
           "refs": [
-            "unc-partialsquat",
-            "hartmann2013",
+            "strengthlog-depth",
+            "strengthlog-depth",
             "myer2014"
           ]
         },
@@ -9644,8 +11113,8 @@
           },
           "note": "Push the floor away and stand tall; chest and hips rise together.",
           "refs": [
-            "unc-partialsquat",
-            "hartmann2013",
+            "strengthlog-depth",
+            "strengthlog-depth",
             "myer2014"
           ]
         },
@@ -9684,7 +11153,7 @@
         },
         {
           "phase": "Bottom",
-          "text": "Stop about a quarter of the way down, knees bent about 50-60 degrees, thighs well above level."
+          "text": "Stop about a quarter of the way down, knees bent about 60 degrees, thighs well above level."
         },
         {
           "phase": "Stand",
@@ -9720,11 +11189,10 @@
         },
         {
           "joint": "depth",
-          "cue": "Go only about a quarter of the way down, knees bent about 50-60 degrees.",
+          "cue": "Go only about a quarter of the way down, knees bent about 60 degrees.",
           "why": "A partial squat is a shorter range than a full squat.",
           "refs": [
-            "unc-partialsquat",
-            "hartmann2013"
+            "strengthlog-depth"
           ]
         }
       ],
@@ -9793,11 +11261,11 @@
     {
       "id": "front",
       "name": "Front or goblet squat",
-      "match": "^(?!.*safety).*(front|goblet|zercher|front rack|clean grip)",
-      "change": "Weight held at the chest or front of the shoulders; trunk stays more upright. A front squat is more upright than a back squat with similar muscle work and less knee compression; a low-bar back squat leans the most.",
+      "match": "^(?!.*(safety|sumo)).*(front|goblet|zercher|front rack|clean grip)",
+      "change": "Weight held at the chest or on the front of the shoulders: the trunk stays more upright than in a back squat, with similar muscle work and less compression in the knee.",
       "refs": [
-        "gullett2009",
-        "glassbrook2017"
+        "diggin2011",
+        "gullett2009"
       ],
       "keyframes": [
         {
@@ -9823,7 +11291,7 @@
         {
           "t": 0.33,
           "phase": "Lower",
-          "trunk": 12,
+          "trunk": 11,
           "lumbar": 0,
           "neck": -4,
           "hipFlex": 55,
@@ -9842,7 +11310,7 @@
         {
           "t": 0.67,
           "phase": "Bottom",
-          "trunk": 25,
+          "trunk": 20,
           "lumbar": 0,
           "neck": -8,
           "hipFlex": 125,
@@ -9853,16 +11321,17 @@
           "shoulderFlex": 35,
           "shoulderAbd": 20,
           "elbowFlex": 135,
-          "note": "Hip crease below the knees; trunk more upright than in a back squat; knees over the toes, whole foot down.",
+          "note": "Hip crease below the top of the knees; trunk more upright than in a back squat; knees over the toes, whole foot down.",
           "refs": [
-            "gullett2009",
-            "glassbrook2017"
+            "diggin2011",
+            "myer2014",
+            "straub2024"
           ]
         },
         {
           "t": 0.83,
           "phase": "Stand",
-          "trunk": 14,
+          "trunk": 11,
           "lumbar": 0,
           "neck": -4,
           "hipFlex": 57,
@@ -9935,11 +11404,11 @@
           ]
         },
         {
-          "joint": "elbows",
-          "cue": "Keep the elbows up and the chest tall.",
-          "why": "Dropped elbows let the weight roll forward and pull the trunk down.",
+          "joint": "load",
+          "cue": "Keep the chest tall and the weight close.",
+          "why": "A weight that rolls or drifts forward pulls the trunk down with it.",
           "refs": [
-            "gullett2009"
+            "diggin2011"
           ]
         }
       ],
@@ -10030,7 +11499,7 @@
       "id": "sumo",
       "name": "Sumo squat",
       "match": "sumo|wide|plie|plié",
-      "change": "Feet wide, toes out, weight hangs between the legs; knees push out hard.",
+      "change": "Feet wide and toes turned well out; the knees push out hard over the toes and the trunk stays upright.",
       "keyframes": [
         {
           "t": 0.0,
@@ -10047,8 +11516,8 @@
           "elbowFlex": 5,
           "note": "Legs long; feet wide, toes turned well out (about 30-45 degrees).",
           "refs": [
-            "lorenzetti2018",
-            "escamilla2001b"
+            "lifetime-sumo",
+            "lorenzetti2018"
           ]
         },
         {
@@ -10066,7 +11535,7 @@
           "elbowFlex": 5,
           "note": "Hips and knees bend together; knees push out in line with the toes.",
           "refs": [
-            "escamilla2001b"
+            "lifetime-sumo"
           ]
         },
         {
@@ -10084,7 +11553,7 @@
           "elbowFlex": 5,
           "note": "Thighs level or below (lower when the feet are raised); knees over the toes, whole foot down; trunk upright.",
           "refs": [
-            "escamilla2001b",
+            "lifetime-sumo",
             "lorenzetti2018"
           ]
         },
@@ -10103,7 +11572,7 @@
           "elbowFlex": 5,
           "note": "Push through the whole foot; knees stay out over the toes.",
           "refs": [
-            "escamilla2001b"
+            "lifetime-sumo"
           ]
         },
         {
@@ -10243,7 +11712,11 @@
           "phase": "Stand"
         }
       ],
-      "variations": []
+      "variations": [],
+      "refs": [
+        "lifetime-sumo",
+        "straub2024"
+      ]
     },
     {
       "id": "overhead",
@@ -10267,7 +11740,8 @@
           "elbowFlex": 0,
           "note": "Tall; arm or arms locked straight above the shoulders, the weight over the middle of the feet; feet shoulder width, toes out.",
           "refs": [
-            "myer2014"
+            "squatu-overhead",
+            "catalyst-overhead"
           ]
         },
         {
@@ -10286,7 +11760,8 @@
           "elbowFlex": 0,
           "note": "Hips and knees bend together; arms stay locked above the middle of the feet.",
           "refs": [
-            "myer2014"
+            "squatu-overhead",
+            "catalyst-overhead"
           ]
         },
         {
@@ -10305,8 +11780,8 @@
           "elbowFlex": 0,
           "note": "Hip crease below the knees; trunk upright, the weight still locked overhead; knees over the toes, whole foot down.",
           "refs": [
-            "myer2014",
-            "kubo2019"
+            "squatu-overhead",
+            "catalyst-overhead"
           ]
         },
         {
@@ -10325,7 +11800,8 @@
           "elbowFlex": 0,
           "note": "Stand up with the arms still locked straight above the shoulders.",
           "refs": [
-            "myer2014"
+            "squatu-overhead",
+            "catalyst-overhead"
           ]
         },
         {
@@ -10380,7 +11856,7 @@
           "cue": "Keep the arms locked and the weight over the middle of the foot.",
           "why": "The weight stays balanced only when it is over the feet.",
           "refs": [
-            "schoenfeld2010"
+            "squatu-overhead"
           ]
         }
       ],
@@ -10465,15 +11941,20 @@
           "phase": "Stand"
         }
       ],
-      "variations": []
+      "variations": [],
+      "refs": [
+        "squatu-overhead",
+        "catalyst-overhead"
+      ]
     },
     {
       "id": "box",
       "name": "Box squat",
-      "match": "box|bench|chair|to bench",
-      "change": "Sit back to a box or bench at about knee height, touch without relaxing, stand up. Wider stance and more upright shins than a free squat; with a bar on the back the trunk leans further, with a weight at the chest it stays more upright.",
+      "match": "box|bench|chair|to bench|^sit squat$",
+      "change": "Sit back to a box or bench at about knee height, pause on it without relaxing, stand up. The stance is wider, the shins stay near upright and the trunk leans a little less than in a free squat.",
       "refs": [
-        "swinton2012"
+        "swinton2012",
+        "sweat-sitsquat"
       ],
       "keyframes": [
         {
@@ -10483,8 +11964,8 @@
           "lumbar": 0,
           "neck": 0,
           "hipFlex": 3,
-          "hipAbd": 24,
-          "hipRot": 25,
+          "hipAbd": 30,
+          "hipRot": 30,
           "kneeFlex": 3,
           "ankleDorsi": 2,
           "shoulderAbd": 70,
@@ -10494,7 +11975,7 @@
             "protraction": -0.6,
             "elevation": -0.2
           },
-          "note": "Stand tall, a box behind you; feet wider than the shoulders, toes out.",
+          "note": "Stand tall, a box or bench behind the heels; feet clearly wider than the shoulders, toes out about 30 degrees.",
           "refs": [
             "swinton2012"
           ]
@@ -10502,12 +11983,12 @@
         {
           "t": 0.33,
           "phase": "Lower",
-          "trunk": 22,
+          "trunk": 20,
           "lumbar": 0,
           "neck": -5,
           "hipFlex": 67,
-          "hipAbd": 28,
-          "hipRot": 16,
+          "hipAbd": 33,
+          "hipRot": 24,
           "kneeFlex": 54,
           "ankleDorsi": 6,
           "shoulderAbd": 70,
@@ -10517,7 +11998,7 @@
             "protraction": -0.6,
             "elevation": -0.2
           },
-          "note": "Push the hips back toward the box; shins stay near upright, knees out over the toes.",
+          "note": "Push the hips back toward the box; knees out over the toes, chest up.",
           "refs": [
             "swinton2012"
           ]
@@ -10525,13 +12006,13 @@
         {
           "t": 0.67,
           "phase": "Bottom",
-          "trunk": 45,
+          "trunk": 30,
           "lumbar": 0,
           "neck": -10,
-          "hipFlex": 140,
-          "hipAbd": 32,
-          "hipRot": 8,
-          "kneeFlex": 105,
+          "hipFlex": 117,
+          "hipAbd": 36,
+          "hipRot": 18,
+          "kneeFlex": 104,
           "ankleDorsi": 10,
           "shoulderAbd": 70,
           "shoulderRot": 60,
@@ -10540,21 +12021,20 @@
             "protraction": -0.6,
             "elevation": -0.2
           },
-          "note": "Sit back until the hips touch the box, thighs about level, shins near upright; stay tight, do not relax onto it.",
+          "note": "Sit back onto the box: thighs about level, shins near upright, trunk leaning a little; pause and stay braced.",
           "refs": [
-            "swinton2012",
-            "myer2014"
+            "swinton2012"
           ]
         },
         {
           "t": 0.83,
           "phase": "Stand",
-          "trunk": 25,
+          "trunk": 20,
           "lumbar": 0,
           "neck": -5,
           "hipFlex": 70,
-          "hipAbd": 28,
-          "hipRot": 16,
+          "hipAbd": 33,
+          "hipRot": 24,
           "kneeFlex": 54,
           "ankleDorsi": 6,
           "shoulderAbd": 70,
@@ -10564,8 +12044,9 @@
             "protraction": -0.6,
             "elevation": -0.2
           },
-          "note": "Drive up off the box; chest and hips rise together.",
+          "note": "Drive up off the box through the whole foot; chest and hips rise together.",
           "refs": [
+            "swinton2012",
             "myer2014"
           ]
         },
@@ -10575,8 +12056,8 @@
           "lumbar": 0,
           "neck": 0,
           "hipFlex": 3,
-          "hipAbd": 24,
-          "hipRot": 25,
+          "hipAbd": 30,
+          "hipRot": 30,
           "kneeFlex": 3,
           "ankleDorsi": 2,
           "shoulderAbd": 70,
@@ -10590,7 +12071,7 @@
       ],
       "setup": [
         "Set a box or bench at about knee height behind you.",
-        "Feet a little wider than the shoulders, heels a short step in front of it.",
+        "Feet clearly wider than the shoulders, toes turned out, heels a short step in front of it.",
         "Hold any weight as for a free squat: a bar on your back, or a weight at your chest or in your hands."
       ],
       "cues": [
@@ -10622,8 +12103,8 @@
         },
         {
           "joint": "box",
-          "cue": "Touch the box lightly; do not relax onto it.",
-          "why": "Sitting down unloads the legs and drops the spine onto the box.",
+          "cue": "Pause on the box, but stay braced.",
+          "why": "Relaxing onto the box lets the back round and drops the load onto the spine.",
           "refs": [
             "swinton2012"
           ]
@@ -10744,13 +12225,14 @@
         "refs": [
           "myer2014",
           "hk-squat",
-          "jmu-backsquat"
+          "jmu-backsquat",
+          "plt-walkout"
         ]
       },
       {
         "t": 0.33,
         "phase": "Lower",
-        "trunk": 20,
+        "trunk": 19,
         "lumbar": 0,
         "neck": -6,
         "hipFlex": 58,
@@ -10768,20 +12250,21 @@
         "note": "Hips and knees bend together; knees move forward and out over the toes; whole foot down, chest up.",
         "refs": [
           "myer2014",
-          "fry2003"
+          "fry2003",
+          "swinton2012"
         ]
       },
       {
         "t": 0.67,
         "phase": "Bottom",
-        "trunk": 37,
+        "trunk": 33,
         "lumbar": 0,
         "neck": -12,
-        "hipFlex": 137,
+        "hipFlex": 133,
         "hipAbd": 30,
         "hipRot": 0,
-        "kneeFlex": 130,
-        "ankleDorsi": 33,
+        "kneeFlex": 128,
+        "ankleDorsi": 34,
         "shoulderAbd": 70,
         "shoulderRot": 60,
         "elbowFlex": 110,
@@ -10789,18 +12272,18 @@
           "protraction": -0.6,
           "elevation": -0.2
         },
-        "note": "Hip crease below the top of the knees; knees over the toes, whole foot down; back flat, trunk leaning no further forward than the shins.",
+        "note": "Hip crease just below the top of the knees; knees over the toes, whole foot down; back flat, trunk about parallel to the shins.",
         "refs": [
           "myer2014",
-          "dai2020",
-          "giustino2024",
+          "swinton2012",
+          "straub2024",
           "kubo2019"
         ]
       },
       {
         "t": 0.83,
         "phase": "Stand",
-        "trunk": 23,
+        "trunk": 21,
         "lumbar": 0,
         "neck": -6,
         "hipFlex": 61,
@@ -10863,7 +12346,7 @@
       {
         "id": "trunk",
         "label": "Trunk lean",
-        "good": "20-30 front squat, 30-45 high-bar back squat at the bottom"
+        "good": "15-30 with the weight in front, 25-40 with a bar on the back, at the bottom"
       },
       {
         "id": "lumbar",
@@ -10881,7 +12364,7 @@
         "good": "0-5"
       }
     ],
-    "basis": "Bottom: knee bend 124-129 in experienced lifters below parallel (giustino2024, glassbrook2017) and 140 in kubo2019's full squat; trunk lean 38 +/- 6 near parallel in a back squat (dai2020) and about parallel to the shins (myer2014). Stance, toe-out, bar and grip from myer2014, lorenzetti2018, hk-squat and jmu-backsquat. The staging plants the feet, keeps the load over the middle of the feet and pushes the knees out over the toes, so hipAbd and hipRot only set the stance at the top; their bottom values are chosen so a body posed from the angles alone keeps its feet in place. Arm angles estimated for a back-squat grip.",
+    "basis": "Bottom of a free squat (swinton2012, traditional squat at the start of the ascent): trunk 34 +/- 5 degrees from vertical, knee bend 121 +/- 3, shin about 37 +/- 4 forward, knees past the toes; trunk and shin within 10 degrees of parallel (straub2024, myer2014); knee bend 110-135 is a deep squat (straub2024), 140 in kubo2019's full squat. The model shows trunk 30, shin 34, knee 128. The shin never tilts past 40 degrees over a flat heel. Box squat from swinton2012: trunk 27 +/- 4, knee 104, shin 14, stance 92 cm. Stance, toe-out, bar and grip from myer2014, straub2024, hk-squat and jmu-backsquat. The staging plants the feet, keeps the load over the middle of the feet and pushes the knees out over the toes, so hipAbd and hipRot only set the stance at the top. Arm angles estimated for a back-squat grip.",
     "variations": [
       {
         "id": "parallel",
@@ -10911,7 +12394,7 @@
               "protraction": -0.6,
               "elevation": -0.2
             },
-            "note": "Stand tall, weight over the middle of the feet; feet about shoulder width, toes out a little; a bar rests on the upper back, elbows down.",
+            "note": "Stand tall, weight over the middle of the feet; feet about shoulder width, toes out a little; brace and hold any load tight and close.",
             "refs": [
               "myer2014",
               "hk-squat"
@@ -10920,7 +12403,7 @@
           {
             "t": 0.33,
             "phase": "Lower",
-            "trunk": 20,
+            "trunk": 18,
             "lumbar": 0,
             "neck": -6,
             "hipFlex": 56,
@@ -10943,14 +12426,14 @@
           {
             "t": 0.67,
             "phase": "Bottom",
-            "trunk": 37,
+            "trunk": 33,
             "lumbar": 0,
             "neck": -12,
-            "hipFlex": 127,
+            "hipFlex": 123,
             "hipAbd": 28,
             "hipRot": 3,
             "kneeFlex": 115,
-            "ankleDorsi": 30,
+            "ankleDorsi": 31,
             "shoulderAbd": 70,
             "shoulderRot": 60,
             "elbowFlex": 110,
@@ -10961,13 +12444,13 @@
             "note": "Thighs level: hip crease as high as the top of the knees; knees over the toes, heels down, back flat.",
             "refs": [
               "myer2014",
-              "dai2020"
+              "straub2024"
             ]
           },
           {
             "t": 0.83,
             "phase": "Stand",
-            "trunk": 23,
+            "trunk": 21,
             "lumbar": 0,
             "neck": -6,
             "hipFlex": 59,
@@ -11051,11 +12534,6 @@
       "url": "https://pubmed.ncbi.nlm.nih.gov/11528346/"
     },
     {
-      "key": "glassbrook2017",
-      "cite": "Glassbrook DJ, Helms ER, Brown SR, Storey AG. A review of the biomechanical differences between the high-bar and low-bar back-squat. J Strength Cond Res. 2017;31(9):2618-2634.",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/28570490/"
-    },
-    {
       "key": "gullett2009",
       "cite": "Gullett JC, Tillman MD, Gutierrez GM, Chow JW. A biomechanical comparison of back and front squats in healthy trained individuals. J Strength Cond Res. 2009;23(1):284-292.",
       "url": "https://pubmed.ncbi.nlm.nih.gov/19002072/"
@@ -11089,11 +12567,6 @@
       "key": "vandentillaar2021",
       "cite": "van den Tillaar R, Kristiansen EL, Larsen S. A biomechanical comparison of the safety-bar, high-bar and low-bar squat around the sticking region among recreationally resistance-trained men and women. Int J Environ Res Public Health. 2021;18(16):8351.",
       "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC8392107/"
-    },
-    {
-      "key": "onnit-landmine",
-      "cite": "Onnit Academy. How to do the landmine squat: hack squats, goblet squats, and more.",
-      "url": "https://www.onnit.com/academy/how-to-do-the-landmine-squat-hack-squats-goblet-squats-and-more"
     },
     {
       "key": "coach-landmine",
@@ -11141,19 +12614,9 @@
       "url": "https://www.acefitness.org/education-and-resources/lifestyle/exercise-library/344/squat-to-row"
     },
     {
-      "key": "ace-uprightrow",
-      "cite": "American Council on Exercise. Upright row. ACE Exercise Library.",
-      "url": "https://www.acefitness.org/education-and-resources/lifestyle/exercise-library/"
-    },
-    {
       "key": "nasm-goblet",
       "cite": "National Academy of Sports Medicine. Goblet squat. NASM Exercise Library.",
       "url": "https://www.nasm.org/resource-center/exercise-library/goblet-squat"
-    },
-    {
-      "key": "ace-kbswing",
-      "cite": "American Council on Exercise. Kettlebell swing. ACE Exercise Library.",
-      "url": "https://www.acefitness.org/education-and-resources/lifestyle/exercise-library/391/swing/"
     },
     {
       "key": "sweat-landminepress",
@@ -11191,19 +12654,149 @@
       "url": "https://greenphysique.com/workout-anywhere/banded-step-out-squat"
     },
     {
-      "key": "f24-stepout",
-      "cite": "Fitness 24 Xpress. How to do a lateral step out squat.",
-      "url": "https://fitness24xpress.com/how-to-perform-a-step-out-lateral-squat.html"
-    },
-    {
       "key": "ace-ballwall",
       "cite": "American Council on Exercise. Stability ball wall squats. ACE Exercise Library.",
       "url": "https://www.acefitness.org/resources/everyone/exercise-library/69/stability-ball-wall-squats/"
     },
     {
-      "key": "ace-wallsquat",
-      "cite": "American Council on Exercise. Wall squat. ACE Exercise Library.",
-      "url": "https://www.acefitness.org/resources/everyone/exercise-library/69/wall-squat/"
+      "key": "barbend-hacksquat",
+      "cite": "BarBend. Hack squat: how to do the barbell hack squat. Accessed 2026-12-22.",
+      "url": "https://barbend.com/hack-squat"
+    },
+    {
+      "key": "catalyst-overhead",
+      "cite": "Catalyst Athletics. Overhead squat. Exercise library. Accessed 2026-12-22.",
+      "url": "https://catalystathletics.com/exercise/79/Overhead-Squat"
+    },
+    {
+      "key": "catalyst-pinsquat",
+      "cite": "Catalyst Athletics. Pin back squat. Exercise library. Accessed 2026-12-22.",
+      "url": "https://catalystathletics.com/exercise/444/Pin-Back-Squat/"
+    },
+    {
+      "key": "crossfit-thruster",
+      "cite": "CrossFit. The thruster. CrossFit essentials. Accessed 2026-12-22.",
+      "url": "https://www.crossfit.com/essentials/the-thruster"
+    },
+    {
+      "key": "diggin2011",
+      "cite": "Diggin D, O'Regan C, Whelan N, et al. A biomechanical analysis of front versus back squat: injury implications. ISBS 2011, Porto.",
+      "url": "https://ojs.ub.uni-konstanz.de/cpa/article/view/4916/4559"
+    },
+    {
+      "key": "fitnessvolt-bearhug",
+      "cite": "Fitness Volt. Bear hug squats: how to do them. Accessed 2026-12-22.",
+      "url": "https://fitnessvolt.com/bear-hug-squats/"
+    },
+    {
+      "key": "glassbrook2019",
+      "cite": "Glassbrook DJ, Brown SR, Helms ER, Duncan S, Storey AG. The high-bar and low-bar back-squats: a biomechanical analysis. J Strength Cond Res. 2019;33 Suppl 1:S1-S18 (accepted manuscript).",
+      "url": "https://openrepository.aut.ac.nz/handle/10292/12171"
+    },
+    {
+      "key": "hinge-wallsquat",
+      "cite": "Hinge Health. Wall squats: how to do them. Accessed 2026-12-22.",
+      "url": "https://www.hingehealth.com/gb/en/resources/articles/wall-squats/"
+    },
+    {
+      "key": "jefit-squatrow",
+      "cite": "Jefit. Barbell squat to upright row. Jefit Exercise Database. Accessed 2026-12-22.",
+      "url": "https://www.jefit.com/exercises/752/barbell-squat-to-upright-row"
+    },
+    {
+      "key": "kbw-deck",
+      "cite": "Kettlebells Workouts. Kettlebell deck squat. Accessed 2026-12-22.",
+      "url": "https://kettlebellsworkouts.com/kettlebell-deck-squat/"
+    },
+    {
+      "key": "lifetime-sumo",
+      "cite": "Life Time (Experience Life). Break it down: the sumo squat. Accessed 2026-12-22.",
+      "url": "https://experiencelife.lifetime.life/article/break-it-down-the-sumo-squat/"
+    },
+    {
+      "key": "loadmuscle-bandrow",
+      "cite": "LoadMuscle. Band squat with single-arm row. Accessed 2026-12-22.",
+      "url": "https://loadmuscle.com/exercises/band-squat-with-single-arm-row"
+    },
+    {
+      "key": "loadmuscle-floortouch",
+      "cite": "LoadMuscle. Sumo squat floor touch. Accessed 2026-12-22.",
+      "url": "https://loadmuscle.com/exercises/sumo-squat-floor-touch"
+    },
+    {
+      "key": "loadmuscle-reachtwist",
+      "cite": "LoadMuscle. Squat to overhead reach with twist. Accessed 2026-12-22.",
+      "url": "https://loadmuscle.com/exercises/squat-to-overhead-reach-with-twist"
+    },
+    {
+      "key": "masterclass-kneel",
+      "cite": "MasterClass. Kneeling squat guide. Accessed 2026-12-22.",
+      "url": "https://www.masterclass.com/articles/kneeling-squat-guide"
+    },
+    {
+      "key": "mns-hacksquat",
+      "cite": "Muscle & Strength. Barbell hack squat. Exercise guide. Accessed 2026-12-22.",
+      "url": "https://www.muscleandstrength.com/exercises/barbell-hack-squat.html"
+    },
+    {
+      "key": "motra-powerpull",
+      "cite": "Motra (Train Fitness). TRX power pull. Exercise library. Accessed 2026-12-22.",
+      "url": "https://motra.com/exercises/trxPowerPull"
+    },
+    {
+      "key": "nfpt-gobletclean",
+      "cite": "National Federation of Professional Trainers. Kettlebell goblet clean. Accessed 2026-12-22.",
+      "url": "https://www.nfpt.com/?p=61704"
+    },
+    {
+      "key": "nsca-kbswing",
+      "cite": "National Strength and Conditioning Association. Two-arm kettlebell swing. Kinetic Select. Accessed 2026-12-22.",
+      "url": "https://www.nsca.com/education/articles/kinetic-select/two-arm-kettlebell-swing/"
+    },
+    {
+      "key": "plt-walkout",
+      "cite": "PowerliftingTechnique.com. How to do the squat walkout. Accessed 2026-12-22.",
+      "url": "https://powerliftingtechnique.com/squat-walkout/"
+    },
+    {
+      "key": "puregym-pulse",
+      "cite": "PureGym. Pulse squats. Accessed 2026-12-22.",
+      "url": "https://puregym.com/exercises/legs/quad-exercises/squats/pulse-squats"
+    },
+    {
+      "key": "puregym-zercher",
+      "cite": "PureGym. Zercher squat. Accessed 2026-12-22.",
+      "url": "https://www.puregym.com/exercises/legs/quad-exercises/squats/zercher-squat/"
+    },
+    {
+      "key": "squatu-overhead",
+      "cite": "Squat University. Perfecting the overhead squat. 2016. Accessed 2026-12-22.",
+      "url": "https://squatuniversity.com/2016/07/22/perfecting-the-overhead-squat/"
+    },
+    {
+      "key": "straub2024",
+      "cite": "Straub RK, Powers CM. A biomechanical review of the squat exercise: implications for clinical practice. Int J Sports Phys Ther. 2024;19(4).",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10987311/"
+    },
+    {
+      "key": "strengthlog-depth",
+      "cite": "StrengthLog. Squat depth: how deep should you squat? Accessed 2026-12-22.",
+      "url": "https://www.strengthlog.com/?p=9286"
+    },
+    {
+      "key": "sweat-sitsquat",
+      "cite": "Sweat. Sit squat. Accessed 2026-12-22.",
+      "url": "https://sweat.com/exercises/sit-squat"
+    },
+    {
+      "key": "sweat-squatrow",
+      "cite": "Sweat. Squat and upright row. Accessed 2026-12-22.",
+      "url": "https://sweat.com/exercises/squat-upright-row"
+    },
+    {
+      "key": "swinton2012",
+      "cite": "Swinton PA, Lloyd R, Keogh JWL, Agouris I, Stewart AD. A biomechanical comparison of the traditional squat, powerlifting squat, and box squat. J Strength Cond Res. 2012;26(7):1805-1816.",
+      "url": "https://doi.org/10.1519/JSC.0b013e3182577067"
     }
   ],
   "confidence": "high"

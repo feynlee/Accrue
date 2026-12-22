@@ -150,7 +150,7 @@
  "0024": {
   "family": "squat",
   "name": "barbell bench front squat",
-  "subtype": "front",
+  "subtype": "front-box",
   "equipment": "barbell"
  },
  "0025": {
@@ -294,6 +294,7 @@
  "0046": {
   "family": "squat",
   "name": "barbell hack squat",
+  "subtype": "hack",
   "equipment": "barbell"
  },
  "0047": {
@@ -6993,6 +6994,7 @@
  "10384": {
   "family": "squat",
   "name": "weighted sandbag squat",
+  "subtype": "bear-hug",
   "equipment": "sandbag"
  },
  "10385": {
@@ -12195,7 +12197,7 @@
  "1446": {
   "family": "squat",
   "name": "barbell zercher squat hold",
-  "subtype": "front",
+  "subtype": "zercher-hold",
   "equipment": "barbell",
   "mods": {
    "tempo": "isometric"
@@ -13129,7 +13131,8 @@
  },
  "1593": {
   "family": "squat",
-  "name": "sit squat"
+  "name": "sit squat",
+  "subtype": "box"
  },
  "1594": {
   "family": "squat",
@@ -20332,7 +20335,7 @@
  "3311": {
   "family": "squat",
   "name": "barbell front squat (from blocks)",
-  "subtype": "front",
+  "subtype": "pin-front",
   "equipment": "barbell"
  },
  "3312": {
@@ -21607,7 +21610,8 @@
  },
  "3535": {
   "family": "squat",
-  "name": "bodyweight pulse squat"
+  "name": "bodyweight pulse squat",
+  "subtype": "pulse"
  },
  "3536": {
   "family": "row",
@@ -22686,7 +22690,7 @@
  "3727": {
   "family": "squat",
   "name": "barbell front bench squat",
-  "subtype": "front",
+  "subtype": "front-box",
   "equipment": "barbell"
  },
  "3728": {
@@ -29020,7 +29024,7 @@
  "4848": {
   "family": "squat",
   "name": "barbell pin front squat",
-  "subtype": "front",
+  "subtype": "pin-front",
   "equipment": "barbell"
  },
  "4849": {
@@ -32101,6 +32105,7 @@
  "5659": {
   "family": "squat",
   "name": "barbell anderson squat",
+  "subtype": "pin",
   "equipment": "barbell"
  },
  "5660": {
@@ -32233,6 +32238,7 @@
  "5701": {
   "family": "squat",
   "name": "barbell pin squat",
+  "subtype": "pin",
   "equipment": "barbell"
  },
  "5702": {
@@ -35730,7 +35736,7 @@
  "7547": {
   "family": "squat",
   "name": "dumbbell goblet sumo squat",
-  "subtype": "front",
+  "subtype": "sumo",
   "equipment": "dumbbell",
   "mods": {
    "stance": "sumo"
@@ -35867,6 +35873,7 @@
  "7566": {
   "family": "squat",
   "name": "dumbbell hack squat",
+  "subtype": "hack",
   "equipment": "dumbbell"
  },
  "7577": {

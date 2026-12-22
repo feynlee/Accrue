@@ -1735,5 +1735,113 @@
  "liftosaur-seatedlegpress": {
   "cite": "Liftosaur. Leverage machine seated leg press. Exercise library.",
   "url": "https://liftosaur.com/exercises/leverage-machine-seated-leg-press"
+ },
+ "barbend-hacksquat": {
+  "cite": "BarBend. Hack squat: how to do the barbell hack squat. Accessed 2026-12-22.",
+  "url": "https://barbend.com/hack-squat"
+ },
+ "catalyst-overhead": {
+  "cite": "Catalyst Athletics. Overhead squat. Exercise library. Accessed 2026-12-22.",
+  "url": "https://catalystathletics.com/exercise/79/Overhead-Squat"
+ },
+ "catalyst-pinsquat": {
+  "cite": "Catalyst Athletics. Pin back squat. Exercise library. Accessed 2026-12-22.",
+  "url": "https://catalystathletics.com/exercise/444/Pin-Back-Squat/"
+ },
+ "crossfit-thruster": {
+  "cite": "CrossFit. The thruster. CrossFit essentials. Accessed 2026-12-22.",
+  "url": "https://www.crossfit.com/essentials/the-thruster"
+ },
+ "diggin2011": {
+  "cite": "Diggin D, O'Regan C, Whelan N, et al. A biomechanical analysis of front versus back squat: injury implications. ISBS 2011, Porto.",
+  "url": "https://ojs.ub.uni-konstanz.de/cpa/article/view/4916/4559"
+ },
+ "fitnessvolt-bearhug": {
+  "cite": "Fitness Volt. Bear hug squats: how to do them. Accessed 2026-12-22.",
+  "url": "https://fitnessvolt.com/bear-hug-squats/"
+ },
+ "glassbrook2019": {
+  "cite": "Glassbrook DJ, Brown SR, Helms ER, Duncan S, Storey AG. The high-bar and low-bar back-squats: a biomechanical analysis. J Strength Cond Res. 2019;33 Suppl 1:S1-S18 (accepted manuscript).",
+  "url": "https://openrepository.aut.ac.nz/handle/10292/12171"
+ },
+ "hinge-wallsquat": {
+  "cite": "Hinge Health. Wall squats: how to do them. Accessed 2026-12-22.",
+  "url": "https://www.hingehealth.com/gb/en/resources/articles/wall-squats/"
+ },
+ "jefit-squatrow": {
+  "cite": "Jefit. Barbell squat to upright row. Jefit Exercise Database. Accessed 2026-12-22.",
+  "url": "https://www.jefit.com/exercises/752/barbell-squat-to-upright-row"
+ },
+ "kbw-deck": {
+  "cite": "Kettlebells Workouts. Kettlebell deck squat. Accessed 2026-12-22.",
+  "url": "https://kettlebellsworkouts.com/kettlebell-deck-squat/"
+ },
+ "lifetime-sumo": {
+  "cite": "Life Time (Experience Life). Break it down: the sumo squat. Accessed 2026-12-22.",
+  "url": "https://experiencelife.lifetime.life/article/break-it-down-the-sumo-squat/"
+ },
+ "loadmuscle-bandrow": {
+  "cite": "LoadMuscle. Band squat with single-arm row. Accessed 2026-12-22.",
+  "url": "https://loadmuscle.com/exercises/band-squat-with-single-arm-row"
+ },
+ "loadmuscle-floortouch": {
+  "cite": "LoadMuscle. Sumo squat floor touch. Accessed 2026-12-22.",
+  "url": "https://loadmuscle.com/exercises/sumo-squat-floor-touch"
+ },
+ "loadmuscle-reachtwist": {
+  "cite": "LoadMuscle. Squat to overhead reach with twist. Accessed 2026-12-22.",
+  "url": "https://loadmuscle.com/exercises/squat-to-overhead-reach-with-twist"
+ },
+ "masterclass-kneel": {
+  "cite": "MasterClass. Kneeling squat guide. Accessed 2026-12-22.",
+  "url": "https://www.masterclass.com/articles/kneeling-squat-guide"
+ },
+ "mns-hacksquat": {
+  "cite": "Muscle & Strength. Barbell hack squat. Exercise guide. Accessed 2026-12-22.",
+  "url": "https://www.muscleandstrength.com/exercises/barbell-hack-squat.html"
+ },
+ "motra-powerpull": {
+  "cite": "Motra (Train Fitness). TRX power pull. Exercise library. Accessed 2026-12-22.",
+  "url": "https://motra.com/exercises/trxPowerPull"
+ },
+ "nfpt-gobletclean": {
+  "cite": "National Federation of Professional Trainers. Kettlebell goblet clean. Accessed 2026-12-22.",
+  "url": "https://www.nfpt.com/?p=61704"
+ },
+ "nsca-kbswing": {
+  "cite": "National Strength and Conditioning Association. Two-arm kettlebell swing. Kinetic Select. Accessed 2026-12-22.",
+  "url": "https://www.nsca.com/education/articles/kinetic-select/two-arm-kettlebell-swing/"
+ },
+ "plt-walkout": {
+  "cite": "PowerliftingTechnique.com. How to do the squat walkout. Accessed 2026-12-22.",
+  "url": "https://powerliftingtechnique.com/squat-walkout/"
+ },
+ "puregym-pulse": {
+  "cite": "PureGym. Pulse squats. Accessed 2026-12-22.",
+  "url": "https://puregym.com/exercises/legs/quad-exercises/squats/pulse-squats"
+ },
+ "puregym-zercher": {
+  "cite": "PureGym. Zercher squat. Accessed 2026-12-22.",
+  "url": "https://www.puregym.com/exercises/legs/quad-exercises/squats/zercher-squat/"
+ },
+ "squatu-overhead": {
+  "cite": "Squat University. Perfecting the overhead squat. 2016. Accessed 2026-12-22.",
+  "url": "https://squatuniversity.com/2016/07/22/perfecting-the-overhead-squat/"
+ },
+ "straub2024": {
+  "cite": "Straub RK, Powers CM. A biomechanical review of the squat exercise: implications for clinical practice. Int J Sports Phys Ther. 2024;19(4).",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10987311/"
+ },
+ "strengthlog-depth": {
+  "cite": "StrengthLog. Squat depth: how deep should you squat? Accessed 2026-12-22.",
+  "url": "https://www.strengthlog.com/?p=9286"
+ },
+ "sweat-sitsquat": {
+  "cite": "Sweat. Sit squat. Accessed 2026-12-22.",
+  "url": "https://sweat.com/exercises/sit-squat"
+ },
+ "sweat-squatrow": {
+  "cite": "Sweat. Squat and upright row. Accessed 2026-12-22.",
+  "url": "https://sweat.com/exercises/squat-upright-row"
  }
 }

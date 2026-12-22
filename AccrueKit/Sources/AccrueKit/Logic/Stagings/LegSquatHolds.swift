@@ -52,11 +52,14 @@ struct SquatSetup: Sendable {
 
     init(carry: LegLoad) { self.carry = carry }
 
+    /// The subtypes whose weight is in front of the shoulders or at the chest.
+    static let fronts: Set<String> = ["front", "front-box", "pin-front", "zercher-hold"]
+
     /// The squat a guide is, or nil for one this staging does not show honestly.
     init?(_ guide: HowToGuide) {
         var words = LegLoad.words(guide)
         let subtype = guide.subtypeID
-        guard [nil, "sumo", "box", "front", "overhead", "low-bar", "quarter", "press", "curl", "reach", "reach-twist", "hold", "supported", "half", "tiptoe",
+        guard [nil, "sumo", "box", "front-box", "pin", "pin-front", "zercher-hold", "hack", "bear-hug", "front", "overhead", "low-bar", "quarter", "press", "curl", "reach", "reach-twist", "hold", "supported", "half", "tiptoe",
                "row", "row-single", "upright-row", "goblet-curl", "swing-clean", "swing-clean-press", "landmine-press", "twist",
                "band-twist", "side-reach", "floor-touch", "pulse", "frog", "waves", "extension", "explosive",
                "kneel-stand", "kneel", "deck", "duck-walk", "side-to-wide", "step-out", "lateral-step", "side-bench", "power-pull"]
@@ -159,7 +162,7 @@ struct SquatSetup: Sendable {
         case "kneel-stand":
             return guide.equipment == nil && exactly("kneeling", "to", "standing", "squat") ? .free : nil
         case "deck":
-            return guide.equipment == "kettlebell" && exactly("kettlebell", "deck", "squat") ? .goblet(kettlebell: true) : nil
+            return guide.equipment == "kettlebell" && exactly("kettlebell", "deck", "squat") ? .path(.deck) : nil
         case "duck-walk":
             return guide.equipment == nil && exactly("duck", "walk") ? .free : nil
         case "side-to-wide", "step-out", "lateral-step":
@@ -207,9 +210,9 @@ struct SquatSetup: Sendable {
         }
         // A box or bench is only drawn under the box squat's own, shallower movement, or as a
         // low box under a goblet squat.
-        if subtype != "box", subtype != "sumo", words.contains("bench"), !(subtype == "front" && guide.equipment == "barbell") { return nil }
+        if subtype != "box", subtype != "sumo", words.contains("bench"), !(subtype == "front-box" && guide.equipment == "barbell") { return nil }
         if subtype != "box", words.contains("box"), !(guide.equipment == "dumbbell" && words.contains("goblet")) { return nil }
-        let front = subtype == "front", sumo = subtype == "sumo"
+        let front = Self.fronts.contains(subtype ?? ""), sumo = subtype == "sumo"
         let plain: Set<String> = ["squat", "squats", "full", "narrow", "stance", "wide", "sumo", "box", "bench", "quarter",
                                   "pulse", "pause", "v", "version", "2", "sec", "hold"]
         func only(_ more: String...) -> Bool { words.isSubset(of: plain.union(more)) }
@@ -306,14 +309,20 @@ extension LegLoad {
     /// A bar that rests on the shoulders, which a loaded bar's weight keeps over the middle of the feet.
     var barbell: Bool {
         switch self {
-        case .back, .front, .frankenstein, .safetyBar: return true
+        case .back, .front, .frankenstein, .safetyBar, .path(.barPress): return true
         default: return false
         }
     }
 
+    /// A bar that is taken off a rack at the height it is carried.
+    var offRack: Bool { barbell || self == .zercher }
+
     /// Where a zercher bar lies, and where the hands are clasped, from the joint at the base of
     /// the neck in the rib cage's axes: the bar low in front of the ribs, the fists at the chest.
     static let zercherBar = V(0, -0.27, -0.36), zercherFists = V(0, -0.3, -0.08)
+    /// A sandbag hugged upright against the chest: its middle from the base of the neck in the rib
+    /// cage's axes, its radius and half its length.
+    static let bagAtChest = V(0, -0.255, -0.2), bagRadius = 0.115, bagHalf = 0.27
     /// A plate held to the chest: its middle from the base of the neck, and its radius.
     static let plateAtChest = V(0, -0.29, -0.2), plateRadius = 0.16
 
@@ -362,7 +371,7 @@ extension LegLoad {
     var proxy: LegLoad? {
         switch self {
         case .bottle(let hang): return hang ? .hang(kettlebell: false) : .goblet(kettlebell: false)
-        case .sandbag, .cable(zercher: true): return .zercher
+        case .cable(zercher: true): return .zercher
         case .cable(zercher: false): return .goblet(kettlebell: false)
         default: return nil
         }
@@ -436,6 +445,7 @@ extension LegLoad {
                                    "forearmL": 0]) { $1 }
             }
         case .prisoner: pose.scapula = Scapula(protraction: -0.5, elevation: 0.1, upRot: 25)
+        case .sandbag: pose.scapula = Scapula(protraction: 1, elevation: 0.1, upRot: 10)
         case .zercher, .plate, .band, .landmine, .hang, .trapBar, .safetyBar, .support, .path, .straps: pose.scapula = nil
         default: break
         }
@@ -448,6 +458,7 @@ extension LegLoad {
         let shoulders = ((rel["humerus.r"] ?? neck) + (rel["humerus.l"] ?? neck)) * 0.5
         switch self {
         case .zercher: return (neck + thorax * Self.zercherBar, 1.0)
+        case .sandbag: return (neck + thorax * Self.bagAtChest, 0.4)
         case .frankenstein: return (neck + thorax * Self.onFront, 0.8)
         case .racked(_, let single): return (neck + thorax * V(0, -0.13, -0.02), single ? 0.15 : 0.3)
         case .hang: return (shoulders + V(0, 0, -0.6), 0.4)
@@ -490,6 +501,18 @@ extension LegLoad {
             guard crooks.count == 2 else { return [at] }
             let mid = (crooks[0] + crooks[1]) * 0.5
             return [V(h["pelvis"]?.x ?? 0, mid.y, mid.z)]
+        case .sandbag:
+            // A bear hug: both arms round the bag, one hand over the other on its far side.
+            let mid = neck + thorax * Self.bagAtChest
+            for (s, m) in sides {
+                guard let grip = grips[s] else { continue }
+                let point = mid + thorax * V(-m * 0.045, -Self.bagRadius - 0.012, m * 0.035 - 0.02)
+                body.clasp(s, grip, at: point, across: thorax * V(0, 0, -1), fingers: thorax * V(m, 0.12, 0).unit,
+                           pole: thorax * V(-m, 0.15, -0.55), &g, h)
+                // Open hands, flat on the bag.
+                if let hand = g["hand.\(s)"] { for (bone, _) in grip.turns { g[bone] = hand } }
+            }
+            return [mid, mid + thorax * V(0, 0, 1)]
         case .frankenstein:
             return [at]
         case .keyframed(let what):
@@ -522,14 +545,14 @@ extension LegLoad {
                 if kettlebell {
                     // The handle in a fist in front of the collarbone, the forearm upright, the
                     // elbow in at the ribs; the bell rests on the outside of the forearm.
-                    let point = neck + thorax * V(-m * 0.1, -0.2, -0.1)
-                    let along = thorax * V(-m, -0.6, -0.4).unit
+                    let point = neck + thorax * V(-m * 0.12, -0.2, -0.1)
+                    let along = thorax * V(0, -1, 0)
                     body.hold(s, grip, at: point, across: along, pole: thorax * V(-m * 0.15, -0.3, -1), &g, h)
-                    held += [point, point + along, point + thorax * V(-m * 0.8, 0.45, -0.4).unit]
+                    held += [point, point + along, point + thorax * V(-m, 0, -0.1).unit]
                 } else {
                     // The handle in front of the shoulder, its back head resting on the top of it,
                     // the elbows pointing ahead at about shoulder height.
-                    let point = shoulder + thorax * V(m * 0.06, -0.1, 0.08)
+                    let point = shoulder + thorax * V(m * 0.015, -0.1, 0.08)
                     let along = thorax * V(0, -1, 0)
                     body.hold(s, grip, at: point, across: along, pole: thorax * V(m * 0.15, -1, 0.05), &g, h)
                     held += [point, point + along]
@@ -546,7 +569,15 @@ extension LegLoad {
                 let reach = body.reach(s, grip, bend: 5), dx = shoulder.x - (shoulders.x - m * apart)
                 low = min(low, shoulder.z - max(0.04, reach * reach - dx * dx).squareRoot())
             }
-            let top = V(shoulders.x, shoulders.y, low)
+            var top = V(shoulders.x, shoulders.y, low)
+            // Standing tall it hangs just in front of the hips, not in them.
+            if let r = h["femur.r"], let l = h["femur.l"] {
+                let clear = (r.y + l.y) / 2 - (kettlebell ? 0.21 : 0.17)
+                if top.y > clear {
+                    let d = shoulders.z - low, out = shoulders.y - clear
+                    top = V(top.x, clear, shoulders.z - max(0.04, d * d - out * out).squareRoot())
+                }
+            }
             for (s, m) in sides {
                 guard let grip = grips[s] else { continue }
                 if kettlebell {
@@ -638,10 +669,9 @@ extension LegLoad {
             return [PropPlan.rod(mid - V(0, 0, 0.15), mid + V(0, 0, 0.11), Self.bottleRadius, .accent),
                     PropPlan.rod(mid + V(0, 0, 0.11), mid + V(0, 0, 0.16), 0.016, .accent)]
         case .sandbag:
-            guard let at = held.first else { return [] }
-            // A long bag lying across the forearms, in front of the elbows.
-            let mid = at + V(0, -0.06, 0.06)
-            return [PropPlan.rod(mid - V(0.24, 0, 0), mid + V(0.24, 0, 0), 0.12, .dark)]
+            guard held.count == 2 else { return [] }
+            let up = held[1] - held[0]
+            return [PropPlan.rod(held[0] - up * Self.bagHalf, held[0] + up * Self.bagHalf, Self.bagRadius, .dark)]
         case .cable(let zercher):
             guard let at = held.first else { return [] }
             return zercher ? [PropPlan.rod(at - V(0.3, 0, 0), at + V(0.3, 0, 0), LegWeights.barRadius, .metal)]

@@ -33,6 +33,9 @@ enum LegPath: Sendable, Equatable {
     /// One kettlebell by its handle in both hands: swung up from between the legs, cleaned to
     /// the chest, and (`press`) pushed overhead.
     case swingClean(press: Bool)
+    /// One kettlebell for a deck squat, by its horns: at the chest, out in front on long arms for
+    /// the sit and the roll forward, and over the face on long arms when rolled back.
+    case deck
     /// A steel mace held upright in front of the chest, both hands on the handle, the ball on top.
     case mace
     /// One kettlebell sitting upright on the upper back behind the neck, both hands on its horns.
@@ -41,11 +44,12 @@ enum LegPath: Sendable, Equatable {
     /// with free weights).
     case behind(bar: Bool)
 
-    static let barHalf = 0.27, rowHalf = 0.12, bellHalf = 0.045, behindBar = 0.24, behindBells = 0.22
+    static let barHalf = 0.27, rowHalf = 0.12, bellHalf = 0.045, behindBar = 0.36, behindBells = 0.34
 
     var mass: Double {
         switch self {
-        case .barPress, .uprightRow, .behind(bar: true): return 0.5
+        case .barPress: return 0.8
+        case .uprightRow, .behind(bar: true): return 0.5
         default: return 0.25
         }
     }
@@ -56,7 +60,7 @@ enum LegPath: Sendable, Equatable {
         case .behind(bar: false): return [.dumbbell]
         case .platePress: return [.plate]
         case .gobletCurl: return [.dumbbell]
-        case .swingClean, .bellBehind: return [.kettlebell]
+        case .swingClean, .bellBehind, .deck: return [.kettlebell]
         case .mace: return []
         }
     }
@@ -67,7 +71,7 @@ enum LegPath: Sendable, Equatable {
         case .behind(bar: false): return (LegWeights.dumbbellGrip, 0)
         case .platePress: return (0.02, 0)
         case .gobletCurl: return (LegLoad.headRadius, 0)
-        case .swingClean, .bellBehind: return (LegLoad.hornRadius, 0)
+        case .swingClean, .bellBehind, .deck: return (LegLoad.hornRadius, 0)
         case .mace: return (0.016, 0)
         }
     }
@@ -101,11 +105,13 @@ enum LegPath: Sendable, Equatable {
             let top = shoulders + V(0, 0.03, Self.reach(body, grips, (rs, ls), out: half).up)
             var at = between([rack, top])
             at.x = shoulders.x
+            // On the shoulders it touches the body; on its way up it goes round the face.
+            guard u > 0 else { return at }
             return clearOfFace(at, h, g, depth: self == .barPress ? LegWeights.barRadius : 0.02)
         case .uprightRow:
             let (up, _) = Self.reach(body, grips, (rs, ls), out: Self.rowHalf, bend: 6)
             let low = V(shoulders.x, shoulders.y - 0.06, shoulders.z - up)
-            let top = neck + thorax * V(0, -0.13, -0.17)
+            let top = neck + thorax * V(0, -0.17, -0.2)
             return between([low, top])
         case .gobletCurl:
             let (up, _) = Self.reach(body, grips, (rs, ls), out: 0.0, bend: 8)
@@ -116,13 +122,23 @@ enum LegPath: Sendable, Equatable {
             let (up, r) = Self.reach(body, grips, (rs, ls), out: Self.bellHalf, bend: 4)
             // Between the legs on hanging arms, level in front at the top of the swing, in front
             // of the chest, and overhead.
-            let hike = V(shoulders.x, shoulders.y + 0.04, shoulders.z - up)
+            // Between the legs: the hands high between the thighs, the bell behind them.
+            let hips = ((h["femur.r"] ?? shoulders) + (h["femur.l"] ?? shoulders)) * 0.5
+            let hike = shoulders + (hips + V(0, 0.06, -0.24) - shoulders).unit * r * 0.99
             let swing = shoulders + V(0, -r * 0.97, -0.08)
-            let chest = neck + thorax * V(0, -0.2, -0.12)
+            let chest = neck + thorax * V(0, -0.26, -0.17)
             var pts = [hike, swing, chest]
             if press { pts.append(shoulders + V(0, 0.03, up)) }
             return between(pts)
-        case .mace: return neck + thorax * V(0, -0.3, -0.27)
+        case .deck:
+            let (_, r) = Self.reach(body, grips, (rs, ls), out: LegLoad.halfHorns, bend: 6)
+            let chest = neck + thorax * LegLoad.atChest
+            return between([chest, shoulders + V(0, -r * 0.98, 0.02), shoulders + thorax * V(0, -0.8, 0.55).unit * r])
+        case .mace:
+            // The upright handle passes just in front of the face.
+            let at = neck + thorax * V(0, -0.3, -0.27)
+            let face = (h["head"] ?? neck) + (g["head"] ?? .identity) * V(0, -0.17, 0.08)
+            return V(at.x, min(at.y, face.y), at.z)
         case .bellBehind: return neck + thorax * V(0, 0.17, 0.13)
         case .behind(let bar):
             // Straight down from the shoulders, behind the backs of the thighs.
@@ -133,6 +149,58 @@ enum LegPath: Sendable, Equatable {
             let dx = abs(half - abs(rs.x - ls.x) / 2), dy = y - shoulders.y
             return V(shoulders.x, y, shoulders.z - max(0.05, r * r - dx * dx - dy * dy).squareRoot())
         }
+    }
+
+    /// Whether the weight stays just behind (or, on long arms in front, just ahead of) the legs
+    /// as they bend.
+    var followsLegs: Bool {
+        switch self {
+        case .behind, .uprightRow: return true
+        default: return false
+        }
+    }
+
+    /// Where a bar (or the middle between two dumbbells) held on straight arms close to the legs is
+    /// for a standing body: level with the hands, just behind the backs of the thighs or calves, or
+    /// just in front of the thighs or shins.
+    func besideLegs(_ body: Body3D, _ grips: [String: HandGrip], _ h: [String: V]) -> V? {
+        guard let rs = h["humerus.r"], let ls = h["humerus.l"], let hip = h["femur.r"],
+              let knee = h["shin.r"], let ankle = h["foot.r"] else { return nil }
+        let shoulders = (rs + ls) * 0.5
+        let half: Double, clear: Double, side: Double
+        switch self {
+        case .behind(let bar): (half, clear, side) = (bar ? Self.behindBar : Self.behindBells, bar ? 0.03 : 0.075, 1)
+        case .uprightRow: (half, clear, side) = (Self.rowHalf, 0.03, -1)
+        default: return nil
+        }
+        let (_, r) = Self.reach(body, grips, (rs, ls), out: half, bend: 4)
+        let dx = abs(half - abs(rs.x - ls.x) / 2)
+        /// The back (or front) of the leg at height `z`: the skin's distance behind the bones, square to them.
+        func back(_ z: Double) -> Double {
+            func line(_ a: V, _ b: V, _ ra: Double, _ rb: Double) -> Double {
+                let t = min(1, max(0, (a.z - z) / max(0.01, a.z - b.z))), slope = (b.y - a.y) / max(0.05, a.z - b.z)
+                return a.y + (b.y - a.y) * t + side * (ra + (rb - ra) * t) * (1 + slope * slope).squareRoot()
+            }
+            if side < 0 { return z > knee.z ? line(hip, knee, 0.09, 0.06) : line(knee, ankle, 0.06, 0.045) }
+            return z > knee.z ? line(hip, knee, 0.12, 0.07) : line(knee, ankle, 0.08, 0.05)
+        }
+        var z = shoulders.z - r, y = shoulders.y
+        for _ in 0..<12 {
+            y = side > 0 ? back(z) + clear : min(shoulders.y - 0.02, back(z) - clear)
+            z = shoulders.z - max(0.05, r * r - dx * dx - (y - shoulders.y) * (y - shoulders.y)).squareRoot()
+        }
+        return V(shoulders.x, y, z)
+    }
+
+    /// Which way the kettlebell of a swing lies from the hands: in line with the arms at the back
+    /// and at the top of the swing, and over the thumbs once it is held at the chest.
+    static func swingBell(_ u: Double, from shoulders: V, to at: V) -> V {
+        let along = (at - shoulders).unit
+        guard u > 1 else { return along }
+        let up = V(0, 0, 1)
+        if u <= 2 { return (along + (up - along) * (u - 1)).unit }
+        // Overhead the fists turn with the arms: the bell lies up and back over them.
+        return (up + (V(0, 0.9, 0.45) - up) * min(1, u - 2)).unit
     }
 
     /// The weight kept in front of the face and the head on its way up: never nearer than a
@@ -188,14 +256,31 @@ enum LegPath: Sendable, Equatable {
             return [at]
         case .swingClean(let press):
             let over = press ? max(0, u - 2) : 0
+            // Both hands over the handle in the swing; at the chest they have slid down to its
+            // sides, thumbs up, with the bell above them.
+            let k = min(1, max(0, u - 1))
+            let from = ((h["humerus.r"] ?? at) + (h["humerus.l"] ?? at)) * 0.5
+            let bell = Self.swingBell(u, from: from, to: at)
             for (s, m) in sides {
                 guard let grip = grips[s] else { continue }
                 // Straight arms in the swing; elbows down at the chest; out overhead.
                 let swing = V(-m * 0.4, 0.3, -1), chest = thorax * V(-m * 0.45, -0.2, -1), top = V(-m, 0.5, -0.3)
                 let pole = u < 1.5 ? swing : u < 2 ? mixV(swing, chest, (u - 1.5) * 2) : mixV(chest, top, over)
-                body.hold(s, grip, at: at + V(-m * Self.bellHalf, 0, 0), across: V(-m, 0, 0), pole: pole, &g, h)
+                let half = Self.bellHalf + (LegLoad.halfHorns - Self.bellHalf) * k
+                body.hold(s, grip, at: at + V(-m * half, 0, 0) + bell * (0.04 * k), across: mixV(V(-m, 0, 0), bell * -1, k).unit, pole: pole, &g, h)
             }
-            return [at]
+            return [at, at + bell]
+        case .deck:
+            for (s, m) in sides {
+                guard let grip = grips[s] else { continue }
+                // Elbows tucked at the chest; long arms in front and over the face.
+                body.clasp(s, grip, at: at + V(-m * LegLoad.halfHorns, 0, 0), across: thorax * V(0, 0, -1), fingers: thorax * V(0, -1, 0),
+                           pole: mixV(V(-m * 0.45, 0.1, -1), thorax * V(-m, 0.1, -0.6), u), &g, h)
+            }
+            // The bell hangs under the hands at the chest and in front; rolled back it lies
+            // past them, over the face.
+            let k = min(1, max(0, u - 1))
+            return [at, at + mixV(V(0, 0, -1), V(0, 0, 1), k).unit]
         case .mace:
             // One hand above the other on the upright handle, elbows down and a little out.
             for (s, m) in sides {
@@ -233,7 +318,12 @@ enum LegPath: Sendable, Equatable {
                     PropPlan.disc(at, axis: V(0, -1, 0), radius: 0.03, thickness: 0.04, .metal)]
         case .gobletCurl: return LegWeights.dumbbell(at - V(0, 0, 0.1), along: V(0, 0, 1))
         case .swingClean:
-            return LegWeights.kettlebell(handle: at, halfHorns: LegLoad.halfHorns, radius: LegLoad.hornRadius)
+            guard held.count > 1 else { return [] }
+            return PropPlan.kettlebell(handle: at, across: V(1, 0, 0), half: LegLoad.halfHorns, toward: held[1] - at)
+        case .deck:
+            guard held.count > 1 else { return [] }
+            let toward = held[1] - at
+            return PropPlan.kettlebell(handle: at - toward * 0.04, across: V(1, 0, 0), half: LegLoad.halfHorns, toward: toward)
         case .bellBehind:
             let toward = held.count > 1 ? (held[1] - at).unit : V(0, 0, -1)
             return PropPlan.kettlebell(handle: at + V(0, 0, 0.055), across: V(1, 0, 0), half: LegLoad.halfHorns, toward: toward)

@@ -6,6 +6,7 @@ import Foundation
 /// are 0 when not given:
 /// - `stepR`, `stepL`: the foot out to its side (metres; less than 0 is in toward the other foot).
 /// - `fwdR`, `fwdL`: the foot forward (metres; less than 0 is back).
+/// - `turnR`, `turnL`: the toes turned further out (degrees), for a stance that widens on the way.
 /// - `liftR`, `liftL`: the foot up off the floor (metres), for a step.
 /// - `kneelR`, `kneelL`: 1 with the knee down on the floor and the shin and instep along it
 ///   behind; between 0 and 1 the leg is on its way between kneeling and standing.
@@ -29,19 +30,29 @@ enum LegMoves {
         let prints = feet.map { f -> LegFootprint in
             let side = f.side == "r" ? "R" : "L", m = f.side == "r" ? -1.0 : 1.0
             lift[f.side] = max(0, value(pose, "lift" + side))
-            return f.moved(by: V(m * value(pose, "step" + side), -value(pose, "fwd" + side), 0))
+            return f.turned(out: value(pose, "turn" + side))
+                .moved(by: V(m * value(pose, "step" + side), -value(pose, "fwd" + side), 0))
         }
         return (prints, lift)
     }
 
     /// How high the middle of the hip joints is when sitting on the floor, and how far behind
     /// the ankles they are.
-    static let sitHip = 0.1, sitBehind = 0.3
+    static let sitHip = 0.14, sitBehind = 0.3
+    /// How much further out the knees point when sitting on the floor, in degrees.
+    static let sitKnees = 40.0
     /// How far the bone heads of the back are above the floor when lying on it.
     static let backDepth = 0.11
 }
 
 extension LegFootprint {
+    /// The same foot with its toes turned `degrees` further out about the ankle.
+    func turned(out degrees: Double) -> LegFootprint {
+        guard degrees != 0 else { return self }
+        let z = Body3D.M.z(side == "r" ? -degrees : degrees)
+        return LegFootprint(side: side, ankle: ankle, ball: ankle + z * (ball - ankle), turn: z * turn, toe: z * toe)
+    }
+
     func moved(by d: Body3D.V) -> LegFootprint {
         LegFootprint(side: side, ankle: ankle + d, ball: ball + d, turn: turn, toe: toe)
     }
@@ -71,7 +82,9 @@ extension SquatStaging.Lifter {
         var g = body.rotations(pose)
         let rel = body.place(g, root: V(0, 0, 0))
         let (prints, lift) = LegMoves.moved(feet, pose)
-        let carried = carry.load(g, rel)
+        var carried = carry.load(g, rel)
+        let u = pose.angles["path"] ?? 0
+        if case .path(let path) = carry { carried = (path.point(u, body, grips, g, rel), path.mass) }
         var stood = g
         let knee = min(120, pose.angles["kneeFlex"] ?? 0)
         let rootS = body.stand(&stood, on: prints, knee: knee, kneeTurn: turnout, load: carried, sitBack: sitBack)["pelvis"] ?? V(0, 0, 0)
@@ -110,7 +123,7 @@ extension SquatStaging.Lifter {
             // Rolled all the way back, the legs stay as the angles hold them, the feet in the air.
             if roll >= 0.999 { continue }
             let k = min(1, max(0, LegMoves.value(pose, f.side == "r" ? "kneelR" : "kneelL")))
-            let m = f.side == "r" ? 1.0 : -1.0, a = turnout * .pi / 180
+            let m = f.side == "r" ? 1.0 : -1.0, a = (turnout + LegMoves.sitKnees * sit) * .pi / 180
             let stand = f.ankle + V(0, 0, lift[f.side] ?? 0)
             let kneel = V(f.ankle.x, f.ankle.y + back, instep)
             // On its way the foot comes up off the floor, clear of it.
@@ -123,7 +136,12 @@ extension SquatStaging.Lifter {
         }
         h = body.place(g, root: root)
         let at = carried.map { root + $0.at }
-        let held = carry.take(body, grips, at: at, &g, h)
+        let held: [V]
+        if case .path(let path) = carry {
+            held = path.take(body, grips, at: at ?? root, u: u, &g, h)
+        } else {
+            held = carry.take(body, grips, at: at, &g, h)
+        }
         h = body.place(g, root: root)
         return (body.made(g, h, floor: 0), held)
     }
