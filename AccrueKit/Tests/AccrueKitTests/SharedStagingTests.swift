@@ -592,4 +592,40 @@ struct SharedStagingTests {
             if name.contains("deadlift") { #expect(bends.max()! < 12, "\(name) \(bends.max()!)") }
         }
     }
+
+    // MARK: Standing on a bench
+
+    @Test func aStiffLegDeadliftOnABenchStandsOnItAndGoesBelowTheFloorLimit() throws {
+        for name in ["barbell stiff leg deadlift on bench", "dumbbell stiff leg deadlift on bench"] {
+            let p = try plan(name)
+            let s = try #require(p.staging as? RaisedHingeStaging, "\(name)")
+            let top = s.stance.top, barbell = name.contains("barbell")
+            #expect(p.kinds.contains(.bench))
+            var lowest = Double.infinity, first: V?
+            for k in 0...40 {
+                let (f, props) = p.frame(at: Double(k) / 40)
+                // Both feet flat on the bench, still, inside its edges, over nothing but its pad.
+                for side in ["r", "l"] {
+                    let ankle = try at(f, "foot.\(side)"), ball = try at(f, "toes.\(side)")
+                    #expect(abs(ankle.z - top - body.ankleHeight) < 0.01, "\(name)")
+                    #expect(abs(ball.x) < s.stance.half && ball.y > s.stance.front, "\(name)")
+                    if side == "r" {
+                        #expect((ankle - (first ?? ankle)).length < 0.005, "\(name)")
+                        first = first ?? ankle
+                    }
+                    #expect(try bend(f, "femur.\(side)", "shin.\(side)", "foot.\(side)") < 20, "\(name)")
+                    #expect(try bend(f, "humerus.\(side)", "ulna.\(side)", "hand.\(side)") < 12, "\(name)")
+                }
+                for piece in props.dropFirst(p.fixed.count) {
+                    // Off the real floor, and nothing of the weight in the bench.
+                    let low = piece.center[2] - (piece.finish == .plate ? piece.size[0] / 2 : 0)
+                    #expect(low > 0, "\(name)")
+                    if abs(piece.center[0]) < s.stance.half { #expect(piece.center[2] > top + 0.03, "\(name)") }
+                    lowest = min(lowest, low)
+                }
+            }
+            // The bar's plates go below what the lifter stands on; dumbbells to the tops of the feet.
+            #expect(lowest < top + (barbell ? 0 : 0.26), "\(name) \(lowest - top)")
+        }
+    }
 }
