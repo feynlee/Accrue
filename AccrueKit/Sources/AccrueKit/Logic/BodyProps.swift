@@ -41,6 +41,8 @@ public struct PropPlan: Sendable {
     /// Where each hand's band is tied, when not under the feet; or the band runs between the hands.
     let bandTo: [String: Body3D.V]
     let bandBetween: Bool
+    /// The band is tied behind the body and passes outside the arms.
+    let bandBehind: Bool
     /// Bands or chains on the ends of the bar, which the name asks for.
     let accommodation: BarAccommodation?
     /// Where the camera looks, how much it must show, and from which side.
@@ -72,6 +74,7 @@ public struct PropPlan: Sendable {
             cableTop = []
             bandTo = [:]
             bandBetween = false
+            bandBehind = false
             let samples = (0...12).map { staging.frame(Figure.smooth(guide.keyframes, at: Double($0) / 12), in: Double($0) / 12) }
             framing = BodyFraming(guide: guide, samples: samples.map(\.body),
                                   pieces: staging.fixed + (samples.first?.props ?? []), forward: Body3D.forward, margin: 0.6, tight: true)
@@ -112,6 +115,7 @@ public struct PropPlan: Sendable {
         cableTop = builder.cableTop
         bandTo = builder.bandTo
         bandBetween = builder.bandBetween
+        bandBehind = builder.bandBehind
         framing = BodyFraming(guide: guide, samples: lifted, pieces: builder.pieces, forward: builder.forward)
     }
 
@@ -575,6 +579,11 @@ extension PropPlan {
                 // From each hand to where the band is tied, or down to that foot standing on it.
                 for (g, s) in [(r, "r"), (l, "l")] {
                     guard let g, let foot = f.heads["toes.\(s)"] ?? f.heads["foot.\(s)"] else { continue }
+                    if bandBehind {
+                        // Tied behind the body: round the outside of the arm.
+                        if let tie = bandTo[s] { out += BandKit.strand(body, g, s, to: tie, f) }
+                        continue
+                    }
                     let anchor = bandTo[s] ?? cableTop.first.map { $0 } ?? V(foot[0], foot[1], max(0.02, foot[2] - 0.05))
                     let handle = Self.stirrup(g, toward: anchor, .accent)
                     out += handle.pieces
@@ -730,6 +739,7 @@ struct Builder {
     var cableTop: [V] = []
     var bandTo: [String: V] = [:]
     var bandBetween = false
+    var bandBehind = false
     /// The working side of a one-arm exercise: only that hand holds anything.
     var oneArm: String?
     /// The feet of a body lying on the bench are down on the floor.
@@ -947,6 +957,8 @@ struct Builder {
                     // Round the upper back, under the shoulder blades.
                     let t = (mean("thorax") - pelvis).flat.dot(along.unit)
                     bandTo[s] = V(0, 0, max(0.03, lowest("thorax") - 0.1)) + pelvis.flat + along.unit * t + out * 0.16
+                    // The band leaves the back beside the ribs and passes the arm on its outside.
+                    bandBehind = true
                 }
             }
             return
@@ -967,24 +979,30 @@ struct Builder {
         let lateral = ["pallof-anti-rotation", "woodchop-rotation", "shoulder-rotation"].contains(guide.familyID)
         let push = ["bench-press", "chest-fly", "overhead-press"].contains(guide.familyID) || has("press", "punch", "fly") && !lateral
         let z = high ? 2.0 : low ? 0.2 : max(0.4, h.z)
-        let away = lateral ? side * -1 : push ? forward * -1 : forward
+        if push && !lateral {
+            // A press: the band runs from each hand back past the outside of the arm to a tie
+            // behind the shoulders: at chest height, below it for an incline press, above it for
+            // a decline press, or near the floor for a low one.
+            let working = oneArm.map { [$0] } ?? sides
+            let chest = (mean("humerus.l").z + mean("humerus.r").z) / 2 - 0.15
+            let tie = low ? 0.25 : has("high", "decline") ? chest + 0.5 : has("incline") ? chest - 0.35 : chest
+            bandTo = BandKit.tiesBehind(samples, sides: working, z: max(0.1, tie), forward: forward, side: side)
+            bandBehind = true
+            for p in BandKit.posts(bandTo, forward: forward, side: side) { add(p) }
+            return
+        }
+        if high, !lateral, guide.familyID == "row" {
+            // A high row: tied in front, well above the head, sitting or standing.
+            let made = BandKit.high(head: mean("head"), forward: forward, side: side)
+            made.pieces.forEach { add($0) }
+            for s in sides { bandTo[s] = made.tie }
+            return
+        }
+        let away = lateral ? side * -1 : forward
         let base = V(h.x, h.y, 0) + away * 1.0
         add(Plan.rod(base, base + V(0, 0, max(z + 0.15, 1.0)), 0.03, .metal))
         add(Plan.box(V(base.x, base.y, 0.015), (0.4, 0.4, 0.03), x: side, .metal))
         let tie = V(base.x, base.y, z) - away * 0.04
-        if push && !lateral && !high && !low {
-            // A press: the band runs from each hand back past the outside of that shoulder to a
-            // bar across the post behind, at chest height, so it stays clear of the body.
-            let shoulders = (mean("humerus.l") - mean("humerus.r")).length / 2
-            let half = max(0.3, shoulders + 0.14)
-            add(Plan.rod(tie - side * half, tie + side * half, 0.02, .metal))
-            for (s, m) in [("r", -1.0), ("l", 1.0)] {
-                let end = tie + side * (m * half)
-                add(Plan.ball(end, 0.03, .dark))
-                bandTo[s] = end
-            }
-            return
-        }
         add(Plan.ball(tie, 0.035, .dark))
         for s in sides { bandTo[s] = tie }
     }

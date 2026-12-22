@@ -424,4 +424,84 @@ struct SharedStagingTests {
             }
         }
     }
+
+    @Test func aBandTiedBehindPassesOutsideTheArm() throws {
+        // A press standing up, both arms, one arm and the arms in turn, on the plain picture.
+        for name in ["band standing chest press", "band cross body one arm chest press", "band standing incline chest press",
+                     "band standing alternate chest press", "band kneeling incline press"] {
+            var g = try guide(name)
+            g.contacts = ["feet"]
+            func key(_ t: Double, _ flex: Double, _ abd: Double, _ rot: Double, _ elbow: Double) -> Keyframe {
+                Keyframe(t: t, pose: JointPose(angles: ["trunk": 3, "shoulderFlex": flex, "shoulderAbd": abd, "shoulderRot": rot,
+                                                        "elbowFlex": elbow, "forearm": 75, "hipFlex": 5, "kneeFlex": 8]))
+            }
+            g.keyframes = [key(0, 80, 12, 0, 5), key(0.3, 40, 45, 0, 70), key(0.5, 5, 55, 0, 105), key(0.8, 40, 45, 0, 70), key(1, 80, 12, 0, 5)]
+            let p = PropPlan(guide: g, body: body, plain: true)
+            #expect(p.bandBehind, "\(name)")
+            for (i, (f, props)) in postures(p).enumerated() {
+                let h = f.heads.mapValues { V($0) }
+                let band = props.filter { $0.finish == .accent && $0.shape == .cylinder && $0.size[0] / 2 > 0.006 }
+                #expect(!band.isEmpty, "\(name)")
+                for piece in band {
+                    let c = V(piece.center), axis = Body3D.M(piece.rotation) * V(0, 0, 1), half = piece.size[2] / 2
+                    for s in ["r", "l"] {
+                        // Off the skin; a drawn corner may cut in by a few millimetres.
+                        let room = BandKit.room(c - axis * half, c + axis * half, BandKit.arm(s, h), skip: 0)
+                        #expect(room > -0.004, "\(name) posture \(i + 1): band \(-room) into arm \(s)")
+                    }
+                }
+                let shoulder = try at(f, "humerus.r")
+                #expect(try #require(p.bandTo["r"]).y > shoulder.y + 0.2, "\(name) tied behind")
+            }
+        }
+    }
+
+    @Test func aBandUnderTheBackLeavesTheArmsFree() throws {
+        // A press lying on the floor on the band.
+        do {
+            let name = "band standing chest press"
+            var g = try guide(name)
+            // On the back with bent knees, as on a bench, but with nothing below it.
+            g.contacts = ["back", "feet"]
+            g.keyframes = [(0.0, 90.0, 10.0, 5.0), (0.3, 50, 40, 70), (0.5, 15, 55, 95), (1, 90, 10, 5)].map { t, flex, abd, elbow in
+                Keyframe(t: t, pose: JointPose(angles: ["trunk": -90, "hipFlex": 45, "kneeFlex": 90, "shoulderFlex": flex,
+                                                        "shoulderAbd": abd, "elbowFlex": elbow, "forearm": 75]))
+            }
+            let p = PropPlan(guide: g, body: body, plain: true)
+            #expect(p.bandBehind)
+            try #require(!p.bandTo.isEmpty)
+            for (i, (f, props)) in postures(p).enumerated() {
+                let h = f.heads.mapValues { V($0) }
+                for piece in props where piece.finish == .accent && piece.shape == .cylinder && piece.size[0] / 2 > 0.006 {
+                    let c = V(piece.center), axis = Body3D.M(piece.rotation) * V(0, 0, 1), half = piece.size[2] / 2
+                    for s in ["r", "l"] {
+                        let room = BandKit.room(c - axis * half, c + axis * half, BandKit.arm(s, h), skip: 0)
+                        #expect(room > -0.004, "\(name) posture \(i + 1): band \(-room) into arm \(s)")
+                    }
+                }
+            }
+        }
+    }
+
+    @Test func aBandHighRowIsTiedAboveTheHead() throws {
+        for id in ["4147", "4148"] {
+            let p = try press(id)
+            guard p.staging == nil else { continue }
+            let tie = try #require(p.bandTo["r"])
+            for (f, _) in postures(p) {
+                let head = try at(f, "head"), hand = try at(f, "hand.r"), chest = try at(f, "thorax")
+                #expect(tie.z > head.z + 0.5 && tie.z < head.z + 0.85, "\(id) tie at \(tie.z), head \(head.z)")
+                #expect(tie.z > hand.z && tie.y < min(hand.y, chest.y) - 0.3, "\(id) tie \(tie) not in front")
+            }
+        }
+    }
+
+    @Test func aBlockedBandGoesRoundTheOutside() {
+        // A line straight through an upper arm that points forward.
+        let arm = BulkRod(a: V(-0.2, 0, 1.4), b: V(-0.2, -0.3, 1.4), ra: 0.055, rb: 0.045)
+        let points = BandKit.route(from: V(-0.18, -0.4, 1.4), to: V(-0.2, 0.8, 1.4), round: [arm], out: V(-1, 0, 0))
+        #expect(points.count > 2)
+        #expect(points.map(\.x).min()! < -0.25, "round the outside")
+        for (a, b) in zip(points, points.dropFirst()) { #expect(BandKit.room(a, b, [arm], skip: 0) > -0.002) }
+    }
 }

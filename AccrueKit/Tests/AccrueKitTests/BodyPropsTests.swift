@@ -388,6 +388,10 @@ struct BodyPropsTests {
             if let keys = ProcessInfo.processInfo.environment["BODY_DUMP_KEYS"] {
                 g.keyframes = try JSONDecoder().decode([Keyframe].self, from: Data(contentsOf: URL(fileURLWithPath: keys)))
             }
+            // BODY_DUMP_CONTACTS="feet" (comma list) goes with other keyframes that stand elsewhere.
+            if let words = ProcessInfo.processInfo.environment["BODY_DUMP_CONTACTS"] {
+                g.contacts = words.split(separator: ",").map(String.init)
+            }
             var frames: [[String: Any]] = []
             // BODY_DUMP_FAULTS=1 adds one frame per common mistake after the loop's frames.
             var shots: [(Double, JointPose?)] = times.map { ($0, nil) }
