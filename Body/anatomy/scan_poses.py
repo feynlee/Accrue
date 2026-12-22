@@ -47,7 +47,7 @@ MACHINE = {"machine", "smith", "cable", "band", "suspension", "landmine", "sled"
 HELD = {"barbell", "ezBar", "trapBar", "dumbbell", "kettlebell", "plate", "medicineBall", "sandbag"}
 HEEL_UP = re.compile(r"tip ?toe|heels? (\w+ ){0,2}(up|lifted|raised|high|off)|balls? of|on (the|your) toes", re.I)
 STRAIGHT = re.compile(r"(?<!not )(arms?|elbows?) (\w+ ){0,2}(straight|long|locked)|(straight|long) arms?\b|lock(ed)? ?out", re.I)
-BENT = re.compile(r"slight|soft|nearly|almost|without lock|bend|bent", re.I)
+BENT = re.compile(r"slight|soft|nearly|almost|without lock|bend|bent|until", re.I)
 BARBELL_KG, OTHER_KG, BODY_KG = 60, 20, 75
 
 ap = argparse.ArgumentParser()
