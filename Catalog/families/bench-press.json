@@ -21085,7 +21085,7 @@
             "elevation": -0.2,
             "upRot": 15
           },
-          "note": "Sitting tall against the back rest, right arm pressed out straight at mid-chest height; the left hand rests, the trunk stays square.",
+          "note": "Sitting tall against the back rest, right hand pressed out to arm's length at mid-chest height; the left hand rests, the trunk stays square.",
           "refs": [
             "ace-seatedchest",
             "noteboom2024"
@@ -21939,7 +21939,7 @@
             "elevation": -0.2,
             "upRot": 15
           },
-          "note": "Back pad reclined about 30°, right arm straight forward and up, the handle above the upper chest.",
+          "note": "Back pad reclined about 30°, right hand forward and up at arm's length, the handle above the upper chest.",
           "refs": [
             "cscca-incline",
             "noteboom2024"
@@ -23384,7 +23384,7 @@
           "elbowFlexL": 95,
           "forearmL": 70,
           "wristExtL": 10,
-          "note": "Split stance, trunk leaning slightly in; right arm straight in front at shoulder height, left hand beside the chest.",
+          "note": "Split stance, trunk leaning slightly in; right hand out in front at arm's length, shoulder height; left hand beside the chest.",
           "refs": [
             "santana2007",
             "fitwill-bandstand"
@@ -23417,7 +23417,7 @@
           "elbowFlexL": 5,
           "forearmL": 70,
           "wristExtL": 5,
-          "note": "The arms swap: left arm straight in front at shoulder height, right hand beside the chest; hips and trunk stay square.",
+          "note": "The arms swap: left hand out at arm's length, shoulder height, right hand beside the chest; hips and trunk stay square.",
           "refs": [
             "santana2007",
             "fitwill-bandstand",
@@ -26129,7 +26129,7 @@
           "elbowFlexL": 8,
           "forearmL": 80,
           "wristExtL": 10,
-          "note": "Right weight above the chest, the upper arm on the floor about 45° from the side, forearm vertical; the left arm stays straight.",
+          "note": "Right weight above the chest, the upper arm on the floor about 45° from the side, forearm vertical; the left weight stays up over its shoulder.",
           "refs": [
             "ggr-floor",
             "hk-dbbench",
@@ -26193,7 +26193,7 @@
           "elbowFlexL": 80,
           "forearmL": 80,
           "wristExtL": 15,
-          "note": "Left weight above the chest, the upper arm on the floor about 45° from the side, forearm vertical; the right arm stays straight.",
+          "note": "Left weight above the chest, the upper arm on the floor about 45° from the side, forearm vertical; the right weight stays up over its shoulder.",
           "refs": [
             "ggr-floor",
             "hk-dbbench",
@@ -31278,7 +31278,7 @@
             "elevation": -0.3,
             "upRot": 10
           },
-          "note": "Bar just above the collarbones and neck, elbows flared out to the sides, upper arms a little below level.",
+          "note": "Bar just above the collarbones and neck, elbows flared out to the sides, the elbows below the bench top.",
           "refs": [
             "mands-guillotine",
             "barbend-guillotine"
