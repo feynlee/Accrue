@@ -454,7 +454,7 @@ struct BodyweightStagingTests {
         // Archer on the bar: both hands on it, wide. Uneven: the free hand on a towel lower down.
         let archer = try staged("3293")
         let a = try #require(archer.staging as? HangHoldStaging)
-        #expect(a.halfGrip == 0.4)
+        #expect(a.halfGrip == 0.5)
         for f in try frames(archer, "3293") {
             for s in ["r", "l"] {
                 let k = try point(f, "f3a.\(s)"), at = a.barHold(s)
@@ -562,7 +562,7 @@ struct BodyweightStagingTests {
             }
         }
         let assisted = try #require(try staged("1094").staging as? FeetDownStaging)
-        #expect(assisted.rig == .handles && assisted.feet == .seated)
+        #expect(assisted.rig == .handles && assisted.feet == .bent)
     }
 
     @Test func behindTheNeckKeepsTheHeadInFront() throws {

@@ -56,9 +56,9 @@ struct HangHoldStaging: BodyStaging {
 
     static let barRadius = PullUpStaging.barRadius
     /// How far below the bar the hand holds the towel: eye level of the hanging body, or lower.
-    static let towelDrop = 0.45
+    static let towelDrop = 0.4
     /// The towel hangs over the bar this far to the left of the bar hand, clear of the arm.
-    static let towelOut = 0.4
+    static let towelOut = 0.42
     /// A raised arm holds: keyframe shoulder flexion at least this, degrees.
     static let raised = 110.0
     /// An arm bent less than this (degrees) while the other bends far more only helps.
@@ -336,13 +336,15 @@ struct HangHoldStaging: BodyStaging {
         let forward = (pose.angles["neck"] ?? 0) >= Self.headForward
         if neck == .behind || neck == .either && forward { away = V(0, -1, 0) }
         // An arm much straighter than the other only helps: the bent arm sets the height.
-        var loose: Set<String> = hands == .towel ? ["l"] : []
+        var loose: Set<String> = []
         if holds.count == 2, let r = bends["r"], let l = bends["l"] {
             if r < Self.helpBend && l > r + 30 { loose.insert("r") }
             if l < Self.helpBend && r > l + 30 { loose.insert("l") }
         }
-        // With a towel, the bar hand carries most of the weight.
-        var centre: V? = hands == .towel ? mix(barHold("r"), towelHold(), 0.3) : nil
+        // With a towel, the bar hand carries the weight, as in a one-arm pull; the towel hand
+        // only goes to its place.
+        let carrying = hands == .towel ? holds.filter { $0.side == "r" } : holds
+        var centre: V?
         var ways = hands == .towel ? [V(1, 0, 0), V(0, 1, 0)] : balance
         if sideways, let r = bends["r"], let l = bends["l"], abs(r - l) > 1 {
             // The weight goes over toward the hand that pulls (the right hand is at -x).
@@ -380,11 +382,11 @@ struct HangHoldStaging: BodyStaging {
         // Near the top of a one-arm pull the head goes beside the working hand (to the free
         // side) and behind it. Lower down the body hangs as before, the face away from nothing.
         let top = (chin?.share ?? 0) > 0
-        if top, holds.count == 1 || hands == .towel, gear != .lengthwise, !behind {
+        if top, carrying.count == 1, gear != .lengthwise, !behind {
             away = V(0.95, 0.3, 0)
         }
         // Under a rope the whole body is behind it.
-        var root = HoldFit.place(body, g, holds: holds, grips: grips, bends: bends, balance: ways,
+        var root = HoldFit.place(body, g, holds: carrying, grips: grips, bends: bends, balance: ways,
                                  rods: rods, away: away, loose: loose, centre: centre, hanging: true,
                                  face: top ? face : [], chin: chin, give: gear == .rope ? 0.3 : 0.12)
         if chest, let turn = g["thorax"], let rest = body.head["thorax"], let at = body.place(g, root: V(0, 0, 0))["thorax"] {

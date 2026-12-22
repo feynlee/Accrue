@@ -26,7 +26,7 @@ struct RopeClimbStaging: BodyStaging {
     /// How far behind the rope the middle of the shoulders hangs.
     static let behind = 0.2
     /// Half the space between two ropes.
-    static let twoRopes = 0.24
+    static let twoRopes = 0.32
 
     let body: Body3D
     let legs: Legs

@@ -163,7 +163,7 @@ enum BodyweightStagings {
         case "archer", "ring-archer":
             // Hands about twice shoulder width (80 cm on the bar, 70 cm between rings).
             guard plain || ring, only(["archer", "ring"]) else { return nil }
-            return HangHoldStaging(guide, body, gear: ring ? .rings : .bar, hands: .both, halfGrip: ring ? 0.35 : 0.4)
+            return HangHoldStaging(guide, body, gear: ring ? .rings : .bar, hands: .both, halfGrip: ring ? 0.45 : 0.5)
         case "side-to-side":
             guard plain, only(["side", "to"]) else { return nil }
             return HangHoldStaging(guide, body, hands: .both, halfGrip: 0.36, sideways: true)

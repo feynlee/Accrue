@@ -1843,7 +1843,8 @@
           "why": "A palms-toward-you grip uses the biceps and the chest more than the pull-up does.",
           "refs": [
             "ace-chinup",
-            "edelburg2017"
+            "edelburg2017",
+            "urbanczyk2020"
           ]
         },
         {
@@ -1947,7 +1948,25 @@
           ],
           "phase": "Top"
         }
-      ]
+      ],
+      "muscles": {
+        "primary": [
+          "lats",
+          "biceps"
+        ],
+        "secondary": [
+          "chest",
+          "lower-traps",
+          "mid-traps",
+          "rhomboids",
+          "rear-delts",
+          "brachialis",
+          "brachioradialis",
+          "rotator-cuff",
+          "wrist-flexors",
+          "abs"
+        ]
+      }
     },
     {
       "id": "chin-up-close",
@@ -2166,7 +2185,8 @@
           "why": "A straight bar turns the wrists far in a narrow grip.",
           "refs": [
             "nasm-pullup",
-            "ace-chinup"
+            "ace-chinup",
+            "urbanczyk2020"
           ]
         },
         {
@@ -2270,7 +2290,25 @@
           ],
           "phase": "Top"
         }
-      ]
+      ],
+      "muscles": {
+        "primary": [
+          "lats",
+          "biceps"
+        ],
+        "secondary": [
+          "chest",
+          "lower-traps",
+          "mid-traps",
+          "rhomboids",
+          "rear-delts",
+          "brachialis",
+          "brachioradialis",
+          "rotator-cuff",
+          "wrist-flexors",
+          "abs"
+        ]
+      }
     },
     {
       "id": "close",
@@ -4417,7 +4455,8 @@
           "cue": "Palms toward you, hands wider than the shoulders.",
           "why": "The biceps and chest work more with the palms toward you.",
           "refs": [
-            "edelburg2017"
+            "edelburg2017",
+            "urbanczyk2020"
           ]
         },
         {
@@ -4520,7 +4559,25 @@
           ],
           "phase": "Top"
         }
-      ]
+      ],
+      "muscles": {
+        "primary": [
+          "lats",
+          "biceps"
+        ],
+        "secondary": [
+          "chest",
+          "lower-traps",
+          "mid-traps",
+          "rhomboids",
+          "rear-delts",
+          "brachialis",
+          "brachioradialis",
+          "rotator-cuff",
+          "wrist-flexors",
+          "abs"
+        ]
+      }
     },
     {
       "id": "weighted",
@@ -5162,7 +5219,25 @@
           ],
           "phase": "Top"
         }
-      ]
+      ],
+      "muscles": {
+        "primary": [
+          "lats",
+          "biceps"
+        ],
+        "secondary": [
+          "chest",
+          "lower-traps",
+          "mid-traps",
+          "rhomboids",
+          "rear-delts",
+          "brachialis",
+          "brachioradialis",
+          "rotator-cuff",
+          "wrist-flexors",
+          "abs"
+        ]
+      }
     },
     {
       "id": "weighted-chin-up-close",
@@ -5483,7 +5558,25 @@
           ],
           "phase": "Top"
         }
-      ]
+      ],
+      "muscles": {
+        "primary": [
+          "lats",
+          "biceps"
+        ],
+        "secondary": [
+          "chest",
+          "lower-traps",
+          "mid-traps",
+          "rhomboids",
+          "rear-delts",
+          "brachialis",
+          "brachioradialis",
+          "rotator-cuff",
+          "wrist-flexors",
+          "abs"
+        ]
+      }
     },
     {
       "id": "weighted-neutral",
@@ -6400,7 +6493,25 @@
           ],
           "phase": "Top"
         }
-      ]
+      ],
+      "muscles": {
+        "primary": [
+          "lats",
+          "biceps"
+        ],
+        "secondary": [
+          "chest",
+          "lower-traps",
+          "mid-traps",
+          "rhomboids",
+          "rear-delts",
+          "brachialis",
+          "brachioradialis",
+          "rotator-cuff",
+          "wrist-flexors",
+          "abs"
+        ]
+      }
     },
     {
       "id": "band-knee",
@@ -6698,7 +6809,25 @@
           ],
           "phase": "Top"
         }
-      ]
+      ],
+      "muscles": {
+        "primary": [
+          "lats",
+          "biceps"
+        ],
+        "secondary": [
+          "chest",
+          "lower-traps",
+          "mid-traps",
+          "rhomboids",
+          "rear-delts",
+          "brachialis",
+          "brachioradialis",
+          "rotator-cuff",
+          "wrist-flexors",
+          "abs"
+        ]
+      }
     },
     {
       "id": "ring-one-arm",
@@ -9192,7 +9321,7 @@
         },
         {
           "t": 0.3,
-          "trunk": -3,
+          "trunk": -10,
           "neck": 0,
           "hipFlex": 45,
           "kneeFlex": 65,
@@ -9208,7 +9337,7 @@
             "upRot": 10
           },
           "phase": "Top",
-          "note": "Chin clears the handles; body upright.",
+          "note": "Chin clears the handles, head neutral; the feet still flat on the floor.",
           "refs": [
             "trx-advanced",
             "lifetime-trxpullup"
@@ -9216,7 +9345,7 @@
         },
         {
           "t": 0.5,
-          "trunk": -3,
+          "trunk": -10,
           "neck": 0,
           "hipFlex": 45,
           "kneeFlex": 65,
@@ -9363,7 +9492,27 @@
           ]
         }
       ],
-      "variations": []
+      "variations": [],
+      "muscles": {
+        "primary": [
+          "lats",
+          "biceps"
+        ],
+        "secondary": [
+          "lower-traps",
+          "mid-traps",
+          "rhomboids",
+          "rear-delts",
+          "brachialis",
+          "brachioradialis",
+          "rotator-cuff",
+          "chest",
+          "wrist-flexors",
+          "abs",
+          "quads",
+          "glutes"
+        ]
+      }
     },
     {
       "id": "suspension",
@@ -9645,7 +9794,7 @@
         },
         {
           "t": 0.3,
-          "trunk": -5,
+          "trunk": -15,
           "neck": 0,
           "hipFlex": 55,
           "kneeFlex": 65,
@@ -9669,7 +9818,7 @@
         },
         {
           "t": 0.5,
-          "trunk": -5,
+          "trunk": -15,
           "neck": 0,
           "hipFlex": 55,
           "kneeFlex": 65,
@@ -9820,7 +9969,27 @@
           ]
         }
       ],
-      "variations": []
+      "variations": [],
+      "muscles": {
+        "primary": [
+          "lats",
+          "biceps"
+        ],
+        "secondary": [
+          "lower-traps",
+          "mid-traps",
+          "rhomboids",
+          "rear-delts",
+          "brachialis",
+          "brachioradialis",
+          "rotator-cuff",
+          "chest",
+          "wrist-flexors",
+          "abs",
+          "quads",
+          "glutes"
+        ]
+      }
     },
     {
       "id": "gironda",
@@ -10055,7 +10224,25 @@
           ]
         }
       ],
-      "variations": []
+      "variations": [],
+      "muscles": {
+        "primary": [
+          "lats",
+          "biceps"
+        ],
+        "secondary": [
+          "chest",
+          "lower-traps",
+          "mid-traps",
+          "rhomboids",
+          "rear-delts",
+          "brachialis",
+          "brachioradialis",
+          "rotator-cuff",
+          "wrist-flexors",
+          "abs"
+        ]
+      }
     },
     {
       "id": "gorilla",
@@ -10330,7 +10517,7 @@
           "note": "Wide overhand hang, arms straight.",
           "refs": [
             "bb-rocky",
-            "kolber2010"
+            "bb-rearpullup"
           ]
         },
         {
@@ -10355,7 +10542,7 @@
           "note": "Front pull: lean back a little, chest out.",
           "refs": [
             "bb-rocky",
-            "kolber2010"
+            "bb-rearpullup"
           ]
         },
         {
@@ -10380,7 +10567,7 @@
           "note": "Bar to the upper chest; shoulders down and back. Pause.",
           "refs": [
             "bb-rocky",
-            "kolber2010"
+            "bb-rearpullup"
           ]
         },
         {
@@ -10405,7 +10592,7 @@
           "note": "Lower slowly to straight arms.",
           "refs": [
             "bb-rocky",
-            "kolber2010"
+            "bb-rearpullup"
           ]
         },
         {
@@ -10447,7 +10634,7 @@
           "note": "Behind-the-neck pull: torso straight, head slightly forward.",
           "refs": [
             "bb-rocky",
-            "kolber2010"
+            "bb-rearpullup"
           ]
         },
         {
@@ -10471,7 +10658,7 @@
           "note": "Bar to the back of the neck. Pause. Stop if the shoulders hurt.",
           "refs": [
             "bb-rocky",
-            "kolber2010"
+            "bb-rearpullup"
           ]
         },
         {
@@ -10495,7 +10682,7 @@
           "note": "Lower slowly to straight arms.",
           "refs": [
             "bb-rocky",
-            "kolber2010"
+            "bb-rearpullup"
           ]
         },
         {
@@ -10576,11 +10763,10 @@
       "cues": [
         {
           "joint": "front",
-          "cue": "Front rep: chin over the bar with a slight lean back.",
-          "why": "The usual top position.",
+          "cue": "Front rep: lean back a little and bring the bar to the upper chest.",
+          "why": "The lean lets the chest, not the chin, meet the bar.",
           "refs": [
-            "bb-rocky",
-            "kolber2010"
+            "bb-rocky"
           ]
         },
         {
@@ -10589,7 +10775,7 @@
           "why": "This end range loads the shoulder; skip it if it hurts.",
           "refs": [
             "bb-rocky",
-            "kolber2010"
+            "bb-rearpullup"
           ]
         },
         {
@@ -10598,7 +10784,7 @@
           "why": "Each rep starts from a full hang.",
           "refs": [
             "bb-rocky",
-            "kolber2010"
+            "bb-rearpullup"
           ]
         }
       ],
@@ -10631,8 +10817,7 @@
           "note": "Wide overhand hang; torso and head lean forward, bar in line with the back of the neck.",
           "refs": [
             "bb-rearpullup",
-            "bb-rocky",
-            "kolber2010"
+            "bb-rocky"
           ]
         },
         {
@@ -10656,8 +10841,7 @@
           "note": "Draw the shoulders and upper arms down and back; elbows out to the sides.",
           "refs": [
             "bb-rearpullup",
-            "bb-rocky",
-            "kolber2010"
+            "bb-rocky"
           ]
         },
         {
@@ -10681,8 +10865,7 @@
           "note": "Bar near the back of the neck, head a little forward, elbows under the hands. Pause one second. Stop if the shoulders hurt.",
           "refs": [
             "bb-rearpullup",
-            "bb-rocky",
-            "kolber2010"
+            "bb-rocky"
           ]
         },
         {
@@ -10724,8 +10907,7 @@
           "note": "Lower slowly to straight arms.",
           "refs": [
             "bb-rearpullup",
-            "bb-rocky",
-            "kolber2010"
+            "bb-rocky"
           ]
         },
         {
@@ -10810,8 +10992,7 @@
           "why": "The bar comes down behind the head to the base of the neck.",
           "refs": [
             "bb-rearpullup",
-            "bb-rocky",
-            "kolber2010"
+            "bb-rocky"
           ]
         },
         {
@@ -10820,8 +11001,7 @@
           "why": "This is the shoulder position of the movement.",
           "refs": [
             "bb-rearpullup",
-            "bb-rocky",
-            "kolber2010"
+            "bb-rocky"
           ]
         },
         {
@@ -10830,8 +11010,7 @@
           "why": "Behind-the-neck positions put the shoulder at end-range external rotation.",
           "refs": [
             "bb-rearpullup",
-            "bb-rocky",
-            "kolber2010"
+            "bb-rocky"
           ]
         }
       ],
@@ -11046,7 +11225,25 @@
           ]
         }
       ],
-      "variations": []
+      "variations": [],
+      "muscles": {
+        "primary": [
+          "lats",
+          "biceps"
+        ],
+        "secondary": [
+          "chest",
+          "lower-traps",
+          "mid-traps",
+          "rhomboids",
+          "rear-delts",
+          "brachialis",
+          "brachioradialis",
+          "rotator-cuff",
+          "wrist-flexors",
+          "abs"
+        ]
+      }
     },
     {
       "id": "chairs-seated",
@@ -11074,7 +11271,6 @@
           "phase": "Sit",
           "note": "Seated under the bar, arms straight, torso upright, legs straight, heels on the floor.",
           "refs": [
-            "sportskeeda-nobar",
             "puregym-seated",
             "atg-pullscale"
           ]
@@ -11099,7 +11295,6 @@
           "phase": "Pull",
           "note": "Elbows drive down toward the floor; the hips lift, the heels stay down. Legs do not push.",
           "refs": [
-            "sportskeeda-nobar",
             "puregym-seated",
             "atg-pullscale"
           ]
@@ -11124,7 +11319,6 @@
           "phase": "Top",
           "note": "Chin over the bar, chest up, elbows down by the ribs; heels still on the floor.",
           "refs": [
-            "sportskeeda-nobar",
             "puregym-seated",
             "atg-pullscale"
           ]
@@ -11165,9 +11359,8 @@
             "upRot": 25
           },
           "phase": "Lower",
-          "note": "Lower under control through the same halfway point.",
+          "note": "Lower under control through the same positions.",
           "refs": [
-            "sportskeeda-nobar",
             "puregym-seated",
             "atg-pullscale"
           ]
@@ -11254,8 +11447,7 @@
           "why": "The feet carry part of the weight.",
           "refs": [
             "atg-pullscale",
-            "puregym-seated",
-            "sportskeeda-nobar"
+            "puregym-seated"
           ]
         },
         {
@@ -11264,17 +11456,14 @@
           "why": "Same arm path as the pull-up.",
           "refs": [
             "atg-pullscale",
-            "puregym-seated",
-            "sportskeeda-nobar"
+            "puregym-seated"
           ]
         },
         {
           "joint": "safety",
           "cue": "Keep the pull straight down on the bar.",
-          "why": "A sideways pull can tip a chair.",
+          "why": "The bar must hold you and must not roll.",
           "refs": [
-            "atg-pullscale",
-            "puregym-seated",
             "sportskeeda-nobar"
           ]
         }
@@ -11307,7 +11496,6 @@
           "phase": "Hang",
           "note": "Sit between the chairs, knees bent, feet flat, arms straight up to the bar.",
           "refs": [
-            "sportskeeda-nobar",
             "puregym-seated",
             "atg-pullscale"
           ]
@@ -11332,14 +11520,13 @@
           "phase": "Pull",
           "note": "Pull the elbows down; the seat lifts, the feet stay flat.",
           "refs": [
-            "sportskeeda-nobar",
             "puregym-seated",
             "atg-pullscale"
           ]
         },
         {
           "t": 0.3,
-          "trunk": -5,
+          "trunk": -15,
           "neck": 0,
           "hipFlex": 55,
           "kneeFlex": 70,
@@ -11357,14 +11544,13 @@
           "phase": "Top",
           "note": "Chin over the bar; feet still on the floor.",
           "refs": [
-            "sportskeeda-nobar",
             "puregym-seated",
             "atg-pullscale"
           ]
         },
         {
           "t": 0.5,
-          "trunk": -5,
+          "trunk": -15,
           "neck": 0,
           "hipFlex": 55,
           "kneeFlex": 70,
@@ -11400,7 +11586,6 @@
           "phase": "Lower",
           "note": "Lower until the seat lightly touches the floor.",
           "refs": [
-            "sportskeeda-nobar",
             "puregym-seated",
             "atg-pullscale"
           ]
@@ -11454,7 +11639,7 @@
             "bad": "< 120 at top"
           },
           "refs": [
-            "sportskeeda-nobar"
+            "puregym-seated"
           ],
           "phase": "Top"
         },
@@ -11489,8 +11674,7 @@
           "why": "The legs take part of the weight.",
           "refs": [
             "atg-pullscale",
-            "puregym-seated",
-            "sportskeeda-nobar"
+            "puregym-seated"
           ]
         },
         {
@@ -11499,17 +11683,14 @@
           "why": "Same arm path as the pull-up.",
           "refs": [
             "atg-pullscale",
-            "puregym-seated",
-            "sportskeeda-nobar"
+            "puregym-seated"
           ]
         },
         {
           "joint": "safety",
           "cue": "Keep the pull straight down on the bar.",
-          "why": "A sideways pull can tip a chair.",
+          "why": "The bar must hold you and must not roll.",
           "refs": [
-            "atg-pullscale",
-            "puregym-seated",
             "sportskeeda-nobar"
           ]
         }
@@ -11520,7 +11701,7 @@
       "id": "partner",
       "name": "Partner-assisted pull-up",
       "match": "partner",
-      "change": "A partner (not shown) stands behind and holds your feet, knees bent, and lifts only as much as you need.",
+      "change": "A partner (not shown) stands behind you and presses on your middle or upper back, only as much as you need. The partner does not hold your feet.",
       "keyframes": [
         {
           "t": 0,
@@ -11540,10 +11721,9 @@
             "upRot": 50
           },
           "phase": "Hang",
-          "note": "Hang, arms straight, knees bent; the partner holds your feet.",
+          "note": "Hang with straight arms; the partner has the hands on your back.",
           "refs": [
-            "bb-rearpullup",
-            "bb-rocky"
+            "marines-pullup"
           ]
         },
         {
@@ -11564,10 +11744,9 @@
             "upRot": 25
           },
           "phase": "Pull",
-          "note": "Pull; the partner lifts the feet only as much as needed.",
+          "note": "Pull; the partner presses on your back only as much as needed.",
           "refs": [
-            "bb-rearpullup",
-            "bb-rocky"
+            "marines-pullup"
           ]
         },
         {
@@ -11658,7 +11837,7 @@
       "steps": [
         {
           "phase": "Hang",
-          "text": "Bend the knees and let a partner hold your feet."
+          "text": "Hang with straight arms; the partner has the hands on your back."
         },
         {
           "phase": "Pull",
@@ -11689,7 +11868,7 @@
       ],
       "setup": [
         "A bar you can hang from; a partner stands behind you.",
-        "Hang with straight arms, knees bent; the partner holds your feet.",
+        "Hang with straight arms; the partner puts the hands on your middle or upper back.",
         "Agree how much help before you start."
       ],
       "cues": [
@@ -11840,7 +12019,7 @@
             "upRot": 25
           },
           "phase": "Lower",
-          "note": "Lower under control through the same halfway point.",
+          "note": "Lower under control through the same positions.",
           "refs": [
             "puregym-seated",
             "fitnessvolt-seatedpike"
@@ -12158,7 +12337,7 @@
             "upRot": 25
           },
           "phase": "Lower",
-          "note": "Lower under control through the same halfway point.",
+          "note": "Lower under control through the same positions.",
           "refs": [
             "puregym-seated",
             "fitnessvolt-seatedpike"
@@ -12477,7 +12656,7 @@
             "upRot": 25
           },
           "phase": "Lower",
-          "note": "Lower under control through the same halfway point.",
+          "note": "Lower under control through the same positions.",
           "refs": [
             "puregym-seated",
             "fitnessvolt-seatedpike"
@@ -12648,7 +12827,7 @@
         },
         {
           "t": 0.3,
-          "trunk": -5,
+          "trunk": -15,
           "neck": 0,
           "hipFlex": 55,
           "kneeFlex": 65,
@@ -12672,7 +12851,7 @@
         },
         {
           "t": 0.5,
-          "trunk": -5,
+          "trunk": -15,
           "neck": 0,
           "hipFlex": 55,
           "kneeFlex": 65,
@@ -12823,7 +13002,27 @@
           ]
         }
       ],
-      "variations": []
+      "variations": [],
+      "muscles": {
+        "primary": [
+          "lats",
+          "biceps"
+        ],
+        "secondary": [
+          "lower-traps",
+          "mid-traps",
+          "rhomboids",
+          "rear-delts",
+          "brachialis",
+          "brachioradialis",
+          "rotator-cuff",
+          "chest",
+          "wrist-flexors",
+          "abs",
+          "quads",
+          "glutes"
+        ]
+      }
     },
     {
       "id": "box-single",
@@ -12849,7 +13048,7 @@
             "upRot": 45
           },
           "phase": "Hang",
-          "note": "Arms straight, body under the bar, knees well bent, ball of the right foot on the box.",
+          "note": "Arms straight, body under the bar, knees well bent, right foot on the box a little in front of the bar.",
           "refs": [
             "marines-pullup",
             "boxrox-scale"
@@ -13042,7 +13241,7 @@
       ],
       "setup": [
         "Put a stable box under the bar, high enough that your knees are well bent when your arms are straight.",
-        "Ball of the right foot on the box, left foot up behind you.",
+        "Right foot on the box, a little in front of the bar; left foot behind you.",
         "Hands a little wider than your shoulders, palms away, arms straight."
       ],
       "cues": [
@@ -13074,13 +13273,33 @@
           ]
         }
       ],
-      "variations": []
+      "variations": [],
+      "muscles": {
+        "primary": [
+          "lats",
+          "biceps"
+        ],
+        "secondary": [
+          "lower-traps",
+          "mid-traps",
+          "rhomboids",
+          "rear-delts",
+          "brachialis",
+          "brachioradialis",
+          "rotator-cuff",
+          "chest",
+          "wrist-flexors",
+          "abs",
+          "quads",
+          "glutes"
+        ]
+      }
     },
     {
       "id": "box-assisted",
       "name": "Box-assisted pull-up",
       "match": "box.*assisted|box assisted",
-      "change": "The balls of the feet stay on a box under the bar. The legs give only the help that the arms need.",
+      "change": "The feet stay on a box under the bar. The legs give only the help that the arms need.",
       "keyframes": [
         {
           "t": 0,
@@ -13100,7 +13319,7 @@
             "upRot": 45
           },
           "phase": "Hang",
-          "note": "Arms straight, body under the bar, knees well bent, balls of the feet on the box.",
+          "note": "Arms straight, body under the bar, knees well bent, feet on the box a little in front of the bar.",
           "refs": [
             "marines-pullup",
             "boxrox-scale"
@@ -13275,7 +13494,7 @@
       ],
       "setup": [
         "Put a stable box under the bar, high enough that your knees are well bent when your arms are straight.",
-        "Balls of both feet on the box, heels up.",
+        "Both feet on the front of the box, a little in front of the bar.",
         "Hands a little wider than your shoulders, palms away, arms straight."
       ],
       "cues": [
@@ -13307,7 +13526,27 @@
           ]
         }
       ],
-      "variations": []
+      "variations": [],
+      "muscles": {
+        "primary": [
+          "lats",
+          "biceps"
+        ],
+        "secondary": [
+          "lower-traps",
+          "mid-traps",
+          "rhomboids",
+          "rear-delts",
+          "brachialis",
+          "brachioradialis",
+          "rotator-cuff",
+          "chest",
+          "wrist-flexors",
+          "abs",
+          "quads",
+          "glutes"
+        ]
+      }
     },
     {
       "id": "jumping",
@@ -14130,7 +14369,7 @@
               "elbowFlexL": 15,
               "forearmL": 80,
               "phase": "Lower",
-              "note": "Lower slowly, through the same halfway point, to a straight arm; the free hand round the working wrist.",
+              "note": "Lower slowly, through the same positions, to a straight arm; the free hand round the working wrist.",
               "refs": [
                 "fitnessvolt-onearm",
                 "kavadlo-onearm"
@@ -14301,7 +14540,7 @@
               "elbowFlexL": 15,
               "forearmL": 80,
               "phase": "Lower",
-              "note": "Lower slowly, through the same halfway point, to a straight arm; the free hand low on a towel hung over the bar.",
+              "note": "Lower slowly, through the same positions, to a straight arm; the free hand low on a towel hung over the bar.",
               "refs": [
                 "fitnessvolt-onearm",
                 "kavadlo-onearm"
@@ -14733,7 +14972,7 @@
           "wristExt": 0,
           "shoulderFlex": 165,
           "shoulderAbd": 20,
-          "elbowFlex": 18,
+          "elbowFlex": 23,
           "scapula": {
             "protraction": 0.0,
             "elevation": -0.1,
@@ -14760,7 +14999,7 @@
           "fix": "Keep a slight bend and pull the shoulders down.",
           "why": "Locked, shrugged arms load the elbows and shoulder joints.",
           "pose": {
-            "elbowFlex": -18,
+            "elbowFlex": -23,
             "scapula": {
               "elevation": 1.4
             }
@@ -15084,7 +15323,7 @@
             "upRot": 48
           },
           "phase": "Hang",
-          "note": "Hang with straight arms, palms away, hands about twice shoulder width; body still.",
+          "note": "Hang with straight arms, palms away, hands about 1 m apart; body still.",
           "refs": [
             "kavadlo-onearm",
             "ggr-pullvariations",
@@ -15316,7 +15555,7 @@
         }
       ],
       "setup": [
-        "Hands on the bar about twice shoulder width, palms away.",
+        "Hands on the bar very wide, about 1 m apart, palms away.",
         "Hang with straight arms, legs together.",
         "Choose the side for the first rep."
       ],
@@ -18703,11 +18942,6 @@
       "url": "https://bodybuilding.com/fun/how-to-train-for-a-one-arm-pull-up.html"
     },
     {
-      "key": "kolber2010",
-      "cite": "Kolber MJ, Beekhuizen KS, Cheng MS, Hellman MA. Shoulder injuries attributed to resistance training: a brief review. J Strength Cond Res. 2010;24(6):1696-1704.",
-      "url": "https://doi.org/10.1519/JSC.0b013e3181dc4330"
-    },
-    {
       "key": "lifetime-trxpullup",
       "cite": "Experience Life (Life Time). Break it down: the TRX pull-up. Accessed 2026-11-28.",
       "url": "https://experiencelife.lifetime.life/article/break-it-down-the-trx-pull-up/"
@@ -18781,11 +19015,6 @@
       "key": "spartan-monkeybars",
       "cite": "Spartan Race. Monkey bars tutorial (alternate hands, reach far, the feet swing like a pendulum). Accessed 2026-11-28.",
       "url": "https://shop.spartan.com/blogs/unbreakable-training/monkey-bars-tutorial"
-    },
-    {
-      "key": "sportskeeda-nobar",
-      "cite": "Sportskeeda. How to do pull-ups without a bar (a broomstick across two chairs). Accessed 2026-11-28.",
-      "url": "https://sportskeeda.com/us/olympics/how-to-do-pull-ups-without-a-bar"
     },
     {
       "key": "stack-rope",

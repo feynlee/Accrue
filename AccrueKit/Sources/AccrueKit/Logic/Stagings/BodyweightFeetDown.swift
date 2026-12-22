@@ -56,8 +56,9 @@ struct FeetDownStaging: BodyStaging {
     /// Feet flat under a bar: how far the ankles are in front of the hands, metres, in a squat
     /// and seated with bent knees; and how far each foot is out from the middle.
     static let squatAhead = 0.28, bentAhead = 0.42, footOut = 0.12
-    /// On a box, the heels are up this far with the knees bent, and with the legs long, degrees.
-    static let heelUp = (low: 35.0, top: 55.0)
+    /// On a box: the balls of the feet are this far in front of the hands, metres; the feet are
+    /// flat with the knees bent, and the heels come up this far with the legs long, degrees.
+    static let boxAhead = 0.36, heelUp = (low: 5.0, top: 50.0)
 
     let body: Body3D
     let feet: Feet
@@ -116,8 +117,8 @@ struct FeetDownStaging: BodyStaging {
             support = 0
         case .raised:
             // Buttocks on the floor; the box comes up to the heels.
-            root.z = -buttocks(g, rel)
-            support = feetPoint(g, rel).z + root.z
+            root.z = Self.seat - buttocks(g, rel)
+            support = feetPoint(g, rel).z + root.z - 0.03
         case .box, .boxOneLeg, .squat, .bent:
             fitFeet(low: pose, keys: guide.keyframes)
             fixed = pieces()
@@ -143,7 +144,7 @@ struct FeetDownStaging: BodyStaging {
         let leg = ((knee - hip).length + (ankle - knee).length) * Self.longLeg
         if feet == .bent {
             let (g, root) = hung(low)
-            bar.z -= buttocks(g, body.place(g, root: root))
+            bar.z -= buttocks(g, body.place(g, root: root)) - Self.seat
             contact = V(0, bar.y - Self.bentAhead, 0)
             return
         }
@@ -159,7 +160,7 @@ struct FeetDownStaging: BodyStaging {
         } else {
             // The balls of the feet under the bar, the heels up; the box comes up to them.
             let ankleOver = M.x(Self.heelUp.top) * (ankle - toes)
-            contact = V(feet == .boxOneLeg ? h.x : 0, bar.y, 0)
+            contact = V(feet == .boxOneLeg ? h.x : 0, bar.y - Self.boxAhead, 0)
             let dy = h.y - (contact.y + ankleOver.y)
             support = h.z - max(0.01, leg * leg - dy * dy).squareRoot() - ankleOver.z - Self.ball
             contact.z = support
@@ -168,6 +169,8 @@ struct FeetDownStaging: BodyStaging {
 
     /// The joint at the base of the toes is this far over the ground with the toes flat, metres.
     static let ball = 0.024
+    /// With the thighs up, the seat is this much lower than `buttocks` tells, metres.
+    static let seat = 0.045
 
     /// The body hanging from the hands, as in a pull-up with nothing under the feet.
     private func hung(_ pose: JointPose) -> (g: [String: M], root: V) {
@@ -266,8 +269,11 @@ struct FeetDownStaging: BodyStaging {
         }
         switch feet {
         case .raised, .box, .boxOneLeg:
-            let depth = 0.4
-            p.append(Plan.box(V(feet == .boxOneLeg ? contact.x : 0, contact.y, support / 2), (0.5, depth, support), .wood))
+            // The box starts just behind the heels (legs up), or just behind the soles, so that the
+            // calves and a free leg stay clear of it.
+            let depth = 0.4, back = feet == .raised ? 0.05 : 0.17
+            p.append(Plan.box(V(feet == .boxOneLeg ? contact.x : 0, contact.y + back - depth / 2, support / 2),
+                              (feet == .boxOneLeg ? 0.3 : 0.5, depth, support), .wood))
         default:
             break
         }
