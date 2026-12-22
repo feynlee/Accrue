@@ -11503,8 +11503,7 @@
           "elbowFlex": 5,
           "note": "Legs long; feet wide, toes turned well out (about 30-45 degrees).",
           "refs": [
-            "lifetime-sumo",
-            "lorenzetti2018"
+            "lifetime-sumo"
           ]
         },
         {
@@ -11540,8 +11539,7 @@
           "elbowFlex": 5,
           "note": "Thighs level or below (lower when the feet are raised); knees over the toes, whole foot down; trunk upright.",
           "refs": [
-            "lifetime-sumo",
-            "lorenzetti2018"
+            "lifetime-sumo"
           ]
         },
         {
@@ -11587,7 +11585,6 @@
           "cue": "Push the knees out over the toes the whole way.",
           "why": "A wide stance needs the knees out to stay in line with the turned-out feet.",
           "refs": [
-            "escamilla2001b",
             "myer2014"
           ]
         },
