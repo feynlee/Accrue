@@ -280,7 +280,7 @@
           "elbowFlexL": 8,
           "forearmL": 80,
           "wristExtL": 10,
-          "note": "Right weight beside the upper chest, forearm vertical, elbow 45-60° out; the left arm stays straight up.",
+          "note": "Right weight beside the upper chest, forearm vertical, elbow 45-60° out; the left weight stays up over the left shoulder.",
           "refs": [
             "cscca-incline",
             "faigenbaum2009",
@@ -344,7 +344,7 @@
           "elbowFlexL": 90,
           "forearmL": 80,
           "wristExtL": 15,
-          "note": "Left weight beside the upper chest, forearm vertical; the right arm stays straight up and the trunk does not twist.",
+          "note": "Left weight beside the upper chest, forearm vertical; the right weight stays up over its shoulder and the trunk does not twist.",
           "refs": [
             "cscca-incline",
             "faigenbaum2009",
@@ -609,7 +609,7 @@
           "elbowFlexL": 8,
           "forearmL": 80,
           "wristExtL": 10,
-          "note": "Right weight beside the lower chest, forearm vertical, elbow 45-60° out; the left arm stays straight up.",
+          "note": "Right weight beside the lower chest, forearm vertical, elbow 45-60° out; the left weight stays up over the left shoulder.",
           "refs": [
             "barnett1995",
             "faigenbaum2009",
@@ -671,7 +671,7 @@
           "elbowFlexL": 90,
           "forearmL": 80,
           "wristExtL": 15,
-          "note": "Left weight beside the lower chest, forearm vertical; the right arm stays straight up and the trunk does not twist.",
+          "note": "Left weight beside the lower chest, forearm vertical; the right weight stays up over its shoulder and the trunk does not twist.",
           "refs": [
             "barnett1995",
             "faigenbaum2009",
@@ -941,7 +941,7 @@
           "elbowFlexL": 8,
           "forearmL": 80,
           "wristExtL": 10,
-          "note": "Right weight just above the chest, forearm vertical, elbow 45-60° out; the left arm stays straight up.",
+          "note": "Right weight just above the chest, forearm vertical, elbow 45-60° out; the left weight stays up over the left shoulder.",
           "refs": [
             "mands-ballpress",
             "wtguide-ballpress",
@@ -1007,7 +1007,7 @@
           "elbowFlexL": 90,
           "forearmL": 80,
           "wristExtL": 15,
-          "note": "Left weight just above the chest, forearm vertical; the right arm stays straight up and the trunk does not twist.",
+          "note": "Left weight just above the chest, forearm vertical; the right weight stays up over its shoulder and the trunk does not twist.",
           "refs": [
             "mands-ballpress",
             "wtguide-ballpress",
@@ -1263,7 +1263,7 @@
           "elbowFlexL": 8,
           "forearmL": 80,
           "wristExtL": 10,
-          "note": "Right weight above the chest, the upper arm on the floor, forearm vertical, elbow 45-60° out; the left arm stays straight up.",
+          "note": "Right weight above the chest, the upper arm on the floor, forearm vertical, elbow 45-60° out; the left weight stays up over the left shoulder.",
           "refs": [
             "fees1998",
             "noteboom2024",
@@ -1329,7 +1329,7 @@
           "elbowFlexL": 80,
           "forearmL": 80,
           "wristExtL": 15,
-          "note": "Left weight above the chest, the upper arm on the floor, forearm vertical; the right arm stays straight up and the trunk does not twist.",
+          "note": "Left weight above the chest, the upper arm on the floor, forearm vertical; the right weight stays up over its shoulder and the trunk does not twist.",
           "refs": [
             "fees1998",
             "noteboom2024",
@@ -1599,7 +1599,7 @@
           "elbowFlexL": 8,
           "forearmL": 80,
           "wristExtL": 10,
-          "note": "Right weight beside the lower chest, forearm vertical, elbow 45-60° out; the left arm stays straight up.",
+          "note": "Right weight beside the lower chest, forearm vertical, elbow 45-60° out; the left weight stays up over the left shoulder.",
           "refs": [
             "cscca-bench",
             "faigenbaum2009",
@@ -1667,7 +1667,7 @@
           "elbowFlexL": 90,
           "forearmL": 80,
           "wristExtL": 15,
-          "note": "Left weight beside the lower chest, forearm vertical; the right arm stays straight up and the trunk does not twist.",
+          "note": "Left weight beside the lower chest, forearm vertical; the right weight stays up over its shoulder and the trunk does not twist.",
           "refs": [
             "cscca-bench",
             "faigenbaum2009",
@@ -1901,7 +1901,7 @@
             "elevation": -0.2,
             "upRot": 15
           },
-          "note": "Back pad reclined about 30°, arms straight forward and up, hands above the upper chest.",
+          "note": "Back pad reclined about 30°, the working handle(s) pressed out to arm's length forward and up, above the upper chest.",
           "refs": [
             "haff2016",
             "noteboom2024"
@@ -5088,7 +5088,7 @@
             "elevation": -0.2,
             "upRot": 15
           },
-          "note": "Standing tall; the right arm pushes straight forward at chest height while the left pulls back beside the chest.",
+          "note": "Standing tall; the right arm pushes forward to arms' length at chest height while the left pulls back beside the chest.",
           "refs": [
             "fitnesskar-pushpull",
             "drmuscle-pushpull"
@@ -5115,7 +5115,7 @@
             "elevation": -0.2,
             "upRot": 15
           },
-          "note": "The arms swap: the right hand pulls back beside the chest while the left pushes straight forward.",
+          "note": "The arms swap: the right hand pulls back beside the chest while the left pushes forward to arms' length.",
           "refs": [
             "fitnesskar-pushpull",
             "drmuscle-pushpull"
@@ -5267,7 +5267,9 @@
           "refs": [
             "ggr-landmine",
             "gymshark-landmine"
-          ]
+          ],
+          "ankleDorsi": 10,
+          "ankleDorsiL": -25
         },
         {
           "t": 0.6,
@@ -5292,7 +5294,9 @@
           "refs": [
             "ggr-landmine",
             "gymshark-landmine"
-          ]
+          ],
+          "ankleDorsi": 10,
+          "ankleDorsiL": -25
         },
         {
           "t": 1.0,
@@ -5311,7 +5315,9 @@
             "protraction": 0.3,
             "elevation": 0.1,
             "upRot": 30
-          }
+          },
+          "ankleDorsi": 10,
+          "ankleDorsiL": -25
         }
       ],
       "steps": [
@@ -6012,7 +6018,7 @@
             "elevation": -0.2,
             "upRot": 15
           },
-          "note": "Sitting tall against the back rest, arms straight in front at mid-chest height, shoulder blades back.",
+          "note": "Sitting tall against the back rest, the working handle(s) pressed out to arm's length at mid-chest height, shoulder blades back.",
           "refs": [
             "ace-seatedchest",
             "haff2016",
@@ -6192,10 +6198,12 @@
             "elevation": -0.2,
             "upRot": 15
           },
-          "note": "Split stance, trunk leaning slightly in; arms straight forward and a little up, hands at about shoulder height.",
+          "note": "Split stance, back heel up, trunk leaning slightly in; arms straight forward and a little up, hands at about shoulder height.",
           "refs": [
             "haff2016"
-          ]
+          ],
+          "ankleDorsi": 10,
+          "ankleDorsiL": -25
         },
         {
           "t": 0.6,
@@ -6216,10 +6224,12 @@
             "elevation": -0.2,
             "upRot": 10
           },
-          "note": "Hands beside the upper chest, elbows about 45-60° from the sides; trunk stays still.",
+          "note": "Hands beside the upper chest, elbows about 45-60° from the sides; trunk stays still; back heel up.",
           "refs": [
             "faigenbaum2009"
-          ]
+          ],
+          "ankleDorsi": 10,
+          "ankleDorsiL": -25
         },
         {
           "t": 1.0,
@@ -6238,7 +6248,9 @@
             "protraction": 0.2,
             "elevation": -0.2,
             "upRot": 15
-          }
+          },
+          "ankleDorsi": 10,
+          "ankleDorsiL": -25
         }
       ],
       "steps": [
@@ -6375,7 +6387,9 @@
           "refs": [
             "haff2016"
           ],
-          "trunkRot": 25
+          "trunkRot": 25,
+          "ankleDorsi": 10,
+          "ankleDorsiL": -25
         },
         {
           "t": 0.6,
@@ -6400,7 +6414,9 @@
           "refs": [
             "faigenbaum2009"
           ],
-          "trunkRot": -20
+          "trunkRot": -20,
+          "ankleDorsi": 10,
+          "ankleDorsiL": -25
         },
         {
           "t": 1.0,
@@ -6420,7 +6436,9 @@
             "elevation": -0.2,
             "upRot": 15
           },
-          "trunkRot": 25
+          "trunkRot": 25,
+          "ankleDorsi": 10,
+          "ankleDorsiL": -25
         }
       ],
       "steps": [
@@ -6725,7 +6743,7 @@
             "elevation": -0.2,
             "upRot": 15
           },
-          "note": "Kneeling tall, trunk leaning slightly into the press; arms straight forward and up about 30°.",
+          "note": "Kneeling tall, toes tucked and heels up, trunk leaning slightly into the press; arms straight forward and up about 30°.",
           "refs": [
             "haff2016"
           ]
@@ -6903,11 +6921,13 @@
             "elevation": -0.2,
             "upRot": 15
           },
-          "note": "Split stance, trunk leaning slightly in; arms almost straight, hands in front of the lower chest, about 15° below level.",
+          "note": "Split stance, back heel up, trunk leaning slightly in; arms almost straight, hands in front of the lower chest, about 15° below level.",
           "refs": [
             "fitwill-bandlowpress",
             "motra-banddecline"
-          ]
+          ],
+          "ankleDorsi": 10,
+          "ankleDorsiL": -25
         },
         {
           "t": 0.6,
@@ -6928,12 +6948,14 @@
             "elevation": -0.2,
             "upRot": 10
           },
-          "note": "Hands beside the chest, elbows about 45-60° from the sides; the band runs up and back to the anchor.",
+          "note": "Hands beside the chest, elbows about 45-60° from the sides; the band runs up and back to the anchor; back heel up.",
           "refs": [
             "fitwill-bandlowpress",
             "motra-banddecline",
             "faigenbaum2009"
-          ]
+          ],
+          "ankleDorsi": 10,
+          "ankleDorsiL": -25
         },
         {
           "t": 1.0,
@@ -6952,7 +6974,9 @@
             "protraction": 0.2,
             "elevation": -0.2,
             "upRot": 15
-          }
+          },
+          "ankleDorsi": 10,
+          "ankleDorsiL": -25
         }
       ],
       "steps": [
@@ -7085,10 +7109,12 @@
             "elevation": -0.2,
             "upRot": 15
           },
-          "note": "Split stance, trunk leaning slightly into the press; arms straight in front at chest height.",
+          "note": "Split stance, back heel up, trunk leaning slightly into the press; arms straight in front at chest height.",
           "refs": [
             "haff2016"
-          ]
+          ],
+          "ankleDorsi": 10,
+          "ankleDorsiL": -25
         },
         {
           "t": 0.6,
@@ -7109,10 +7135,12 @@
             "elevation": -0.2,
             "upRot": 10
           },
-          "note": "Hands beside the chest, elbows about 45-60° from the sides; trunk stays still.",
+          "note": "Hands beside the chest, elbows about 45-60° from the sides; trunk stays still; back heel up.",
           "refs": [
             "faigenbaum2009"
-          ]
+          ],
+          "ankleDorsi": 10,
+          "ankleDorsiL": -25
         },
         {
           "t": 1.0,
@@ -7131,7 +7159,9 @@
             "protraction": 0.2,
             "elevation": -0.2,
             "upRot": 15
-          }
+          },
+          "ankleDorsi": 10,
+          "ankleDorsiL": -25
         }
       ],
       "steps": [

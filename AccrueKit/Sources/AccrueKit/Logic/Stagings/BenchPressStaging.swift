@@ -492,7 +492,7 @@ struct BenchPressStaging: BodyStaging {
                 // stands over the fist.
                 let wrist = V(w[0], w[1], w[2]), elbow = V(e[0], e[1], e[2])
                 let down = (elbow - wrist).unit, outside = V(wrist.x < 0 ? -1 : 1, 0, 0)
-                let toward = bottomsUp ? down * -1 : (outside * 0.85 + down * 0.53).unit
+                let toward = bottomsUp ? down * -1 : (outside * 0.97 + down * 0.25).unit
                 p += Plan.kettlebell(handle: hold.at, across: hold.across, half: 0.06, toward: toward)
             }
         case .band:

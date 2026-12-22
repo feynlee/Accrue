@@ -91,6 +91,9 @@ struct MachinePressStaging: BodyStaging {
         var axle = 0.1
         /// Only the right arm works; the left holds its handle where the machine rests.
         var single = false
+        /// How far out from the chest the idle handle of a one-arm press rests (0 = in at the
+        /// chest), as a share of the swing.
+        var idle = 0.0
         /// A band on each lever arm, hooked to the frame's foot, adds to the weight.
         var banded = false
         /// How far the elbows' plane turns out past the keyframes' abduction; nil keeps the
@@ -228,6 +231,9 @@ struct MachinePressStaging: BodyStaging {
             // An inner chest press brings the handles close in front of the breastbone.
             if words.contains("inner") { (setup.neutral, setup.half, setup.flare) = (true, 0.12, 5) }
             setup.banded = words.contains("banded")
+            // A one-arm chest press: the idle handle rests a little in front of the chest, so
+            // its elbow stays clear of the back pad.
+            setup.idle = 0.15
         case "overhead-press":
             guard guide.subtypeID == "seated", words.contains("press"),
                   words.isSubset(of: ["lever", "military", "shoulder", "press", "v", "2", "3", "seated", "hammer", "grip", "one", "arm"])
@@ -273,7 +279,8 @@ struct MachinePressStaging: BodyStaging {
     /// arm's length for a pull.
     func own(_ m: Double, _ angle: Double) -> Double {
         // Just short of arm's length: the shoulder goes back a little as the other arm pulls.
-        setup.single && m < 0 ? (setup.pull ? swing.far + (swing.near - swing.far) * 0.15 : swing.near) : angle
+        setup.single && m < 0 ? (setup.pull ? swing.far + (swing.near - swing.far) * 0.15
+                                 : swing.near + (swing.far - swing.near) * setup.idle) : angle
     }
 
     /// Where each hand's handle is when the arms have swung to `angle`, and the way the grip runs.

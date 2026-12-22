@@ -171,10 +171,11 @@ struct BenchUprightStaging: BodyStaging {
             let x = Self.leverX(h)
             leverHalf = x
             for side in [-1.0, 1.0] {
-                pieces.append(Plan.box(V(side * (x + 0.06), axle.y, axle.z / 2), (0.08, 0.08, axle.z), .metal))
-                pieces.append(Plan.box(V(side * (x + 0.06), axle.y, 0.02), (0.1, 0.8, 0.04), .metal))
+                // The posts stand outside the plate horns, so the arms swing clear of them.
+                pieces.append(Plan.box(V(side * (x + 0.2), axle.y, axle.z / 2), (0.08, 0.08, axle.z), .metal))
+                pieces.append(Plan.box(V(side * (x + 0.2), axle.y, 0.02), (0.1, 0.8, 0.04), .metal))
             }
-            pieces.append(Plan.rod(axle - V(x + 0.1, 0, 0), axle + V(x + 0.1, 0, 0), 0.03, .metal))
+            pieces.append(Plan.rod(axle - V(x + 0.24, 0, 0), axle + V(x + 0.24, 0, 0), 0.03, .metal))
         case .band:
             // A post on each working side behind the shoulders, the band tied a little below the
             // shoulders (above them for a high-to-low press).
