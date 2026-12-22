@@ -362,6 +362,7 @@ struct BenchPressStaging: BodyStaging {
         recline.plant(&g, h)
         let thorax = g["thorax"] ?? .identity
         // Elbows further out than the keyframes have them bring the weight toward the neck.
+        // In a JM press they drop, and the bar comes to the chest.
         // A guillotine press flares the elbows on purpose: the bar comes down to the neck.
         let wide = guillotine ? 1 : max(0, min(1, (flare.excess(pose, at: u) - 8) / 22))
         let feetward = thorax * V(0, 0, -1), outOfChest = thorax * V(0, -1, 0)
@@ -370,7 +371,7 @@ struct BenchPressStaging: BodyStaging {
         if let rs = h["humerus.r"], let ls = h["humerus.l"], let chest = h["thorax"], let rChest = body.head["thorax"] {
             /// The point `clear` off the chest at the height where the weight comes down, or `low` below it.
             func onChest(_ clear: Double, low: Double = 0) -> V {
-                let up = touch - low + (1.37 - touch) * wide
+                let up = touch - low + ((jm ? 1.25 : 1.37) - touch) * wide
                 return chest + thorax * (V(0, -(Skin.front(up) + clear), up) - rChest)
             }
             switch load {
@@ -383,7 +384,7 @@ struct BenchPressStaging: BodyStaging {
                 // The bottom: the bar just on the chest (or on the boards or pins above it, or
                 // over the throat with the forearms folded in a JM press), its plates clear of
                 // the floor.
-                var low = onChest(Self.barRadius + 0.006 + stop + (jm ? 0.12 : 0))
+                var low = onChest(Self.barRadius + 0.006 + stop + (jm ? 0.12 * (1 - wide) : 0))
                 low = V(0, low.y, max(low.z, Self.plate + 0.01))
                 if stop > 0, !pins { board = (onChest(stop / 2), outOfChest) }
                 var bar = mix(top, mix(top, low, depth), u)
@@ -439,7 +440,8 @@ struct BenchPressStaging: BodyStaging {
             }
             // A JM press keeps the elbows up, pointing toward the feet, instead of under the bar.
             // They flare about 45 deg from the middle line, seen from above.
-            var pole = jm ? thorax * V(-m * 0.85, -1.4, -0.6) : thorax * V(-m * (0.6 + 0.8 * wide), 1, -tuck * (1 - wide))
+            // Dropped elbows go down under the bar and to the sides, as in a close-grip press.
+            var pole = jm ? thorax * mix(V(-m * 0.85, -1.4, -0.6), V(-m, 1, 0), wide) : thorax * V(-m * (0.6 + 0.8 * wide), 1, -tuck * (1 - wide))
             if stacks, wide < 1, let best = stacked(s, m, grip, holds[i], thorax, g, h) { pole = mix(best, pole, wide) }
             body.hold(s, grip, at: holds[i].at, across: holds[i].across, pole: pole, &g, h)
         }

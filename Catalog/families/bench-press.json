@@ -2904,7 +2904,7 @@
         {
           "id": "flare",
           "name": "Elbows flare out",
-          "looks": "The upper arms go straight out to the sides, like a T, and the dumbbells come apart.",
+          "looks": "The elbows swing out wide from the sides, and the forearms tip far over toward each other.",
           "fix": "Tuck the elbows to about 15-20° from your sides.",
           "why": "Wide elbows load the front of the shoulder and the AC joint.",
           "refs": [
@@ -3182,7 +3182,7 @@
         {
           "id": "flare",
           "name": "Elbows flare out",
-          "looks": "The upper arms go straight out to the sides, like a T, and the dumbbells come apart.",
+          "looks": "The elbows swing out wide from the sides, and the forearms tip far over toward each other.",
           "fix": "Tuck the elbows to about 15-20° from your sides.",
           "why": "Wide elbows load the front of the shoulder and the AC joint.",
           "refs": [
@@ -12773,7 +12773,7 @@
         {
           "id": "flare",
           "name": "Elbows flare out",
-          "looks": "The upper arms go straight out to the sides, like a T, and the dumbbells come apart.",
+          "looks": "The elbows swing out wide from the sides, and the forearms tip far over toward each other.",
           "fix": "Tuck the elbows to about 15-20° from your sides.",
           "why": "Wide elbows load the front of the shoulder and the AC joint.",
           "refs": [
@@ -16371,7 +16371,7 @@
         {
           "id": "flare",
           "name": "Elbows flare out",
-          "looks": "The upper arms go straight out to the sides, like a T, and the dumbbells come apart.",
+          "looks": "The elbows swing out wide from the sides, and the forearms tip far over toward each other.",
           "fix": "Tuck the elbows to about 15-20° from your sides.",
           "why": "Wide elbows load the front of the shoulder and the AC joint.",
           "refs": [
@@ -21533,11 +21533,11 @@
         {
           "id": "flare",
           "name": "Elbows flare out",
-          "looks": "The elbows go straight out to the sides, level with the shoulders, with the hands at the chest.",
+          "looks": "The elbows swing out wide, away from the ribs, while the hands stay at the chest.",
           "fix": "Keep the elbows about 40° from the sides, a little below the hands.",
           "why": "Wide elbows load the front of the shoulder and the AC joint.",
           "pose": {
-            "shoulderAbd": 55
+            "shoulderAbd": 85
           },
           "refs": [
             "noteboom2024"
@@ -21700,11 +21700,11 @@
         {
           "id": "flare",
           "name": "Elbows flare out",
-          "looks": "The elbows go straight out to the sides, level with the shoulders, with the hands at the chest.",
+          "looks": "The elbows swing out wide, away from the ribs, while the hands stay at the chest.",
           "fix": "Keep the elbows close to the ribs, a little below the hands.",
           "why": "Wide elbows load the front of the shoulder and the AC joint.",
           "pose": {
-            "shoulderAbd": 55
+            "shoulderAbd": 75
           },
           "refs": [
             "noteboom2024"
@@ -21874,7 +21874,7 @@
           "fix": "Keep the elbows about 45° from the sides, a little below the hands.",
           "why": "Wide elbows load the front of the shoulder and the AC joint.",
           "pose": {
-            "shoulderAbd": 55
+            "shoulderAbd": 65
           },
           "refs": [
             "noteboom2024"
@@ -22761,11 +22761,11 @@
         {
           "id": "flare",
           "name": "Elbows flare out",
-          "looks": "The elbows go straight out to the sides, level with the shoulders, with the hands at the chest.",
+          "looks": "The elbows swing out wide, away from the ribs, while the hands stay at the chest.",
           "fix": "Keep the elbows about 20-30° from the sides, a little below the hands.",
           "why": "Wide elbows load the front of the shoulder and the AC joint.",
           "pose": {
-            "shoulderAbd": 35
+            "shoulderAbd": 65
           },
           "refs": [
             "noteboom2024"
@@ -22945,7 +22945,7 @@
           "fix": "Keep the elbow about 45° from the side, a little below the hand.",
           "why": "Wide elbows load the front of the shoulder and the AC joint.",
           "pose": {
-            "shoulderAbd": 35
+            "shoulderAbd": 65
           },
           "refs": [
             "noteboom2024"
@@ -24110,10 +24110,10 @@
       "mistakes": [
         {
           "id": "elbows-drop",
-          "name": "Elbows drop to the sides",
-          "looks": "The elbows drop out and down to the sides, so the bar comes to the chest like a bench press.",
-          "fix": "Keep the elbows high, about 45° out; lower the bar toward the throat.",
-          "why": "It takes the work off the triceps and turns the lift into a close-grip press.",
+          "name": "Elbows swing out wide",
+          "looks": "The elbows swing out wide to the sides, about level with the shoulders.",
+          "fix": "Keep the elbows high and pointing toward the feet, about 45° out.",
+          "why": "It takes the work off the triceps and turns the lift into a bench press.",
           "pose": {
             "shoulderAbd": 30,
             "shoulderFlex": -25
@@ -29475,11 +29475,11 @@
         {
           "id": "flare",
           "name": "Elbows flare out",
-          "looks": "Elbows go straight out to the sides, level with the shoulders, with the hands at the chest.",
+          "looks": "The elbows swing out wide, away from the ribs, while the hands stay at the chest.",
           "fix": "Keep the elbows about 45-60° from the sides, a little below the hands.",
           "why": "Wide elbows load the front of the shoulder and the AC joint.",
           "pose": {
-            "shoulderAbd": 30
+            "shoulderAbd": 80
           },
           "refs": [
             "ggr-landmine",
