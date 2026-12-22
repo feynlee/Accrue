@@ -84,8 +84,9 @@ extension Body3D {
 
     /// The hand of side `s` closed around a bar of `radius`. `square` turns the bar from lying
     /// along the knuckles (0) to lying square across the hand (1); a wide grip on a straight bar
-    /// sits in between.
-    func grip(_ s: String, radius: Double, square: Double = 0) -> HandGrip? {
+    /// sits in between, and less than 0 slants it toward the heel of the hand on the little
+    /// finger's side. `setBack` is how far behind the knuckles it lies.
+    func grip(_ s: String, radius: Double, square: Double = 0, setBack: Double = 0.018) -> HandGrip? {
         guard let wrist = head["hand.\(s)"], let k2 = head["f2a.\(s)"], let k3 = head["f3a.\(s)"],
               let k4 = head["f4a.\(s)"], let k5 = head["f5a.\(s)"] else { return nil }
         let reach = (k3 - wrist).unit
@@ -97,7 +98,7 @@ extension Body3D {
         if palm.dot(Self.forward) < 0 { palm = palm * -1 }
 
         // The bar presses into the palm just behind the knuckles.
-        let palmPad = 0.020, setBack = 0.018
+        let palmPad = 0.020
         let mid = (k2 + k3 + k4 + k5) * 0.25
         let centre = mid + palm * (radius + palmPad) - along * setBack
         func flat(_ p: V) -> (Double, Double) { ((p - centre).dot(along), (p - centre).dot(palm)) }
@@ -383,6 +384,8 @@ extension Body3D {
 struct Held {
     var grips: [String: PropPlan.Grip] = [:]
     var bar: (mid: Body3D.V, axis: Body3D.V)?
+    /// Which way the ball lies from the handle of a kettlebell held as KettlebellHold holds it.
+    var bells: [String: Body3D.V] = [:]
 }
 
 /// How the hands hold an exercise's equipment when nothing stages it. A bar in both hands is
@@ -492,6 +495,10 @@ struct Handhold: Sendable {
     var bar: Bar?
     /// Every hand closes on a handle of its own.
     var each = false
+    /// How each hand holds a kettlebell that comes up on the fist.
+    var kettlebell: KettlebellHold?
+    /// Which way the handles of a dumbbell press lie.
+    var press: Press?
     var grips: [String: HandGrip] = [:]
     var reach: [String: Double] = [:]
     let kinds: [PropKind]
@@ -574,6 +581,17 @@ struct Handhold: Sendable {
             guard let grip = body.grip(s, radius: radius, square: square) else { continue }
             grips[s] = grip
             reach[s] = body.reach(s, grip, bend: 5)
+        }
+        if each { press = Self.press(guide, kinds) }
+        if each, kinds.contains(.kettlebell) {
+            let fists = loop.contains { p in
+                Self.sides.contains { side in
+                    guard let elbow = p.h["ulna.\(side.0)"], let wrist = p.h["hand.\(side.0)"] else { return false }
+                    return KettlebellHold.share(wrist - elbow) > 0.5
+                }
+            }
+            kettlebell = KettlebellHold(guide, body, fists: fists)
+            if let held = kettlebell { grips = held.grips }
         }
         guard var bar, grips.count == 2 else { return }
         if single {
@@ -948,6 +966,82 @@ struct Handhold: Sendable {
         return d
     }
 
+    /// Closes the hand of side `s` on the handle of its own that it holds, where the keyframes put
+    /// the hand. A kettlebell that comes up on the fist also turns the forearm under it.
+    func close(_ s: String, _ g: inout [String: M], _ h: [String: V], _ held: inout Held) {
+        if let kettlebell, let taken = kettlebell.take(s, body, &g, h) {
+            held.bells[s] = taken.toward
+            held.grips[s] = taken.grip
+            return
+        }
+        guard let grip = grips[s] else { return }
+        level(s, grip, &g, h)
+        guard let hand = g["hand.\(s)"] else { return }
+        for (bone, turn) in grip.turns { g[bone] = hand * turn }
+    }
+
+    /// Which way the handles of a dumbbell press lie: front to back with the palms in, or in one
+    /// line across the body with the palms forward. Both hands then mirror each other, and no
+    /// handle is drawn on a slant because the keyframes turn the upper arm.
+    enum Press: Sendable { case palmsIn, palmsForward }
+
+    /// The words of a plain overhead press with the palms forward (ACE, "Seated Overhead Press":
+    /// the dumbbells at the shoulders, palms forward).
+    static let plainPress: Set<String> = ["dumbbell", "bench", "seated", "standing", "one", "single", "arm", "hand", "alternate",
+                                          "alternating", "opposite", "overhead", "shoulder", "shoulders", "press", "military", "half",
+                                          "kneeling", "z", "on", "stability", "exercise", "ball", "sitting"]
+
+    static func press(_ guide: HowToGuide, _ kinds: [PropKind]) -> Press? {
+        let name = guide.exerciseName
+        if name.contains("press"), gripped(JointPose(angles: ["forearm": 90]), guide).angles["forearm"] == 0 { return .palmsIn }
+        guard guide.familyID == "overhead-press", kinds.contains(.dumbbell),
+              [nil, "dumbbell", "seated"].contains(guide.subtypeID) else { return nil }
+        return LegLoad.words(guide).isSubset(of: plainPress) ? .palmsForward : nil
+    }
+
+    /// Turns the handle of a press level, as `press` says, round where the keyframes put its
+    /// middle. The hand stays on the same spot.
+    private func level(_ s: String, _ grip: HandGrip, _ g: inout [String: M], _ h: [String: V]) {
+        guard let press, let c = centre(s, g, h), let shoulder = h["humerus.\(s)"], let elbow = h["ulna.\(s)"],
+              let wrist = h["hand.\(s)"], c.z > shoulder.z - 0.12 else { return }
+        let m = s == "r" ? 1.0 : -1.0
+        let thorax = g["thorax"] ?? .identity, left = thorax * V(1, 0, 0), fore = (wrist - elbow).unit
+        /// `line` tilted with a forearm that leans along it, so the wrist bends sideways no
+        /// more than 10°.
+        func eased(_ line: V) -> V {
+            let lean = line.dot(fore), most = sin(10 * Double.pi / 180)
+            guard abs(lean) > most else { return line }
+            let square = (line - fore * lean).unit
+            return square * (1 - most * most).squareRoot() + fore * (lean > 0 ? most : -most)
+        }
+        let hinge = (g["humerus.\(s)"] ?? .identity) * body.hingeAxis(s)
+        var pole = (c - shoulder).cross(hinge).unit
+        let bend = acos(min(1, max(-1, (elbow - shoulder).unit.dot(fore)))) * 180 / .pi
+        let across: V
+        switch press {
+        case .palmsIn:
+            guard c.z > shoulder.z else { return }
+            // Lying back, front to back is from the head to the feet.
+            let ahead = thorax * Body3D.forward
+            across = eased(abs(ahead.dot(fore)) > 0.7 ? left.cross(fore) : ahead)
+        case .palmsForward:
+            // A long arm has its elbow turned out to the side, so the forearm can bring the palm forward.
+            let x = min(1, max(0, (60 - bend) / 50)), long = x * x * (3 - 2 * x)
+            pole = pole * (1 - long) + thorax * V(-m, -0.3, 0).unit * long
+            across = eased(left) * -m
+        }
+        // The wrist bends back a little, no more; the elbow keeps the bend the keyframes give it.
+        var straight = grip
+        straight.wristBack = min(15, grip.wristBack)
+        var at = c
+        for _ in 0..<4 {
+            let made = body.hold(s, straight, at: at, across: across, pole: pole, &g, h)
+            let long = Body3D.span(1, 1, bend: bend) - Body3D.span(1, 1, bend: made)
+            guard abs(made - bend) > 0.5 else { break }
+            at = at + (at - shoulder).unit * (long * (elbow - shoulder).length)
+        }
+    }
+
     /// The body at one pose with its hands closed on what they hold. `t` is the moment of the
     /// loop the pose belongs to.
     func frame(_ pose: JointPose, at t: Double) -> (frame: BodyFrame, held: Held) {
@@ -996,24 +1090,12 @@ struct Handhold: Sendable {
             if bar.rest == nil { mid = mid + miss }
             held.bar = (mid, line.axis)
         } else if each {
-            // A neutral grip pressed overhead keeps its handles front to back, palms in, however
-            // the keyframes turn the upper arms.
-            let neutral = Self.gripped(pose, guide) != pose && guide.exerciseName.contains("press"),
-                thorax = g["thorax"] ?? .identity
-            for (s, _) in Self.sides where s != free {
-                guard let grip = grips[s] else { continue }
-                if neutral, let c = centre(s, g, h), let shoulder = h["humerus.\(s)"], c.z > shoulder.z {
-                    let hinge = (g["humerus.\(s)"] ?? .identity) * body.hingeAxis(s)
-                    _ = body.hold(s, grip, at: c, across: thorax * Body3D.forward, pole: (c - shoulder).cross(hinge), &g, h)
-                }
-                guard let hand = g["hand.\(s)"] else { continue }
-                for (bone, turn) in grip.turns { g[bone] = hand * turn }
-            }
+            for (s, _) in Self.sides where s != free { close(s, &g, h, &held) }
             h = body.place(g, root: root)
         }
         for (s, _) in Self.sides {
             // The free hand of a one-arm exercise holds nothing.
-            if s == free { continue }
+            if s == free || held.bells[s] != nil { continue }
             if seat != nil, let open = PropPlan.grip(g, h, s) {
                 held.grips[s] = open
             } else if let grip = grips[s], let c = centre(s, g, h), let hand = g["hand.\(s)"] {

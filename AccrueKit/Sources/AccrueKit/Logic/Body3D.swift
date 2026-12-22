@@ -230,10 +230,13 @@ public struct Body3D: Sendable {
             // usual rhythm: past the first 30° the blade gives a third of the arm's lift.
             let scap = pose.scapula
             let lift = acos(max(-1, min(1, local.dot(Self.down)))) * 180 / .pi
-            let upRot = scap?.upRot ?? max(0, lift - 30) / 3
-            let elevation = scap?.elevation ?? 0
+            // `scapula` is both blades; a staging that takes the left arm out of the work gives
+            // the left blade its own place with the "scap…L" angles.
+            func own(_ key: String) -> Double? { side.isEmpty ? nil : a[key + side] }
+            let upRot = own("scapUpRot") ?? scap?.upRot ?? max(0, lift - 30) / 3
+            let elevation = own("scapElevation") ?? scap?.elevation ?? 0
             // Squeezed back, the blades stop about three fingers from the spine.
-            let protraction = scap?.protraction ?? 0
+            let protraction = own("scapProtraction") ?? scap?.protraction ?? 0
             // As the blade turns up, the collarbone rises a little and swings back with it, which
             // keeps the blade on the back of the ribs rather than sliding round to the side.
             let collar = M.y(m * ((elevation > 0 ? 20 : 10) * elevation + 0.2 * upRot))
