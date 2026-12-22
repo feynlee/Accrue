@@ -343,7 +343,7 @@
  },
  "ekstrom2003": {
   "cite": "Ekstrom RA, Donatelli RA, Soderberg GL. Surface electromyographic analysis of exercises for the trapezius and serratus anterior muscles. J Orthop Sports Phys Ther. 2003;33(5):247-258. (abstract)",
-  "url": "https://pubmed.ncbi.nlm.nih.gov/12774999/"
+  "url": "https://bearworks.missouristate.edu/articles-chhs/1184"
  },
  "ekstrom2007": {
   "cite": "Ekstrom RA, Donatelli RA, Carp KC. Electromyographic analysis of core trunk, hip, and thigh muscles during 9 rehabilitation exercises. J Orthop Sports Phys Ther. 2007;37(12):754-762.",
@@ -403,7 +403,7 @@
  },
  "fenwick2009": {
   "cite": "Fenwick CM, Brown SH, McGill SM. Comparison of different rowing exercises: trunk muscle activation and lumbar spine motion, load, and stiffness. J Strength Cond Res. 2009;23(2):350-358.",
-  "url": "https://pubmed.ncbi.nlm.nih.gov/19197209/"
+  "url": "https://www.backfitpro.com/medical-scientific-articles/2009/[80]Fenwick,C.M.J.(2009)Comparison-of-different-rowing-exercises[J.Strength-and-Cond.].pdf"
  },
  "fhft-knee": {
   "cite": "Frimley Health NHS Foundation Trust. Knee arthroscopy: exercises (quad set in bed). Patient information. Accessed 2026-10-23.",
@@ -1909,7 +1909,7 @@
   "url": "https://fitbod.me/exercises/trx-power-pull"
  },
  "fitbod-landminerow": {
-  "cite": "Fitbod, Single arm landmine row: side next to the bar, facing away from the anchor; grip at the base of the sleeve; row until the palm reaches the lower rib cage",
+  "cite": "Fitbod. Single arm landmine row. Accessed 2026-12-22.",
   "url": "https://fitbod.me/exercises/single-arm-landmine-row"
  },
  "mensfitness-landminerow": {
@@ -1987,5 +1987,129 @@
  "fitwill-widetonarrow": {
   "cite": "Fitwill. Inverted wide to narrow row. Accessed 2026-12-22.",
   "url": "https://fitwill.app/exercise/4911/inverted-wide-to-narrow-row/"
+ },
+ "schory2016": {
+  "cite": "Schory A, Bidinger E, Wolf J, Murray L. A systematic review of the exercises that produce optimal muscle ratios of the scapular stabilizers in normal shoulders. Int J Sports Phys Ther. 2016;11(3):321-336.",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4886800"
+ },
+ "fitwill-standingtowelrow": {
+  "cite": "Fitwill. Bodyweight standing row (with towel). Accessed 2026-12-22.",
+  "url": "https://fitwill.app/exercise/3165/bodyweight-standing-row-with-towel"
+ },
+ "fitwill-standingrow": {
+  "cite": "Fitwill. Bodyweight standing row. Accessed 2026-12-22.",
+  "url": "https://fitwill.app/exercise/3166/bodyweight-standing-row/"
+ },
+ "fitwill-standingcloserow": {
+  "cite": "Fitwill. Bodyweight standing close-grip row. Accessed 2026-12-22.",
+  "url": "https://fitwill.app/exercise/3158/bodyweight-standing-close-grip-row"
+ },
+ "fitwill-doorwayrow": {
+  "cite": "Fitwill. Bodyweight row in doorway. Accessed 2026-12-22.",
+  "url": "https://fitwill.app/exercise/3506/bodyweight-row-in-doorway/"
+ },
+ "fitwill-standingonearm": {
+  "cite": "Fitwill. Bodyweight standing close-grip one-arm row. Accessed 2026-12-22.",
+  "url": "https://fitwill.app/exercise/3156/bodyweight-standing-close-grip-one-arm-row/"
+ },
+ "fitwill-bedsheetrow": {
+  "cite": "Fitwill. Inverted row with bed sheet. Accessed 2026-12-22.",
+  "url": "https://fitwill.app/exercise/3749/inverted-row-with-bed-sheet/"
+ },
+ "fitwill-ringhighrow": {
+  "cite": "Fitwill. Ring high row. Accessed 2026-12-22.",
+  "url": "https://fitwill.app/exercise/5269/ring-high-row/"
+ },
+ "fitwill-strapsrow": {
+  "cite": "Fitwill. Inverted row with straps. Accessed 2026-12-22.",
+  "url": "https://fitwill.app/exercise/0498/inverted-row-with-straps/"
+ },
+ "fitwill-bandinverted": {
+  "cite": "Fitwill. Resistance band inverted row. Accessed 2026-12-22.",
+  "url": "https://fitwill.app/exercise/4379/resistance-band-inverted-row/"
+ },
+ "fitwill-bandrenegade": {
+  "cite": "Fitwill. Resistance band renegade row. Accessed 2026-12-22.",
+  "url": "https://fitwill.app/exercise/8224/resistance-band-renegade-row/"
+ },
+ "fitwill-altmachinerow": {
+  "cite": "Fitwill. Lever alternating narrow grip seated row. Accessed 2026-12-22.",
+  "url": "https://fitwill.app/exercise/0571/lever-alternating-narrow-grip-seated-row-plate-loaded/"
+ },
+ "fitwill-altplaterow": {
+  "cite": "Fitwill. Lever alternating narrow grip seated row (plate loaded). Accessed 2026-12-22.",
+  "url": "https://fitwill.app/exercise/3096/lever-alternating-narrow-grip-seated-row-plate-loaded"
+ },
+ "fitwill-bandhighrow": {
+  "cite": "Fitwill. Band narrow grip high row. Accessed 2026-12-22.",
+  "url": "https://fitwill.app/exercise/4147/band-narrow-grip-high-row"
+ },
+ "fitwill-bandhighrow2": {
+  "cite": "Fitwill. Band narrow grip high row, version 2. Accessed 2026-12-22.",
+  "url": "https://fitwill.app/exercise/4148/band-narrow-grip-high-row-version-2/"
+ },
+ "fitwill-cablebentrow": {
+  "cite": "Fitwill. Cable bent over row with bar. Accessed 2026-12-22.",
+  "url": "https://fitwill.app/exercise/4011/cable-bent-over-row-with-bar/"
+ },
+ "fitwill-cableonearm": {
+  "cite": "Fitwill. Cable bent over single arm row, version 3. Accessed 2026-12-22.",
+  "url": "https://fitwill.app/exercise/11269/cable-bent-over-single-arm-row-version-3/"
+ },
+ "fitwill-inclinehead": {
+  "cite": "Fitwill. Dumbbell incline head supported row (a dumbbell in each hand). Accessed 2026-12-22.",
+  "url": "https://fitwill.app/exercise/4744/dumbbell-incline-head-supported-row/"
+ },
+ "fitwill-scapulastanding": {
+  "cite": "Fitwill. Bodyweight standing scapula row. Accessed 2026-12-22.",
+  "url": "https://fitwill.app/exercise/6137/bodyweight-standing-scapula-row/"
+ },
+ "barbend-cablerow": {
+  "cite": "BarBend. How to do the bent-over cable row. Accessed 2026-12-22.",
+  "url": "https://barbend.com/bent-over-cable-row/"
+ },
+ "legion-machinerow": {
+  "cite": "Legion Athletics. Seated machine row. Accessed 2026-12-22.",
+  "url": "https://legionathletics.com/seated-machine-row/"
+ },
+ "ace-trxrow": {
+  "cite": "American Council on Exercise. TRX back row. ACE exercise library. Accessed 2026-12-22.",
+  "url": "https://www.acefitness.org/resources/everyone/exercise-library/84/trx-reg-back-row/"
+ },
+ "fitbod-trxrow": {
+  "cite": "Fitbod. TRX row. Accessed 2026-12-22.",
+  "url": "https://fitbod.me/exercises/trx-row"
+ },
+ "strengthlog-towelrow": {
+  "cite": "StrengthLog. How to do the towel row. Accessed 2026-12-22.",
+  "url": "https://www.strengthlog.com/towel-row/"
+ },
+ "fitnessvolt-towelrow": {
+  "cite": "Fitness Volt. One-arm towel row. Accessed 2026-12-22.",
+  "url": "https://fitnessvolt.com/24600/one-arm-towel-row/"
+ },
+ "fitnessvolt-twisthighrow": {
+  "cite": "Fitness Volt. Standing twisting cable high row. Accessed 2026-12-22.",
+  "url": "https://fitnessvolt.com/standing-twisting-cable-high-row-back/"
+ },
+ "bodylastics-onearmrow": {
+  "cite": "Bodylastics. One-arm bent-over row (band under the front foot). Accessed 2026-12-22.",
+  "url": "https://bodylastics.com/1-arm-bent-over-row-lawn-mower/"
+ },
+ "bodybuilding-camberedrow": {
+  "cite": "Bodybuilding.com. Lying cambered barbell row. Accessed 2026-12-22.",
+  "url": "https://bodybuilding.com/exercises/lying-cambered-barbell-row"
+ },
+ "prehabguys-scapcable": {
+  "cite": "The Prehab Guys. Scapula retraction, cable (pull the shoulder blade back; do not bend the elbow). Accessed 2026-12-22.",
+  "url": "https://theprehabguys.com/vimeo-video/scapula-retraction-cable/"
+ },
+ "ummhealth-scapularpinch": {
+  "cite": "UMass Memorial Health. Standing scapular pinch. Accessed 2026-12-22.",
+  "url": "https://www.ummhealth.org/health-library/standing-scapular-pinch"
+ },
+ "fitwill-landminerow": {
+  "cite": "Fitwill. Landmine one arm bent over row. Accessed 2026-12-22.",
+  "url": "https://fitwill.app/exercise/4038/landmine-one-arm-bent-over-row"
  }
 }

@@ -252,7 +252,7 @@ struct MachinePressStaging: BodyStaging {
             (setup.lean, setup.pitch, setup.near, setup.drop) = (8, 84, 0.1, 0.12)
             if words.contains("hammer") { (setup.neutral, setup.half) = (true, 0.26) }
         case "row":
-            guard guide.subtypeID == "seated-machine" || guide.subtypeID == "seated", words.contains("row"),
+            guard ["seated-machine", "seated-machine-alternating", "seated"].contains(guide.subtypeID), words.contains("row"),
                   words.isSubset(of: ["lever", "seated", "row", "plate", "loaded", "v", "2", "3", "high", "low", "narrow",
                                       "grip", "pronated", "reverse", "one", "arm", "unilateral", "alternating", "machine",
                                       "lateral"]) else { return nil }

@@ -60,6 +60,8 @@ struct BentRowStaging: BodyStaging {
     static let bellBesideRibs = V(-0.26, -0.06, 0.0)
     /// The gorilla row's thighs are out to the sides: the bell comes up in front of the hip.
     static let gorillaBesideRibs = V(-0.32, -0.13, 0.04)
+    /// Two band handles held close together finish in front of the belly.
+    static let beforeBelly = V(-0.13, -0.21, -0.02)
     /// A rope's end sticks out behind the hand, so it finishes a little further out and forward.
     static let ropeBesideRibs = V(-0.25, -0.08, -0.01)
     /// Dumbbells held across the body come up in front of the lower ribs, like a bar in two parts:
@@ -90,6 +92,10 @@ struct BentRowStaging: BodyStaging {
     /// The gorilla row's weights stand on the floor (dumbbells on low blocks) at each reach:
     /// the height of the hands on their handles there.
     let rest: Double?
+    /// The gorilla row's shoulder blade over the hand that presses down: as far forward as at the set.
+    let planted: Double
+    /// Where each hand holds its standing weight at the set.
+    private(set) var stands: [String: V] = [:]
     let kinds: [PropKind]
     let fixed: [PropPiece]
     /// The cable's pulley, the sled's ring (at the reach) or the T-bar's pivot.
@@ -163,7 +169,7 @@ struct BentRowStaging: BodyStaging {
             }
         }
         let across = hand == .over || hand == .under
-        beside = armpit ? Self.besideChest : rope ? Self.ropeBesideRibs
+        beside = armpit ? Self.besideChest : close && load == .band ? Self.beforeBelly : rope ? Self.ropeBesideRibs
             : gorilla && load == .kettlebells ? Self.gorillaBesideRibs : load == .kettlebells ? Self.bellBesideRibs
             : across && (load == .dumbbells || load == .bottles) ? Self.acrossRibs : Self.besideRibs
         switch load {
@@ -197,6 +203,7 @@ struct BentRowStaging: BodyStaging {
         lean = words.contains("pendlay") ? 87 - (guide.keyframes.first?.pose.angles["trunk"] ?? 72) : nil
         // Each bell stands on the floor under its handle; dumbbells stand on blocks as high.
         rest = gorilla ? RenegadeRowStaging.bellHandle : nil
+        planted = guide.keyframes.first?.pose.scapula?.protraction ?? 0
 
         var kinds: [PropKind]
         switch load {
@@ -223,13 +230,15 @@ struct BentRowStaging: BodyStaging {
         if let first = guide.keyframes.first?.pose {
             let start = Self.solve(lifter, Self.leaning(first, lean), together: true, half: half, progress: progress,
                                    beside: beside, drawn: drawn, sandbag: load == .sandbag, tBar: load == .tBar)
+            if let rest {
+                stands = Self.solve(lifter, first, together: false, half: half, progress: progress, beside: beside, drawn: drawn,
+                                    rest: rest).hands
+            }
             if let rest, load != .kettlebells {
                 // A low block under each dumbbell's heads (radius 0.06), or each bottle (radius
                 // 0.038), where it rests between rows.
-                let low = Self.solve(lifter, first, together: false, half: half, progress: progress, beside: beside, drawn: drawn,
-                                     rest: rest)
                 let block = rest - (load == .bottles ? 0.038 : 0.06)
-                for at in low.hands.values {
+                for at in stands.values {
                     p.append(Plan.box(V(at.x, at.y, block / 2), (0.16, 0.3, block), .pad))
                 }
             }
@@ -280,12 +289,12 @@ struct BentRowStaging: BodyStaging {
                 if words.contains("incline") {
                     // The top of an incline bench's back: the back slopes down between the arms to
                     // the seat between the feet.
-                    let top = pad + face * 0.03, hinge = V(0, -0.12, 0.45)
+                    let top = pad + face * 0.03, hinge = V(0, -0.12, 0.42)
                     let along = (top - hinge).unit
                     let normal = V(0, along.z, -along.y)
                     p.append(Plan.box((top + hinge) * 0.5 - normal * 0.035, (0.26, (top - hinge).length, 0.06),
                                       x: V(1, 0, 0), z: normal, .pad))
-                    p.append(Plan.box(hinge + V(0, 0.16, -0.035), (0.16, 0.3, 0.07), .pad))
+                    p.append(Plan.box(hinge + V(0, 0.16, -0.035), (0.12, 0.3, 0.07), .pad))
                     p.append(Plan.rod(V(0, top.y + 0.12, 0.03), hinge + along * 0.35 - normal * 0.07, 0.025, .metal))
                     p.append(Plan.rod(V(0, hinge.y + 0.1, 0.03), hinge + V(0, 0.1, -0.07), 0.03, .metal))
                     p.append(Plan.box(V(0, (top.y + 0.12 + hinge.y + 0.1) / 2, 0.025), (0.06, abs(top.y - hinge.y) + 0.1, 0.05), .metal))
@@ -331,7 +340,7 @@ struct BentRowStaging: BodyStaging {
     static func solve(_ lifter: FreeWeightLifter, _ pose: JointPose, together: Bool, half: Double,
                       progress: [String: FreeWeightRange], beside: V = besideRibs, drawn: Double = FreeWeightRowStaging.drawnIn,
                       sandbag: Bool = false, tBar: Bool = false, tBarPivot: V? = nil,
-                      hand: Hand = .over, flare: Double = 0.3, rest: Double? = nil) -> Solved {
+                      hand: Hand = .over, flare: Double = 0.3, rest: Double? = nil, stands: [String: V] = [:]) -> Solved {
         let body = lifter.body
         var g = body.rotations(pose)
         let rel = body.place(g, root: V(0, 0, 0))
@@ -378,6 +387,8 @@ struct BentRowStaging: BodyStaging {
                 beside.x *= m
                 var start = low + V(-m * half, 0, 0)
                 if let rest { start.z = rest }
+                // A weight that stands on the floor does not move with the trunk.
+                if let at = stands[s] { start = at }
                 var high = start
                 if let ribs = h["thorax"] { high = ribs + thorax * beside }
                 hands[s] = mix(start, high, pow(progress[s]?(pose) ?? 0, way))
@@ -402,10 +413,16 @@ struct BentRowStaging: BodyStaging {
     }
 
     func frame(_ pose: JointPose) -> (body: BodyFrame, props: [PropPiece]) {
-        let pose = Self.leaning(pose, lean)
+        var pose = Self.leaning(pose, lean)
+        if rest != nil, let blade = pose.scapula?.protraction {
+            // Only the rowing arm's shoulder blade goes back; the other arm keeps its hand down.
+            let (r, l) = (progress["r"]?(pose) ?? 0, progress["l"]?(pose) ?? 0)
+            pose.angles["scapProtractionL"] = l >= r ? blade : planted
+            if l > r { pose.scapula?.protraction = planted }
+        }
         let half = lifter.half
         let s = Self.solve(lifter, pose, together: together, half: half, progress: progress, beside: beside, drawn: drawn,
-                           sandbag: load == .sandbag, tBar: load == .tBar, tBarPivot: load == .tBar ? anchor : nil, hand: hand, flare: wide ? 0.9 : 0.3, rest: rest)
+                           sandbag: load == .sandbag, tBar: load == .tBar, tBarPivot: load == .tBar ? anchor : nil, hand: hand, flare: wide ? 0.9 : 0.3, rest: rest, stands: stands)
         return (s.frame, props(s))
     }
 
@@ -743,9 +760,8 @@ struct SupineFloorRowStaging: BodyStaging {
             return h.filter { $0.key.count <= 5 && $0.key.first == "f" && $0.key.dropFirst().first?.isNumber == true }
                 .map(\.value.z).min() ?? 1
         }
-        let bend = posed.angles["elbowFlex"] ?? 0
-        if fingers(bend) < Self.fingerPad {
-            var low = bend, high = 130.0
+        if fingers(0) < Self.fingerPad {
+            var low = 0.0, high = 130.0
             for _ in 0..<24 {
                 let mid = (low + high) / 2
                 if fingers(mid) < Self.fingerPad { low = mid } else { high = mid }
@@ -975,8 +991,9 @@ struct ChestCableRowStaging: BodyStaging {
     let axle: V?
     let leverLength: Double
     let pulleys: [String: V]
-    /// The fixed grip the free hand holds.
+    /// The fixed grip the free hand holds, and how far forward that arm's shoulder blade stays.
     let rest: V?
+    let planted: Double, raised: Double
     let kinds: [PropKind]
     let fixed: [PropPiece]
 
@@ -1009,6 +1026,8 @@ struct ChestCableRowStaging: BodyStaging {
         self.body = body
         self.posture = posture
         grips = ["r": r, "l": l]
+        planted = first.scapula?.protraction ?? 0
+        raised = first.scapula?.elevation ?? 0
         // Both arms row together unless the keyframes give the left elbow its own angle.
         let leftKey = guide.keyframes.contains { $0.pose.angles["elbowFlexL"] != nil } ? "elbowFlexL" : "elbowFlex"
         progress = ["r": FreeWeightRange(guide.keyframes, "elbowFlex"), "l": FreeWeightRange(guide.keyframes, leftKey)]
@@ -1065,6 +1084,12 @@ struct ChestCableRowStaging: BodyStaging {
     private(set) var stacks: [RowStack] = []
 
     func frame(_ pose: JointPose) -> (body: BodyFrame, props: [PropPiece]) {
+        var pose = pose
+        // The arm that holds the post does not row, so its shoulder blade stays forward.
+        if rest != nil {
+            pose.angles["scapProtractionL"] = planted
+            pose.angles["scapElevationL"] = raised
+        }
         var (g, h, root) = posture.settle(pose)
         let thorax = g["thorax"] ?? .identity
         var p: [PropPiece] = []

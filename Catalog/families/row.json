@@ -84,7 +84,7 @@
       "cue": "Shoulders down, away from your ears.",
       "why": "The shrug works the upper trapezius most; keeping the shoulders down leaves the pull to the middle back.",
       "refs": [
-        "cools2007",
+        "schory2016",
         "ekstrom2003"
       ]
     },
@@ -159,7 +159,7 @@
         "bad": "> 0.3"
       },
       "refs": [
-        "cools2007",
+        "schory2016",
         "ekstrom2003"
       ],
       "phase": "Squeeze"
@@ -249,7 +249,8 @@
           "note": "Lying face down on the flat bench, legs straight along it; arms hang straight down from the shoulders.",
           "refs": [
             "fitnessvolt-sealrow",
-            "strengthlog-sealrow"
+            "strengthlog-sealrow",
+            "bodybuilding-camberedrow"
           ]
         },
         {
@@ -293,7 +294,8 @@
           "note": "Weight at the underside of the bench, elbows above the back; chest still on the pad, no lift of the head or legs.",
           "refs": [
             "fitnessvolt-sealrow",
-            "strengthlog-sealrow"
+            "strengthlog-sealrow",
+            "bodybuilding-camberedrow"
           ]
         },
         {
@@ -428,7 +430,7 @@
             "bad": "> 0.3"
           },
           "refs": [
-            "cools2007",
+            "schory2016",
             "ekstrom2003"
           ],
           "phase": "Squeeze"
@@ -488,7 +490,7 @@
           "cue": "Shoulders down, away from your ears.",
           "why": "The shrug works the upper trapezius most; keeping the shoulders down leaves the pull to the middle back.",
           "refs": [
-            "cools2007",
+            "schory2016",
             "ekstrom2003"
           ]
         },
@@ -526,8 +528,7 @@
           "phase": "Down",
           "note": "Lying on the back, knees bent, feet flat; arms on the floor by the sides, shoulder blades relaxed.",
           "refs": [
-            "yahoo-lyingbackpress",
-            "cools2007"
+            "yahoo-lyingbackpress"
           ]
         },
         {
@@ -548,8 +549,7 @@
           "phase": "Press",
           "note": "Elbows and forearms pressed into the floor: the upper back lifts, shoulder blades squeezed; hips and head in line, neck long.",
           "refs": [
-            "yahoo-lyingbackpress",
-            "cools2007"
+            "yahoo-lyingbackpress"
           ]
         },
         {
@@ -612,7 +612,7 @@
             "bad": "> 0.3"
           },
           "refs": [
-            "cools2007",
+            "schory2016",
             "ekstrom2003"
           ],
           "phase": "Press"
@@ -629,8 +629,7 @@
           "cue": "Press the elbows and forearms down into the floor.",
           "why": "Pressing the arms back into the floor makes the shoulder blades pull back and down, as in a row.",
           "refs": [
-            "yahoo-lyingbackpress",
-            "cools2007"
+            "yahoo-lyingbackpress"
           ]
         },
         {
@@ -646,7 +645,7 @@
           "cue": "Shoulders down, away from your ears.",
           "why": "The shrug works the upper trapezius most; keeping the shoulders down leaves the pull to the middle back.",
           "refs": [
-            "cools2007",
+            "schory2016",
             "ekstrom2003"
           ]
         }
@@ -862,7 +861,7 @@
           "cue": "Shoulders down, away from your ears.",
           "why": "The shrug works the upper trapezius most; keeping the shoulders down leaves the pull to the middle back.",
           "refs": [
-            "cools2007",
+            "schory2016",
             "ekstrom2003"
           ]
         },
@@ -911,7 +910,7 @@
             "bad": "> 0.3"
           },
           "refs": [
-            "cools2007",
+            "schory2016",
             "ekstrom2003"
           ],
           "phase": "Squeeze"
@@ -1150,7 +1149,7 @@
           "cue": "Shoulders down, away from your ears.",
           "why": "The shrug works the upper trapezius most; keeping the shoulders down leaves the pull to the middle back.",
           "refs": [
-            "cools2007",
+            "schory2016",
             "ekstrom2003"
           ]
         },
@@ -1199,7 +1198,7 @@
             "bad": "> 0.3"
           },
           "refs": [
-            "cools2007",
+            "schory2016",
             "ekstrom2003"
           ],
           "phase": "Squeeze"
@@ -1419,7 +1418,7 @@
           "cue": "Shoulders down, away from your ears.",
           "why": "The shrug works the upper trapezius most; keeping the shoulders down leaves the pull to the middle back.",
           "refs": [
-            "cools2007",
+            "schory2016",
             "ekstrom2003"
           ]
         }
@@ -1460,7 +1459,7 @@
             "bad": "> 0.3"
           },
           "refs": [
-            "cools2007",
+            "schory2016",
             "ekstrom2003"
           ],
           "phase": "Squeeze"
@@ -1701,7 +1700,7 @@
           "cue": "Shoulders down, away from your ears.",
           "why": "The shrug works the upper trapezius most; keeping the shoulders down leaves the pull to the middle back.",
           "refs": [
-            "cools2007",
+            "schory2016",
             "ekstrom2003"
           ]
         }
@@ -1742,7 +1741,7 @@
             "bad": "> 0.3"
           },
           "refs": [
-            "cools2007",
+            "schory2016",
             "ekstrom2003"
           ],
           "phase": "Squeeze"
@@ -1962,7 +1961,7 @@
           "cue": "Shoulders down, away from your ears.",
           "why": "The shrug works the upper trapezius most; keeping the shoulders down leaves the pull to the middle back.",
           "refs": [
-            "cools2007",
+            "schory2016",
             "ekstrom2003"
           ]
         },
@@ -2011,7 +2010,7 @@
             "bad": "> 0.3"
           },
           "refs": [
-            "cools2007",
+            "schory2016",
             "ekstrom2003"
           ],
           "phase": "Squeeze"
@@ -2294,7 +2293,7 @@
           "cue": "Shoulders down, away from your ears.",
           "why": "The shrug works the upper trapezius most; keeping the shoulders down leaves the pull to the middle back.",
           "refs": [
-            "cools2007",
+            "schory2016",
             "ekstrom2003"
           ]
         }
@@ -2324,7 +2323,7 @@
           "phase": "Spread",
           "note": "Leaning back from the feet, arms straight to the hold; shoulder blades let forward, body straight.",
           "refs": [
-            "cools2007"
+            "fitwill-scapulastanding"
           ]
         },
         {
@@ -2345,7 +2344,7 @@
           "phase": "Squeeze",
           "note": "Shoulder blades squeezed together; elbows still straight, the chest comes up a few centimetres.",
           "refs": [
-            "cools2007",
+            "fitwill-scapulastanding",
             "moseley1992"
           ]
         },
@@ -2411,7 +2410,7 @@
             "bad": "> 0.3"
           },
           "refs": [
-            "cools2007",
+            "schory2016",
             "ekstrom2003"
           ],
           "phase": "Squeeze"
@@ -2435,7 +2434,7 @@
             "bad": "> 20"
           },
           "refs": [
-            "cools2007",
+            "fitwill-scapulastanding",
             "moseley1992"
           ]
         }
@@ -2451,7 +2450,7 @@
           "cue": "Arms stay straight; only the shoulder blades move.",
           "why": "The aim is shoulder-blade retraction; bending the elbows turns it into a row.",
           "refs": [
-            "cools2007",
+            "fitwill-scapulastanding",
             "snarr-jep2013"
           ]
         },
@@ -2460,8 +2459,791 @@
           "cue": "Shoulders down, away from your ears.",
           "why": "The shrug works the upper trapezius most; keeping the shoulders down leaves the pull to the middle back.",
           "refs": [
-            "cools2007",
+            "schory2016",
             "ekstrom2003"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "inverted-standing-one-arm",
+      "name": "Standing one-arm bodyweight row",
+      "match": "^one arm towel row|bodyweight standing .*one arm",
+      "change": "Standing close to a post, a rung or a door handle and leaning back on one straight arm, body straight; the arm pulls the chest up to the hand.",
+      "keyframes": [
+        {
+          "t": 0.0,
+          "phase": "Hang",
+          "trunk": -60,
+          "hipFlex": 0,
+          "kneeFlex": 0,
+          "ankleDorsi": -10,
+          "shoulderFlex": 85,
+          "shoulderAbd": 20,
+          "elbowFlex": 5,
+          "forearm": 70,
+          "scapula": {
+            "protraction": 0.6,
+            "elevation": 0.1,
+            "upRot": 10
+          },
+          "note": "Leaning back from the feet on one straight arm, the hold (or a towel round it) at chest height; body in one line, free arm relaxed.",
+          "refs": [
+            "fitwill-standingonearm",
+            "fitnessvolt-towelrow"
+          ]
+        },
+        {
+          "t": 0.12,
+          "phase": "Pull",
+          "trunk": -57,
+          "hipFlex": 0,
+          "kneeFlex": 0,
+          "ankleDorsi": -10,
+          "shoulderFlex": 30,
+          "shoulderAbd": 30,
+          "elbowFlex": 65,
+          "forearm": 70,
+          "scapula": {
+            "protraction": -0.5,
+            "elevation": 0.0,
+            "upRot": 5
+          },
+          "note": "Halfway: shoulder blade back first, elbow close to the side; hips and chest stay square.",
+          "refs": [
+            "fitwill-standingonearm",
+            "fitnessvolt-towelrow"
+          ]
+        },
+        {
+          "t": 0.25,
+          "phase": "Squeeze",
+          "trunk": -55,
+          "hipFlex": 0,
+          "kneeFlex": 0,
+          "ankleDorsi": -10,
+          "shoulderFlex": -45,
+          "shoulderAbd": 35,
+          "elbowFlex": 120,
+          "forearm": 70,
+          "scapula": {
+            "protraction": -0.9,
+            "elevation": -0.1,
+            "upRot": 0
+          },
+          "note": "Nearly upright: the hand beside the lower chest, elbow just behind the body; chest square, body in one line.",
+          "refs": [
+            "fitwill-standingonearm",
+            "fitnessvolt-towelrow"
+          ]
+        },
+        {
+          "t": 0.5,
+          "trunk": -55,
+          "hipFlex": 0,
+          "kneeFlex": 0,
+          "ankleDorsi": -10,
+          "shoulderFlex": -45,
+          "shoulderAbd": 35,
+          "elbowFlex": 120,
+          "forearm": 70,
+          "scapula": {
+            "protraction": -0.9,
+            "elevation": -0.1,
+            "upRot": 0
+          },
+          "refs": []
+        },
+        {
+          "t": 0.65,
+          "phase": "Lower",
+          "trunk": -57,
+          "hipFlex": 0,
+          "kneeFlex": 0,
+          "ankleDorsi": -10,
+          "shoulderFlex": 30,
+          "shoulderAbd": 30,
+          "elbowFlex": 65,
+          "forearm": 70,
+          "scapula": {
+            "protraction": -0.5,
+            "elevation": 0.0,
+            "upRot": 5
+          },
+          "note": "Lean back through the same halfway position until the arm is straight.",
+          "refs": [
+            "fitwill-standingonearm",
+            "fitnessvolt-towelrow"
+          ]
+        },
+        {
+          "t": 0.85,
+          "trunk": -60,
+          "hipFlex": 0,
+          "kneeFlex": 0,
+          "ankleDorsi": -10,
+          "shoulderFlex": 85,
+          "shoulderAbd": 20,
+          "elbowFlex": 5,
+          "forearm": 70,
+          "scapula": {
+            "protraction": 0.6,
+            "elevation": 0.1,
+            "upRot": 10
+          },
+          "refs": []
+        },
+        {
+          "t": 1.0,
+          "trunk": -60,
+          "hipFlex": 0,
+          "kneeFlex": 0,
+          "ankleDorsi": -10,
+          "shoulderFlex": 85,
+          "shoulderAbd": 20,
+          "elbowFlex": 5,
+          "forearm": 70,
+          "scapula": {
+            "protraction": 0.6,
+            "elevation": 0.1,
+            "upRot": 10
+          },
+          "refs": []
+        }
+      ],
+      "steps": [
+        {
+          "phase": "Hang",
+          "text": "Lean back on one straight arm, feet flat, body in one straight line."
+        },
+        {
+          "phase": "Pull",
+          "text": "Squeeze the shoulder blade back, then pull the elbow back close to your side."
+        },
+        {
+          "phase": "Squeeze",
+          "text": "Bring your chest to your hand without twisting, and hold for a moment."
+        },
+        {
+          "phase": "Lower",
+          "text": "Lean back under control until the arm is straight again."
+        }
+      ],
+      "mistakes": [
+        {
+          "id": "sag",
+          "name": "Hips sag",
+          "looks": "The hips drop back and down, out of the line from heels to shoulders, as the chest comes up.",
+          "fix": "Squeeze your glutes and brace so the body moves as one straight plank; stand more upright to make it easier.",
+          "why": "The trunk stops working as one rigid lever, the pull gets shorter and the lower back hangs.",
+          "pose": {
+            "hipFlex": 25
+          },
+          "phase": "Squeeze"
+        },
+        {
+          "id": "shrug",
+          "name": "Shoulders shrug",
+          "looks": "Shoulders ride up toward the ears at the top instead of squeezing back.",
+          "fix": "Pull your shoulder blades back and down, elbows toward your hips.",
+          "why": "The shrug works the upper trapezius most; a row is for the lats and the middle back.",
+          "pose": {
+            "scapula": {
+              "elevation": 1.8
+            }
+          },
+          "refs": [
+            "schory2016",
+            "ekstrom2003"
+          ],
+          "phase": "Squeeze"
+        },
+        {
+          "id": "short",
+          "name": "Chest stops short",
+          "looks": "The elbow bends a little but the chest stays well away from the hand.",
+          "fix": "Pull the shoulder blade back first and drive the elbow past the body until the chest reaches the hand.",
+          "why": "A partial pull skips the end of the row, where the shoulder blades squeeze together.",
+          "pose": {
+            "elbowFlex": -60,
+            "shoulderFlex": 45,
+            "scapula": {
+              "protraction": 0.8
+            }
+          },
+          "phase": "Squeeze"
+        }
+      ],
+      "setup": [
+        "Choose a hold that cannot move, at about chest height: a post, a fixed rung, or a towel round a post or both handles of a shut door.",
+        "Stand close to it and hold it with one hand; let the other arm hang.",
+        "Straighten the arm and lean back with your feet flat, so your body is in one straight line."
+      ],
+      "cues": [
+        {
+          "joint": "body",
+          "cue": "Body in one straight line; hips do not sag.",
+          "why": "The lean gives the load; a straight body keeps it on the back and arms.",
+          "refs": [
+            "fitwill-standingonearm",
+            "fitnessvolt-towelrow"
+          ]
+        },
+        {
+          "joint": "shoulder blades",
+          "cue": "Start each pull by squeezing your shoulder blades together.",
+          "why": "Rowing is one of the core exercises for the mid trapezius and rhomboids, which pull the shoulder blades back.",
+          "refs": [
+            "moseley1992"
+          ]
+        },
+        {
+          "joint": "elbows",
+          "cue": "Drive the elbow back past your body, close to your side.",
+          "why": "Thinking about the back, not the arms, can raise lat work in the first reps; the effect is small and fades as you tire.",
+          "refs": [
+            "fujita2020"
+          ]
+        },
+        {
+          "joint": "shoulders",
+          "cue": "Shoulders down, away from your ears.",
+          "why": "The shrug works the upper trapezius most; keeping the shoulders down leaves the pull to the middle back.",
+          "refs": [
+            "schory2016",
+            "ekstrom2003"
+          ]
+        },
+        {
+          "joint": "range",
+          "cue": "Arm straight as you lean back, chest to the hand at the top.",
+          "why": "Letting the shoulder blades move through their range trains both the pull and the reach; fixing them only changes where the muscles work.",
+          "refs": [
+            "padovan2025"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "inverted-standing",
+      "name": "Standing bodyweight row",
+      "match": "bodyweight standing (close-grip )?row|bodyweight row in doorway|inverted row with bed sheet",
+      "change": "Standing close to a post, a door frame or a towel or sheet that cannot move, and leaning back on straight arms, body straight; the arms pull the chest up to the hands.",
+      "keyframes": [
+        {
+          "t": 0.0,
+          "phase": "Hang",
+          "trunk": -60,
+          "hipFlex": 0,
+          "kneeFlex": 0,
+          "ankleDorsi": -10,
+          "shoulderFlex": 85,
+          "shoulderAbd": 20,
+          "elbowFlex": 5,
+          "forearm": 70,
+          "scapula": {
+            "protraction": 0.6,
+            "elevation": 0.1,
+            "upRot": 10
+          },
+          "note": "Leaning back from the feet on straight arms, the hold at chest height; body in one straight line, heels down.",
+          "refs": [
+            "fitwill-standingrow",
+            "fitwill-standingtowelrow",
+            "strengthlog-towelrow"
+          ]
+        },
+        {
+          "t": 0.12,
+          "phase": "Pull",
+          "trunk": -57,
+          "hipFlex": 0,
+          "kneeFlex": 0,
+          "ankleDorsi": -10,
+          "shoulderFlex": 30,
+          "shoulderAbd": 30,
+          "elbowFlex": 65,
+          "forearm": 70,
+          "scapula": {
+            "protraction": -0.5,
+            "elevation": 0.0,
+            "upRot": 5
+          },
+          "note": "Halfway: shoulder blades back first, elbows bending back; hips stay in line, no sag.",
+          "refs": [
+            "fitwill-standingrow",
+            "fitwill-standingtowelrow",
+            "strengthlog-towelrow"
+          ]
+        },
+        {
+          "t": 0.25,
+          "phase": "Squeeze",
+          "trunk": -55,
+          "hipFlex": 0,
+          "kneeFlex": 0,
+          "ankleDorsi": -10,
+          "shoulderFlex": -45,
+          "shoulderAbd": 35,
+          "elbowFlex": 120,
+          "forearm": 70,
+          "scapula": {
+            "protraction": -0.9,
+            "elevation": -0.1,
+            "upRot": 0
+          },
+          "note": "Nearly upright: lower chest at the hands, elbows behind the body, shoulder blades squeezed; body still in one line.",
+          "refs": [
+            "fitwill-standingrow",
+            "fitwill-standingtowelrow",
+            "fitwill-standingcloserow",
+            "fitwill-doorwayrow"
+          ]
+        },
+        {
+          "t": 0.5,
+          "trunk": -55,
+          "hipFlex": 0,
+          "kneeFlex": 0,
+          "ankleDorsi": -10,
+          "shoulderFlex": -45,
+          "shoulderAbd": 35,
+          "elbowFlex": 120,
+          "forearm": 70,
+          "scapula": {
+            "protraction": -0.9,
+            "elevation": -0.1,
+            "upRot": 0
+          },
+          "refs": []
+        },
+        {
+          "t": 0.65,
+          "phase": "Lower",
+          "trunk": -57,
+          "hipFlex": 0,
+          "kneeFlex": 0,
+          "ankleDorsi": -10,
+          "shoulderFlex": 30,
+          "shoulderAbd": 30,
+          "elbowFlex": 65,
+          "forearm": 70,
+          "scapula": {
+            "protraction": -0.5,
+            "elevation": 0.0,
+            "upRot": 5
+          },
+          "note": "Lean back through the same halfway position until the arms are straight.",
+          "refs": [
+            "fitwill-standingrow",
+            "fitwill-standingtowelrow",
+            "fitwill-bedsheetrow"
+          ]
+        },
+        {
+          "t": 0.85,
+          "trunk": -60,
+          "hipFlex": 0,
+          "kneeFlex": 0,
+          "ankleDorsi": -10,
+          "shoulderFlex": 85,
+          "shoulderAbd": 20,
+          "elbowFlex": 5,
+          "forearm": 70,
+          "scapula": {
+            "protraction": 0.6,
+            "elevation": 0.1,
+            "upRot": 10
+          },
+          "refs": []
+        },
+        {
+          "t": 1.0,
+          "trunk": -60,
+          "hipFlex": 0,
+          "kneeFlex": 0,
+          "ankleDorsi": -10,
+          "shoulderFlex": 85,
+          "shoulderAbd": 20,
+          "elbowFlex": 5,
+          "forearm": 70,
+          "scapula": {
+            "protraction": 0.6,
+            "elevation": 0.1,
+            "upRot": 10
+          },
+          "refs": []
+        }
+      ],
+      "steps": [
+        {
+          "phase": "Hang",
+          "text": "Lean back on straight arms, feet flat, body in one straight line."
+        },
+        {
+          "phase": "Pull",
+          "text": "Squeeze your shoulder blades back, then bend your elbows and pull your chest toward your hands."
+        },
+        {
+          "phase": "Squeeze",
+          "text": "Bring your chest to your hands and hold for a moment; hips stay in line."
+        },
+        {
+          "phase": "Lower",
+          "text": "Lean back under control until your arms are straight again."
+        }
+      ],
+      "mistakes": [
+        {
+          "id": "sag",
+          "name": "Hips sag",
+          "looks": "The hips drop back and down, out of the line from heels to shoulders, as the chest comes up.",
+          "fix": "Squeeze your glutes and brace so the body moves as one straight plank; stand more upright to make it easier.",
+          "why": "The trunk stops working as one rigid lever, the pull gets shorter and the lower back hangs.",
+          "pose": {
+            "hipFlex": 25
+          },
+          "phase": "Squeeze"
+        },
+        {
+          "id": "shrug",
+          "name": "Shoulders shrug",
+          "looks": "Shoulders ride up toward the ears at the top instead of squeezing back.",
+          "fix": "Pull your shoulder blades back and down, elbows toward your hips.",
+          "why": "The shrug works the upper trapezius most; a row is for the lats and the middle back.",
+          "pose": {
+            "scapula": {
+              "elevation": 1.8
+            }
+          },
+          "refs": [
+            "schory2016",
+            "ekstrom2003"
+          ],
+          "phase": "Squeeze"
+        },
+        {
+          "id": "short",
+          "name": "Chest stops short",
+          "looks": "The elbows bend a little but the chest stays well away from the hands.",
+          "fix": "Pull the shoulder blades back first and drive the elbows past the body until the chest reaches the hands.",
+          "why": "A partial pull skips the end of the row, where the shoulder blades squeeze together.",
+          "pose": {
+            "elbowFlex": -60,
+            "shoulderFlex": 45,
+            "scapula": {
+              "protraction": 0.8
+            }
+          },
+          "phase": "Squeeze"
+        }
+      ],
+      "setup": [
+        "Choose a hold that cannot move, at about chest height: a post, both sides of a door frame, a towel round a post, or a sheet locked in the top of a shut door.",
+        "Stand close to it, feet hip width, and hold it with both hands.",
+        "Straighten your arms and lean back with your feet flat, so your body is in one straight line."
+      ],
+      "cues": [
+        {
+          "joint": "body",
+          "cue": "Body in one straight line; hips do not sag.",
+          "why": "The lean gives the load; a straight body keeps it on the back and arms.",
+          "refs": [
+            "ace-trxrow",
+            "strengthlog-towelrow"
+          ]
+        },
+        {
+          "joint": "shoulder blades",
+          "cue": "Start each pull by squeezing your shoulder blades together.",
+          "why": "Rowing is one of the core exercises for the mid trapezius and rhomboids, which pull the shoulder blades back.",
+          "refs": [
+            "moseley1992"
+          ]
+        },
+        {
+          "joint": "elbows",
+          "cue": "Drive the elbows back past your body.",
+          "why": "Thinking about the back, not the arms, can raise lat work in the first reps; the effect is small and fades as you tire.",
+          "refs": [
+            "fujita2020"
+          ]
+        },
+        {
+          "joint": "shoulders",
+          "cue": "Shoulders down, away from your ears.",
+          "why": "The shrug works the upper trapezius most; keeping the shoulders down leaves the pull to the middle back.",
+          "refs": [
+            "schory2016",
+            "ekstrom2003"
+          ]
+        },
+        {
+          "joint": "range",
+          "cue": "Arms straight as you lean back, chest to the hands at the top.",
+          "why": "Letting the shoulder blades move through their range trains both the pull and the reach; fixing them only changes where the muscles work.",
+          "refs": [
+            "padovan2025"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "inverted-standing-straps",
+      "name": "Standing strap row",
+      "match": "^(suspended row|suspender (middle )?row|ring high row)$",
+      "change": "Standing under an anchor with a strap in each hand and leaning back on straight arms, body straight; the arms pull the chest up to the handles.",
+      "keyframes": [
+        {
+          "t": 0.0,
+          "phase": "Hang",
+          "trunk": -60,
+          "hipFlex": 0,
+          "kneeFlex": 0,
+          "ankleDorsi": -10,
+          "shoulderFlex": 85,
+          "shoulderAbd": 20,
+          "elbowFlex": 5,
+          "forearm": 70,
+          "scapula": {
+            "protraction": 0.6,
+            "elevation": 0.1,
+            "upRot": 10
+          },
+          "note": "Leaning back from the feet: arms and straps in one straight line to the anchor above, body straight from heels to head.",
+          "refs": [
+            "ace-trxrow",
+            "fitbod-trxrow"
+          ]
+        },
+        {
+          "t": 0.12,
+          "phase": "Pull",
+          "trunk": -57,
+          "hipFlex": 0,
+          "kneeFlex": 0,
+          "ankleDorsi": -10,
+          "shoulderFlex": 30,
+          "shoulderAbd": 30,
+          "elbowFlex": 65,
+          "forearm": 70,
+          "scapula": {
+            "protraction": -0.5,
+            "elevation": 0.0,
+            "upRot": 5
+          },
+          "note": "Halfway: shoulder blades back first, elbows bending close to the ribs; body straight, straps tight.",
+          "refs": [
+            "ace-trxrow",
+            "fitbod-trxrow"
+          ]
+        },
+        {
+          "t": 0.25,
+          "phase": "Squeeze",
+          "trunk": -55,
+          "hipFlex": 0,
+          "kneeFlex": 0,
+          "ankleDorsi": -10,
+          "shoulderFlex": -45,
+          "shoulderAbd": 35,
+          "elbowFlex": 120,
+          "forearm": 70,
+          "scapula": {
+            "protraction": -0.9,
+            "elevation": -0.1,
+            "upRot": 0
+          },
+          "note": "Nearly upright: handles beside the chest, elbows behind the body, shoulder blades squeezed; body still in one line.",
+          "refs": [
+            "ace-trxrow",
+            "fitbod-trxrow",
+            "fitwill-ringhighrow"
+          ]
+        },
+        {
+          "t": 0.5,
+          "trunk": -55,
+          "hipFlex": 0,
+          "kneeFlex": 0,
+          "ankleDorsi": -10,
+          "shoulderFlex": -45,
+          "shoulderAbd": 35,
+          "elbowFlex": 120,
+          "forearm": 70,
+          "scapula": {
+            "protraction": -0.9,
+            "elevation": -0.1,
+            "upRot": 0
+          },
+          "refs": []
+        },
+        {
+          "t": 0.65,
+          "phase": "Lower",
+          "trunk": -57,
+          "hipFlex": 0,
+          "kneeFlex": 0,
+          "ankleDorsi": -10,
+          "shoulderFlex": 30,
+          "shoulderAbd": 30,
+          "elbowFlex": 65,
+          "forearm": 70,
+          "scapula": {
+            "protraction": -0.5,
+            "elevation": 0.0,
+            "upRot": 5
+          },
+          "note": "Lean back through the same halfway position until the arms are straight.",
+          "refs": [
+            "ace-trxrow",
+            "fitbod-trxrow"
+          ]
+        },
+        {
+          "t": 0.85,
+          "trunk": -60,
+          "hipFlex": 0,
+          "kneeFlex": 0,
+          "ankleDorsi": -10,
+          "shoulderFlex": 85,
+          "shoulderAbd": 20,
+          "elbowFlex": 5,
+          "forearm": 70,
+          "scapula": {
+            "protraction": 0.6,
+            "elevation": 0.1,
+            "upRot": 10
+          },
+          "refs": []
+        },
+        {
+          "t": 1.0,
+          "trunk": -60,
+          "hipFlex": 0,
+          "kneeFlex": 0,
+          "ankleDorsi": -10,
+          "shoulderFlex": 85,
+          "shoulderAbd": 20,
+          "elbowFlex": 5,
+          "forearm": 70,
+          "scapula": {
+            "protraction": 0.6,
+            "elevation": 0.1,
+            "upRot": 10
+          },
+          "refs": []
+        }
+      ],
+      "steps": [
+        {
+          "phase": "Hang",
+          "text": "Lean back on straight arms, straps tight, body in one straight line."
+        },
+        {
+          "phase": "Pull",
+          "text": "Squeeze your shoulder blades back, then bend your elbows and pull your body toward the handles."
+        },
+        {
+          "phase": "Squeeze",
+          "text": "Bring your chest to the handles and hold for a moment; hips stay in line."
+        },
+        {
+          "phase": "Lower",
+          "text": "Lean back under control until your arms are straight again."
+        }
+      ],
+      "mistakes": [
+        {
+          "id": "sag",
+          "name": "Hips sag",
+          "looks": "The hips drop back and down, out of the line from heels to shoulders, as the chest comes up.",
+          "fix": "Squeeze your glutes and brace so the body moves as one straight plank; stand more upright to make it easier.",
+          "why": "The trunk stops working as one rigid lever, the pull gets shorter and the lower back hangs.",
+          "pose": {
+            "hipFlex": 25
+          },
+          "phase": "Squeeze"
+        },
+        {
+          "id": "shrug",
+          "name": "Shoulders shrug",
+          "looks": "Shoulders ride up toward the ears at the top instead of squeezing back.",
+          "fix": "Pull your shoulder blades back and down, elbows toward your hips.",
+          "why": "The shrug works the upper trapezius most; a row is for the lats and the middle back.",
+          "pose": {
+            "scapula": {
+              "elevation": 1.8
+            }
+          },
+          "refs": [
+            "schory2016",
+            "ekstrom2003"
+          ],
+          "phase": "Squeeze"
+        },
+        {
+          "id": "short",
+          "name": "Chest stops short",
+          "looks": "The elbows bend a little but the chest stays well away from the hands.",
+          "fix": "Pull the shoulder blades back first and drive the elbows past the body until the chest reaches the hands.",
+          "why": "A partial pull skips the end of the row, where the shoulder blades squeeze together.",
+          "pose": {
+            "elbowFlex": -60,
+            "shoulderFlex": 45,
+            "scapula": {
+              "protraction": 0.8
+            }
+          },
+          "phase": "Squeeze"
+        }
+      ],
+      "setup": [
+        "Tie the straps or rings to an anchor above head height.",
+        "Face the anchor, hold a handle in each hand and walk your feet forward under it.",
+        "Straighten your arms and lean back, so the straps are tight and your body is in one straight line."
+      ],
+      "cues": [
+        {
+          "joint": "body",
+          "cue": "Body in one straight line; hips do not sag.",
+          "why": "The lean gives the load; a straight body keeps it on the back and arms.",
+          "refs": [
+            "ace-trxrow",
+            "strengthlog-towelrow"
+          ]
+        },
+        {
+          "joint": "shoulder blades",
+          "cue": "Start each pull by squeezing your shoulder blades together.",
+          "why": "Rowing is one of the core exercises for the mid trapezius and rhomboids, which pull the shoulder blades back.",
+          "refs": [
+            "moseley1992"
+          ]
+        },
+        {
+          "joint": "elbows",
+          "cue": "Drive the elbows back past your body.",
+          "why": "Thinking about the back, not the arms, can raise lat work in the first reps; the effect is small and fades as you tire.",
+          "refs": [
+            "fujita2020"
+          ]
+        },
+        {
+          "joint": "shoulders",
+          "cue": "Shoulders down, away from your ears.",
+          "why": "The shrug works the upper trapezius most; keeping the shoulders down leaves the pull to the middle back.",
+          "refs": [
+            "schory2016",
+            "ekstrom2003"
+          ]
+        },
+        {
+          "joint": "range",
+          "cue": "Arms straight as you lean back, chest to the hands at the top.",
+          "why": "Letting the shoulder blades move through their range trains both the pull and the reach; fixing them only changes where the muscles work.",
+          "refs": [
+            "padovan2025"
           ]
         }
       ]
@@ -2792,7 +3574,7 @@
             }
           },
           "refs": [
-            "cools2007",
+            "schory2016",
             "ekstrom2003"
           ],
           "phase": "Squeeze"
@@ -2849,7 +3631,7 @@
           "cue": "Shoulders down, away from your ears.",
           "why": "The shrug works the upper trapezius most; keeping the shoulders down leaves the pull to the middle back.",
           "refs": [
-            "cools2007",
+            "schory2016",
             "ekstrom2003"
           ]
         },
@@ -2864,10 +3646,10 @@
       ]
     },
     {
-      "id": "inverted",
-      "name": "Inverted row",
-      "match": "inverted|suspen|suspended|ring.*row|towel row|bodyweight.*row|doorway|bed sheet|under table|between.*chairs|pulse row|parallel bars|power push aways",
-      "change": "Hang under a bar, straps, a table edge or a door frame, body straight and face up, heels on the floor; pull the chest to the hands.",
+      "id": "inverted-high-bar",
+      "name": "Inverted row, high bar",
+      "match": "high bar inverted row",
+      "change": "Hang under a bar at about chest height, body straight and face up, heels on the floor; pull the chest to the hands.",
       "keyframes": [
         {
           "t": 0.0,
@@ -3010,7 +3792,7 @@
       "steps": [
         {
           "phase": "Hang",
-          "text": "Hang under the bar (or hold the straps, table edge or door frame) with straight arms, heels or feet planted, body in one straight line."
+          "text": "Hang from the bar with straight arms, heels on the floor, body in one straight line."
         },
         {
           "phase": "Pull",
@@ -3049,7 +3831,7 @@
             }
           },
           "refs": [
-            "cools2007",
+            "schory2016",
             "ekstrom2003"
           ],
           "phase": "Squeeze"
@@ -3071,7 +3853,266 @@
         }
       ],
       "setup": [
-        "Set a bar (or straps, rings, a sturdy table edge or a door frame) at about waist height.",
+        "Set a fixed bar at about chest height; the higher the bar, the easier the row.",
+        "Hold it with straight arms, hands a little wider than the shoulders, so your chest comes up to the bar.",
+        "Heels on the floor; brace so the body is in one straight line."
+      ],
+      "cues": [
+        {
+          "joint": "body",
+          "cue": "Body in one straight line; hips do not sag.",
+          "why": "The inverted row loads the spine least of the rows tested, as long as the trunk stays rigid.",
+          "refs": [
+            "fenwick2009",
+            "snarr-jep2013"
+          ]
+        },
+        {
+          "joint": "shoulder blades",
+          "cue": "Start each pull by squeezing your shoulder blades together.",
+          "why": "Rowing is one of the core exercises for the mid trapezius and rhomboids, which pull the shoulder blades back.",
+          "refs": [
+            "moseley1992"
+          ]
+        },
+        {
+          "joint": "elbows",
+          "cue": "Drive the elbows back past your body, about 45 degrees out.",
+          "why": "Thinking about the back, not the arms, can raise lat work in the first reps; the effect is small and fades as you tire.",
+          "refs": [
+            "fujita2020"
+          ]
+        },
+        {
+          "joint": "shoulders",
+          "cue": "Shoulders down, away from your ears.",
+          "why": "The shrug works the upper trapezius most; keeping the shoulders down leaves the pull to the middle back.",
+          "refs": [
+            "schory2016",
+            "ekstrom2003"
+          ]
+        },
+        {
+          "joint": "range",
+          "cue": "Arms straight at the bottom, chest to the bar or hands at the top.",
+          "why": "Letting the shoulder blades move through their range trains both the pull and the reach; fixing them only changes where the muscles work.",
+          "refs": [
+            "padovan2025"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "inverted",
+      "name": "Inverted row",
+      "match": "inverted|suspen|suspended|ring.*row|towel row|bodyweight.*row|doorway|bed sheet|under table|between.*chairs|pulse row|parallel bars|power push aways",
+      "change": "Hang under a bar, straps or a table edge, body straight and face up, heels on the floor; pull the chest to the hands.",
+      "keyframes": [
+        {
+          "t": 0.0,
+          "phase": "Hang",
+          "trunk": -60,
+          "hipFlex": 0,
+          "kneeFlex": 0,
+          "ankleDorsi": -10,
+          "shoulderFlex": 85,
+          "shoulderAbd": 20,
+          "elbowFlex": 5,
+          "forearm": 70,
+          "scapula": {
+            "protraction": 0.6,
+            "elevation": 0.1,
+            "upRot": 10
+          },
+          "note": "Straight arms up to the bar, or in one line with the straps; the body in one straight line, hips up.",
+          "refs": [
+            "snarr2013",
+            "snarr-jep2013",
+            "fitwill-strapsrow",
+            "fitwill-bandinverted"
+          ]
+        },
+        {
+          "t": 0.12,
+          "phase": "Pull",
+          "trunk": -57,
+          "hipFlex": 0,
+          "kneeFlex": 0,
+          "ankleDorsi": -10,
+          "shoulderFlex": 30,
+          "shoulderAbd": 30,
+          "elbowFlex": 65,
+          "forearm": 70,
+          "scapula": {
+            "protraction": -0.5,
+            "elevation": 0.0,
+            "upRot": 5
+          },
+          "note": "Halfway: shoulder blades back, elbows bending; hips stay in line, no sag.",
+          "refs": [
+            "snarr2013"
+          ]
+        },
+        {
+          "t": 0.25,
+          "phase": "Squeeze",
+          "trunk": -55,
+          "hipFlex": 0,
+          "kneeFlex": 0,
+          "ankleDorsi": -10,
+          "shoulderFlex": -45,
+          "shoulderAbd": 35,
+          "elbowFlex": 120,
+          "forearm": 70,
+          "scapula": {
+            "protraction": -0.9,
+            "elevation": -0.1,
+            "upRot": 0
+          },
+          "note": "Middle of the chest up to the bar or handles; elbows behind the body, blades squeezed, body still in one line.",
+          "refs": [
+            "snarr2013",
+            "snarr-jep2013"
+          ]
+        },
+        {
+          "t": 0.5,
+          "trunk": -55,
+          "hipFlex": 0,
+          "kneeFlex": 0,
+          "ankleDorsi": -10,
+          "shoulderFlex": -45,
+          "shoulderAbd": 35,
+          "elbowFlex": 120,
+          "forearm": 70,
+          "scapula": {
+            "protraction": -0.9,
+            "elevation": -0.1,
+            "upRot": 0
+          },
+          "refs": []
+        },
+        {
+          "t": 0.65,
+          "phase": "Lower",
+          "trunk": -57,
+          "hipFlex": 0,
+          "kneeFlex": 0,
+          "ankleDorsi": -10,
+          "shoulderFlex": 30,
+          "shoulderAbd": 30,
+          "elbowFlex": 65,
+          "forearm": 70,
+          "scapula": {
+            "protraction": -0.5,
+            "elevation": 0.0,
+            "upRot": 5
+          },
+          "note": "Lower through the same halfway position until the arms are straight.",
+          "refs": [
+            "snarr2013"
+          ]
+        },
+        {
+          "t": 0.85,
+          "trunk": -60,
+          "hipFlex": 0,
+          "kneeFlex": 0,
+          "ankleDorsi": -10,
+          "shoulderFlex": 85,
+          "shoulderAbd": 20,
+          "elbowFlex": 5,
+          "forearm": 70,
+          "scapula": {
+            "protraction": 0.6,
+            "elevation": 0.1,
+            "upRot": 10
+          },
+          "refs": []
+        },
+        {
+          "t": 1.0,
+          "trunk": -60,
+          "hipFlex": 0,
+          "kneeFlex": 0,
+          "ankleDorsi": -10,
+          "shoulderFlex": 85,
+          "shoulderAbd": 20,
+          "elbowFlex": 5,
+          "forearm": 70,
+          "scapula": {
+            "protraction": 0.6,
+            "elevation": 0.1,
+            "upRot": 10
+          },
+          "refs": []
+        }
+      ],
+      "steps": [
+        {
+          "phase": "Hang",
+          "text": "Hang under the bar (or hold the straps or the table edge) with straight arms, heels or feet planted, body in one straight line."
+        },
+        {
+          "phase": "Pull",
+          "text": "Squeeze your shoulder blades back, then bend your elbows and pull your chest toward your hands."
+        },
+        {
+          "phase": "Squeeze",
+          "text": "Bring your chest to your hands and hold for a moment; hips stay up."
+        },
+        {
+          "phase": "Lower",
+          "text": "Lower under control until your arms are straight again."
+        }
+      ],
+      "mistakes": [
+        {
+          "id": "sag",
+          "name": "Hips sag",
+          "looks": "The hips drop below the line from heels to shoulders as the chest comes up.",
+          "fix": "Squeeze your glutes and brace so the body moves as one straight plank; bend the knees to make it easier.",
+          "why": "The trunk stops working as one rigid lever, the pull gets shorter and the lower back hangs.",
+          "pose": {
+            "hipFlex": 25
+          },
+          "phase": "Squeeze"
+        },
+        {
+          "id": "shrug",
+          "name": "Shoulders shrug",
+          "looks": "Shoulders ride up toward the ears at the top instead of squeezing back.",
+          "fix": "Pull your shoulder blades back and down, elbows toward your hips.",
+          "why": "The shrug works the upper trapezius most; a row is for the lats and the middle back.",
+          "pose": {
+            "scapula": {
+              "elevation": 1.8
+            }
+          },
+          "refs": [
+            "schory2016",
+            "ekstrom2003"
+          ],
+          "phase": "Squeeze"
+        },
+        {
+          "id": "short",
+          "name": "Chest stops short",
+          "looks": "The elbows bend a little but the chest stays well below the hands.",
+          "fix": "Pull the shoulder blades back first and drive the elbows past the body until the chest reaches the hands.",
+          "why": "A partial pull skips the end of the row, where the shoulder blades squeeze together.",
+          "pose": {
+            "elbowFlex": -60,
+            "shoulderFlex": 45,
+            "scapula": {
+              "protraction": 0.8
+            }
+          },
+          "phase": "Squeeze"
+        }
+      ],
+      "setup": [
+        "Set a bar (or straps or a sturdy table edge) at about waist height.",
         "Hold it with straight arms, hands a little wider than the shoulders, so your chest comes up under the bar.",
         "Heels on the floor (or knees bent, feet flat, to make it easier); brace so the body is in one straight line."
       ],
@@ -3106,7 +4147,7 @@
           "cue": "Shoulders down, away from your ears.",
           "why": "The shrug works the upper trapezius most; keeping the shoulders down leaves the pull to the middle back.",
           "refs": [
-            "cools2007",
+            "schory2016",
             "ekstrom2003"
           ]
         },
@@ -3336,7 +4377,7 @@
             "bad": "> 0.3"
           },
           "refs": [
-            "cools2007",
+            "schory2016",
             "ekstrom2003"
           ],
           "phase": "Row"
@@ -3401,7 +4442,7 @@
           "cue": "Shoulders down, away from your ears.",
           "why": "The shrug works the upper trapezius most; keeping the shoulders down leaves the pull to the middle back.",
           "refs": [
-            "cools2007",
+            "schory2016",
             "ekstrom2003"
           ]
         }
@@ -3707,7 +4748,7 @@
             "bad": "> 0.3"
           },
           "refs": [
-            "cools2007",
+            "schory2016",
             "ekstrom2003"
           ],
           "phase": "Top"
@@ -3772,7 +4813,7 @@
           "cue": "Shoulders down, away from your ears.",
           "why": "The shrug works the upper trapezius most; keeping the shoulders down leaves the pull to the middle back.",
           "refs": [
-            "cools2007",
+            "schory2016",
             "ekstrom2003"
           ]
         }
@@ -3799,7 +4840,751 @@
             "protraction": 0.4,
             "upRot": 12
           },
-          "note": "High plank on two dumbbells, hands under the shoulders, feet wide; body straight, hips level.",
+          "note": "High plank on two weights, hands under the shoulders, feet wide; body straight, hips level.",
+          "refs": [
+            "ace-renegade",
+            "barbend-renegade"
+          ]
+        },
+        {
+          "t": 0.1,
+          "phase": "Row",
+          "trunk": 78,
+          "hipFlex": 3,
+          "hipAbd": 15,
+          "hipAbdL": 15,
+          "shoulderFlex": 25,
+          "shoulderAbd": 12,
+          "elbowFlex": 55,
+          "shoulderFlexL": 78,
+          "elbowFlexL": 0,
+          "scapula": {
+            "protraction": -0.4,
+            "upRot": 6
+          },
+          "note": "Halfway: one weight leaves the floor, elbow leading, close to the ribs; hips stay square.",
+          "refs": [
+            "ace-renegade",
+            "barbend-renegade"
+          ]
+        },
+        {
+          "t": 0.2,
+          "phase": "Top",
+          "trunk": 78,
+          "hipFlex": 3,
+          "hipAbd": 15,
+          "hipAbdL": 15,
+          "shoulderFlex": -30,
+          "shoulderAbd": 15,
+          "elbowFlex": 95,
+          "shoulderFlexL": 78,
+          "elbowFlexL": 0,
+          "scapula": {
+            "protraction": -0.8,
+            "upRot": 0
+          },
+          "note": "Weight beside the lower ribs, elbow just past the torso; hips and shoulders square, no twist.",
+          "refs": [
+            "barbend-renegade",
+            "ace-renegade"
+          ]
+        },
+        {
+          "t": 0.3,
+          "trunk": 78,
+          "hipFlex": 3,
+          "hipAbd": 15,
+          "hipAbdL": 15,
+          "shoulderFlex": -30,
+          "shoulderAbd": 15,
+          "elbowFlex": 95,
+          "shoulderFlexL": 78,
+          "elbowFlexL": 0,
+          "scapula": {
+            "protraction": -0.8,
+            "upRot": 0
+          }
+        },
+        {
+          "t": 0.4,
+          "phase": "Lower",
+          "trunk": 78,
+          "hipFlex": 3,
+          "hipAbd": 15,
+          "hipAbdL": 15,
+          "shoulderFlex": 25,
+          "shoulderAbd": 12,
+          "elbowFlex": 55,
+          "shoulderFlexL": 78,
+          "elbowFlexL": 0,
+          "scapula": {
+            "protraction": -0.4,
+            "upRot": 6
+          },
+          "note": "Lower through the same halfway position; the body does not tip toward that side.",
+          "refs": [
+            "barbend-renegade"
+          ]
+        },
+        {
+          "t": 0.5,
+          "phase": "Switch",
+          "trunk": 78,
+          "hipFlex": 3,
+          "hipAbd": 15,
+          "hipAbdL": 15,
+          "shoulderFlex": 78,
+          "shoulderAbd": 10,
+          "elbowFlex": 0,
+          "wristExt": 0,
+          "scapula": {
+            "protraction": 0.4,
+            "upRot": 12
+          },
+          "note": "Both weights down, plank square, before the other side.",
+          "refs": [
+            "ace-renegade"
+          ]
+        },
+        {
+          "t": 0.6,
+          "trunk": 78,
+          "hipFlex": 3,
+          "hipAbd": 15,
+          "hipAbdL": 15,
+          "shoulderFlex": 78,
+          "shoulderAbd": 10,
+          "elbowFlex": 0,
+          "shoulderFlexL": 25,
+          "elbowFlexL": 55,
+          "scapula": {
+            "protraction": -0.4,
+            "upRot": 6
+          },
+          "shoulderAbdL": 12,
+          "phase": "Other row",
+          "note": "Halfway on the left: the left weight leaves the floor, elbow close; the right arm straight on its weight.",
+          "refs": [
+            "ace-renegade",
+            "barbend-renegade"
+          ]
+        },
+        {
+          "t": 0.7,
+          "trunk": 78,
+          "hipFlex": 3,
+          "hipAbd": 15,
+          "hipAbdL": 15,
+          "shoulderFlex": 78,
+          "shoulderAbd": 10,
+          "elbowFlex": 0,
+          "shoulderFlexL": -30,
+          "elbowFlexL": 95,
+          "scapula": {
+            "protraction": -0.8,
+            "upRot": 0
+          },
+          "shoulderAbdL": 15,
+          "phase": "Other side",
+          "note": "Left weight beside the lower ribs; hips and shoulders square.",
+          "refs": [
+            "ace-renegade",
+            "barbend-renegade"
+          ]
+        },
+        {
+          "t": 0.8,
+          "trunk": 78,
+          "hipFlex": 3,
+          "hipAbd": 15,
+          "hipAbdL": 15,
+          "shoulderFlex": 78,
+          "shoulderAbd": 10,
+          "elbowFlex": 0,
+          "shoulderFlexL": -30,
+          "elbowFlexL": 95,
+          "scapula": {
+            "protraction": -0.8,
+            "upRot": 0
+          },
+          "shoulderAbdL": 15
+        },
+        {
+          "t": 0.9,
+          "trunk": 78,
+          "hipFlex": 3,
+          "hipAbd": 15,
+          "hipAbdL": 15,
+          "shoulderFlex": 78,
+          "shoulderAbd": 10,
+          "elbowFlex": 0,
+          "shoulderFlexL": 25,
+          "elbowFlexL": 55,
+          "scapula": {
+            "protraction": -0.4,
+            "upRot": 6
+          },
+          "shoulderAbdL": 12,
+          "phase": "Other lower",
+          "note": "Lower the left weight through the same halfway position; hips stay level.",
+          "refs": [
+            "ace-renegade",
+            "barbend-renegade"
+          ]
+        },
+        {
+          "t": 1.0,
+          "trunk": 78,
+          "hipFlex": 3,
+          "hipAbd": 15,
+          "hipAbdL": 15,
+          "shoulderFlex": 78,
+          "shoulderAbd": 10,
+          "elbowFlex": 0,
+          "wristExt": 0,
+          "scapula": {
+            "protraction": 0.4,
+            "upRot": 12
+          }
+        }
+      ],
+      "steps": [
+        {
+          "phase": "Plank",
+          "text": "Hold a high plank on two weights, hands under your shoulders, feet wider than your hips."
+        },
+        {
+          "phase": "Row",
+          "text": "Brace, then row one weight toward your ribs, elbow leading and close to your side."
+        },
+        {
+          "phase": "Top",
+          "text": "Stop when your elbow passes your torso; keep your hips level and your chest facing the floor."
+        },
+        {
+          "phase": "Lower",
+          "text": "Set the weight down under control."
+        },
+        {
+          "phase": "Switch",
+          "text": "Both weights down, plank square."
+        },
+        {
+          "phase": "Other row",
+          "text": "Row the other weight the same way, elbow leading and close to your side."
+        },
+        {
+          "phase": "Other side",
+          "text": "Stop when that elbow passes your torso, hips level and chest facing the floor."
+        },
+        {
+          "phase": "Other lower",
+          "text": "Set it down under control; that is one rep."
+        }
+      ],
+      "mistakes": [
+        {
+          "id": "sag",
+          "name": "Hips sag",
+          "looks": "The lower back arches and the hips drop below the line from shoulders to heels as the weight comes up.",
+          "fix": "Squeeze your glutes and brace; widen the feet; use a lighter weight.",
+          "why": "The trunk muscles stop holding the plank and the lower back hangs into extension.",
+          "pose": {
+            "hipFlex": -12,
+            "lumbar": -15
+          },
+          "phase": "Top",
+          "detect": {
+            "metric": "hipLine",
+            "bad": "< -8"
+          },
+          "refs": [
+            "barbend-renegade"
+          ]
+        },
+        {
+          "id": "shrug",
+          "name": "Shoulders shrug",
+          "looks": "Shoulders ride up toward the ears at the top instead of squeezing back.",
+          "fix": "Pull your shoulder blades back and down, elbows toward your hips.",
+          "why": "The shrug works the upper trapezius most; a row is for the lats and the middle back.",
+          "pose": {
+            "scapula": {
+              "elevation": 1.8
+            }
+          },
+          "detect": {
+            "metric": "scapElevation",
+            "bad": "> 0.3"
+          },
+          "refs": [
+            "schory2016",
+            "ekstrom2003"
+          ],
+          "phase": "Top"
+        },
+        {
+          "id": "short",
+          "name": "Arms-only pull",
+          "looks": "The elbow bends but the shoulder blade never moves; the weight stops short of the body.",
+          "fix": "Lead with your shoulder blades, then finish with the arms.",
+          "why": "The shoulder blades stay forward, so the row stops short and misses the squeeze.",
+          "pose": {
+            "elbowFlex": -30,
+            "shoulderFlex": 30,
+            "scapula": {
+              "protraction": 0.6
+            }
+          },
+          "detect": {
+            "metric": "scapRetraction",
+            "bad": "< 0.4"
+          },
+          "refs": [
+            "moseley1992",
+            "padovan2025"
+          ],
+          "phase": "Top"
+        }
+      ],
+      "setup": [
+        "Put two weights on the floor about shoulder width apart.",
+        "Hold them and step into a high plank, hands under the shoulders, feet wider than the hips.",
+        "Brace so the body is straight from the heels to the head."
+      ],
+      "cues": [
+        {
+          "joint": "hips",
+          "cue": "Hips stay level and square to the floor.",
+          "why": "The renegade row trains the trunk to resist rotation while one arm rows.",
+          "refs": [
+            "ace-renegade",
+            "barbend-renegade"
+          ]
+        },
+        {
+          "joint": "feet",
+          "cue": "Feet wider than the hips.",
+          "why": "A wider base makes it easier to keep the hips square.",
+          "refs": [
+            "barbend-renegade"
+          ]
+        },
+        {
+          "joint": "elbows",
+          "cue": "Row the weight toward your hip, elbow close to your side.",
+          "why": "Thinking about the back, not the arms, can raise lat work in the first reps; the effect is small and fades as you tire.",
+          "refs": [
+            "fujita2020"
+          ]
+        },
+        {
+          "joint": "shoulders",
+          "cue": "Shoulders down, away from your ears.",
+          "why": "The shrug works the upper trapezius most; keeping the shoulders down leaves the pull to the middle back.",
+          "refs": [
+            "schory2016",
+            "ekstrom2003"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "renegade-band",
+      "name": "Band renegade row",
+      "match": "resistance band renegade",
+      "change": "High plank on flat hands with a loop band round both wrists, feet wide; one hand rows to the ribs and stretches the band, then the other, while the hips stay square to the floor.",
+      "keyframes": [
+        {
+          "t": 0.0,
+          "phase": "Plank",
+          "trunk": 78,
+          "hipFlex": 3,
+          "hipAbd": 15,
+          "hipAbdL": 15,
+          "shoulderFlex": 78,
+          "shoulderAbd": 10,
+          "elbowFlex": 0,
+          "wristExt": 0,
+          "scapula": {
+            "protraction": 0.4,
+            "upRot": 12
+          },
+          "note": "High plank, hands flat on the floor a little wider than the shoulders, loop band round both wrists, feet wide; hips level.",
+          "refs": [
+            "fitwill-bandrenegade",
+            "barbend-renegade"
+          ]
+        },
+        {
+          "t": 0.1,
+          "phase": "Row",
+          "trunk": 78,
+          "hipFlex": 3,
+          "hipAbd": 15,
+          "hipAbdL": 15,
+          "shoulderFlex": 25,
+          "shoulderAbd": 12,
+          "elbowFlex": 55,
+          "shoulderFlexL": 78,
+          "elbowFlexL": 0,
+          "scapula": {
+            "protraction": -0.4,
+            "upRot": 6
+          },
+          "note": "Halfway: one hand leaves the floor, elbow leading, close to the ribs; the band stretches; hips stay square.",
+          "refs": [
+            "fitwill-bandrenegade",
+            "barbend-renegade"
+          ]
+        },
+        {
+          "t": 0.2,
+          "phase": "Top",
+          "trunk": 78,
+          "hipFlex": 3,
+          "hipAbd": 15,
+          "hipAbdL": 15,
+          "shoulderFlex": -30,
+          "shoulderAbd": 15,
+          "elbowFlex": 95,
+          "shoulderFlexL": 78,
+          "elbowFlexL": 0,
+          "scapula": {
+            "protraction": -0.8,
+            "upRot": 0
+          },
+          "note": "Hand beside the lower ribs, elbow just past the torso, band stretched; hips and shoulders square, no twist.",
+          "refs": [
+            "fitwill-bandrenegade",
+            "barbend-renegade"
+          ]
+        },
+        {
+          "t": 0.3,
+          "trunk": 78,
+          "hipFlex": 3,
+          "hipAbd": 15,
+          "hipAbdL": 15,
+          "shoulderFlex": -30,
+          "shoulderAbd": 15,
+          "elbowFlex": 95,
+          "shoulderFlexL": 78,
+          "elbowFlexL": 0,
+          "scapula": {
+            "protraction": -0.8,
+            "upRot": 0
+          }
+        },
+        {
+          "t": 0.4,
+          "phase": "Lower",
+          "trunk": 78,
+          "hipFlex": 3,
+          "hipAbd": 15,
+          "hipAbdL": 15,
+          "shoulderFlex": 25,
+          "shoulderAbd": 12,
+          "elbowFlex": 55,
+          "shoulderFlexL": 78,
+          "elbowFlexL": 0,
+          "scapula": {
+            "protraction": -0.4,
+            "upRot": 6
+          },
+          "note": "Lower through the same halfway position; the body does not tip toward that side.",
+          "refs": [
+            "fitwill-bandrenegade",
+            "barbend-renegade"
+          ]
+        },
+        {
+          "t": 0.5,
+          "phase": "Switch",
+          "trunk": 78,
+          "hipFlex": 3,
+          "hipAbd": 15,
+          "hipAbdL": 15,
+          "shoulderFlex": 78,
+          "shoulderAbd": 10,
+          "elbowFlex": 0,
+          "wristExt": 0,
+          "scapula": {
+            "protraction": 0.4,
+            "upRot": 12
+          },
+          "note": "Both hands flat on the floor, plank square, before the other side.",
+          "refs": [
+            "fitwill-bandrenegade",
+            "barbend-renegade"
+          ]
+        },
+        {
+          "t": 0.6,
+          "trunk": 78,
+          "hipFlex": 3,
+          "hipAbd": 15,
+          "hipAbdL": 15,
+          "shoulderFlex": 78,
+          "shoulderAbd": 10,
+          "elbowFlex": 0,
+          "shoulderFlexL": 25,
+          "elbowFlexL": 55,
+          "scapula": {
+            "protraction": -0.4,
+            "upRot": 6
+          },
+          "shoulderAbdL": 12,
+          "phase": "Other row",
+          "note": "Halfway on the left: the left hand leaves the floor, elbow close; the right arm straight on the floor.",
+          "refs": [
+            "fitwill-bandrenegade",
+            "barbend-renegade"
+          ]
+        },
+        {
+          "t": 0.7,
+          "trunk": 78,
+          "hipFlex": 3,
+          "hipAbd": 15,
+          "hipAbdL": 15,
+          "shoulderFlex": 78,
+          "shoulderAbd": 10,
+          "elbowFlex": 0,
+          "shoulderFlexL": -30,
+          "elbowFlexL": 95,
+          "scapula": {
+            "protraction": -0.8,
+            "upRot": 0
+          },
+          "shoulderAbdL": 15,
+          "phase": "Other side",
+          "note": "Left hand beside the lower ribs; hips and shoulders square.",
+          "refs": [
+            "fitwill-bandrenegade",
+            "barbend-renegade"
+          ]
+        },
+        {
+          "t": 0.8,
+          "trunk": 78,
+          "hipFlex": 3,
+          "hipAbd": 15,
+          "hipAbdL": 15,
+          "shoulderFlex": 78,
+          "shoulderAbd": 10,
+          "elbowFlex": 0,
+          "shoulderFlexL": -30,
+          "elbowFlexL": 95,
+          "scapula": {
+            "protraction": -0.8,
+            "upRot": 0
+          },
+          "shoulderAbdL": 15
+        },
+        {
+          "t": 0.9,
+          "trunk": 78,
+          "hipFlex": 3,
+          "hipAbd": 15,
+          "hipAbdL": 15,
+          "shoulderFlex": 78,
+          "shoulderAbd": 10,
+          "elbowFlex": 0,
+          "shoulderFlexL": 25,
+          "elbowFlexL": 55,
+          "scapula": {
+            "protraction": -0.4,
+            "upRot": 6
+          },
+          "shoulderAbdL": 12,
+          "phase": "Other lower",
+          "note": "Lower the left hand through the same halfway position; hips stay level.",
+          "refs": [
+            "fitwill-bandrenegade",
+            "barbend-renegade"
+          ]
+        },
+        {
+          "t": 1.0,
+          "trunk": 78,
+          "hipFlex": 3,
+          "hipAbd": 15,
+          "hipAbdL": 15,
+          "shoulderFlex": 78,
+          "shoulderAbd": 10,
+          "elbowFlex": 0,
+          "wristExt": 0,
+          "scapula": {
+            "protraction": 0.4,
+            "upRot": 12
+          }
+        }
+      ],
+      "steps": [
+        {
+          "phase": "Plank",
+          "text": "Hold a high plank with the loop band round your wrists, hands flat, feet wider than your hips."
+        },
+        {
+          "phase": "Row",
+          "text": "Brace, then lift one hand and pull it toward your ribs against the band, elbow leading and close to your side."
+        },
+        {
+          "phase": "Top",
+          "text": "Stop when your elbow passes your torso; keep your hips level and your chest facing the floor."
+        },
+        {
+          "phase": "Lower",
+          "text": "Put the hand down under control."
+        },
+        {
+          "phase": "Switch",
+          "text": "Both hands flat on the floor, plank square."
+        },
+        {
+          "phase": "Other row",
+          "text": "Pull the other hand up the same way, elbow leading and close to your side."
+        },
+        {
+          "phase": "Other side",
+          "text": "Stop when that elbow passes your torso, hips level and chest facing the floor."
+        },
+        {
+          "phase": "Other lower",
+          "text": "Put it down under control; that is one rep."
+        }
+      ],
+      "mistakes": [
+        {
+          "id": "sag",
+          "name": "Hips sag",
+          "looks": "The lower back arches and the hips drop below the line from shoulders to heels as the hand comes up.",
+          "fix": "Squeeze your glutes and brace; widen the feet; use a lighter band.",
+          "why": "The trunk muscles stop holding the plank and the lower back hangs into extension.",
+          "pose": {
+            "hipFlex": -12,
+            "lumbar": -15
+          },
+          "phase": "Top",
+          "detect": {
+            "metric": "hipLine",
+            "bad": "< -8"
+          },
+          "refs": [
+            "barbend-renegade"
+          ]
+        },
+        {
+          "id": "shrug",
+          "name": "Shoulders shrug",
+          "looks": "Shoulders ride up toward the ears at the top instead of squeezing back.",
+          "fix": "Pull your shoulder blades back and down, elbows toward your hips.",
+          "why": "The shrug works the upper trapezius most; a row is for the lats and the middle back.",
+          "pose": {
+            "scapula": {
+              "elevation": 1.8
+            }
+          },
+          "detect": {
+            "metric": "scapElevation",
+            "bad": "> 0.3"
+          },
+          "refs": [
+            "schory2016",
+            "ekstrom2003"
+          ],
+          "phase": "Top"
+        },
+        {
+          "id": "short",
+          "name": "Arms-only pull",
+          "looks": "The elbow bends but the shoulder blade never moves; the hand stops short of the body.",
+          "fix": "Lead with your shoulder blades, then finish with the arms.",
+          "why": "The shoulder blades stay forward, so the row stops short and misses the squeeze.",
+          "pose": {
+            "elbowFlex": -30,
+            "shoulderFlex": 30,
+            "scapula": {
+              "protraction": 0.6
+            }
+          },
+          "detect": {
+            "metric": "scapRetraction",
+            "bad": "< 0.4"
+          },
+          "refs": [
+            "moseley1992",
+            "padovan2025"
+          ],
+          "phase": "Top"
+        }
+      ],
+      "setup": [
+        "Put a loop band round both wrists.",
+        "Step into a high plank, hands flat on the floor a little wider than the shoulders, feet wider than the hips.",
+        "Brace so the body is straight from the heels to the head."
+      ],
+      "cues": [
+        {
+          "joint": "hips",
+          "cue": "Hips stay level and square to the floor.",
+          "why": "The renegade row trains the trunk to resist rotation while one arm rows.",
+          "refs": [
+            "ace-renegade",
+            "barbend-renegade"
+          ]
+        },
+        {
+          "joint": "feet",
+          "cue": "Feet wider than the hips.",
+          "why": "A wider base makes it easier to keep the hips square.",
+          "refs": [
+            "barbend-renegade"
+          ]
+        },
+        {
+          "joint": "elbows",
+          "cue": "Pull the hand toward your hip, elbow close to your side.",
+          "why": "Thinking about the back, not the arms, can raise lat work in the first reps; the effect is small and fades as you tire.",
+          "refs": [
+            "fujita2020"
+          ]
+        },
+        {
+          "joint": "shoulders",
+          "cue": "Shoulders down, away from your ears.",
+          "why": "The shrug works the upper trapezius most; keeping the shoulders down leaves the pull to the middle back.",
+          "refs": [
+            "schory2016",
+            "ekstrom2003"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "renegade-ball",
+      "name": "Renegade row on a stability ball",
+      "match": "renegade row on stability ball",
+      "change": "High plank on two dumbbells with the shins on a stability ball, legs together; row one dumbbell, set it down, then row the other, while the hips stay square to the floor.",
+      "keyframes": [
+        {
+          "t": 0.0,
+          "phase": "Plank",
+          "trunk": 78,
+          "hipFlex": 3,
+          "hipAbd": 15,
+          "hipAbdL": 15,
+          "shoulderFlex": 78,
+          "shoulderAbd": 10,
+          "elbowFlex": 0,
+          "wristExt": 0,
+          "scapula": {
+            "protraction": 0.4,
+            "upRot": 12
+          },
+          "note": "High plank on two dumbbells, hands under the shoulders, shins on the ball, legs together; body straight, hips level.",
           "refs": [
             "ace-renegade",
             "barbend-renegade"
@@ -4011,7 +5796,7 @@
       "steps": [
         {
           "phase": "Plank",
-          "text": "Hold a high plank on two dumbbells, hands under your shoulders, feet wider than your hips."
+          "text": "Hold a high plank on two dumbbells, hands under your shoulders, shins on the ball, legs together."
         },
         {
           "phase": "Row",
@@ -4046,8 +5831,8 @@
         {
           "id": "sag",
           "name": "Hips sag",
-          "looks": "The lower back arches and the hips drop below the line from shoulders to heels as the dumbbell comes up.",
-          "fix": "Squeeze your glutes and brace; widen the feet; use a lighter dumbbell.",
+          "looks": "The lower back arches and the hips drop below the line from shoulders to feet as the dumbbell comes up.",
+          "fix": "Squeeze your glutes and brace; use a lighter dumbbell, or do the row with your feet on the floor.",
           "why": "The trunk muscles stop holding the plank and the lower back hangs into extension.",
           "pose": {
             "hipFlex": -12,
@@ -4078,7 +5863,7 @@
             "bad": "> 0.3"
           },
           "refs": [
-            "cools2007",
+            "schory2016",
             "ekstrom2003"
           ],
           "phase": "Top"
@@ -4108,9 +5893,9 @@
         }
       ],
       "setup": [
-        "Put two dumbbells (or kettlebells) on the floor about shoulder width apart.",
-        "Hold them and step into a high plank, hands under the shoulders, feet wider than the hips.",
-        "Brace so the body is straight from the heels to the head."
+        "Put two dumbbells on the floor about shoulder width apart, with a stability ball behind them.",
+        "Hold them, put your shins on the ball with your legs together, and make a high plank, hands under the shoulders.",
+        "Brace so the body is straight from the feet to the head."
       ],
       "cues": [
         {
@@ -4123,9 +5908,9 @@
           ]
         },
         {
-          "joint": "feet",
-          "cue": "Feet wider than the hips.",
-          "why": "A wider base makes it easier to keep the hips square.",
+          "joint": "legs",
+          "cue": "Shins on the ball, legs together.",
+          "why": "The ball can roll, so the trunk has to work harder to keep the hips square.",
           "refs": [
             "barbend-renegade"
           ]
@@ -4143,7 +5928,7 @@
           "cue": "Shoulders down, away from your ears.",
           "why": "The shrug works the upper trapezius most; keeping the shoulders down leaves the pull to the middle back.",
           "refs": [
-            "cools2007",
+            "schory2016",
             "ekstrom2003"
           ]
         }
@@ -4449,7 +6234,7 @@
             "bad": "> 0.3"
           },
           "refs": [
-            "cools2007",
+            "schory2016",
             "ekstrom2003"
           ],
           "phase": "Top"
@@ -4514,7 +6299,7 @@
           "cue": "Shoulders down, away from your ears.",
           "why": "The shrug works the upper trapezius most; keeping the shoulders down leaves the pull to the middle back.",
           "refs": [
-            "cools2007",
+            "schory2016",
             "ekstrom2003"
           ]
         }
@@ -4546,7 +6331,7 @@
           },
           "note": "Hinged, back flat; arms hang straight under the shoulders, shoulder blades let forward.",
           "refs": [
-            "cools2007"
+            "prehabguys-scapcable"
           ]
         },
         {
@@ -4569,7 +6354,7 @@
           },
           "note": "Shoulder blades squeezed together; elbows still straight, the weights rise only a few centimetres.",
           "refs": [
-            "cools2007",
+            "prehabguys-scapcable",
             "moseley1992"
           ]
         },
@@ -4658,7 +6443,7 @@
             "bad": "> 0.3"
           },
           "refs": [
-            "cools2007",
+            "schory2016",
             "ekstrom2003"
           ],
           "phase": "Squeeze"
@@ -4682,7 +6467,7 @@
             "bad": "> 20"
           },
           "refs": [
-            "cools2007",
+            "prehabguys-scapcable",
             "moseley1992"
           ]
         }
@@ -4706,7 +6491,7 @@
           "cue": "Arms stay straight; only the shoulder blades move.",
           "why": "The aim is shoulder-blade retraction; bending the elbows turns it into a row.",
           "refs": [
-            "cools2007"
+            "prehabguys-scapcable"
           ]
         },
         {
@@ -4714,7 +6499,7 @@
           "cue": "Shoulders down, away from your ears.",
           "why": "The shrug works the upper trapezius most; keeping the shoulders down leaves the pull to the middle back.",
           "refs": [
-            "cools2007",
+            "schory2016",
             "ekstrom2003"
           ]
         }
@@ -4746,7 +6531,7 @@
           },
           "note": "Standing tall, the working arm straight toward the pulley; shoulder blade let forward, the free arm at the side.",
           "refs": [
-            "cools2007",
+            "prehabguys-scapcable",
             "ace-singlerow"
           ]
         },
@@ -4770,7 +6555,7 @@
           },
           "note": "Shoulder blade pulled back toward the spine; the arm stays straight, the chest does not turn.",
           "refs": [
-            "cools2007",
+            "prehabguys-scapcable",
             "moseley1992"
           ]
         },
@@ -4838,7 +6623,7 @@
             "bad": "> 0.3"
           },
           "refs": [
-            "cools2007",
+            "schory2016",
             "ekstrom2003"
           ],
           "phase": "Squeeze"
@@ -4862,7 +6647,7 @@
             "bad": "> 20"
           },
           "refs": [
-            "cools2007",
+            "prehabguys-scapcable",
             "moseley1992"
           ]
         }
@@ -4878,7 +6663,7 @@
           "cue": "The arm stays straight; only the shoulder blade moves.",
           "why": "The aim is shoulder-blade retraction; bending the elbow turns it into a row.",
           "refs": [
-            "cools2007"
+            "prehabguys-scapcable"
           ]
         },
         {
@@ -4894,7 +6679,7 @@
           "cue": "Shoulders down, away from your ears.",
           "why": "The shrug works the upper trapezius most; keeping the shoulders down leaves the pull to the middle back.",
           "refs": [
-            "cools2007",
+            "schory2016",
             "ekstrom2003"
           ]
         }
@@ -4923,8 +6708,7 @@
           "phase": "Down",
           "note": "Sitting tall on the bench; straight arms reach down and back past the hips, palms down; shoulder blades relaxed.",
           "refs": [
-            "loadmuscle-behindbackraise",
-            "cools2007"
+            "loadmuscle-behindbackraise"
           ]
         },
         {
@@ -4944,8 +6728,7 @@
           "phase": "Raise",
           "note": "Straight arms lifted back and up behind the body; shoulder blades squeezed together and down, chest up.",
           "refs": [
-            "loadmuscle-behindbackraise",
-            "cools2007"
+            "loadmuscle-behindbackraise"
           ]
         },
         {
@@ -5006,7 +6789,7 @@
             "bad": "> 0.3"
           },
           "refs": [
-            "cools2007",
+            "schory2016",
             "ekstrom2003"
           ],
           "phase": "Raise"
@@ -5029,7 +6812,7 @@
             "bad": "> 20"
           },
           "refs": [
-            "cools2007",
+            "loadmuscle-behindbackraise",
             "moseley1992"
           ]
         }
@@ -5045,8 +6828,7 @@
           "cue": "Arms stay straight; the lift is small.",
           "why": "The shoulder blades do the work; the arms only follow them.",
           "refs": [
-            "loadmuscle-behindbackraise",
-            "cools2007"
+            "loadmuscle-behindbackraise"
           ]
         },
         {
@@ -5054,7 +6836,7 @@
           "cue": "Shoulders down, away from your ears.",
           "why": "The shrug works the upper trapezius most; keeping the shoulders down leaves the pull to the middle back.",
           "refs": [
-            "cools2007",
+            "schory2016",
             "ekstrom2003"
           ]
         }
@@ -5081,7 +6863,7 @@
           },
           "note": "Sitting tall, elbows bent at the sides; shoulder blades relaxed forward.",
           "refs": [
-            "cools2007",
+            "ummhealth-scapularpinch",
             "moseley1992"
           ]
         },
@@ -5101,7 +6883,7 @@
           },
           "note": "Shoulder blades pulled back and down toward each other; shoulders stay low, elbows move only a little.",
           "refs": [
-            "cools2007",
+            "ummhealth-scapularpinch",
             "moseley1992"
           ]
         },
@@ -5160,7 +6942,7 @@
             "bad": "> 0.3"
           },
           "refs": [
-            "cools2007",
+            "schory2016",
             "ekstrom2003"
           ],
           "phase": "Squeeze"
@@ -5177,7 +6959,8 @@
           "cue": "Pull the shoulder blades back and down toward each other.",
           "why": "Retraction without shrugging trains the mid and lower trapezius.",
           "refs": [
-            "cools2007"
+            "schory2016",
+            "ekstrom2003"
           ]
         },
         {
@@ -5185,7 +6968,8 @@
           "cue": "Shoulders down, away from your ears.",
           "why": "The shrug works the upper trapezius most; keeping the shoulders down leaves the pull to the middle back.",
           "refs": [
-            "cools2007"
+            "schory2016",
+            "ekstrom2003"
           ]
         },
         {
@@ -5193,7 +6977,7 @@
           "cue": "Sit tall; do not lean back or push the chest forward.",
           "why": "The trunk staying still keeps the movement in the shoulder blades.",
           "refs": [
-            "cools2007"
+            "ummhealth-scapularpinch"
           ]
         }
       ]
@@ -5410,7 +7194,7 @@
           "cue": "Shoulders down, away from your ears.",
           "why": "The shrug works the upper trapezius most; keeping the shoulders down leaves the pull to the middle back.",
           "refs": [
-            "cools2007",
+            "schory2016",
             "ekstrom2003"
           ]
         }
@@ -5451,7 +7235,7 @@
             "bad": "> 0.3"
           },
           "refs": [
-            "cools2007",
+            "schory2016",
             "ekstrom2003"
           ],
           "phase": "Squeeze"
@@ -5488,7 +7272,8 @@
           "note": "Standing tall, knees soft; the working arm long toward the pulley or band anchor, waist turned toward it, free hand on the hip or at the side.",
           "refs": [
             "weighttraining-twistrow",
-            "ace-singlerow"
+            "ace-singlerow",
+            "fitnessvolt-twisthighrow"
           ]
         },
         {
@@ -5542,7 +7327,8 @@
           "note": "Handle at the side of the waist, elbow behind the body; the chest turned a little past square toward the working side.",
           "refs": [
             "weighttraining-twistrow",
-            "ace-singlerow"
+            "ace-singlerow",
+            "fitnessvolt-twisthighrow"
           ]
         },
         {
@@ -5689,7 +7475,7 @@
           "cue": "Shoulders down, away from your ears.",
           "why": "The shrug works the upper trapezius most; keeping the shoulders down leaves the pull to the middle back.",
           "refs": [
-            "cools2007",
+            "schory2016",
             "ekstrom2003"
           ]
         }
@@ -5711,7 +7497,308 @@
             "bad": "> 0.3"
           },
           "refs": [
-            "cools2007",
+            "schory2016",
+            "ekstrom2003"
+          ],
+          "phase": "Squeeze"
+        },
+        {
+          "id": "short",
+          "name": "Arms-only pull",
+          "looks": "The elbows bend but the shoulder blades never move; the weight stops short of the body.",
+          "fix": "Lead with your shoulder blades, then finish with the arms.",
+          "why": "The shoulder blades stay forward, so the row stops short and misses the squeeze.",
+          "pose": {
+            "elbowFlex": -30,
+            "shoulderFlex": 30,
+            "scapula": {
+              "protraction": 0.6
+            }
+          },
+          "detect": {
+            "metric": "scapRetraction",
+            "bad": "< 0.4"
+          },
+          "refs": [
+            "moseley1992",
+            "padovan2025"
+          ],
+          "phase": "Squeeze"
+        }
+      ]
+    },
+    {
+      "id": "standing-one-arm-low",
+      "name": "Standing one-arm low row",
+      "match": "one arm standing low row",
+      "change": "Standing tall facing a low anchor, one arm rows a handle up to the lower ribs while the other hangs relaxed; hips and chest stay square.",
+      "keyframes": [
+        {
+          "t": 0.0,
+          "phase": "Reach",
+          "trunk": 3,
+          "neck": 0,
+          "hipFlex": 5,
+          "kneeFlex": 12,
+          "shoulderFlex": 85,
+          "shoulderAbd": 10,
+          "elbowFlex": 5,
+          "forearm": 0,
+          "scapula": {
+            "protraction": 0.6,
+            "elevation": 0.1,
+            "upRot": 12
+          },
+          "shoulderFlexL": 0,
+          "shoulderAbdL": 6,
+          "elbowFlexL": 8,
+          "forearmL": 0,
+          "note": "Standing tall, knees soft; the working arm long and a little down toward the low anchor, the free arm relaxed at the side.",
+          "refs": [
+            "ace-singlerow",
+            "ace-standingrow"
+          ]
+        },
+        {
+          "t": 0.12,
+          "phase": "Pull",
+          "trunk": 3,
+          "neck": 0,
+          "hipFlex": 5,
+          "kneeFlex": 12,
+          "shoulderFlex": 35,
+          "shoulderAbd": 12,
+          "elbowFlex": 60,
+          "forearm": 0,
+          "scapula": {
+            "protraction": -0.5,
+            "elevation": 0.0,
+            "upRot": 5
+          },
+          "shoulderFlexL": 0,
+          "shoulderAbdL": 6,
+          "elbowFlexL": 8,
+          "forearmL": 0,
+          "note": "Halfway: shoulder blade back first, elbow close to the side; hips and chest stay square.",
+          "refs": [
+            "ace-singlerow"
+          ]
+        },
+        {
+          "t": 0.25,
+          "phase": "Squeeze",
+          "trunk": 3,
+          "neck": 0,
+          "hipFlex": 5,
+          "kneeFlex": 12,
+          "shoulderFlex": -30,
+          "shoulderAbd": 15,
+          "elbowFlex": 105,
+          "forearm": 0,
+          "scapula": {
+            "protraction": -0.9,
+            "elevation": -0.1,
+            "upRot": 0
+          },
+          "shoulderFlexL": 0,
+          "shoulderAbdL": 6,
+          "elbowFlexL": 8,
+          "forearmL": 0,
+          "note": "Handle beside the waist, elbow just behind the body; no twist toward the working side.",
+          "refs": [
+            "ace-singlerow",
+            "unmc-cablerow"
+          ]
+        },
+        {
+          "t": 0.5,
+          "trunk": 3,
+          "neck": 0,
+          "hipFlex": 5,
+          "kneeFlex": 12,
+          "shoulderFlex": -30,
+          "shoulderAbd": 15,
+          "elbowFlex": 105,
+          "forearm": 0,
+          "scapula": {
+            "protraction": -0.9,
+            "elevation": -0.1,
+            "upRot": 0
+          },
+          "shoulderFlexL": 0,
+          "shoulderAbdL": 6,
+          "elbowFlexL": 8,
+          "forearmL": 0
+        },
+        {
+          "t": 0.65,
+          "phase": "Lower",
+          "trunk": 3,
+          "neck": 0,
+          "hipFlex": 5,
+          "kneeFlex": 12,
+          "shoulderFlex": 35,
+          "shoulderAbd": 12,
+          "elbowFlex": 60,
+          "forearm": 0,
+          "scapula": {
+            "protraction": -0.5,
+            "elevation": 0.0,
+            "upRot": 5
+          },
+          "shoulderFlexL": 0,
+          "shoulderAbdL": 6,
+          "elbowFlexL": 8,
+          "forearmL": 0,
+          "note": "Same halfway position on the way back; the trunk does not turn to follow the handle.",
+          "refs": [
+            "ace-singlerow"
+          ]
+        },
+        {
+          "t": 0.85,
+          "trunk": 3,
+          "neck": 0,
+          "hipFlex": 5,
+          "kneeFlex": 12,
+          "shoulderFlex": 85,
+          "shoulderAbd": 10,
+          "elbowFlex": 5,
+          "forearm": 0,
+          "scapula": {
+            "protraction": 0.6,
+            "elevation": 0.1,
+            "upRot": 12
+          },
+          "shoulderFlexL": 0,
+          "shoulderAbdL": 6,
+          "elbowFlexL": 8,
+          "forearmL": 0
+        },
+        {
+          "t": 1.0,
+          "trunk": 3,
+          "neck": 0,
+          "hipFlex": 5,
+          "kneeFlex": 12,
+          "shoulderFlex": 85,
+          "shoulderAbd": 10,
+          "elbowFlex": 5,
+          "forearm": 0,
+          "scapula": {
+            "protraction": 0.6,
+            "elevation": 0.1,
+            "upRot": 12
+          },
+          "shoulderFlexL": 0,
+          "shoulderAbdL": 6,
+          "elbowFlexL": 8,
+          "forearmL": 0
+        }
+      ],
+      "setup": [
+        "Set the band anchor at about waist height.",
+        "Stand facing it, feet hip width, knees slightly bent.",
+        "Hold the handle in one hand with the arm straight; let the other arm hang."
+      ],
+      "steps": [
+        {
+          "phase": "Reach",
+          "text": "Stand tall, knees soft, the working arm long and a little down toward the low anchor."
+        },
+        {
+          "phase": "Pull",
+          "text": "Squeeze the shoulder blade back, then pull the elbow back close to your side."
+        },
+        {
+          "phase": "Squeeze",
+          "text": "Bring the handle beside your lower ribs without twisting, and hold for a moment."
+        },
+        {
+          "phase": "Lower",
+          "text": "Straighten the arm under control, chest and hips still square."
+        }
+      ],
+      "cues": [
+        {
+          "joint": "trunk",
+          "cue": "Stand tall and keep the trunk still: no lean back at the squeeze, no lean forward at the reach.",
+          "why": "Swinging the trunk moves the work from the back to the hips and lower back.",
+          "refs": [
+            "ace-standingrow"
+          ]
+        },
+        {
+          "joint": "shoulder blades",
+          "cue": "Start each pull by squeezing your shoulder blades together.",
+          "why": "Rowing is one of the core exercises for the mid trapezius and rhomboids, which pull the shoulder blades back.",
+          "refs": [
+            "moseley1992"
+          ]
+        },
+        {
+          "joint": "elbows",
+          "cue": "Elbow brushes your side and travels straight back.",
+          "why": "Thinking about the back, not the arms, can raise lat work in the first reps; the effect is small and fades as you tire.",
+          "refs": [
+            "fujita2020"
+          ]
+        },
+        {
+          "joint": "shoulders",
+          "cue": "Shoulders down, away from your ears.",
+          "why": "The shrug works the upper trapezius most; keeping the shoulders down leaves the pull to the middle back.",
+          "refs": [
+            "schory2016",
+            "ekstrom2003"
+          ]
+        },
+        {
+          "joint": "range",
+          "cue": "Arm fully long at the reach, handle to the lower ribs or waist at the squeeze.",
+          "why": "Letting the shoulder blades move through their range trains both the pull and the reach; fixing them only changes where the muscles work.",
+          "refs": [
+            "padovan2025"
+          ]
+        }
+      ],
+      "mistakes": [
+        {
+          "id": "heave",
+          "name": "Leaning back",
+          "looks": "The trunk leans back to pull the handle in, instead of the back and arms doing it.",
+          "fix": "Stand tall, brace and keep your chest over your hips; use less weight.",
+          "why": "Leaning back moves the work from the back to the hips and lower back.",
+          "pose": {
+            "trunk": -15,
+            "hipFlex": -10
+          },
+          "phase": "Squeeze",
+          "detect": {
+            "metric": "trunkChange",
+            "bad": "> 15"
+          },
+          "refs": [
+            "ace-standingrow"
+          ]
+        },
+        {
+          "id": "shrug",
+          "name": "Shoulders shrug",
+          "looks": "Shoulders ride up toward the ears at the top instead of squeezing back.",
+          "fix": "Pull your shoulder blades back and down, elbows toward your hips.",
+          "why": "The shrug works the upper trapezius most; a row is for the lats and the middle back.",
+          "pose": {
+            "scapula": {
+              "elevation": 1.8
+            }
+          },
+          "detect": {
+            "metric": "scapElevation",
+            "bad": "> 0.3"
+          },
+          "refs": [
+            "schory2016",
             "ekstrom2003"
           ],
           "phase": "Squeeze"
@@ -5963,7 +8050,7 @@
           "cue": "Shoulders down, away from your ears.",
           "why": "The shrug works the upper trapezius most; keeping the shoulders down leaves the pull to the middle back.",
           "refs": [
-            "cools2007",
+            "schory2016",
             "ekstrom2003"
           ]
         },
@@ -6012,7 +8099,7 @@
             "bad": "> 0.3"
           },
           "refs": [
-            "cools2007",
+            "schory2016",
             "ekstrom2003"
           ],
           "phase": "Squeeze"
@@ -6021,6 +8108,281 @@
           "id": "short",
           "name": "Arms-only pull",
           "looks": "The elbows bend but the shoulder blades never move; the weight stops short of the body.",
+          "fix": "Lead with your shoulder blades, then finish with the arms.",
+          "why": "The shoulder blades stay forward, so the row stops short and misses the squeeze.",
+          "pose": {
+            "elbowFlex": -30,
+            "shoulderFlex": 30,
+            "scapula": {
+              "protraction": 0.6
+            }
+          },
+          "detect": {
+            "metric": "scapRetraction",
+            "bad": "< 0.4"
+          },
+          "refs": [
+            "moseley1992",
+            "padovan2025"
+          ],
+          "phase": "Squeeze"
+        }
+      ]
+    },
+    {
+      "id": "standing-high-band",
+      "name": "Standing band high row",
+      "match": "^band narrow grip high",
+      "change": "Standing tall facing a band tied high in front, an end in each hand close together; the elbows pull down and back, close to the sides, until the hands reach the upper chest.",
+      "keyframes": [
+        {
+          "t": 0.0,
+          "phase": "Reach",
+          "trunk": 3,
+          "neck": 0,
+          "hipFlex": 5,
+          "kneeFlex": 12,
+          "shoulderFlex": 85,
+          "shoulderAbd": 0,
+          "elbowFlex": 5,
+          "forearm": 0,
+          "scapula": {
+            "protraction": 0.6,
+            "elevation": 0.1,
+            "upRot": 12
+          },
+          "note": "Standing tall, knees soft; both arms long up along the band to the high anchor, hands close together, shoulder blades forward.",
+          "refs": [
+            "fitwill-bandhighrow",
+            "fitwill-bandhighrow2"
+          ]
+        },
+        {
+          "t": 0.12,
+          "phase": "Pull",
+          "trunk": 3,
+          "neck": 0,
+          "hipFlex": 5,
+          "kneeFlex": 12,
+          "shoulderFlex": 35,
+          "shoulderAbd": 6,
+          "elbowFlex": 60,
+          "forearm": 0,
+          "scapula": {
+            "protraction": -0.5,
+            "elevation": 0.0,
+            "upRot": 5
+          },
+          "note": "Halfway: shoulder blades back first, elbows coming down and back close to the sides; trunk still.",
+          "refs": [
+            "fitwill-bandhighrow",
+            "fitwill-bandhighrow2"
+          ]
+        },
+        {
+          "t": 0.25,
+          "phase": "Squeeze",
+          "trunk": 3,
+          "neck": 0,
+          "hipFlex": 5,
+          "kneeFlex": 12,
+          "shoulderFlex": -30,
+          "shoulderAbd": 12,
+          "elbowFlex": 105,
+          "forearm": 0,
+          "scapula": {
+            "protraction": -0.9,
+            "elevation": -0.1,
+            "upRot": 0
+          },
+          "note": "Hands at the upper ribs, elbows close to the sides and just behind the body; chest tall, no lean back.",
+          "refs": [
+            "fitwill-bandhighrow",
+            "fitwill-bandhighrow2"
+          ]
+        },
+        {
+          "t": 0.5,
+          "trunk": 3,
+          "neck": 0,
+          "hipFlex": 5,
+          "kneeFlex": 12,
+          "shoulderFlex": -30,
+          "shoulderAbd": 12,
+          "elbowFlex": 105,
+          "forearm": 0,
+          "scapula": {
+            "protraction": -0.9,
+            "elevation": -0.1,
+            "upRot": 0
+          }
+        },
+        {
+          "t": 0.65,
+          "phase": "Lower",
+          "trunk": 3,
+          "neck": 0,
+          "hipFlex": 5,
+          "kneeFlex": 12,
+          "shoulderFlex": 35,
+          "shoulderAbd": 6,
+          "elbowFlex": 60,
+          "forearm": 0,
+          "scapula": {
+            "protraction": -0.5,
+            "elevation": 0.0,
+            "upRot": 5
+          },
+          "note": "Same halfway position on the way back up; the trunk stays still.",
+          "refs": [
+            "fitwill-bandhighrow",
+            "fitwill-bandhighrow2"
+          ]
+        },
+        {
+          "t": 0.85,
+          "trunk": 3,
+          "neck": 0,
+          "hipFlex": 5,
+          "kneeFlex": 12,
+          "shoulderFlex": 85,
+          "shoulderAbd": 0,
+          "elbowFlex": 5,
+          "forearm": 0,
+          "scapula": {
+            "protraction": 0.6,
+            "elevation": 0.1,
+            "upRot": 12
+          }
+        },
+        {
+          "t": 1.0,
+          "trunk": 3,
+          "neck": 0,
+          "hipFlex": 5,
+          "kneeFlex": 12,
+          "shoulderFlex": 85,
+          "shoulderAbd": 0,
+          "elbowFlex": 5,
+          "forearm": 0,
+          "scapula": {
+            "protraction": 0.6,
+            "elevation": 0.1,
+            "upRot": 12
+          }
+        }
+      ],
+      "setup": [
+        "Tie the band high in front of you, above head height.",
+        "Stand facing it, feet hip width, knees soft, far enough back to stretch the band a little.",
+        "Hold an end in each hand, palms facing and hands close together, arms long up toward the anchor."
+      ],
+      "steps": [
+        {
+          "phase": "Reach",
+          "text": "Stand tall with the arms long up toward the band anchor, hands close together."
+        },
+        {
+          "phase": "Pull",
+          "text": "Squeeze your shoulder blades back first, then pull your elbows down and back, close to your sides."
+        },
+        {
+          "phase": "Squeeze",
+          "text": "Bring your hands to your upper ribs, chest tall, and hold for a moment."
+        },
+        {
+          "phase": "Lower",
+          "text": "Let the arms go long again under control, without leaning toward the anchor."
+        }
+      ],
+      "cues": [
+        {
+          "joint": "trunk",
+          "cue": "Stand tall and keep the trunk still: no lean back at the squeeze, no lean forward at the reach.",
+          "why": "Swinging the trunk moves the work from the back to the hips and lower back.",
+          "refs": [
+            "ace-standingrow"
+          ]
+        },
+        {
+          "joint": "shoulder blades",
+          "cue": "Start each pull by squeezing your shoulder blades together.",
+          "why": "Rowing is one of the core exercises for the mid trapezius and rhomboids, which pull the shoulder blades back.",
+          "refs": [
+            "moseley1992"
+          ]
+        },
+        {
+          "joint": "elbows",
+          "cue": "Elbows brush your sides and travel down and back.",
+          "why": "Thinking about the back, not the arms, can raise lat work in the first reps; the effect is small and fades as you tire.",
+          "refs": [
+            "fujita2020"
+          ]
+        },
+        {
+          "joint": "shoulders",
+          "cue": "Shoulders down, away from your ears.",
+          "why": "The shrug works the upper trapezius most; keeping the shoulders down leaves the pull to the middle back.",
+          "refs": [
+            "schory2016",
+            "ekstrom2003"
+          ]
+        },
+        {
+          "joint": "range",
+          "cue": "Arms fully long at the reach, hands to the upper ribs at the squeeze.",
+          "why": "Letting the shoulder blades move through their range trains both the pull and the reach; fixing them only changes where the muscles work.",
+          "refs": [
+            "padovan2025"
+          ]
+        }
+      ],
+      "mistakes": [
+        {
+          "id": "heave",
+          "name": "Leaning back",
+          "looks": "The trunk leans back to pull the band in, instead of the back and arms doing it.",
+          "fix": "Stand tall, brace and keep your chest over your hips; use a lighter band.",
+          "why": "Leaning back moves the work from the back to the hips and lower back.",
+          "pose": {
+            "trunk": -15,
+            "hipFlex": -10
+          },
+          "phase": "Squeeze",
+          "detect": {
+            "metric": "trunkChange",
+            "bad": "> 15"
+          },
+          "refs": [
+            "ace-standingrow"
+          ]
+        },
+        {
+          "id": "shrug",
+          "name": "Shoulders shrug",
+          "looks": "Shoulders ride up toward the ears at the top instead of squeezing back.",
+          "fix": "Pull your shoulder blades back and down, elbows toward your hips.",
+          "why": "The shrug works the upper trapezius most; a row is for the lats and the middle back.",
+          "pose": {
+            "scapula": {
+              "elevation": 1.8
+            }
+          },
+          "detect": {
+            "metric": "scapElevation",
+            "bad": "> 0.3"
+          },
+          "refs": [
+            "schory2016",
+            "ekstrom2003"
+          ],
+          "phase": "Squeeze"
+        },
+        {
+          "id": "short",
+          "name": "Arms-only pull",
+          "looks": "The elbows bend but the shoulder blades never move; the hands stop short of the body.",
           "fix": "Lead with your shoulder blades, then finish with the arms.",
           "why": "The shoulder blades stay forward, so the row stops short and misses the squeeze.",
           "pose": {
@@ -6236,7 +8598,7 @@
           "cue": "Shoulders down, away from your ears.",
           "why": "The shrug works the upper trapezius most; keeping the shoulders down leaves the pull to the middle back.",
           "refs": [
-            "cools2007",
+            "schory2016",
             "ekstrom2003"
           ]
         },
@@ -6285,7 +8647,7 @@
             "bad": "> 0.3"
           },
           "refs": [
-            "cools2007",
+            "schory2016",
             "ekstrom2003"
           ],
           "phase": "Squeeze"
@@ -6589,7 +8951,7 @@
           "cue": "Shoulders down, away from your ears.",
           "why": "The shrug works the upper trapezius most; keeping the shoulders down leaves the pull to the middle back.",
           "refs": [
-            "cools2007",
+            "schory2016",
             "ekstrom2003"
           ]
         }
@@ -6631,7 +8993,7 @@
             "bad": "> 0.3"
           },
           "refs": [
-            "cools2007",
+            "schory2016",
             "ekstrom2003"
           ],
           "phase": "Squeeze"
@@ -6945,7 +9307,7 @@
           "cue": "Shoulders down, away from your ears.",
           "why": "The shrug works the upper trapezius most; keeping the shoulders down leaves the pull to the middle back.",
           "refs": [
-            "cools2007",
+            "schory2016",
             "ekstrom2003"
           ]
         }
@@ -6987,7 +9349,7 @@
             "bad": "> 0.3"
           },
           "refs": [
-            "cools2007",
+            "schory2016",
             "ekstrom2003"
           ],
           "phase": "Squeeze"
@@ -7248,7 +9610,7 @@
           "cue": "Shoulders down, away from your ears.",
           "why": "The shrug works the upper trapezius most; keeping the shoulders down leaves the pull to the middle back.",
           "refs": [
-            "cools2007",
+            "schory2016",
             "ekstrom2003"
           ]
         },
@@ -7298,7 +9660,7 @@
             "bad": "> 0.3"
           },
           "refs": [
-            "cools2007",
+            "schory2016",
             "ekstrom2003"
           ],
           "phase": "Squeeze"
@@ -7553,7 +9915,7 @@
           "cue": "Shoulders down, away from your ears.",
           "why": "The shrug works the upper trapezius most; keeping the shoulders down leaves the pull to the middle back.",
           "refs": [
-            "cools2007",
+            "schory2016",
             "ekstrom2003"
           ]
         },
@@ -7622,7 +9984,7 @@
             "bad": "> 0.3"
           },
           "refs": [
-            "cools2007",
+            "schory2016",
             "ekstrom2003"
           ],
           "phase": "Squeeze"
@@ -7877,7 +10239,7 @@
           "cue": "Shoulders down, away from your ears.",
           "why": "The shrug works the upper trapezius most; keeping the shoulders down leaves the pull to the middle back.",
           "refs": [
-            "cools2007",
+            "schory2016",
             "ekstrom2003"
           ]
         },
@@ -7927,7 +10289,7 @@
             "bad": "> 0.3"
           },
           "refs": [
-            "cools2007",
+            "schory2016",
             "ekstrom2003"
           ],
           "phase": "Squeeze"
@@ -8183,7 +10545,7 @@
           "cue": "Shoulders down, away from your ears.",
           "why": "The shrug works the upper trapezius most; keeping the shoulders down leaves the pull to the middle back.",
           "refs": [
-            "cools2007",
+            "schory2016",
             "ekstrom2003"
           ]
         },
@@ -8253,7 +10615,7 @@
             "bad": "> 0.3"
           },
           "refs": [
-            "cools2007",
+            "schory2016",
             "ekstrom2003"
           ],
           "phase": "Squeeze"
@@ -8311,8 +10673,7 @@
           "phase": "Reach",
           "note": "Standing tall, knees soft, both arms long up toward the high pulley, the bar level.",
           "refs": [
-            "fitnessvolt-kayakrow",
-            "loadmuscle-kayakrow"
+            "fitnessvolt-kayakrow"
           ]
         },
         {
@@ -8337,8 +10698,7 @@
           "phase": "Right",
           "note": "Bar pulled down on a slant: right hand beside the chest, elbow down and just behind the body; left arm long; trunk turned a little right.",
           "refs": [
-            "fitnessvolt-kayakrow",
-            "loadmuscle-kayakrow"
+            "fitnessvolt-kayakrow"
           ]
         },
         {
@@ -8363,8 +10723,7 @@
           "phase": "Reset",
           "note": "Back to the start: arms long toward the pulley, bar level, trunk square, before the other side.",
           "refs": [
-            "fitnessvolt-kayakrow",
-            "loadmuscle-kayakrow"
+            "fitnessvolt-kayakrow"
           ]
         },
         {
@@ -8389,8 +10748,7 @@
           "phase": "Left",
           "note": "The other slant: left hand beside the chest, elbow down and just behind the body; right arm long; trunk turned a little left.",
           "refs": [
-            "fitnessvolt-kayakrow",
-            "loadmuscle-kayakrow"
+            "fitnessvolt-kayakrow"
           ]
         },
         {
@@ -8499,7 +10857,7 @@
           "cue": "Shoulders down, away from your ears.",
           "why": "The shrug works the upper trapezius most; keeping the shoulders down leaves the pull to the middle back.",
           "refs": [
-            "cools2007",
+            "schory2016",
             "ekstrom2003"
           ]
         }
@@ -8508,7 +10866,7 @@
     {
       "id": "seated-band",
       "name": "Seated band row",
-      "match": "^(band|resistance band) (seated|straight back seated|narrow grip high)",
+      "match": "^(band|resistance band) (seated|straight back seated)",
       "change": "Sitting on the floor with the legs out and the knees a little bent, a band round the soles of the feet; the arms reach toward the feet and pull the handles to the belly.",
       "keyframes": [
         {
@@ -8703,7 +11061,7 @@
           "cue": "Shoulders down, away from your ears.",
           "why": "The shrug works the upper trapezius most; keeping the shoulders down leaves the pull to the middle back.",
           "refs": [
-            "cools2007",
+            "schory2016",
             "ekstrom2003"
           ]
         },
@@ -8773,7 +11131,7 @@
             "bad": "> 0.3"
           },
           "refs": [
-            "cools2007",
+            "schory2016",
             "ekstrom2003"
           ],
           "phase": "Squeeze"
@@ -9000,7 +11358,7 @@
           "cue": "Shoulders down, away from your ears.",
           "why": "The shrug works the upper trapezius most; keeping the shoulders down leaves the pull to the middle back.",
           "refs": [
-            "cools2007",
+            "schory2016",
             "ekstrom2003"
           ]
         }
@@ -9042,7 +11400,7 @@
             "bad": "> 0.3"
           },
           "refs": [
-            "cools2007",
+            "schory2016",
             "ekstrom2003"
           ],
           "phase": "Squeeze"
@@ -9073,9 +11431,365 @@
       ]
     },
     {
+      "id": "seated-machine-alternating",
+      "name": "Alternating machine row",
+      "match": "^lever alternating narrow",
+      "change": "Sitting at a row machine with the chest against its pad, a handle in each hand: one arm rows while the other stays long, then they swap.",
+      "keyframes": [
+        {
+          "t": 0,
+          "trunk": 3,
+          "neck": 0,
+          "hipFlex": 88,
+          "kneeFlex": 25,
+          "shoulderFlex": 80,
+          "shoulderAbd": 10,
+          "elbowFlex": 5,
+          "forearm": 0,
+          "scapula": {
+            "protraction": 0.7,
+            "elevation": 0.1,
+            "upRot": 10
+          },
+          "shoulderFlexL": 80,
+          "shoulderAbdL": 10,
+          "elbowFlexL": 5,
+          "forearmL": 0,
+          "phase": "Reach",
+          "note": "Chest on the pad, both arms long to the narrow handles, shoulder blades forward.",
+          "refs": [
+            "fitwill-altmachinerow",
+            "fitwill-altplaterow",
+            "legion-machinerow"
+          ]
+        },
+        {
+          "t": 0.12,
+          "trunk": 3,
+          "neck": 0,
+          "hipFlex": 88,
+          "kneeFlex": 25,
+          "shoulderFlex": 30,
+          "shoulderAbd": 12,
+          "elbowFlex": 55,
+          "forearm": 0,
+          "scapula": {
+            "protraction": -0.5,
+            "elevation": 0.0,
+            "upRot": 4
+          },
+          "shoulderFlexL": 80,
+          "shoulderAbdL": 10,
+          "elbowFlexL": 5,
+          "forearmL": 0,
+          "phase": "Pull",
+          "note": "Halfway: right elbow back close to the side; the left arm stays long; chest on the pad.",
+          "refs": [
+            "fitwill-altmachinerow",
+            "fitwill-altplaterow"
+          ]
+        },
+        {
+          "t": 0.24,
+          "trunk": 3,
+          "neck": 0,
+          "hipFlex": 88,
+          "kneeFlex": 25,
+          "shoulderFlex": -35,
+          "shoulderAbd": 15,
+          "elbowFlex": 105,
+          "forearm": 0,
+          "scapula": {
+            "protraction": -0.9,
+            "elevation": -0.1,
+            "upRot": 0
+          },
+          "shoulderFlexL": 80,
+          "shoulderAbdL": 10,
+          "elbowFlexL": 5,
+          "forearmL": 0,
+          "phase": "Squeeze",
+          "note": "Right handle beside the lower ribs, elbow just behind the body; the left arm long, chest square on the pad.",
+          "refs": [
+            "fitwill-altmachinerow",
+            "fitwill-altplaterow"
+          ]
+        },
+        {
+          "t": 0.36,
+          "trunk": 3,
+          "neck": 0,
+          "hipFlex": 88,
+          "kneeFlex": 25,
+          "shoulderFlex": 30,
+          "shoulderAbd": 12,
+          "elbowFlex": 55,
+          "forearm": 0,
+          "scapula": {
+            "protraction": -0.5,
+            "elevation": 0.0,
+            "upRot": 4
+          },
+          "shoulderFlexL": 80,
+          "shoulderAbdL": 10,
+          "elbowFlexL": 5,
+          "forearmL": 0
+        },
+        {
+          "t": 0.48,
+          "trunk": 3,
+          "neck": 0,
+          "hipFlex": 88,
+          "kneeFlex": 25,
+          "shoulderFlex": 80,
+          "shoulderAbd": 10,
+          "elbowFlex": 5,
+          "forearm": 0,
+          "scapula": {
+            "protraction": 0.7,
+            "elevation": 0.1,
+            "upRot": 10
+          },
+          "shoulderFlexL": 80,
+          "shoulderAbdL": 10,
+          "elbowFlexL": 5,
+          "forearmL": 0,
+          "phase": "Switch",
+          "note": "Both arms long again, chest square on the pad, before the left side.",
+          "refs": [
+            "fitwill-altmachinerow",
+            "fitwill-altplaterow"
+          ]
+        },
+        {
+          "t": 0.6,
+          "trunk": 3,
+          "neck": 0,
+          "hipFlex": 88,
+          "kneeFlex": 25,
+          "shoulderFlex": 80,
+          "shoulderAbd": 10,
+          "elbowFlex": 5,
+          "forearm": 0,
+          "scapula": {
+            "protraction": 0.7,
+            "elevation": 0.1,
+            "upRot": 10
+          },
+          "shoulderFlexL": 30,
+          "shoulderAbdL": 12,
+          "elbowFlexL": 55,
+          "forearmL": 0
+        },
+        {
+          "t": 0.72,
+          "trunk": 3,
+          "neck": 0,
+          "hipFlex": 88,
+          "kneeFlex": 25,
+          "shoulderFlex": 80,
+          "shoulderAbd": 10,
+          "elbowFlex": 5,
+          "forearm": 0,
+          "scapula": {
+            "protraction": 0.7,
+            "elevation": 0.1,
+            "upRot": 10
+          },
+          "shoulderFlexL": -35,
+          "shoulderAbdL": 15,
+          "elbowFlexL": 105,
+          "forearmL": 0,
+          "phase": "Other side",
+          "note": "Left handle beside the lower ribs; the right arm long; chest square on the pad.",
+          "refs": [
+            "fitwill-altmachinerow",
+            "fitwill-altplaterow"
+          ]
+        },
+        {
+          "t": 0.84,
+          "trunk": 3,
+          "neck": 0,
+          "hipFlex": 88,
+          "kneeFlex": 25,
+          "shoulderFlex": 80,
+          "shoulderAbd": 10,
+          "elbowFlex": 5,
+          "forearm": 0,
+          "scapula": {
+            "protraction": 0.7,
+            "elevation": 0.1,
+            "upRot": 10
+          },
+          "shoulderFlexL": 30,
+          "shoulderAbdL": 12,
+          "elbowFlexL": 55,
+          "forearmL": 0
+        },
+        {
+          "t": 1.0,
+          "trunk": 3,
+          "neck": 0,
+          "hipFlex": 88,
+          "kneeFlex": 25,
+          "shoulderFlex": 80,
+          "shoulderAbd": 10,
+          "elbowFlex": 5,
+          "forearm": 0,
+          "scapula": {
+            "protraction": 0.7,
+            "elevation": 0.1,
+            "upRot": 10
+          },
+          "shoulderFlexL": 80,
+          "shoulderAbdL": 10,
+          "elbowFlexL": 5,
+          "forearmL": 0
+        }
+      ],
+      "setup": [
+        "Set the seat so the handles are about level with your lower chest, and the chest pad so your arms are straight when you hold them.",
+        "Sit tall with your chest against the pad and your feet flat on the floor or the foot rests.",
+        "Hold a handle in each hand, palms facing."
+      ],
+      "steps": [
+        {
+          "phase": "Reach",
+          "text": "Start with both arms long to the handles, chest on the pad."
+        },
+        {
+          "phase": "Pull",
+          "text": "Drive the right elbow straight back, close to your side; keep the left arm long."
+        },
+        {
+          "phase": "Squeeze",
+          "text": "Bring the right handle beside your lower ribs and hold for a moment, chest square on the pad."
+        },
+        {
+          "phase": "Switch",
+          "text": "Straighten the right arm under control."
+        },
+        {
+          "phase": "Other side",
+          "text": "Row the left handle the same way."
+        }
+      ],
+      "cues": [
+        {
+          "joint": "chest",
+          "cue": "Chest stays on the pad the whole rep.",
+          "why": "The pad holds the trunk still, so the back muscles do the pulling.",
+          "refs": [
+            "ace-highrow",
+            "ace-seatedrow"
+          ]
+        },
+        {
+          "joint": "shoulder blades",
+          "cue": "Start each pull by squeezing your shoulder blades together.",
+          "why": "Rowing is one of the core exercises for the mid trapezius and rhomboids, which pull the shoulder blades back.",
+          "refs": [
+            "moseley1992"
+          ]
+        },
+        {
+          "joint": "elbows",
+          "cue": "Drive the working elbow straight back, close to your side.",
+          "why": "Thinking about the back, not the arms, can raise lat work in the first reps; the effect is small and fades as you tire.",
+          "refs": [
+            "fujita2020"
+          ]
+        },
+        {
+          "joint": "shoulders",
+          "cue": "Shoulders down, away from your ears.",
+          "why": "The shrug works the upper trapezius most; keeping the shoulders down leaves the pull to the middle back.",
+          "refs": [
+            "schory2016",
+            "ekstrom2003"
+          ]
+        },
+        {
+          "joint": "range",
+          "cue": "Each arm goes fully long before the other one pulls.",
+          "why": "Letting the shoulder blades move through their range trains both the pull and the reach; fixing them only changes where the muscles work.",
+          "refs": [
+            "padovan2025"
+          ]
+        }
+      ],
+      "mistakes": [
+        {
+          "id": "heave",
+          "name": "Chest leaves the pad",
+          "looks": "The chest comes off the pad and the trunk leans back to pull the handles in.",
+          "fix": "Keep your chest on the pad; use less weight.",
+          "why": "Momentum moves the work from the back to the hips and loads the lower back.",
+          "pose": {
+            "trunk": -15,
+            "hipFlex": -15
+          },
+          "phase": "Squeeze",
+          "detect": {
+            "metric": "trunkChange",
+            "bad": "> 15"
+          },
+          "refs": [
+            "ace-highrow",
+            "ace-seatedrow"
+          ]
+        },
+        {
+          "id": "shrug",
+          "name": "Shoulders shrug",
+          "looks": "Shoulders ride up toward the ears at the top instead of squeezing back.",
+          "fix": "Pull your shoulder blades back and down, elbows toward your hips.",
+          "why": "The shrug works the upper trapezius most; a row is for the lats and the middle back.",
+          "pose": {
+            "scapula": {
+              "elevation": 1.8
+            }
+          },
+          "detect": {
+            "metric": "scapElevation",
+            "bad": "> 0.3"
+          },
+          "refs": [
+            "schory2016",
+            "ekstrom2003"
+          ],
+          "phase": "Squeeze"
+        },
+        {
+          "id": "short",
+          "name": "Arms-only pull",
+          "looks": "The elbow bends but the shoulder blade never moves; the handle stops short of the body.",
+          "fix": "Lead with your shoulder blades, then finish with the arms.",
+          "why": "The shoulder blades stay forward, so the row stops short and misses the squeeze.",
+          "pose": {
+            "elbowFlex": -30,
+            "shoulderFlex": 30,
+            "scapula": {
+              "protraction": 0.6
+            }
+          },
+          "detect": {
+            "metric": "scapRetraction",
+            "bad": "< 0.4"
+          },
+          "refs": [
+            "moseley1992",
+            "padovan2025"
+          ],
+          "phase": "Squeeze"
+        }
+      ]
+    },
+    {
       "id": "seated-machine",
       "name": "Seated machine row",
-      "match": "^lever (alternating narrow|narrow grip seated|one arm seated|row|unilateral|seated|low row|one arm low|pronated grip seated|high row|reverse grip high|reverse grip vertical|one arm lateral)",
+      "match": "^lever (narrow grip seated|one arm seated|row|unilateral|seated|low row|one arm low|pronated grip seated|high row|reverse grip high|reverse grip vertical|one arm lateral)",
       "change": "Sitting at a row machine with the chest against its pad; the arms reach to the handles and pull them back beside the ribs, with one arm or both.",
       "keyframes": [
         {
@@ -9097,7 +11811,8 @@
           "note": "Sitting tall, chest against the pad; arms long to the handles, shoulder blades spread forward.",
           "refs": [
             "ace-seatedrow",
-            "ace-highrow"
+            "ace-highrow",
+            "legion-machinerow"
           ]
         },
         {
@@ -9119,7 +11834,8 @@
           "note": "Halfway: shoulder blades pulled back first, elbows close to the sides; chest stays on the pad.",
           "refs": [
             "ace-seatedrow",
-            "wiu-lift"
+            "wiu-lift",
+            "legion-machinerow"
           ]
         },
         {
@@ -9141,7 +11857,7 @@
           "note": "Handles beside the ribs; elbows at or just behind the body, close to the sides; chest still on the pad.",
           "refs": [
             "ace-seatedrow",
-            "fitnessvolt-machinehighrow"
+            "legion-machinerow"
           ]
         },
         {
@@ -9178,7 +11894,8 @@
           },
           "note": "Same halfway position on the way back; the chest stays on the pad.",
           "refs": [
-            "ace-seatedrow"
+            "ace-seatedrow",
+            "legion-machinerow"
           ]
         },
         {
@@ -9268,7 +11985,7 @@
           "cue": "Shoulders down, away from your ears.",
           "why": "The shrug works the upper trapezius most; keeping the shoulders down leaves the pull to the middle back.",
           "refs": [
-            "cools2007",
+            "schory2016",
             "ekstrom2003"
           ]
         },
@@ -9318,7 +12035,7 @@
             "bad": "> 0.3"
           },
           "refs": [
-            "cools2007",
+            "schory2016",
             "ekstrom2003"
           ],
           "phase": "Squeeze"
@@ -9546,7 +12263,7 @@
           "cue": "Shoulders down, away from your ears.",
           "why": "The shrug works the upper trapezius most; keeping the shoulders down leaves the pull to the middle back.",
           "refs": [
-            "cools2007",
+            "schory2016",
             "ekstrom2003"
           ]
         },
@@ -9616,7 +12333,7 @@
             "bad": "> 0.3"
           },
           "refs": [
-            "cools2007",
+            "schory2016",
             "ekstrom2003"
           ],
           "phase": "Squeeze"
@@ -9846,7 +12563,7 @@
           "cue": "Shoulders down, away from your ears.",
           "why": "The shrug works the upper trapezius most; keeping the shoulders down leaves the pull to the middle back.",
           "refs": [
-            "cools2007",
+            "schory2016",
             "ekstrom2003"
           ]
         },
@@ -9916,7 +12633,7 @@
             "bad": "> 0.3"
           },
           "refs": [
-            "cools2007",
+            "schory2016",
             "ekstrom2003"
           ],
           "phase": "Squeeze"
@@ -9950,7 +12667,7 @@
       "id": "gorilla",
       "name": "Gorilla row",
       "match": "gorilla row",
-      "change": "Feet wider than the weights, knees bent and out, chest near level; one weight rows while the other hand presses its weight into the floor, then they swap.",
+      "change": "Feet wider than the weights, knees bent and out, chest near level; one weight rows while the other hand presses its weight down, then they swap.",
       "keyframes": [
         {
           "t": 0.0,
@@ -9974,7 +12691,7 @@
             "elevation": 0.1,
             "upRot": 8
           },
-          "note": "Wide stance, knees bent and out, chest near level, back flat; arms long to the weights standing on the floor.",
+          "note": "Wide stance, knees bent and out, chest near level, back flat; arms long to the weights standing between the feet.",
           "refs": [
             "fitnessvolt-gorillarow",
             "lifetime-gorillarow",
@@ -10003,7 +12720,7 @@
             "elevation": -0.1,
             "upRot": 0
           },
-          "note": "Right weight up beside the hip and lower ribs, elbow past the back; the left hand presses its weight into the floor.",
+          "note": "Right weight up beside the hip and lower ribs, elbow past the back; the left hand presses its weight down.",
           "refs": [
             "fitnessvolt-gorillarow",
             "lifetime-gorillarow",
@@ -10032,7 +12749,7 @@
             "elevation": 0.1,
             "upRot": 8
           },
-          "note": "Right weight back on the floor; hips stay low and back, chest still near level.",
+          "note": "Right weight back in its place; hips stay low and back, chest still near level.",
           "refs": [
             "fitnessvolt-gorillarow",
             "lifetime-gorillarow",
@@ -10098,11 +12815,11 @@
         },
         {
           "phase": "Row",
-          "text": "Press one weight into the floor and row the other up toward your hip, elbow leading."
+          "text": "Press one weight down where it stands and row the other up toward your hip, elbow leading."
         },
         {
           "phase": "Switch",
-          "text": "Set it back on the floor under control."
+          "text": "Set it back in its place under control."
         },
         {
           "phase": "Other side",
@@ -10175,7 +12892,7 @@
         }
       ],
       "setup": [
-        "Put two kettlebells (or dumbbells) on the floor between your feet.",
+        "Put two weights on the floor between your feet: kettlebells, or dumbbells or bottles on low blocks so the handles are as high.",
         "Stand with your feet wider than the weights, then hinge and bend your knees out until both hands hold the handles.",
         "Back flat, chest near level with the floor, hips low and back."
       ],
@@ -10191,7 +12908,7 @@
         },
         {
           "joint": "free hand",
-          "cue": "The other hand presses its weight into the floor.",
+          "cue": "The other hand presses its weight down.",
           "why": "Pressing down braces the trunk against the twist of the rowing arm.",
           "refs": [
             "lifetime-gorillarow",
@@ -10211,7 +12928,7 @@
           "cue": "Shoulders down, away from your ears.",
           "why": "The shrug works the upper trapezius most; keeping the shoulders down leaves the pull to the middle back.",
           "refs": [
-            "cools2007",
+            "schory2016",
             "ekstrom2003"
           ]
         }
@@ -10281,7 +12998,6 @@
           },
           "note": "Hinged about 45 degrees or more, back flat, chest square to the floor; a weight hangs on a long arm under each shoulder.",
           "refs": [
-            "loadmuscle-twistrow",
             "fitwill-twistrow"
           ]
         },
@@ -10309,7 +13025,6 @@
           },
           "note": "Halfway: right blade back, elbow close; the chest starts to turn right a little, the left arm long.",
           "refs": [
-            "loadmuscle-twistrow",
             "fitwill-twistrow"
           ],
           "trunkRot": -10
@@ -10338,7 +13053,6 @@
           },
           "note": "Right weight beside the lower ribs, chest turned about 20 degrees to the right; hips stay square.",
           "refs": [
-            "loadmuscle-twistrow",
             "fitwill-twistrow"
           ],
           "trunkRot": -20
@@ -10390,7 +13104,6 @@
           },
           "note": "Lower the right weight as the chest turns back to square.",
           "refs": [
-            "loadmuscle-twistrow",
             "fitwill-twistrow"
           ],
           "trunkRot": -10
@@ -10419,7 +13132,6 @@
           },
           "note": "Both arms long, chest square again before the left side.",
           "refs": [
-            "loadmuscle-twistrow",
             "fitwill-twistrow"
           ]
         },
@@ -10447,7 +13159,6 @@
           "phase": "Other pull",
           "note": "Halfway on the left: the chest starts to turn left, the right arm long.",
           "refs": [
-            "loadmuscle-twistrow",
             "fitwill-twistrow"
           ],
           "trunkRot": 10
@@ -10476,7 +13187,6 @@
           },
           "note": "Left weight beside the lower ribs, chest turned about 20 degrees to the left; hips square.",
           "refs": [
-            "loadmuscle-twistrow",
             "fitwill-twistrow"
           ],
           "trunkRot": 20
@@ -10528,7 +13238,6 @@
           "phase": "Other lower",
           "note": "Lower the left weight as the chest turns back to square.",
           "refs": [
-            "loadmuscle-twistrow",
             "fitwill-twistrow"
           ],
           "trunkRot": 10
@@ -10575,7 +13284,6 @@
           "cue": "Turn the chest only a little toward the rowing arm.",
           "why": "A small turn adds the obliques; a big twist takes the work off the back.",
           "refs": [
-            "loadmuscle-twistrow",
             "fitwill-twistrow"
           ]
         },
@@ -10592,7 +13300,7 @@
           "cue": "Shoulders down, away from your ears.",
           "why": "The shrug works the upper trapezius most; keeping the shoulders down leaves the pull to the middle back.",
           "refs": [
-            "cools2007",
+            "schory2016",
             "ekstrom2003"
           ]
         }
@@ -10633,7 +13341,7 @@
             "bad": "> 0.3"
           },
           "refs": [
-            "cools2007",
+            "schory2016",
             "ekstrom2003"
           ],
           "phase": "Squeeze"
@@ -11029,7 +13737,7 @@
           "cue": "Shoulders down, away from your ears.",
           "why": "The shrug works the upper trapezius most; keeping the shoulders down leaves the pull to the middle back.",
           "refs": [
-            "cools2007",
+            "schory2016",
             "ekstrom2003"
           ]
         }
@@ -11070,7 +13778,7 @@
             "bad": "> 0.3"
           },
           "refs": [
-            "cools2007",
+            "schory2016",
             "ekstrom2003"
           ],
           "phase": "Squeeze"
@@ -11079,6 +13787,343 @@
           "id": "short",
           "name": "Arms-only pull",
           "looks": "The elbow bends but the shoulder blade never moves; the weight stops short of the body.",
+          "fix": "Lead with your shoulder blades, then finish with the arms.",
+          "why": "The shoulder blades stay forward, so the row stops short and misses the squeeze.",
+          "pose": {
+            "elbowFlex": -30,
+            "shoulderFlex": 30,
+            "scapula": {
+              "protraction": 0.6
+            }
+          },
+          "detect": {
+            "metric": "scapRetraction",
+            "bad": "< 0.4"
+          },
+          "refs": [
+            "moseley1992",
+            "padovan2025"
+          ],
+          "phase": "Squeeze"
+        }
+      ]
+    },
+    {
+      "id": "one-arm-landmine",
+      "name": "One-arm landmine row",
+      "match": "^landmine one arm",
+      "change": "Standing beside a landmine bar with the anchor behind, bent over in a staggered stance with the free hand on the front thigh; one hand holds the end of the bar and rows it to the lower ribs.",
+      "keyframes": [
+        {
+          "t": 0.0,
+          "phase": "Reach",
+          "trunk": 72,
+          "neck": -10,
+          "lumbar": 0,
+          "hipFlex": 90,
+          "kneeFlex": 22,
+          "ankleDorsi": 10,
+          "shoulderFlexL": 55,
+          "shoulderAbdL": 8,
+          "elbowFlexL": 5,
+          "forearmL": 90,
+          "shoulderFlex": 72,
+          "shoulderAbd": 10,
+          "elbowFlex": 0,
+          "forearm": 0,
+          "scapula": {
+            "protraction": 0.5,
+            "elevation": 0.1,
+            "upRot": 8
+          },
+          "note": "Staggered stance beside the bar, back flat, chest just above level; free hand on the front thigh, the working arm long to the end of the bar.",
+          "refs": [
+            "fitwill-landminerow",
+            "fitbod-landminerow"
+          ]
+        },
+        {
+          "t": 0.12,
+          "phase": "Pull",
+          "trunk": 72,
+          "neck": -10,
+          "lumbar": 0,
+          "hipFlex": 90,
+          "kneeFlex": 22,
+          "ankleDorsi": 10,
+          "shoulderFlexL": 55,
+          "shoulderAbdL": 8,
+          "elbowFlexL": 5,
+          "forearmL": 90,
+          "shoulderFlex": 20,
+          "shoulderAbd": 15,
+          "elbowFlex": 55,
+          "forearm": 0,
+          "scapula": {
+            "protraction": -0.6,
+            "elevation": 0.0,
+            "upRot": 3
+          },
+          "note": "Halfway: shoulder blade back first, elbow close to the side; the bar turns about its anchor; the trunk does not turn.",
+          "refs": [
+            "fitwill-landminerow",
+            "fitbod-landminerow"
+          ]
+        },
+        {
+          "t": 0.25,
+          "phase": "Squeeze",
+          "trunk": 72,
+          "neck": -10,
+          "lumbar": 0,
+          "hipFlex": 90,
+          "kneeFlex": 22,
+          "ankleDorsi": 10,
+          "shoulderFlexL": 55,
+          "shoulderAbdL": 8,
+          "elbowFlexL": 5,
+          "forearmL": 90,
+          "shoulderFlex": -40,
+          "shoulderAbd": 15,
+          "elbowFlex": 100,
+          "forearm": 0,
+          "scapula": {
+            "protraction": -0.9,
+            "elevation": -0.1,
+            "upRot": 0
+          },
+          "note": "Hand beside the lower ribs, elbow above the back and close to the side; shoulders and hips square.",
+          "refs": [
+            "fitwill-landminerow",
+            "fitbod-landminerow"
+          ]
+        },
+        {
+          "t": 0.5,
+          "trunk": 72,
+          "neck": -10,
+          "lumbar": 0,
+          "hipFlex": 90,
+          "kneeFlex": 22,
+          "ankleDorsi": 10,
+          "shoulderFlexL": 55,
+          "shoulderAbdL": 8,
+          "elbowFlexL": 5,
+          "forearmL": 90,
+          "shoulderFlex": -40,
+          "shoulderAbd": 15,
+          "elbowFlex": 100,
+          "forearm": 0,
+          "scapula": {
+            "protraction": -0.9,
+            "elevation": -0.1,
+            "upRot": 0
+          }
+        },
+        {
+          "t": 0.65,
+          "phase": "Lower",
+          "trunk": 72,
+          "neck": -10,
+          "lumbar": 0,
+          "hipFlex": 90,
+          "kneeFlex": 22,
+          "ankleDorsi": 10,
+          "shoulderFlexL": 55,
+          "shoulderAbdL": 8,
+          "elbowFlexL": 5,
+          "forearmL": 90,
+          "shoulderFlex": 20,
+          "shoulderAbd": 15,
+          "elbowFlex": 55,
+          "forearm": 0,
+          "scapula": {
+            "protraction": -0.6,
+            "elevation": 0.0,
+            "upRot": 3
+          },
+          "note": "Lower through the same halfway position until the arm is straight; no twist.",
+          "refs": [
+            "fitwill-landminerow",
+            "fitbod-landminerow"
+          ]
+        },
+        {
+          "t": 0.85,
+          "trunk": 72,
+          "neck": -10,
+          "lumbar": 0,
+          "hipFlex": 90,
+          "kneeFlex": 22,
+          "ankleDorsi": 10,
+          "shoulderFlexL": 55,
+          "shoulderAbdL": 8,
+          "elbowFlexL": 5,
+          "forearmL": 90,
+          "shoulderFlex": 72,
+          "shoulderAbd": 10,
+          "elbowFlex": 0,
+          "forearm": 0,
+          "scapula": {
+            "protraction": 0.5,
+            "elevation": 0.1,
+            "upRot": 8
+          }
+        },
+        {
+          "t": 1.0,
+          "trunk": 72,
+          "neck": -10,
+          "lumbar": 0,
+          "hipFlex": 90,
+          "kneeFlex": 22,
+          "ankleDorsi": 10,
+          "shoulderFlexL": 55,
+          "shoulderAbdL": 8,
+          "elbowFlexL": 5,
+          "forearmL": 90,
+          "shoulderFlex": 72,
+          "shoulderAbd": 10,
+          "elbowFlex": 0,
+          "forearm": 0,
+          "scapula": {
+            "protraction": 0.5,
+            "elevation": 0.1,
+            "upRot": 8
+          }
+        }
+      ],
+      "setup": [
+        "Put one end of the bar in a landmine anchor and small plates on the other end; stand beside the bar with the anchor behind you.",
+        "Stagger your feet, the foot on the free side in front, and rest your free hand on the front thigh.",
+        "Hinge until your chest is just above level, back flat, and hold the bar just behind the plates with a straight arm."
+      ],
+      "steps": [
+        {
+          "phase": "Reach",
+          "text": "Brace with the free hand, back flat, and let the working arm hang straight under the shoulder."
+        },
+        {
+          "phase": "Pull",
+          "text": "Squeeze the shoulder blade back, then drive the elbow up along your side."
+        },
+        {
+          "phase": "Squeeze",
+          "text": "Bring the weight beside your lower ribs without turning your chest, and hold for a moment."
+        },
+        {
+          "phase": "Lower",
+          "text": "Lower under control until the arm is straight again."
+        }
+      ],
+      "cues": [
+        {
+          "joint": "back",
+          "cue": "Flat back, hips hinged, trunk does not move.",
+          "why": "A still, braced trunk keeps the load on the back muscles, not the lower back.",
+          "refs": [
+            "fenwick2009"
+          ]
+        },
+        {
+          "joint": "trunk",
+          "cue": "Shoulders and hips stay square; do not turn to lift the weight.",
+          "why": "One-arm rows make the trunk resist twisting; turning open moves the work away from the back.",
+          "refs": [
+            "fenwick2009",
+            "nfpt-onearmrow"
+          ]
+        },
+        {
+          "joint": "elbows",
+          "cue": "Drive the elbow up along your side toward your hip.",
+          "why": "Thinking about the back, not the arms, can raise lat work in the first reps; the effect is small and fades as you tire.",
+          "refs": [
+            "fujita2020"
+          ]
+        },
+        {
+          "joint": "shoulders",
+          "cue": "Shoulders down, away from your ears.",
+          "why": "The shrug works the upper trapezius most; keeping the shoulders down leaves the pull to the middle back.",
+          "refs": [
+            "schory2016",
+            "ekstrom2003"
+          ]
+        },
+        {
+          "joint": "range",
+          "cue": "Arm fully long at the bottom, weight beside the lower ribs at the top.",
+          "why": "Letting the shoulder blades move through their range trains both the pull and the reach; fixing them only changes where the muscles work.",
+          "refs": [
+            "padovan2025"
+          ]
+        }
+      ],
+      "mistakes": [
+        {
+          "id": "round",
+          "name": "Back rounds",
+          "looks": "The lower back curves and the chest drops toward the floor as you pull.",
+          "fix": "Brace, push your hips back and keep your chest proud; use less weight.",
+          "why": "The bent-over row already loads the lower spine most of the rows tested; a rounded back adds strain to it.",
+          "pose": {
+            "lumbar": 20,
+            "neck": 15
+          },
+          "phase": "Pull",
+          "detect": {
+            "metric": "lumbar",
+            "bad": "> 15"
+          },
+          "refs": [
+            "fenwick2009"
+          ]
+        },
+        {
+          "id": "twist",
+          "name": "Trunk twists",
+          "looks": "The chest turns open toward the working side to lift the weight higher.",
+          "fix": "Keep your shoulders and hips square to the floor; use less weight.",
+          "why": "Turning the trunk lifts the weight with the spine instead of the back muscles.",
+          "pose": {
+            "trunkRot": 25
+          },
+          "phase": "Squeeze",
+          "detect": {
+            "metric": "trunkRotation",
+            "bad": "> 15"
+          },
+          "refs": [
+            "nfpt-onearmrow",
+            "fenwick2009"
+          ]
+        },
+        {
+          "id": "shrug",
+          "name": "Shoulders shrug",
+          "looks": "Shoulders ride up toward the ears at the top instead of squeezing back.",
+          "fix": "Pull your shoulder blades back and down, elbows toward your hips.",
+          "why": "The shrug works the upper trapezius most; a row is for the lats and the middle back.",
+          "pose": {
+            "scapula": {
+              "elevation": 1.8
+            }
+          },
+          "detect": {
+            "metric": "scapElevation",
+            "bad": "> 0.3"
+          },
+          "refs": [
+            "schory2016",
+            "ekstrom2003"
+          ],
+          "phase": "Squeeze"
+        },
+        {
+          "id": "short",
+          "name": "Arms-only pull",
+          "looks": "The elbows bend but the shoulder blades never move; the weight stops short of the body.",
           "fix": "Lead with your shoulder blades, then finish with the arms.",
           "why": "The shoulder blades stay forward, so the row stops short and misses the squeeze.",
           "pose": {
@@ -11128,11 +14173,13 @@
             "elevation": 0.1,
             "upRot": 8
           },
-          "note": "Back flat, chest just above level; the free hand braced on the bench or thigh; the working arm long, straight down to the weight or along the cable.",
+          "note": "Back flat, chest just above level; free hand braced on the bench or thigh; the working arm long, down to the weight or along the cable or band.",
           "refs": [
             "ace-onearmrow",
             "nfpt-onearmrow",
-            "athleanx-meadows"
+            "athleanx-meadows",
+            "fitwill-cableonearm",
+            "bodylastics-onearmrow"
           ]
         },
         {
@@ -11288,7 +14335,7 @@
       "setup": [
         "Dumbbell: left knee and left hand on a flat bench, right foot on the floor.",
         "Other weights: stagger the feet and brace the free hand on the front thigh or on a rack.",
-        "Back flat and chest just above level; the working arm hangs straight from the shoulder (toward the pulley for a cable)."
+        "Back flat and chest just above level; the working arm hangs straight from the shoulder (or points along the cable or band)."
       ],
       "steps": [
         {
@@ -11339,7 +14386,7 @@
           "cue": "Shoulders down, away from your ears.",
           "why": "The shrug works the upper trapezius most; keeping the shoulders down leaves the pull to the middle back.",
           "refs": [
-            "cools2007",
+            "schory2016",
             "ekstrom2003"
           ]
         },
@@ -11407,7 +14454,7 @@
             "bad": "> 0.3"
           },
           "refs": [
-            "cools2007",
+            "schory2016",
             "ekstrom2003"
           ],
           "phase": "Squeeze"
@@ -11644,7 +14691,7 @@
           "cue": "Shoulders down, away from your ears.",
           "why": "The shrug works the upper trapezius most; keeping the shoulders down leaves the pull to the middle back.",
           "refs": [
-            "cools2007",
+            "schory2016",
             "ekstrom2003"
           ]
         },
@@ -11712,7 +14759,7 @@
             "bad": "> 0.3"
           },
           "refs": [
-            "cools2007",
+            "schory2016",
             "ekstrom2003"
           ],
           "phase": "Squeeze"
@@ -11768,7 +14815,7 @@
           },
           "note": "Hinged over with a flat back, the forehead resting lightly on the pad; a dumbbell hangs from each straight arm.",
           "refs": [
-            "fitwill-headsupported"
+            "fitwill-inclinehead"
           ]
         },
         {
@@ -11791,7 +14838,7 @@
           },
           "note": "Halfway up: shoulder blades already pulled back, elbows bent and rising past the back; chest angle unchanged.",
           "refs": [
-            "fitwill-headsupported"
+            "fitwill-inclinehead"
           ]
         },
         {
@@ -11814,7 +14861,7 @@
           },
           "note": "Dumbbells beside the lower ribs, elbows above the back, shoulder blades squeezed; the forehead has not left the pad.",
           "refs": [
-            "fitwill-headsupported"
+            "fitwill-inclinehead"
           ]
         },
         {
@@ -11855,7 +14902,7 @@
           },
           "note": "Lower through the same halfway position under control; the chest does not rise or drop.",
           "refs": [
-            "fitwill-headsupported"
+            "fitwill-inclinehead"
           ]
         },
         {
@@ -11924,7 +14971,7 @@
           "cue": "The forehead rests on the pad; it does not press into it.",
           "why": "The pad is a check on the trunk: if you swing up, your head leaves it.",
           "refs": [
-            "fitwill-headsupported"
+            "fitwill-inclinehead"
           ]
         },
         {
@@ -11948,7 +14995,7 @@
           "cue": "Shoulders down, away from your ears.",
           "why": "The shrug works the upper trapezius most; keeping the shoulders down leaves the pull to the middle back.",
           "refs": [
-            "cools2007",
+            "schory2016",
             "ekstrom2003"
           ]
         },
@@ -12016,7 +15063,7 @@
             "bad": "> 0.3"
           },
           "refs": [
-            "cools2007",
+            "schory2016",
             "ekstrom2003"
           ],
           "phase": "Squeeze"
@@ -12070,10 +15117,10 @@
             "elevation": 0.1,
             "upRot": 8
           },
-          "note": "Hips back, chest just above level, back flat; straight arms reach down and forward along the cable to the low pulley.",
+          "note": "Hips back, chest just above level, back flat; straight arms reach forward and down in line with the cable to the low pulley.",
           "refs": [
-            "wiu-lift",
-            "catalyst-bentrow"
+            "barbend-cablerow",
+            "fitwill-cablebentrow"
           ]
         },
         {
@@ -12120,9 +15167,9 @@
           },
           "note": "Bar or rope at the lower ribs; elbows above the back, shoulder blades squeezed; back still flat.",
           "refs": [
-            "wiu-lift",
-            "ace-bentrow",
-            "sussex-bentrow"
+            "fitwill-cablebentrow",
+            "barbend-cablerow",
+            "wiu-lift"
           ]
         },
         {
@@ -12207,7 +15254,7 @@
       "setup": [
         "Stand facing a low pulley, a step back from it, feet hip width, knees soft.",
         "Hinge at the hips until your chest is just above level with the floor, back flat, neck long.",
-        "Hold the bar or rope with straight arms reaching down along the cable."
+        "Hold the bar or rope and let the cable pull your straight arms forward and down, in line with it."
       ],
       "steps": [
         {
@@ -12257,7 +15304,7 @@
           "cue": "Shoulders down, away from your ears.",
           "why": "The shrug works the upper trapezius most; keeping the shoulders down leaves the pull to the middle back.",
           "refs": [
-            "cools2007",
+            "schory2016",
             "ekstrom2003"
           ]
         },
@@ -12325,7 +15372,7 @@
             "bad": "> 0.3"
           },
           "refs": [
-            "cools2007",
+            "schory2016",
             "ekstrom2003"
           ],
           "phase": "Squeeze"
@@ -12566,7 +15613,7 @@
           "cue": "Shoulders down, away from your ears.",
           "why": "The shrug works the upper trapezius most; keeping the shoulders down leaves the pull to the middle back.",
           "refs": [
-            "cools2007",
+            "schory2016",
             "ekstrom2003"
           ]
         },
@@ -12634,7 +15681,7 @@
             "bad": "> 0.3"
           },
           "refs": [
-            "cools2007",
+            "schory2016",
             "ekstrom2003"
           ],
           "phase": "Squeeze"
@@ -13044,17 +16091,12 @@
     {
       "key": "fenwick2009",
       "cite": "Fenwick CM, Brown SH, McGill SM. Comparison of different rowing exercises: trunk muscle activation and lumbar spine motion, load, and stiffness. J Strength Cond Res. 2009;23(2):350-358.",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/19197209/"
+      "url": "https://www.backfitpro.com/medical-scientific-articles/2009/[80]Fenwick,C.M.J.(2009)Comparison-of-different-rowing-exercises[J.Strength-and-Cond.].pdf"
     },
     {
       "key": "moseley1992",
       "cite": "Moseley JB, Jobe FW, Pink M, Perry J, Tibone J. EMG analysis of the scapular muscles during a shoulder rehabilitation program. Am J Sports Med. 1992;20(2):128-134.",
       "url": "https://pubmed.ncbi.nlm.nih.gov/1558238/"
-    },
-    {
-      "key": "cools2007",
-      "cite": "Cools AM, Dewitte V, Lanszweert F, et al. Rehabilitation of scapular muscle balance: which exercises to prescribe? Am J Sports Med. 2007;35(10):1744-1751.",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/17606671/"
     },
     {
       "key": "padovan2025",
@@ -13159,7 +16201,7 @@
     {
       "key": "ekstrom2003",
       "cite": "Ekstrom RA, Donatelli RA, Soderberg GL. Surface electromyographic analysis of exercises for the trapezius and serratus anterior muscles. J Orthop Sports Phys Ther. 2003;33(5):247-258. (abstract)",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/12774999/"
+      "url": "https://bearworks.missouristate.edu/articles-chhs/1184"
     },
     {
       "key": "stronglifts-row",
@@ -13252,16 +16294,6 @@
       "url": "https://fitnessvolt.com/thibaudeau-kayak-row-guide/"
     },
     {
-      "key": "loadmuscle-kayakrow",
-      "cite": "LoadMuscle. Cable Thibaudeau kayak row (standing). Accessed 2026-12-22.",
-      "url": "https://loadmuscle.com/exercises/cable-thibaudeau-kayak-row"
-    },
-    {
-      "key": "fitnessvolt-machinehighrow",
-      "cite": "Fitness Volt. Machine high row (pull the handles toward the body until the elbows are behind you; chest up, shoulders back). Accessed 2026-11-29.",
-      "url": "https://fitnessvolt.com/24579/machine-high-row/"
-    },
-    {
       "key": "mns-ropecrossover",
       "cite": "Muscle & Strength. Rope crossover seated row. Accessed 2026-12-22.",
       "url": "https://www.muscleandstrength.com/exercises/rope-crossover-seated-row.html"
@@ -13282,11 +16314,6 @@
       "url": "https://www.strengthlog.com/gorilla-row/"
     },
     {
-      "key": "loadmuscle-twistrow",
-      "cite": "LoadMuscle. Kettlebell bent over alternate twist row. Accessed 2026-11-28.",
-      "url": "https://loadmuscle.com/exercises/kettlebell-bent-over-alternate-twist-row"
-    },
-    {
       "key": "fitwill-twistrow",
       "cite": "Fitwill. Kettlebell bent over alternate twist row. Accessed 2026-11-28.",
       "url": "https://fitwill.app/exercise/5867/kettlebell-bent-over-alternate-twist-row"
@@ -13297,9 +16324,164 @@
       "url": "https://fitnessvolt.com/kettlebell-alternating-row/"
     },
     {
-      "key": "fitwill-headsupported",
-      "cite": "Fitwill. Dumbbell head supported row. Accessed 2026-12-22.",
-      "url": "https://fitwill.app/exercise/4741/dumbbell-head-supported-row"
+      "key": "schory2016",
+      "cite": "Schory A, Bidinger E, Wolf J, Murray L. A systematic review of the exercises that produce optimal muscle ratios of the scapular stabilizers in normal shoulders. Int J Sports Phys Ther. 2016;11(3):321-336.",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4886800"
+    },
+    {
+      "key": "fitwill-standingtowelrow",
+      "cite": "Fitwill. Bodyweight standing row (with towel). Accessed 2026-12-22.",
+      "url": "https://fitwill.app/exercise/3165/bodyweight-standing-row-with-towel"
+    },
+    {
+      "key": "fitwill-standingrow",
+      "cite": "Fitwill. Bodyweight standing row. Accessed 2026-12-22.",
+      "url": "https://fitwill.app/exercise/3166/bodyweight-standing-row/"
+    },
+    {
+      "key": "fitwill-standingcloserow",
+      "cite": "Fitwill. Bodyweight standing close-grip row. Accessed 2026-12-22.",
+      "url": "https://fitwill.app/exercise/3158/bodyweight-standing-close-grip-row"
+    },
+    {
+      "key": "fitwill-doorwayrow",
+      "cite": "Fitwill. Bodyweight row in doorway. Accessed 2026-12-22.",
+      "url": "https://fitwill.app/exercise/3506/bodyweight-row-in-doorway/"
+    },
+    {
+      "key": "fitwill-standingonearm",
+      "cite": "Fitwill. Bodyweight standing close-grip one-arm row. Accessed 2026-12-22.",
+      "url": "https://fitwill.app/exercise/3156/bodyweight-standing-close-grip-one-arm-row/"
+    },
+    {
+      "key": "fitwill-bedsheetrow",
+      "cite": "Fitwill. Inverted row with bed sheet. Accessed 2026-12-22.",
+      "url": "https://fitwill.app/exercise/3749/inverted-row-with-bed-sheet/"
+    },
+    {
+      "key": "fitwill-ringhighrow",
+      "cite": "Fitwill. Ring high row. Accessed 2026-12-22.",
+      "url": "https://fitwill.app/exercise/5269/ring-high-row/"
+    },
+    {
+      "key": "fitwill-strapsrow",
+      "cite": "Fitwill. Inverted row with straps. Accessed 2026-12-22.",
+      "url": "https://fitwill.app/exercise/0498/inverted-row-with-straps/"
+    },
+    {
+      "key": "fitwill-bandinverted",
+      "cite": "Fitwill. Resistance band inverted row. Accessed 2026-12-22.",
+      "url": "https://fitwill.app/exercise/4379/resistance-band-inverted-row/"
+    },
+    {
+      "key": "fitwill-bandrenegade",
+      "cite": "Fitwill. Resistance band renegade row. Accessed 2026-12-22.",
+      "url": "https://fitwill.app/exercise/8224/resistance-band-renegade-row/"
+    },
+    {
+      "key": "fitwill-altmachinerow",
+      "cite": "Fitwill. Lever alternating narrow grip seated row. Accessed 2026-12-22.",
+      "url": "https://fitwill.app/exercise/0571/lever-alternating-narrow-grip-seated-row-plate-loaded/"
+    },
+    {
+      "key": "fitwill-altplaterow",
+      "cite": "Fitwill. Lever alternating narrow grip seated row (plate loaded). Accessed 2026-12-22.",
+      "url": "https://fitwill.app/exercise/3096/lever-alternating-narrow-grip-seated-row-plate-loaded"
+    },
+    {
+      "key": "fitwill-bandhighrow",
+      "cite": "Fitwill. Band narrow grip high row. Accessed 2026-12-22.",
+      "url": "https://fitwill.app/exercise/4147/band-narrow-grip-high-row"
+    },
+    {
+      "key": "fitwill-bandhighrow2",
+      "cite": "Fitwill. Band narrow grip high row, version 2. Accessed 2026-12-22.",
+      "url": "https://fitwill.app/exercise/4148/band-narrow-grip-high-row-version-2/"
+    },
+    {
+      "key": "fitwill-cablebentrow",
+      "cite": "Fitwill. Cable bent over row with bar. Accessed 2026-12-22.",
+      "url": "https://fitwill.app/exercise/4011/cable-bent-over-row-with-bar/"
+    },
+    {
+      "key": "fitwill-cableonearm",
+      "cite": "Fitwill. Cable bent over single arm row, version 3. Accessed 2026-12-22.",
+      "url": "https://fitwill.app/exercise/11269/cable-bent-over-single-arm-row-version-3/"
+    },
+    {
+      "key": "fitwill-inclinehead",
+      "cite": "Fitwill. Dumbbell incline head supported row (a dumbbell in each hand). Accessed 2026-12-22.",
+      "url": "https://fitwill.app/exercise/4744/dumbbell-incline-head-supported-row/"
+    },
+    {
+      "key": "fitwill-scapulastanding",
+      "cite": "Fitwill. Bodyweight standing scapula row. Accessed 2026-12-22.",
+      "url": "https://fitwill.app/exercise/6137/bodyweight-standing-scapula-row/"
+    },
+    {
+      "key": "barbend-cablerow",
+      "cite": "BarBend. How to do the bent-over cable row. Accessed 2026-12-22.",
+      "url": "https://barbend.com/bent-over-cable-row/"
+    },
+    {
+      "key": "legion-machinerow",
+      "cite": "Legion Athletics. Seated machine row. Accessed 2026-12-22.",
+      "url": "https://legionathletics.com/seated-machine-row/"
+    },
+    {
+      "key": "ace-trxrow",
+      "cite": "American Council on Exercise. TRX back row. ACE exercise library. Accessed 2026-12-22.",
+      "url": "https://www.acefitness.org/resources/everyone/exercise-library/84/trx-reg-back-row/"
+    },
+    {
+      "key": "fitbod-trxrow",
+      "cite": "Fitbod. TRX row. Accessed 2026-12-22.",
+      "url": "https://fitbod.me/exercises/trx-row"
+    },
+    {
+      "key": "strengthlog-towelrow",
+      "cite": "StrengthLog. How to do the towel row. Accessed 2026-12-22.",
+      "url": "https://www.strengthlog.com/towel-row/"
+    },
+    {
+      "key": "fitnessvolt-towelrow",
+      "cite": "Fitness Volt. One-arm towel row. Accessed 2026-12-22.",
+      "url": "https://fitnessvolt.com/24600/one-arm-towel-row/"
+    },
+    {
+      "key": "fitnessvolt-twisthighrow",
+      "cite": "Fitness Volt. Standing twisting cable high row. Accessed 2026-12-22.",
+      "url": "https://fitnessvolt.com/standing-twisting-cable-high-row-back/"
+    },
+    {
+      "key": "bodylastics-onearmrow",
+      "cite": "Bodylastics. One-arm bent-over row (band under the front foot). Accessed 2026-12-22.",
+      "url": "https://bodylastics.com/1-arm-bent-over-row-lawn-mower/"
+    },
+    {
+      "key": "bodybuilding-camberedrow",
+      "cite": "Bodybuilding.com. Lying cambered barbell row. Accessed 2026-12-22.",
+      "url": "https://bodybuilding.com/exercises/lying-cambered-barbell-row"
+    },
+    {
+      "key": "prehabguys-scapcable",
+      "cite": "The Prehab Guys. Scapula retraction, cable (pull the shoulder blade back; do not bend the elbow). Accessed 2026-12-22.",
+      "url": "https://theprehabguys.com/vimeo-video/scapula-retraction-cable/"
+    },
+    {
+      "key": "ummhealth-scapularpinch",
+      "cite": "UMass Memorial Health. Standing scapular pinch. Accessed 2026-12-22.",
+      "url": "https://www.ummhealth.org/health-library/standing-scapular-pinch"
+    },
+    {
+      "key": "fitbod-landminerow",
+      "cite": "Fitbod. Single arm landmine row. Accessed 2026-12-22.",
+      "url": "https://fitbod.me/exercises/single-arm-landmine-row"
+    },
+    {
+      "key": "fitwill-landminerow",
+      "cite": "Fitwill. Landmine one arm bent over row. Accessed 2026-12-22.",
+      "url": "https://fitwill.app/exercise/4038/landmine-one-arm-bent-over-row"
     }
   ],
   "confidence": "medium"

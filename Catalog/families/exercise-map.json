@@ -3816,7 +3816,7 @@
  "0571": {
   "family": "row",
   "name": "lever alternating narrow grip seated row",
-  "subtype": "seated-machine",
+  "subtype": "seated-machine-alternating",
   "equipment": "machine",
   "mods": {
    "position": "seated",
@@ -5187,7 +5187,7 @@
  "0808": {
   "family": "row",
   "name": "suspended row",
-  "subtype": "inverted"
+  "subtype": "inverted-standing-straps"
  },
  "0809": {
   "family": "lunge-split-squat",
@@ -6118,7 +6118,7 @@
  "0988": {
   "family": "row",
   "name": "band one arm standing low row",
-  "subtype": "standing-one-arm",
+  "subtype": "standing-one-arm-low",
   "equipment": "band",
   "mods": {
    "position": "standing",
@@ -9171,7 +9171,7 @@
  "1120": {
   "family": "row",
   "name": "suspender middle row",
-  "subtype": "inverted",
+  "subtype": "inverted-standing-straps",
   "equipment": "suspension"
  },
  "1121": {
@@ -14472,7 +14472,7 @@
  "1773": {
   "family": "row",
   "name": "one arm towel row",
-  "subtype": "inverted",
+  "subtype": "inverted-standing-one-arm",
   "mods": {
    "side": "single"
   }
@@ -19432,7 +19432,7 @@
  "3096": {
   "family": "row",
   "name": "lever alternating narrow grip seated row (plate loaded)",
-  "subtype": "seated-machine",
+  "subtype": "seated-machine-alternating",
   "equipment": "machine",
   "mods": {
    "position": "seated",
@@ -19628,7 +19628,7 @@
  "3156": {
   "family": "row",
   "name": "bodyweight standing close-grip one arm row",
-  "subtype": "inverted",
+  "subtype": "inverted-standing-one-arm",
   "mods": {
    "position": "standing",
    "side": "single",
@@ -19638,7 +19638,7 @@
  "3158": {
   "family": "row",
   "name": "bodyweight standing close-grip row",
-  "subtype": "inverted",
+  "subtype": "inverted-standing",
   "mods": {
    "position": "standing",
    "grip": "close"
@@ -19647,7 +19647,7 @@
  "3161": {
   "family": "row",
   "name": "bodyweight standing one arm row (with towel)",
-  "subtype": "inverted",
+  "subtype": "inverted-standing-one-arm",
   "mods": {
    "position": "standing",
    "side": "single"
@@ -19656,7 +19656,7 @@
  "3162": {
   "family": "row",
   "name": "bodyweight standing one arm row",
-  "subtype": "inverted",
+  "subtype": "inverted-standing-one-arm",
   "mods": {
    "position": "standing",
    "side": "single"
@@ -19665,7 +19665,7 @@
  "3165": {
   "family": "row",
   "name": "bodyweight standing row (with towel)",
-  "subtype": "inverted",
+  "subtype": "inverted-standing",
   "mods": {
    "position": "standing"
   }
@@ -19673,7 +19673,7 @@
  "3166": {
   "family": "row",
   "name": "bodyweight standing row",
-  "subtype": "inverted",
+  "subtype": "inverted-standing",
   "mods": {
    "position": "standing"
   }
@@ -21456,7 +21456,7 @@
  "3506": {
   "family": "row",
   "name": "bodyweight row in doorway",
-  "subtype": "inverted"
+  "subtype": "inverted-standing"
  },
  "3507": {
   "family": "nordic-curl",
@@ -22832,7 +22832,7 @@
  "3749": {
   "family": "row",
   "name": "inverted row with bed sheet",
-  "subtype": "inverted"
+  "subtype": "inverted-standing"
  },
  "3750": {
   "family": "mountain-climber",
@@ -24378,7 +24378,7 @@
  "4038": {
   "family": "row",
   "name": "landmine one arm bent over row",
-  "subtype": "one-arm",
+  "subtype": "one-arm-landmine",
   "equipment": "landmine",
   "mods": {
    "position": "bent-over",
@@ -24388,7 +24388,7 @@
  "4039": {
   "family": "row",
   "name": "landmine one arm bent over bench row",
-  "subtype": "one-arm",
+  "subtype": "one-arm-landmine",
   "equipment": "landmine",
   "mods": {
    "position": "bent-over",
@@ -25163,7 +25163,7 @@
  "4147": {
   "family": "row",
   "name": "band narrow grip high row",
-  "subtype": "seated-band",
+  "subtype": "standing-high-band",
   "equipment": "band",
   "mods": {
    "grip": "close"
@@ -25172,7 +25172,7 @@
  "4148": {
   "family": "row",
   "name": "band narrow grip high row v. 2",
-  "subtype": "seated-band",
+  "subtype": "standing-high-band",
   "equipment": "band",
   "mods": {
    "grip": "close"
@@ -26909,7 +26909,7 @@
  "4453": {
   "family": "row",
   "name": "band one arm standing wide grip low row",
-  "subtype": "standing-one-arm",
+  "subtype": "standing-one-arm-low",
   "equipment": "band",
   "mods": {
    "position": "standing",
@@ -29461,7 +29461,7 @@
  "4917": {
   "family": "row",
   "name": "high bar inverted row",
-  "subtype": "inverted"
+  "subtype": "inverted-high-bar"
  },
  "4918": {
   "family": "lateral-hop-skater",
@@ -29489,7 +29489,7 @@
  "4921": {
   "family": "row",
   "name": "ring high row",
-  "subtype": "inverted",
+  "subtype": "inverted-standing-straps",
   "equipment": "suspension"
  },
  "4922": {
@@ -30064,7 +30064,7 @@
  "5034": {
   "family": "row",
   "name": "landmine one arm bent over row v. 2",
-  "subtype": "one-arm",
+  "subtype": "one-arm-landmine",
   "equipment": "landmine",
   "mods": {
    "position": "bent-over",
@@ -33706,7 +33706,7 @@
  "6220": {
   "family": "row",
   "name": "suspender row",
-  "subtype": "inverted",
+  "subtype": "inverted-standing-straps",
   "equipment": "suspension"
  },
  "6221": {
@@ -36458,13 +36458,13 @@
  "8223": {
   "family": "row",
   "name": "dumbbell renegade row on stability ball",
-  "subtype": "renegade",
+  "subtype": "renegade-ball",
   "equipment": "dumbbell"
  },
  "8224": {
   "family": "row",
   "name": "resistance band renegade row",
-  "subtype": "renegade",
+  "subtype": "renegade-band",
   "equipment": "band"
  },
  "8225": {
