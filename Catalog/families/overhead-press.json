@@ -3286,28 +3286,28 @@
       "id": "band",
       "name": "Band shoulder press",
       "match": "^(resistance )?band|\\(with band\\)",
-      "change": "A long band or tube with handles, held down under the feet: the band pulls harder as it stretches, so the top of the press is the hardest part.",
+      "change": "A long band or tube with handles, held down under the feet (one foot for the one-arm versions): the band pulls harder as it stretches, so the top of the press is the hardest part.",
       "setup": [
-        "Stand on the middle of the band, feet about hip width, or one foot forward in a staggered stance.",
-        "Hold the handles or the band at the front of the shoulders, palms forward, elbows under the hands.",
+        "Stand on the middle of the band, feet about hip width. For one arm, stand on the end of the band with the foot on that side.",
+        "Hold a handle or the band at the front of each working shoulder, palm forward, elbow under the hand.",
         "Brace: ribs down, glutes tight."
       ],
       "steps": [
         {
           "phase": "Rack",
-          "text": "Start with your hands at the front of your shoulders, elbows under them, the band running up in front of your arms."
+          "text": "Start with your hand (or both hands) at the front of the shoulder, elbow under it, the band running up in front of the arm."
         },
         {
           "phase": "Press",
-          "text": "Pull your chin back and press your hands straight up past your face."
+          "text": "Pull your chin back and press straight up past your face."
         },
         {
           "phase": "Lockout",
-          "text": "Finish with straight arms by your ears, hands over your shoulders."
+          "text": "Finish with the arm straight by your ear, hand over the shoulder. The band now runs down past the outside of the shoulder."
         },
         {
           "phase": "Lower",
-          "text": "Lower slowly back to your shoulders; do not let the band pull your hands down."
+          "text": "Lower slowly back to the shoulder; do not let the band pull your hand down."
         }
       ],
       "cues": [
@@ -3399,7 +3399,7 @@
             "elevation": 0,
             "upRot": 8
           },
-          "note": "Hands at the front of the shoulders, palms forward; forearms vertical, elbows under the hands; the band runs in front of the arms.",
+          "note": "Hand at the front of the shoulder, palm forward; forearm vertical, elbow under the hand; the band runs in front of the arm.",
           "refs": [
             "bodylastics-band-press",
             "nsca-proficiency"
@@ -3422,7 +3422,7 @@
             "elevation": 0.15,
             "upRot": 25
           },
-          "note": "Chin back: the hands go straight up close past the chin and nose; elbows under the hands.",
+          "note": "Chin back: the hand goes straight up close past the chin and nose; elbow under the hand.",
           "refs": [
             "prehab-band-press",
             "flagg-hk"
@@ -3445,7 +3445,7 @@
             "elevation": 0.4,
             "upRot": 48
           },
-          "note": "Each pressing arm straight by the ear, hands over the shoulders; shoulders shrugged up.",
+          "note": "Each pressing arm straight by the ear, hand over the shoulder, shoulder shrugged up; the band stays outside the shoulder, not across the neck.",
           "refs": [
             "prehab-band-press",
             "bodylastics-band-press",
@@ -3469,7 +3469,7 @@
             "elevation": 0.15,
             "upRot": 25
           },
-          "note": "Lower slowly against the band, the same line back to the shoulders.",
+          "note": "Lower slowly against the band, the same line back to the shoulder.",
           "refs": [
             "prehab-band-press",
             "bodylastics-band-press"

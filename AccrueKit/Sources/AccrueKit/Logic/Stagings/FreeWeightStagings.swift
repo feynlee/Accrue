@@ -26,6 +26,7 @@ enum FreeWeightStagings {
         case "row": return FreeWeightRowStaging(guide, body)
         case "overhead-press":
             return FreeWeightPressStaging(guide, body) ?? FreeWeightLandmineStaging(guide, body) ?? FreeWeightBallPressStaging(guide, body)
+                ?? BandPressStaging(guide, body)
         case "kettlebell-swing": return FreeWeightSwingStaging(guide, body)
         default: return nil
         }
