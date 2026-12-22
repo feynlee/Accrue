@@ -228,7 +228,8 @@ struct MachinePressStaging: BodyStaging {
                   words.isSubset(of: ["lever", "military", "shoulder", "press", "v", "2", "3", "seated", "hammer", "grip", "one", "arm"])
             else { return nil }
             // Pressing straight up the line of the back pad: the axle is behind the shoulders.
-            (setup.lean, setup.pitch, setup.near, setup.drop) = (8, 84, 0.1, 0.12)
+            // Handles wide enough for the forearms to stand upright over the elbows.
+            (setup.lean, setup.pitch, setup.near, setup.drop, setup.half) = (8, 84, 0.12, 0.12, 0.33)
             setup.topShoulders = true
             if words.contains("hammer") { (setup.neutral, setup.half) = (true, 0.26) }
         case "row":

@@ -10657,7 +10657,8 @@
   "equipment": "ez-bar",
   "mods": {
    "position": "standing"
-  }
+  },
+  "subtype": "ez-bar"
  },
  "1227": {
   "family": "triceps-extension",
@@ -12281,7 +12282,8 @@
   "mods": {
    "position": "standing",
    "grip": "close"
-  }
+  },
+  "subtype": "close-grip"
  },
  "1457": {
   "family": "overhead-press",
@@ -12290,7 +12292,8 @@
   "mods": {
    "position": "standing",
    "grip": "wide"
-  }
+  },
+  "subtype": "wide-grip"
  },
  "1458": {
   "family": "biceps-curl",
