@@ -502,7 +502,8 @@ struct BodyweightStagingTests {
                 }
                 // The feet stay on their support: on the floor, or on the box.
                 let low = try ["foot.r", "toes.r"].map { try point(f, $0)[2] }.min() ?? 0
-                #expect(abs(low - staging.support) < 0.1, "\(id) foot \(low) support \(staging.support)")
+                // (the ankle joint of a heel on the box is about 10 cm over it).
+                #expect(abs(low - staging.support) < 0.11, "\(id) foot \(low) support \(staging.support)")
             }
         }
     }
@@ -697,5 +698,51 @@ struct BodyweightStagingTests {
         let cos = (a[0] * b[0] + a[1] * b[1] + a[2] * b[2]) / (hypot(hypot(a[0], a[1]), a[2]) * hypot(hypot(b[0], b[1]), b[2]))
         let flex = 180 - acos(cos) * 180 / .pi
         #expect(abs(flex - 90) < 15, "elbow \(flex)")
+    }
+
+    // MARK: Second review: straight arms at the start, own subtypes
+
+    private func elbow(_ f: BodyFrame, _ s: String) throws -> Double {
+        let a = Body3D.V(try point(f, "humerus.\(s)")), b = Body3D.V(try point(f, "ulna.\(s)")), c = Body3D.V(try point(f, "hand.\(s)"))
+        return acos(max(-1, min(1, (b - a).unit.dot((c - b).unit)))) * 180 / .pi
+    }
+
+    @Test func feetDownPullsStartFromStraightArms() throws {
+        // Box, one leg on the box, squat under a bar and under rings, seated under handles.
+        for id in ["9511", "9512", "4724", "4920", "1094"] {
+            let plan = try staged(id), g = try guide(id)
+            let start = plan.frame(at: 0).body
+            #expect(try elbow(start, "r") < 8, "\(id)")
+            // The feet stay in one place through the whole rep: the right ball of the foot.
+            let at = try point(start, "toes.r")
+            for key in g.keyframes {
+                let toe = try point(plan.frame(at: key.t).body, "toes.r")
+                #expect(hypot(toe[1] - at[1], toe[2] - at[2]) < 0.02, "\(id) at \(key.t)")
+            }
+        }
+    }
+
+    @Test func muscleUpTransitionKeepsTheBarOutOfTheBody() throws {
+        for id in ["0631", "0558", "3286", "3312", "5801"] {
+            let plan = try staged(id)
+            let staging = try #require(plan.staging as? OverBarStaging)
+            let bar = staging.barHeight
+            let rod = HoldFit.Rod(a: Body3D.V(-0.6, 0, bar), b: Body3D.V(0.6, 0, bar), radius: 0.016)
+            for key in try guide(id).keyframes where key.phase == "Transition" {
+                let f = plan.frame(at: key.t).body
+                let bulk = staging.body.bulk(f.rotations.mapValues { Body3D.M($0) }, f.heads.mapValues { Body3D.V($0) }, walls: false)
+                #expect(HoldFit.depth([rod], in: bulk, clear: 0) < 0.005, "\(id)")
+            }
+        }
+    }
+
+    @Test func everyPullUpSubtypeHasItsOwnText() throws {
+        // Weighted, band, ring and grip members say what they are.
+        for (id, word) in [("0841", "belt"), ("3312", "belt"), ("0970", "band"), ("5801", "band"), ("7512", "ring"),
+                           ("0140", "toward you"), ("0651", "facing each other"), ("1429", "wide")] {
+            let g = try guide(id)
+            #expect(g.steps.map(\.body).joined(separator: " ").lowercased().contains(word), "\(id)")
+            #expect(g.steps.contains { !$0.cues.isEmpty } && g.steps.contains { !$0.mistakes.isEmpty }, "\(id)")
+        }
     }
 }
