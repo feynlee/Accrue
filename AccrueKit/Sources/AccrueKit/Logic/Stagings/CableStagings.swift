@@ -166,13 +166,13 @@ enum CableStagings {
         case "bench-press":
             // A handle in each hand between two pulleys: sitting upright with the wheels at
             // chest height behind, or lying on a bench with them near the floor either side.
-            // One arm, a ball and a decline are other pictures.
-            switch guide.subtypeID {
-            case "seated" where said == ["cable", "seated", "chest", "press"]:
+            // One arm, an incline, a close press, a ball and a decline are other pictures.
+            // "v. 3" names another version of the same setup.
+            let said = said.subtracting(["v", "3"])
+            switch BenchStagings.base(guide.subtypeID) {
+            case "seated-cable" where said == ["cable", "seated", "chest", "press"]:
                 return CableHandlesStaging(guide, body, on: .seat(back: true), pulleys: .chest)
-            case "incline" where said == ["cable", "incline", "bench", "press"]:
-                return CableHandlesStaging(guide, body, on: .supine(tilt: 30), pulleys: .low)
-            case "standing" where said.isSubset(of: ["cable", "bench", "press", "lying", "close"]) && has("bench", "lying"):
+            case nil where said == ["cable", "bench", "press"]:
                 return CableHandlesStaging(guide, body, on: .supine(tilt: 0), pulleys: .low)
             default:
                 return nil
