@@ -3924,15 +3924,15 @@
       "change": "Sitting on a bench with an upright backrest inside a Smith machine. The bar can only move straight up and down on its rails, so it travels just in front of your face and ends in front of the shoulders, not over them.",
       "variations": [],
       "setup": [
-        "Set the bench so that the bar comes down just in front of your face and chin, not onto your head.",
+        "Set the bench so that the backrest is slightly behind the bar and the bar has room to pass in front of your face.",
         "Sit with the backrest upright, hips back against it, feet flat about hip width.",
-        "Set the hooks so that the bar starts at about chin level. Grip just outside the shoulders, elbows under the bar.",
+        "Set the hooks where you can reach the bar with your back on the pad: just below arm's length overhead (then lower the bar first), or at chin level. Grip just outside the shoulders.",
         "Brace: ribs down, back on the pad without arching off it."
       ],
       "steps": [
         {
           "phase": "Rack",
-          "text": "Turn the bar off the hooks and hold it just in front of your chin, forearms vertical, elbows under the bar."
+          "text": "Turn the bar off the hooks and bring it to just in front of your chin, forearms vertical, elbows under the bar."
         },
         {
           "phase": "Press",
@@ -4111,7 +4111,7 @@
       "id": "seated",
       "name": "Seated press",
       "match": "seated|chair",
-      "change": "Sitting on a bench with an upright backrest, feet flat: the trunk is supported, so lifters press more weight than standing, with a little less deltoid activity.",
+      "change": "Sitting on a bench with an upright backrest, feet flat: the pad supports the trunk, so it has less to do than in a standing press, and deltoid activity is a bit lower.",
       "variations": [],
       "setup": [
         "Sit with the backrest upright, hips back against it, feet flat about hip width.",
@@ -5149,7 +5149,7 @@
     {
       "key": "saeterbakken2013",
       "cite": "Saeterbakken AH, Fimland MS. Effects of body position and loading modality on muscle activity and strength in shoulder presses. J Strength Cond Res. 2013;27(7):1824-1831.",
-      "url": "https://doi.org/10.1519/JSC.0b013e318276b873"
+      "url": "https://www.bisp-surf.de/Record/PU201311007613"
     },
     {
       "key": "spinehealth-ball",
@@ -5173,7 +5173,7 @@
     },
     {
       "key": "rep-smith-press",
-      "cite": "REP Fitness. Smith machine shoulder press. Accessed 2026-12-22.",
+      "cite": "Dickson J. Smith machine shoulder press. REP Fitness, September 30, 2025 (updated August 3, 2026).",
       "url": "https://repfitness.com/blogs/training/smith-machine-shoulder-press"
     }
   ],

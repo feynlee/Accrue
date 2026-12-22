@@ -44,7 +44,9 @@ struct PostureStagingTests {
         var miss = 0.0
         for (side, m) in Handhold.sides {
             let c = try #require(hands.centre(side, g, h))
-            miss = max(miss, (c - hands.target(side, m, mid: line.mid, axis: line.axis, bar)).length)
+            // A seated barbell press has its own grip width.
+            let aim = s.press?.hand(m, line.mid) ?? hands.target(side, m, mid: line.mid, axis: line.axis, bar)
+            miss = max(miss, (c - aim).length)
         }
         return (out?.length ?? 0, miss)
     }
