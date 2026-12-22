@@ -504,4 +504,49 @@ struct SharedStagingTests {
         #expect(points.map(\.x).min()! < -0.25, "round the outside")
         for (a, b) in zip(points, points.dropFirst()) { #expect(BandKit.room(a, b, [arm], skip: 0) > -0.002) }
     }
+
+    // MARK: One-arm landmine and lever rows
+
+    @Test func aOneArmLandmineRowEndsBesideTheLowerRibs() throws {
+        for name in ["landmine one arm bent over row", "landmine one arm bent over bench row", "lever one arm bent over row"] {
+            var g = try guide(name)
+            // Bent over with one arm working, as the one-arm keyframes have it.
+            g.keyframes = [(0.0, 72.0, 0.0, 0.5), (0.25, -40, 100, -0.9), (0.5, -40, 100, -0.9), (1, 72, 0, 0.5)].map { t, flex, elbow, blade in
+                var pose = JointPose(angles: ["trunk": 72, "neck": -10, "hipFlex": 90, "kneeFlex": 22, "ankleDorsi": 10,
+                                              "shoulderFlex": flex, "shoulderAbd": 12, "elbowFlex": elbow])
+                pose.scapula = Scapula(protraction: blade, elevation: 0, upRot: 4)
+                return Keyframe(t: t, pose: pose)
+            }
+            let s = try #require(OneArmLandmineRowStaging(g, body), "\(name)")
+            #expect(Stagings.make(g, body) is OneArmLandmineRowStaging, "\(name)")
+            let motion = KeyPoses(g)
+            var feet: [V] = []
+            for i in 0...40 {
+                let t = Double(i) / 40
+                let (f, props) = s.frame(motion.pose(at: t))
+                let h = f.heads.mapValues { V($0) }
+                let hand = try #require(PropPlan.grip(f, "r")).point
+                // A rigid bar: the hand stays one length from the pivot, behind on the floor.
+                #expect(abs((hand - s.arc.pivot).length - LandmineArc.length) < 0.015, "\(name) \(t)")
+                #expect(s.arc.pivot.y > h["pelvis"]!.y + 0.5 && s.arc.pivot.z < 0.1, "\(name)")
+                // The plate stays off the trunk, the legs, the head and the working arm.
+                let plate = try #require(props.first { $0.finish == .plate })
+                let along = (V(plate.center) - s.arc.pivot).unit
+                let rods = body.bulk(f.rotations.mapValues { Body3D.M($0) }, h, walls: false)
+                #expect(LandmineArc.plateRoom(hand: hand, along: along, rods) > 0, "\(name) \(t)")
+                #expect(LandmineArc.plateRoom(hand: hand, along: along, BandKit.arm("r", h)) > 0, "\(name) \(t)")
+                #expect(plate.center[2] > LandmineArc.plate, "\(name) \(t)")
+                feet.append(h["foot.r"]!)
+            }
+            #expect(feet.allSatisfy { ($0 - feet[0]).length < 0.005 })
+            let bottom = s.frame(g.keyframes[0].pose).body, top = s.frame(g.keyframes[1].pose).body
+            #expect(try bend(bottom, "humerus.r", "ulna.r", "hand.r") < 10, "\(name)")
+            let hand = try #require(PropPlan.grip(top, "r")).point, ribs = try at(top, "thorax")
+            #expect(abs(hand.y - ribs.y) < 0.06, "\(name) hand \(hand.y - ribs.y) from the lower ribs")
+            #expect(hand.z > ribs.z - 0.2, "\(name) hand \(ribs.z - hand.z) below the lower ribs")
+            // The elbow comes level with the back but not past what a shoulder can do.
+            let behind = OneArmLandmineRowStaging.extension(top.rotations.mapValues { Body3D.M($0) }, top.heads.mapValues { V($0) })
+            #expect(behind > 10 && behind < 60, "\(name) \(behind)")
+        }
+    }
 }
