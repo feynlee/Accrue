@@ -58,10 +58,10 @@
     {
       "joint": "trunk",
       "cue": "Ribs down, glutes tight: stand tall, do not lean back.",
-      "why": "Standing presses need a stiff trunk: core muscles work harder standing than seated, and the lower back extends during the press, more so without bracing.",
+      "why": "Standing presses need a stiff trunk: the abdominal muscles work harder standing than seated, and arching the lower back to help the bar up can hurt it.",
       "refs": [
-        "mckean2015",
-        "saeterbakken2013"
+        "saeterbakken2012",
+        "stronglifts-ohp"
       ]
     },
     {
@@ -81,8 +81,7 @@
       "refs": [
         "mcclure2001",
         "ludewig2009",
-        "lewis2022press",
-        "rippetoe2017press"
+        "lewis2022press"
       ]
     },
     {
@@ -100,8 +99,7 @@
       "cue": "Bar low in the palm, wrists only slightly bent.",
       "why": "Bent-back wrists move the bar behind the forearm and strain the wrist.",
       "refs": [
-        "stronglifts-ohp",
-        "haff2016"
+        "stronglifts-ohp"
       ]
     }
   ],
@@ -128,7 +126,7 @@
         "bad": "< -15"
       },
       "refs": [
-        "mckean2015"
+        "stronglifts-ohp"
       ],
       "phase": "Press"
     },
@@ -147,7 +145,7 @@
       },
       "refs": [
         "mcclure2001",
-        "haff2016"
+        "lewis2022press"
       ],
       "phase": "Lockout"
     },
@@ -185,7 +183,7 @@
         "bad": "> 35"
       },
       "refs": [
-        "haff2016"
+        "stronglifts-ohp"
       ],
       "phase": "Rack"
     }
@@ -267,10 +265,10 @@
         {
           "joint": "trunk",
           "cue": "Ribs down, glutes tight: stand tall, do not lean back.",
-          "why": "Standing presses need a stiff trunk: core muscles work harder standing than seated, and the lower back extends during the press, more so without bracing.",
+          "why": "Standing presses need a stiff trunk: the abdominal muscles work harder standing than seated, and arching the lower back to help the bar up can hurt it.",
           "refs": [
-            "mckean2015",
-            "saeterbakken2013"
+            "saeterbakken2012",
+            "stronglifts-ohp"
           ]
         },
         {
@@ -290,8 +288,7 @@
           "refs": [
             "mcclure2001",
             "ludewig2009",
-            "lewis2022press",
-            "rippetoe2017press"
+            "lewis2022press"
           ]
         },
         {
@@ -299,8 +296,7 @@
           "cue": "Bar low in the palm, wrists only slightly bent.",
           "why": "Bent-back wrists move the bar behind the forearm and strain the wrist.",
           "refs": [
-            "stronglifts-ohp",
-            "haff2016"
+            "stronglifts-ohp"
           ]
         },
         {
@@ -328,7 +324,7 @@
             "bad": "< -15"
           },
           "refs": [
-            "mckean2015"
+            "stronglifts-ohp"
           ],
           "phase": "Press"
         },
@@ -347,7 +343,7 @@
           },
           "refs": [
             "mcclure2001",
-            "haff2016"
+            "lewis2022press"
           ],
           "phase": "Lockout"
         },
@@ -365,7 +361,7 @@
             "bad": "> 35"
           },
           "refs": [
-            "haff2016"
+            "stronglifts-ohp"
           ],
           "phase": "Rack"
         }
@@ -518,10 +514,10 @@
         {
           "joint": "trunk",
           "cue": "Ribs down, glutes tight: stand tall, do not lean back.",
-          "why": "Standing presses need a stiff trunk: core muscles work harder standing than seated, and the lower back extends during the press, more so without bracing.",
+          "why": "Standing presses need a stiff trunk: the abdominal muscles work harder standing than seated, and arching the lower back to help the bar up can hurt it.",
           "refs": [
-            "mckean2015",
-            "saeterbakken2013"
+            "saeterbakken2012",
+            "stronglifts-ohp"
           ]
         },
         {
@@ -541,8 +537,7 @@
           "refs": [
             "mcclure2001",
             "ludewig2009",
-            "lewis2022press",
-            "rippetoe2017press"
+            "lewis2022press"
           ]
         },
         {
@@ -550,8 +545,7 @@
           "cue": "Bar low in the palm, wrists only slightly bent.",
           "why": "Bent-back wrists move the bar behind the forearm and strain the wrist.",
           "refs": [
-            "stronglifts-ohp",
-            "haff2016"
+            "stronglifts-ohp"
           ]
         },
         {
@@ -579,7 +573,7 @@
             "bad": "< -15"
           },
           "refs": [
-            "mckean2015"
+            "stronglifts-ohp"
           ],
           "phase": "Press"
         },
@@ -598,7 +592,7 @@
           },
           "refs": [
             "mcclure2001",
-            "haff2016"
+            "lewis2022press"
           ],
           "phase": "Lockout"
         },
@@ -616,7 +610,7 @@
             "bad": "> 35"
           },
           "refs": [
-            "haff2016"
+            "stronglifts-ohp"
           ],
           "phase": "Rack"
         }
@@ -769,10 +763,10 @@
         {
           "joint": "trunk",
           "cue": "Ribs down, glutes tight: stand tall, do not lean back.",
-          "why": "Standing presses need a stiff trunk: core muscles work harder standing than seated, and the lower back extends during the press, more so without bracing.",
+          "why": "Standing presses need a stiff trunk: the abdominal muscles work harder standing than seated, and arching the lower back to help the bar up can hurt it.",
           "refs": [
-            "mckean2015",
-            "saeterbakken2013"
+            "saeterbakken2012",
+            "stronglifts-ohp"
           ]
         },
         {
@@ -792,8 +786,7 @@
           "refs": [
             "mcclure2001",
             "ludewig2009",
-            "lewis2022press",
-            "rippetoe2017press"
+            "lewis2022press"
           ]
         },
         {
@@ -801,8 +794,7 @@
           "cue": "Bar low in the palm, wrists only slightly bent.",
           "why": "Bent-back wrists move the bar behind the forearm and strain the wrist.",
           "refs": [
-            "stronglifts-ohp",
-            "haff2016"
+            "stronglifts-ohp"
           ]
         },
         {
@@ -831,7 +823,7 @@
             "bad": "< -15"
           },
           "refs": [
-            "mckean2015"
+            "stronglifts-ohp"
           ],
           "phase": "Press"
         },
@@ -850,7 +842,7 @@
           },
           "refs": [
             "mcclure2001",
-            "haff2016"
+            "lewis2022press"
           ],
           "phase": "Lockout"
         },
@@ -868,7 +860,7 @@
             "bad": "> 35"
           },
           "refs": [
-            "haff2016"
+            "stronglifts-ohp"
           ],
           "phase": "Rack"
         }
@@ -1013,8 +1005,7 @@
           },
           "note": "Bar on the upper traps below the skull; grip wider than the shoulders, forearms vertical, elbows out to the sides under the bar.",
           "refs": [
-            "coratella2022ohp",
-            "mckean2015"
+            "coratella2022ohp"
           ]
         },
         {
@@ -1036,7 +1027,6 @@
           },
           "note": "Head slightly forward: press the bar straight up behind the head; keep the trunk upright.",
           "refs": [
-            "mckean2015",
             "coratella2022ohp"
           ]
         },
@@ -1059,7 +1049,6 @@
           },
           "note": "Arms straight by the ears, bar over the back of the head and the shoulders; shoulders shrugged up.",
           "refs": [
-            "mckean2015",
             "mcclure2001"
           ]
         },
@@ -1082,7 +1071,6 @@
           },
           "note": "Lower slowly straight down behind the head; stop at ear height if the shoulders feel pinched.",
           "refs": [
-            "mckean2015",
             "kolber2010"
           ]
         },
@@ -1144,7 +1132,7 @@
             "bad": "< -15"
           },
           "refs": [
-            "mckean2015"
+            "ace-seated-press"
           ],
           "phase": "Press"
         },
@@ -1174,7 +1162,6 @@
           "cue": "Ribs down, glutes tight; trunk upright, head slightly forward.",
           "why": "The bar passes behind the head, so the trunk stays more upright than in a front press.",
           "refs": [
-            "mckean2015",
             "coratella2022ohp"
           ]
         },
@@ -1183,8 +1170,7 @@
           "cue": "Elbows out to the sides under the bar; forearms vertical from behind.",
           "why": "The wider grip keeps the forearms vertical with the bar on the upper back.",
           "refs": [
-            "coratella2022ohp",
-            "mckean2015"
+            "coratella2022ohp"
           ]
         },
         {
@@ -1223,8 +1209,7 @@
           },
           "note": "Bar on the upper traps below the skull; grip wider than the shoulders, forearms vertical, elbows out to the sides under the bar.",
           "refs": [
-            "coratella2022ohp",
-            "mckean2015"
+            "coratella2022ohp"
           ]
         },
         {
@@ -1246,7 +1231,6 @@
           },
           "note": "Head slightly forward: press the bar straight up behind the head; keep the trunk upright.",
           "refs": [
-            "mckean2015",
             "coratella2022ohp"
           ]
         },
@@ -1267,9 +1251,8 @@
             "elevation": 0.4,
             "upRot": 48
           },
-          "note": "Arms straight by the ears, bar over the back of the head, shoulders and midfoot; shoulders shrugged up.",
+          "note": "Arms straight by the ears, bar over the back of the head, shoulders and mid-foot; shoulders shrugged up.",
           "refs": [
-            "mckean2015",
             "mcclure2001"
           ]
         },
@@ -1292,7 +1275,6 @@
           },
           "note": "Lower slowly straight down behind the head; stop at ear height if the shoulders feel pinched.",
           "refs": [
-            "mckean2015",
             "kolber2010"
           ]
         },
@@ -1353,7 +1335,7 @@
             "bad": "< -15"
           },
           "refs": [
-            "mckean2015"
+            "stronglifts-ohp"
           ],
           "phase": "Press"
         },
@@ -1383,7 +1365,6 @@
           "cue": "Ribs down, glutes tight; trunk upright, head slightly forward.",
           "why": "The bar passes behind the head, so the trunk stays more upright than in a front press.",
           "refs": [
-            "mckean2015",
             "coratella2022ohp"
           ]
         },
@@ -1392,8 +1373,7 @@
           "cue": "Elbows out to the sides under the bar; forearms vertical from behind.",
           "why": "The wider grip keeps the forearms vertical with the bar on the upper back.",
           "refs": [
-            "coratella2022ohp",
-            "mckean2015"
+            "coratella2022ohp"
           ]
         },
         {
@@ -1432,8 +1412,7 @@
           "note": "Dumbbells in front of the shoulders, below the chin, palms facing you; elbows in front of you, directly under the wrists.",
           "refs": [
             "athlean-arnold",
-            "garagegym-arnold",
-            "barbend-arnold"
+            "garagegym-arnold"
           ]
         },
         {
@@ -1555,7 +1534,7 @@
             "bad": "< -15"
           },
           "refs": [
-            "mckean2015",
+            "ace-seated-press",
             "athlean-arnold"
           ],
           "phase": "Turn"
@@ -1612,7 +1591,7 @@
           "cue": "Ribs down: do not lean back to finish.",
           "why": "Leaning back turns the press into an incline press and loads the lower back.",
           "refs": [
-            "mckean2015",
+            "ace-seated-press",
             "athlean-arnold"
           ]
         }
@@ -1646,8 +1625,7 @@
           "note": "Bar end at the upper chest: one hand in front of that shoulder, two hands at the midline; elbow down, glutes squeezed, lean a little into the bar.",
           "refs": [
             "athlean-landmine",
-            "wellman-landmine",
-            "szelog2016"
+            "wellman-landmine"
           ]
         },
         {
@@ -1672,8 +1650,7 @@
           "note": "Press up and forward along the bar's line until the arm is nearly straight, the hand in front of the head; trunk stays braced.",
           "refs": [
             "athlean-landmine",
-            "wellman-landmine",
-            "szelog2016"
+            "wellman-landmine"
           ]
         },
         {
@@ -1751,8 +1728,7 @@
           "cue": "Finish with a soft elbow; keep the shoulder away from your ear.",
           "why": "The arm ends in front of the head, so the shoulder does not need full overhead range.",
           "refs": [
-            "athlean-landmine",
-            "szelog2016"
+            "athlean-landmine"
           ]
         },
         {
@@ -1891,7 +1867,7 @@
       "cues": [
         {
           "joint": "elbows",
-          "cue": "Elbows about 45° out from the body as you lower.",
+          "cue": "Bend the elbows out and back at an angle as you lower, not straight out.",
           "why": "Flared elbows load the front of the shoulder.",
           "refs": [
             "nasm-pike"
@@ -2037,7 +2013,12 @@
             "gmb-handstand"
           ]
         }
-      ]
+      ],
+      "breathing": "Breathe slowly and evenly; do not hold your breath.",
+      "tempo": {
+        "hold": 20,
+        "note": "Hold for time: start with 10-20 s and add a few seconds as the line stays straight."
+      }
     },
     {
       "id": "wall-walk",
@@ -2066,8 +2047,7 @@
           "note": "Plank with the feet against the wall: hands under the shoulders, arms locked, body in one tight line.",
           "refs": [
             "crossfit-211",
-            "boxrox-211",
-            "crossfit-wallwalk"
+            "breakingmuscle-wallhs"
           ],
           "toeFlex": -60
         },
@@ -2240,7 +2220,14 @@
             "torokhtiy-wall-handstand"
           ]
         }
-      ]
+      ],
+      "breathing": "Breathe with short, steady breaths as you walk; do not hold your breath.",
+      "tempo": {
+        "down": 4,
+        "pause": 1,
+        "up": 4,
+        "note": "Small, controlled steps: about 4 s up, hold the top for a moment, about 4 s down."
+      }
     },
     {
       "id": "handstand",
@@ -2548,7 +2535,7 @@
             "bad": "< -15"
           },
           "refs": [
-            "mckean2015"
+            "ace-seated-press"
           ],
           "phase": "Press"
         },
@@ -2567,7 +2554,7 @@
           },
           "refs": [
             "mcclure2001",
-            "haff2016"
+            "lewis2022press"
           ],
           "phase": "Lockout"
         }
@@ -2577,10 +2564,10 @@
         {
           "joint": "trunk",
           "cue": "Ribs down, glutes tight: stand tall, do not lean back.",
-          "why": "The pattern is learned with the same braced trunk the loaded press needs.",
+          "why": "Standing presses need a stiff trunk: the abdominal muscles work harder standing than seated, and arching the lower back to help the bar up can hurt it.",
           "refs": [
-            "mckean2015",
-            "saeterbakken2013"
+            "saeterbakken2012",
+            "stronglifts-ohp"
           ]
         },
         {
@@ -2668,7 +2655,7 @@
           },
           "refs": [
             "barbend-cuban",
-            "mckean2015"
+            "ace-seated-press"
           ],
           "phase": "Press"
         }
@@ -2699,8 +2686,8 @@
           },
           "note": "Dumbbells in front of the shoulders, palms facing each other; elbows down and forward, under or just in front of them.",
           "refs": [
-            "coachweb-neutral-press",
-            "ace-seated-press"
+            "ace-seated-press",
+            "coachweb-neutral-press"
           ]
         },
         {
@@ -2722,8 +2709,7 @@
           },
           "note": "Press straight up; the elbows stay in front of the body and do not flare out to the sides.",
           "refs": [
-            "ace-seated-press",
-            "physionetwork-ohp"
+            "ace-seated-press"
           ]
         },
         {
@@ -2735,7 +2721,7 @@
           "shoulderFlex": 177,
           "shoulderAbd": 9,
           "shoulderRot": 160,
-          "elbowFlex": -13,
+          "elbowFlex": -19,
           "forearm": -7,
           "wristExt": 11,
           "scapula": {
@@ -2769,7 +2755,6 @@
           },
           "note": "Lower the dumbbells the same way to the front of the shoulders, elbows forward.",
           "refs": [
-            "coachweb-neutral-press",
             "ace-seated-press"
           ]
         },
@@ -2831,8 +2816,7 @@
             "bad": "< -15"
           },
           "refs": [
-            "ace-seated-press",
-            "mckean2015"
+            "ace-seated-press"
           ],
           "phase": "Press"
         },
@@ -2852,8 +2836,7 @@
             "bad": "> 45"
           },
           "refs": [
-            "ace-seated-press",
-            "physionetwork-ohp"
+            "ace-seated-press"
           ],
           "phase": "Press"
         }
@@ -2865,8 +2848,7 @@
           "cue": "Elbows stay in front of you, under the dumbbells.",
           "why": "Elbows forward with the palms in is the reason for this grip: often easier on the shoulder.",
           "refs": [
-            "coachweb-neutral-press",
-            "physionetwork-ohp"
+            "ace-seated-press"
           ]
         },
         {
@@ -2883,8 +2865,7 @@
           "cue": "Ribs down, glutes tight; no lean back.",
           "why": "Leaning back turns it into an incline press.",
           "refs": [
-            "ace-seated-press",
-            "mckean2015"
+            "ace-seated-press"
           ]
         }
       ]
@@ -3128,8 +3109,7 @@
             "bad": "< -15"
           },
           "refs": [
-            "ace-seated-press",
-            "mckean2015"
+            "ace-seated-press"
           ],
           "phase": "Press"
         },
@@ -3178,8 +3158,15 @@
           "cue": "Ribs down, glutes tight; no lean back.",
           "why": "Leaning back turns it into an incline press and loads the lower back.",
           "refs": [
-            "ace-seated-press",
-            "mckean2015"
+            "ace-seated-press"
+          ]
+        },
+        {
+          "joint": "base",
+          "cue": "Seated on a ball: feet flat, knees level with your hips or just below them.",
+          "why": "A ball that keeps the thighs level gives the feet a firm base; on a small ball the hips sink below the knees.",
+          "refs": [
+            "spinehealth-ball"
           ]
         }
       ]
@@ -3218,7 +3205,7 @@
           "cue": "Ribs down, glutes tight: stand tall, do not lean back.",
           "why": "The band pulls hardest at the top, where a lean back is easiest.",
           "refs": [
-            "mckean2015",
+            "ace-seated-press",
             "bodylastics-band-press"
           ]
         },
@@ -3257,7 +3244,7 @@
             "bad": "< -15"
           },
           "refs": [
-            "mckean2015",
+            "ace-seated-press",
             "bodylastics-band-press"
           ],
           "phase": "Press"
@@ -3612,7 +3599,7 @@
       "match": "lever|machine",
       "change": "A seated press machine: the handles move on a path the machine sets. Set the seat so the handles start at about shoulder height.",
       "setup": [
-        "Set the seat so the handles are level with or just above your shoulders.",
+        "Set the seat so the handles are at about shoulder height.",
         "Sit with your back on the pad and your feet flat.",
         "Grip the handles, wrists straight in line with the forearms, elbows under the handles.",
         "Brace; keep your lower back's natural curve, neither arched off the pad nor pressed flat."
@@ -3628,7 +3615,7 @@
         },
         {
           "phase": "Lockout",
-          "text": "Straighten your arms overhead without slamming the elbows; pause briefly."
+          "text": "Press until your arms are nearly straight overhead, without slamming the elbows; pause briefly."
         },
         {
           "phase": "Lower",
@@ -3641,7 +3628,7 @@
           "cue": "Back on the pad, ribs down.",
           "why": "Arching off the pad turns it into an incline press.",
           "refs": [
-            "ace-machine-press",
+            "sussex-machine-press",
             "western-shoulder-press"
           ]
         },
@@ -3650,8 +3637,8 @@
           "cue": "Arms nearly straight at the top, handles back to shoulder height at the bottom.",
           "why": "Full range works the shoulders through the whole press.",
           "refs": [
-            "ace-machine-press",
-            "coratella2022ohp"
+            "sussex-machine-press",
+            "western-shoulder-press"
           ]
         },
         {
@@ -3659,7 +3646,7 @@
           "cue": "Wrists straight, elbows under the handles.",
           "why": "The forearm then pushes straight along the handle.",
           "refs": [
-            "ace-machine-press"
+            "sussex-machine-press"
           ]
         }
       ],
@@ -3679,8 +3666,8 @@
             "bad": "< -15"
           },
           "refs": [
-            "ace-machine-press",
-            "mckean2015"
+            "sussex-machine-press",
+            "ace-seated-press"
           ],
           "phase": "Press"
         },
@@ -3698,7 +3685,7 @@
             "bad": "< 150"
           },
           "refs": [
-            "ace-machine-press",
+            "sussex-machine-press",
             "western-shoulder-press"
           ],
           "phase": "Lockout"
@@ -3725,7 +3712,7 @@
           },
           "note": "Seated with the back on the pad; handles at shoulder height, elbows under the hands, wrists straight.",
           "refs": [
-            "ace-machine-press",
+            "sussex-machine-press",
             "western-shoulder-press"
           ]
         },
@@ -3748,7 +3735,7 @@
           },
           "note": "Press the handles up the machine's path; back stays on the pad.",
           "refs": [
-            "ace-machine-press",
+            "sussex-machine-press",
             "coratella2022ohp"
           ]
         },
@@ -3769,9 +3756,9 @@
             "elevation": 0.4,
             "upRot": 48
           },
-          "note": "Arms straight overhead without slamming the elbows; shoulders shrugged up a little.",
+          "note": "Arms nearly straight overhead: do not slam the elbows into lockout; back stays on the pad.",
           "refs": [
-            "ace-machine-press",
+            "sussex-machine-press",
             "western-shoulder-press",
             "mcclure2001"
           ]
@@ -3795,7 +3782,7 @@
           },
           "note": "Lower the handles under control to shoulder height.",
           "refs": [
-            "ace-machine-press",
+            "sussex-machine-press",
             "western-shoulder-press"
           ]
         },
@@ -3851,10 +3838,10 @@
         {
           "joint": "back",
           "cue": "Back on the pad, ribs down: do not arch off the bench.",
-          "why": "Arching off the backrest turns the press into an incline press.",
+          "why": "Arching off the backrest turns the press into an incline press. With the trunk supported, lifters in one study pressed about 10% more with dumbbells seated than standing.",
           "refs": [
             "ace-seated-press",
-            "mckean2015"
+            "saeterbakken2013"
           ]
         },
         {
@@ -3892,8 +3879,7 @@
             "bad": "< -15"
           },
           "refs": [
-            "ace-seated-press",
-            "mckean2015"
+            "ace-seated-press"
           ],
           "phase": "Press"
         },
@@ -3912,7 +3898,7 @@
           },
           "refs": [
             "mcclure2001",
-            "haff2016"
+            "lewis2022press"
           ],
           "phase": "Lockout"
         }
@@ -3937,7 +3923,6 @@
           },
           "note": "Seated tall against the backrest; bar on the front delts under the chin; forearms near vertical, elbows under the bar.",
           "refs": [
-            "saeterbakken2013",
             "nsca-proficiency",
             "stronglifts-ohp"
           ]
@@ -4124,7 +4109,7 @@
           },
           "refs": [
             "mcclure2001",
-            "haff2016"
+            "lewis2022press"
           ],
           "phase": "Lockout"
         }
@@ -4329,7 +4314,7 @@
           "elevation": 0.4,
           "upRot": 48
         },
-        "note": "Arms straight by the ears, bar over the shoulders and midfoot; head through, shoulders shrugged up; ribs down, glutes tight.",
+        "note": "Arms straight by the ears, bar over the shoulders and mid-foot; head through, shoulders shrugged up; ribs down, glutes tight.",
         "refs": [
           "lewis2022press",
           "cscca-military",
@@ -4408,7 +4393,7 @@
         "good": "40-55"
       }
     ],
-    "basis": "Scapular upward rotation at full elevation (about 46-50°, posterior tilt about 30°, glenohumeral to scapular ratio 1.7-2:1) from mcclure2001 and ludewig2009, scaled to arm angle at each keyframe. Spine movement of 12-15° from mckean2015. Rack, mid-press and lockout shoulder and elbow angles, shoulder rotation (forearm vertical at the rack gives about 60° external rotation) and the inverted subtypes are estimates from the bar path; no study measured them directly. Handstand balance mostly at the wrists from mcdonald2025.",
+    "basis": "Scapular upward rotation at full elevation (about 46-50°, posterior tilt about 30°, glenohumeral to scapular ratio 1.7-2:1) from mcclure2001 and ludewig2009, scaled to arm angle at each keyframe. Trunk and spine angles are estimates that keep the trunk nearly upright. Rack, mid-press and lockout shoulder and elbow angles, shoulder rotation (forearm vertical at the rack gives about 60° external rotation) and the inverted subtypes are estimates from the bar path; no study measured them directly. Handstand balance mostly at the wrists from mcdonald2025.",
     "variations": [
       {
         "id": "close-grip",
@@ -4660,11 +4645,6 @@
   },
   "sources": [
     {
-      "key": "saeterbakken2013",
-      "cite": "Saeterbakken AH, Fimland MS. Effects of body position and loading modality on muscle activity and strength in shoulder presses. J Strength Cond Res. 2013;27(7):1824-1831.",
-      "url": "https://doi.org/10.1519/JSC.0b013e318276b873"
-    },
-    {
       "key": "mckean2015",
       "cite": "McKean MR, Burkett BJ. Overhead shoulder press: in-front of the head or behind the head? J Sport Health Sci. 2015;4(3):250-257.",
       "url": "https://doi.org/10.1016/j.jshs.2013.11.007"
@@ -4688,11 +4668,6 @@
       "key": "mcdonald2025",
       "cite": "McDonald M, Baker JS, Gu Y, Ugbolue UC. Biomechanical analyses of the handstand: a systematic review. Front Sports Act Living. 2025;7:1694648.",
       "url": "https://doi.org/10.3389/fspor.2025.1694648"
-    },
-    {
-      "key": "haff2016",
-      "cite": "Haff GG, Triplett NT, eds. Essentials of Strength Training and Conditioning. 4th ed. National Strength and Conditioning Association. Human Kinetics; 2016.",
-      "url": "https://us.humankinetics.com/products/essentials-of-strength-training-and-conditioning-4th-edition"
     },
     {
       "key": "lewis2022press",
@@ -4735,11 +4710,6 @@
       "url": "https://us.humankinetics.com/blogs/excerpt/half-kneeling-landmine-one-arm-press"
     },
     {
-      "key": "szelog2016",
-      "cite": "Szelog MM. The landmine press: implementation and variation. NSCA Coach. 2016;4(2).",
-      "url": "https://www.nsca.com/education/articles/nsca-coach/the-landmine-pressimplementation-and-variation"
-    },
-    {
       "key": "nasm-pike",
       "cite": "National Academy of Sports Medicine. Exercise library: pike push-up. Accessed 2026-11-27.",
       "url": "https://www.nasm.org/exercise-library/pike-push-up"
@@ -4748,11 +4718,6 @@
       "key": "gundersen2025ohp",
       "cite": "Gundersen AH, Krosshaug T, Mausehund L, van den Tillaar R, Larsen S. The impact of grip width on kinetics and kinematics in the shoulder press among resistance-trained men. Sports Biomech. 2025. PMID 41335596.",
       "url": "https://doi.org/10.1080/14763141.2025.2590028"
-    },
-    {
-      "key": "rippetoe2017press",
-      "cite": "Rippetoe M. The standing overhead press. Starting Strength, June 9, 2017.",
-      "url": "https://startingstrength.com/article/the-standing-overhead-press"
     },
     {
       "key": "ace-seated-press",
@@ -4773,11 +4738,6 @@
       "key": "coachweb-neutral-press",
       "cite": "Coach. How to do the neutral-grip shoulder press. Accessed 2026-11-28.",
       "url": "https://coachweb.com/exercises/shoulder-exercises/3190/1-neutral-grip-shoulder-press"
-    },
-    {
-      "key": "physionetwork-ohp",
-      "cite": "Bowman E. The best damn overhead press article for physios. Physio Network. Accessed 2026-11-28.",
-      "url": "https://www.physio-network.com/blog/best-damn-overhead-press-article-physios/"
     },
     {
       "key": "kbkings-press",
@@ -4815,11 +4775,6 @@
       "url": "https://learn.athleanx.com/articles/shoulders-for-men/how-to-do-the-landmine-press"
     },
     {
-      "key": "crossfit-wallwalk",
-      "cite": "CrossFit. The wall walk. CrossFit Essentials. Accessed 2026-12-22.",
-      "url": "https://www.crossfit.com/essentials/the-wall-walk"
-    },
-    {
       "key": "crossfit-211",
       "cite": "Carroll N. Nicole Carroll's tips for Open Workout 21.1. CrossFit, 2021.",
       "url": "https://www.crossfit.com/sport/nicole-carrolls-tips-for-open-workout-21-1"
@@ -4833,11 +4788,6 @@
       "key": "crossfit-c2w-hspu",
       "cite": "CrossFit. The chest-to-wall handstand push-up. CrossFit Essentials. Accessed 2026-12-22.",
       "url": "https://www.crossfit.com/essentials/the-chest-to-wall-handstand-push-up"
-    },
-    {
-      "key": "ace-machine-press",
-      "cite": "American Council on Exercise. Exercise library: seated machine close-grip shoulder press. Accessed 2026-12-22.",
-      "url": "https://www.acefitness.org/resources/everyone/exercise-library/187/seated-machine-close-grip-shoulder-press/"
     },
     {
       "key": "western-shoulder-press",
@@ -4878,6 +4828,31 @@
       "key": "coachweb-cuban",
       "cite": "Hutchings N. How to do the Cuban press. Coach, September 3, 2009.",
       "url": "https://www.coachweb.com/exercises/shoulder-exercises/208/cuban-press"
+    },
+    {
+      "key": "saeterbakken2012",
+      "cite": "Saeterbakken AH, Fimland MS. Muscle activity of the core during bilateral, unilateral, seated and standing resistance exercise. Eur J Appl Physiol. 2012;112(5):1671-1678.",
+      "url": "https://doi.org/10.1007/s00421-011-2141-7"
+    },
+    {
+      "key": "breakingmuscle-wallhs",
+      "cite": "Breaking Muscle. How to work up to a handstand against the wall. Accessed 2026-12-22.",
+      "url": "https://breakingmuscle.com/learn/how-to-work-up-to-a-handstand-against-the-wall"
+    },
+    {
+      "key": "sussex-machine-press",
+      "cite": "University of Sussex Sport. Signature shoulder press machine (exercise guide). Accessed 2026-12-22.",
+      "url": "https://www.sussex.ac.uk/sport/documents/signature-shoulder-press.pdf"
+    },
+    {
+      "key": "saeterbakken2013",
+      "cite": "Saeterbakken AH, Fimland MS. Effects of body position and loading modality on muscle activity and strength in shoulder presses. J Strength Cond Res. 2013;27(7):1824-1831.",
+      "url": "https://doi.org/10.1519/JSC.0b013e318276b873"
+    },
+    {
+      "key": "spinehealth-ball",
+      "cite": "Spine-health. Choosing the right exercise ball. Accessed 2026-12-22.",
+      "url": "https://spine-health.com/wellness/exercise/choosing-right-exercise-ball"
     }
   ],
   "confidence": "high"
