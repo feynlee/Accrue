@@ -70,7 +70,7 @@
     {
       "joint": "elbows",
       "cue": "Drive your elbows down to your ribs.",
-      "why": "The lats are the main mover, and the biceps help.",
+      "why": "The lats are the main mover.",
       "refs": [
         "marines-pullup",
         "edelburg2017"
@@ -651,8 +651,7 @@
           "phase": "Hang",
           "note": "Straight arms, body still; the plate hangs still from the belt.",
           "refs": [
-            "gymshark-muscleup",
-            "motra-weightedmuscleup"
+            "gymshark-muscleup"
           ]
         },
         {
@@ -3617,7 +3616,6 @@
           },
           "note": "Hang with straight arms, right palm toward you, left palm away, hands about shoulder width; feet off the floor.",
           "refs": [
-            "mns-mixedgrip",
             "bb-mixedgrip",
             "marines-pullup"
           ]
@@ -7041,7 +7039,6 @@
           "cue": "Let the ring turn with the hand.",
           "why": "A ring turns freely, so the hand does not have to stay in one grip.",
           "refs": [
-            "dummies-onearm",
             "fitnessvolt-onearm"
           ]
         },
@@ -14610,7 +14607,7 @@
         },
         {
           "joint": "top",
-          "cue": "Head beside the working hand, chin over the bar.",
+          "cue": "Head just behind the working hand, chin over the bar.",
           "why": "The full top of a one-arm pull.",
           "refs": [
             "dummies-onearm",
@@ -16457,7 +16454,6 @@
           },
           "note": "Hang from two wide-set rings with straight arms, palms facing each other, feet off the floor, rings still.",
           "refs": [
-            "pullupdip-ringpullup",
             "marines-pullup"
           ]
         },
@@ -16778,7 +16774,6 @@
           },
           "note": "Hang from the rings with straight arms, palms facing each other, feet off the floor, rings still.",
           "refs": [
-            "pullupdip-ringpullup",
             "marines-pullup"
           ]
         },
