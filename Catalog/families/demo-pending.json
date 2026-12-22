@@ -20,7 +20,6 @@
  "2904": "row: the sled only slides toward the lifter; the loop needs a step back to reset it (no posture for that yet)",
  "3828": "row: the towel stretches as the hands pull; a towel row needs the legs to give with it (staging)",
  "3848": "row: the towel stretches as the hands pull; a towel row needs the legs to give with it (staging)",
- "1322": "row: rope incline bench row falls to the shared posture fallback (flat bench, rope strands stretch); needs its own staging",
  "0589": "row: one-arm landmine or lever row: on the rigid bar's arc the hand ends near shoulder height with the elbow pointing up and the plate at the chest; needs a new set-up (stance and pivot) so the handle ends at the lower ribs",
  "4038": "row: one-arm landmine or lever row: on the rigid bar's arc the hand ends near shoulder height with the elbow pointing up and the plate at the chest; needs a new set-up (stance and pivot) so the handle ends at the lower ribs",
  "4039": "row: one-arm landmine or lever row: on the rigid bar's arc the hand ends near shoulder height with the elbow pointing up and the plate at the chest; needs a new set-up (stance and pivot) so the handle ends at the lower ribs",
@@ -40,5 +39,10 @@
  "1046": "row: cable high row with this grip (underhand bar, V-bar or the unclear 'elevated' name): no two sources for the elbow path; the render is not verified",
  "3991": "row: name unclear: no source explains 'plus' (or 'alternate' on one barbell); the demo shows a plain wide row",
  "3992": "row: name unclear: no source explains 'plus' (or 'alternate' on one barbell); the demo shows a plain wide row",
- "3555": "row: 'power push aways' is described as a plank push-up by the one source found, not a row; not verified"
+ "3555": "row: 'power push aways' is described as a plank push-up by the one source found, not a row; not verified",
+ "4453": "row: wide-grip one-arm band row: the one source (LoadMuscle) does not say what the wide grip is and describes the elbow close to the body; the demo equals the normal low row",
+ "4769": "row: \"slide\" inverted row: the source found (Fitwill) shows heels fixed on a bench and does not say what slides; the demo equals the normal inverted row",
+ "4974": "row: \"slide\" inverted row: the source found (Fitwill) shows heels fixed on a bench and does not say what slides; the demo equals the normal inverted row",
+ "8225": "row: renegade row walk: the source (Fitwill) describes the hands walking the weights forward in a plank; the staging keeps both weights in place and cannot travel",
+ "3822": "row: pulse row: the source (Fitwill, \"bodyweight lying pulse row\") shows it face down on a mat with small elbow pulls and no weight; the staging showed an inverted row under a bar; needs a prone floor staging"
 }

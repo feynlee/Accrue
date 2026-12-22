@@ -3842,7 +3842,8 @@
   "equipment": "barbell",
   "mods": {
    "position": "bent-over"
-  }
+  },
+  "subtype": "t-bar"
  },
  "0575": {
   "family": "biceps-curl",
@@ -4075,7 +4076,8 @@
  "0606": {
   "family": "row",
   "name": "lever t bar row",
-  "equipment": "machine"
+  "equipment": "machine",
+  "subtype": "t-bar"
  },
  "0607": {
   "family": "triceps-extension",
@@ -6698,7 +6700,7 @@
  "10185": {
   "family": "row",
   "name": "dumbbell bear plank alternating row",
-  "subtype": "renegade-alternating",
+  "subtype": "bear-plank",
   "equipment": "dumbbell",
   "mods": {
    "side": "alternating"
@@ -10384,7 +10386,8 @@
   "equipment": "machine",
   "mods": {
    "grip": "close"
-  }
+  },
+  "subtype": "t-bar"
  },
  "1189": {
   "family": "crunch-sit-up",
@@ -11322,12 +11325,12 @@
   "family": "row",
   "name": "cable palm rotational row",
   "equipment": "cable-stack",
-  "subtype": "bent-over-weights"
+  "subtype": "bent-over-cable"
  },
  "1320": {
   "family": "row",
   "name": "cable rope crossover seated row",
-  "subtype": "seated",
+  "subtype": "rope-crossover",
   "equipment": "cable-stack",
   "mods": {
    "position": "seated"
@@ -11550,7 +11553,8 @@
  "1349": {
   "family": "row",
   "name": "lever reverse t-bar row",
-  "equipment": "machine"
+  "equipment": "machine",
+  "subtype": "t-bar"
  },
  "1350": {
   "family": "row",
@@ -11567,7 +11571,8 @@
   "equipment": "machine",
   "mods": {
    "grip": "underhand"
-  }
+  },
+  "subtype": "t-bar"
  },
  "1352": {
   "family": "back-extension",
@@ -19815,7 +19820,8 @@
   "equipment": "machine",
   "mods": {
    "position": "bent-over"
-  }
+  },
+  "subtype": "t-bar"
  },
  "3201": {
   "family": "crunch-sit-up",
@@ -23374,7 +23380,8 @@
   "equipment": "cable-stack",
   "mods": {
    "position": "bent-over"
-  }
+  },
+  "subtype": "bent-over-cable"
  },
  "3860": {
   "family": "row",
@@ -24182,7 +24189,8 @@
   "equipment": "cable-stack",
   "mods": {
    "position": "bent-over"
-  }
+  },
+  "subtype": "bent-over-cable"
  },
  "4012": {
   "family": "rear-delt-fly",
@@ -26343,7 +26351,8 @@
   "mods": {
    "position": "bent-over",
    "grip": "underhand"
-  }
+  },
+  "subtype": "bent-over-cable"
  },
  "4368": {
   "family": "row",
@@ -26352,7 +26361,7 @@
   "mods": {
    "position": "bent-over"
   },
-  "subtype": "bent-over-weights"
+  "subtype": "bent-over-cable"
  },
  "4369": {
   "family": "biceps-curl",
@@ -28349,7 +28358,7 @@
   "family": "row",
   "name": "dumbbell head supported row",
   "equipment": "dumbbell",
-  "subtype": "bent-over-weights"
+  "subtype": "head-supported"
  },
  "4742": {
   "family": "hip-thrust-bridge",
@@ -28368,7 +28377,7 @@
  "4744": {
   "family": "row",
   "name": "dumbbell incline head supported row",
-  "subtype": "chest-supported",
+  "subtype": "head-supported",
   "equipment": "dumbbell",
   "mods": {
    "position": "incline"
@@ -29321,7 +29330,8 @@
   "mods": {
    "position": "bent-over",
    "grip": "wide"
-  }
+  },
+  "subtype": "t-bar"
  },
  "4900": {
   "family": "calf-raise",
@@ -29409,7 +29419,7 @@
  "4911": {
   "family": "row",
   "name": "inverted wide to narrow row",
-  "subtype": "inverted",
+  "subtype": "inverted-two-grips",
   "equipment": "suspension",
   "mods": {
    "grip": "wide"

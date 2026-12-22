@@ -342,7 +342,7 @@
   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6162543/"
  },
  "ekstrom2003": {
-  "cite": "Ekstrom RA, Donatelli RA, Soderberg GL. Surface electromyographic analysis of exercises for the trapezius and serratus anterior muscles. J Orthop Sports Phys Ther. 2003;33(5):247-258.",
+  "cite": "Ekstrom RA, Donatelli RA, Soderberg GL. Surface electromyographic analysis of exercises for the trapezius and serratus anterior muscles. J Orthop Sports Phys Ther. 2003;33(5):247-258. (abstract)",
   "url": "https://pubmed.ncbi.nlm.nih.gov/12774999/"
  },
  "ekstrom2007": {
@@ -1144,10 +1144,6 @@
   "cite": "Saeterbakken AH, Fimland MS. Effects of body position and loading modality on muscle activity and strength in shoulder presses. J Strength Cond Res. 2013;27(7):1824-1831.",
   "url": "https://doi.org/10.1519/JSC.0b013e318276b873"
  },
- "saeterbakken2015": {
-  "cite": "Saeterbakken A, Andersen V, Brudeseth A, Lund H, Fimland MS. The effect of performing bi- and unilateral row exercises on core muscle activation. Int J Sports Med. 2015;36(11):900-905.",
-  "url": "https://pubmed.ncbi.nlm.nih.gov/26134664/"
- },
  "sakamoto2009": {
   "cite": "Sakamoto AC et al. Muscular activation patterns during active prone hip extension exercises. J Electromyogr Kinesiol. 2009;19(1):105-112.",
   "url": "https://pubmed.ncbi.nlm.nih.gov/17764974/"
@@ -1613,8 +1609,8 @@
   "url": "https://www.coachweb.com/back-exercises/9105/incline-bench-row"
  },
  "snarr2013": {
-  "cite": "Snarr RL, Esco MR. Exercise highlight: inverted row. NSCA Personal Training Quarterly / Strength Cond J technique column, 2013.",
-  "url": "https://www.researchgate.net/publication/265294454_Exercise_Highlight_Inverted_Row"
+  "cite": "Snarr RL, Esco MR. Exercise technique: inverted row. J Aust Strength Cond. 2013;21(4).",
+  "url": "https://www.researchgate.net/profile/Ronald-Snarr/publication/265294454_Exercise_Highlight_Inverted_Row/links/5661956908ae4931cd59f1e2/Exercise-Highlight-Inverted-Row.pdf"
  },
  "ace-renegade": {
   "cite": "American Council on Exercise. Push-up with renegade row. ACE exercise library. Accessed 2026-11-27.",
@@ -1720,17 +1716,9 @@
   "cite": "American Council on Exercise. High row (rope at shoulder height; pull the elbows back until the hands are right in front of the shoulders). ACE exercise library. Accessed 2026-11-29.",
   "url": "https://acefitness.org/resources/everyone/exercise-library/336/high-row"
  },
- "physitrack-highrow": {
-  "cite": "Physitrack. How to perform the high cable row (handles at shoulder height or higher; elbows bend out to the sides so the upper arms stay horizontal). Accessed 2026-11-29.",
-  "url": "https://www.physitrack.com/da/exercise-library/how-to-perform-the-high-cable-row-exercise"
- },
  "sussex-highpull": {
   "cite": "University of Sussex Sport. Half kneeling cable high pull: technique sheet (tall or half kneeling; at the pause the elbows are just past the shoulders). Accessed 2026-11-29.",
   "url": "https://www.sussex.ac.uk/sport/documents/half-kneeling-cable-high-pull.pdf"
- },
- "physitrack-reardeltrow": {
-  "cite": "Physitrack. Cable machine rear deltoid row (elbows kept at shoulder height, rope pulled toward the head, no shrug). Accessed 2026-11-29.",
-  "url": "https://uk.physitrack.com/home-exercise-video/cable-machine-rear-deltoid-row"
  },
  "bodybuilding-reardeltrow": {
   "cite": "Bodybuilding.com. Standing cable rear delt row (elbows up and out, upper arms level with the floor, attachment to the upper chest). Accessed 2026-11-29.",
@@ -1743,5 +1731,41 @@
  "loadmuscle-pushaways": {
   "cite": "LoadMuscle. Power push aways (described as a plank push-up, not a row). Accessed 2026-11-29.",
   "url": "https://loadmuscle.com/exercises/power-push-aways"
+ },
+ "legion-tbar": {
+  "cite": "Legion Athletics. How to do the T-bar row. Accessed 2026-12-22.",
+  "url": "https://legionathletics.com/t-bar-row/"
+ },
+ "stronglifts-row": {
+  "cite": "StrongLifts. How to barbell row with proper form (bar over mid-foot, hips high, bar to the lower chest). Accessed 2026-12-22.",
+  "url": "https://stronglifts.com/barbell-row/"
+ },
+ "barbelllogic-row": {
+  "cite": "Barbell Logic. How to barbell row (bar over the front third of the foot to mid-foot). Accessed 2026-12-22.",
+  "url": "https://barbell-logic.com/how-to-barbell-row/"
+ },
+ "fitwill-headsupported": {
+  "cite": "Fitwill. Dumbbell head supported row. Accessed 2026-12-22.",
+  "url": "https://fitwill.app/exercise/4741/dumbbell-head-supported-row"
+ },
+ "loadmuscle-kayakrow": {
+  "cite": "LoadMuscle. Cable Thibaudeau kayak row (standing). Accessed 2026-12-22.",
+  "url": "https://loadmuscle.com/exercises/cable-thibaudeau-kayak-row"
+ },
+ "fitnessvolt-inclinecable": {
+  "cite": "Fitness Volt. Incline bench cable row. Accessed 2026-12-22.",
+  "url": "https://fitnessvolt.com/incline-bench-cable-row/"
+ },
+ "snarr-jep2013": {
+  "cite": "Snarr RL, Esco MR. Comparison of electromyographic activity when performing an inverted row with and without a suspension device. J Exerc Physiol Online. 2013;16(6):51-58.",
+  "url": "https://www.asep.org/asep/asep/JEPonlineDecember2013_Snarr_Esco.pdf"
+ },
+ "mns-ropecrossover": {
+  "cite": "Muscle & Strength. Rope crossover seated row. Accessed 2026-12-22.",
+  "url": "https://www.muscleandstrength.com/exercises/rope-crossover-seated-row.html"
+ },
+ "fitwill-widetonarrow": {
+  "cite": "Fitwill. Inverted wide to narrow row. Accessed 2026-12-22.",
+  "url": "https://fitwill.app/exercise/4911/inverted-wide-to-narrow-row/"
  }
 }
