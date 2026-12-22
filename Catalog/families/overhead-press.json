@@ -174,11 +174,11 @@
     {
       "id": "wrist",
       "name": "Wrists bent back",
-      "looks": "Knuckles point back, bar sits on the fingers.",
+      "looks": "Knuckles point back and the wrist folds well back; the bar sits on the fingers.",
       "fix": "Bar low in the palm over the forearm.",
       "why": "The bar's weight bends the wrist instead of stacking on the forearm.",
       "pose": {
-        "wristExt": 30
+        "wristExt": 40
       },
       "detect": {
         "metric": "wristExt",
@@ -1233,7 +1233,9 @@
           "fix": "Push the floor away and bring the arms by the ears.",
           "why": "Closed shoulders move the body off the base of support and make balance much harder.",
           "pose": {
-            "shoulderFlex": -25
+            "shoulderFlex": -25,
+            "trunk": -12,
+            "wristExt": -13
           },
           "detect": {
             "metric": "armElevation",
@@ -1530,7 +1532,9 @@
           "fix": "Push the floor away and bring the arms by the ears.",
           "why": "Closed shoulders move the body off the base of support and make balance much harder.",
           "pose": {
-            "shoulderFlex": -25
+            "shoulderFlex": -25,
+            "trunk": -12,
+            "wristExt": -13
           },
           "detect": {
             "metric": "armElevation",
