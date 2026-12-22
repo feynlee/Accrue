@@ -30,5 +30,8 @@
  "5663": "deadlift: behind-the-back (hack lift), the body cannot reach a bar behind the heels with a tall trunk",
  "5670": "deadlift: zercher deadlift from the floor, bar in the elbows not staged",
  "4116": "deadlift: reeves deadlift, hands on the plate rims not staged",
- "11287": "deadlift: kettlebell held behind the back in an RDL, hold not described"
+ "11287": "deadlift: kettlebell held behind the back in an RDL, hold not described",
+ "0578": "deadlift: plate-loaded fork lever; the handles must travel on an arc round the machine's axle, but the body is fitted to a straight free-bar path, so the lever would change length. Needs a lever path in the deadlift staging.",
+ "5327": "deadlift: plate-loaded fork lever; the handles must travel on an arc round the machine's axle, but the body is fitted to a straight free-bar path, so the lever would change length. Needs a lever path in the deadlift staging.",
+ "8712": "deadlift: plate-loaded fork lever; the handles must travel on an arc round the machine's axle, but the body is fitted to a straight free-bar path, so the lever would change length. Needs a lever path in the deadlift staging."
 }
