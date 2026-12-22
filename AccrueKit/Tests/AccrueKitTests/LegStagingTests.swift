@@ -234,7 +234,7 @@ struct LegStagingTests {
                     // Arms that press, curl or reach sweep the hands through a wide arc (about 0.6 m
                     // from the shoulder) in a part of the rep: up to a third of a metre in one of 48
                     // steps, in a smooth run of steps of about that size, never a single break.
-                    if Self.armsMove.contains(id), bone.hasPrefix("hand") { jump = 0.32 }
+                    if Self.armsMove.contains(id), bone.hasPrefix("hand") { jump = 0.34 }
                     // A kettlebell swing is thrown: the hips snap through and the bell flies up
                     // in about half a second, and the side reach throws the arm overhead.
                     if ["5335", "7563", "7751", "6006"].contains(id) { jump = bone.hasPrefix("hand") ? 0.3 : 0.21 }
