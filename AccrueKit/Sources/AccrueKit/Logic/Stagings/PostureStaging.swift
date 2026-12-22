@@ -255,8 +255,9 @@ struct PostureStaging: BodyStaging {
     /// The posed body on its support with the legs planted, and where its pelvis is.
     func settle(_ pose: JointPose) -> (g: [String: M], h: [String: V], root: V) {
         var pose = plan.hands?.each == true ? Handhold.gripped(pose, plan.guide) : pose
-        // One arm at a time: the other arm hangs, and is then put where it rests.
-        if let side = plan.hands?.stance.oneArm {
+        // One arm at a time: the other arm hangs, and is then put where it rests. A cable staging
+        // has already taken it out of the work (CableKit.oneArmed).
+        if let side = plan.hands?.stance.oneArm, pose.angles["scapUpRotL"] == nil {
             pose = PlainStance.freed(pose, working: side, tilt: PlainStance.tilt(body.rotations(pose)), sway: false)
         }
         var g: [String: M], h: [String: V]

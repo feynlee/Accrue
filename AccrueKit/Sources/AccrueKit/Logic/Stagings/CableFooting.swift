@@ -84,11 +84,18 @@ extension CableKit {
     }
 
     /// The pose with the left arm taken out of the work, for an exercise done with the right
-    /// arm alone: it hangs at the side, straight down however the trunk leans.
+    /// arm alone. The arm is relaxed at the side and stays where it is on the trunk: a trunk that
+    /// sways a little takes the arm with it, and the left shoulder blade rests while the right
+    /// one works. Bent over (a lean of 30° to 45° eases into it) the arm hangs straight down.
     static func oneArmed(_ pose: JointPose) -> JointPose {
         var pose = pose
-        let lean = min(60, max(-20, pose.angles["trunk"] ?? 0))
+        let trunk = pose.angles["trunk"] ?? 0
+        let x = min(1, max(0, (abs(trunk) - 30) / 15)), ease = x * x * (3 - 2 * x)
+        let lean = min(60, max(-20, trunk)) * ease
         pose.angles["shoulderFlexL"] = lean
+        pose.angles["scapProtractionL"] = 0
+        pose.angles["scapElevationL"] = 0
+        pose.angles["scapUpRotL"] = max(0, abs(lean) - 30) / 3
         pose.angles["shoulderAbdL"] = 7
         pose.angles["shoulderRotL"] = 0
         pose.angles["elbowFlexL"] = 10

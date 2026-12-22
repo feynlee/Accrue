@@ -372,4 +372,22 @@ struct SharedStagingTests {
             }
         }
     }
+
+    @Test func theFreeArmOfAOneArmCableExerciseStaysStillOnTheTrunk() throws {
+        for id in ["1205", "10112", "10667", "5369", "0193", "9875", "4948", "6219", "1723", "0190"] {
+            let p = try press(id)
+            #expect(p.staging != nil, "\(id)")
+            // The arm in the rib cage's own axes, from the base of the neck.
+            var first: [String: V] = [:]
+            for (i, (f, _)) in postures(p).enumerated() {
+                let ribs = Body3D.M(try #require(f.rotations["thorax"])), neck = try at(f, "neck")
+                for bone in ["humerus.l", "ulna.l", "hand.l"] {
+                    let here = ribs.t * (try at(f, bone) - neck)
+                    let moved = (here - (first[bone] ?? here)).length
+                    if i == 0 { first[bone] = here }
+                    #expect(moved < 0.01, "\(id) \(bone) moved \(moved) at posture \(i + 1)")
+                }
+            }
+        }
+    }
 }
