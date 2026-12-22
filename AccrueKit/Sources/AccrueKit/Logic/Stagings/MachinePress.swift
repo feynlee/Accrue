@@ -243,12 +243,6 @@ struct MachinePressStaging: BodyStaging {
             // A high row pulls down from above the head, a low row up from below the chest.
             if words.contains("high") { (setup.pitch, setup.near, setup.drop) = (40, 0.14, 0.1) }
             if words.contains("low") { (setup.pitch, setup.drop) = (-15, 0.22) }
-        case "dip":
-            guard guide.subtypeID == nil, words.contains("dip"),
-                  words.isSubset(of: ["lever", "seated", "dip", "overhand", "triceps", "plate", "loaded"]) else { return nil }
-            // Pressing straight down beside the hips, from the ribs to arms' length.
-            (setup.lean, setup.pitch, setup.near, setup.drop, setup.axle) = (8, -82, 0.25, 0.07, 0.55)
-            (setup.neutral, setup.half) = (true, 0.3)
         case "lat-pulldown":
             guard guide.subtypeID == nil, words.contains("pulldown"),
                   words.isSubset(of: ["lever", "machine", "front", "lat", "lateral", "wide", "pulldown", "reverse", "grip",
