@@ -1114,7 +1114,7 @@
             "elevation": -0.3,
             "upRot": 22
           },
-          "note": "Hips low, back on the ball at an incline, feet flat and wide; arms straight, the weight over the shoulders.",
+          "note": "Hips low, back and head on the ball at an incline, feet flat and hip-width; arms straight, the weight over the shoulders.",
           "refs": [
             "wtguide-ballpress",
             "cscca-incline"
@@ -1212,7 +1212,7 @@
       "steps": [
         {
           "phase": "Top",
-          "text": "Sit on the ball and walk your feet out only a little, so your back lies on the ball at an incline, hips low. Start with straight arms."
+          "text": "Press the weight up to straight arms over your shoulders; head, upper back and hips stay where they are."
         },
         {
           "phase": "Lower",
@@ -1232,7 +1232,7 @@
           "id": "flare",
           "name": "Elbows flare out",
           "looks": "Upper arms go straight out to the sides, like a T, with the weight near the neck.",
-          "fix": "Tuck elbows to about 45-60° and touch lower on the chest.",
+          "fix": "Tuck the elbows to about 45-60° from your sides and lower the weight beside the upper chest, not the neck.",
           "why": "Wide elbows load the front of the shoulder and the AC joint.",
           "pose": {
             "shoulderAbd": 30
@@ -1271,9 +1271,9 @@
         {
           "id": "hips-sag",
           "name": "Hips sag",
-          "looks": "The hips drop toward the floor as you press and the body folds at the hips; the ball may roll.",
-          "fix": "Squeeze the glutes and hold the hips up in line with the knees; use a lighter weight.",
-          "why": "Sagging hips lose the stable base, and the press turns into a sit-up position under load.",
+          "looks": "The hips drop further toward the floor as you press, the back slides down the ball and the ball rolls.",
+          "fix": "Keep the hips at their start height and the glutes tight; use a lighter weight.",
+          "why": "When the hips drop, the incline and the base change under load and the ball can roll away.",
           "pose": {
             "hipFlex": 25
           },
@@ -1302,8 +1302,8 @@
       ],
       "setup": [
         "Sit on the ball and walk your feet out only a little, so your back lies on the ball at an incline, hips low.",
-        "Feet flat and hip-width apart.",
-        "Hold the dumbbells beside the upper chest, shoulder blades pulled back and down into the ball."
+        "Head and upper back rest on the ball; feet flat and hip-width apart.",
+        "Hold the weight beside the upper chest, shoulder blades pulled back and down into the ball."
       ],
       "cues": [
         {
@@ -1490,7 +1490,7 @@
           "id": "flare",
           "name": "Elbows flare out",
           "looks": "Upper arms go straight out to the sides, like a T, with the weight near the neck.",
-          "fix": "Tuck elbows to about 45-60° and touch lower on the chest.",
+          "fix": "Tuck the elbows to about 45-60° from your sides and lower the weight beside the mid-chest, not the neck.",
           "why": "Wide elbows load the front of the shoulder and the AC joint.",
           "pose": {
             "shoulderAbd": 30
@@ -1561,7 +1561,7 @@
       "setup": [
         "Sit on the ball, walk your feet out and roll down until your head and upper back rest on it.",
         "Hips up, knees about 90°, feet flat and hip-width apart.",
-        "Hold the dumbbells over your shoulders, shoulder blades pulled back and down into the ball."
+        "Hold the weight over your shoulders, shoulder blades pulled back and down into the ball."
       ],
       "cues": [
         {
@@ -1595,7 +1595,7 @@
         {
           "joint": "body",
           "cue": "Head and upper back on the ball, feet flat and planted.",
-          "why": "The ball is unstable; a wide, planted base keeps it still.",
+          "why": "The ball is unstable; planted feet keep it still.",
           "refs": [
             "mands-ballpress"
           ]

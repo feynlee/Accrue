@@ -20,7 +20,7 @@ struct BenchPressStaging: BodyStaging {
     /// A plate's radius, which keeps the bar that far off the floor.
     static let plate = 0.225
     /// One press board (a 2x4 or 2x6 laid flat), and a stability ball's radius.
-    static let board = 0.045, ballRadius = 0.275
+    static let board = 0.045, ballRadius = 0.325
     /// The top of a flat bench that the upper back lies across (sprinter thrust press).
     static let benchTop = 0.43
     /// How far above the chest the pins stop the bar: about where the elbows are at a right angle.
@@ -71,6 +71,8 @@ struct BenchPressStaging: BodyStaging {
     private(set) var lever: (pivot: V, radius: Double)?
     /// Where each cable leaves its low wheel beside the bench.
     private(set) var wheels: [String: V] = [:]
+    /// The stability ball's centre; the head rests on the ball.
+    private(set) var ballCentre: V?
 
     init?(_ guide: HowToGuide, _ body: Body3D) {
         let name = guide.exerciseName
@@ -141,11 +143,20 @@ struct BenchPressStaging: BodyStaging {
                                   restsHead: !onBall)
         }
         var recline = lie(raise: 0)
-        if onBall {
-            // Raise the pad's line until a ball under the middle of the back stands on the floor.
+        var ballCentre: V?
+        if sprinter {
+            // Raise the pad's line until the bench under the upper back stands on the floor.
             let contact = Self.backContact(recline, lying)
-            recline = lie(raise: sprinter ? Self.benchTop - contact.z : Self.ballRadius * (1 + recline.normal.z) - contact.z)
+            recline = lie(raise: Self.benchTop - contact.z)
+        } else if onBall, let rest = Self.ballRest(body, recline, lying) {
+            // The ball holds the top of the upper back and the back of the head, the neck in
+            // line with the back; the body is raised until the ball stands on the floor.
+            recline = lie(raise: rest.raise)
+            ballCentre = rest.centre
+        } else if onBall {
+            return nil
         }
+        self.ballCentre = ballCentre
         self.recline = recline
         reverse = has("reverse")
         squeeze = has("squeeze") || load == .dumbbells && has("close")
@@ -192,8 +203,8 @@ struct BenchPressStaging: BodyStaging {
                     pieces.append(Plan.box(V(x, contact.y, (top - pad) / 2), (0.06, 0.06, top - pad), .metal))
                     pieces.append(Plan.box(V(x, contact.y, 0.02), (0.06, 0.36, 0.04), .metal))
                 }
-            } else {
-                pieces.append(Plan.ball(contact - recline.normal * Self.ballRadius, Self.ballRadius, .rubber))
+            } else if let ballCentre {
+                pieces.append(Plan.ball(ballCentre, Self.ballRadius, .rubber))
             }
         } else {
             pieces = recline.bench()
@@ -253,6 +264,63 @@ struct BenchPressStaging: BodyStaging {
         return recline.point((mid - recline.hinge).dot(recline.along))
     }
 
+    /// How far the measured skull points sit inside the drawn scalp: the head rests on the ball
+    /// when they are this far inside it.
+    static let skullSink = 0.035
+
+    /// Where a stability ball stands, and how far the body is raised onto it, so that the ball
+    /// touches both the top of the upper back and the back of the head with the neck in line
+    /// with the trunk (the head supported, not hanging back).
+    static func ballRest(_ body: Body3D, _ recline: BenchStagings.Recline, _ pose: JointPose) -> (centre: V, raise: Double)? {
+        var (g, h) = recline.settle(pose)
+        guard let thorax = g["thorax"], let pelvis = h["pelvis"] else { return nil }
+        g["neck"] = thorax
+        g["head"] = thorax
+        h = body.place(g, root: pelvis)
+        let back = BenchStagings.Skin.back.compactMap { body.benchSkin("thorax", back: $0.0, up: $0.1, g, h) }
+        let skull = BenchStagings.Skin.skull.compactMap { body.benchSkin("head", back: $0.0, up: $0.1, g, h) }
+        guard let top = back.max(by: { $0.y < $1.y }), let head = skull.min(by: { $0.z < $1.z }) else { return nil }
+        // How far the body must rise for every point to clear a sphere of radius r about the
+        // middle of a ball that stands on the floor at y.
+        func raise(_ points: [V], _ y: Double, _ r: Double) -> Double {
+            points.filter { abs($0.y - y) < r }.map { Self.ballRadius + (r * r - ($0.y - y) * ($0.y - y)).squareRoot() - $0.z }.max() ?? -1
+        }
+        // The ball's middle lies where raising the body puts the upper back and the back of the
+        // head on the ball at once: search the floor under both for the place where they agree.
+        let r = Self.ballRadius, rh = r - Self.skullSink
+        let from = max(top.y - r, head.y - rh) + 0.001, to = min(top.y + r, head.y + rh) - 0.001
+        guard to > from else { return nil }
+        func f(_ y: Double) -> Double { raise(back, y, r) - raise(skull, y, rh) }
+        var best = from, worst = Double.infinity
+        for k in 0...400 {
+            let y = from + (to - from) * Double(k) / 400
+            if abs(f(y)) < worst { (best, worst) = (y, abs(f(y))) }
+        }
+        let y = best
+        return (V(0, y, r), max(raise(back, y, r), raise(skull, y, rh)))
+    }
+
+    /// Lays the head back on the ball, the neck in line with the back: the head turns back
+    /// (at most 12 deg) or the chin comes in until the back of the skull touches the ball.
+    func restHeadOnBall(_ g: inout [String: M], _ h: inout [String: V], centre: V) {
+        guard let thorax = g["thorax"], let neck = h["neck"], let rNeck = body.head["neck"],
+              let rHead = body.head["head"] else { return }
+        func gap(_ nod: Double) -> Double {
+            let base = neck + thorax * M.x(nod / 2) * (rHead - rNeck)
+            let turn = thorax * M.x(nod)
+            return Skin.skull.map { (base + turn * (V(0, $0.0, $0.1) - rHead) - centre).length - (Self.ballRadius - Self.skullSink) }.min() ?? 0
+        }
+        // The turn nearest neutral that leaves the skull on the ball, not in it; then as near
+        // to touching as that allows.
+        let turns = stride(from: -12.0, through: 25.0, by: 0.5).map { $0 }
+        let clear = turns.filter { gap($0) > -0.003 }
+        let touching = clear.filter { gap($0) < 0.01 }
+        let nod = (touching.isEmpty ? clear : touching).min { abs($0) < abs($1) } ?? 0
+        g["neck"] = thorax * M.x(nod / 2)
+        g["head"] = thorax * M.x(nod)
+        h["head"] = neck + thorax * M.x(nod / 2) * (rHead - rNeck)
+    }
+
     /// The body for one pose, where each hand holds its weight (right then left) and along
     /// which line, how low the lower elbow is, the boards' place on the chest, and the band.
     func solve(_ pose: JointPose, depth: Double) -> (frame: BodyFrame, holds: [(at: V, across: V)], elbow: Double) {
@@ -271,6 +339,7 @@ struct BenchPressStaging: BodyStaging {
         // keyframes have them sag toward the floor.
         let fold = max(0, min(1, ((pose.angles["hipFlex"] ?? hipFlex) - hipFlex) / 25))
         var (g, h) = recline.settle(pose, lift: ball || bridge ? -14 * fold : 11 * rise)
+        if let ballCentre { restHeadOnBall(&g, &h, centre: ballCentre) }
         let root = h["pelvis"] ?? V(0, 0, 0)
         recline.plant(&g, h)
         let thorax = g["thorax"] ?? .identity
