@@ -361,6 +361,8 @@ struct RenegadeRowStaging: BodyStaging {
             guard u > 0, let ribs = h["thorax"], let floor = spots[s] else { continue }
             var beside = Self.besideRibs
             beside.x *= m
+            // The hand of the band row stays in front of the ribs, so the band passes under the chest.
+            if load == .band { beside.y = -0.17 }
             // A dumbbell turned across the body finishes further out, clear of the ribs.
             if under && load == .dumbbells { beside.x = -m * 0.26 }
             hands[s] = mix(floor, ribs + thorax * beside, load == .band ? pow(u, 1.4) : u)
@@ -691,7 +693,8 @@ struct InvertedRowStaging: BodyStaging {
         palmsUp = !words.isDisjoint(with: ["underhand", "supinated"])
         var lie = Lie()
         lie.knees = !words.isDisjoint(with: ["bent", "knee", "knees"])
-        lie.flat = standing
+        // Under a high bar the body is steep enough for the feet to stand flat.
+        lie.flat = standing || guide.subtypeID == "inverted-high-bar"
         if words.contains("elevated") || words.contains("bench") { lie.heel = 0.45 }
         pose = lie
         let half: Double
@@ -1028,7 +1031,7 @@ struct InvertedRowStaging: BodyStaging {
         let g = body.rotations(posed(pose, tilt: tilt, lie: lie))
         let rel = body.place(g, root: V(0, 0, 0))
         // The back of each heel rests on the floor (or on the chair seat).
-        let heelRest = V(0, 0.05, -(body.ankleHeight - 0.012))
+        let heelRest = V(0, 0.05, -(body.ankleHeight + (lie.flat || lie.knees ? 0 : 0.004)))
         let heels = ["r", "l"].compactMap { s in rel["foot.\(s)"].map { $0 + (g["foot.\(s)"] ?? .identity) * heelRest } }
         let mid = heels.reduce(V(0, 0, 0), +) * (1 / Double(max(1, heels.count)))
         let h = body.place(g, root: V(0, 0, lie.heel) - mid)

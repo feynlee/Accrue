@@ -3649,7 +3649,7 @@
       "id": "inverted-high-bar",
       "name": "Inverted row, high bar",
       "match": "high bar inverted row",
-      "change": "Hang under a bar at about chest height, body straight and face up, heels on the floor; pull the chest to the hands.",
+      "change": "Hang under a bar at about chest height, body straight and face up, feet on the floor; pull the chest to the hands.",
       "keyframes": [
         {
           "t": 0.0,
@@ -3792,7 +3792,7 @@
       "steps": [
         {
           "phase": "Hang",
-          "text": "Hang from the bar with straight arms, heels on the floor, body in one straight line."
+          "text": "Hang from the bar with straight arms, feet flat on the floor, body in one straight line."
         },
         {
           "phase": "Pull",
@@ -3855,7 +3855,7 @@
       "setup": [
         "Set a fixed bar at about chest height; the higher the bar, the easier the row.",
         "Hold it with straight arms, hands a little wider than the shoulders, so your chest comes up to the bar.",
-        "Heels on the floor; brace so the body is in one straight line."
+        "Walk your feet under the bar, soles flat; brace so the body is in one straight line."
       ],
       "cues": [
         {
