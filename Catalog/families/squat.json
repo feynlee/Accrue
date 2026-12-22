@@ -15208,7 +15208,6 @@
           "elbowFlex": 135,
           "note": "Stand tall, heels on the raised edge, toes out a little; the weight on the front of the shoulders or at the chest.",
           "refs": [
-            "hk-squat",
             "gullett2009"
           ]
         },
@@ -15341,7 +15340,6 @@
           "cue": "Keep the whole foot pressed down on the plate and the floor.",
           "why": "The raised heel lets the knees travel further forward and the trunk stay more upright.",
           "refs": [
-            "hk-squat",
             "straub2024"
           ]
         }
@@ -15436,7 +15434,6 @@
           "elbowFlex": 135,
           "note": "Stand tall, heels on the raised edge, toes out a little; arms ready to reach forward.",
           "refs": [
-            "hk-squat",
             "gullett2009"
           ]
         },
@@ -15559,7 +15556,6 @@
           "cue": "Keep the whole foot pressed down on the plate and the floor.",
           "why": "The raised heel lets the knees travel further forward and the trunk stay more upright.",
           "refs": [
-            "hk-squat",
             "straub2024"
           ]
         }
@@ -15634,7 +15630,6 @@
       "match": "^(barbell\\ elevated\\ heel\\ squat|bodyweight\\ elevated\\ heel\\ squat|bodyweight\\ heel\\ elevated\\ squat)$",
       "change": "A squat with the heels on a wedge or small plates: the knees travel further forward and the trunk stays more upright, which helps stiff ankles and works the front of the thighs more.",
       "refs": [
-        "hk-squat",
         "straub2024"
       ],
       "keyframes": [
@@ -15658,7 +15653,6 @@
           },
           "note": "Stand tall, heels on the raised edge, toes out a little; brace, any bar tight on the upper back.",
           "refs": [
-            "hk-squat",
             "straub2024"
           ]
         },
@@ -15794,7 +15788,6 @@
           "cue": "Keep the whole foot pressed down on the plate and the floor.",
           "why": "The raised heel lets the knees travel further forward and the trunk stay more upright.",
           "refs": [
-            "hk-squat",
             "straub2024"
           ]
         }
@@ -15893,7 +15886,6 @@
           },
           "note": "Stand tall, heels on the raised edge; the pads on the shoulders, hands on the handles in front.",
           "refs": [
-            "hk-squat",
             "straub2024"
           ]
         },
@@ -16029,7 +16021,6 @@
           "cue": "Keep the whole foot pressed down on the plate and the floor.",
           "why": "The raised heel lets the knees travel further forward and the trunk stay more upright.",
           "refs": [
-            "hk-squat",
             "straub2024"
           ]
         }
@@ -19515,8 +19506,7 @@
       "change": "The bar sits lower on the back, on the rear shoulders below the ridge of the shoulder blades: the trunk leans further forward and the knees bend a little less, which puts more of the work on the hips.",
       "refs": [
         "glassbrook2019",
-        "barbelllogic-squat",
-        "hk-squat"
+        "barbelllogic-squat"
       ],
       "keyframes": [
         {
@@ -19539,8 +19529,7 @@
           },
           "note": "Bar on the rear shoulders, below the ridge of the shoulder blades; hands outside the shoulders, just wide enough to keep the wrists straight.",
           "refs": [
-            "barbelllogic-squat",
-            "hk-squat"
+            "barbelllogic-squat"
           ]
         },
         {
@@ -19564,8 +19553,7 @@
           "note": "Hips go back as the knees bend; the chest leans forward more than in a high-bar squat, bar over mid-foot.",
           "refs": [
             "glassbrook2019",
-            "barbelllogic-squat",
-            "hk-squat"
+            "barbelllogic-squat"
           ]
         },
         {
@@ -19613,8 +19601,7 @@
           },
           "note": "Drive the hips up and back toward the bar; chest and hips rise together.",
           "refs": [
-            "barbelllogic-squat",
-            "hk-squat"
+            "barbelllogic-squat"
           ]
         },
         {
