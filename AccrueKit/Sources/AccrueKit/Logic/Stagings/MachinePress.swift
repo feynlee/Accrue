@@ -126,6 +126,10 @@ struct MachinePressStaging: BodyStaging {
         /// Arms' length is measured from the shoulders where the straightest keyframe puts them,
         /// not where they start: an overhead press shrugs them up at the top.
         var topShoulders = false
+        /// How far the front end of a palms-in grip dips below the line of its lever arm, in
+        /// degrees. The grip is fixed on the arm at this angle, so that the wrist stays near
+        /// straight from the start of the press to the top.
+        var dip = 0.0
     }
 
     static let gripRadius = 0.016, stackHeight = 1.75
@@ -275,7 +279,7 @@ struct MachinePressStaging: BodyStaging {
             // Handles wide enough for the forearms to stand upright over the elbows.
             (setup.lean, setup.pitch, setup.near, setup.drop, setup.half) = (8, 84, 0.12, 0.12, 0.33)
             setup.topShoulders = true
-            if words.contains("hammer") { (setup.neutral, setup.half) = (true, 0.26) }
+            if words.contains("hammer") { (setup.neutral, setup.half, setup.dip) = (true, 0.26, 22) }
         case "row":
             guard guide.subtypeID == "seated", words.contains("row"),
                   words.isSubset(of: ["lever", "seated", "row", "plate", "loaded", "v", "2", "3", "high", "low", "narrow",
@@ -333,7 +337,10 @@ struct MachinePressStaging: BodyStaging {
     func handle(_ m: Double, _ angle: Double) -> (at: V, grip: V) {
         let arm = along * sin(angle) - across * cos(angle)
         let at = pivot + arm * radius + V(-m * setup.half, 0, 0)
-        return (at, setup.neutral ? arm : V(setup.under ? m : -m, 0, 0))
+        guard setup.neutral else { return (at, V(setup.under ? m : -m, 0, 0)) }
+        // The other way across the arm's swing, which is the way the arm goes as it rises.
+        let rise = along * cos(angle) + across * sin(angle), dip = setup.dip * .pi / 180
+        return (at, arm * cos(dip) - rise * sin(dip))
     }
 
     /// The posed body, and how far the arms have swung.
@@ -374,7 +381,7 @@ struct MachinePressStaging: BodyStaging {
             let hinge = pivot + V(-m * armX, 0, 0)
             if setup.neutral {
                 // The arm ends in the grip itself.
-                let arm = (handle.at - hinge).unit
+                let arm = setup.dip == 0 ? (handle.at - hinge).unit : handle.grip
                 p.append(Plan.rod(hinge, handle.at - arm * 0.07, 0.02, .metal))
                 p.append(Plan.rod(handle.at - arm * 0.07, handle.at + arm * 0.07, Self.gripRadius, .dark))
             } else {
