@@ -121,6 +121,7 @@ struct CableStagingTests {
         #expect(try (kind("cable wide neutral grip pulldown") as? PulldownGripStaging)?.handle == .parallelBar)
         #expect(try (kind("cable seated wide-grip row") as? SeatedRowGripStaging)?.handle == .barOver)
         #expect(try (kind("cable rope seated row") as? SeatedRowGripStaging)?.handle == .rope)
+        #expect(try (kind("cable rope crossover seated row") as? SeatedRowGripStaging)?.handle == .rope)
         #expect(try kind("cable low seated row") is SeatedRowStaging)
         // The starters keep their own stagings.
         #expect(try kind("cable pulldown") is PulldownStaging)
@@ -130,7 +131,7 @@ struct CableStagingTests {
                      "cable overhead triceps extension (rope attachment)", "cable kickback", "cable one arm inner biceps curl",
                      "cable preacher curl", "cable drag curl", "cable seated unilateral bicep curl", "cable lying face pull",
                      "cable standing one arm face pull", "band face pull", "cable rear pulldown", "cable one arm lat pulldown",
-                     "cable lateral pulldown (with rope attachment)", "band kneeling pulldown", "cable front seated row", "cable decline seated wide-grip row", "cable rope crossover seated row",
+                     "cable lateral pulldown (with rope attachment)", "band kneeling pulldown", "cable front seated row", "cable decline seated wide-grip row",
                      "cable standing row (v-bar)", "cable seated one arm alternate row", "cable kneeling leaning forward one arm row",
                      "cable low fly", "cable upper chest crossovers", "cable decline fly", "cable single arm bear fly", "cable one arm incline press",
                      "cable press on exercise ball", "cable shoulder press", "cable seated crunch", "cable incline close grip curl", "cable seated overhead curl", "cable incline skull crusher",

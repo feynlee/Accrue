@@ -24,6 +24,8 @@ struct SeatedRowGripStaging: BodyStaging {
     static let barRadius = 0.014
     /// Half the distance between the hands on the rope with the arms long, and at the belly.
     static let ropeFar = 0.06, ropeNear = 0.19
+    /// Crossed: how far each hand starts past the middle, and half the height between them.
+    static let crossFar = 0.07, crossUp = 0.04
     /// Half the distance between the close handle's two grips, and how far ahead of them its swivel is.
     static let closeHalf = 0.07, closeEye = 0.16
     /// A stirrup's ring ahead of its grip, and how far to the side one hand finishes.
@@ -33,6 +35,10 @@ struct SeatedRowGripStaging: BodyStaging {
     /// A high wheel's height above the hip joints, the mast's height, and the floor row's
     /// wheel: its height and how far beyond the feet it stands.
     static let highAbove = 1.3, mastTop = 2.2, floorWheel = 0.36, beyondFeet = 0.42
+    /// How much more room than on a bench the buttocks need on a hard floor.
+    static let floorSit = 0.045
+    /// A level pull: the wheel's height above the hip joints, at the height the hand finishes.
+    static let levelAbove = 0.3
     /// How far above the thorax joint a high row's hands finish: just under shoulder height.
     static let highTop = 0.26
 
@@ -45,6 +51,8 @@ struct SeatedRowGripStaging: BodyStaging {
     let from: Pulley
     /// The ends of the bar are bent back toward the body, beyond the hands.
     let bent: Bool
+    /// The hands start crossed on the rope, each past the middle on the other hand's side.
+    let crossed: Bool
     /// The legs' fit when the row is done on the knees.
     let posture: PostureStaging?
     let kinds: [PropKind]
@@ -61,7 +69,7 @@ struct SeatedRowGripStaging: BodyStaging {
     private(set) var slack = 0.0
 
     init?(_ guide: HowToGuide, _ body: Body3D, handle: Handle, halfGrip: Double = 0, seat: Seat = .bench,
-          from: Pulley = .low, bent: Bool = false) {
+          from: Pulley = .low, bent: Bool = false, crossed: Bool = false) {
         // The bench, the foot plates and the stack are the starter row's.
         guard let machine = SeatedRowStaging(guide, body) else { return nil }
         let radius = handle == .rope ? CableKit.rope : handle == .close || handle == .single ? SeatedRowStaging.gripRadius : Self.barRadius
@@ -75,6 +83,7 @@ struct SeatedRowGripStaging: BodyStaging {
         self.halfGrip = handle == .close ? Self.closeHalf : halfGrip
         self.seat = seat
         self.from = from
+        self.crossed = crossed
         self.bent = bent
         progress = PullProgress(guide.keyframes)
         grips = ["r": r, "l": l]
@@ -93,7 +102,7 @@ struct SeatedRowGripStaging: BodyStaging {
         case .floor:
             // Sitting on the floor with the legs out and a little bent, the soles on plates.
             let ankle = body.ankleHeight + 0.01
-            hip = V(0, 0, MachineFit.seat + 0.005)
+            hip = V(0, 0, MachineFit.seat + Self.floorSit)
             let leg = Body3D.span((rKnee - rHip).length, (rAnkle - rKnee).length, bend: 22)
             let out = 0.045, drop = hip.z - ankle
             let forward = max(0, leg * leg - drop * drop - out * out).squareRoot()
@@ -127,7 +136,10 @@ struct SeatedRowGripStaging: BodyStaging {
             switch from {
             case .high: wheel = V(0, machine.pulley.y, hip.z + Self.highAbove)
             case .overhead: wheel = V(0, -Self.overheadAhead, Self.mastTop - 0.2)
-            case .low: wheel = V(0, feet - Self.beyondFeet, Self.floorWheel)
+            case .low:
+                // A "horizontal" row has its wheel at the height of the lower chest.
+                let level = seat == .knees && LegLoad.words(guide).contains("horizontal")
+                wheel = V(0, feet - Self.beyondFeet, level ? hip.z + Self.levelAbove : Self.floorWheel)
             }
             leaves = V(0, 1, -1)
             let station = CableKit.mastStation(pulley: wheel, top: Self.mastTop)
@@ -172,7 +184,8 @@ struct SeatedRowGripStaging: BodyStaging {
         }
         let thorax = g["thorax"] ?? .identity
         let u = progress(pose)
-        let half = handle == .rope ? Self.ropeFar + (Self.ropeNear - Self.ropeFar) * u * u * (3 - 2 * u) : halfGrip
+        let start = crossed ? -Self.crossFar : Self.ropeFar
+        let half = handle == .rope ? start + (Self.ropeNear - start) * u * u * (3 - 2 * u) : halfGrip
 
         // The squeeze: a bar against the belly, or the rope's ends drawn past the ribs. From a
         // high wheel the handle comes to the top of the chest instead.
@@ -225,6 +238,8 @@ struct SeatedRowGripStaging: BodyStaging {
         var hands: [String: V] = [:], across: [String: V] = [:], run: [String: V] = [:], poles: [String: V] = [:]
         for (s, m) in handle == .single ? [("r", 1.0)] : [("r", 1.0), ("l", -1.0)] {
             hands[s] = centre + V(-m * half, 0, 0)
+            // The right hand passes over the left as they uncross.
+            if crossed { hands[s]?.z += m * Self.crossUp * (1 - u * u) }
             switch handle {
             case .single:
                 // The grip stands square across the cable, thumb up, the elbow close to the side.
