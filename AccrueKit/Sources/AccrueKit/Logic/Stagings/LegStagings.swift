@@ -766,6 +766,8 @@ struct SquatStaging: BodyStaging {
         if carry == .sides { (half, out) = (hip.x + 0.05, 12) }
         if hinge { (half, out) = (hip.x + 0.07, 12) }
         if name.contains("narrow") { (half, out) = (hip.x + 0.03, 8) }
+        // A bell that hangs between two supports needs room between them.
+        if setup.deficit?.support == .steps, carry == .hang(kettlebell: true) { half = max(half, 0.25) }
         let feet = [("r", -1.0), ("l", 1.0)].compactMap {
             body.footprint($0.0, x: $0.1 * half, y: 0, turnout: out, floor: setup.deficit?.height ?? 0)
         }
@@ -781,13 +783,13 @@ struct SquatStaging: BodyStaging {
         // an upright trunk.
         if carry == .plate(reach: true) || carry == .path(.mace) { lifter.upright = LegLoad.uprightTrunk }
         // The hips rest on the box, which takes part of the weight.
-        if guide.subtypeID == "box" { lifter.seatLean = 0.13 }
+        if guide.subtypeID == "box" { lifter.seatLean = 0.09 }
         if setup.bandUnder { lifter.closed = true }
         // A bar held behind the legs stops with its plates just off the floor.
-        if carry == .path(.behind(bar: true)) { (lifter.lowest, lifter.barMass) = (LegWeights.plateRadius + 0.005, 1.0) }
+        if carry == .path(.behind(bar: true)) { (lifter.lowest, lifter.barMass) = (LegWeights.plateRadius + 0.005, 0.8) }
         if carry == .trapBar { lifter.lowest = LegWeights.plateRadius + 0.005 }
         // The bar held on long arms in front stops with its plates clear of the floor.
-        if guide.subtypeID == "upright-row" { lifter.lowest = LegWeights.plateRadius + 0.06 }
+        if guide.subtypeID == "upright-row" { (lifter.lowest, lifter.barMass) = (LegWeights.plateRadius + 0.03, 1.0) }
         // A bottle held by its neck between the legs stops just off the floor.
         if carry == .bottle(hang: true) { lifter.lowest = 0.29 }
         // Raised heels let the knees travel further forward and the trunk stand more upright
@@ -815,7 +817,7 @@ struct SquatStaging: BodyStaging {
             var grip = SquatGear.supportGrip
             if guide.subtypeID == "hold" { grip.z = SquatGear.lowGrip }
             lifter.support = grip
-            lifter.leanBack = 0.08
+            lifter.leanBack = 0.15
         }
         // On tiptoe: the heels high off the floor all the way down and up.
         if setup.tiptoe { lifter.raise = SquatGear.tiptoe }
@@ -836,6 +838,8 @@ struct SquatStaging: BodyStaging {
         }
         // Straps take a little of the weight: the hips sit further back.
         if case .straps(let strap) = carry, strap != .towel { lifter.leanBack = 0.1 }
+        // One strap for a pull: the lifter hangs back from it on a long arm at the bottom.
+        if carry == .straps(.pull) { (lifter.leanBack, lifter.leanWithDepth, lifter.upright, lifter.sitBack) = (0.3, true, 0.6, 0.6) }
         // A towel round a post: the lifter hangs back from it on long arms at the bottom, the
         // body leaning back from the ankles at the top, the trunk kept upright.
         if carry == .straps(.towel) {

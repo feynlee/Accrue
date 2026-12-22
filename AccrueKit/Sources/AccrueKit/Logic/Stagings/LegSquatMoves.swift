@@ -38,9 +38,11 @@ enum LegMoves {
 
     /// How high the middle of the hip joints is when sitting on the floor, and how far behind
     /// the ankles they are.
-    static let sitHip = 0.14, sitBehind = 0.3
+    static let sitHip = 0.165, sitBehind = 0.3
+    /// How much further out the front knee points in a half kneel, to be over its foot, in degrees.
+    static let halfKneel = 12.0
     /// How much further out the knees point when sitting on the floor, in degrees.
-    static let sitKnees = 40.0
+    static let sitKnees = 22.0
     /// How far the bone heads of the back are above the floor when lying on it.
     static let backDepth = 0.11
 }
@@ -90,7 +92,8 @@ extension SquatStaging.Lifter {
         let rootS = body.stand(&stood, on: prints, knee: knee, kneeTurn: turnout, load: carried, sitBack: sitBack)["pelvis"] ?? V(0, 0, 0)
 
         let shin = (body.head["foot.r"].flatMap { a in body.head["shin.r"].map { (a - $0).length } }) ?? 0.42
-        let pad = PostureStaging.kneePad, instep = PostureStaging.instep
+        // The skin under a kneeling shin is a little below the shared measures on this model.
+        let pad = PostureStaging.kneePad + 0.022, instep = PostureStaging.instep + 0.025
         let back = max(0.05, shin * shin - pow(pad - instep, 2)).squareRoot()
         // The hips over the kneeling knees, as far as the legs kneel.
         var sum = V(0, 0, 0), weight = 0.0, most = 0.0
@@ -123,7 +126,7 @@ extension SquatStaging.Lifter {
             // Rolled all the way back, the legs stay as the angles hold them, the feet in the air.
             if roll >= 0.999 { continue }
             let k = min(1, max(0, LegMoves.value(pose, f.side == "r" ? "kneelR" : "kneelL")))
-            let m = f.side == "r" ? 1.0 : -1.0, a = (turnout + LegMoves.sitKnees * sit) * .pi / 180
+            let m = f.side == "r" ? 1.0 : -1.0, a = (turnout + LegMoves.sitKnees * sit + LegMoves.halfKneel * most * (1 - k)) * .pi / 180
             let stand = f.ankle + V(0, 0, lift[f.side] ?? 0)
             let kneel = V(f.ankle.x, f.ankle.y + back, instep)
             // On its way the foot comes up off the floor, clear of it.

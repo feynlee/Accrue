@@ -70,7 +70,8 @@ struct SquatSetup: Sendable {
             return true
         }
         // What the feet stand on.
-        let heels = take("elevated", "heel") || take("heel", "elevated") || take("elevated")
+        // (A hack squat with free weights raises the heels to reach level thighs.)
+        let heels = take("elevated", "heel") || take("heel", "elevated") || take("elevated") || subtype == "hack"
         var deficit: Deficit?
         if take("from", "deficit") || take("deficit") || take("with", "platform") { deficit = Deficit(height: 0.1, support: .platform) }
         if take("off", "benches") { deficit = Deficit(height: SquatGear.benchTop, support: .benches) }
@@ -319,10 +320,10 @@ extension LegLoad {
 
     /// Where a zercher bar lies, and where the hands are clasped, from the joint at the base of
     /// the neck in the rib cage's axes: the bar low in front of the ribs, the fists at the chest.
-    static let zercherBar = V(0, -0.27, -0.36), zercherFists = V(0, -0.3, -0.08)
+    static let zercherBar = V(0, -0.27, -0.36), zercherFists = V(0, -0.33, -0.08)
     /// A sandbag hugged upright against the chest: its middle from the base of the neck in the rib
     /// cage's axes, its radius and half its length.
-    static let bagAtChest = V(0, -0.255, -0.2), bagRadius = 0.115, bagHalf = 0.27
+    static let bagAtChest = V(0, -0.275, -0.2), bagRadius = 0.115, bagHalf = 0.27
     /// A plate held to the chest: its middle from the base of the neck, and its radius.
     static let plateAtChest = V(0, -0.29, -0.2), plateRadius = 0.16
 
@@ -552,7 +553,7 @@ extension LegLoad {
                 } else {
                     // The handle in front of the shoulder, its back head resting on the top of it,
                     // the elbows pointing ahead at about shoulder height.
-                    let point = shoulder + thorax * V(m * 0.015, -0.1, 0.08)
+                    let point = shoulder + thorax * V(m * 0.015, -0.11, 0.1)
                     let along = thorax * V(0, -1, 0)
                     body.hold(s, grip, at: point, across: along, pole: thorax * V(m * 0.15, -1, 0.05), &g, h)
                     held += [point, point + along]
@@ -775,7 +776,7 @@ enum SquatGear {
             let wide = 2 * (feet.map { abs($0.ankle.x) }.max() ?? 0.2) + 0.4
             return ([Plan.box(V(0, (front + back) / 2, d.height / 2), (wide, back - front, d.height), .wood)], [.step])
         case .steps:
-            return (feet.map { f in Plan.box(V(f.ankle.x, (front + back) / 2, d.height / 2), (0.3, back - front, d.height), .wood) },
+            return (feet.map { f in Plan.box(V(f.ankle.x, (front + back) / 2, d.height / 2), (0.28, back - front, d.height), .wood) },
                     [.step])
         case .bosu:
             // The dome on the floor, the flat platform on top.
@@ -872,7 +873,10 @@ enum SquatGear {
                 }
             case .keyframed(.rope):
                 // The cable to the rope's knot, between the fists.
-                let knot = held.count == 2 ? (held[0] + held[1]) * 0.5 + (pulley - (held[0] + held[1]) * 0.5).unit * 0.08 : at
+                // Each arm of the rope keeps its length.
+                let mid = held.count == 2 ? (held[0] + held[1]) * 0.5 : at
+                let spread = held.count == 2 ? (held[1] - held[0]).length / 2 : 0
+                let knot = mid + (pulley - mid).unit * max(0.0004, 0.16 * 0.16 - spread * spread).squareRoot()
                 p.append(Plan.rod(pulley, knot, 0.005, .cable))
                 for h in held { p.append(Plan.rod(knot, h, 0.012, .dark)) }
             default:
@@ -919,7 +923,7 @@ enum SquatGear {
                 var path = [floor]
                 if let k = frame.heads["shin.\(f.side)"] {
                     let knee = V(k[0], k[1], k[2])
-                    path.append(knee + V(-m * 0.08, 0, 0))
+                    path.append(knee + V(-m * 0.1, 0, 0))
                 }
                 path.append(hand)
                 // Low in the squat the band is shorter than its resting length and hangs slack

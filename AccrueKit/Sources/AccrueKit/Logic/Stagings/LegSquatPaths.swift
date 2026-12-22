@@ -169,7 +169,7 @@ enum LegPath: Sendable, Equatable {
         let shoulders = (rs + ls) * 0.5
         let half: Double, clear: Double, side: Double
         switch self {
-        case .behind(let bar): (half, clear, side) = (bar ? Self.behindBar : Self.behindBells, bar ? 0.03 : 0.075, 1)
+        case .behind(let bar): (half, clear, side) = (bar ? Self.behindBar : Self.behindBells, bar ? 0.022 : 0.08, 1)
         case .uprightRow: (half, clear, side) = (Self.rowHalf, 0.03, -1)
         default: return nil
         }
@@ -182,7 +182,7 @@ enum LegPath: Sendable, Equatable {
                 return a.y + (b.y - a.y) * t + side * (ra + (rb - ra) * t) * (1 + slope * slope).squareRoot()
             }
             if side < 0 { return z > knee.z ? line(hip, knee, 0.09, 0.06) : line(knee, ankle, 0.06, 0.045) }
-            return z > knee.z ? line(hip, knee, 0.12, 0.07) : line(knee, ankle, 0.08, 0.05)
+            return z > knee.z ? line(hip, knee, 0.105, 0.065) : line(knee, ankle, 0.075, 0.05)
         }
         var z = shoulders.z - r, y = shoulders.y
         for _ in 0..<12 {
@@ -280,7 +280,10 @@ enum LegPath: Sendable, Equatable {
             // The bell hangs under the hands at the chest and in front; rolled back it lies
             // past them, over the face.
             let k = min(1, max(0, u - 1))
-            return [at, at + mixV(V(0, 0, -1), V(0, 0, 1), k).unit]
+            // Lying on the back it lies along the chest, not in it.
+            let lying = min(1, max(0, 1 - 2 * (thorax * V(0, 0, 1)).z))
+            let rest = mixV(V(0, 0, -1), thorax * V(0, -0.3, -1), lying)
+            return [at, at + mixV(rest, V(0, 0, 1), k).unit]
         case .mace:
             // One hand above the other on the upright handle, elbows down and a little out.
             for (s, m) in sides {
