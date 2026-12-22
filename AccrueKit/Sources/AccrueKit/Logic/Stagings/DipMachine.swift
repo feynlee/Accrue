@@ -63,8 +63,9 @@ struct DipMachineStaging: BodyStaging {
             p.append(Plan.box(V(x, column + 0.2, 0.02), (0.07, 0.9, 0.04), .metal))
         }
         p.append(Plan.rod(pivot - V(leverX + 0.05, 0, 0), pivot + V(leverX + 0.05, 0, 0), 0.022, .metal))
-        p.append(Plan.box(V(0, column, 0.02), (2 * leverX + 0.16, 0.07, 0.04), .metal))
-        p.append(Plan.box(V(0, column / 2, 0.02), (0.08, -column + 0.2, 0.04), .metal))
+        // In front of the toes.
+        p.append(Plan.box(V(0, column - 0.16, 0.02), (2 * leverX + 0.16, 0.07, 0.04), .metal))
+        p.append(Plan.box(V(0, column / 2 - 0.08, 0.02), (0.08, -column + 0.2, 0.04), .metal))
         if !plates { p += stackFrame(y: column - 0.4, height: Self.stackHeight)
             p.append(Plan.box(V(0, column - 0.2, 0.02), (0.08, 0.4, 0.04), .metal)) }
         fixed = p

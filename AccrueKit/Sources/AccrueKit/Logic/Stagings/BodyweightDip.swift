@@ -229,7 +229,7 @@ struct BenchDipStaging: BodyStaging {
     /// How high the ankle is when the foot rests on the back of its heel with the toes up.
     static func heelLift(_ body: Body3D, toesUp: Double) -> Double {
         let heel = M.x(-toesUp) * V(0, 0.03, -(body.ankleHeight - 0.036))
-        return 0.036 - heel.z
+        return 0.046 - heel.z
     }
 
     /// Where the middle knuckle of each hand rests: on the edge, so the fingers hang over it.
@@ -280,10 +280,10 @@ struct BenchDipStaging: BodyStaging {
             let up = V(1, 0, 0).cross(line).unit * (line.y < 0 ? -1 : 1)
             // The more the thighs tip up, the further from the belly it has to lie.
             let tip = max(0, line.z), radius = load == .plate ? 0.125 : 0.06
-            let along = min(0.36, radius + (0.14 + 0.16 * tip) / max(0.5, -line.y))
+            let along = min(0.36, radius + (load == .plate ? 0 : 0.035) + (0.14 + 0.16 * tip) / max(0.5, -line.y))
             let lap = V(0, hip.y, hip.z) + line * along
             // The thighs get thinner toward the knees.
-            let thin = 0.12 * max(0, along - 0.25)
+            let thin = (load == .plate ? 0.12 : 0.06) * max(0, along - 0.25)
             if load == .plate {
                 props.append(Plan.disc(lap + up * (0.105 - thin), axis: up, radius: radius, thickness: 0.035, .plate))
             } else {
