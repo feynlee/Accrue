@@ -37,6 +37,17 @@ struct BenchUprightStaging: BodyStaging {
     let tilt: Double
     /// Hands close together in front of the breastbone.
     let close: Bool
+    /// Palms pressed flat together (a chair press): the open hands meet on the middle line.
+    let palms: Bool
+    /// The palm-press fingers are posed round a very wide bar, so they lie nearly straight.
+    static let palmRadius = 2.0
+    /// How far each hand's bones run in toward the middle line from the palm's plane: the heel
+    /// of the hand is thicker than the knuckles. The fingers bend back as far at the knuckles,
+    /// so they lie flat on the palm's plane too.
+    static let palmInward = 12.0
+    static let fingerBack = -0.6
+    /// Those nearly straight fingers' turns, for each side.
+    private(set) var flatFingers: [String: [String: Body3D.M]] = [:]
     /// Only the right arm presses; the arms work against each other (one pushes, one pulls).
     let oneArm, opposed: Bool
     /// Palms turned up; palms facing each other.
@@ -73,10 +84,21 @@ struct BenchUprightStaging: BodyStaging {
         default: return nil
         }
         guard let first = guide.keyframes.first?.pose else { return nil }
+        palms = guide.subtypeID?.hasPrefix("chair") == true
         let radius = load == .landmine ? 0.025 : load == .hands ? BenchStagings.openHand : BenchStagings.dumbbellHandle
         guard let r = body.grip("r", radius: radius), let l = body.grip("l", radius: radius) else { return nil }
         self.body = body
         grips = ["r": r, "l": l]
+        if palms {
+            guard let fr = body.grip("r", radius: Self.palmRadius), let fl = body.grip("l", radius: Self.palmRadius) else { return nil }
+            func flat(_ g: HandGrip) -> [String: Body3D.M] {
+                let back = M.axis(g.across, Self.fingerBack * Self.palmInward)
+                return g.turns.reduce(into: [:]) { out, e in
+                    out[e.key] = e.key.hasPrefix("f1") ? e.value : back * e.value
+                }
+            }
+            flatFingers = ["r": flat(fr), "l": flat(fl)]
+        }
         progress = PullProgress(guide.keyframes)
         oneArm = has("one arm", "single arm")
         // Pushing against pulling, or alternating arms: one hand goes out as the other comes in.
@@ -259,12 +281,45 @@ struct BenchUprightStaging: BodyStaging {
         return (inside, outside)
     }
 
+    /// A palm press: where side `s`'s hand must hold its (very wide) bar so the palm lies flat on
+    /// the middle line, the fingers' direction and the bar's line. `u` is 0 at arms' length and 1
+    /// by the chest.
+    func pressPalm(_ h: [String: V], _ s: String, _ m: Double, _ u: Double) -> (at: V, across: V, fingers: V)? {
+        guard let shoulder = h["humerus.\(s)"], let rs = body.head["humerus.\(s)"], let re = body.head["ulna.\(s)"],
+              let rw = body.head["hand.\(s)"], let k2 = body.head["f2a.\(s)"], let k5 = body.head["f5a.\(s)"] else { return nil }
+        let t = tilt * .pi / 180
+        let press = V(0, -cos(t), sin(t))
+        // By the chest the fingers tip up about 30° from the press line; at arms' length they
+        // point along it.
+        let up = t + 30 * u * .pi / 180
+        let fingers = V(0, -cos(up), sin(up))
+        var across = V(m, 0, 0).cross(fingers).unit
+        if across.z > 0 { across = across * -1 }
+        // The bones of each hand run in toward the middle line while the palms lie flat on it.
+        let inward = Self.palmInward * .pi / 180
+        let palm = V(m, 0, 0)
+        let bones = (fingers * cos(inward) + palm * sin(inward)).unit
+        let medial = (palm * cos(inward) - fingers * sin(inward)).unit
+        // The knuckle line sits a palm's half-thickness from the middle line.
+        let knuckle = ((k2 + k5) * 0.5 - rw).length
+        let x = -m * 0.013
+        let span = Body3D.span((re - rs).length, (rw - re).length, bend: 8)
+        let aside = x - shoulder.x
+        let wristOut = V(x, shoulder.y, shoulder.z) + press * max(0.05, span * span - aside * aside).squareRoot()
+        let outside = wristOut + press * knuckle
+        let z = shoulder.z - 0.1 + sin(t) * 0.08
+        let inside = V(x, min(CableKit.front(h, at: z), shoulder.y) - 0.12, z)
+        let k = mix(outside, inside, u)
+        let at = k + medial * (BenchStagings.openHand + 0.02) - bones * 0.018
+        return (at, across, bones)
+    }
+
     /// The body for one pose, where each hand is and the way its handle runs.
     func solve(_ pose: JointPose) -> (frame: BodyFrame, holds: [(at: V, across: V)]) {
         var (g, h) = posed(pose)
         let u = progress(pose)
         let thorax = g["thorax"] ?? .identity
-        let flare = min(85, max(15, (pose.angles["shoulderAbd"] ?? 40) + (neutral ? -15 : 5))) * .pi / 180
+        let flare = min(palms ? 125 : 85, max(15, (pose.angles["shoulderAbd"] ?? 40) + (palms ? 35 : neutral ? -15 : 5))) * .pi / 180
         var holds: [(at: V, across: V)] = []
         for (s, m) in [("r", 1.0), ("l", -1.0)] {
             guard let grip = grips[s] else { continue }
@@ -300,6 +355,26 @@ struct BenchUprightStaging: BodyStaging {
                 across = V(under ? m : -m, 0, 0)
             }
             let pole = thorax * V(-m * sin(flare), 0.25, -cos(flare))
+            if palms, let p = pressPalm(h, s, m, own) {
+                // The wrist bends back as far as keeps the fingers pointing along the press
+                // (and tipped up by the chest), so the two palms stay flat against each other.
+                var flat = grip
+                flat.turns = flatFingers[s] ?? grip.turns
+                // The thumbs lie along the first fingers, not wrapped round the bar.
+                for bone in ["f1a", "f1b", "f1c"] { flat.turns["\(bone).\(s)"] = .identity }
+                let sign = grip.across.cross(grip.along).dot(grip.palm) > 0 ? -1.0 : 1.0
+                for _ in 0..<4 {
+                    body.hold(s, flat, at: p.at, across: p.across, pole: pole, &g, h)
+                    let hand = g["hand.\(s)"] ?? .identity
+                    let now = hand * grip.along
+                    let a = p.across.unit
+                    let miss = atan2(now.cross(p.fingers).dot(a), now.dot(p.fingers)) * 180 / .pi
+                    flat.wristBack += sign * miss
+                }
+                body.hold(s, flat, at: p.at, across: p.across, pole: pole, &g, h)
+                holds.append((p.at, p.across))
+                continue
+            }
             body.hold(s, grip, at: at, across: across, pole: pole, &g, h)
             holds.append((at, across))
         }

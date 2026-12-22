@@ -3003,7 +3003,7 @@
           "id": "flare",
           "name": "Elbows flare out",
           "looks": "Elbows go straight out to the sides, level with the shoulders, with the hands at the chest.",
-          "fix": "Keep the elbows about 45-60° from the sides, a little below the hands.",
+          "fix": "Keep the elbows about 45° from the sides, about level with the hands, forearms near level.",
           "why": "Wide elbows load the front of the shoulder and the AC joint.",
           "pose": {
             "shoulderAbd": 30
@@ -3166,7 +3166,7 @@
           "id": "flare",
           "name": "Elbows flare out",
           "looks": "Elbows go straight out to the sides, level with the shoulders, with the hands at the chest.",
-          "fix": "Keep the elbows about 45-60° from the sides, a little below the hands.",
+          "fix": "Keep the elbows about 45° from the sides, about level with the hands, forearms near level.",
           "why": "Wide elbows load the front of the shoulder and the AC joint.",
           "pose": {
             "shoulderAbd": 30
@@ -3329,7 +3329,7 @@
           "id": "flare",
           "name": "Elbows flare out",
           "looks": "Elbows go straight out to the sides, level with the shoulders, with the hands at the chest.",
-          "fix": "Keep the elbows about 45-60° from the sides, a little below the hands.",
+          "fix": "Keep the elbows about 45° from the sides, about level with the hands, forearms near level.",
           "why": "Wide elbows load the front of the shoulder and the AC joint.",
           "pose": {
             "shoulderAbd": 30
