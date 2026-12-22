@@ -994,7 +994,8 @@
   "equipment": "cable-stack",
   "mods": {
    "side": "alternating"
-  }
+  },
+  "subtype": "cable"
  },
  "0149": {
   "family": "triceps-extension",
@@ -1493,7 +1494,8 @@
  "0219": {
   "family": "overhead-press",
   "name": "cable shoulder press",
-  "equipment": "cable-stack"
+  "equipment": "cable-stack",
+  "subtype": "cable"
  },
  "0220": {
   "family": "shrug",
@@ -3916,7 +3918,7 @@
  "0587": {
   "family": "overhead-press",
   "name": "lever military press",
-  "subtype": "seated",
+  "subtype": "machine",
   "equipment": "machine"
  },
  "0588": {
@@ -3941,7 +3943,7 @@
  "0590": {
   "family": "overhead-press",
   "name": "lever one arm shoulder press",
-  "subtype": "seated",
+  "subtype": "machine",
   "equipment": "machine",
   "mods": {
    "side": "single"
@@ -4049,7 +4051,7 @@
  "0603": {
   "family": "overhead-press",
   "name": "lever shoulder press",
-  "subtype": "seated",
+  "subtype": "machine",
   "equipment": "machine"
  },
  "0604": {
@@ -4575,7 +4577,8 @@
  "0698": {
   "family": "overhead-press",
   "name": "shoulder press (with band)",
-  "equipment": "band"
+  "equipment": "band",
+  "subtype": "band"
  },
  "0699": {
   "family": "push-up",
@@ -5528,7 +5531,7 @@
  "0869": {
   "family": "overhead-press",
   "name": "lever shoulder press v. 2",
-  "subtype": "seated",
+  "subtype": "machine",
   "equipment": "machine"
  },
  "0870": {
@@ -6179,7 +6182,8 @@
  "0997": {
   "family": "overhead-press",
   "name": "band shoulder press",
-  "equipment": "band"
+  "equipment": "band",
+  "subtype": "band"
  },
  "0998": {
   "family": "triceps-extension",
@@ -6583,7 +6587,8 @@
  "1012": {
   "family": "overhead-press",
   "name": "band twisting overhead press",
-  "equipment": "band"
+  "equipment": "band",
+  "subtype": "band"
  },
  "10120": {
   "family": "step-up",
@@ -9293,7 +9298,8 @@
   "equipment": "cable-stack",
   "mods": {
    "position": "kneeling"
-  }
+  },
+  "subtype": "cable"
  },
  "11261": {
   "family": "biceps-curl",
@@ -10539,7 +10545,8 @@
  "1209": {
   "family": "overhead-press",
   "name": "cable twisting overhead press",
-  "equipment": "cable-stack"
+  "equipment": "cable-stack",
+  "subtype": "cable"
  },
  "1210": {
   "family": "row",
@@ -12255,7 +12262,7 @@
  "1454": {
   "family": "overhead-press",
   "name": "lever seated shoulder press",
-  "subtype": "seated",
+  "subtype": "machine",
   "equipment": "machine",
   "mods": {
    "position": "seated"
@@ -14957,7 +14964,7 @@
  "1862": {
   "family": "overhead-press",
   "name": "lever cable shoulder press",
-  "subtype": "seated",
+  "subtype": "machine",
   "equipment": "machine"
  },
  "1863": {
@@ -16742,7 +16749,7 @@
  "2318": {
   "family": "overhead-press",
   "name": "lever shoulder press v. 3",
-  "subtype": "seated",
+  "subtype": "machine",
   "equipment": "machine"
  },
  "2321": {
@@ -19007,7 +19014,7 @@
  "2962": {
   "family": "overhead-press",
   "name": "lever seated hammer grip shoulder press",
-  "subtype": "seated",
+  "subtype": "machine",
   "equipment": "machine",
   "mods": {
    "position": "seated",
@@ -19158,7 +19165,8 @@
   "equipment": "band",
   "mods": {
    "side": "single"
-  }
+  },
+  "subtype": "band"
  },
  "2997": {
   "family": "pull-up",
@@ -19495,7 +19503,7 @@
  "3122": {
   "family": "overhead-press",
   "name": "resistance band seated shoulder press",
-  "subtype": "seated",
+  "subtype": "band",
   "equipment": "band",
   "mods": {
    "position": "seated"
@@ -24147,7 +24155,8 @@
   "equipment": "cable-stack",
   "mods": {
    "position": "kneeling"
-  }
+  },
+  "subtype": "cable"
  },
  "4011": {
   "family": "row",
@@ -25304,7 +25313,7 @@
  "4174": {
   "family": "overhead-press",
   "name": "lever reverse shoulder press (plate loaded)",
-  "subtype": "seated",
+  "subtype": "machine",
   "equipment": "machine"
  },
  "4175": {
@@ -28064,7 +28073,8 @@
  "4697": {
   "family": "overhead-press",
   "name": "band skier v. 2",
-  "equipment": "band"
+  "equipment": "band",
+  "subtype": "band"
  },
  "4698": {
   "family": "row",
@@ -30848,12 +30858,14 @@
   "equipment": "band",
   "mods": {
    "side": "single"
-  }
+  },
+  "subtype": "band"
  },
  "5205": {
   "family": "overhead-press",
   "name": "resistance band overhead shoulder press",
-  "equipment": "band"
+  "equipment": "band",
+  "subtype": "band"
  },
  "5206": {
   "family": "crunch-sit-up",
@@ -34137,7 +34149,8 @@
   "mods": {
    "position": "standing",
    "side": "single"
-  }
+  },
+  "subtype": "band"
  },
  "6441": {
   "family": "shoulder-rotation",
@@ -36523,7 +36536,8 @@
  "8364": {
   "family": "overhead-press",
   "name": "resistance band overhead shoulder press v. 2",
-  "equipment": "band"
+  "equipment": "band",
+  "subtype": "band"
  },
  "8365": {
   "family": "mobility-flow",
@@ -36837,7 +36851,8 @@
   "mods": {
    "position": "incline",
    "grip": "close"
-  }
+  },
+  "subtype": "cable"
  },
  "8663": {
   "family": "lateral-raise",
@@ -37797,7 +37812,8 @@
   "equipment": "barbell",
   "mods": {
    "position": "kneeling"
-  }
+  },
+  "subtype": "kneeling"
  },
  "9695": {
   "family": "overhead-press",

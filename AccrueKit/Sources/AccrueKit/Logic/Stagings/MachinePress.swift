@@ -215,7 +215,7 @@ struct MachinePressStaging: BodyStaging {
             }
             if words.contains("parallel") { (setup.neutral, setup.half) = (true, 0.25) }
         case "overhead-press":
-            guard guide.subtypeID == "seated", words.contains("press"),
+            guard guide.subtypeID == (guide.familyID == "overhead-press" ? "machine" : "seated"), words.contains("press"),
                   words.isSubset(of: ["lever", "military", "shoulder", "press", "v", "2", "3", "seated", "hammer", "grip", "one", "arm"])
             else { return nil }
             // Pressing straight up the line of the back pad: the axle is behind the shoulders.
