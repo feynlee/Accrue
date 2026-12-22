@@ -10,6 +10,8 @@ enum BenchStagings {
     static func make(_ guide: HowToGuide, _ body: Body3D) -> (any BodyStaging)? {
         switch guide.familyID {
         case "bench-press":
+            var guide = guide
+            guide.subtypeID = base(guide.subtypeID)
             // Lying presses first, then the ones done standing or sitting upright, then the
             // one-arm press lying on the side along a bench.
             if let s = BenchPressStaging(guide, body) { return s }
@@ -19,6 +21,13 @@ enum BenchStagings {
         case "hip-thrust-bridge": return BenchThrustStaging(guide, body)
         default: return nil
         }
+    }
+
+    /// The picture a bench press subtype shares: "incline_dumbbell-one-arm" has its own words
+    /// but is staged as "incline"; "flat_..." is the family's own flat press.
+    static func base(_ subtype: String?) -> String? {
+        guard let first = subtype?.split(separator: "_").first.map(String.init) else { return nil }
+        return first == "flat" ? nil : first
     }
 
     // MARK: The body's surface

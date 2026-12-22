@@ -46,6 +46,9 @@ struct BenchPressStaging: BodyStaging {
     let bottomsUp: Bool
     /// Only the right arm presses; the right arm presses while the left holds its weight up.
     let oneArm, alternate: Bool
+    /// Dumbbells, bells or handles held about shoulder width with the elbows tucked (a close press
+    /// on cables); hands further out than usual with a dumbbell.
+    let tucked: Bool
     /// The bar comes down over the throat with the elbows kept high (a JM press).
     let jm: Bool
     /// Elbows flared about 80-90 deg, the bar to the neck.
@@ -80,7 +83,7 @@ struct BenchPressStaging: BodyStaging {
         guard guide.familyID == "bench-press", let first = guide.keyframes.first?.pose else { return nil }
         // An alternating press is staged as the press it alternates: "floor-alternate" as
         // "floor", "alternate" as the flat press.
-        let subtype = guide.subtypeID.flatMap { $0 == "alternate" ? nil : $0.hasSuffix("-alternate") ? String($0.dropLast(10)) : $0 }
+        let subtype = BenchStagings.base(guide.subtypeID).flatMap { $0 == "alternate" ? nil : $0.hasSuffix("-alternate") ? String($0.dropLast(10)) : $0 }
         switch subtype {
         case nil, "close", "larsen", "jm", "board", "pin", "legs-up", "ball", "incline-ball", "bridge", "incline", "decline", "floor",
              "lever-lying", "sprinter", "guillotine": break
@@ -94,8 +97,9 @@ struct BenchPressStaging: BodyStaging {
         case "dumbbell": load = .dumbbells
         case "kettlebell": load = .kettlebells
         case "band": load = .band
-        // The cable presses the two-stack staging does not show: one arm, a decline, a ball.
-        case "cable-stack" where has("one arm", "ball") || subtype == "decline": load = .cable
+        // The cable presses the two-stack staging does not show: one arm, an incline, a decline,
+        // a close press, a ball.
+        case "cable-stack" where has("one arm", "ball", "close") || subtype == "decline" || subtype == "incline": load = .cable
         case "machine" where has("lying"): load = .lever
         case "weighted" where has("bottle"): load = .bottles
         default: return nil
@@ -164,11 +168,12 @@ struct BenchPressStaging: BodyStaging {
         self.recline = recline
         reverse = has("reverse")
         squeeze = has("squeeze") || load == .dumbbells && has("close")
+        tucked = load == .cable && has("close")
         bottomsUp = bells && has("bottom")
         twist = has("twist", "rotational")
-        neutral = squeeze || bells || has("hammer", "neutral", "palm-in", "palms in", "palm in")
+        neutral = squeeze && !has("reverse") || tucked || bells || has("hammer", "neutral", "palm-in", "palms in", "palm in")
         halfGrip = shoulder.x * (has("guillotine") ? 2.4 : has("wide") ? 2.2 : has("close") || jm ? 1.1 : 1.75)
-        touch = jm ? 1.48 : has("guillotine") ? 1.38 : recline.kind == .incline ? 1.33 : recline.kind == .decline ? 1.21 : 1.22
+        touch = jm ? 1.48 : has("guillotine") ? 1.38 : recline.kind == .incline ? 1.33 : recline.kind == .decline ? (has("reverse") ? 1.18 : 1.15) : 1.22
         var kinds: [PropKind]
         switch load {
         case .barbell: kinds = [.barbell]
@@ -396,21 +401,30 @@ struct BenchPressStaging: BodyStaging {
                     // goes down in its turn as far as its own elbow bend (elbowFlexL) says.
                     let u = alternate && s == "l" ? leftTravel(pose) : u
                     let reach = grips[s].map { body.reach(s, $0, bend: 8) } ?? 0.6
-                    // Arms straight: the dumbbells side by side over the shoulders.
-                    let near = squeeze ? BenchStagings.dumbbellHead + 0.002 : neutral ? 0.075 : 0.155
+                    // Arms straight: the dumbbells side by side over the shoulders. Pressed together
+                    // with the palms turned to the face, their ends touch.
+                    let near = squeeze ? (reverse ? 0.142 : BenchStagings.dumbbellHead + 0.002) : neutral ? 0.075 : 0.155
                     let aside = abs(shoulder.x) - near
                     let top = V(-m * near, shoulder.y, shoulder.z + max(0.01, reach * reach - aside * aside).squareRoot())
-                    // The bottom: beside the chest, the elbows under the wrists.
-                    let far = abs(shoulder.x) + (neutral || twist ? 0.09 : 0.16) + 0.06 * wide
-                    var low = V(-m * far, shoulder.y, shoulder.z) + outOfChest * 0.15
-                        + feetward * ((neutral || twist ? 0.17 : 0.15) * (1 - wide))
+                    // The bottom: beside the chest, the elbows under the wrists. On an incline that
+                    // is just below the collarbones, on a flat bench beside the lower chest. On the
+                    // floor and in a bridge the elbows stop higher, so the hands stay further out.
+                    let grounded = recline.kind == .floor
+                    let far = abs(shoulder.x) + (tucked ? 0.03 : neutral || twist ? (grounded ? 0.17 : 0.12) : bridge ? 0.15 : grounded ? 0.20 : recline.tilt > 8 ? 0.13 : 0.16) + 0.06 * wide
+                    let down = (recline.tilt > 8 ? 0.07 : bridge ? 0.31 : neutral || twist ? 0.17 : grounded ? 0.20 : 0.15) + (recline.kind == .decline ? 0.04 : 0)
+                    // In a bridge the trunk slopes down to the head: the hands go by the floor, not by the trunk.
+                    let (toFeet, up) = bridge ? (V(0, -1, 0), V(0, 0, 1)) : (feetward, outOfChest)
+                    var low = V(-m * far, shoulder.y, shoulder.z) + up * 0.15 + toFeet * (down * (1 - wide))
                     if squeeze {
                         let centre = onChest(BenchStagings.dumbbellHead + 0.01, low: 0.06)
                         low = V(-m * near, centre.y, centre.z)
                     }
                     let level = V(reverse ? m : -m, 0, 0)
                     let across = neutral ? feetward : twist ? (level * (1 - u) + feetward * u).unit : level
-                    holds.append((mix(top, mix(top, low, depth), u), across))
+                    var at = mix(top, mix(top, low, depth), u)
+                    // The hands spread early on the way down, so the forearms stay near upright.
+                    if !squeeze { at.x = top.x + (low.x - top.x) * pow(u, 0.6) }
+                    holds.append((at, across))
                 }
             }
         }
@@ -424,7 +438,9 @@ struct BenchPressStaging: BodyStaging {
                 continue
             }
             // A JM press keeps the elbows up, pointing toward the feet, instead of under the bar.
-            let pole = jm ? thorax * V(-m * 0.3, -1.4, -0.6) : thorax * V(-m * (0.6 + 0.8 * wide), 1, -tuck * (1 - wide))
+            // They flare about 45 deg from the middle line, seen from above.
+            var pole = jm ? thorax * V(-m * 0.85, -1.4, -0.6) : thorax * V(-m * (0.6 + 0.8 * wide), 1, -tuck * (1 - wide))
+            if stacks, wide < 1, let best = stacked(s, m, grip, holds[i], thorax, g, h) { pole = mix(best, pole, wide) }
             body.hold(s, grip, at: holds[i].at, across: holds[i].across, pole: pole, &g, h)
         }
         if oneArm { holds.removeLast(max(0, holds.count - 1)) }
@@ -446,6 +462,39 @@ struct BenchPressStaging: BodyStaging {
             if corners.count == 2 { band.append(Plan.rod(corners[0], corners[1], 0.008, .accent)) }
         }
         return (body.made(g, h, floor: 0), holds, elbow, board, band)
+    }
+
+    /// The elbows of dumbbells, handles and bands are set right under the weight, as far as the
+    /// angle between the upper arm and the trunk allows. A bar's grip is fixed, and its elbows
+    /// already follow it.
+    var stacks: Bool {
+        switch load {
+        case .barbell, .ezBar, .lever: return false
+        default: return !squeeze
+        }
+    }
+
+    /// Where the elbow of side `s` must aim so the forearm stands as upright as it can with
+    /// the upper arm 46-60 deg from the trunk, about 45 with the palms facing in or on the floor.
+    func stacked(_ s: String, _ m: Double, _ grip: HandGrip, _ hold: (at: V, across: V), _ thorax: M, _ g: [String: M], _ h: [String: V]) -> V? {
+        guard let rShoulder = body.head["humerus.\(s)"], let rElbow = body.head["ulna.\(s)"], let shoulder = h["humerus.\(s)"] else { return nil }
+        let window = tucked ? 28.0...40 : neutral || twist || recline.kind == .floor ? 38.0...50 : 46.0...60
+        var best: V?, least = Double.infinity
+        for k in 0...24 {
+            let pole = thorax * V(-m * 0.6, 1, 0.9 - Double(k) * 0.125)
+            var turned = g
+            body.hold(s, grip, at: hold.at, across: hold.across, pole: pole, &turned, h)
+            guard let arm = turned["humerus.\(s)"], let hand = turned["hand.\(s)"] else { continue }
+            let upper = arm * (rElbow - rShoulder)
+            let fore = hold.at - hand * grip.centre - (shoulder + upper)
+            let lean = acos(min(1, max(-1, fore.unit.z))) * 180 / .pi
+            let own = thorax.t * upper.unit
+            let angle = acos(min(1, max(-1, -own.z))) * 180 / .pi
+            let over = max(0, angle - window.upperBound) + max(0, window.lowerBound - angle)
+            let cost = lean * lean + 9 * over * over
+            if cost < least { (best, least) = (pole, cost) }
+        }
+        return best
     }
 
     /// The share of the way down the weight can go in this pose with the elbows off the floor.

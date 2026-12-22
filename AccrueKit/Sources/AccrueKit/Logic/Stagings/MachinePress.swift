@@ -218,7 +218,7 @@ struct MachinePressStaging: BodyStaging {
                   words.isSubset(of: ["lever", "machine", "chest", "press", "v", "2", "4", "stack", "seated", "plate", "loaded",
                                       "incline", "decline", "parallel", "one", "arm", "single", "hammer", "outdoor",
                                       "side", "inner", "banded"]) else { return nil }
-            switch guide.subtypeID {
+            switch BenchStagings.base(guide.subtypeID) {
             // The handles at mid-chest at both ends: the press line tips down to make up for
             // the back pad's lean and the rise of the handles' arc.
             case "seated": (setup.pitch, setup.near, setup.drop) = (-20, 0.26, 0.13)
@@ -228,6 +228,8 @@ struct MachinePressStaging: BodyStaging {
             }
             // Palms facing in, the elbows stay about 35-45 deg from the sides.
             if words.contains("parallel") { (setup.neutral, setup.half, setup.flare) = (true, 0.25, 5) }
+            // On the incline machine "hammer" is the grip: palms facing in.
+            if words.contains("hammer"), setup.headRest { (setup.neutral, setup.half, setup.flare) = (true, 0.25, 5) }
             // An inner chest press brings the handles close in front of the breastbone.
             if words.contains("inner") { (setup.neutral, setup.half, setup.flare) = (true, 0.12, 5) }
             setup.banded = words.contains("banded")

@@ -35,6 +35,8 @@ struct BenchUprightStaging: BodyStaging {
     let chair: MachineChair?
     /// The press's line: tipped up (above zero) or down from level, in degrees.
     let tilt: Double
+    /// A band pressed from high to low, from mid-chest to the lower chest.
+    let high: Bool
     /// Hands close together in front of the breastbone.
     let close: Bool
     /// Palms pressed flat together (a chair press): the open hands meet on the middle line.
@@ -70,6 +72,8 @@ struct BenchUprightStaging: BodyStaging {
         let name = guide.exerciseName
         func has(_ words: String...) -> Bool { words.contains { name.contains($0) } }
         guard guide.familyID == "bench-press" else { return nil }
+        var guide = guide
+        guide.subtypeID = BenchStagings.base(guide.subtypeID)
         var seated = false
         switch (guide.equipment, guide.subtypeID) {
         case ("cable-stack", "standing"), ("cable-stack", "standing-low"), ("cable-stack", "twisting"): load = .cable
@@ -118,8 +122,14 @@ struct BenchUprightStaging: BodyStaging {
         // A high-to-low band press: forward and about 15° down, to the lower chest.
         tilt = guide.subtypeID == "chair-incline" ? 30 : guide.subtypeID == "chair-decline" ? -25
             : guide.subtypeID == "standing-decline" ? -15
+            // Low pulleys: forward and up, to the height of the upper face. Push and pull, and a
+            // seated band press: the hands stay at chest height.
+            : guide.subtypeID == "standing-low" ? 20
+            : guide.subtypeID == "push-pull" ? -15
+            : seated && load == .band ? -15
             : load == .landmine ? 40 : load == .straps ? -(first.angles["trunk"] ?? 35)
             : has("incline") ? 30 : has("low") ? 0 : has("diagonal") ? 20 : 0
+        high = guide.subtypeID == "standing-decline"
         chair = seated ? MachineChair(body, lean: 8) : nil
         if seated, chair == nil { return nil }
         var kinds: [PropKind]
@@ -285,7 +295,7 @@ struct BenchUprightStaging: BodyStaging {
         var outside = V(x, shoulder.y, shoulder.z) + dir * max(0.05, reach * reach - aside * aside).squareRoot()
         if load == .landmine { outside.x = x }
         // A high-to-low band press starts at mid-chest height, so the hands travel down a little.
-        let z = load == .band && tilt < 0 ? shoulder.z - 0.06 : shoulder.z - 0.1 + sin(t) * 0.08
+        let z = high ? shoulder.z - 0.06 : shoulder.z - 0.1 + sin(t) * 0.08
         let front = CableKit.front(h, at: z)
         let inside = V(close || load == .landmine ? x : shoulder.x * (load == .straps ? 2.2 : 1.15), min(front, shoulder.y) - (close ? 0.1 : 0.07), z)
         return (inside, outside)
@@ -329,7 +339,11 @@ struct BenchUprightStaging: BodyStaging {
         var (g, h) = posed(pose)
         let u = progress(pose)
         let thorax = g["thorax"] ?? .identity
-        let flare = min(palms ? 125 : 85, max(15, (pose.angles["shoulderAbd"] ?? 40) + (palms ? 35 : neutral ? -15 : 5))) * .pi / 180
+        func flare(_ s: String) -> Double {
+            // Arms that work in turn each say how far their own elbow is out.
+            let abd = (s == "l" ? pose.angles["shoulderAbdL"] : nil) ?? pose.angles["shoulderAbd"] ?? 40
+            return min(palms ? 125 : 85, max(15, abd + (palms ? 35 : neutral ? -15 : 5))) * .pi / 180
+        }
         var holds: [(at: V, across: V)] = []
         for (s, m) in [("r", 1.0), ("l", -1.0)] {
             guard let grip = grips[s] else { continue }
@@ -364,7 +378,7 @@ struct BenchUprightStaging: BodyStaging {
             } else {
                 across = V(under ? m : -m, 0, 0)
             }
-            let pole = thorax * V(-m * sin(flare), 0.25, -cos(flare))
+            let pole = thorax * V(-m * sin(flare(s)), 0.25, -cos(flare(s)))
             if palms, let p = pressPalm(h, s, m, own) {
                 // The wrist bends back as far as keeps the fingers pointing along the press
                 // (and tipped up by the chest), so the two palms stay flat against each other.
