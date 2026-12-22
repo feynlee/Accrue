@@ -12,6 +12,10 @@ import Foundation
 /// - Barbell: the bar goes straight from the hang to the pad.
 /// - Smith: the rails stand where the bar meets the pad, so the bar goes straight up them; at
 ///   the reach the straight arms slant back a little toward the rails.
+/// - Dumbbells: each hangs straight under its shoulder and comes up beside the pad to the lower
+///   ribs; with the palms up it is turned half across the body.
+/// - Cable: two handles on straps from one low pulley in front of the bench; the straight arms
+///   point along the straps, and the handles come back beside the lower ribs.
 /// - Lever: the handles are on a rigid lever that turns on an axle low behind the bench (under
 ///   the thighs). The hands keep the lever's length from the axle the whole way: the bar comes
 ///   up on the arc about the axle. Plates sit on pegs out to each side, and in the banded row a
@@ -21,7 +25,16 @@ struct InclineRowStaging: BodyStaging {
     typealias M = Body3D.M
     typealias Plan = PropPlan
 
-    enum Load: Sendable, Equatable { case barbell, smith, lever }
+    enum Load: Sendable, Equatable { case barbell, smith, lever, dumbbells, cable }
+
+    /// The loads with a weight or a handle of its own in each hand.
+    var each: Bool { load == .dumbbells || load == .cable }
+    /// Where each hand finishes beside the pad, from the joint at the bottom of the rib cage in
+    /// the rib cage's axes, for the right hand: beside the lower ribs, clear of the body.
+    static let beside = V(-0.23, -0.07, -0.02)
+    /// The low pulley: how far in front of the shoulders it is, and its height; and the length of
+    /// the strap from each handle to the ring the cable pulls on.
+    static let pulley = (ahead: 0.95, z: 0.2), strap = 0.42
 
     /// How far the lever's handles stand off its beam, away from the pad.
     static let stem = 0.12
@@ -67,22 +80,31 @@ struct InclineRowStaging: BodyStaging {
                   words.isSubset(of: ["lever", "incline", "prone", "row", "neutral", "grip", "lying", "t", "bar", "bent",
                                       "over", "with", "chest", "support", "wide", "banded"]) else { return nil }
             load = .lever
+        case "dumbbell":
+            guard words.contains("row"),
+                  words.isSubset(of: ["dumbbell", "incline", "row", "reverse", "hammer", "grip", "bench", "two", "arm", "bent",
+                                      "over", "with", "chest", "support", "supported"]) else { return nil }
+            load = .dumbbells
+        case "cable-stack":
+            guard words.isSubset(of: ["cable", "incline", "bench", "row", "rope", "extension"]) else { return nil }
+            load = .cable
         default: return nil
         }
         self.load = load
         palmsUp = words.contains("reverse")
-        neutral = load == .lever && (words.contains("neutral") || words.contains("t"))
+        neutral = load == .cable || (load == .dumbbells && !palmsUp) || load == .lever && (words.contains("neutral") || words.contains("t"))
         banded = words.contains("banded")
         half = load == .lever ? (neutral ? 0.2 : words.contains("wide") ? 0.33 : 0.25)
             : palmsUp ? 0.2 : words.contains("wide") ? 0.36 : 0.25
-        let radius = load == .lever ? 0.016 : LegWeights.barRadius
+        let radius = load == .lever ? 0.016 : load == .dumbbells ? LegWeights.dumbbellGrip
+            : load == .cable ? SeatedRowStaging.gripRadius : LegWeights.barRadius
         let lean = min(60, max(45, guide.keyframes.first?.pose.angles["trunk"] ?? 50))
         var pad = guide
         pad.equipment = nil
         guard let posture = PostureStaging(pad, body, .prone(lean: lean)),
               let first = guide.keyframes.first?.pose,
-              let r = body.grip("r", radius: radius, square: palmsUp ? 0.3 : 0.5),
-              let l = body.grip("l", radius: radius, square: palmsUp ? 0.3 : 0.5) else { return nil }
+              let r = body.grip("r", radius: radius, square: load == .dumbbells || load == .cable ? 0 : palmsUp ? 0.3 : 0.5),
+              let l = body.grip("l", radius: radius, square: load == .dumbbells || load == .cable ? 0 : palmsUp ? 0.3 : 0.5) else { return nil }
         self.body = body
         self.posture = posture
         grips = ["r": r, "l": l]
@@ -104,6 +126,16 @@ struct InclineRowStaging: BodyStaging {
             kinds.append(.barbell)
             pivot = top
             self.radius = 0
+        case .dumbbells:
+            kinds.append(.dumbbell)
+            pivot = top
+            self.radius = 0
+        case .cable:
+            kinds.append(.cable)
+            let mid = ((h["humerus.r"] ?? joint) + (h["humerus.l"] ?? joint)) * 0.5
+            pivot = V(0, mid.y - Self.pulley.ahead, Self.pulley.z)
+            self.radius = 0
+            p += CableKit.mastStation(pulley: pivot, top: 2.2).pieces
         case .smith:
             kinds.append(.smith)
             pivot = top
@@ -142,7 +174,7 @@ struct InclineRowStaging: BodyStaging {
         let joint = V(0, 0, PostureStaging.proneHip)
         let top = joint + along * contactAlong + out * contactDepth
         switch load {
-        case .barbell:
+        case .barbell, .dumbbells, .cable:
             return mix(Self.hang(body, h, grip: grip, half: half), top, u)
         case .smith:
             // Straight arms down to the rails' line, then up it.
@@ -161,11 +193,52 @@ struct InclineRowStaging: BodyStaging {
         }
     }
 
+    /// Each hand on its own weight or handle, `u` of the way from the long arm to the lower ribs.
+    func pull(_ g: inout [String: M], _ h: [String: V], _ u: Double, _ p: inout [PropPiece]) {
+        let thorax = g["thorax"] ?? .identity
+        var hands: [String: V] = [:]
+        for (s, m) in FreeWeightLifter.sides {
+            guard let grip = grips[s], let shoulder = h["humerus.\(s)"], let ribs = h["thorax"] else { continue }
+            let arm = body.reach(s, grip, bend: 3)
+            var low = shoulder - V(0, 0, arm)
+            if load == .cable { low = shoulder + (pivot - shoulder).unit * arm }
+            var beside = Self.beside
+            if load == .dumbbells && palmsUp { beside.x = -0.31 }
+            beside.x *= m
+            let at = mix(low, ribs + thorax * beside, u)
+            hands[s] = at
+            var across = V(0, 1, 0)
+            if palmsUp { across = V(m, 1, 0).unit }
+            if load == .cable {
+                let line = (pivot - at).unit
+                across = (V(0, 0, -1) + line * line.z).unit * -1
+            }
+            body.hold(s, grip, at: at, across: across, pole: thorax * V(-m * 0.3, 1, -0.2), &g, h)
+            if load == .dumbbells {
+                p += LegWeights.dumbbell(at, along: across)
+            } else {
+                p.append(Plan.rod(at - across * 0.065, at + across * 0.065, SeatedRowStaging.gripRadius, .dark))
+            }
+        }
+        guard load == .cable, let r = hands["r"], let l = hands["l"] else { return }
+        // A strap of a fixed length from each handle to the ring on the cable.
+        let mid = (r + l) * 0.5, apart = (r - l).length / 2
+        let ring = mid + (pivot - mid).unit * max(0.05, Self.strap * Self.strap - apart * apart).squareRoot()
+        for at in [r, l] { p.append(Plan.rod(at, ring, 0.008, .dark)) }
+        p.append(Plan.ball(ring, 0.016, .metal))
+        p.append(Plan.rod(ring, CableKit.rim(pivot, from: ring, side: V(0, 0, 1)), CableKit.cable, .cable))
+    }
+
     func frame(_ pose: JointPose) -> (body: BodyFrame, props: [PropPiece]) {
         var (g, h, root) = posture.settle(pose)
         let thorax = g["thorax"] ?? .identity
-        let c = bar(h, progress(pose))
         var p: [PropPiece] = []
+        if each {
+            pull(&g, h, progress(pose), &p)
+            h = body.place(g, root: root)
+            return (body.made(g, h, floor: 0), p)
+        }
+        let c = bar(h, progress(pose))
         for (s, m) in FreeWeightLifter.sides {
             guard let grip = grips[s] else { continue }
             let at = c + V(-m * half, 0, 0)
@@ -174,6 +247,8 @@ struct InclineRowStaging: BodyStaging {
         }
         h = body.place(g, root: root)
         switch load {
+        case .dumbbells, .cable:
+            break
         case .barbell:
             p += LegWeights.barbell(c)
         case .smith:
