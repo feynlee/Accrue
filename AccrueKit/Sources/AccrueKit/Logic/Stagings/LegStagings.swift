@@ -902,7 +902,7 @@ struct SquatStaging: BodyStaging {
             // hooks are a little under the bar as it rides when the lifter stands tall, and the
             // spotter arms a hand's width under it at the bottom.
             let bars = frames.compactMap { $0.held.first }
-            let front = (bars.map(\.y).min() ?? top.y) - 0.7, low = bars.map(\.z).min() ?? top.z
+            let front = (bars.map(\.y).min() ?? top.y) - 0.8, low = bars.map(\.z).min() ?? top.z
             pieces += LegWeights.rack(y: front, height: top.z - 0.07, spot: low - LegWeights.barRadius - 0.08,
                                       back: (bars.map(\.y).max() ?? top.y) + 0.2)
         }

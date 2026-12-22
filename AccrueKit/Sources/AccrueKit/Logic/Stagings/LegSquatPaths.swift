@@ -44,10 +44,24 @@ enum LegPath: Sendable, Equatable {
     /// with free weights).
     case behind(bar: Bool)
 
-    static let barHalf = 0.27, rowHalf = 0.12, bellHalf = 0.045, behindBar = 0.36, behindBells = 0.44
+    static let barHalf = 0.27, rowHalf = 0.12, bellHalf = 0.045, behindBar = 0.36
     /// The knee bends (degrees) between which a weight behind the legs goes from behind the thighs
     /// to under them.
     static let underFrom = 70.0, underAt = 112.0
+
+    /// How far the right knee is bent, in degrees.
+    static func kneeBend(_ h: [String: V]) -> Double {
+        guard let hip = h["femur.r"], let knee = h["shin.r"], let ankle = h["foot.r"] else { return 0 }
+        return 180 - acos(min(1, max(-1, (hip - knee).unit.dot((ankle - knee).unit)))) * 180 / .pi
+    }
+
+    /// Half the distance between the hands behind the legs: just outside the legs, and for
+    /// dumbbells further out as the knees spread in the bottom.
+    static func behindHalf(bar: Bool, _ h: [String: V]) -> Double {
+        if bar { return behindBar }
+        let k = min(1, max(0, (kneeBend(h) - 40) / (underAt - 40)))
+        return 0.35 + 0.09 * k * k * (3 - 2 * k)
+    }
 
     var mass: Double {
         switch self {
@@ -145,7 +159,7 @@ enum LegPath: Sendable, Equatable {
         case .bellBehind: return neck + thorax * V(0, 0.155, 0.12)
         case .behind(let bar):
             // Straight down from the shoulders, behind the backs of the thighs.
-            let half = bar ? Self.behindBar : Self.behindBells
+            let half = Self.behindHalf(bar: bar, h)
             let (_, r) = Self.reach(body, grips, (rs, ls), out: half, bend: 4)
             let hips = [h["femur.r"], h["femur.l"]].compactMap { $0 }.map(\.y).max() ?? 0
             let y = max(shoulders.y + 0.03, hips + 0.13)
@@ -172,7 +186,7 @@ enum LegPath: Sendable, Equatable {
         let shoulders = (rs + ls) * 0.5
         let half: Double, clear: Double, side: Double
         switch self {
-        case .behind(let bar): (half, clear, side) = (bar ? Self.behindBar : Self.behindBells, bar ? 0.022 : 0.08, 1)
+        case .behind(let bar): (half, clear, side) = (Self.behindHalf(bar: bar, h), bar ? 0.022 : 0.08, 1)
         case .uprightRow: (half, clear, side) = (Self.rowHalf, 0.03, -1)
         default: return nil
         }
@@ -200,9 +214,7 @@ enum LegPath: Sendable, Equatable {
         // Deep in the squat a weight behind the legs hangs under the thighs, just behind the
         // calves, on arms that point almost straight down. It goes there from behind the thighs
         // as the knees bend.
-        let thigh = (hip - knee).unit, shin = (ankle - knee).unit
-        let bend = 180 - acos(min(1, max(-1, thigh.dot(shin)))) * 180 / .pi
-        let k = min(1, max(0, (bend - Self.underFrom) / (Self.underAt - Self.underFrom)))
+        let k = min(1, max(0, (Self.kneeBend(h) - Self.underFrom) / (Self.underAt - Self.underFrom)))
         guard k > 0 else { return V(shoulders.x, y, z) }
         var low = shoulders.y, lowZ = shoulders.z - r
         for _ in 0..<12 {
@@ -318,7 +330,7 @@ enum LegPath: Sendable, Equatable {
             var held: [V] = []
             for (s, m) in sides {
                 guard let grip = grips[s] else { continue }
-                let point = at + V(-m * (bar ? Self.behindBar : Self.behindBells), 0, 0)
+                let point = at + V(-m * Self.behindHalf(bar: bar, h), 0, 0)
                 body.hold(s, grip, at: point, across: V(-m, 0, 0), pole: V(-m * 0.3, 1, 0), &g, h)
                 held.append(point)
             }
