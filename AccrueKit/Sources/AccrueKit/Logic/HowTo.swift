@@ -137,6 +137,7 @@ extension HowToGuide {
         let phaseSteps = subtype?.steps ?? family.steps
         let cues = subtype?.cues ?? family.cues
         let mistakes = subtype?.mistakes ?? family.mistakes
+        let breathing = subtype?.breathing ?? family.breathing
         // The set-up holds the first posture, in the middle of its hold (KeyPoses moves into a
         // posture at its own `t`).
         let first = keys.first?.t ?? 0
@@ -174,7 +175,7 @@ extension HowToGuide {
         }
         for (i, step) in phaseSteps.enumerated() {
             steps.append(HowToStep(id: steps.count, kind: .phase, kicker: step.phase.uppercased(), title: step.phase,
-                                   body: step.text, breath: family.breathing.isEmpty ? nil : family.breathing,
+                                   body: step.text, breath: breathing.isEmpty ? nil : breathing,
                                    cues: cuesFor[i + 1] + (setup.isEmpty && i == 0 ? cuesFor[0] : []),
                                    mistakes: [], window: phases[i],
                                    check: found[i].flatMap { keys[$0].note }, checkRefs: found[i].flatMap { keys[$0].refs } ?? []))
