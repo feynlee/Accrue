@@ -60,7 +60,7 @@ struct MachineSmithStaging: LoopStaging {
 
         // A free bar's rack would stand where the rails do: only what the body rests on stays.
         var stops: [PropPiece] = []
-        if guide.familyID == "deadlift", guide.subtypeID == "rack-pull" {
+        if guide.familyID == "deadlift", guide.deadliftForm == "rack-pull" {
             // A rack pull starts from rest: the bar sits on a safety stop on each rail.
             let top = low.z - radius
             for m in [-1.0, 1.0] {

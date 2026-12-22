@@ -25286,7 +25286,7 @@
  "4171": {
   "family": "deadlift",
   "name": "smith rack pull",
-  "subtype": "rack-pull",
+  "subtype": "smith-rack-pull",
   "equipment": "smith-machine"
  },
  "4172": {

@@ -12,6 +12,7 @@ extension HowToGuide {
         case "kettlebell-floor", "band-floor": return nil
         case "sumo-weight": return "sumo"
         case "suitcase": return "beside"
+        case "smith-rack-pull": return "rack-pull"
         default: return subtypeID
         }
     }

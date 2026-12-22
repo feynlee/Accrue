@@ -4127,6 +4127,208 @@
       ]
     },
     {
+      "id": "smith-rack-pull",
+      "name": "Smith machine rack pull",
+      "match": "^smith rack pull",
+      "change": "The bar runs on the Smith machine rails and starts on the safety stops just below the knees; only the top part of the lift.",
+      "keyframes": [
+        {
+          "t": 0.0,
+          "phase": "Setup",
+          "trunk": 56,
+          "lumbar": -3,
+          "hipFlex": 95,
+          "kneeFlex": 42,
+          "ankleDorsi": -2,
+          "shoulderFlex": 51,
+          "elbowFlex": 0,
+          "scapula": {
+            "protraction": -0.2,
+            "elevation": -0.3
+          },
+          "note": "Bar on the safety stops just below the knees, over midfoot, touching the legs; shoulders just in front of the bar; back flat, arms long.",
+          "refs": [
+            "strengthlog-rack-pull",
+            "barbend-rack-pulls",
+            "edington2018"
+          ]
+        },
+        {
+          "t": 0.25,
+          "phase": "Pull",
+          "trunk": 35,
+          "lumbar": -3,
+          "hipFlex": 50,
+          "kneeFlex": 15,
+          "ankleDorsi": 2,
+          "shoulderFlex": 30,
+          "elbowFlex": 0,
+          "scapula": {
+            "protraction": -0.3,
+            "elevation": -0.3
+          },
+          "note": "Bar at mid-thigh, against the legs; hips drive forward, chest rises.",
+          "refs": [
+            "strengthlog-rack-pull",
+            "barbend-rack-pulls"
+          ]
+        },
+        {
+          "t": 0.45,
+          "phase": "Lockout",
+          "trunk": 0,
+          "lumbar": 0,
+          "hipFlex": 0,
+          "kneeFlex": 0,
+          "ankleDorsi": 0,
+          "shoulderFlex": 0,
+          "elbowFlex": 0,
+          "scapula": {
+            "protraction": -0.4,
+            "elevation": -0.3
+          },
+          "note": "Standing tall: hips and knees straight, bar against the thighs. No lean back.",
+          "refs": [
+            "strengthlog-rack-pull",
+            "barbend-rack-pulls"
+          ]
+        },
+        {
+          "t": 0.6,
+          "trunk": 0,
+          "lumbar": 0,
+          "hipFlex": 0,
+          "kneeFlex": 0,
+          "ankleDorsi": 0,
+          "shoulderFlex": 0,
+          "elbowFlex": 0,
+          "scapula": {
+            "protraction": -0.4,
+            "elevation": -0.3
+          }
+        },
+        {
+          "t": 0.8,
+          "phase": "Lower",
+          "trunk": 35,
+          "lumbar": -3,
+          "hipFlex": 50,
+          "kneeFlex": 15,
+          "ankleDorsi": 2,
+          "shoulderFlex": 30,
+          "elbowFlex": 0,
+          "scapula": {
+            "protraction": -0.3,
+            "elevation": -0.3
+          },
+          "note": "On the way down, the same position: hips back first, bar slides down the thighs.",
+          "refs": [
+            "strengthlog-rack-pull",
+            "barbend-rack-pulls"
+          ]
+        },
+        {
+          "t": 1.0,
+          "trunk": 56,
+          "lumbar": -3,
+          "hipFlex": 95,
+          "kneeFlex": 42,
+          "ankleDorsi": -2,
+          "shoulderFlex": 51,
+          "elbowFlex": 0,
+          "scapula": {
+            "protraction": -0.2,
+            "elevation": -0.3
+          }
+        }
+      ],
+      "setup": [
+        "Set the safety stops so the bar rests just below your knees; stand with the bar over the middle of your feet.",
+        "Feet hip width, hands just outside your legs, your normal deadlift grip.",
+        "Push your hips back and bend your knees a little until you reach the bar: chest up, back flat, shoulders just in front of the bar.",
+        "Brace and pull the bar into your legs with your lats."
+      ],
+      "steps": [
+        {
+          "phase": "Setup",
+          "text": "Brace, flat back, the bar against your legs."
+        },
+        {
+          "phase": "Pull",
+          "text": "Drive your feet into the floor and push your hips forward; the bar slides up your thighs."
+        },
+        {
+          "phase": "Lockout",
+          "text": "Stand tall with your hips locked; hold for a second. Do not lean back."
+        },
+        {
+          "phase": "Lower",
+          "text": "Hips back first; lower the bar to the stops under control."
+        }
+      ],
+      "cues": [
+        {
+          "joint": "hips",
+          "cue": "Finish by pushing the hips forward, not by leaning back.",
+          "why": "The lockout is a hip extension; leaning back only loads the lower back.",
+          "refs": [
+            "barbend-rack-pulls",
+            "cholewicki1991"
+          ]
+        },
+        {
+          "joint": "back",
+          "cue": "Flat back from start to finish.",
+          "why": "Spine loads in a heavy pull are very high; a neutral spine keeps them on the strongest posture.",
+          "refs": [
+            "cholewicki1991",
+            "mcgill2009b"
+          ]
+        }
+      ],
+      "mistakes": [
+        {
+          "id": "round",
+          "name": "Rounded back",
+          "looks": "The lower back curves like a cat as the bar leaves the pins.",
+          "fix": "Lower the weight, chest up, brace harder.",
+          "why": "A flexed spine under a heavy load is a weaker and riskier posture.",
+          "pose": {
+            "lumbar": 35
+          },
+          "detect": {
+            "metric": "lumbar",
+            "bad": "> 15"
+          },
+          "refs": [
+            "cholewicki1991",
+            "mcgill2009b"
+          ],
+          "phase": "Setup"
+        },
+        {
+          "id": "leanback",
+          "name": "Leaning back at lockout",
+          "looks": "At the top the hips push forward and the shoulders fall behind the heels.",
+          "fix": "Stop when you are standing straight; squeeze glutes, ribs down.",
+          "why": "Extra arch at the top loads the lumbar joints without adding hip work.",
+          "pose": {
+            "lumbar": -20,
+            "trunk": -10,
+            "hipFlex": -14
+          },
+          "detect": {
+            "metric": "lumbar",
+            "bad": "< -12"
+          },
+          "refs": [
+            "cholewicki1991"
+          ],
+          "phase": "Lockout"
+        }
+      ]
+    },
+    {
       "id": "rack-pull",
       "name": "Rack pull / block pull",
       "match": "rack pull|from blocks|2 3 deadlift|off pins",
