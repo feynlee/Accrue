@@ -293,4 +293,62 @@ struct SharedStagingTests {
             }
         }
     }
+
+    /// The ball of a kettlebell near a hand, the largest sphere.
+    private func ball(_ props: [PropPiece], near hand: V) -> (at: V, radius: Double)? {
+        props.filter { $0.shape == .sphere && $0.size[0] > 0.12 }.map { (V($0.center), $0.size[0] / 2) }
+            .min { ($0.0 - hand).length < ($1.0 - hand).length }
+    }
+
+    private func press(_ id: String) throws -> PropPlan {
+        let ex = try #require(catalog.exercises.first { $0.id == id }, "\(id)")
+        return PropPlan(guide: try #require(catalog.howTo(for: ex)), body: body)
+    }
+
+    @Test func kettlebellLiesOnTheBackOfTheForearm() throws {
+        for id in ["0539", "0546", "0547", "0520", "2932", "2934", "3737", "4244"] {
+            let p = try press(id)
+            for (i, (f, props)) in postures(p).enumerated() {
+                for (s, m) in [("r", 1.0), ("l", -1.0)] {
+                    let elbow = try at(f, "ulna.\(s)"), wrist = try at(f, "hand.\(s)"), shoulder = try at(f, "humerus.\(s)")
+                    let fore = (wrist - elbow).unit
+                    guard fore.z > 0.7, let bell = ball(props, near: wrist), (bell.at - wrist).length < 0.25 else { continue }
+                    let name = "\(id) posture \(i + 1) \(s)"
+                    // It touches the forearm just below the wrist and is not in it.
+                    let along = (bell.at - wrist).dot(fore), off = (bell.at - wrist - fore * along).length - bell.radius
+                    #expect(off > 0.015 && off < 0.04, "\(name) ball \(off) from the forearm's line")
+                    #expect(along < -0.01 && along > -0.12, "\(name) ball \(along) along the forearm from the wrist")
+                    // It lies on the back of the forearm: behind a long arm, outside a folded one.
+                    let hand = Body3D.M(try #require(f.rotations["hand.\(s)"]))
+                    #expect((hand * V(0, -1, 0)).dot((bell.at - wrist).unit) < -0.55, "\(name) ball not on the back of the hand")
+                    let bend = try bend(f, "humerus.\(s)", "ulna.\(s)", "hand.\(s)")
+                    let side = (bell.at - wrist - fore * along).unit
+                    if bend < 25 { #expect(side.y > 0.8, "\(name) ball \(side) not behind the arm") }
+                    if bend > 100 { #expect(side.x * -m > 0.2, "\(name) ball \(side) not outside the arm") }
+                    // The wrist is straight.
+                    let fist = (try at(f, "f3a.\(s)") - wrist).unit
+                    #expect(fist.dot(fore) > 0.97, "\(name) wrist bent")
+                    // Clear of the upper arm and the head.
+                    let rods = body.bulk(f.rotations.mapValues { Body3D.M($0) }, f.heads.mapValues { V($0) }, walls: false)
+                        + [BulkRod(a: shoulder, b: elbow, ra: 0.06, rb: 0.045)]
+                    for rod in rods {
+                        let t = Body3D.nearest(bell.at, bell.at, rod.a, rod.b).1
+                        let gap = (bell.at - mix(rod.a, rod.b, t)).length - (rod.ra + (rod.rb - rod.ra) * t) - bell.radius
+                        #expect(gap > -0.02, "\(name) ball \(-gap) into the body")
+                    }
+                }
+            }
+        }
+    }
+
+    @Test func bottomsUpKettlebellStandsAboveTheFist() throws {
+        for id in ["3736", "2927", "4446", "9697"] {
+            for (f, props) in postures(try press(id)) {
+                let wrist = try at(f, "hand.r"), knuckles = try at(f, "f3a.r")
+                let bell = try #require(ball(props, near: wrist))
+                #expect(bell.at.z > knuckles.z + 0.1, "\(id) ball at \(bell.at.z), fist at \(knuckles.z)")
+                #expect((bell.at - knuckles).unit.z > 0.75, "\(id) ball not above the fist")
+            }
+        }
+    }
 }

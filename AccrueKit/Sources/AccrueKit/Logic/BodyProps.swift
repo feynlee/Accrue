@@ -426,10 +426,11 @@ extension PropPlan {
         }
     }
 
-    /// A kettlebell on a handle at `handle` running along `across`, its ball toward `toward`.
-    static func kettlebell(handle: V, across: V, half: Double, toward: V) -> [Piece] {
-        let centre = handle + toward * 0.145
-        var out = [rod(handle - across * half, handle + across * half, 0.012, .dark), ball(centre, 0.1, .dark)]
+    /// A kettlebell on a handle at `handle` running along `across`, its ball toward `toward`:
+    /// the ball's radius is `ball`, its middle `drop` from the handle.
+    static func kettlebell(handle: V, across: V, half: Double, toward: V, ball radius: Double = 0.1, drop: Double = 0.145) -> [Piece] {
+        let centre = handle + toward * drop
+        var out = [rod(handle - across * half, handle + across * half, 0.012, .dark), ball(centre, radius, .dark)]
         for side in [-1.0, 1.0] {
             let end = handle + across * (side * half)
             out.append(rod(end, centre + across * (side * 0.05) - toward * 0.07, 0.012, .dark))
@@ -447,6 +448,30 @@ extension PropPlan {
         let up = min(1, max(0, -hang.dot(g.fingers)))
         let dir = g.fingers * (0.6 * (1 - up)) + hang * (0.4 + 0.1 * up) - g.palm * (0.85 * up)
         return dir.length > 1e-6 ? dir.unit : hang
+    }
+
+    /// The way a kettlebell hangs from the hand `g`. Of the ways round its handle, it takes the
+    /// nearest to its own that is clear of the body, or failing that the one least far into it.
+    static func hanging(_ g: Grip, clear rods: [BulkRod], ball: Double = 0.1, drop: Double = 0.145) -> V {
+        let hang = bell(g)
+        var toward = hang
+        let other = g.across.cross(hang)
+        var best = Double.infinity
+        for step in 0..<24 {
+            let turn = Double(step % 2 == 0 ? step / 2 : -(step + 1) / 2) * (Double.pi / 12)
+            let way = hang * cos(turn) + other * sin(turn)
+            let centre = g.point + way * drop
+            let depth = rods.map { rod -> Double in
+                let share = Body3D.nearest(centre, centre, rod.a, rod.b).1
+                return rod.ra + (rod.rb - rod.ra) * share + ball - (centre - mix(rod.a, rod.b, share)).length
+            }.max() ?? 0
+            let cost = (depth < 0.005 ? 0 : 1 + depth) + abs(turn) * 0.01
+            if cost < best {
+                best = cost
+                toward = way
+            }
+        }
+        return toward
     }
 
     /// Pieces that move with the body: what the hands hold and the cables to them.
@@ -512,27 +537,14 @@ extension PropPlan {
                     // A bell at the shoulder or the hip hangs round its handle to the outside of
                     // the body, not into it.
                     let rods = body.bulk(f.rotations.mapValues { M($0) }, f.heads.mapValues { V($0) }, walls: false)
-                    for g in grips {
-                        let hang = Self.bell(g)
-                        var toward = hang
-                        // Of the ways it can hang round the handle, the nearest to its own that
-                        // is clear of the body, or failing that the one least far into it.
-                        let other = g.across.cross(hang)
-                        var best = Double.infinity
-                        for step in 0..<24 {
-                            let turn = Double(step % 2 == 0 ? step / 2 : -(step + 1) / 2) * (Double.pi / 12)
-                            let way = hang * cos(turn) + other * sin(turn)
-                            let centre = g.point + way * 0.145
-                            let depth = rods.map { rod -> Double in
-                                let share = Body3D.nearest(centre, centre, rod.a, rod.b).1
-                                return rod.ra + (rod.rb - rod.ra) * share + 0.1 - (centre - mix(rod.a, rod.b, share)).length
-                            }.max() ?? 0
-                            let cost = (depth < 0.005 ? 0 : 1 + depth) + abs(turn) * 0.01
-                            if cost < best {
-                                best = cost
-                                toward = way
-                            }
+                    for (s, g) in [("r", r), ("l", l)] {
+                        guard let g else { continue }
+                        // A fist that comes up has the bell on the back of its forearm.
+                        if let toward = held.bells[s] {
+                            out += KettlebellHold.bell(g, toward: toward)
+                            continue
                         }
+                        let toward = Self.hanging(g, clear: rods)
                         out += Self.kettlebell(handle: g.point, across: g.across, half: 0.06, toward: toward)
                     }
                 }

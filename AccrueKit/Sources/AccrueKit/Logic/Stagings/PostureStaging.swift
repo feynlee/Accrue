@@ -392,10 +392,7 @@ struct PostureStaging: BodyStaging {
             mid = mid + miss
             held.bar = (mid, line.axis)
         } else if hands.each {
-            for (s, _) in Handhold.sides where s != free {
-                guard let grip = hands.grips[s], let hand = g["hand.\(s)"] else { continue }
-                for (bone, turn) in grip.turns { g[bone] = hand * turn }
-            }
+            for (s, _) in Handhold.sides where s != free { hands.close(s, &g, h, &held) }
             h = body.place(g, root: root)
         }
         if let side = hands.stance.oneArm {
@@ -404,7 +401,7 @@ struct PostureStaging: BodyStaging {
         }
         for (s, _) in Handhold.sides {
             // The free hand of a one-arm exercise holds nothing.
-            if s == free { continue }
+            if s == free || held.bells[s] != nil { continue }
             if let grip = hands.grips[s], let c = hands.centre(s, g, h), let hand = g["hand.\(s)"] {
                 held.grips[s] = PropPlan.Grip(point: c, across: hand * grip.across, palm: hand * grip.palm, fingers: hand * grip.along)
             } else if let open = PropPlan.grip(g, h, s) {

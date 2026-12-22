@@ -76,10 +76,10 @@ struct PostureSideStaging: BodyStaging {
         var (g, h, root) = settle(pose)
         var held = Held()
         // A weight is held in the upper hand only.
-        if let hands = plan.hands, hands.each, let grip = hands.grips["r"], let hand = g["hand.r"] {
-            for (bone, turn) in grip.turns { g[bone] = hand * turn }
+        if let hands = plan.hands, hands.each, let grip = hands.grips["r"] {
+            hands.close("r", &g, h, &held)
             h = body.place(g, root: root)
-            if let c = hands.centre("r", g, h) {
+            if held.bells["r"] == nil, let c = hands.centre("r", g, h), let hand = g["hand.r"] {
                 held.grips["r"] = PropPlan.Grip(point: c, across: hand * grip.across, palm: hand * grip.palm, fingers: hand * grip.along)
             }
         }
