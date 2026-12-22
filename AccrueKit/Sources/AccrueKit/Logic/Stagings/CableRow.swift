@@ -69,6 +69,9 @@ struct SeatedRowGripStaging: BodyStaging {
     /// Where the stack stands, and how tall its frame is.
     let column, stackTop: Double
     private(set) var slack = 0.0
+    /// A band round the feet instead of a cable: where it goes round each sole. The arms reach
+    /// toward the feet, and each hand finishes beside the waist.
+    var ties: [String: V]?
 
     init?(_ guide: HowToGuide, _ body: Body3D, handle: Handle, halfGrip: Double = 0, seat: Seat = .bench,
           from: Pulley = .low, bent: Bool = false, crossed: Bool = false) {
@@ -188,7 +191,11 @@ struct SeatedRowGripStaging: BodyStaging {
         let thorax = g["thorax"] ?? .identity
         let u = progress(pose)
         let start = crossed ? -Self.crossFar : Self.ropeFar
-        let half = handle == .rope ? start + (Self.ropeNear - start) * u * u * (3 - 2 * u) : halfGrip
+        // On a band each hand pulls from its own foot.
+        let apart = ties.flatMap { t in t["r"].flatMap { r in t["l"].map { abs(r.x - $0.x) / 2 } } }
+        let half = handle == .close && apart != nil ? mix(V(apart ?? 0, 0, 0), V(Self.beside, 0, 0), u).x
+            : apart != nil && handle != .single ? mix(V(apart ?? 0, 0, 0), V(halfGrip, 0, 0), u).x
+            : handle == .rope ? start + (Self.ropeNear - start) * u * u * (3 - 2 * u) : halfGrip
 
         // The squeeze: a bar against the belly, or the rope's ends drawn past the ribs. From a
         // high wheel the handle comes to the top of the chest instead.
@@ -196,6 +203,7 @@ struct SeatedRowGripStaging: BodyStaging {
         let lumbar = g["lumbar"] ?? .identity
         let near: V
         switch (handle, from) {
+        case (.close, .low) where ties != nil: near = waist + lumbar * V(0, -0.09, -0.04)
         case (.barOver, .low): near = waist + lumbar * V(0, -0.195, -0.03)
         case (.barUnder, .low): near = waist + lumbar * V(0, -0.185, -0.06)
         case (.rope, .low): near = waist + lumbar * V(0, -0.12, -0.02)
@@ -221,7 +229,8 @@ struct SeatedRowGripStaging: BodyStaging {
         mid.x = 0
         let reach = ["r", "l"].compactMap { s in grips[s].map { body.reach(s, $0, bend: 8) } }.reduce(0, +) / 2
         let lateral = wide - half
-        let aim = from == .low && seat == .bench ? wheel + V(0, 0, CableKit.wheel) : wheel
+        var aim = from == .low && seat == .bench ? wheel + V(0, 0, CableKit.wheel) : wheel
+        if let r = ties?["r"], let l = ties?["l"] { aim = handle == .single ? r : (r + l) * 0.5 }
         var far = mid + (aim - mid).unit * max(0, reach * reach - lateral * lateral).squareRoot()
         if handle == .single, let shoulder = h["humerus.r"], let grip = grips["r"] {
             // The one arm reaches from its own shoulder straight at the wheel.

@@ -2,6 +2,32 @@ import Foundation
 
 // MARK: - Bent-over row with any load
 
+/// The weight stack of a row on a cable: its plates rest at the reach, when the cable is
+/// drawn out least, and rise as far as the pull draws the cable out.
+struct RowStack: Sendable {
+    /// Where the stack stands and how tall its frame is.
+    let x, y, height: Double
+    /// The cable drawn out at the reach.
+    let slack: Double
+
+    /// `pieces` gives what the staging draws for a posture.
+    init(x: Double = 0, y: Double, height: Double = 2.2, _ keys: [Keyframe], _ pieces: (JointPose) -> [PropPiece]) {
+        (self.x, self.y, self.height) = (x, y, height)
+        slack = keys.map { Self.drawn(pieces($0.pose), x) }.min() ?? 0
+    }
+
+    /// The longest cable from a handle, of those nearest to the stack.
+    static func drawn(_ p: [PropPiece], _ x: Double) -> Double {
+        let cables = p.filter { $0.finish == .cable }
+        let near = cables.map { abs($0.center[0] - x) }.min() ?? 0
+        return cables.filter { abs($0.center[0] - x) < near + 0.15 }.map { $0.size[2] }.max() ?? 0
+    }
+
+    func plates(_ p: [PropPiece]) -> [PropPiece] {
+        CableKit.moved(liftedPlates(y: y, height: height, travel: max(0, Self.drawn(p, x) - slack)), turn: .identity, by: Body3D.V(x, 0, 0))
+    }
+}
+
 /// The bent-over row of the family's own keyframes (and of its alternating and bent-over
 /// shoulder-blade subtypes) with whatever the name says is lifted: a barbell, an EZ bar, a
 /// trap bar, a dumbbell or kettlebell or water bottle in each hand, one plate held by its rim,
@@ -42,6 +68,9 @@ struct BentRowStaging: BodyStaging {
     /// A sandbag is thick: it stops higher up the trunk than a bar, in front of the ribs and clear
     /// of the thighs.
     static let bagHigher = V(0, -0.02, 0.06)
+    /// The straight arms on a cable, from straight down (degrees, forward is negative), and the
+    /// height of the low pulley they point at.
+    static let alongCable = -52.0, pulleyHeight = 0.2
     /// The T-bar's handle meets the top of the belly.
     static let atBelly = V(0, -0.205, -0.035)
 
@@ -56,6 +85,7 @@ struct BentRowStaging: BodyStaging {
     let drawn: Double
     let wide: Bool
     let progress: [String: FreeWeightRange]
+    /// How much further the trunk is bowed than in the keyframes, in degrees.
     let lean: Double?
     /// The gorilla row's weights stand on the floor (dumbbells on low blocks) at each reach:
     /// the height of the hands on their handles there.
@@ -64,6 +94,7 @@ struct BentRowStaging: BodyStaging {
     let fixed: [PropPiece]
     /// The cable's pulley, the sled's ring (at the reach) or the T-bar's pivot.
     let anchor: V
+    private(set) var stack: RowStack?
     /// The sled straps' length, from the hand to the ring.
     let strap: Double
     /// Each strand of a rope attachment, from the eye to the hand.
@@ -138,8 +169,8 @@ struct BentRowStaging: BodyStaging {
         switch load {
         case .dumbbells, .bottles, .kettlebells: drawn = 8
         case .sandbag: drawn = 3
-        // The long arms reach along the cable, toward its low pulley in front.
-        case .cable: drawn = -20
+        // The cable pulls the long arms forward and down, toward its low pulley in front.
+        case .cable: drawn = Self.alongCable
         default: drawn = FreeWeightRowStaging.drawnIn
         }
         let half: Double
@@ -162,7 +193,8 @@ struct BentRowStaging: BodyStaging {
                                          ? "elbowFlexL" : "elbowFlex")]
         // The Pendlay row is done with the chest level with the floor, low enough for the plates
         // to rest on it between the pulls.
-        lean = words.contains("pendlay") ? 87 : nil
+        // A mistake that swings the trunk up keeps its swing.
+        lean = words.contains("pendlay") ? 87 - (guide.keyframes.first?.pose.angles["trunk"] ?? 72) : nil
         // Each bell stands on the floor under its handle; dumbbells stand on blocks as high.
         rest = gorilla ? RenegadeRowStaging.bellHandle : nil
 
@@ -186,6 +218,7 @@ struct BentRowStaging: BodyStaging {
         var p: [PropPiece] = []
         var anchor = V(0, 0, 0)
         var strap = 1.7
+        var column = 0.0
         let toes = lifter.feet.map(\.toe.y).min() ?? -0.2
         if let first = guide.keyframes.first?.pose {
             let start = Self.solve(lifter, Self.leaning(first, lean), together: true, half: half, progress: progress,
@@ -203,8 +236,13 @@ struct BentRowStaging: BodyStaging {
             let bar = start.centre
             switch load {
             case .cable:
-                anchor = V(0, toes - 0.75, 0.2)
-                p += CableKit.mastStation(pulley: anchor, top: 2.2).pieces
+                // The pulley stands where the long arms point.
+                let (mid, _) = lifter.shoulders(start.h)
+                let line = (bar - mid).unit
+                anchor = bar + line * ((bar.z - Self.pulleyHeight) / -line.z)
+                let station = CableKit.mastStation(pulley: anchor, top: 2.2)
+                p += station.pieces
+                column = station.column
             case .sled:
                 // The sled moves: its ring is only where it sits at the reach.
                 anchor = V(0, toes - 0.95, 0.3)
@@ -266,6 +304,7 @@ struct BentRowStaging: BodyStaging {
         self.anchor = anchor
         self.strap = strap
         fixed = p
+        if load == .cable { stack = RowStack(y: column, guide.keyframes) { frame($0).props } }
     }
 
     /// How much more the knees bend with the lean above, in degrees, so that the plates reach the floor.
@@ -273,10 +312,9 @@ struct BentRowStaging: BodyStaging {
     static func leaning(_ pose: JointPose, _ lean: Double?) -> JointPose {
         guard let lean else { return pose }
         var pose = pose
-        let extra = lean - (pose.angles["trunk"] ?? lean)
-        pose.angles["trunk"] = lean
+        pose.angles["trunk"] = (pose.angles["trunk"] ?? 72) + lean
         pose.angles["kneeFlex"] = (pose.angles["kneeFlex"] ?? 0) + deeper
-        pose.angles["hipFlex"] = (pose.angles["hipFlex"] ?? 90) + extra
+        pose.angles["hipFlex"] = (pose.angles["hipFlex"] ?? 90) + lean
         return pose
     }
 
@@ -304,6 +342,9 @@ struct BentRowStaging: BodyStaging {
         let root = h["pelvis"] ?? V(0, 0, 0)
         let thorax = g["thorax"] ?? .identity
         let low = lifter.hang(g, h, back: drawn)
+        // On a cable the hand's straight way passes near the shoulder: the elbow bends most in its
+        // first part, so half a bend is less than half the way.
+        let way = drawn < 0 ? 1.5 : 1.0
         var hands: [String: V] = [:], across: [String: V] = [:]
         var centre = low
         if together {
@@ -312,7 +353,7 @@ struct BentRowStaging: BodyStaging {
                 high = ribs + thorax * (tBar ? atBelly : atRibs - rest + (sandbag ? bagHigher : V(0, 0, 0)))
             }
             high.x = 0
-            let u = progress["r"]?(pose) ?? 0
+            let u = pow(progress["r"]?(pose) ?? 0, way)
             centre = mix(low, high, u)
             centre.z = max(centre.z, lifter.tool.lowest)
             if let pivot = tBarPivot {
@@ -339,7 +380,7 @@ struct BentRowStaging: BodyStaging {
                 if let rest { start.z = rest }
                 var high = start
                 if let ribs = h["thorax"] { high = ribs + thorax * beside }
-                hands[s] = mix(start, high, progress[s]?(pose) ?? 0)
+                hands[s] = mix(start, high, pow(progress[s]?(pose) ?? 0, way))
             }
         }
         for (s, m) in FreeWeightLifter.sides {
@@ -451,6 +492,7 @@ struct BentRowStaging: BodyStaging {
             }
             p.append(Plan.ball(eye, 0.014, .metal))
             p.append(Plan.rod(eye, rim, CableKit.cable, .cable))
+            p += stack?.plates(p) ?? []
         case .sled:
             // Straps of a fixed length from the hands to the sled's ring; each row drags the
             // sled toward the lifter, so the sled goes where the straps reach.
@@ -562,14 +604,16 @@ struct SeatedBandRowStaging: BodyStaging {
             handle = .close
         }
         let from: SeatedRowGripStaging.Pulley = words.contains("high") ? .high : .low
-        guard let inner = SeatedRowGripStaging(guide, body, handle: handle, halfGrip: half, seat: .floor, from: from),
+        guard var inner = SeatedRowGripStaging(guide, body, handle: handle, halfGrip: half, seat: .floor, from: from),
               let rAnkle = body.head["foot.r"], let rToe = body.tail["toes.r"] else { return nil }
-        self.inner = inner
         // Halfway down the sole, just outside it.
         let sole = V(0, -0.06, -(rAnkle.z - rToe.z) - 0.025)
         var soles: [String: V] = [:]
         for (s, at) in inner.ankles { soles[s] = at + inner.foot * sole }
         self.soles = soles
+        // The arms reach along the band, toward the feet.
+        if from == .low { inner.ties = soles }
+        self.inner = inner
         kinds = towel ? [] : [.band]
     }
 
@@ -781,7 +825,13 @@ struct SeatedSidesRowStaging: BodyStaging {
         } else {
             fixed = mode == .band ? [] : seat.fixed
         }
+        if mode != .band {
+            let column = mode == .kayak ? CableKit.mastStation(pulley: Self.kayakPulley, top: 2.5).column : seat.column
+            stack = RowStack(y: column, height: mode == .kayak ? 2.5 : seat.stackTop, guide.keyframes) { frame($0).props }
+        }
     }
+
+    private(set) var stack: RowStack?
 
     func place(_ pose: JointPose) -> (g: [String: M], h: [String: V], root: V) {
         if mode == .kayak {
@@ -884,6 +934,7 @@ struct SeatedSidesRowStaging: BodyStaging {
             guard let grip = grips[s], let at = hands[s], let line = across[s], let pole = poles[s] else { continue }
             body.hold(s, grip, at: at, across: line, pole: pole, &g, h)
         }
+        p += stack?.plates(p) ?? []
         h = body.place(g, root: root)
         return (body.made(g, h, floor: 0), p)
     }
@@ -1006,7 +1057,12 @@ struct ChestCableRowStaging: BodyStaging {
             leverLength = 0
         }
         fixed = p
+        stacks = pulleys.values.sorted { $0.x < $1.x }.map { pulley in
+            RowStack(x: pulley.x, y: CableKit.mastStation(pulley: V(0, pulley.y, pulley.z), top: 2.2).column, guide.keyframes) { frame($0).props }
+        }
     }
+
+    private(set) var stacks: [RowStack] = []
 
     func frame(_ pose: JointPose) -> (body: BodyFrame, props: [PropPiece]) {
         var (g, h, root) = posture.settle(pose)
@@ -1078,6 +1134,7 @@ struct ChestCableRowStaging: BodyStaging {
             p.append(Plan.ball(eye, 0.014, .metal))
             p.append(Plan.rod(eye, rim, CableKit.cable, .cable))
         }
+        p += stacks.flatMap { $0.plates(p) }
         h = body.place(g, root: root)
         return (body.made(g, h, floor: 0), p)
     }

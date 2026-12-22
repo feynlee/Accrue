@@ -160,7 +160,12 @@ struct InclineRowStaging: BodyStaging {
         }
         self.kinds = kinds
         fixed = p
+        if load == .cable {
+            stack = RowStack(y: CableKit.mastStation(pulley: pivot, top: 2.2).column, guide.keyframes) { frame($0).props }
+        }
     }
+
+    private(set) var stack: RowStack?
 
     /// The bar's middle hanging on straight arms under the middle of the shoulders.
     static func hang(_ body: Body3D, _ h: [String: V], grip: HandGrip, half: Double) -> V {
@@ -235,6 +240,7 @@ struct InclineRowStaging: BodyStaging {
         var p: [PropPiece] = []
         if each {
             pull(&g, h, progress(pose), &p)
+            p += stack?.plates(p) ?? []
             h = body.place(g, root: root)
             return (body.made(g, h, floor: 0), p)
         }

@@ -89,6 +89,11 @@ struct MachinePressStaging: BodyStaging {
         var under = false
         /// How far in front of the shoulders the axle is, along the line of the press.
         var axle = 0.1
+        /// A row: the lifter leans the chest on a pad in front.
+        var chestPad = false
+        /// Loaded with plates on the lever arms, without a weight stack. The arms turn on an axle
+        /// low in front, outside the legs, and a peg in front of it carries each plate.
+        var plates = false
         /// Only the right arm works; the left holds its handle where the machine rests.
         var single = false
     }
@@ -96,6 +101,9 @@ struct MachinePressStaging: BodyStaging {
     static let gripRadius = 0.016, stackHeight = 1.75
     /// The axle the arms turn on is this far from the shoulder joints across the line of the press.
     static let axleAcross = 0.85
+    /// The height of a plate-loaded row's axle, how far in front of it each plate's peg is, and how
+    /// far above level the peg is at arm's length, in degrees.
+    static let lowAxle = 0.16, plateReach = 0.45, plateRest = 8.0
 
     let body: Body3D
     let setup: Setup
@@ -104,6 +112,8 @@ struct MachinePressStaging: BodyStaging {
     /// The keyframes give the left arm its own elbow ("elbowFlexL"): each lever arm then follows
     /// its own hand, so the arms can take turns.
     let apart: Bool
+    /// The trunk's lean in the keyframes.
+    let sway: Double
     /// How far each shoulder blade is forward with its elbow straight and with it bent.
     let blades: (long: Double, bent: Double)
     let grips: [String: HandGrip]
@@ -129,13 +139,14 @@ struct MachinePressStaging: BodyStaging {
         self.chair = chair
         grips = ["r": r, "l": l]
         progress = PullProgress(guide.keyframes)
+        sway = CableKit.sway(guide.keyframes)
         apart = guide.keyframes.contains { $0.pose.angles["elbowFlexL"] != nil }
         func elbow(_ k: Keyframe) -> Double { k.pose.angles["elbowFlex"] ?? 0 }
         blades = (guide.keyframes.min { elbow($0) < elbow($1) }?.pose.scapula?.protraction ?? 0,
                   guide.keyframes.max { elbow($0) < elbow($1) }?.pose.scapula?.protraction ?? 0)
         let rest = chair.rest
         let p = setup.pitch * .pi / 180
-        let along = rest.out * cos(p) + rest.up * sin(p), across = rest.up * cos(p) - rest.out * sin(p)
+        let along = rest.out * cos(p) + rest.up * sin(p), across = (rest.up * cos(p) - rest.out * sin(p)) * (setup.plates ? -1 : 1)
         self.along = along
         self.across = across
 
@@ -146,9 +157,10 @@ struct MachinePressStaging: BodyStaging {
         var mid = (shoulders[0] + shoulders[1]) * 0.5
         mid.x = 0
         let wide = abs(shoulders[0].x - shoulders[1].x) / 2
-        let pivot = mid + across * Self.axleAcross + along * setup.axle
+        let off = setup.plates ? mid.z - Self.lowAxle : Self.axleAcross
+        let pivot = mid + across * off + along * setup.axle
         self.pivot = pivot
-        let start = mid + along * setup.near - across * setup.drop
+        let start = mid + along * setup.near - across * (setup.plates ? -setup.drop : setup.drop)
         radius = (start - pivot).length
         func angle(_ at: V) -> Double { atan2((at - pivot).dot(along), -(at - pivot).dot(across)) }
         let near = angle(start)
@@ -179,16 +191,25 @@ struct MachinePressStaging: BodyStaging {
         let side = front ? -1.0 : 1.0
         stackY = column + side * 0.38
         let armX = Self.armX(setup)
-        for x in [-armX - 0.05, armX + 0.05] {
+        for x in [-armX - 0.05, armX + 0.05] where setup.plates {
+            // A bracket on the floor holds each end of the low axle.
+            pieces.append(Plan.box(V(x, pivot.y, pivot.z / 2 + 0.02), (0.05, 0.1, pivot.z + 0.04), .metal))
+            pieces.append(Plan.box(V(x, pivot.y, 0.02), (0.07, 0.5, 0.04), .metal))
+        }
+        for x in [-armX - 0.05, armX + 0.05] where !setup.plates {
             let top = V(x, column, max(pivot.z, 1.0) + 0.04)
             pieces.append(Plan.box(V(x, column, top.z / 2), (0.07, 0.07, top.z), .metal))
             pieces.append(Plan.box(V(x, column - side * 0.25, 0.02), (0.07, 1.0, 0.04), .metal))
             if abs(pivot.y - column) > 0.01 { pieces.append(Plan.rod(top - V(0, 0, 0.04), V(x, pivot.y, pivot.z), 0.03, .metal)) }
         }
         pieces.append(Plan.rod(pivot - V(armX + 0.05, 0, 0), pivot + V(armX + 0.05, 0, 0), 0.025, .metal))
-        pieces.append(Plan.box(V(0, column, 0.02), (2 * armX + 0.17, 0.07, 0.04), .metal))
-        pieces.append(Plan.box(V(0, stackY / 2, 0.02), (0.08, abs(stackY) + 0.2, 0.04), .metal))
-        pieces += stackFrame(y: stackY, height: Self.stackHeight)
+        pieces.append(Plan.box(V(0, setup.plates ? pivot.y : column, 0.02), (2 * armX + 0.17, 0.07, 0.04), .metal))
+        if setup.plates {
+            pieces.append(Plan.box(V(0, pivot.y / 2, 0.02), (0.08, abs(pivot.y) + 0.1, 0.04), .metal))
+        } else {
+            pieces.append(Plan.box(V(0, stackY / 2, 0.02), (0.08, abs(stackY) + 0.2, 0.04), .metal))
+            pieces += stackFrame(y: stackY, height: Self.stackHeight)
+        }
         if front, setup.pull {
             // The chest pad, on a post that comes up between the knees.
             let pad = rest.hip + V(0, -(MachineFit.front + 0.035), 0.34)
@@ -205,7 +226,7 @@ struct MachinePressStaging: BodyStaging {
     }
 
     /// The lever arms stand outside the hands when the handles lie across them.
-    static func armX(_ setup: Setup) -> Double { setup.neutral ? setup.half : setup.half + 0.1 }
+    static func armX(_ setup: Setup) -> Double { setup.plates ? max(setup.half + 0.1, 0.36) : setup.neutral ? setup.half : setup.half + 0.1 }
 
     /// Which press the name describes, or nil for one this machine does not show honestly.
     static func setup(for guide: HowToGuide) -> Setup? {
@@ -237,6 +258,8 @@ struct MachinePressStaging: BodyStaging {
                                       "lateral"]) else { return nil }
             // Facing the chest pad, the handles come back to the sides of the ribs, palms in.
             (setup.pull, setup.lean, setup.near, setup.drop, setup.axle) = (true, 0, 0.12, 0.2, 0.32)
+            setup.chestPad = true
+            setup.plates = words.isSuperset(of: ["plate", "loaded"]) && !words.contains("high")
             (setup.neutral, setup.half) = (true, words.contains("narrow") ? 0.19 : 0.25)
             if words.contains("pronated") { (setup.neutral, setup.half) = (false, 0.3) }
             if words.contains("reverse") { (setup.neutral, setup.under, setup.half) = (false, true, 0.24) }
@@ -287,7 +310,14 @@ struct MachinePressStaging: BodyStaging {
     func handle(_ m: Double, _ angle: Double) -> (at: V, grip: V) {
         let arm = along * sin(angle) - across * cos(angle)
         let at = pivot + arm * radius + V(-m * setup.half, 0, 0)
-        return (at, setup.neutral ? arm : V(setup.under ? m : -m, 0, 0))
+        return (at, setup.neutral ? arm * (setup.plates ? -1 : 1) : V(setup.under ? m : -m, 0, 0))
+    }
+
+    /// The direction from the axle to a plate's peg with the arm swung to `angle`: fixed to the
+    /// arm, in front of the axle, so the plate rises as the handle comes in.
+    func plateArm(_ angle: Double) -> V {
+        let a = swing.far - angle + Self.plateRest * .pi / 180
+        return V(0, -cos(a), sin(a))
     }
 
     /// The posed body, and how far the arms have swung.
@@ -302,7 +332,9 @@ struct MachinePressStaging: BodyStaging {
             pose.scapula?.protraction = blade(angle.r)
             pose.angles["scapProtractionL"] = blade(angle.l)
         }
-        var (g, h, root) = chair.sit(pose)
+        // A row whose chest comes off its pad leans the trunk back from the hips.
+        let back = setup.chestPad ? (pose.angles["trunk"] ?? 0) - sway : 0
+        var (g, h, root) = chair.sit(pose, forward: back < -1 ? back : 0)
         let thorax = g["thorax"] ?? .identity
         // Elbows out as far as the keyframes flare them: under the hands for an overhead
         // press, behind them for a chest press.
@@ -326,7 +358,16 @@ struct MachinePressStaging: BodyStaging {
         for m in [-1.0, 1.0] {
             let handle = handle(m, own(m, angle))
             let hinge = pivot + V(-m * armX, 0, 0)
-            if setup.neutral {
+            if setup.plates {
+                // The arm comes up outside the leg and the hand; a short bar runs in to the grip.
+                let up = (handle.at + V(-m * (armX - setup.half), 0, 0) - hinge).unit
+                let low = setup.neutral ? handle.at - up * 0.07 : handle.at, end = V(-m * armX, low.y, low.z)
+                p.append(Plan.rod(hinge, end, 0.022, .metal))
+                p.append(Plan.ball(end, 0.022, .metal))
+                p.append(Plan.rod(end, low, 0.014, .metal))
+                p.append(setup.neutral ? Plan.rod(low, handle.at + up * 0.07, Self.gripRadius, .dark)
+                    : Plan.rod(handle.at - V(0.07, 0, 0), handle.at + V(0.07, 0, 0), Self.gripRadius, .dark))
+            } else if setup.neutral {
                 // The arm ends in the grip itself.
                 let arm = (handle.at - hinge).unit
                 p.append(Plan.rod(hinge, handle.at - arm * 0.07, 0.02, .metal))
@@ -338,6 +379,16 @@ struct MachinePressStaging: BodyStaging {
                 p.append(Plan.ball(end, 0.02, .metal))
                 p.append(Plan.rod(end, handle.at + V(m * 0.07, 0, 0), Self.gripRadius, .dark))
             }
+        }
+        if setup.plates {
+            for m in [-1.0, 1.0] {
+                let hinge = pivot + V(-m * armX, 0, 0)
+                let peg = hinge + plateArm(own(m, angle)) * Self.plateReach
+                p.append(Plan.rod(hinge, peg, 0.02, .metal))
+                p.append(Plan.rod(peg, peg + V(-m * 0.16, 0, 0), 0.02, .metal))
+                p.append(Plan.disc(peg + V(-m * 0.11, 0, 0), axis: V(1, 0, 0), radius: 0.17, thickness: 0.05, .plate))
+            }
+            return (frame, p)
         }
         // The plates the arms lift.
         // They rest while a press is at the chest, and while a pull is at arm's length.
