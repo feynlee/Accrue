@@ -160,7 +160,7 @@
     {
       "id": "bounce",
       "name": "Bouncing off the chest",
-      "looks": "The weight drops fast and bounces off the chest (a timing fault: the held picture looks the same).",
+      "looks": "The weight drops fast and bounces off the chest (this is about speed, so the picture looks normal).",
       "fix": "Lower under control and touch lightly.",
       "why": "Most pec tears in the bench press happen while the weight is lowered.",
       "pose": null,
@@ -482,7 +482,7 @@
         {
           "id": "bounce",
           "name": "Bouncing at the bottom",
-          "looks": "The bar drops fast and bounces off the chest (a timing fault: the held picture looks the same).",
+          "looks": "The bar drops fast and bounces off the chest (this is about speed, so the picture looks normal).",
           "fix": "Lower under control and touch lightly.",
           "why": "A fast drop loads the pec tendon and the front of the shoulder at full stretch.",
           "refs": [
@@ -753,7 +753,7 @@
         {
           "id": "bounce",
           "name": "Bouncing at the bottom",
-          "looks": "The bar drops fast and bounces off the chest (a timing fault: the held picture looks the same).",
+          "looks": "The bar drops fast and bounces off the chest (this is about speed, so the picture looks normal).",
           "fix": "Lower under control and touch lightly.",
           "why": "A fast drop loads the pec tendon and the front of the shoulder at full stretch.",
           "refs": [
@@ -1037,7 +1037,7 @@
         {
           "id": "bounce",
           "name": "Bouncing at the bottom",
-          "looks": "The bar drops fast and bounces off the chest (a timing fault: the held picture looks the same).",
+          "looks": "The bar drops fast and bounces off the chest (this is about speed, so the picture looks normal).",
           "fix": "Lower under control and touch lightly.",
           "why": "A fast drop loads the pec tendon and the front of the shoulder at full stretch.",
           "refs": [
@@ -1320,7 +1320,7 @@
         {
           "id": "bounce",
           "name": "Bouncing at the bottom",
-          "looks": "The bar drops fast and bounces off the chest (a timing fault: the held picture looks the same).",
+          "looks": "The bar drops fast and bounces off the chest (this is about speed, so the picture looks normal).",
           "fix": "Lower under control and touch lightly.",
           "why": "A fast drop loads the pec tendon and the front of the shoulder at full stretch.",
           "refs": [
@@ -1587,7 +1587,7 @@
         {
           "id": "bounce",
           "name": "Bouncing at the bottom",
-          "looks": "The dumbbells drop fast and stop with a jerk (a timing fault: the held picture looks the same).",
+          "looks": "The dumbbells drop fast and stop with a jerk (this is about speed, so the picture looks normal).",
           "fix": "Lower under control and stop softly beside the chest.",
           "why": "A fast drop loads the pec tendon and the front of the shoulder at full stretch.",
           "refs": [
@@ -1853,7 +1853,7 @@
         {
           "id": "bounce",
           "name": "Bouncing at the bottom",
-          "looks": "The dumbbells drop fast and stop with a jerk (a timing fault: the held picture looks the same).",
+          "looks": "The dumbbells drop fast and stop with a jerk (this is about speed, so the picture looks normal).",
           "fix": "Lower under control and stop softly beside the chest.",
           "why": "A fast drop loads the pec tendon and the front of the shoulder at full stretch.",
           "refs": [
@@ -2143,7 +2143,7 @@
         {
           "id": "bounce",
           "name": "Bouncing at the bottom",
-          "looks": "The dumbbell drops fast and stops with a jerk (a timing fault: the held picture looks the same).",
+          "looks": "The dumbbell drops fast and stops with a jerk (this is about speed, so the picture looks normal).",
           "fix": "Lower under control and stop softly beside the chest.",
           "why": "A fast drop loads the pec tendon and the front of the shoulder at full stretch.",
           "refs": [
@@ -2409,7 +2409,7 @@
         {
           "id": "bounce",
           "name": "Bouncing at the bottom",
-          "looks": "The dumbbells drop fast and stop with a jerk (a timing fault: the held picture looks the same).",
+          "looks": "The dumbbells drop fast and stop with a jerk (this is about speed, so the picture looks normal).",
           "fix": "Lower under control and stop softly beside the chest.",
           "why": "A fast drop loads the pec tendon and the front of the shoulder at full stretch.",
           "refs": [
@@ -2684,7 +2684,7 @@
         {
           "id": "bounce",
           "name": "Bouncing at the bottom",
-          "looks": "The dumbbells drop fast and stop with a jerk (a timing fault: the held picture looks the same).",
+          "looks": "The dumbbells drop fast and stop with a jerk (this is about speed, so the picture looks normal).",
           "fix": "Lower under control and stop softly beside the chest.",
           "why": "A fast drop loads the pec tendon and the front of the shoulder at full stretch.",
           "refs": [
@@ -2962,7 +2962,7 @@
         {
           "id": "bounce",
           "name": "Bouncing at the bottom",
-          "looks": "The dumbbells drop fast and stop with a jerk (a timing fault: the held picture looks the same).",
+          "looks": "The dumbbells drop fast and stop with a jerk (this is about speed, so the picture looks normal).",
           "fix": "Lower under control and stop softly at the chest.",
           "why": "A fast drop loads the pec tendon and the front of the shoulder at full stretch.",
           "refs": [
@@ -3240,7 +3240,7 @@
         {
           "id": "bounce",
           "name": "Bouncing at the bottom",
-          "looks": "The dumbbells drop fast and stop with a jerk (a timing fault: the held picture looks the same).",
+          "looks": "The dumbbells drop fast and stop with a jerk (this is about speed, so the picture looks normal).",
           "fix": "Lower under control and stop softly at the chest.",
           "why": "A fast drop loads the pec tendon and the front of the shoulder at full stretch.",
           "refs": [
@@ -3285,7 +3285,8 @@
           "refs": [
             "hk-dbbench",
             "faigenbaum2009",
-            "noteboom2024"
+            "noteboom2024",
+            "strongfirst-kbpress"
           ]
         },
         {
@@ -3529,7 +3530,7 @@
         {
           "id": "bounce",
           "name": "Bouncing at the bottom",
-          "looks": "The kettlebell drops fast and stops with a jerk (a timing fault: the held picture looks the same).",
+          "looks": "The kettlebell drops fast and stops with a jerk (this is about speed, so the picture looks normal).",
           "fix": "Lower under control and stop softly beside the chest.",
           "why": "A fast drop loads the pec tendon and the front of the shoulder at full stretch.",
           "refs": [
@@ -3826,7 +3827,7 @@
         {
           "id": "bounce",
           "name": "Bouncing at the bottom",
-          "looks": "The kettlebell drops fast and stops with a jerk (a timing fault: the held picture looks the same).",
+          "looks": "The kettlebell drops fast and stops with a jerk (this is about speed, so the picture looks normal).",
           "fix": "Lower under control and stop softly beside the chest.",
           "why": "A fast drop loads the pec tendon and the front of the shoulder at full stretch.",
           "refs": [
@@ -4089,7 +4090,7 @@
         {
           "id": "bounce",
           "name": "Bouncing at the bottom",
-          "looks": "The handles drop fast and stop with a jerk (a timing fault: the held picture looks the same).",
+          "looks": "The handles drop fast and stop with a jerk (this is about speed, so the picture looks normal).",
           "fix": "Lower under control and stop softly beside the chest.",
           "why": "A fast drop loads the pec tendon and the front of the shoulder at full stretch.",
           "refs": [
@@ -4355,7 +4356,7 @@
         {
           "id": "bounce",
           "name": "Bouncing at the bottom",
-          "looks": "The handles drop fast and stop with a jerk (a timing fault: the held picture looks the same).",
+          "looks": "The handles drop fast and stop with a jerk (this is about speed, so the picture looks normal).",
           "fix": "Lower under control and stop softly beside the chest.",
           "why": "A fast drop loads the pec tendon and the front of the shoulder at full stretch.",
           "refs": [
@@ -4622,7 +4623,7 @@
         {
           "id": "bounce",
           "name": "Bouncing at the bottom",
-          "looks": "The band ends drop fast and stop with a jerk (a timing fault: the held picture looks the same).",
+          "looks": "The band ends drop fast and stop with a jerk (this is about speed, so the picture looks normal).",
           "fix": "Lower under control and stop softly beside the chest.",
           "why": "A fast drop loads the pec tendon and the front of the shoulder at full stretch.",
           "refs": [
@@ -4897,7 +4898,7 @@
         {
           "id": "bounce",
           "name": "Bouncing at the bottom",
-          "looks": "The bar drops fast and bounces off the chest (a timing fault: the held picture looks the same).",
+          "looks": "The bar drops fast and bounces off the chest (this is about speed, so the picture looks normal).",
           "fix": "Lower under control and touch lightly.",
           "why": "A fast drop loads the pec tendon and the front of the shoulder at full stretch.",
           "refs": [
@@ -5171,7 +5172,7 @@
         {
           "id": "bounce",
           "name": "Bouncing at the bottom",
-          "looks": "The bar drops fast and bounces off the chest (a timing fault: the held picture looks the same).",
+          "looks": "The bar drops fast and bounces off the chest (this is about speed, so the picture looks normal).",
           "fix": "Lower under control and touch lightly.",
           "why": "A fast drop loads the pec tendon and the front of the shoulder at full stretch.",
           "refs": [
@@ -5457,7 +5458,7 @@
         {
           "id": "bounce",
           "name": "Bouncing at the bottom",
-          "looks": "The bar drops fast and bounces off the chest (a timing fault: the held picture looks the same).",
+          "looks": "The bar drops fast and bounces off the chest (this is about speed, so the picture looks normal).",
           "fix": "Lower under control and touch lightly.",
           "why": "A fast drop loads the pec tendon and the front of the shoulder at full stretch.",
           "refs": [
@@ -5735,7 +5736,7 @@
         {
           "id": "bounce",
           "name": "Bouncing at the bottom",
-          "looks": "The bar drops fast and bounces off the chest (a timing fault: the held picture looks the same).",
+          "looks": "The bar drops fast and bounces off the chest (this is about speed, so the picture looks normal).",
           "fix": "Lower under control and touch lightly.",
           "why": "A fast drop loads the pec tendon and the front of the shoulder at full stretch.",
           "refs": [
@@ -6023,7 +6024,7 @@
         {
           "id": "bounce",
           "name": "Bouncing at the bottom",
-          "looks": "The bar drops fast and bounces off the chest (a timing fault: the held picture looks the same).",
+          "looks": "The bar drops fast and bounces off the chest (this is about speed, so the picture looks normal).",
           "fix": "Lower under control and touch lightly.",
           "why": "A fast drop loads the pec tendon and the front of the shoulder at full stretch.",
           "refs": [
@@ -6299,7 +6300,7 @@
         {
           "id": "bounce",
           "name": "Bouncing at the bottom",
-          "looks": "The bar drops fast and bounces off the chest (a timing fault: the held picture looks the same).",
+          "looks": "The bar drops fast and bounces off the chest (this is about speed, so the picture looks normal).",
           "fix": "Lower under control and touch lightly.",
           "why": "A fast drop loads the pec tendon and the front of the shoulder at full stretch.",
           "refs": [
@@ -6562,7 +6563,7 @@
         {
           "id": "bounce",
           "name": "Bouncing at the bottom",
-          "looks": "The bar drops fast and bounces off the chest (a timing fault: the held picture looks the same).",
+          "looks": "The bar drops fast and bounces off the chest (this is about speed, so the picture looks normal).",
           "fix": "Lower under control and touch lightly.",
           "why": "A fast drop loads the pec tendon and the front of the shoulder at full stretch.",
           "refs": [
@@ -6838,7 +6839,7 @@
         {
           "id": "bounce",
           "name": "Bouncing at the bottom",
-          "looks": "The bar drops fast and bounces off the chest (a timing fault: the held picture looks the same).",
+          "looks": "The bar drops fast and bounces off the chest (this is about speed, so the picture looks normal).",
           "fix": "Lower under control and touch lightly.",
           "why": "A fast drop loads the pec tendon and the front of the shoulder at full stretch.",
           "refs": [
@@ -7106,7 +7107,7 @@
         {
           "id": "bounce",
           "name": "Bouncing at the bottom",
-          "looks": "The bar drops fast and bounces off the chest (a timing fault: the held picture looks the same).",
+          "looks": "The bar drops fast and bounces off the chest (this is about speed, so the picture looks normal).",
           "fix": "Lower under control and touch lightly.",
           "why": "A fast drop loads the pec tendon and the front of the shoulder at full stretch.",
           "refs": [
@@ -7366,7 +7367,7 @@
         {
           "id": "bounce",
           "name": "Bouncing at the bottom",
-          "looks": "The dumbbells drop fast and stop with a jerk (a timing fault: the held picture looks the same).",
+          "looks": "The dumbbells drop fast and stop with a jerk (this is about speed, so the picture looks normal).",
           "fix": "Lower under control and stop softly beside the chest.",
           "why": "A fast drop loads the pec tendon and the front of the shoulder at full stretch.",
           "refs": [
@@ -7625,7 +7626,7 @@
         {
           "id": "bounce",
           "name": "Bouncing at the bottom",
-          "looks": "The dumbbells drop fast and stop with a jerk (a timing fault: the held picture looks the same).",
+          "looks": "The dumbbells drop fast and stop with a jerk (this is about speed, so the picture looks normal).",
           "fix": "Lower under control and stop softly beside the chest.",
           "why": "A fast drop loads the pec tendon and the front of the shoulder at full stretch.",
           "refs": [
@@ -7908,7 +7909,7 @@
         {
           "id": "bounce",
           "name": "Bouncing at the bottom",
-          "looks": "The dumbbell drops fast and stops with a jerk (a timing fault: the held picture looks the same).",
+          "looks": "The dumbbell drops fast and stops with a jerk (this is about speed, so the picture looks normal).",
           "fix": "Lower under control and stop softly beside the chest.",
           "why": "A fast drop loads the pec tendon and the front of the shoulder at full stretch.",
           "refs": [
@@ -8190,7 +8191,7 @@
         {
           "id": "bounce",
           "name": "Bouncing at the bottom",
-          "looks": "The dumbbell drops fast and stops with a jerk (a timing fault: the held picture looks the same).",
+          "looks": "The dumbbell drops fast and stops with a jerk (this is about speed, so the picture looks normal).",
           "fix": "Lower under control and stop softly beside the chest.",
           "why": "A fast drop loads the pec tendon and the front of the shoulder at full stretch.",
           "refs": [
@@ -8343,7 +8344,7 @@
         }
       ],
       "setup": [
-        "Lie on the decline bench, shins hooked under the rollers between two low pulleys, a handle in each hand.",
+        "Lie on the decline bench, shins hooked under the rollers, between two low pulleys, a handle in each hand.",
         "Palms toward your feet, wrists straight over the forearms.",
         "Pull your shoulder blades back and down into the bench.",
         "Head, upper back and butt stay on the bench the whole set."
@@ -8446,7 +8447,7 @@
         {
           "id": "bounce",
           "name": "Bouncing at the bottom",
-          "looks": "The handles drop fast and stop with a jerk (a timing fault: the held picture looks the same).",
+          "looks": "The handles drop fast and stop with a jerk (this is about speed, so the picture looks normal).",
           "fix": "Lower under control and stop softly beside the chest.",
           "why": "A fast drop loads the pec tendon and the front of the shoulder at full stretch.",
           "refs": [
@@ -8603,7 +8604,7 @@
         }
       ],
       "setup": [
-        "Lie on the decline bench, shins hooked under the rollers beside a low pulley, the handle in the near hand.",
+        "Lie on the decline bench, shins hooked under the rollers, beside a low pulley, the handle in the near hand.",
         "Palm toward your feet, wrist straight; rest the free hand on your belly.",
         "Pull your shoulder blades back and down into the bench.",
         "Head, upper back and butt stay on the bench the whole set."
@@ -8729,7 +8730,7 @@
         {
           "id": "bounce",
           "name": "Bouncing at the bottom",
-          "looks": "The handle drops fast and stops with a jerk (a timing fault: the held picture looks the same).",
+          "looks": "The handle drops fast and stops with a jerk (this is about speed, so the picture looks normal).",
           "fix": "Lower under control and stop softly beside the chest.",
           "why": "A fast drop loads the pec tendon and the front of the shoulder at full stretch.",
           "refs": [
@@ -8992,7 +8993,7 @@
         {
           "id": "bounce",
           "name": "Bouncing at the bottom",
-          "looks": "The bar drops fast and bounces off the chest (a timing fault: the held picture looks the same).",
+          "looks": "The bar drops fast and bounces off the chest (this is about speed, so the picture looks normal).",
           "fix": "Lower under control and touch lightly.",
           "why": "A fast drop loads the pec tendon and the front of the shoulder at full stretch.",
           "refs": [
@@ -9254,7 +9255,7 @@
         {
           "id": "bounce",
           "name": "Bouncing at the bottom",
-          "looks": "The bar drops fast and bounces off the chest (a timing fault: the held picture looks the same).",
+          "looks": "The bar drops fast and bounces off the chest (this is about speed, so the picture looks normal).",
           "fix": "Lower under control and touch lightly.",
           "why": "A fast drop loads the pec tendon and the front of the shoulder at full stretch.",
           "refs": [
@@ -9529,7 +9530,7 @@
         {
           "id": "bounce",
           "name": "Bouncing at the bottom",
-          "looks": "The bar drops fast and bounces off the chest (a timing fault: the held picture looks the same).",
+          "looks": "The bar drops fast and bounces off the chest (this is about speed, so the picture looks normal).",
           "fix": "Lower under control and touch lightly.",
           "why": "A fast drop loads the pec tendon and the front of the shoulder at full stretch.",
           "refs": [
@@ -9796,7 +9797,7 @@
         {
           "id": "bounce",
           "name": "Bouncing at the bottom",
-          "looks": "The bar drops fast and bounces off the chest (a timing fault: the held picture looks the same).",
+          "looks": "The bar drops fast and bounces off the chest (this is about speed, so the picture looks normal).",
           "fix": "Lower under control and touch lightly.",
           "why": "A fast drop loads the pec tendon and the front of the shoulder at full stretch.",
           "refs": [
@@ -10073,7 +10074,7 @@
         {
           "id": "bounce",
           "name": "Bouncing at the bottom",
-          "looks": "The bar drops fast and bounces off the chest (a timing fault: the held picture looks the same).",
+          "looks": "The bar drops fast and bounces off the chest (this is about speed, so the picture looks normal).",
           "fix": "Lower under control and touch lightly.",
           "why": "A fast drop loads the pec tendon and the front of the shoulder at full stretch.",
           "refs": [
@@ -10354,7 +10355,7 @@
         {
           "id": "bounce",
           "name": "Bouncing at the bottom",
-          "looks": "The bar drops fast and bounces off the chest (a timing fault: the held picture looks the same).",
+          "looks": "The bar drops fast and bounces off the chest (this is about speed, so the picture looks normal).",
           "fix": "Lower under control and touch lightly.",
           "why": "A fast drop loads the pec tendon and the front of the shoulder at full stretch.",
           "refs": [
@@ -10508,7 +10509,7 @@
         },
         {
           "phase": "Bottom",
-          "text": "Touch your upper chest, below your collarbones with the bar, forearms vertical. Do not bounce."
+          "text": "Touch your upper chest, just below the collarbones, with the bar, forearms vertical. Do not bounce."
         },
         {
           "phase": "Press",
@@ -10635,7 +10636,7 @@
         {
           "id": "bounce",
           "name": "Bouncing at the bottom",
-          "looks": "The bar drops fast and bounces off the chest (a timing fault: the held picture looks the same).",
+          "looks": "The bar drops fast and bounces off the chest (this is about speed, so the picture looks normal).",
           "fix": "Lower under control and touch lightly.",
           "why": "A fast drop loads the pec tendon and the front of the shoulder at full stretch.",
           "refs": [
@@ -10789,7 +10790,7 @@
         },
         {
           "phase": "Bottom",
-          "text": "Touch your upper chest, below your collarbones with the bar, forearms vertical. Do not bounce."
+          "text": "Touch your upper chest, just below the collarbones, with the bar, forearms vertical. Do not bounce."
         },
         {
           "phase": "Press",
@@ -10916,7 +10917,7 @@
         {
           "id": "bounce",
           "name": "Bouncing at the bottom",
-          "looks": "The bar drops fast and bounces off the chest (a timing fault: the held picture looks the same).",
+          "looks": "The bar drops fast and bounces off the chest (this is about speed, so the picture looks normal).",
           "fix": "Lower under control and touch lightly.",
           "why": "A fast drop loads the pec tendon and the front of the shoulder at full stretch.",
           "refs": [
@@ -11070,7 +11071,7 @@
         },
         {
           "phase": "Bottom",
-          "text": "Touch your upper chest, below your collarbones with the bar, forearms tilted in toward the hands. Do not bounce."
+          "text": "Touch your upper chest, just below the collarbones, with the bar, forearms tilted in toward the hands. Do not bounce."
         },
         {
           "phase": "Press",
@@ -11189,7 +11190,7 @@
         {
           "id": "bounce",
           "name": "Bouncing at the bottom",
-          "looks": "The bar drops fast and bounces off the chest (a timing fault: the held picture looks the same).",
+          "looks": "The bar drops fast and bounces off the chest (this is about speed, so the picture looks normal).",
           "fix": "Lower under control and touch lightly.",
           "why": "A fast drop loads the pec tendon and the front of the shoulder at full stretch.",
           "refs": [
@@ -11454,7 +11455,7 @@
         {
           "id": "bounce",
           "name": "Bouncing at the bottom",
-          "looks": "The dumbbells drop fast and stop with a jerk (a timing fault: the held picture looks the same).",
+          "looks": "The dumbbells drop fast and stop with a jerk (this is about speed, so the picture looks normal).",
           "fix": "Lower under control and stop softly beside the chest.",
           "why": "A fast drop loads the pec tendon and the front of the shoulder at full stretch.",
           "refs": [
@@ -11718,7 +11719,7 @@
         {
           "id": "bounce",
           "name": "Bouncing at the bottom",
-          "looks": "The dumbbells drop fast and stop with a jerk (a timing fault: the held picture looks the same).",
+          "looks": "The dumbbells drop fast and stop with a jerk (this is about speed, so the picture looks normal).",
           "fix": "Lower under control and stop softly beside the chest.",
           "why": "A fast drop loads the pec tendon and the front of the shoulder at full stretch.",
           "refs": [
@@ -11982,7 +11983,7 @@
         {
           "id": "bounce",
           "name": "Bouncing at the bottom",
-          "looks": "The dumbbells drop fast and stop with a jerk (a timing fault: the held picture looks the same).",
+          "looks": "The dumbbells drop fast and stop with a jerk (this is about speed, so the picture looks normal).",
           "fix": "Lower under control and stop softly beside the chest.",
           "why": "A fast drop loads the pec tendon and the front of the shoulder at full stretch.",
           "refs": [
@@ -12270,7 +12271,7 @@
         {
           "id": "bounce",
           "name": "Bouncing at the bottom",
-          "looks": "The dumbbell drops fast and stops with a jerk (a timing fault: the held picture looks the same).",
+          "looks": "The dumbbell drops fast and stops with a jerk (this is about speed, so the picture looks normal).",
           "fix": "Lower under control and stop softly beside the chest.",
           "why": "A fast drop loads the pec tendon and the front of the shoulder at full stretch.",
           "refs": [
@@ -12557,7 +12558,7 @@
         {
           "id": "bounce",
           "name": "Bouncing at the bottom",
-          "looks": "The dumbbell drops fast and stops with a jerk (a timing fault: the held picture looks the same).",
+          "looks": "The dumbbell drops fast and stops with a jerk (this is about speed, so the picture looks normal).",
           "fix": "Lower under control and stop softly beside the chest.",
           "why": "A fast drop loads the pec tendon and the front of the shoulder at full stretch.",
           "refs": [
@@ -12831,7 +12832,7 @@
         {
           "id": "bounce",
           "name": "Bouncing at the bottom",
-          "looks": "The dumbbells drop fast and stop with a jerk (a timing fault: the held picture looks the same).",
+          "looks": "The dumbbells drop fast and stop with a jerk (this is about speed, so the picture looks normal).",
           "fix": "Lower under control and stop softly at the chest.",
           "why": "A fast drop loads the pec tendon and the front of the shoulder at full stretch.",
           "refs": [
@@ -13104,7 +13105,7 @@
         {
           "id": "bounce",
           "name": "Bouncing at the bottom",
-          "looks": "The dumbbells drop fast and stop with a jerk (a timing fault: the held picture looks the same).",
+          "looks": "The dumbbells drop fast and stop with a jerk (this is about speed, so the picture looks normal).",
           "fix": "Lower under control and stop softly beside the chest.",
           "why": "A fast drop loads the pec tendon and the front of the shoulder at full stretch.",
           "refs": [
@@ -13365,7 +13366,7 @@
         {
           "id": "bounce",
           "name": "Bouncing at the bottom",
-          "looks": "The handles drop fast and stop with a jerk (a timing fault: the held picture looks the same).",
+          "looks": "The handles drop fast and stop with a jerk (this is about speed, so the picture looks normal).",
           "fix": "Lower under control and stop softly beside the chest.",
           "why": "A fast drop loads the pec tendon and the front of the shoulder at full stretch.",
           "refs": [
@@ -13653,7 +13654,7 @@
         {
           "id": "bounce",
           "name": "Bouncing at the bottom",
-          "looks": "The handle drops fast and stops with a jerk (a timing fault: the held picture looks the same).",
+          "looks": "The handle drops fast and stops with a jerk (this is about speed, so the picture looks normal).",
           "fix": "Lower under control and stop softly beside the chest.",
           "why": "A fast drop loads the pec tendon and the front of the shoulder at full stretch.",
           "refs": [
@@ -13918,7 +13919,7 @@
         {
           "id": "bounce",
           "name": "Bouncing at the bottom",
-          "looks": "The band ends drop fast and stop with a jerk (a timing fault: the held picture looks the same).",
+          "looks": "The band ends drop fast and stop with a jerk (this is about speed, so the picture looks normal).",
           "fix": "Lower under control and stop softly beside the chest.",
           "why": "A fast drop loads the pec tendon and the front of the shoulder at full stretch.",
           "refs": [
@@ -14072,7 +14073,7 @@
         },
         {
           "phase": "Bottom",
-          "text": "Touch your upper chest, below your collarbones with the bar, forearms vertical. Do not bounce."
+          "text": "Touch your upper chest, just below the collarbones, with the bar, forearms vertical. Do not bounce."
         },
         {
           "phase": "Press",
@@ -14190,7 +14191,7 @@
         {
           "id": "bounce",
           "name": "Bouncing at the bottom",
-          "looks": "The bar drops fast and bounces off the chest (a timing fault: the held picture looks the same).",
+          "looks": "The bar drops fast and bounces off the chest (this is about speed, so the picture looks normal).",
           "fix": "Lower under control and touch lightly.",
           "why": "A fast drop loads the pec tendon and the front of the shoulder at full stretch.",
           "refs": [
@@ -14346,7 +14347,7 @@
         },
         {
           "phase": "Bottom",
-          "text": "Touch your upper chest, below your collarbones with the bar, forearms vertical. Do not bounce."
+          "text": "Touch your upper chest, just below the collarbones, with the bar, forearms vertical. Do not bounce."
         },
         {
           "phase": "Press",
@@ -14472,7 +14473,7 @@
         {
           "id": "bounce",
           "name": "Bouncing at the bottom",
-          "looks": "The bar drops fast and bounces off the chest (a timing fault: the held picture looks the same).",
+          "looks": "The bar drops fast and bounces off the chest (this is about speed, so the picture looks normal).",
           "fix": "Lower under control and touch lightly.",
           "why": "A fast drop loads the pec tendon and the front of the shoulder at full stretch.",
           "refs": [
@@ -14628,7 +14629,7 @@
         },
         {
           "phase": "Bottom",
-          "text": "Touch your upper chest, below your collarbones with the bar, forearms tilted in toward the hands. Do not bounce."
+          "text": "Touch your upper chest, just below the collarbones, with the bar, forearms tilted in toward the hands. Do not bounce."
         },
         {
           "phase": "Press",
@@ -14746,7 +14747,7 @@
         {
           "id": "bounce",
           "name": "Bouncing at the bottom",
-          "looks": "The bar drops fast and bounces off the chest (a timing fault: the held picture looks the same).",
+          "looks": "The bar drops fast and bounces off the chest (this is about speed, so the picture looks normal).",
           "fix": "Lower under control and touch lightly.",
           "why": "A fast drop loads the pec tendon and the front of the shoulder at full stretch.",
           "refs": [
@@ -15031,7 +15032,7 @@
         {
           "id": "bounce",
           "name": "Elbows bounce off the floor",
-          "looks": "The upper arms drop onto the floor and bounce (a timing fault: the held picture looks the same).",
+          "looks": "The upper arms drop onto the floor and bounce (this is about speed, so the picture looks normal).",
           "fix": "Lower under control and let the arms settle on the floor.",
           "why": "A bounce takes the work off the muscles and jars the elbow and shoulder.",
           "refs": [
@@ -15317,13 +15318,13 @@
           ],
           "phase": "Bottom",
           "pose": {
-            "trunkRot": 15
+            "trunkRot": 25
           }
         },
         {
           "id": "bounce",
           "name": "Elbow bounces off the floor",
-          "looks": "The upper arm drops onto the floor and bounces (a timing fault: the held picture looks the same).",
+          "looks": "The upper arm drops onto the floor and bounces (this is about speed, so the picture looks normal).",
           "fix": "Lower under control and let the arm settle on the floor.",
           "why": "A bounce takes the work off the muscles and jars the elbow and shoulder.",
           "refs": [
@@ -15591,7 +15592,7 @@
         {
           "id": "bounce",
           "name": "Elbows bounce off the floor",
-          "looks": "The upper arms drop onto the floor and bounce (a timing fault: the held picture looks the same).",
+          "looks": "The upper arms drop onto the floor and bounce (this is about speed, so the picture looks normal).",
           "fix": "Lower under control and let the arms settle on the floor.",
           "why": "A bounce takes the work off the muscles and jars the elbow and shoulder.",
           "refs": [
@@ -15859,7 +15860,7 @@
         {
           "id": "bounce",
           "name": "Elbows bounce off the floor",
-          "looks": "The upper arms drop onto the floor and bounce (a timing fault: the held picture looks the same).",
+          "looks": "The upper arms drop onto the floor and bounce (this is about speed, so the picture looks normal).",
           "fix": "Lower under control and let the arms settle on the floor.",
           "why": "A bounce takes the work off the muscles and jars the elbow and shoulder.",
           "refs": [
@@ -16145,13 +16146,13 @@
           ],
           "phase": "Bottom",
           "pose": {
-            "trunkRot": 15
+            "trunkRot": 25
           }
         },
         {
           "id": "bounce",
           "name": "Elbow bounces off the floor",
-          "looks": "The upper arm drops onto the floor and bounces (a timing fault: the held picture looks the same).",
+          "looks": "The upper arm drops onto the floor and bounces (this is about speed, so the picture looks normal).",
           "fix": "Lower under control and let the arm settle on the floor.",
           "why": "A bounce takes the work off the muscles and jars the elbow and shoulder.",
           "refs": [
@@ -16429,7 +16430,7 @@
         {
           "id": "bounce",
           "name": "Elbows bounce off the floor",
-          "looks": "The upper arms drop onto the floor and bounce (a timing fault: the held picture looks the same).",
+          "looks": "The upper arms drop onto the floor and bounce (this is about speed, so the picture looks normal).",
           "fix": "Lower under control and let the arms settle on the floor.",
           "why": "A bounce takes the work off the muscles and jars the elbow and shoulder.",
           "refs": [
@@ -16473,7 +16474,8 @@
           "refs": [
             "hk-dbbench",
             "ggr-floor",
-            "noteboom2024"
+            "noteboom2024",
+            "strongfirst-kbpress"
           ]
         },
         {
@@ -16697,7 +16699,7 @@
         {
           "id": "bounce",
           "name": "Elbows bounce off the floor",
-          "looks": "The upper arms drop onto the floor and bounce (a timing fault: the held picture looks the same).",
+          "looks": "The upper arms drop onto the floor and bounce (this is about speed, so the picture looks normal).",
           "fix": "Lower under control and let the arms settle on the floor.",
           "why": "A bounce takes the work off the muscles and jars the elbow and shoulder.",
           "refs": [
@@ -16741,7 +16743,8 @@
           "refs": [
             "hk-dbbench",
             "ggr-floor",
-            "noteboom2024"
+            "noteboom2024",
+            "strongfirst-kbpress"
           ]
         },
         {
@@ -16983,13 +16986,13 @@
           ],
           "phase": "Bottom",
           "pose": {
-            "trunkRot": 15
+            "trunkRot": 25
           }
         },
         {
           "id": "bounce",
           "name": "Elbow bounces off the floor",
-          "looks": "The upper arm drops onto the floor and bounces (a timing fault: the held picture looks the same).",
+          "looks": "The upper arm drops onto the floor and bounces (this is about speed, so the picture looks normal).",
           "fix": "Lower under control and let the arm settle on the floor.",
           "why": "A bounce takes the work off the muscles and jars the elbow and shoulder.",
           "refs": [
@@ -17283,13 +17286,13 @@
           ],
           "phase": "Bottom",
           "pose": {
-            "trunkRot": 15
+            "trunkRot": 25
           }
         },
         {
           "id": "bounce",
           "name": "Elbow bounces off the floor",
-          "looks": "The upper arm drops onto the floor and bounces (a timing fault: the held picture looks the same).",
+          "looks": "The upper arm drops onto the floor and bounces (this is about speed, so the picture looks normal).",
           "fix": "Lower under control and let the arm settle on the floor.",
           "why": "A bounce takes the work off the muscles and jars the elbow and shoulder.",
           "refs": [
@@ -17557,7 +17560,7 @@
         {
           "id": "bounce",
           "name": "Elbows bounce off the floor",
-          "looks": "The upper arms drop onto the floor and bounce (a timing fault: the held picture looks the same).",
+          "looks": "The upper arms drop onto the floor and bounce (this is about speed, so the picture looks normal).",
           "fix": "Lower under control and let the arms settle on the floor.",
           "why": "A bounce takes the work off the muscles and jars the elbow and shoulder.",
           "refs": [
@@ -17821,7 +17824,7 @@
         {
           "id": "bounce",
           "name": "Bouncing at the bottom",
-          "looks": "The dumbbells drop fast and stop with a jerk (a timing fault: the held picture looks the same).",
+          "looks": "The dumbbells drop fast and stop with a jerk (this is about speed, so the picture looks normal).",
           "fix": "Lower under control and stop softly beside the chest.",
           "why": "A fast drop loads the pec tendon and the front of the shoulder at full stretch.",
           "refs": [
@@ -18109,7 +18112,7 @@
         {
           "id": "bounce",
           "name": "Bouncing at the bottom",
-          "looks": "The dumbbell drops fast and stops with a jerk (a timing fault: the held picture looks the same).",
+          "looks": "The dumbbell drops fast and stops with a jerk (this is about speed, so the picture looks normal).",
           "fix": "Lower under control and stop softly beside the chest.",
           "why": "A fast drop loads the pec tendon and the front of the shoulder at full stretch.",
           "refs": [
@@ -18396,7 +18399,7 @@
         {
           "id": "bounce",
           "name": "Bouncing at the bottom",
-          "looks": "The dumbbell drops fast and stops with a jerk (a timing fault: the held picture looks the same).",
+          "looks": "The dumbbell drops fast and stops with a jerk (this is about speed, so the picture looks normal).",
           "fix": "Lower under control and stop softly beside the chest.",
           "why": "A fast drop loads the pec tendon and the front of the shoulder at full stretch.",
           "refs": [
@@ -18657,7 +18660,7 @@
         {
           "id": "bounce",
           "name": "Bouncing at the bottom",
-          "looks": "The handles drop fast and stop with a jerk (a timing fault: the held picture looks the same).",
+          "looks": "The handles drop fast and stop with a jerk (this is about speed, so the picture looks normal).",
           "fix": "Lower under control and stop softly beside the chest.",
           "why": "A fast drop loads the pec tendon and the front of the shoulder at full stretch.",
           "refs": [
@@ -18945,7 +18948,7 @@
         {
           "id": "bounce",
           "name": "Bouncing at the bottom",
-          "looks": "The handle drops fast and stops with a jerk (a timing fault: the held picture looks the same).",
+          "looks": "The handle drops fast and stops with a jerk (this is about speed, so the picture looks normal).",
           "fix": "Lower under control and stop softly beside the chest.",
           "why": "A fast drop loads the pec tendon and the front of the shoulder at full stretch.",
           "refs": [
@@ -19206,7 +19209,7 @@
         {
           "id": "bounce",
           "name": "Bouncing at the bottom",
-          "looks": "The dumbbells drop fast and stop with a jerk (a timing fault: the held picture looks the same).",
+          "looks": "The dumbbells drop fast and stop with a jerk (this is about speed, so the picture looks normal).",
           "fix": "Lower under control and stop softly beside the chest.",
           "why": "A fast drop loads the pec tendon and the front of the shoulder at full stretch.",
           "refs": [
@@ -19491,7 +19494,7 @@
         {
           "id": "bounce",
           "name": "Bouncing at the bottom",
-          "looks": "The dumbbell drops fast and stops with a jerk (a timing fault: the held picture looks the same).",
+          "looks": "The dumbbell drops fast and stops with a jerk (this is about speed, so the picture looks normal).",
           "fix": "Lower under control and stop softly beside the chest.",
           "why": "A fast drop loads the pec tendon and the front of the shoulder at full stretch.",
           "refs": [
@@ -19775,7 +19778,7 @@
         {
           "id": "bounce",
           "name": "Bouncing at the bottom",
-          "looks": "The dumbbell drops fast and stops with a jerk (a timing fault: the held picture looks the same).",
+          "looks": "The dumbbell drops fast and stops with a jerk (this is about speed, so the picture looks normal).",
           "fix": "Lower under control and stop softly beside the chest.",
           "why": "A fast drop loads the pec tendon and the front of the shoulder at full stretch.",
           "refs": [
@@ -19939,7 +19942,7 @@
         }
       ],
       "setup": [
-        "Sit on the ball and walk your feet out only a little, so your back lies on the ball at an incline, hips low beside a low pulley, the handle in the near hand.",
+        "Sit on the ball and walk your feet out only a little, so your back lies on the ball at an incline, hips low, beside a low pulley, the handle in the near hand.",
         "Palm toward your feet, wrist straight; rest the free hand on your belly.",
         "Pull your shoulder blades back and down into the ball.",
         "Head and upper back rest on the ball; feet flat and hip-width apart."
@@ -20060,7 +20063,7 @@
         {
           "id": "bounce",
           "name": "Bouncing at the bottom",
-          "looks": "The handle drops fast and stops with a jerk (a timing fault: the held picture looks the same).",
+          "looks": "The handle drops fast and stops with a jerk (this is about speed, so the picture looks normal).",
           "fix": "Lower under control and stop softly beside the chest.",
           "why": "A fast drop loads the pec tendon and the front of the shoulder at full stretch.",
           "refs": [
@@ -20339,7 +20342,7 @@
         {
           "id": "bounce",
           "name": "Bouncing off the pins",
-          "looks": "The bar crashes onto the pins and rebounds (a timing fault: the held picture looks the same).",
+          "looks": "The bar crashes onto the pins and rebounds (this is about speed, so the picture looks normal).",
           "fix": "Lower under control and let the bar settle on the pins before each press.",
           "why": "Most pec tears in the bench press happen while the weight is lowered.",
           "pose": null,
@@ -20612,7 +20615,7 @@
         {
           "id": "bounce",
           "name": "Bouncing at the bottom",
-          "looks": "The bar drops fast and bounces off the chest (a timing fault: the held picture looks the same).",
+          "looks": "The bar drops fast and bounces off the chest (this is about speed, so the picture looks normal).",
           "fix": "Lower under control and touch lightly.",
           "why": "A fast drop loads the pec tendon and the front of the shoulder at full stretch.",
           "refs": [
@@ -20876,7 +20879,7 @@
         {
           "id": "bounce",
           "name": "Bouncing at the bottom",
-          "looks": "The dumbbells drop fast and stop with a jerk (a timing fault: the held picture looks the same).",
+          "looks": "The dumbbells drop fast and stop with a jerk (this is about speed, so the picture looks normal).",
           "fix": "Lower under control and stop softly beside the chest.",
           "why": "A fast drop loads the pec tendon and the front of the shoulder at full stretch.",
           "refs": [
@@ -21414,7 +21417,7 @@
       "id": "seated_inner",
       "name": "Close-grip machine chest press",
       "match": "^(machine inner chest press)$",
-      "change": "The handles are close together in front of the breastbone, palms facing in; elbows about 40° from the sides.",
+      "change": "The hands are only about shoulder width apart in front of the chest, palms facing in; elbows about 40° from the sides.",
       "keyframes": [
         {
           "t": 0.0,
@@ -21456,7 +21459,7 @@
             "elevation": -0.2,
             "upRot": 10
           },
-          "note": "Hands close together in front of the chest, palms facing in; elbows about 40° from the sides, below the hands.",
+          "note": "Hands about shoulder width apart in front of the chest, palms facing in; elbows about 40° from the sides, below the hands.",
           "refs": [
             "ace-seatedchest",
             "noteboom2024"
@@ -23913,7 +23916,7 @@
       "id": "jm_smith",
       "name": "Smith machine JM press",
       "match": "^(smith jm bench press)$",
-      "change": "Hands about shoulder width on a bar that runs on its track; the elbows stay high while the bar comes down over the upper chest and lower neck.",
+      "change": "Hands about shoulder width on a bar that runs on its track; the elbows stay high while the bar comes down over the base of the neck.",
       "keyframes": [
         {
           "t": 0.0,
@@ -23934,7 +23937,7 @@
             "elevation": -0.3,
             "upRot": 15
           },
-          "note": "Hands about shoulder width; arms straight, the bar on its track above the upper chest; shoulder blades back, butt and feet down.",
+          "note": "Hands about shoulder width; arms straight, the bar on its track above the base of the neck; shoulder blades back, butt and feet down.",
           "refs": [
             "blakley-jm",
             "catalyst-jm",
@@ -23964,7 +23967,8 @@
           "refs": [
             "blakley-jm",
             "catalyst-jm",
-            "fitwill-smithjm"
+            "fitwill-smithjm",
+            "wtguide-smithjm"
           ]
         },
         {
@@ -23986,11 +23990,12 @@
             "elevation": -0.3,
             "upRot": 10
           },
-          "note": "Bar above the lower neck and upper chest; forearms on the biceps, elbows above the shoulders and about 45° out.",
+          "note": "Bar just above the base of the neck; forearms on the biceps, elbows above the shoulders and about 45° out.",
           "refs": [
             "blakley-jm",
             "catalyst-jm",
-            "fitwill-smithjm"
+            "fitwill-smithjm",
+            "wtguide-smithjm"
           ]
         },
         {
@@ -24042,15 +24047,15 @@
       "steps": [
         {
           "phase": "Top",
-          "text": "Grip the bar about shoulder width and start with straight arms, the bar on its track above your upper chest."
+          "text": "Grip the bar about shoulder width and start with straight arms, the bar on its track above the base of your neck."
         },
         {
           "phase": "Lower",
-          "text": "Bend your elbows and let the bar come down on its track toward your throat. Keep the elbows high, about 45° out from your midline."
+          "text": "Bend your elbows and let the bar come straight down on its track toward the base of your neck. Keep the elbows high, about 45° out from your midline."
         },
         {
           "phase": "Bottom",
-          "text": "Stop when your forearms meet your biceps, the bar above the throat. Do not let the elbows drop toward your sides."
+          "text": "Stop when your forearms meet your biceps, the bar just above the base of your neck. Do not let the elbows drop toward your sides."
         },
         {
           "phase": "Press",
@@ -24058,7 +24063,7 @@
         }
       ],
       "setup": [
-        "Place the bench so the bar comes down over your upper chest and lower neck; feet flat and planted.",
+        "Place the bench so the bar comes down over the base of your neck; feet flat and planted.",
         "Hands about shoulder width (15-18 in), the bar low in the palm.",
         "Pull your shoulder blades back and down into the bench.",
         "Head, upper back and butt stay on the bench the whole set."
@@ -24091,7 +24096,7 @@
         },
         {
           "joint": "bar path",
-          "cue": "The bar goes straight down on its track toward the upper chest and lower neck until the forearms meet the biceps, then straight up.",
+          "cue": "The bar goes straight down on its track toward the base of the neck until the forearms meet the biceps, then straight up.",
           "why": "This is the JM press's half skull crusher, half press path.",
           "refs": [
             "blakley-jm",
@@ -24166,7 +24171,7 @@
         {
           "id": "bounce",
           "name": "Bar bounces at the bottom",
-          "looks": "The bar drops fast and the forearms slam into the biceps (a timing fault: the held picture looks the same).",
+          "looks": "The bar drops fast and the forearms slam into the biceps (this is about speed, so the picture looks normal).",
           "fix": "Lower under control until the forearms meet the biceps.",
           "why": "Most pec tears in the bench press happen while the weight is lowered.",
           "pose": null,
@@ -25055,7 +25060,7 @@
         {
           "id": "bounce",
           "name": "Bouncing at the bottom",
-          "looks": "The dumbbells drop fast and stop with a jerk (a timing fault: the held picture looks the same).",
+          "looks": "The dumbbells drop fast and stop with a jerk (this is about speed, so the picture looks normal).",
           "fix": "Lower under control and stop softly beside the chest.",
           "why": "A fast drop loads the pec tendon and the front of the shoulder at full stretch.",
           "refs": [
@@ -26360,7 +26365,7 @@
           "fix": "Brace, keep both shoulder blades down on the support, and use a lighter weight.",
           "why": "The twist shifts the load off the chest and onto the low back.",
           "pose": {
-            "trunkRot": 15
+            "trunkRot": 25
           },
           "refs": [
             "hk-dbbench",
@@ -26371,7 +26376,7 @@
         {
           "id": "bounce",
           "name": "Elbows bounce off the floor",
-          "looks": "The upper arm drops onto the floor and bounces (a timing fault: the held picture looks the same).",
+          "looks": "The upper arm drops onto the floor and bounces (this is about speed, so the picture looks normal).",
           "fix": "Lower under control and let the arm settle on the floor.",
           "why": "A bounce takes the work off the muscles and jars the elbow and shoulder.",
           "refs": [
@@ -27291,7 +27296,7 @@
         {
           "id": "bounce",
           "name": "Bouncing at the bottom",
-          "looks": "The bar drops fast and bounces off the chest (a timing fault: the held picture looks the same).",
+          "looks": "The bar drops fast and bounces off the chest (this is about speed, so the picture looks normal).",
           "fix": "Lower under control and touch lightly.",
           "why": "A fast drop loads the pec tendon and the front of the shoulder at full stretch.",
           "refs": [
@@ -27316,7 +27321,7 @@
         },
         {
           "phase": "Bottom",
-          "text": "Touch your upper chest, below your collarbones with the bar, forearms vertical. Do not bounce."
+          "text": "Touch your upper chest, just below the collarbones, with the bar, forearms vertical. Do not bounce."
         },
         {
           "phase": "Press",
@@ -27555,7 +27560,7 @@
         {
           "id": "bounce",
           "name": "Bouncing at the bottom",
-          "looks": "The bar drops fast and bounces off the chest (a timing fault: the held picture looks the same).",
+          "looks": "The bar drops fast and bounces off the chest (this is about speed, so the picture looks normal).",
           "fix": "Lower under control and touch lightly.",
           "why": "A fast drop loads the pec tendon and the front of the shoulder at full stretch.",
           "refs": [
@@ -27593,7 +27598,7 @@
       "id": "ball",
       "name": "Press on a stability ball",
       "match": "ball",
-      "change": "Head and upper back and head on a stability ball, hips held up a little below the line from the shoulders to the knees, knees about 90°, feet flat; no bench.",
+      "change": "Head and upper back on a stability ball, hips held up a little below the line from the shoulders to the knees, knees about 90°, feet flat; no bench.",
       "keyframes": [
         {
           "t": 0.0,
@@ -27792,7 +27797,7 @@
         {
           "id": "bounce",
           "name": "Bouncing at the bottom",
-          "looks": "The bar drops fast and bounces off the chest (a timing fault: the held picture looks the same).",
+          "looks": "The bar drops fast and bounces off the chest (this is about speed, so the picture looks normal).",
           "fix": "Lower under control and touch lightly.",
           "why": "A fast drop loads the pec tendon and the front of the shoulder at full stretch.",
           "refs": [
@@ -28066,7 +28071,7 @@
         {
           "id": "bounce",
           "name": "Elbows bounce off the floor",
-          "looks": "The upper arms drop onto the floor and bounce (a timing fault: the held picture looks the same).",
+          "looks": "The upper arms drop onto the floor and bounce (this is about speed, so the picture looks normal).",
           "fix": "Lower under control and let the arms settle on the floor.",
           "why": "A bounce takes the work off the muscles and jars the elbow and shoulder.",
           "refs": [
@@ -28380,7 +28385,7 @@
         {
           "id": "bounce",
           "name": "Elbows bounce off the floor",
-          "looks": "The upper arms drop onto the floor and bounce (a timing fault: the held picture looks the same).",
+          "looks": "The upper arms drop onto the floor and bounce (this is about speed, so the picture looks normal).",
           "fix": "Lower under control and let the arms settle on the floor.",
           "why": "A bounce takes the work off the muscles and jars the elbow and shoulder.",
           "refs": [
@@ -28649,7 +28654,7 @@
         {
           "id": "bounce",
           "name": "Bouncing off the boards",
-          "looks": "The bar drops onto the boards and bounces off them (a timing fault: the held picture looks the same).",
+          "looks": "The bar drops onto the boards and bounces off them (this is about speed, so the picture looks normal).",
           "fix": "Lower under control and touch the boards lightly.",
           "why": "Most pec tears in the bench press happen while the weight is lowered.",
           "pose": null,
@@ -28924,7 +28929,7 @@
         {
           "id": "bounce",
           "name": "Bouncing off the pins",
-          "looks": "The bar crashes onto the pins and rebounds (a timing fault: the held picture looks the same).",
+          "looks": "The bar crashes onto the pins and rebounds (this is about speed, so the picture looks normal).",
           "fix": "Lower under control and let the bar settle on the pins before each press.",
           "why": "Most pec tears in the bench press happen while the weight is lowered.",
           "pose": null,
@@ -29119,7 +29124,7 @@
         },
         {
           "phase": "Bottom",
-          "text": "Stop with the handles beside your lower chest, forearms vertical. Do not let the weight stack slam."
+          "text": "Stop with the handles beside your lower chest, forearms vertical. Do not let the lever arms drop onto the stops."
         },
         {
           "phase": "Press",
@@ -29187,9 +29192,9 @@
         },
         {
           "id": "slam",
-          "name": "Weight stack slams",
-          "looks": "The handles drop fast and the plates crash at the bottom (a timing fault: the held picture looks the same).",
-          "fix": "Lower under control and stop just before the plates touch.",
+          "name": "Lever arms slam",
+          "looks": "The handles drop fast and the lever arms hit the stops (this is about speed, so the picture looks normal).",
+          "fix": "Lower under control and stop just before the arms touch the stops.",
           "why": "A fast drop at the bottom loads the front of the shoulder and the pec tendon.",
           "pose": null,
           "refs": [
@@ -29476,7 +29481,7 @@
           "id": "flare",
           "name": "Elbows flare out",
           "looks": "The elbows swing out wide, away from the ribs, while the hands stay at the chest.",
-          "fix": "Keep the elbows about 45-60° from the sides, a little below the hands.",
+          "fix": "Keep the elbows down and in front of your body, close to your ribs, below the hands.",
           "why": "Wide elbows load the front of the shoulder and the AC joint.",
           "pose": {
             "shoulderAbd": 80
@@ -29903,8 +29908,9 @@
           "fix": "Keep the shoulder blade down; press straight up over the shoulder.",
           "why": "Shrugging moves the work to the upper trapezius and pinches the shoulder.",
           "pose": {
+            "shoulderAbd": 20,
             "scapula": {
-              "elevation": 0.5
+              "elevation": 1.6
             }
           },
           "refs": [
@@ -31391,7 +31397,7 @@
         {
           "id": "bounce",
           "name": "Bar drops onto the neck",
-          "looks": "The bar comes down fast and touches the neck (a timing fault: the held picture looks the same).",
+          "looks": "The bar comes down fast and touches the neck (this is about speed, so the picture shows the correct height).",
           "fix": "Lower slowly and stop the bar just above the neck; use a light weight and a spotter.",
           "why": "The neck has no protection from the bar.",
           "refs": [
@@ -31709,7 +31715,7 @@
         {
           "id": "bounce",
           "name": "Bar bounces at the bottom",
-          "looks": "The bar drops fast and the forearms slam into the biceps (a timing fault: the held picture looks the same).",
+          "looks": "The bar drops fast and the forearms slam into the biceps (this is about speed, so the picture looks normal).",
           "fix": "Lower under control until the forearms meet the biceps.",
           "why": "Most pec tears in the bench press happen while the weight is lowered.",
           "pose": null,
@@ -31835,7 +31841,7 @@
         {
           "id": "bounce",
           "name": "Bouncing at the bottom",
-          "looks": "The bar drops fast and bounces off the chest (a timing fault: the held picture looks the same).",
+          "looks": "The bar drops fast and bounces off the chest (this is about speed, so the picture looks normal).",
           "fix": "Lower under control and touch lightly.",
           "why": "A fast drop loads the pec tendon and the front of the shoulder at full stretch.",
           "refs": [
@@ -32111,7 +32117,7 @@
         {
           "id": "bounce",
           "name": "Bouncing at the bottom",
-          "looks": "The bar drops fast and bounces off the chest (a timing fault: the held picture looks the same).",
+          "looks": "The bar drops fast and bounces off the chest (this is about speed, so the picture looks normal).",
           "fix": "Lower under control and touch lightly.",
           "why": "A fast drop loads the pec tendon and the front of the shoulder at full stretch.",
           "refs": [
@@ -33272,7 +33278,9 @@
       "key": "shi2022",
       "cite": "Shi L, Cai Z, Chen S, Han D. Acute effects of variable resistance training on force, velocity, and power measures: a systematic review and meta-analysis. PeerJ. 2022;10:e13870.",
       "url": "https://doi.org/10.7717/peerj.13870"
-    }
+    },
+    "wtguide-smithjm",
+    "strongfirst-kbpress"
   ],
   "confidence": "high"
 }

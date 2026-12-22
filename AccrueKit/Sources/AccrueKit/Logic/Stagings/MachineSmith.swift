@@ -52,10 +52,10 @@ struct MachineSmithStaging: LoopStaging {
             // The rails stand where the bar meets the body: on the chest for a press, at the
             // belly for a row.
             // A free JM press locks out over the shoulders and lowers to the throat. On rails the
-            // bench is set so the bar runs over the base of the neck: most of the way to the throat.
+            // bench is set so the bar runs over the base of the neck: half of the way to the throat.
             railY = guide.familyID == "row" ? high.y
                 : guide.familyID == "hip-thrust-bridge" ? (high.y + low.y) / 2
-                : BenchStagings.base(guide.subtypeID) == "jm" ? high.y + (low.y - high.y) * 0.8 : low.y
+                : BenchStagings.base(guide.subtypeID) == "jm" ? high.y + (low.y - high.y) * 0.5 : low.y
         }
         // The rails run inside the plates.
         railX = min(max(0.56, (plates < 9 ? plates : half * 0.62) - 0.09), half - 0.2)

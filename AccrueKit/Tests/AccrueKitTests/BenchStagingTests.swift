@@ -175,6 +175,8 @@ struct BenchStagingTests {
             guard let g = catalog.howTo(for: ex), let staging = BenchPressStaging(g, body) else { continue }
             staged += 1
             let handles = staging.oneArm ? 1 : 2
+            // A kettlebell's handle lies deeper in the palm.
+            let bells = staging.load == .kettlebells
             for pose in poses(g, steps: 8, faults: true) {
                 let (f, holds, elbow) = staging.shown(pose)
                 #expect(holds.count == handles, "\(ex.name)")
@@ -182,15 +184,23 @@ struct BenchStagingTests {
                 for (i, s) in ["r", "l"].enumerated() where i < holds.count {
                     // The hand is closed on its handle, in the middle of it.
                     let knuckle = try at(f, "f3a.\(s)")
-                    #expect(off(knuckle, line: holds[i].at, along: holds[i].across) < 0.05, "\(ex.name)")
+                    #expect(off(knuckle, line: holds[i].at, along: holds[i].across) < (bells ? 0.055 : 0.05), "\(ex.name)")
                     #expect((knuckle - holds[i].at).length < 0.07, "\(ex.name)")
                     // Nothing held comes near the head or goes through the floor.
                     let clear = staging.load == .dumbbells ? BenchStagings.dumbbellHead : BenchPressStaging.barRadius
-                    let length = staging.load == .dumbbells ? 0.27 : 2.0
+                    let length = staging.load == .dumbbells ? 0.27 : bells ? 2 * KettlebellHold.half : 2.0
                     for p in try headPoints(f) {
                         #expect(off(p, handle: holds[i].at, along: holds[i].across, length: length) > clear + 0.02, "\(ex.name)")
                     }
                     #expect(holds[i].at.z > (staging.load == .dumbbells ? BenchStagings.dumbbellHead : 0.15), "\(ex.name)")
+                }
+                if bells {
+                    // The balls stay clear of the head and off the floor.
+                    for ball in staging.frame(pose).props where ball.shape == .sphere {
+                        let c = V(ball.center)
+                        #expect(try headPoints(f).allSatisfy { ($0 - c).length > KettlebellHold.ball + 0.01 }, "\(ex.name)")
+                        #expect(c.z > KettlebellHold.ball, "\(ex.name) \(c.z)")
+                    }
                 }
                 #expect(elbow > BenchPressStaging.elbowRoom - 0.003, "\(ex.name)")
                 // Planted feet are flat on the floor.
@@ -330,6 +340,62 @@ struct BenchStagingTests {
             let good = try at(staging.shown(base).frame, "pelvis").z
             let bad = try at(staging.shown(Figure.applying(fault, to: base)).frame, "pelvis").z
             #expect(down ? bad < good - 0.04 : bad > good + 0.04, "\(id) \(good) -> \(bad)")
+        }
+    }
+
+    /// The cable bench press lies on the same bench, and its butt mistake lifts the hips as much.
+    @Test func cablePressMistakeLiftsTheHips() throws {
+        let g = try guide("0151")
+        let staging = try #require(Stagings.make(g, body))
+        let fault = try #require(g.steps.flatMap(\.mistakes).first { $0.id == "butt-lift" }?.pose)
+        let base = try #require(g.keyframes.first { $0.phase == "Press" }).pose
+        let good = try at(staging.frame(base).body, "pelvis").z
+        let bad = try at(staging.frame(Figure.applying(fault, to: base)).body, "pelvis").z
+        #expect(bad > good + 0.08, "\(good) -> \(bad)")
+    }
+
+    /// Halfway down an incline the forearms lean at most 20 degrees toward the head.
+    @Test func inclineForearmsStayNearUprightHalfway() throws {
+        for id in ["0314", "0321", "0324", "1214", "0169", "1265", "1618", "1620", "1623", "4544", "6218", "4015", "1719"] {
+            let (g, staging) = try press(id)
+            let f = staging.frame(try #require(g.keyframes.first { $0.phase == "Lower" }).pose).body
+            let fore = try at(f, "hand.r") - (try at(f, "ulna.r"))
+            let lean = atan2(fore.y, fore.z) * 180 / .pi
+            #expect(abs(lean) < 20.5, "\(id) \(lean)")
+        }
+    }
+
+    /// A kettlebell lies on the back of the forearm, outside the arm; bottoms up it stands over
+    /// the fist.
+    @Test func kettlebellsLieOnTheForearm() throws {
+        for id in ["1298", "3738", "4845", "0519", "3739", "4846"] {
+            let (g, staging) = try press(id)
+            for key in g.keyframes where key.phase != nil {
+                let (f, props) = staging.frame(key.pose)
+                let ball = V(try #require(props.first { $0.shape == .sphere }).center)
+                let wrist = try at(f, "hand.r"), elbow = try at(f, "ulna.r")
+                if ["3739", "4846"].contains(id) {
+                    #expect(ball.z > wrist.z + 0.15, "\(id) \(key.phase ?? "")")
+                } else {
+                    let away = off(ball, line: wrist, along: wrist - elbow) - KettlebellHold.ball
+                    #expect((0.01...0.05).contains(away), "\(id) \(key.phase ?? "") \(away)")
+                    #expect((ball - wrist).dot((elbow - wrist).unit) > 0, "\(id) below the wrist")
+                }
+            }
+        }
+    }
+
+    /// A trunk that twists on the floor rolls over the lower shoulder: that shoulder and the hips
+    /// stay on the floor and the other shoulder lifts.
+    @Test func twistOnTheFloorLiftsTheOtherShoulder() throws {
+        for id in ["5093", "0065", "0519"] {
+            let (g, staging) = try press(id)
+            let mistake = try #require(g.steps.flatMap(\.mistakes).first { $0.id == "twist" })
+            let base = try #require(g.keyframes.first { $0.phase == mistake.phase }).pose
+            let good = staging.frame(base).body, bad = staging.frame(Figure.applying(try #require(mistake.pose), to: base)).body
+            #expect(try at(bad, "humerus.l").z > (try at(good, "humerus.l")).z + 0.08, "\(id)")
+            #expect(abs(try at(bad, "humerus.r").z - (try at(good, "humerus.r")).z) < 0.03, "\(id)")
+            #expect(abs(try at(bad, "pelvis").z - (try at(good, "pelvis")).z) < 0.03, "\(id)")
         }
     }
 
