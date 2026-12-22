@@ -750,9 +750,14 @@ struct MachineStagingTests {
                     let k = try at(f.body, "f3a.\(s)")
                     #expect(far([k[1], k[2]], [cross.center[1], cross.center[2]]) < 0.06, "\(id) hand.\(s) at \(f.t)")
                 }
-                // The lever's end hangs a strap's length under the bar, and nothing is under the floor.
+                // The lever's end hangs a strap's length under the bar, on a rigid lever round the
+                // axle, and nothing is under the floor.
                 let end = try #require(props.first { $0.shape == .sphere }, "\(id)")
-                #expect(abs(cross.center[2] - end.center[2] - staging.strap) < 1e-6 && abs(end.center[1] - cross.center[1]) < 1e-6, "\(id)")
+                #expect(abs((Body3D.V(end.center) - Body3D.V(cross.center[0], cross.center[1], cross.center[2])).length - staging.strap) < 1e-6, "\(id) strap")
+                #expect(end.center[2] < cross.center[2], "\(id) end under the bar")
+                #expect(abs((Body3D.V(end.center) - staging.pivot).length - staging.lever) < 1e-6, "\(id) lever length at \(f.t)")
+                let plates = props.filter { $0.finish == .plate }.map { $0.size[0] }
+                #expect(plates.allSatisfy { abs($0 - 2 * staging.plate) < 1e-6 }, "\(id) plate size")
                 #expect(props.allSatisfy { $0.center[2] - ($0.finish == .plate ? $0.size[0] / 2 : 0) > -0.001 }, "\(id) at \(f.t)")
             }
             #expect((heights.max() ?? 0) - (heights.min() ?? 0) > 0.25, "\(id)")
@@ -1004,7 +1009,7 @@ struct MachineStagingTests {
             guard let g = catalog.howTo(for: ex), g.equipment == "smith-machine", MachineSmithStaging(g, body) != nil else { continue }
             counts[g.familyID, default: 0] += 1
         }
-        #expect(counts == ["bench-press": 13, "squat": 9, "row": 6, "overhead-press": 6, "calf-raise": 4, "deadlift": 3,
+        #expect(counts == ["bench-press": 13, "squat": 9, "row": 6, "overhead-press": 6, "calf-raise": 4, "deadlift": 5,
                            "step-up": 1, "lunge-split-squat": 3, "hip-thrust-bridge": 1])
         for name in ["smith hip raise", "smith one arm row", "smith zercher squat", "smith shrug",
                      "resistance band smith squat", "smith seated single arm neutral grip shoulders press"] {

@@ -243,6 +243,10 @@ public struct Subtype: Codable, Hashable, Sendable, Identifiable {
     public var cues: [Cue]?
     /// The subtype's own mistakes, where the family's postures (named by `phase`) differ.
     public var mistakes: [Mistake]?
+    /// The subtype's own breathing and tempo, where the family's do not fit it (a hold has no
+    /// way down, a pause squat waits at the bottom).
+    public var breathing: String?
+    public var tempo: Tempo?
 }
 
 public struct MotionMetric: Codable, Hashable, Sendable, Identifiable {
