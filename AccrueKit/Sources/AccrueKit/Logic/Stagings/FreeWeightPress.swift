@@ -12,13 +12,17 @@ struct FreeWeightPressStaging: BodyStaging {
     typealias M = Body3D.M
 
     /// The bar's middle at the start, from the joint at the base of the neck, in the rib
-    /// cage's own axes: high on the front of the deltoids at the top of the chest, under the
-    /// chin. High enough that the elbows come under the bar or a little in front of it.
-    static let onChest = V(0, -0.115, 0.03)
+    /// cage's own axes: on the collarbones and the front of the deltoids, under the chin (NSCA:
+    /// the bar touches "the clavicles and anterior deltoids").
+    static let onChest = V(0, -0.093, 0.01)
+    /// A narrower grip folds the elbows more: for each metre that the hands are closer than
+    /// the normal grip, the bar starts this much further forward.
+    static let narrower = 0.22
     /// How near the bar may come to the face and the head.
-    static let clear = 0.03
-    /// How near the bar may come to the rods of the shoulders where it rests on them.
-    static let rest = -0.01
+    static let clear = 0.022
+    /// How near the bar may come to the rods of the shoulders where it rests on them. The rods
+    /// are fuller than the skin there.
+    static let rest = -0.05
     /// The bar's weight next to the body's, for the balance.
     static let mass = 0.5
     /// Behind the neck: the bar's middle at the start, on the upper trapezius at the base of
@@ -30,6 +34,9 @@ struct FreeWeightPressStaging: BodyStaging {
     let behind: Bool
     /// An EZ bar: each hand on the slope it holds, turned in a little.
     let ez: Bool
+    /// Someone standing. On a seat or on the knees the trunk leans a little on its support, and
+    /// the bar still finishes straight above the shoulders.
+    let stands: Bool
     let progress: PullProgress
     let course: FreeWeightCourse
     let kinds: [PropKind]
@@ -43,10 +50,13 @@ struct FreeWeightPressStaging: BodyStaging {
     /// Half the hands' distance apart: just outside the shoulders; close, at shoulder width;
     /// wide, as far as the forearms stay near vertical with the bar on the shoulders; behind the
     /// neck; and on the outer slopes of an EZ bar.
-    static let normalGrip = 0.255, closeGrip = 0.22, wideGrip = 0.325, neckGrip = 0.36, ezGrip = 0.165
-    /// How far the forearms lean back with the elbows a little in front of the bar, which lies in
-    /// front of the wrists.
-    static let elbowLead = 11.0
+    static let normalGrip = 0.255, closeGrip = 0.225, wideGrip = 0.31, neckGrip = 0.36, ezGrip = 0.165
+    /// How far the search for the most upright forearm aims to lean it back, in degrees: at the
+    /// start, for elbows a little in front of the bar; and off the shoulders. There the short
+    /// upper arm pulls the elbow forward, so the aim is past the upright.
+    static let elbowLead = (rack: 9.0, press: -4.0)
+    /// The elbow leads as on the shoulders until this part of the press.
+    static let lift = 0.15
 
     init?(_ guide: HowToGuide, _ body: Body3D) {
         guard Self.subtypes.contains(guide.subtypeID ?? ""), guide.equipment == "barbell" || guide.equipment == "ez-bar",
@@ -67,6 +77,7 @@ struct FreeWeightPressStaging: BodyStaging {
         // stay upright with the elbows out to the sides.
         ez = guide.equipment == "ez-bar"
         guard !(ez && behind) else { return nil }
+        stands = true
         kinds = ez ? [.ezBar] : [.barbell]
         let grip = ez ? Self.ezGrip : behind ? Self.neckGrip : words.contains("wide") ? Self.wideGrip
             : words.contains("close") ? Self.closeGrip : Self.normalGrip
@@ -74,14 +85,35 @@ struct FreeWeightPressStaging: BodyStaging {
         self.lifter = lifter
         progress = PullProgress(guide.keyframes)
         course = FreeWeightCourse(guide.keyframes, drivers: ["elbowFlex"])
+        turns = learned(guide.keyframes) { solve($0, search: true).turn }
+    }
+
+    /// The same press by someone sitting or kneeling: `settle` puts the trunk and the legs of a
+    /// pose on their support.
+    init?(on settle: (JointPose) -> (g: [String: M], h: [String: V]), _ guide: HowToGuide, _ body: Body3D) {
+        guard guide.familyID == "overhead-press", guide.equipment == "barbell", ["seated", "kneeling"].contains(guide.subtypeID),
+              let hip = body.head["femur.l"],
+              let lifter = FreeWeightLifter(body, .barbell, stance: hip.x + 0.03, turnout: 12, grip: Self.normalGrip) else { return nil }
+        self.lifter = lifter
+        (behind, ez, stands, kinds) = (false, false, false, [.barbell])
+        progress = PullProgress(guide.keyframes)
+        course = FreeWeightCourse(guide.keyframes, drivers: ["elbowFlex"])
+        turns = learned(guide.keyframes) { pose in
+            var (g, h) = settle(pose)
+            return arms(pose, bar: bar(pose, g, h), &g, h, search: true)
+        }
+    }
+
+    /// The turns that stand the forearm up in each posture.
+    private func learned(_ keys: [Keyframe], turn: (JointPose) -> Double) -> [(up: Double, turn: Double)] {
         // The most upright forearm is looked for in the postures only. Between them the elbow
         // turns over evenly: a search on the way could jump from in front to out to the side.
         var found: [(up: Double, turn: Double)] = []
-        for key in guide.keyframes {
+        for key in keys {
             let up = 1 - progress(key.pose)
-            if !found.contains(where: { abs($0.up - up) < 0.02 }) { found.append((up, solve(key.pose, search: true).turn)) }
+            if !found.contains(where: { abs($0.up - up) < 0.02 }) { found.append((up, turn(key.pose))) }
         }
-        turns = found.sorted { $0.up < $1.up }
+        return found.sorted { $0.up < $1.up }
     }
 
     /// The turn of the right elbow `up` the press.
@@ -98,34 +130,9 @@ struct FreeWeightPressStaging: BodyStaging {
         let body = lifter.body
         var g = body.rotations(given)
         let rel = body.place(g, root: V(0, 0, 0))
-        let thorax = g["thorax"] ?? .identity
-        let (mid, reach) = lifter.shoulders(rel)
-        let neck = rel["neck"] ?? mid
-        let up = 1 - progress(given)
+        let short = short(given)
 
-        // From the chest to straight above the shoulders. A press that stops short leaves the
-        // bar out in front, as far as the keyframes leave the arms short of upright.
-        let short = min(45, max(0, -course.off("shoulderFlex", given)))
-        let rack = neck + thorax * (behind ? Self.onNeck : Self.onChest)
-        let top = mid + thorax * (M.x(short) * V(0, 0, reach))
-        var bar = mix(rack, top, up)
-        bar.x = 0
-        // The straight way there goes through the face: the bar stays in front of the chest,
-        // the face and the head, and comes back over the top of the head. Behind the neck it
-        // stays behind the head instead.
-        let rods = lifter.rods(g, rel)
-        // On the shoulders it rests on the front of the deltoids: the rods there are a little
-        // fuller than the skin, so it may touch them. Off the shoulders it keeps clear.
-        let clear = Self.rest + (Self.clear - Self.rest) * min(1, up / 0.15)
-        if lifter.room(bar, rods) < clear {
-            let away = behind ? 1.0 : -1.0
-            var inside = 0.0, out = 0.4
-            for _ in 0..<10 {
-                let between = (inside + out) / 2
-                if lifter.room(bar + V(0, away * between, 0), rods) < clear { inside = between } else { out = between }
-            }
-            bar = bar + V(0, away * out, 0)
-        }
+        var bar = bar(given, g, rel)
 
         // Knees just off locked: a leg at its full length is past what a planted foot can
         // reach exactly, and the feet would creep.
@@ -147,6 +154,51 @@ struct FreeWeightPressStaging: BodyStaging {
         }
         let root = h["pelvis"] ?? V(0, 0, 0)
         bar = root + bar
+        let turn = arms(given, bar: bar, &g, h, search: search)
+        h = body.place(g, root: root)
+        return (body.made(g, h, floor: 0), bar, turn)
+    }
+
+    /// How far a press stops short of straight up, in degrees: a mistake.
+    private func short(_ given: JointPose) -> Double { min(45, max(0, -course.off("shoulderFlex", given))) }
+
+    /// Where the middle of the bar is, for a trunk posed by `g` with its joints at `rel`.
+    func bar(_ given: JointPose, _ g: [String: M], _ rel: [String: V]) -> V {
+        let thorax = g["thorax"] ?? .identity
+        let (mid, reach) = lifter.shoulders(rel)
+        let neck = rel["neck"] ?? mid
+        let up = 1 - progress(given)
+        // From the chest to straight above the shoulders. A press that stops short leaves the
+        // bar out in front, as far as the keyframes leave the arms short of upright.
+        let short = short(given)
+        let rack = neck + thorax * (behind ? Self.onNeck : Self.onChest - V(0, max(0, Self.normalGrip - lifter.half) * Self.narrower, 0))
+        let top = mid + (stands ? thorax : .identity) * (M.x(short) * V(0, 0, reach))
+        var bar = mix(rack, top, up)
+        bar.x = 0
+        // The straight way there goes through the face: the bar stays in front of the chest,
+        // the face and the head, and comes back over the top of the head. Behind the neck it
+        // stays behind the head instead.
+        let rods = lifter.rods(g, rel)
+        // On the shoulders it rests on the front of the deltoids: the rods there are a little
+        // fuller than the skin, so it may touch them. Off the shoulders it keeps clear.
+        let clear = Self.rest + (Self.clear - Self.rest) * min(1, up / Self.lift)
+        if lifter.room(bar, rods) < clear {
+            let away = behind ? 1.0 : -1.0
+            var inside = 0.0, out = 0.4
+            for _ in 0..<10 {
+                let between = (inside + out) / 2
+                if lifter.room(bar + V(0, away * between, 0), rods) < clear { inside = between } else { out = between }
+            }
+            bar = bar + V(0, away * out, 0)
+        }
+        return bar
+    }
+
+    /// Both arms fitted to the bar. With `search`, the turn of the right elbow that stands the
+    /// forearm up is looked for. Returns the turn that is used.
+    @discardableResult
+    func arms(_ given: JointPose, bar: V, _ g: inout [String: M], _ h: [String: V], search: Bool = false) -> Double {
+        let body = lifter.body, thorax = g["thorax"] ?? .identity, up = 1 - progress(given)
         // Elbows under the bar and a little in front of it, pointing out to the sides; behind
         // the neck they point out to the sides, under the bar.
         // Mistakes the keyframes add on top of the clean loop: elbows flared out to the sides
@@ -159,13 +211,12 @@ struct FreeWeightPressStaging: BodyStaging {
             grip.wristBack += bend
             let at = hand(m, bar), across = across(m)
             var clean = (thorax * (behind ? V(-m, 0.1, -0.6) : V(-m * 0.6, -0.9, -1))).unit
-            if search, s == "r" { turn = under(s, grip, at: at, across: across, pole: clean, g, h) }
+            if search, s == "r" { turn = under(s, grip, at: at, across: across, pole: clean, up: up, g, h) }
             clean = turned(clean, by: m * turn, s, at, h)
             let flared = (thorax * V(-m, 0.1, -0.35)).unit
             body.hold(s, grip, at: at, across: across, pole: clean + (flared - clean) * flare, &g, h)
         }
-        h = body.place(g, root: root)
-        return (body.made(g, h, floor: 0), bar, turn)
+        return turn
     }
 
     /// The EZ bar held along the line through `mid`. Its slopes lie level: going outward, the one a hand
@@ -197,17 +248,18 @@ struct FreeWeightPressStaging: BodyStaging {
     /// How far to turn the elbow from `pole` so that the forearm is nearest to vertical, seen
     /// from the front and from the side: the elbow is under the bar, a little in front of it.
     /// Nearly straight arms have no say in it.
-    func under(_ s: String, _ grip: HandGrip, at: V, across: V, pole: V, _ g: [String: M], _ h: [String: V]) -> Double {
+    func under(_ s: String, _ grip: HandGrip, at: V, across: V, pole: V, up: Double, _ g: [String: M], _ h: [String: V]) -> Double {
         guard let root = h["pelvis"], let shoulder = h["humerus.\(s)"] else { return 0 }
+        let aim = behind ? 0 : Self.elbowLead.rack + (Self.elbowLead.press - Self.elbowLead.rack) * min(1, up / Self.lift)
         func lean(_ turn: Double) -> Double {
             var held = g
             lifter.body.hold(s, grip, at: at, across: across, pole: turned(pole, by: turn, s, at, h), &held, h)
             let heads = lifter.body.place(held, root: root)
             guard let elbow = heads["ulna.\(s)"], let wrist = heads["hand.\(s)"] else { return .infinity }
             guard (elbow - shoulder).unit.dot((wrist - elbow).unit) < 0.9 else { return 0 }
-            let up = wrist - elbow
-            guard up.z > 0.02 else { return .infinity }
-            let side = atan2(up.x, up.z) * 180 / .pi, back = atan2(up.y, up.z) * 180 / .pi - (behind ? 0 : Self.elbowLead)
+            let rise = wrist - elbow
+            guard rise.z > 0.02 else { return .infinity }
+            let side = atan2(rise.x, rise.z) * 180 / .pi, back = atan2(rise.y, rise.z) * 180 / .pi - aim
             return side * side + back * back
         }
         guard lean(0) > 0 else { return 0 }

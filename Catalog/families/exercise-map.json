@@ -4948,7 +4948,7 @@
  "0765": {
   "family": "overhead-press",
   "name": "smith seated shoulder press",
-  "subtype": "seated",
+  "subtype": "seated-smith",
   "equipment": "smith-machine",
   "mods": {
    "position": "seated"

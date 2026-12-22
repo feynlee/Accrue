@@ -36,6 +36,38 @@ struct MachineChair: Sendable {
         return (g, h, root)
     }
 
+    /// How the lower back arches off the pad in the mistake of a seated overhead press: the most
+    /// arch that the keyframes add, how far the chest then tips up, both in degrees, and the
+    /// place of the shoulder blades, which stay on the pad, from the base of the rib cage to the neck.
+    static let arch = (most: 20.0, chest: 18.0, blades: 0.75)
+
+    /// Sitting with the lower back `arch` degrees off its curve: the shoulder blades stay on the
+    /// pad, the chest tips up, and the hips slide forward on the seat.
+    func sit(_ pose: JointPose, arch: Double) -> (g: [String: M], h: [String: V], root: V) {
+        let clean = sit(pose)
+        guard arch > 0.01, let chest = clean.h["thorax"], let neck = clean.h["neck"], let hip = clean.h["pelvis"] else { return clean }
+        var pose = pose
+        let tip = min(1, arch / Self.arch.most) * Self.arch.chest
+        pose.angles["trunk"] = -rest.lean - tip - (pose.angles["lumbar"] ?? 0) / 2
+        var g = body.rotations(pose)
+        let rel = body.place(g, root: V(0, 0, 0))
+        guard let low = rel["thorax"], let high = rel["neck"] else { return clean }
+        let on = mix(chest, neck, Self.arch.blades), at = mix(low, high, Self.arch.blades)
+        let root = V(hip.x, on.y - at.y, hip.z)
+        let h = body.place(g, root: root)
+        for s in ["r", "l"] {
+            guard let ankle = ankles[s] else { continue }
+            body.plant(s, ankle: ankle, foot: .identity, pole: V(0, -0.3, 1), &g, h)
+        }
+        return (g, body.place(g, root: root), root)
+    }
+
+    /// The deepest curve of the lower back in the keyframes of a seated overhead press. A pose
+    /// that arches more is the mistake.
+    static func curve(_ guide: HowToGuide) -> Double? {
+        guide.familyID == "overhead-press" ? guide.keyframes.map { $0.pose.angles["lumbar"] ?? 0 }.min() : nil
+    }
+
     /// The seat on its post and the back pad on its spine, up to `top` above the hip joints.
     /// A machine the lifter faces has no back pad.
     func pieces(top: Double = 0.64, headRest: Bool = false, back hasBack: Bool = true) -> [PropPiece] {
@@ -103,6 +135,8 @@ struct MachinePressStaging: BodyStaging {
     let body: Body3D
     let setup: Setup
     let chair: MachineChair
+    /// The lower back's curve in the clean loop of an overhead press.
+    let curve: Double?
     let progress: PullProgress
     /// The keyframes give the left arm its own elbow ("elbowFlexL"): each lever arm then follows
     /// its own hand, so the arms can take turns.
@@ -130,6 +164,7 @@ struct MachinePressStaging: BodyStaging {
         self.body = body
         self.setup = setup
         self.chair = chair
+        curve = MachineChair.curve(guide)
         grips = ["r": r, "l": l]
         progress = PullProgress(guide.keyframes)
         apart = guide.keyframes.contains { $0.pose.angles["elbowFlexL"] != nil }
@@ -313,7 +348,7 @@ struct MachinePressStaging: BodyStaging {
             pose.scapula?.protraction = blade(angle.r)
             pose.angles["scapProtractionL"] = blade(angle.l)
         }
-        var (g, h, root) = chair.sit(pose)
+        var (g, h, root) = chair.sit(pose, arch: (curve ?? -.infinity) - (pose.angles["lumbar"] ?? 0))
         let thorax = g["thorax"] ?? .identity
         // Elbows out as far as the keyframes flare them: under the hands for an overhead
         // press, behind them for a chest press.

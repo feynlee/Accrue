@@ -119,7 +119,7 @@ struct MachineSmithStaging: LoopStaging {
         case "overhead-press":
             // Seated, the body stays on the bench and the hands carry the bar up the rails,
             // which stand where the bar rests at the top of the chest.
-            return (inner, guide.subtypeID == "seated" ? .arms : .feet)
+            return (inner, guide.subtypeID == "seated-smith" ? .arms : .feet)
         case "bench-press", "row":
             return (inner, .arms)
         case "hip-thrust-bridge":
