@@ -76,7 +76,7 @@ struct RaisedHingeStaging: BodyStaging {
     static let drawn = 38.0, mass = 0.6
     /// How high above the feet the weight's middle goes at the bottom, and the furthest the
     /// trunk leans to take it there, in degrees: a little past level with the back flat.
-    static let want = 0.12, lean = 100.0
+    static let want = 0.12, lean = 104.0
     /// Clear of the tops of the feet and the toes.
     static let toes = 0.08
 

@@ -625,7 +625,7 @@ struct SharedStagingTests {
                 }
             }
             // The bar's plates go below what the lifter stands on; dumbbells to the tops of the feet.
-            #expect(lowest < top + (barbell ? 0 : 0.26), "\(name) \(lowest - top)")
+            #expect(lowest < top + (barbell ? -0.015 : 0.24), "\(name) \(lowest - top)")
         }
     }
 }
