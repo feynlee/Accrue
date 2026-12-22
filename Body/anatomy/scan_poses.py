@@ -1,64 +1,494 @@
-"""Scan every stress pose for muscles that crumple or tear and bone that comes uncovered.
-   python scan.py za-full.glb rom.json out.json"""
-import os, sys, json, math
-os.environ["ZA_GLB"] = sys.argv[-3]
-sys.path.insert(0, "/home/user/accrue/Body/anatomy")
-from rigbase import *
-from mathutils import Quaternion, Vector
-from mathutils.bvhtree import BVHTree
-bind_all()
-REST4 = {b.name: b.matrix_local.copy() for b in arm.data.bones}
-frames = json.load(open(sys.argv[-2]))[0]["frames"]
-names = [p["name"] for p in json.load(open("/tmp/claude-0/body/audit/poses.json"))]
-mus = [o for o in objs if kind(o) == "muscle"]; bones = [o for o in objs if kind(o) == "bone" and bone_of(base(o.name)) != "head"]
-def posed(o, dg):
-    e = o.evaluated_get(dg); m = e.data; P = np.empty(len(m.vertices) * 3); m.vertices.foreach_get("co", P)
-    P = P.reshape(-1, 3); M = np.array(e.matrix_world); return P @ M[:3, :3].T + M[:3, 3]
-def tris(o):
-    o.data.calc_loop_triangles(); T = np.empty(len(o.data.loop_triangles) * 3, int); o.data.loop_triangles.foreach_get("vertices", T); return T.reshape(-1, 3)
-def edges(o):
-    E = np.empty(len(o.data.edges) * 2, int); o.data.edges.foreach_get("vertices", E); return E.reshape(-1, 2)
-TR = {o.name: tris(o) for o in mus + bones}; ED = {o.name: edges(o) for o in mus}
-def normals(P, T):
-    n = np.zeros_like(P); f = np.cross(P[T[:, 1]] - P[T[:, 0]], P[T[:, 2]] - P[T[:, 0]])
-    for k in range(3): np.add.at(n, T[:, k], f)
-    return n / np.maximum(np.linalg.norm(n, axis=1, keepdims=True), 1e-12)
-def cover(dg):
-    V, F, k = [], [], 0; MP = {}
-    for o in mus:
-        P = posed(o, dg); MP[o.name] = P; V.append(P); F.append(TR[o.name] + k); k += len(P)
-    bvh = BVHTree.FromPolygons(np.concatenate(V).tolist(), np.concatenate(F).tolist())
-    owner = np.concatenate([np.full(len(TR[o.name]), i) for i, o in enumerate(mus)])
-    out = {}; who = {}
-    for o in bones:
-        P = posed(o, dg); N = normals(P, TR[o.name]); idx = np.arange(0, len(P), 4)
-        hit = [bvh.ray_cast(Vector(P[i] + N[i] * 0.0015), Vector(N[i]), 0.06)[2] for i in idx]
-        out[o.name] = np.array([h is not None for h in hit]); who[o.name] = np.array([-1 if h is None else owner[h] for h in hit])
-    return out, MP, who
-def pose(fr):
-    for pb in arm.pose.bones:
-        pb.rotation_mode = "QUATERNION"; q = fr["local"].get(pb.name)
-        pb.rotation_quaternion = Quaternion(q) if q else Quaternion(); pb.location = (0, 0, 0)
-    arm.pose.bones["pelvis"].location = REST4["pelvis"].to_3x3().transposed() @ (Vector(fr["root"]) - REST4["pelvis"].translation)
-    bpy.context.view_layer.update(); return bpy.context.evaluated_depsgraph_get()
-C0, P0, WHO = cover(pose(frames[0]))
-from collections import Counter
-SKIP = r"phalanx|metacarp|Pisiform|Lunate|Triquet|Hamate|Capitate|Scaphoid|Trapez"
-L0 = {n: np.linalg.norm(P0[n][ED[n][:, 0]] - P0[n][ED[n][:, 1]], axis=1) for n in P0}
-res = []
-for k, fr in enumerate(frames):
-    if k == 0: continue
-    C, P, _ = cover(pose(fr))
-    bare = Counter()
-    for n in C:
-        if re.search(SKIP, n): continue
-        for w in WHO[n][C0[n] & ~C[n]]: bare[(n.replace(".001", ""), mus[w].name.replace(".001", ""))] += 1
-    bare = {f"{a} < {b}": v for (a, b), v in bare.items() if v >= 6 and a.endswith(".l") or (v >= 6 and not re.search(r"\.(l|r)$", a))}
-    sq = {}
-    for n in P:
-        L = np.linalg.norm(P[n][ED[n][:, 0]] - P[n][ED[n][:, 1]], axis=1) / np.maximum(L0[n], 1e-6)
-        a, b = float((L < 0.45).mean()), float((L > 2.2).mean())
-        if (a > 0.04 or b > 0.04) and not n.endswith(".r.001"): sq[n.replace(".001", "")] = (round(a, 3), round(b, 3))
-    res.append({"pose": names[k] if k < len(names) else str(k), "k": k, "bare": bare, "edges": sq})
-    print(k, res[-1]["pose"], "| bare:", sorted(bare.items(), key=lambda x: -x[1])[:8], "| crumple/stretch:", sorted(sq.items(), key=lambda x: -max(x[1]))[:8], flush=True)
-json.dump(res, open(sys.argv[-1], "w"), indent=1)
+"""Measure every held posture of the 3D demos from one frame dump: the app's own skinned
+body and equipment, checked against fixed limits. See README.md next to this file.
+
+    python scan_poses.py Body.usdz dump.json [--json out.json] [--jobs 3] [--ids 0043,1540]
+                         [--map exercise-map.json] [--pending demo-pending.json] [--quiet]
+"""
+import argparse
+import json
+import math
+import os
+import re
+import subprocess
+import sys
+import tempfile
+import time
+
+# ---- Limits. cm and degrees; (warn, fail). Change them here, nowhere else. ----
+LIMITS = {
+    "load_pct": ((20, 80), (0, 100)),       # barbell over the base of support, 0 heel - 100 toe
+    "balance_pct": ((25, 75), (10, 90)),    # body and load together, same scale
+    "slide": (1.0, 2.5),                    # a planted foot that moves between two postures
+    "step": 8.0,                            # moved further than this: a step, only a note
+    "planted": 1.5,                         # sole this close to the floor or a prop is planted
+    "float": (1.5, 3.0),                    # nothing of the body touches floor or equipment
+    "heel": (1.5, 3.0),                     # heel up while the toes are down
+    "cave": (4.0, 8.0),                     # knee inside the line of its foot
+    "knee_out": (10.0, 20.0),               # knee outside the line of its foot
+    "ankle": (45, 50),                      # shin forward over a planted sole (dorsiflexion)
+    "elbow": (15, 25),                      # elbow bend where the note says arms straight
+    "into_body": (1.5, 3.0),                # prop inside the body
+    "into_hand": (3.0, 5.0),                # prop inside hand or fingers (a grip closes on it)
+    "into_foot": (1.0, 2.5),                # box, bench or plate inside a foot
+    "into_seat": (5.0, 9.0),                # pad, ball or box under trunk or thighs (soft)
+    "prop_prop": (1.0, 2.5),                # a moving prop inside a fixed one
+    "gap": (1.5, 3.0),                      # a ball to lean on that the body does not reach
+    "floor": (1.0, 3.0),                    # body below the floor
+    "prop_floor": (0.6, 2.0),               # equipment below the floor
+    "length": (0.6, 1.5),                   # a rigid part that changes length
+    "hand": (2.0, 5.0),                     # a hand off the handle it holds in other postures
+}
+STRETCHY = {"cable", "accent"}              # cables, straps, bands: may change length
+SOFT = {"pad", "accent", "wood", "rubber"}  # what a body may press into
+SEAT = re.compile(r"^(pelvis|lumbar|thorax|lat|scapula|blade\d|hip1|femur|neck|head|knee1|shin)(\.|$)")
+HAND = re.compile(r"^(hand|f\d[abc])\.")
+FOOT = re.compile(r"^(foot|toes?)\.")
+MACHINE = {"machine", "smith", "cable", "band", "suspension", "landmine", "sled", "lever"}
+HELD = {"barbell", "ezBar", "trapBar", "dumbbell", "kettlebell", "plate", "medicineBall", "sandbag"}
+HEEL_UP = re.compile(r"tip ?toe|heels? (\w+ ){0,2}(up|lifted|raised|high|off)|balls? of|on (the|your) toes", re.I)
+STRAIGHT = re.compile(r"(?<!not )(arms?|elbows?) (\w+ ){0,2}(straight|long|locked)|(straight|long) arms?\b|lock(ed)? ?out", re.I)
+BENT = re.compile(r"slight|soft|nearly|almost|without lock|bend|bent|until", re.I)
+BARBELL_KG, OTHER_KG, BODY_KG = 60, 20, 75
+
+ap = argparse.ArgumentParser()
+ap.add_argument("usdz")
+ap.add_argument("dump")
+ap.add_argument("--json")
+ap.add_argument("--jobs", type=int, default=3)
+ap.add_argument("--ids")
+ap.add_argument("--map")
+ap.add_argument("--pending")
+ap.add_argument("--quiet", action="store_true", help="only exercises with a WARN or FAIL")
+ap.add_argument("--shard", help=argparse.SUPPRESS)
+A = ap.parse_args()
+
+
+# ------------------------------------------------------------------ measuring (one shard)
+def measure():
+    import bpy
+    import numpy as np
+    from mathutils import Quaternion, Vector
+    from mathutils.bvhtree import BVHTree
+
+    k, n = map(int, A.shard.split("/"))
+    bpy.ops.wm.read_factory_settings(use_empty=True)
+    bpy.ops.wm.usd_import(filepath=os.path.abspath(A.usdz))
+    objs = bpy.context.scene.objects
+    arm = next(o for o in objs if o.type == "ARMATURE")
+    rest = {b.name: b.matrix_local.copy() for b in arm.data.bones}
+    bones = list(rest)
+    slot = {b: i for i, b in enumerate(bones)}
+    verts, faces, idx, wgt, off = [], [], [], [], 0
+    for o in objs:                                            # the closed skin, all parts as one mesh
+        if o.type != "MESH":
+            continue
+        mat = o.data.materials[0].name if o.data.materials else ""
+        if not (mat.startswith("skin_") or o.name.startswith("skin_")):
+            continue
+        c = np.empty(len(o.data.vertices) * 3)
+        o.data.vertices.foreach_get("co", c)
+        m = np.array(arm.matrix_world.inverted() @ o.matrix_world)
+        verts.append(c.reshape(-1, 3) @ m[:3, :3].T + m[:3, 3])
+        names = [slot.get(g.name, slot.get(g.name.replace(".", "_"), 0)) for g in o.vertex_groups]
+        ii = np.zeros((len(o.data.vertices), 4), int)
+        ww = np.zeros((len(o.data.vertices), 4))
+        for v in o.data.vertices:
+            for j, g in enumerate(sorted(v.groups, key=lambda g: -g.weight)[:4]):
+                ii[v.index, j], ww[v.index, j] = names[g.group], g.weight
+        idx.append(ii)
+        wgt.append(ww / np.maximum(ww.sum(1, keepdims=True), 1e-9))
+        faces += [[off + i for i in p.vertices] for p in o.data.polygons]
+        off += len(o.data.vertices)
+    if not verts:
+        sys.exit("no skin_ mesh in " + A.usdz)
+    V, I, W = np.concatenate(verts), np.concatenate(idx), np.concatenate(wgt)
+    V1 = np.c_[V, np.ones(len(V))]
+    label = np.array([b.replace("_", ".") for b in bones])[I[:, 0]]
+    tris = np.array([(f[0], f[m], f[m + 1]) for f in faces for m in range(1, len(f) - 1)])
+    fv0 = np.array([f[0] for f in faces])
+
+    feet_ = np.array([bool(FOOT.match(b)) for b in label])
+    side = {s: np.array([bool(HAND.match(b)) and b.endswith("." + s) for b in label]) for s in "rl"}
+    upper = np.array([bool(re.match(r"hand|f\d[abc]|fore|elbow|ulna|radius|humerus|arm\d|delt|shoulder|clav|scap|neck|pec", b)) for b in label])
+
+    def skin(f):
+        for pb in arm.pose.bones:
+            pb.rotation_mode = "QUATERNION"
+            q = f["local"].get(pb.name.replace("_", "."))
+            pb.rotation_quaternion = Quaternion(q) if q else Quaternion()
+            pb.location = (0, 0, 0)
+        r = rest["pelvis"].to_3x3()
+        arm.pose.bones["pelvis"].location = r.transposed() @ (Vector(f["root"]) - rest["pelvis"].translation)
+        bpy.context.view_layer.update()
+        T = np.stack([np.array(arm.pose.bones[b].matrix @ rest[b].inverted())[:3] for b in bones])
+        out = np.zeros((len(V), 3))
+        for j in range(4):
+            out += W[:, j, None] * np.einsum("vab,vb->va", T[I[:, j]], V1)
+        return out
+
+    def ang(a, b):
+        d = float(np.dot(a, b) / max(np.linalg.norm(a) * np.linalg.norm(b), 1e-9))
+        return math.degrees(math.acos(max(-1.0, min(1.0, d))))
+
+    def frame_of(p):
+        return np.array(p["center"]), np.array(Quaternion(p["q"]).to_matrix()), np.array(p["size"]) / 2
+
+    def depth(p, X):
+        """How deep each point is inside the prop, m (negative: distance outside, a lower bound)."""
+        c, R, h = frame_of(p)
+        L = (X - c) @ R
+        if p["shape"] == "box":
+            q = np.abs(L) - h
+            return -(np.linalg.norm(np.maximum(q, 0), axis=1) + np.minimum(q.max(1), 0))
+        if p["shape"] == "cylinder":
+            q = np.stack([np.hypot(L[:, 0], L[:, 1]) - min(h[0], h[1]), np.abs(L[:, 2]) - h[2]], 1)
+            return -(np.linalg.norm(np.maximum(q, 0), axis=1) + np.minimum(q.max(1), 0))
+        return h.min() - np.linalg.norm(L, axis=1)
+
+    def lattice(p):
+        """Points through the prop, at most 2.5 cm apart along it (coarser across big ones)."""
+        c, R, h = frame_of(p)
+        ax = [np.linspace(-a, a, min(81 if a == h.max() else 9, max(3, int(2 * a / 0.025) + 1))) for a in h]
+        G = np.stack(np.meshgrid(*ax, indexing="ij"), -1).reshape(-1, 3)
+        if p["shape"] == "cylinder":
+            G = G[np.hypot(G[:, 0], G[:, 1]) <= min(h[0], h[1]) + 1e-6]
+        elif p["shape"] == "sphere":
+            G = G[np.linalg.norm(G, axis=1) <= h.min() + 1e-6]
+        return c + G @ R.T
+
+    def extent_z(p):
+        c, R, h = frame_of(p)
+        if p["shape"] == "sphere":
+            return float(h.min())
+        if p["shape"] == "box":
+            return float((np.abs(R[2]) * h).sum())
+        return float(abs(R[2, 2]) * h[2] + math.sqrt(max(0, 1 - R[2, 2] ** 2)) * min(h[0], h[1]))
+
+    r1 = lambda x: round(float(x) * 100, 1)
+    res = []
+    for e in json.load(open(A.dump))[k::n]:
+        if A.ids and e["id"] not in A.ids.split(","):
+            continue
+        E = {"id": e["id"], "name": e["name"], "family": e["family"], "kinds": e["kinds"], "frames": []}
+        F = e["frames"]
+        same = len({tuple((p["shape"], p["finish"]) for p in f["props"]) for f in F}) == 1
+        E["same_props"] = same
+        fixed = []                                            # which props stand still in every posture
+        for i in range(len(F[0]["props"]) if same else 0):
+            a = F[0]["props"][i]
+            fixed.append(all(np.abs(np.array(f["props"][i]["center"]) - a["center"]).max() < 0.003 for f in F))
+        for f in F:
+            X = skin(f)
+            h = {b: np.array(v) for b, v in f["heads"].items()}
+            props, z = f["props"], np.array([0, 0, 1.0])
+            r = {"phase": f["phase"], "note": f["note"], "t": round(f["t"], 3)}
+            trunk = h["neck"] - h["pelvis"]
+            r["trunk"] = round(ang(trunk, z))
+            D = [depth(p, X) for p in props]
+            # What carries the body: contact of anything but the feet with floor or a still prop
+            still = [i for i, p in enumerate(props) if (p["finish"] in ("pad", "wood") or p["shape"] == "sphere" and p["finish"] == "accent"
+                                                        or same and fixed[i] and p["finish"] not in STRETCHY)]
+            near = X[:, 2] < 0.015
+            for i in still:
+                near |= D[i] > (-0.03 if props[i]["shape"] == "sphere" else -0.015)
+            r["rests_on"] = sorted({b.split(".")[0] for b in label[near & ~feet_]})
+            r["touches"] = bool(near.any())
+            r["lowest"], r["lowest_part"] = r1(X[:, 2].min()), str(label[X[:, 2].argmin()])
+            soles = []
+            for s, sg in (("r", -1), ("l", 1)):
+                thigh, shin = h["shin." + s] - h["femur." + s], h["foot." + s] - h["shin." + s]
+                r["knee." + s] = round(ang(thigh, shin))
+                r["thigh." + s] = round(math.degrees(math.asin(max(-1, min(1, -thigh[2] / np.linalg.norm(thigh))))))
+                r["shin." + s] = round(ang(-shin, z))
+                r["elbow." + s] = round(ang(h["ulna." + s] - h["humerus." + s], h["hand." + s] - h["ulna." + s]))
+                at, toe = h["foot." + s], h["toes." + s]
+                ax = np.array([toe[0] - at[0], toe[1] - at[1], 0])
+                flat = np.linalg.norm(ax) > 0.04
+                ax = ax / max(np.linalg.norm(ax), 1e-9)
+                fv = X[np.isin(label, ["foot." + s, "toes." + s, "toe." + s])]
+                along = (fv - at) @ ax
+                heel, ball = fv[along < along.min() + 0.05], fv[along > along.max() - 0.06]
+                length = float(along.max() - along.min())
+                gap = {}                                      # sole to the floor or to whatever is under it
+                for nm, part in (("heel", heel), ("ball", ball)):
+                    g = part[:, 2].min()
+                    for p in props:
+                        if p["finish"] not in STRETCHY:
+                            g = min(g, max(0.0, float(-depth(p, part).max())))
+                    gap[nm] = g
+                r["heel_gap." + s], r["ball_gap." + s] = r1(gap["heel"]), r1(gap["ball"])
+                planted = flat and r1(gap["heel"]) < 10 and r1(gap["ball"]) <= LIMITS["planted"] and abs(toe[2] - at[2]) < 0.12 and at[2] - fv[:, 2].min() > 0.04
+                r["planted." + s] = bool(planted)
+                mid = at + ax * (along.max() + along.min()) / 2
+                r["foot." + s] = [r1(mid[0]), r1(mid[1]), r1(fv[:, 2].min())]
+                r["toe_out." + s] = round(math.degrees(math.atan2(ax[0] * sg, -ax[1])))
+                lat = np.array([-ax[1], ax[0], 0])
+                if lat[0] * sg < 0:
+                    lat = -lat
+                kn = h["shin." + s] - at
+                r["knee_side." + s] = r1(kn @ lat)            # + outside, - inside the foot line
+                r["knee_dir." + s] = (round(math.degrees(math.atan2(thigh[0] * sg, -thigh[1])))
+                                      if np.linalg.norm(thigh[:2]) > 0.15 else None)
+                pitch = math.degrees(math.asin(max(-1, min(1, (heel[:, 2].min() - ball[:, 2].min()) / max(length, 0.1)))))
+                r["ankle." + s] = round(math.degrees(math.atan2(kn @ ax, kn[2])) - pitch) if planted else None
+                if planted:
+                    soles.append((ax, fv))
+            # Balance: body and load along the feet, 0 at the heels and 100 at the toes
+            r["body_pct"] = r["load_pct"] = r["balance_pct"] = None
+            pulls = any(p["finish"] in ("cable", "accent") and p["shape"] == "cylinder" and max(D[i][s].max() for s in side.values()) > -0.01
+                        for i, p in enumerate(props))         # hands on a band, strap or towel: it carries weight too
+            carried = set(r["rests_on"]) - {"hand"}
+            if soles and not carried and not pulls and h["pelvis"][2] - min(h["foot.r"][2], h["foot.l"][2]) > 0.1:
+                ax = sum(a for a, _ in soles)
+                ax = ax / max(np.linalg.norm(ax), 1e-9)
+                base = np.concatenate([v for _, v in soles]) @ ax
+                pct = lambda p: round(float((p @ ax - base.min()) / (base.max() - base.min()) * 100))
+                mix = lambda a, b, t: h[a] + (h[b] - h[a]) * t
+                seg = [(0.081, h["head"]), (0.497, mix("pelvis", "neck", 0.5))]
+                for s in "rl":
+                    seg += [(0.028, mix("humerus." + s, "ulna." + s, 0.44)), (0.022, mix("ulna." + s, "hand." + s, 0.6)),
+                            (0.100, mix("femur." + s, "shin." + s, 0.43)), (0.0465, mix("shin." + s, "foot." + s, 0.43)),
+                            (0.0145, mix("foot." + s, "toes." + s, 0.5))]
+                body = sum(m * p for m, p in seg) / sum(m for m, _ in seg)
+                r["body_pct"] = r["balance_pct"] = pct(body)
+                heavy = [p for i, p in enumerate(props) if p["finish"] == "plate" and not (same and fixed[i])]
+                kg = BARBELL_KG if len(heavy) > 1 else OTHER_KG
+                heavy = heavy or [p for p in props if p["finish"] == "dark" and min(p["size"][0], p["size"][1]) >= 0.11]
+                if heavy and not MACHINE & set(e["kinds"]):
+                    w = [float(np.prod(p["size"])) for p in heavy]
+                    load = sum(a * np.array(p["center"]) for a, p in zip(w, heavy)) / sum(w)
+                    r["load_pct"] = pct(load)
+                    r["balance_pct"] = pct((body * BODY_KG + load * kg) / (BODY_KG + kg))
+            # Props: into the body, distance to the hands, into each other, below the floor
+            tree, skin_now, lo, hi, P = None, X[tris], X.min(0), X.max(0), []
+            for i, p in enumerate(props):
+                deep, tied = {}, False
+                ins = D[i] > 0.002
+                for b in set(label[ins]):
+                    deep[b] = max(deep.get(b, 0), r1(D[i][ins & (label == b)].max()))
+                if min(p["size"]) < 0.06 and (D[i] > -0.05).any():       # thin: ask the body how deep it is
+                    Q = lattice(p)
+                    if p["finish"] in STRETCHY:               # a band or strap that ends in the body is tied round it there
+                        c, R, h = frame_of(p)
+                        for end in (c + R[:, 2] * h[2], c - R[:, 2] * h[2]):
+                            tied |= bool(np.linalg.norm(X - end, axis=1).min() < 0.09 and inside(skin_now, end))
+                    Q = Q[((Q > lo) & (Q < hi)).all(1)]
+                    if len(Q):
+                        tree = tree or BVHTree.FromPolygons(X.tolist(), faces, epsilon=0)
+                        maybe = {}
+                        for q in Q:
+                            c, nrm, fi, dist = tree.find_nearest(Vector(q), 0.25)
+                            if c is not None and dist > 0.01 and (Vector(q) - c).dot(nrm) < 0:
+                                maybe.setdefault(str(label[fv0[fi]]), []).append((dist, tuple(q)))
+                        for b, found in maybe.items():
+                            for dist, q in sorted(found, reverse=True):
+                                if r1(dist) <= deep.get(b, 0):
+                                    break
+                                if inside(skin_now, q):
+                                    deep[b] = r1(dist)
+                                    break
+                P.append({"i": i, "what": p["shape"] + ":" + p["finish"], "center": [r1(x) for x in p["center"]],
+                          "size": [r1(x) for x in p["size"]], "fixed": fixed[i] if same else None,
+                          "tied": tied, "below_floor": max(0.0, r1(extent_z(p) - p["center"][2])), "body": max(0.0, r1(-D[i].max())), "into_body": {str(b): v for b, v in deep.items()},
+                          "arm": max(0.0, r1(-D[i][upper].max())),
+                          "hand": {s: max(0.0, r1(-D[i][side[s]].max())) for s in "rl"}})
+            r["props"] = P
+            r["prop_prop"] = []
+            pts = {}
+            for i in range(len(props) if same else 0):
+                for j in range(i + 1, len(props)):
+                    if fixed[i] and fixed[j] and len(F) > 1:
+                        continue
+                    a, b = props[i], props[j]
+                    if {a["finish"], b["finish"]} & STRETCHY:
+                        continue
+                    if np.linalg.norm(np.array(a["center"]) - b["center"]) > (np.linalg.norm(a["size"]) + np.linalg.norm(b["size"])) / 2:
+                        continue
+                    for q in (i, j):
+                        if q not in pts:
+                            pts[q] = lattice(props[q])
+                    d = max(float(depth(b, pts[i]).max()), float(depth(a, pts[j]).max()))
+                    if d > 0.002:
+                        r["prop_prop"].append([i, j, r1(d)])
+            E["frames"].append(r)
+        res.append(E)
+    json.dump(res, open(A.json, "w"))
+
+
+def inside(tri, p):
+    """Winding number of the skin round a point: 1 inside, 0 outside, also where shells overlap."""
+    import numpy as np
+    a, b, c = tri[:, 0] - p, tri[:, 1] - p, tri[:, 2] - p
+    la, lb, lc = (np.sqrt((x * x).sum(1)) for x in (a, b, c))
+    num = np.einsum("ij,ij->i", a, np.cross(b, c))
+    den = la * lb * lc + (a * b).sum(1) * lc + (b * c).sum(1) * la + (c * a).sum(1) * lb
+    return abs(np.arctan2(num, den).sum() / (2 * math.pi)) > 0.5
+
+
+# ------------------------------------------------------------------ judging
+def judge(e):
+    out, F = [], e["frames"]
+
+    def flag(check, value, f, text, both=None):
+        warn, fail = both or LIMITS[check]
+        if value > warn:
+            out.append(["FAIL" if value > fail else "WARN", check, f["phase"] or "-", text, value])
+
+    held = HELD & set(e["kinds"])
+    grip = {}
+    for s in "rl":                                            # the prop each hand holds most often
+        count = {}
+        for f in F:
+            for p in f["props"]:
+                if p["hand"][s] <= 1.0:
+                    count[p["i"]] = count.get(p["i"], 0) + 1
+        grip[s] = max(count, key=count.get) if count else None
+    joined = {}                                               # overlapping by the same depth throughout: one assembly
+    for f in F:
+        for i, j, d in f["prop_prop"]:
+            joined.setdefault((i, j), []).append(d)
+    for n, f in enumerate(F):
+        lo, hi = LIMITS["load_pct"]
+        if f["load_pct"] is not None and {"barbell", "ezBar"} & held:
+            v = f["load_pct"]
+            if not lo[0] <= v <= lo[1]:
+                out.append(["WARN" if hi[0] <= v <= hi[1] else "FAIL", "load_pct", f["phase"] or "-", f"bar at {v}% of the feet (0 heel, 100 toe)", abs(v - 50)])
+        lo, hi = LIMITS["balance_pct"]
+        v = f["balance_pct"]
+        if v is not None and not lo[0] <= v <= lo[1] and not MACHINE & set(e["kinds"]):
+            out.append(["WARN" if hi[0] <= v <= hi[1] else "FAIL", "balance_pct", f["phase"] or "-", f"body and load at {v}% of the feet", abs(v - 50)])
+        if not f["touches"] and not any(min(p["hand"].values()) < 1 for p in f["props"]):
+            flag("float", f["lowest"], f, f"nothing touches floor or equipment, lowest point {f['lowest']} cm up")
+        flag("floor", -f["lowest"], f, f"{f['lowest_part']} {-f['lowest']} cm below the floor")
+        for s in "rl":
+            if f["planted." + s]:
+                if not any(HEEL_UP.search(g["note"]) for g in F):
+                    flag("heel", f["heel_gap." + s], f, f"{s} heel {f['heel_gap.' + s]} cm up, toes down")
+                if f["knee." + s] > 40:
+                    k = f["knee_side." + s]
+                    more = f"knees point {f['knee_dir.' + s]}, toes {f['toe_out.' + s]} deg out"
+                    flag("cave", -k, f, f"{s} knee {-k} cm inside its foot ({more})")
+                    flag("knee_out", k, f, f"{s} knee {k} cm outside its foot ({more})")
+                    if f["ankle." + s] is not None and f["ankle." + s] < 75:
+                        flag("ankle", f["ankle." + s], f, f"{s} shin {f['ankle.' + s]} deg forward over the sole")
+            g = F[n - 1] if n else None
+            if g and f["planted." + s] and g["planted." + s]:
+                a, b = f["foot." + s], g["foot." + s]
+                d = round(math.dist(a[:2], b[:2]), 1)
+                if d >= LIMITS["step"]:
+                    out.append(["note", "slide", f["phase"] or "-", f"{s} foot {d} cm from the posture before (a step?)", d])
+                else:
+                    flag("slide", d, f, f"{s} foot slides {d} cm from the posture before")
+            said = STRAIGHT.search(f["note"])
+            holds = {t: any(p["hand"][t] <= 1.0 for p in f["props"]) for t in "rl"}
+            if said and (holds[s] or not any(holds.values())) and not BENT.search(f["note"]):
+                flag("elbow", f["elbow." + s], f, f"{s} elbow bent {f['elbow.' + s]}, the note says straight")
+            if grip[s] is not None and held:
+                best = min((p["hand"][s] for p in f["props"] if p["what"].split(":")[1] not in ("pad", "wood")), default=0)
+                flag("hand", best, f, f"{s} hand {best} cm from any handle, held in other postures")
+        if held and grip["r"] is None and grip["l"] is None and f["props"]:
+            best = min(p["arm"] for p in f["props"])
+            flag("hand", best, f, f"neither hands nor arms hold the equipment ({best} cm away)")
+        for p in f["props"]:
+            if p["what"] == "sphere:accent" and LIMITS["gap"][0] < p["body"] < 12:
+                flag("gap", p["body"], f, f"the body stops {p['body']} cm short of the ball #{p['i']}")
+        for p in f["props"]:
+            kind = p["what"].split(":")[1]
+            worst = {}
+            for b, v in p["into_body"].items():
+                c = "into_hand" if HAND.match(b) else "into_foot" if FOOT.match(b) and kind not in STRETCHY else "into_seat" if kind in SOFT and kind != "accent" and SEAT.match(b) else "into_body"
+                if p["what"] == "sphere:accent" and SEAT.match(b):
+                    c = "into_seat"
+                if v > worst.get(c, (0,))[0]:
+                    worst[c] = (v, b)
+            for c, (v, b) in worst.items():
+                if kind in STRETCHY and FOOT.match(b):        # stood on: runs under the sole
+                    continue
+                if p["tied"]:
+                    if v > LIMITS[c][0]:
+                        out.append(["note", c, f["phase"] or "-", f"{p['what']}#{p['i']} ends {v} cm inside {b} (tied round it?)", v])
+                    continue
+                flag(c, v, f, f"{p['what']}#{p['i']} {v} cm into {b}")
+            if p["what"].startswith("sphere") and p["center"][2] < 3:   # a dome (bosu) is drawn as a whole ball
+                continue
+            flag("prop_floor", p["below_floor"], f, f"{p['what']}#{p['i']} {p['below_floor']} cm below the floor")
+        for i, j, d in f["prop_prop"]:
+            ds = joined[(i, j)]
+            if len(F) > 1 and len(ds) == len(F) and max(ds) - min(ds) < 2.5:
+                continue
+            a, b = f["props"][i], f["props"][j]
+            if len(F) == 1 and not {a["what"].split(":")[1], b["what"].split(":")[1]} & SOFT:
+                continue
+            flag("prop_prop", d, f, f"{a['what']}#{i} {d} cm into {b['what']}#{j}")
+    if e["same_props"]:
+        for i, p in enumerate(F[0]["props"]):
+            if p["what"].split(":")[1] in STRETCHY:
+                continue
+            for f in F[1:]:
+                d = max(abs(a - b) for a, b in zip(p["size"], f["props"][i]["size"]))
+                if d > LIMITS["length"][0]:
+                    flag("length", round(d, 1), f, f"{p['what']}#{i} size {p['size']} becomes {f['props'][i]['size']}")
+                    break
+    else:
+        out.append(["note", "length", "-", "the number or kind of props changes between postures: lengths and prop-in-prop not checked", 0])
+    # The same finding on both sides or in several postures is one line, with the worst value
+    merged, order = {}, {"FAIL": 0, "WARN": 1, "note": 2}
+    for lv, c, ph, tx, v in out:
+        key = (c, re.sub(r"-?\d[\d.]*( cm|%| deg)?|\bNone\b", "", re.sub(r"\.[rl]\b|^[rl] ", "", tx)))
+        m = merged.setdefault(key, [lv, c, [], tx, v])
+        if (order[lv], -v) < (order[m[0]], -m[4]):
+            m[0], m[3], m[4] = lv, tx, v
+        if ph not in m[2]:
+            m[2].append(ph)
+    e["flags"] = sorted(([m[0], m[1], ", ".join(m[2]), m[3]] for m in merged.values()), key=lambda x: order[x[0]])
+
+
+def table(e, sub):
+    print(f"\n{e['id']} {e['name']} <{sub}> [{', '.join(e['kinds'])}]")
+    print("  posture        trunk knee    thigh   shin    elbow   toes    kneedir knee side   foot%(body/load/all) hand cm  lowest")
+    two = lambda f, k: f"{'-' if f[k + '.r'] is None else f[k + '.r']}/{'-' if f[k + '.l'] is None else f[k + '.l']}"
+    for f in e["frames"]:
+        hd = "/".join(str(min((p["hand"][s] for p in f["props"]), default="-")) for s in "rl")
+        bal = "/".join("-" if f[k] is None else str(f[k]) for k in ("body_pct", "load_pct", "balance_pct"))
+        print(f"  {f['phase'][:14] or '(between)':14} {f['trunk']:4}  {two(f, 'knee'):7} {two(f, 'thigh'):7} {two(f, 'shin'):7} {two(f, 'elbow'):7} "
+              f"{two(f, 'toe_out'):7} {two(f, 'knee_dir'):7} {two(f, 'knee_side'):11} {bal:20} {hd:8} {f['lowest']}")
+    for lv, c, ph, tx in e["flags"]:
+        print(f"    {lv:4} {c:11} {ph}: {tx}")
+
+
+def main():
+    t0, tmp = time.time(), tempfile.mkdtemp()
+    jobs, parts = [], []
+    for k in range(A.jobs):
+        parts.append(f"{tmp}/{k}.json")
+        cmd = [sys.executable, os.path.abspath(__file__), A.usdz, A.dump, "--json", parts[-1], "--shard", f"{k}/{A.jobs}"]
+        if A.ids:
+            cmd += ["--ids", A.ids]
+        jobs.append(subprocess.Popen(cmd, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE, env={**os.environ, "OPENBLAS_NUM_THREADS": "1"}))
+    for j in jobs:
+        err = j.communicate()[1].decode()
+        if j.returncode:
+            sys.exit("scan failed:\n" + err[-3000:])
+    res = sorted((e for p in parts for e in json.load(open(p))), key=lambda e: e["id"])
+    if not res:
+        sys.exit("no exercises in the dump")
+    maps = json.load(open(A.map)) if A.map else {}
+    pend = json.load(open(A.pending)) if A.pending else {}
+    n = {"FAIL": 0, "WARN": 0}
+    for e in res:
+        judge(e)
+        e["pending"] = e["id"] in pend
+        lv = {x[0] for x in e["flags"]}
+        if not e["pending"]:
+            n["FAIL"] += "FAIL" in lv
+            n["WARN"] += "WARN" in lv and "FAIL" not in lv
+        if not A.quiet or lv & {"FAIL", "WARN"}:
+            table(e, maps.get(e["id"], {}).get("subtype", "-") + (", pending: not shown" if e["pending"] else ""))
+    if A.json:
+        json.dump(res, open(A.json, "w"))
+    print(f"\n{len(res)} exercises, {sum(len(e['frames']) for e in res)} postures: {n['FAIL']} with a FAIL, "
+          f"{n['WARN']} with only a WARN ({time.time() - t0:.0f} s)")
+    sys.exit(1 if n["FAIL"] else 0)
+
+
+measure() if A.shard else main()
