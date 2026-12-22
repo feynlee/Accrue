@@ -24,7 +24,7 @@ struct CablePullThroughStaging: BodyStaging {
     /// enough to bring the hands in between the knees.
     static let drawn = 38.0
     /// How far in front of the hip joints the hands stay while they are as high as the groin.
-    static let groin = 0.13
+    static let groin = 0.17
     /// The lowest the hands go between the knees of someone kneeling.
     static let kneelLow = 0.2
 
@@ -142,7 +142,9 @@ struct CablePullThroughStaging: BodyStaging {
             // the hands may pass under the groin as the hips go back; they stop short of the
             // floor between the knees.
             let groin = kneel ? Self.groin * (1 - depth) : Self.groin
-            if mid.z > joints.z - 0.15 { mid.y = min(mid.y, joints.y - groin) }
+            // Fully in front of it from 15 cm under the hip joints up, fading out over the 10 cm below.
+            let w = min(1, max(0, (mid.z - (joints.z - 0.25)) / 0.1))
+            mid.y = min(mid.y, mid.y + (joints.y - groin - mid.y) * w)
             if kneel { mid.z = max(mid.z, Self.kneelLow) }
             for (s, m) in [("r", 1.0), ("l", -1.0)] {
                 guard let shoulder = h["humerus.\(s)"], let grip = grips[s] else { continue }
