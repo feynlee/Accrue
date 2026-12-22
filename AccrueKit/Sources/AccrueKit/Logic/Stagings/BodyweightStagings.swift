@@ -67,7 +67,7 @@ enum BodyweightStagings {
             let band = guide.equipment == "band" || guide.equipment == "assisted" && name.contains("band")
             // Rings only when the name says so; other suspension trainers have handles.
             let rings = guide.equipment == "suspension" && name.contains("ring")
-            if guide.subtypeID == "muscle-up" || guide.subtypeID == "kipping-muscle-up" {
+            if let sub = guide.subtypeID, sub.hasSuffix("muscle-up") {
                 // Over a fixed bar; a band from the bar may carry the feet.
                 guard plain || band, words(name).isSubset(of: ["muscle", "up", "kipping", "weighted", "on", "bar",
                                                                 "vertical", "bodyweight", "v", "2", "band", "assisted"])
@@ -82,14 +82,18 @@ enum BodyweightStagings {
                                       "parallel", "hammer", "shoulder", "width", "chin", "chins", "mixed"]
             var known: Set<String> = ["pull", "up", "ups"]
             switch guide.subtypeID {
-            case nil, "rings":
+            case nil, "rings", "chin-up", "chin-up-close", "close", "shoulder-width", "neutral", "neutral-close", "mixed",
+                 "wide", "wide-chin-up", "weighted", "weighted-chin-up", "weighted-chin-up-close", "weighted-neutral":
                 known.formUnion(["weighted", "hang", "on", "dip", "cage", "ring"])
             case "negative", "top-hold", "top-half":
                 known.formUnion(["negative", "isometric", "and", "hold", "top", "half", "bent", "arms", "eccentric"])
-            case "assisted":
-                // Only the band: a box, a chair, a partner or a jump is another picture.
+            case "band-assisted", "band-knee", "band-chin-up":
                 guard band else { return nil }
                 known.formUnion(["band", "assisted", "from", "knee", "resistance", "v", "3"])
+            case "band-resisted":
+                // Bands from the floor to a belt: they add load.
+                guard guide.equipment == "band" else { return nil }
+                known.formUnion(["band", "resisted"])
             case "l-sit":
                 known.formUnion(["l", "sit"])
             case "scapular":
@@ -103,7 +107,8 @@ enum BodyweightStagings {
             // Rings take only plain, wide and chin-up pulls; a band only the plain lift.
             if rings && guide.subtypeID != nil && guide.subtypeID != "rings" { return nil }
             if guide.subtypeID == "rings" && !rings { return nil }
-            if band && guide.subtypeID != "assisted" { return nil }
+            let resisted = guide.subtypeID == "band-resisted"
+            if band && !resisted && guide.subtypeID?.hasPrefix("band-") != true { return nil }
             let under = !said.isDisjoint(with: ["chin", "chins", "reverse", "supinated", "biceps"])
             let neutral = !said.isDisjoint(with: ["neutral", "parallel", "hammer"])
             let narrow = !said.isDisjoint(with: ["close", "narrow"])
@@ -124,7 +129,7 @@ enum BodyweightStagings {
                 return BarHangStaging(guide, body, grip: .under, halfGrip: half, left: .over)
             }
             return BarHangStaging(guide, body, grip: neutral ? .neutral : under ? .under : .over, halfGrip: half,
-                                  band: band ? (said.contains("knee") ? .knee : .feet) : nil)
+                                  band: band && !resisted ? (said.contains("knee") ? .knee : .feet) : nil, resisted: resisted)
         case "hanging-leg-raise":
             // Hanging from the bar by both hands and lifting both legs together.
             guard guide.equipment == nil, guide.subtypeID == nil,
@@ -143,7 +148,7 @@ enum BodyweightStagings {
         let ring = guide.equipment == "suspension" && said.contains("ring")
         func only(_ extra: Set<String>) -> Bool { said.isSubset(of: extra.union(["pull", "up", "ups", "chin"])) }
         switch guide.subtypeID {
-        case "one-arm", "one-arm-negative":
+        case "one-arm", "one-arm-negative", "ring-one-arm", "band-one-arm", "ring-band-one-arm", "weighted-one-arm":
             // One hand on the bar or a ring; a band from the bar may carry the feet; the free
             // hand may hold the working wrist or a towel (the variations).
             let banded = said.contains("band")
@@ -155,13 +160,13 @@ enum BodyweightStagings {
             return HangHoldStaging(guide, body, gear: ring ? .rings : .bar, hands: hands,
                                    grip: said.contains("chin") ? .under : .over, halfGrip: 0.25,
                                    band: banded ? .feet : nil)
-        case "archer":
+        case "archer", "ring-archer":
             // Hands about twice shoulder width (80 cm on the bar, 70 cm between rings).
             guard plain || ring, only(["archer", "ring"]) else { return nil }
             return HangHoldStaging(guide, body, gear: ring ? .rings : .bar, hands: .both, halfGrip: ring ? 0.35 : 0.4)
         case "side-to-side":
             guard plain, only(["side", "to"]) else { return nil }
-            return HangHoldStaging(guide, body, hands: .both, halfGrip: 0.36)
+            return HangHoldStaging(guide, body, hands: .both, halfGrip: 0.36, sideways: true)
         case "uneven":
             guard plain, only(["uneven"]) else { return nil }
             return HangHoldStaging(guide, body, hands: .towel)
@@ -254,13 +259,13 @@ enum BodyweightStagings {
                                    halfGrip: chin ? 0.2 : 0.3)
         case "suspension-assisted":
             guard only(["suspension", "self", "assisted"]) else { return nil }
-            return FeetDownStaging(guide, body, feet: .seated, halfGrip: 0.3, rig: .handles)
+            return FeetDownStaging(guide, body, feet: .bent, grip: .neutral, halfGrip: 0.3, rig: .handles)
         case "ring-leg-assisted":
             guard only(["leg", "assisted", "ring"]) else { return nil }
             return FeetDownStaging(guide, body, feet: .squat, grip: .neutral, halfGrip: 0.25, rig: .rings)
         case "gironda":
             guard plain, only(["gironda", "sternum"]) else { return nil }
-            return HangHoldStaging(guide, body, hands: .both, grip: .under, halfGrip: 0.2)
+            return HangHoldStaging(guide, body, hands: .both, grip: .under, halfGrip: 0.2, chest: true)
         case "gorilla":
             guard plain, only(["gorilla"]) else { return nil }
             return HangHoldStaging(guide, body, hands: .both, grip: .under, halfGrip: 0.2)
@@ -272,16 +277,12 @@ enum BodyweightStagings {
             guard plain || ring, only(["rocky", "pulldown", "ring"]) else { return nil }
             return HangHoldStaging(guide, body, gear: ring ? .rings : .bar, hands: .both, grip: ring ? .neutral : .over,
                                    halfGrip: ring ? 0.3 : 0.36, neck: .either)
-        case "band-resisted":
-            guard guide.equipment == "band", only(["band", "resisted"]) else { return nil }
-            return HangHoldStaging(guide, body, hands: .both, grip: chin ? .under : .over, halfGrip: chin ? 0.2 : 0.3,
-                                   resisted: true)
         case "chairs-seated":
             guard only(["seated", "between", "chairs"]) else { return nil }
             return FeetDownStaging(guide, body, feet: .seated, rig: .chairs)
         case "chairs-bent-knee":
             guard only(["with", "bent", "knee", "between", "chairs"]) else { return nil }
-            return FeetDownStaging(guide, body, feet: .seated, rig: .chairs)
+            return FeetDownStaging(guide, body, feet: .bent, rig: .chairs)
         case "partner":
             // The partner is not drawn: the knees bend back where the partner holds the feet.
             guard only(["partner", "assisted"]) else { return nil }

@@ -136,13 +136,14 @@ enum HoldFit {
     ///   helps, as in an archer pull), so the other arm sets the height.
     /// - `centre`: where the weight goes, if not under the middle of the holds.
     /// - `face`: what the face must stay out of (the rods, and the working fist), if not `rods`.
+    /// - `give`: how far the body may move out of the rods, metres.
     /// - `chin`: a height the chin must reach at the top: the working elbows bend further (up to
     ///   `deepest`) until it is there.
     /// Returns the root (before the arms are fitted).
     static func place(_ body: Body3D, _ g: [String: M], holds: [Hold], grips: [String: HandGrip],
                       bends: [String: Double], balance: [V], rods: [Rod], away: V,
                       loose: Set<String> = [], centre: V? = nil, hanging: Bool = false,
-                      face: [Rod]? = nil, chin: Chin? = nil) -> V {
+                      face: [Rod]? = nil, chin: Chin? = nil, give: Double = 0.12) -> V {
         let rel = body.place(g, root: V(0, 0, 0))
         // The weight without the arms; each working arm adds a twentieth halfway to its hold.
         let w = body.balance(g, rel)
@@ -197,8 +198,8 @@ enum HoldFit {
             var root = solve(guess, reaches + balancing(except: nil))
             guard !rods.isEmpty || !face.isEmpty else { return root }
             var held: Double?
-            // The body gives way by 12 cm at most.
-            let limit = root.dot(away.unit) + 0.12
+            // The body gives way by `give` at most.
+            let limit = root.dot(away.unit) + give
             for _ in 0..<16 {
                 let h = body.place(g, root: root)
                 let deep = max(depth(rods, in: body.bulk(g, h, walls: false), clear: 0.004),

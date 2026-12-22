@@ -77,7 +77,7 @@ struct BodyweightStagingTests {
         #expect(try kind("rope climb") is RopeClimbStaging)
         #expect(try kind("rear pull-up") is HangHoldStaging)
         #expect(try kind("suspension pull up") is HangHoldStaging)
-        #expect(try kind("band resisted chin up") is HangHoldStaging)
+        #expect(try kind("band resisted chin up") is BarHangStaging)
         #expect(try kind("seated pull up between chairs") is FeetDownStaging)
         // The starter pull-up keeps its own staging.
         #expect(try kind("pull-up") is PullUpStaging)
@@ -585,7 +585,7 @@ struct BodyweightStagingTests {
 
     @Test func floorBandsRunFromTheFloorToTheHips() throws {
         let plan = try staged("4415")
-        #expect(try #require(plan.staging as? HangHoldStaging).resisted)
+        #expect(try #require(plan.staging as? BarHangStaging).resisted)
         for t in [0.0, 0.3] {
             let (f, props) = plan.frame(at: t)
             let strands = props.filter { $0.finish == .accent && $0.shape == .cylinder }

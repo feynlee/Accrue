@@ -299,7 +299,7 @@
  },
  "dickie2017": {
   "cite": "Dickie JA, Faulkner JA, Barnes MJ, Lark SD. Electromyographic analysis of muscle activation during pull-up variations. J Electromyogr Kinesiol. 2017;32:30-36.",
-  "url": "https://pubmed.ncbi.nlm.nih.gov/28011412/"
+  "url": "https://research.winchester.ac.uk/en/publications/electromyographic-analysis-of-muscle-activation-during-pull-up-va-3/"
  },
  "dines2015": {
   "cite": "Dines JS, Bedi A, Williams PN, et al. Tennis injuries: epidemiology, pathophysiology, and treatment. J Am Acad Orthop Surg. 2015;23(3):181-189.",
@@ -1444,10 +1444,6 @@
   "cite": "Wakai M, Linthorne NP. Optimum take-off angle in the standing long jump. Hum Mov Sci. 2005;24(1):81-96.",
   "url": "https://doi.org/10.1016/j.humov.2004.12.001"
  },
- "walker2023": {
-  "cite": "Walker CW, Bruenger AJ, Tucker WS, Lee HR. Comparison of muscle activity during a ring muscle up and a bar muscle up. Int J Exerc Sci. 2023;16(1):1451-1460.",
-  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10824315/"
- },
  "wang2013": {
   "cite": "Wang MY, Yu SS, Hashish R et al. The biomechanical demands of standing yoga poses in seniors: the Yoga Empowers Seniors Study (YESS). BMC Complement Altern Med. 2013;13:8.",
   "url": "https://pubmed.ncbi.nlm.nih.gov/23302513/"
@@ -1592,14 +1588,6 @@
   "cite": "American Council on Exercise. Exercise library: pull-ups. Accessed 2026-11-27.",
   "url": "https://www.acefitness.org/education-and-resources/lifestyle/exercise-library/191/pull-ups/"
  },
- "garavaglia2024": {
-  "cite": "Garavaglia L, Romanò J, Lazzari F, Pittaccio S. Biomechanical characterisation of the pull-up exercise. Sport Sci Health. 2024;20:221-234.",
-  "url": "https://link.springer.com/content/pdf/10.1007/s11332-023-01097-1.pdf"
- },
- "ortega2021": {
-  "cite": "Effect of the pronated pull-up grip width on performance and power-force-velocity profile. Res Q Exerc Sport. 2021;92(4):651-658. Authors (UGR record): Ortega-Rodríguez R, Feriche B, Almeida F, Bonitch-Góngora J, Padial P; order not checked.",
-  "url": "https://doi.org/10.1080/02701367.2020.1762835"
- },
  "catalyst-scappull": {
   "cite": "Catalyst Athletics. Exercise library: scap pull-up. Accessed 2026-11-27.",
   "url": "https://catalystathletics.com/exercise/918/Scap-Pull-Up/"
@@ -1668,14 +1656,6 @@
   "cite": "Covello C, with Meier K (NASM-CPT, USAW-L1). Pull-up variations. Garage Gym Reviews. Accessed 2026-11-28.",
   "url": "https://www.garagegymreviews.com/pull-up-variations"
  },
- "bb-sidetoside": {
-  "cite": "Bodybuilding.com exercise database. Side to side chins. Accessed 2026-11-28.",
-  "url": "https://bodybuilding.com/exercises/side-to-side-chins"
- },
- "gornation-typewriter": {
-  "cite": "GORNATION. The typewriter pull-up. Accessed 2026-11-28.",
-  "url": "https://www.gornation.com/blogs/calisthenics-exercises/typewriter-pull-up"
- },
  "exercisecom-uneven": {
   "cite": "Exercise.com exercise library. Uneven chin-up. Accessed 2026-11-28.",
   "url": "https://www.exercise.com/exercises/uneven-chin-up"
@@ -1716,10 +1696,6 @@
   "cite": "Wlodarczyk K. 5 ways to scale pull-ups for CrossFit athletes. BOXROX, 2024. Accessed 2026-11-28.",
   "url": "https://www.boxrox.com/?p=198266"
  },
- "healthline-assisted": {
-  "cite": "Cronkleton E (reviewed by Hildreth D, RN, CPT). How to do assisted pull-ups. Healthline, 2020. Accessed 2026-11-28.",
-  "url": "https://www.healthline.com/health/assisted-pull-ups"
- },
  "fitnessvolt-jumping": {
   "cite": "Fitness Volt. Jumping pull-ups: how to do them. Accessed 2026-11-28.",
   "url": "https://fitnessvolt.com/jumping-pull-ups/"
@@ -1755,10 +1731,6 @@
  "bb-rocky": {
   "cite": "Bodybuilding.com exercise database. Rocky pull-ups/pulldowns. Accessed 2026-11-28.",
   "url": "https://www.bodybuilding.com/exercises/rocky-pull-upspulldowns"
- },
- "exercisecom-rocky": {
-  "cite": "Exercise.com exercise library. Rocky pull-up. Accessed 2026-11-28.",
-  "url": "https://www.exercise.com/exercises/rocky-pull-up/"
  },
  "elitefts-bandresisted": {
   "cite": "EliteFTS exercise index. Band resisted pull-ups. Accessed 2026-11-28.",
@@ -2019,5 +1991,37 @@
  "fitwill-straight-pullthrough": {
   "cite": "Fitwill. Cable straight legs pull through with rope: exercise guide. Accessed 2026-12-22.",
   "url": "https://fitwill.app/exercise/2324/cable-straight-legs-pull-through-with-rope/"
+ },
+ "urbanczyk2020": {
+  "cite": "Urbanczyk CA, Prinold JAI, Reilly P, Bull AMJ. Avoiding high-risk rotator cuff loading: muscle force during three pull-up techniques. Scand J Med Sci Sports. 2020;30:2205-2214.",
+  "url": "https://core.ac.uk/download/328757677.pdf"
+ },
+ "snarr2017": {
+  "cite": "Snarr RL, Hallmark AV, Casey JC, Esco MR. Electromyographical comparison of a traditional, suspension device, and towel pull-up. J Hum Kinet. 2017;58:5-13.",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5548150/"
+ },
+ "ace-chinup": {
+  "cite": "American Council on Exercise. Exercise library: chin-ups. Accessed 2026-12-22.",
+  "url": "https://www.acefitness.org/education-and-resources/lifestyle/exercise-library/190/chin-ups"
+ },
+ "masterclass-ringpullup": {
+  "cite": "MasterClass. Ring pull-ups exercise guide. Accessed 2026-12-22.",
+  "url": "https://www.masterclass.com/articles/ring-pull-ups-exercise-guide"
+ },
+ "edelburg2017": {
+  "cite": "Edelburg HP. Electromyographic analysis of the back muscles during various back exercises. Master's thesis, University of Wisconsin-La Crosse; 2017.",
+  "url": "https://minds.wisc.edu/server/api/core/bitstreams/fbcbc957-be96-4dd5-8358-1cfb6e570f13/content"
+ },
+ "sussex-assisted": {
+  "cite": "University of Sussex Sport. Assisted chin up: teaching points. Accessed 2026-12-22.",
+  "url": "https://www.sussex.ac.uk/sport/documents/assisted-chin-up.pdf"
+ },
+ "masterclass-weighted": {
+  "cite": "MasterClass. Weighted pull-ups guide. Accessed 2026-12-22.",
+  "url": "https://www.masterclass.com/articles/weighted-pull-ups-guide"
+ },
+ "exercisecom-sidetoside": {
+  "cite": "Exercise.com. Side to side pull-up. Accessed 2026-12-22.",
+  "url": "https://www.exercise.com/exercises/side-to-side-pull-up"
  }
 }

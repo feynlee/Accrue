@@ -24,6 +24,8 @@ struct FeetDownStaging: BodyStaging {
         case box
         /// The right toes on a box under the bar; the left leg hangs.
         case boxOneLeg
+        /// Sitting on the floor, knees bent, feet flat in front of the hips.
+        case bent
         /// Standing on the floor under the bar; the feet leave the floor in the top half.
         case jump
     }
@@ -49,8 +51,13 @@ struct FeetDownStaging: BodyStaging {
     static let airborne = 60.0
     /// Seated on the floor, how far in front of the shoulders the bar is, metres.
     static let seatedAhead = 0.35
-    /// How far in front of the chin the brow reaches, and a little room, metres.
-    static let faceAhead = 0.065
+    /// A leg that is as good as straight: the hip to ankle distance as a part of the leg's length.
+    static let longLeg = 0.98
+    /// Feet flat under a bar: how far the ankles are in front of the hands, metres, in a squat
+    /// and seated with bent knees; and how far each foot is out from the middle.
+    static let squatAhead = 0.28, bentAhead = 0.42, footOut = 0.12
+    /// On a box, the heels are up this far with the knees bent, and with the legs long, degrees.
+    static let heelUp = (low: 35.0, top: 55.0)
 
     let body: Body3D
     let feet: Feet
@@ -69,8 +76,9 @@ struct FeetDownStaging: BodyStaging {
     private(set) var fixed: [PropPiece] = []
     /// The most the elbows bend in the keyframes: the top of the pull.
     private(set) var end = 0.0
-    /// The knee bend of the lowest posture, degrees.
-    private(set) var hangKnee = 0.0
+    /// The feet stay on the box or the floor, and the legs fold as the pull asks: the body hangs
+    /// from the hands as in any pull-up, and the legs are fitted to the feet.
+    var fitted: Bool { feet == .box || feet == .boxOneLeg || feet == .squat || feet == .bent }
 
     init?(_ guide: HowToGuide, _ body: Body3D, feet: Feet, grip: Grip = .over, halfGrip: Double = 0.3,
           lengthwise: Bool = false, rig: Rig = .bar) {
@@ -93,7 +101,6 @@ struct FeetDownStaging: BodyStaging {
         end = guide.keyframes.map { BarHoldKit.bends($0.pose).values.max() ?? 0 }.max() ?? 0
         // The lowest posture (the longest arms) sets the bar and the support.
         let pose = first.pose
-        hangKnee = pose.angles["kneeFlex"] ?? 0
         let g = body.rotations(pose)
         let rel = body.place(g, root: V(0, 0, 0))
         let bend = BarHoldKit.bends(pose)
@@ -103,7 +110,7 @@ struct FeetDownStaging: BodyStaging {
         let dx = abs((lengthwise ? 0 : -halfGrip) - (rel["humerus.r"]?.x ?? -0.18))
         var root = V(0, 0, 0)
         switch feet {
-        case .seated, .squat, .jump:
+        case .seated, .jump:
             // On the floor: heels (or soles) at floor level.
             root.z = -feetPoint(g, rel).z
             support = 0
@@ -111,12 +118,10 @@ struct FeetDownStaging: BodyStaging {
             // Buttocks on the floor; the box comes up to the heels.
             root.z = -buttocks(g, rel)
             support = feetPoint(g, rel).z + root.z
-        case .box, .boxOneLeg:
-            // Hanging from the pull-up bar with the knees bent; the box comes up to the toes.
-            let z0 = PullUpStaging.barHeight
-            let reach = body.reach("r", r, bend: bend["r"] ?? 0)
-            root = V(0, -mid.y, z0 - (reach * reach - dx * dx).squareRoot() - mid.z)
-            support = feetPoint(g, rel).z + root.z
+        case .box, .boxOneLeg, .squat, .bent:
+            fitFeet(low: pose, keys: guide.keyframes)
+            fixed = pieces()
+            return
         }
         contact = feetPoint(g, rel) + root
         start = root
@@ -126,37 +131,75 @@ struct FeetDownStaging: BodyStaging {
         let reach = body.reach("r", r, bend: bend["r"] ?? 0)
         let ahead = feet == .seated && rig != .lengthwise ? Self.seatedAhead : 0
         bar = V(0, shoulder.y - 0.02 - ahead, shoulder.z + max(0.01, reach * reach - dx * dx - ahead * ahead).squareRoot())
-        if let top = guide.keyframes.max(by: { (BarHoldKit.bends($0.pose).values.max() ?? 0) < (BarHoldKit.bends($1.pose).values.max() ?? 0) }) {
-            let tg = body.rotations(top.pose)
-            let bends = BarHoldKit.bends(top.pose)
-            let chin = HoldFit.Chin(top: bar.z + Self.barRadius, bend: end, end: end)
-            switch feet {
-            case .box, .boxOneLeg:
-                // The box comes up to the toes at the top, where the legs are long and the
-                // chin is over the bar; lower down the knees bend.
-                let holds = ["r", "l"].map { HoldFit.Hold(side: $0, at: hold($0), across: across($0)) }
-                let at = HoldFit.place(body, tg, holds: holds, grips: grips, bends: bends, balance: [V(0, 1, 0)],
-                                       rods: barRods(), away: V(0, 1, 0), hanging: true, chin: chin)
-                contact = feetPoint(tg, body.place(tg, root: at))
-                support = contact.z
-            case .squat:
-                // The bar where the top posture, standing up from the squat, has the chin over it.
-                let rel = body.place(tg, root: V(0, 0, 0))
-                let foot = feetPoint(tg, rel)
-                let h = body.place(tg, root: V(0, contact.y - foot.y, -foot.z))
-                if let c = HoldFit.chin(tg, h), let sh = h["humerus.r"] {
-                    let z = c.z - 0.03 - Self.barRadius
-                    let reach = body.reach("r", r, bend: bends["r"] ?? 0)
-                    let ax = abs(-halfGrip - sh.x), az = z - sh.z
-                    let y = min(sh.y - max(0.0004, reach * reach - ax * ax - az * az).squareRoot(),
-                                c.y - Self.faceAhead - Self.barRadius)
-                    bar = V(0, y, z)
-                }
-            default:
-                break
+        fixed = pieces()
+    }
+
+    /// Sets the bar and the feet for a pull whose feet stay down. The top posture has the legs
+    /// long (box, squat); the lowest one has the seat on the floor (seated with bent knees).
+    private mutating func fitFeet(low: JointPose, keys: [Keyframe]) {
+        guard let top = keys.max(by: { (BarHoldKit.bends($0.pose).values.max() ?? 0) < (BarHoldKit.bends($1.pose).values.max() ?? 0) })?.pose,
+              let hip = body.head["femur.r"], let knee = body.head["shin.r"], let ankle = body.head["foot.r"],
+              let toes = body.head["toes.r"] else { return }
+        let leg = ((knee - hip).length + (ankle - knee).length) * Self.longLeg
+        if feet == .bent {
+            let (g, root) = hung(low)
+            bar.z -= buttocks(g, body.place(g, root: root))
+            contact = V(0, bar.y - Self.bentAhead, 0)
+            return
+        }
+        let (g, root) = hung(top)
+        guard let h = body.place(g, root: root)["femur.r"] else { return }
+        if feet == .squat {
+            // The ankle in front of the bar on the floor, the leg long: the hip's height there
+            // sets the bar's.
+            contact = V(0, bar.y - Self.squatAhead, 0)
+            let dy = h.y - contact.y, dx = abs(h.x) - Self.footOut
+            let want = body.ankleHeight + max(0.01, leg * leg - dy * dy - dx * dx).squareRoot()
+            bar.z -= h.z - want
+        } else {
+            // The balls of the feet under the bar, the heels up; the box comes up to them.
+            let ankleOver = M.x(Self.heelUp.top) * (ankle - toes)
+            contact = V(feet == .boxOneLeg ? h.x : 0, bar.y, 0)
+            let dy = h.y - (contact.y + ankleOver.y)
+            support = h.z - max(0.01, leg * leg - dy * dy).squareRoot() - ankleOver.z - Self.ball
+            contact.z = support
+        }
+    }
+
+    /// The joint at the base of the toes is this far over the ground with the toes flat, metres.
+    static let ball = 0.024
+
+    /// The body hanging from the hands, as in a pull-up with nothing under the feet.
+    private func hung(_ pose: JointPose) -> (g: [String: M], root: V) {
+        let g = body.rotations(pose), bends = BarHoldKit.bends(pose)
+        let holds = ["r", "l"].map { HoldFit.Hold(side: $0, at: hold($0), across: across($0)) }
+        let chin = chinTarget(bends)
+        var face = barRods()
+        if chin != nil { face += holds.map(HoldFit.fist) }
+        let root = HoldFit.place(body, g, holds: holds, grips: grips, bends: bends, balance: [V(0, 1, 0)],
+                                 rods: barRods(), away: V(0, 1, 0), hanging: true, face: chin == nil ? [] : face, chin: chin)
+        return (g, root)
+    }
+
+    /// The legs folded or stretched so each foot is where it stands: flat on the floor, or the
+    /// ball of the foot on the box with the heel up. On one leg the left leg stays as posed.
+    private func fitLegs(_ g: inout [String: M], _ root: V, _ bends: [String: Double]) {
+        let h = body.place(g, root: root)
+        let u = min(1, (bends.values.max() ?? 0) / max(1, end))
+        for (s, m) in [("r", -1.0), ("l", 1.0)] {
+            if feet == .boxOneLeg, s == "l" { continue }
+            guard let ankle = body.head["foot.\(s)"], let toes = body.head["toes.\(s)"], let hip = h["femur.\(s)"] else { continue }
+            if feet == .squat || feet == .bent {
+                let at = V(m * Self.footOut, contact.y, body.ankleHeight)
+                body.plant(s, ankle: at, foot: .identity, pole: V(m * 0.2, -1, 0.4), &g, h)
+            } else {
+                let turn = M.x(Self.heelUp.low + (Self.heelUp.top - Self.heelUp.low) * u)
+                let toe = V(hip.x, contact.y, support + Self.ball)
+                body.plant(s, ankle: toe + turn * (ankle - toes) - V((turn * (ankle - toes)).x, 0, 0), foot: turn,
+                           pole: V(m * 0.1, -1, 0.2), &g, h)
+                g["toes.\(s)"] = .identity
             }
         }
-        fixed = pieces()
     }
 
     /// The bar on two uprights at its height (or front to back), and the box under the feet.
@@ -231,19 +274,17 @@ struct FeetDownStaging: BodyStaging {
         return p
     }
 
-    /// The point of the feet that bears on the support, between the two feet (the right foot
-    /// alone for one leg): the heels for a seated pull, the balls of the feet on a box, the
-    /// middle of the sole otherwise.
+    /// The point of the feet that bears on the support, between the two feet: the heels for a
+    /// seated pull, the middle of the sole otherwise.
     func feetPoint(_ g: [String: M], _ h: [String: V]) -> V {
-        let sides = feet == .boxOneLeg ? ["r"] : ["r", "l"]
+        let sides = ["r", "l"]
         var sum = V(0, 0, 0)
         for s in sides {
-            guard let ankle = h["foot.\(s)"], let toes = h["toes.\(s)"] else { continue }
+            guard let ankle = h["foot.\(s)"] else { continue }
             let turn = g["foot.\(s)"] ?? .identity
             let drop = body.ankleHeight
             switch feet {
             case .seated, .raised: sum = sum + ankle + turn * V(0, 0.045, -drop)
-            case .box, .boxOneLeg: sum = sum + toes + (g["toes.\(s)"] ?? turn) * V(0, 0, -0.022)
             default: sum = sum + ankle + turn * V(0, -0.04, -drop)
             }
         }
@@ -273,7 +314,10 @@ struct FeetDownStaging: BodyStaging {
         let free = feet == .jump && (bends.values.max() ?? 0) >= Self.airborne
         var g: [String: M]
         var root: V
-        if free {
+        if fitted {
+            (g, root) = hung(pose)
+            fitLegs(&g, root, bends)
+        } else if free {
             // In the air: hanging from the bar like any pull-up.
             g = body.rotations(pose)
             let holds = ["r", "l"].map { HoldFit.Hold(side: $0, at: hold($0), across: across($0)) }
@@ -282,8 +326,7 @@ struct FeetDownStaging: BodyStaging {
         } else {
             (g, root) = turn(pose, bends)
             if let chin = chinTarget(bends) {
-                // At the top the chin comes over the bar: first the hips rise (and the knees
-                // straighten, on a box or in a squat), then the elbows bend further.
+                // At the top the chin comes over the bar: first the hips rise, then the elbows bend further.
                 func at(_ k: Double) -> ([String: M], V) {
                     let (p, b) = opened(pose, bends, k)
                     return turn(p, b)
@@ -328,14 +371,12 @@ struct FeetDownStaging: BodyStaging {
         return c.share > 0 ? c : nil
     }
 
-    /// The pose opened by `k`: from 0 to 1 the hips (and on a box or in a squat, the knees)
-    /// straighten by up to 80 percent; from 1 to 2 the elbows bend further, up to the deepest.
+    /// The pose opened by `k`: from 0 to 1 the hips straighten by up to 80 percent; from 1 to 2 the
+    /// elbows bend further, up to the deepest.
     func opened(_ pose: JointPose, _ bends: [String: Double], _ k: Double) -> (JointPose, [String: Double]) {
         var p = pose, b = bends
         let open = min(1, k) * 0.8
-        var joints = ["hipFlex", "hipFlexL"]
-        if feet == .squat || feet == .box || feet == .boxOneLeg { joints += ["kneeFlex", "kneeFlexL"] }
-        for j in joints { if let v = p.angles[j], v > 0 { p.angles[j] = v * (1 - open) } }
+        for j in ["hipFlex", "hipFlexL"] { if let v = p.angles[j], v > 0 { p.angles[j] = v * (1 - open) } }
         let more = max(0, k - 1)
         for (s, v) in bends { b[s] = v + max(0, PullUpStaging.deepest - v) * more }
         return (p, b)
@@ -345,18 +386,9 @@ struct FeetDownStaging: BodyStaging {
     /// their support and each hand reaches the bar with its keyframe's elbow bend; the face
     /// stays behind the bar.
     func turn(_ pose: JointPose, _ bends: [String: Double]) -> ([String: M], V) {
-        // On a box or in a squat the legs give: the knees bend more or less than the keyframe
-        // (by `a` degrees) and the hips by six tenths of that; seated, the body turns about the heels.
-        let legs = feet == .box || feet == .boxOneLeg || feet == .squat
         func posed(_ a: Double) -> (g: [String: M], rel: [String: V]) {
             var p = pose
-            if legs {
-                for (j, share) in [("kneeFlex", 1.0), ("kneeFlexL", 1.0), ("hipFlex", 0.6), ("hipFlexL", 0.6)] {
-                    if let v = p.angles[j] { p.angles[j] = min(135, max(0, v + a * share)) }
-                }
-            } else {
-                p.angles["trunk"] = (p.angles["trunk"] ?? 0) + a
-            }
+            p.angles["trunk"] = (p.angles["trunk"] ?? 0) + a
             let g = body.rotations(p)
             return (g, body.place(g, root: V(0, 0, 0)))
         }
@@ -381,14 +413,7 @@ struct FeetDownStaging: BodyStaging {
                                             HoldFit.faceDepth(rods, g, h, clear: 0.012)) * 4)
             return r
         }
-        var u = HoldFit.solve(V(0, start.y, start.z), count: 5, residuals)
-        if legs, let knee = pose.angles["kneeFlex"], hangKnee > knee + 10 {
-            // From the hang's knee bend too, so a low posture with straight keyframe legs
-            // does not fold them the wrong way; the better fit wins.
-            func cost(_ u: V) -> Double { residuals(u).reduce(0) { $0 + $1 * $1 } }
-            let other = HoldFit.solve(V(hangKnee - knee, start.y, start.z), count: 5, residuals)
-            if cost(other) < cost(u) { u = other }
-        }
+        let u = HoldFit.solve(V(0, start.y, start.z), count: 5, residuals)
         let (g, _) = posed(u.x)
         return (g, V(x, u.y, u.z))
     }

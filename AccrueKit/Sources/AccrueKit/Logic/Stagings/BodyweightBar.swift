@@ -41,6 +41,8 @@ struct BarHangStaging: BodyStaging {
     static let fullBend = 135.0
     /// The elbow bend of arms that hang long, in degrees.
     static let longArms = 5.0
+    /// The bands from the floor to the belt: their anchors this far each side of the body.
+    static let anchorOut = 0.4
 
     let body: Body3D
     let progress: PullProgress
@@ -52,6 +54,8 @@ struct BarHangStaging: BodyStaging {
     let loaded: Bool
     let gear: Gear
     let band: Band?
+    /// Bands from the floor each side to a belt: they add load as the body rises.
+    let resisted: Bool
     /// The pull's progress for keyframes that keep one elbow bend: 1 bent, 0 straight, else nil.
     let held: Double?
     /// The elbow bend (degrees) where the pull starts: the keyframes' least, or long arms.
@@ -62,7 +66,7 @@ struct BarHangStaging: BodyStaging {
     private(set) var fixed: [PropPiece] = []
 
     init?(_ guide: HowToGuide, _ body: Body3D, grip: Grip, halfGrip: Double, left: Grip? = nil,
-          gear: Gear = .bar, band: Band? = nil) {
+          gear: Gear = .bar, band: Band? = nil, resisted: Bool = false) {
         // A wide hand lies squarer across a straight bar than a narrow one.
         func square(_ grip: Grip) -> Double { grip == .neutral ? 0.0 : grip == .under ? 0.3 : halfGrip > 0.15 ? 0.6 : 0.3 }
         let leftGrip = left ?? grip
@@ -74,7 +78,8 @@ struct BarHangStaging: BodyStaging {
         self.halfGrip = halfGrip
         self.gear = gear
         self.band = band
-        kinds = gear == .rings ? [.rings] : band != nil ? [.pullUpBar, .band] : [.pullUpBar]
+        self.resisted = resisted
+        kinds = gear == .rings ? [.rings] : band != nil || resisted ? [.pullUpBar, .band] : [.pullUpBar]
         progress = PullProgress(guide.keyframes)
         let bends = guide.keyframes.map { $0.pose.angles["elbowFlex"] ?? 0 }
         // Keyframes whose elbows hardly bend hold one height: at the top when the arms are
@@ -250,10 +255,36 @@ struct BarHangStaging: BodyStaging {
         h = body.place(g, root: root)
         var props = loaded ? BarHoldKit.beltPlate(body, g, h) : []
         if let band { props += bandPieces(band, g, h) }
+        if resisted { props += floorBands(g, h) }
         return (body.made(g, h, floor: 0), props)
     }
 
     // MARK: The band
+
+    /// Two bands, each from a kettlebell on the floor beside the body up to a belt at the hips:
+    /// they stretch, and pull harder, as the body rises.
+    func floorBands(_ g: [String: M], _ h: [String: V]) -> [PropPiece] {
+        guard let pelvis = h["pelvis"] else { return [] }
+        let turn = g["pelvis"] ?? .identity
+        var p: [PropPiece] = []
+        // The belt round the hips.
+        for (a, b) in [(V(-0.17, -0.02, 0.05), V(0, -0.125, 0.05)), (V(0.17, -0.02, 0.05), V(0, -0.125, 0.05)),
+                       (V(-0.17, -0.02, 0.05), V(0, 0.12, 0.05)), (V(0.17, -0.02, 0.05), V(0, 0.12, 0.05))] {
+            p.append(Plan.rod(pelvis + turn * a, pelvis + turn * b, 0.012, .dark))
+        }
+        let rods = body.bulk(g, h, walls: false)
+        for m in [-1.0, 1.0] {
+            let bell = V(m * Self.anchorOut, 0.08, 0.11)
+            p.append(Plan.ball(bell, 0.11, .dark))
+            p += Plan.ring(bell + V(0, 0, 0.14), axis: V(0, 1, 0), radius: 0.05, .dark)
+            let hip = pelvis + turn * V(m * 0.17, -0.02, 0.05)
+            for dy in [-0.015, 0.015] {
+                let path = Self.wrap(from: bell + V(0, dy, 0.19), to: hip + V(0, dy, 0), over: rods, clear: 0.016)
+                for (a, b) in zip(path, path.dropFirst()) { p.append(Plan.rod(a, b, 0.009, .accent)) }
+            }
+        }
+        return p
+    }
 
     /// A band girth-hitched round the middle of the bar, its two strands down the front of the
     /// body to a loop under both feet (or the right knee). Each strand lies on the body where

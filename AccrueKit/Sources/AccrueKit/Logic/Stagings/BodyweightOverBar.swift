@@ -15,6 +15,9 @@ struct OverBarStaging: BodyStaging {
     static let barRadius = PullUpStaging.barRadius
     /// Half the hand spacing: hands just outside the shoulders.
     static let halfGrip = 0.25
+    /// How far the body moves back until the bar only touches it. In the transition the
+    /// weight is behind the bar, so this is more than in a hang.
+    static let give = 0.35
 
     let body: Body3D
     let grips: [String: HandGrip]
@@ -51,7 +54,7 @@ struct OverBarStaging: BodyStaging {
         // The weight goes straight under (or over) the hands: in a kip's arch the chest goes in
         // front of the bar and the legs behind it, in the hollow the other way round.
         let root = HoldFit.place(body, g, holds: holds, grips: grips, bends: bends,
-                                 balance: [V(0, 1, 0)], rods: [bar], away: V(0, 1, 0))
+                                 balance: [V(0, 1, 0)], rods: [bar], away: V(0, 1, 0), give: Self.give)
         var h = body.place(g, root: root)
         let thorax = g["thorax"] ?? .identity
         for hold in holds {
