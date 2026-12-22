@@ -1601,7 +1601,7 @@
       "id": "landmine",
       "name": "Landmine press",
       "match": "landmine|angled",
-      "change": "One end of a bar sits in a landmine or a corner; press the other end up and forward along the bar's line, standing (feet hip width or split) or half-kneeling. The arm finishes up and forward, short of straight overhead, so it suits shoulders that do not like pressing overhead.",
+      "change": "One end of a bar sits in a landmine or a corner. Press the other end up and forward and lean into it, standing (feet hip width or split) or half-kneeling. The arm ends high but in front of the head, in line with your body, so it suits shoulders that do not like pressing straight overhead.",
       "keyframes": [
         {
           "t": 0.0,
@@ -1622,9 +1622,10 @@
             "elevation": 0,
             "upRot": 10
           },
-          "note": "Bar end at the upper chest: one hand in front of that shoulder, two hands at the midline; elbow down, glutes squeezed, lean a little into the bar.",
+          "note": "End of the bar at shoulder height, about a fist in front of you: one hand in front of that shoulder, two hands at the midline. Elbow down, glutes squeezed.",
           "refs": [
-            "athlean-landmine",
+            "onnit-landmine",
+            "legion-landmine",
             "wellman-landmine"
           ]
         },
@@ -1647,10 +1648,11 @@
             "elevation": 0.1,
             "upRot": 38
           },
-          "note": "Press up and forward along the bar's line until the arm is nearly straight, the hand in front of the head; trunk stays braced.",
+          "note": "Lean into the bar as you press, until the arm is nearly straight. The back leg (or the down thigh), the trunk and the arm end close to one straight line.",
           "refs": [
-            "athlean-landmine",
-            "wellman-landmine"
+            "baechle-landmine",
+            "legion-landmine",
+            "onnit-landmine"
           ]
         },
         {
@@ -1676,11 +1678,11 @@
       "steps": [
         {
           "phase": "Start",
-          "text": "Stand or half-kneel with the end of the bar at your upper chest: one hand in front of that shoulder, or two hands in the middle. Brace and squeeze your glutes."
+          "text": "Stand or half-kneel with the end of the bar at shoulder height, about a fist in front of you: one hand in front of that shoulder, or two hands in the middle. Brace and squeeze your glutes."
         },
         {
           "phase": "Press",
-          "text": "Press the bar up and forward along its line until the arm is nearly straight; do not twist or lean back, then lower under control to the chest."
+          "text": "Press the bar up and forward and lean your whole body into it, until the arm is nearly straight and close to one line with your trunk. Do not twist or arch. Then lower under control to shoulder height."
         }
       ],
       "mistakes": [
@@ -1699,8 +1701,8 @@
             "bad": "< -15"
           },
           "refs": [
-            "wellman-landmine",
-            "athlean-landmine"
+            "athlean-landmine",
+            "legion-landmine"
           ],
           "phase": "Press"
         }
@@ -1708,8 +1710,8 @@
       "variations": [],
       "setup": [
         "Stand with feet hip width or in a split stance, or half-kneel.",
-        "Hold the end of the bar at your upper chest, elbow down: one hand in front of that shoulder, or both hands in the middle of your chest.",
-        "Lean a little into the bar so your body follows its line; brace and squeeze your glutes.",
+        "Hold the end of the bar at shoulder height, about a fist in front of you, elbow down: one hand in front of that shoulder, or both hands in the middle.",
+        "Start close to upright; brace and squeeze your glutes. You lean into the bar as you press.",
         "For one arm in a half-kneel, press on the side of the knee that is down.",
         "With a band: loop it over the end of the bar and stand on the other end with your back foot."
       ],
@@ -1720,24 +1722,26 @@
           "why": "The bar turns about its floor end, so the hand travels on that arc.",
           "refs": [
             "athlean-landmine",
-            "wellman-landmine"
+            "baechle-landmine"
           ]
         },
         {
           "joint": "shoulder",
-          "cue": "Finish with a soft elbow; keep the shoulder away from your ear.",
-          "why": "The arm ends in front of the head, so the shoulder does not need full overhead range.",
+          "cue": "Finish with a soft elbow, the arm in line with your trunk.",
+          "why": "The lean lets the hand end high while the arm stays in front of the head, so the shoulder does not need full overhead range.",
           "refs": [
-            "athlean-landmine"
+            "athlean-landmine",
+            "legion-landmine"
           ]
         },
         {
           "joint": "trunk",
-          "cue": "Ribs down, glutes tight: no twist and no lean back.",
-          "why": "The trunk resists the push of the bar on one side.",
+          "cue": "Lean forward as one piece: ribs down, glutes tight, no twist and no arch.",
+          "why": "The bar pushes back at you, on one side with one arm. The trunk must resist it.",
           "refs": [
-            "wellman-landmine",
-            "athlean-landmine"
+            "athlean-landmine",
+            "legion-landmine",
+            "baechle-landmine"
           ]
         }
       ]
@@ -5171,6 +5175,21 @@
       "key": "spinehealth-ball",
       "cite": "Spine-health. Choosing the right exercise ball. Accessed 2026-12-22.",
       "url": "https://spine-health.com/wellness/exercise/choosing-right-exercise-ball"
+    },
+    {
+      "key": "baechle-landmine",
+      "cite": "Baechle TR, Earle RW. Landmine shoulder press. Excerpt from Weight Training, 5th ed. Human Kinetics.",
+      "url": "https://us.humankinetics.com/blogs/excerpt/landmine-shoulder-press"
+    },
+    {
+      "key": "legion-landmine",
+      "cite": "Matthews M. How to do the landmine press. Legion Athletics, May 15, 2023.",
+      "url": "https://legionathletics.com/landmine-press"
+    },
+    {
+      "key": "onnit-landmine",
+      "cite": "Hyson S. The expert's guide to the landmine press. Onnit Academy, July 10, 2025.",
+      "url": "https://www.onnit.com/academy/the-experts-guide-to-the-landmine-press"
     }
   ],
   "confidence": "high"
