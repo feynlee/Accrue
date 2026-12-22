@@ -16,7 +16,10 @@ struct FreeWeightRowStaging: BodyStaging {
     /// How far the straight arms slant back from the shoulders to the bar at the reach, in
     /// degrees. The shoulders of a lifter bent over are in front of the toes; the lats hold the
     /// bar in over the middle of the feet, as in the deadlift.
-    static let drawnIn = 16.0
+    static let drawnIn = 18.0
+    /// How far behind the shared balance point (in front of the ankles) the lifter keeps the
+    /// weight: the hips go back until the shins are upright and the bar is over the mid-foot.
+    static let hipsBack = 0.03
 
     /// Where the hanging weight is from the point between the shoulders, for the balance.
     static func hanging(_ mid: V, _ reach: Double, _ back: Double = drawnIn) -> V {
@@ -59,7 +62,7 @@ struct FreeWeightRowStaging: BodyStaging {
         // The body balances with the bar where it hangs, over the middle of the feet, and does
         // not shift as the bar comes up.
         var h = body.stand(&g, on: lifter.feet, knee: pose.angles["kneeFlex"] ?? 0, kneeTurn: lifter.kneeTurn,
-                           load: (Self.hanging(mid, reach), Self.mass), sitBack: 0.5)
+                           load: (Self.hanging(mid, reach), Self.mass), over: lifter.middle + Self.hipsBack, sitBack: 0.5)
         let root = h["pelvis"] ?? V(0, 0, 0)
         let thorax = g["thorax"] ?? .identity
         let rods = lifter.rods(g, h)

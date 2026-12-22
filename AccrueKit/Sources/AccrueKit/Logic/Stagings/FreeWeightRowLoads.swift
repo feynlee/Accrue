@@ -295,7 +295,8 @@ struct BentRowStaging: BodyStaging {
         let rel = body.place(g, root: V(0, 0, 0))
         let (mid, reach) = lifter.shoulders(rel)
         var h = body.stand(&g, on: lifter.feet, knee: pose.angles["kneeFlex"] ?? 0, kneeTurn: lifter.kneeTurn,
-                           load: (FreeWeightRowStaging.hanging(mid, reach, max(0, drawn)), mass), sitBack: 0.5)
+                           load: (FreeWeightRowStaging.hanging(mid, reach, max(0, drawn)), mass),
+                           over: lifter.middle + (drawn < FreeWeightRowStaging.drawnIn ? 0 : FreeWeightRowStaging.hipsBack), sitBack: 0.5)
         let root = h["pelvis"] ?? V(0, 0, 0)
         let thorax = g["thorax"] ?? .identity
         let low = lifter.hang(g, h, back: drawn)
