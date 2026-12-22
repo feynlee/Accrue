@@ -957,8 +957,9 @@ struct Builder {
                     // Round the upper back, under the shoulder blades.
                     let t = (mean("thorax") - pelvis).flat.dot(along.unit)
                     bandTo[s] = V(0, 0, max(0.03, lowest("thorax") - 0.1)) + pelvis.flat + along.unit * t + out * 0.16
-                    // The band leaves the back beside the ribs and passes the arm on its outside.
-                    bandBehind = true
+                    // In a press the band leaves the back beside the ribs and passes the arm on
+                    // its outside.
+                    if ["bench-press", "chest-fly"].contains(guide.familyID) { bandBehind = true }
                 }
             }
             return
@@ -977,7 +978,7 @@ struct Builder {
             || guide.familyID == "face-pull"
         let low = has("low") && !high
         let lateral = ["pallof-anti-rotation", "woodchop-rotation", "shoulder-rotation"].contains(guide.familyID)
-        let push = ["bench-press", "chest-fly", "overhead-press"].contains(guide.familyID) || has("press", "punch", "fly") && !lateral
+        let push = ["bench-press", "chest-fly", "overhead-press"].contains(guide.familyID) || has("press", "punch", "fly") && !has("reverse fly", "rear fly", "rear delt") && !lateral
         let z = high ? 2.0 : low ? 0.2 : max(0.4, h.z)
         if push && !lateral {
             // A press: the band runs from each hand back past the outside of the arm to a tie
