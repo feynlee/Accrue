@@ -86,6 +86,23 @@ enum BarHoldKit {
         return pieces
     }
 
+    /// The belt is this far over the middle of the pelvis, metres.
+    static let beltUp = 0.05
+
+    /// A belt round the hips, on the skin: its distance from the middle of the body every 30
+    /// degrees, from the front to the back.
+    static func belt(_ pelvis: V, _ turn: Body3D.M) -> [PropPiece] {
+        let half = [0.107, 0.115, 0.15, 0.168, 0.168, 0.162, 0.132].map { $0 + 0.009 }
+        let round = half + half[1...5].reversed()
+        // The pelvis joint is 5 mm behind the middle of the body.
+        let rest = -0.005
+        let points = round.enumerated().map { i, r -> V in
+            let a = Double(i) * .pi / 6
+            return pelvis + turn * V(r * sin(a), rest - r * cos(a), beltUp)
+        }
+        return points.indices.map { PropPlan.rod(points[$0], points[($0 + 1) % points.count], 0.012, .dark) }
+    }
+
     /// A plate on a dip belt: straps from the hips to a ring in front, and the plate on a chain
     /// from the ring. The chain hangs straight down unless the legs are in the way (legs
     /// forward, a lean back): then the plate rests on the front of the thighs.
@@ -118,7 +135,8 @@ enum BarHoldKit {
             let a = angle * .pi / 180
             plate = ring + V(0, -0.015 - chain * sin(a), -chain * cos(a))
         }
-        var p = [-0.165, 0.165].map { PropPlan.rod(pelvis + turn * V($0, -0.02, 0.05), ring, 0.012, .dark) }
+        var p = belt(pelvis, turn)
+        p.append(PropPlan.rod(pelvis + turn * V(0, -0.12, beltUp), ring, 0.005, .metal))
         p.append(PropPlan.rod(ring, plate, 0.005, .metal))
         p.append(PropPlan.disc(plate, axis: V(0, 1, 0), radius: radius, thickness: thick, .plate))
         return p

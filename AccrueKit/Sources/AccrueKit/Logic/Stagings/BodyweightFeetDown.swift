@@ -58,7 +58,7 @@ struct FeetDownStaging: BodyStaging {
     static let squatAhead = 0.28, bentAhead = 0.42, footOut = 0.12
     /// On a box: the balls of the feet are this far in front of the hands, metres; the feet are
     /// flat with the knees bent, and the heels come up this far with the legs long, degrees.
-    static let boxAhead = 0.36, heelUp = (low: 5.0, top: 50.0)
+    static let boxAhead = 0.36, heelUp = (low: 2.0, top: 50.0)
 
     let body: Body3D
     let feet: Feet
@@ -271,7 +271,7 @@ struct FeetDownStaging: BodyStaging {
         case .raised, .box, .boxOneLeg:
             // The box starts just behind the heels (legs up), or just behind the soles, so that the
             // calves and a free leg stay clear of it.
-            let depth = 0.4, back = feet == .raised ? 0.05 : 0.17
+            let depth = 0.4, back = feet == .raised ? 0.05 : 0.2
             p.append(Plan.box(V(feet == .boxOneLeg ? contact.x : 0, contact.y + back - depth / 2, support / 2),
                               (feet == .boxOneLeg ? 0.3 : 0.5, depth, support), .wood))
         default:

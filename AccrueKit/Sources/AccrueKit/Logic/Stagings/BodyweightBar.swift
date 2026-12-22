@@ -266,12 +266,7 @@ struct BarHangStaging: BodyStaging {
     func floorBands(_ g: [String: M], _ h: [String: V]) -> [PropPiece] {
         guard let pelvis = h["pelvis"] else { return [] }
         let turn = g["pelvis"] ?? .identity
-        var p: [PropPiece] = []
-        // The belt round the hips.
-        for (a, b) in [(V(-0.17, -0.02, 0.05), V(0, -0.125, 0.05)), (V(0.17, -0.02, 0.05), V(0, -0.125, 0.05)),
-                       (V(-0.17, -0.02, 0.05), V(0, 0.12, 0.05)), (V(0.17, -0.02, 0.05), V(0, 0.12, 0.05))] {
-            p.append(Plan.rod(pelvis + turn * a, pelvis + turn * b, 0.012, .dark))
-        }
+        var p = BarHoldKit.belt(pelvis, turn)
         let rods = body.bulk(g, h, walls: false)
         for m in [-1.0, 1.0] {
             let bell = V(m * Self.anchorOut, 0.08, 0.11)
