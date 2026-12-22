@@ -190,7 +190,7 @@ enum LegWeights {
         var p: [PropPiece] = []
         for x in [-0.56, 0.56] {
             p.append(Plan.box(V(x, y, (height + 0.25) / 2), (0.05, 0.05, height + 0.25), .metal))
-            p.append(Plan.box(V(x, y + 0.02, 0.02), (0.07, 0.96, 0.04), .metal))
+            p.append(Plan.box(V(x, (y - 0.48 + back) / 2, 0.02), (0.07, back - y + 0.48, 0.04), .metal))
             p.append(Plan.box(V(x, y - 0.48, 0.02), (0.4, 0.07, 0.04), .metal))
             // The hook: a ledge the bar sits on, with a lip on the lifter's side.
             p.append(Plan.box(V(x, y + 0.06, height - 0.012), (0.05, 0.07, 0.016), .metal))
@@ -646,13 +646,16 @@ struct SquatStaging: BodyStaging {
             }
 
             // Weights on straight arms stay close to the legs, wherever the legs have come to.
-            if case .path(let path) = carry, path.followsLegs, u <= 0 {
+            if case .path(let path) = carry, path.followsLegs, u < 1 {
+                // On its way up from the legs it goes from there to the end of its way.
+                let end = path.point(1, body, grips, g, rel0), share = max(0, u) * max(0, u) * (3 - 2 * max(0, u))
                 // (From the body without the weight, so a deep squat finds the place close to the calves.)
                 for i in 0..<5 {
                     var t = g
                     let h = body.stand(&t, on: feet, knee: knee, kneeTurn: turnout, heel: heel, load: i == 0 ? nil : carried, over: over, sitBack: sitBack)
                     guard let root = h["pelvis"], let at = path.besideLegs(body, grips, h) else { break }
-                    carried = (at - root, max(path.mass, barMass ?? 0))
+                    let low = at - root
+                    carried = (path == .uprightRow ? low + (end - low) * share : low, max(path.mass, barMass ?? 0))
                 }
             }
 
@@ -894,11 +897,12 @@ struct SquatStaging: BodyStaging {
                                           pins: bottom.z - LegWeights.barRadius - SquatGear.pinRadius)
         } else if !hinge, carry.offRack, let top = frames.first?.held.first {
             // A bar squatted with comes off a rack in front: the lifter has stepped back out of it,
-            // far enough for the bar, its plates and the knees to pass clear of the hooks. The
+            // two or three short steps, so the bar, its plates and the knees pass clear of the
+            // hooks (and the near upright does not hide the lifter from the camera). The
             // hooks are a little under the bar as it rides when the lifter stands tall, and the
             // spotter arms a hand's width under it at the bottom.
             let bars = frames.compactMap { $0.held.first }
-            let front = (bars.map(\.y).min() ?? top.y) - 0.42, low = bars.map(\.z).min() ?? top.z
+            let front = (bars.map(\.y).min() ?? top.y) - 0.7, low = bars.map(\.z).min() ?? top.z
             pieces += LegWeights.rack(y: front, height: top.z - 0.07, spot: low - LegWeights.barRadius - 0.08,
                                       back: (bars.map(\.y).max() ?? top.y) + 0.2)
         }

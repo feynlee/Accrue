@@ -45,6 +45,9 @@ enum LegPath: Sendable, Equatable {
     case behind(bar: Bool)
 
     static let barHalf = 0.27, rowHalf = 0.12, bellHalf = 0.045, behindBar = 0.36, behindBells = 0.44
+    /// The knee bends (degrees) between which a weight behind the legs goes from behind the thighs
+    /// to under them.
+    static let underFrom = 70.0, underAt = 112.0
 
     var mass: Double {
         switch self {
@@ -139,7 +142,7 @@ enum LegPath: Sendable, Equatable {
             let at = neck + thorax * V(0, -0.3, -0.27)
             let face = (h["head"] ?? neck) + (g["head"] ?? .identity) * V(0, -0.17, 0.08)
             return V(at.x, min(at.y, face.y), at.z)
-        case .bellBehind: return neck + thorax * V(0, 0.17, 0.13)
+        case .bellBehind: return neck + thorax * V(0, 0.155, 0.12)
         case .behind(let bar):
             // Straight down from the shoulders, behind the backs of the thighs.
             let half = bar ? Self.behindBar : Self.behindBells
@@ -179,30 +182,36 @@ enum LegPath: Sendable, Equatable {
         func back(_ z: Double) -> Double {
             func line(_ a: V, _ b: V, _ ra: Double, _ rb: Double) -> Double {
                 let t = min(1, max(0, (a.z - z) / max(0.01, a.z - b.z))), slope = (b.y - a.y) / max(0.05, a.z - b.z)
-                return a.y + (b.y - a.y) * t + side * (ra + (rb - ra) * t) * (1 + slope * slope).squareRoot()
+                return a.y + (b.y - a.y) * t + side * (ra + (rb - ra) * t) * min(1.6, (1 + slope * slope).squareRoot())
             }
             if side < 0 { return z > knee.z ? line(hip, knee, 0.09, 0.06) : line(knee, ankle, 0.06, 0.045) }
             return z > knee.z ? line(hip, knee, 0.145, 0.065) : line(knee, ankle, 0.075, 0.05)
         }
-        var z = shoulders.z - r, y = shoulders.y
-        if side > 0 {
-            // Deep in the squat the weight hangs under the thighs, just behind the calves, on arms
-            // that point almost straight down, if there is room for it there.
-            for _ in 0..<12 {
-                let t = min(1, max(0, (knee.z - z) / max(0.01, knee.z - ankle.z)))
-                y = knee.y + (ankle.y - knee.y) * t + 0.075 - 0.02 * t + clear
-                z = shoulders.z - max(0.05, r * r - dx * dx - (y - shoulders.y) * (y - shoulders.y)).squareRoot()
-            }
-            let along = (y - knee.y) / max(0.01, hip.y - knee.y)
-            let under = knee.z + (hip.z - knee.z) * min(1, max(0, along)) - 0.07
-            if along > 0, z + clear < under { return V(shoulders.x, y, z) }
-            (z, y) = (shoulders.z - r, shoulders.y)
+        /// The weight at `y`, as low as the arms reach.
+        func height(_ y: Double) -> Double {
+            shoulders.z - max(0.05, r * r - dx * dx - (y - shoulders.y) * (y - shoulders.y)).squareRoot()
         }
+        var z = shoulders.z - r, y = shoulders.y
         for _ in 0..<12 {
             y = side > 0 ? back(z) + clear : min(shoulders.y - 0.02, back(z) - clear)
-            z = shoulders.z - max(0.05, r * r - dx * dx - (y - shoulders.y) * (y - shoulders.y)).squareRoot()
+            z = height(y)
         }
-        return V(shoulders.x, y, z)
+        guard side > 0 else { return V(shoulders.x, y, z) }
+        // Deep in the squat a weight behind the legs hangs under the thighs, just behind the
+        // calves, on arms that point almost straight down. It goes there from behind the thighs
+        // as the knees bend.
+        let thigh = (hip - knee).unit, shin = (ankle - knee).unit
+        let bend = 180 - acos(min(1, max(-1, thigh.dot(shin)))) * 180 / .pi
+        let k = min(1, max(0, (bend - Self.underFrom) / (Self.underAt - Self.underFrom)))
+        guard k > 0 else { return V(shoulders.x, y, z) }
+        var low = shoulders.y, lowZ = shoulders.z - r
+        for _ in 0..<12 {
+            let t = min(1, max(0, (knee.z - lowZ) / max(0.01, knee.z - ankle.z)))
+            low = knee.y + (ankle.y - knee.y) * t + 0.075 - 0.02 * t + clear
+            lowZ = height(low)
+        }
+        y += (low - y) * k * k * (3 - 2 * k)
+        return V(shoulders.x, y, height(y))
     }
 
     /// Which way the kettlebell of a swing lies from the hands: in line with the arms at the back
@@ -225,9 +234,9 @@ enum LegPath: Sendable, Equatable {
         let middle = head + turn * V(0, 0, 0.1)
         let front = middle.y - 0.11 - depth - 0.03
         let low = neck.z + 0.02, high = middle.z + 0.14
-        guard at.z > low - 0.05, at.z < high + 0.05, at.y > front else { return at }
-        // Fade the clearance in and out at the chin and over the crown.
-        let fade = min(1, max(0, (at.z - (low - 0.05)) / 0.05), max(0, ((high + 0.05) - at.z) / 0.05))
+        guard at.z > low - 0.05, at.z < high + 0.2, at.y > front else { return at }
+        // Fade the clearance in at the chin and slowly out over the crown, so the hips do not snap forward.
+        let fade = min(1, max(0, (at.z - (low - 0.05)) / 0.05), max(0, ((high + 0.2) - at.z) / 0.2))
         return V(at.x, at.y + (front - at.y) * fade, at.z)
     }
 
@@ -321,7 +330,7 @@ enum LegPath: Sendable, Equatable {
                 body.hold(s, grip, at: at + V(-m * LegLoad.halfHorns, 0, 0.055), across: V(0, 0, 1), pole: V(-m * 0.7, -0.8, -0.3), &g, h)
             }
             // The bell lies down the upper back from its handle, clear of the neck as the trunk leans.
-            return [at, at + thorax * V(0, 0.35, -1).unit]
+            return [at, at + thorax * V(0, 0.2, -1).unit]
         }
     }
 

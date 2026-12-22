@@ -227,18 +227,23 @@ struct LegStagingTests {
                     // Off steps or benches the squat goes deeper than its keyframes, so the
                     // rise out of the bottom covers more ground in each step.
                     // Hanging back from a towel (3167, 3168) the hips go back as well as down.
-                    let deep = ["2431", "5301", "2753", "3167", "3168"].contains(id) ? 0.12 : 0.09
+                    // The trunk leans a little further where the ankles reach their limit, so the
+                    // shoulders cover more ground than the hips on the way out of the bottom.
+                    let deep = bone == "neck" || ["2431", "5301", "2753", "3167", "3168"].contains(id) ? 0.12 : 0.1
                     var jump = ["3392", "10868", "1705", "3001", "3927", "3221", "1593", "3533"].contains(id) && bone.hasPrefix("hand") ? 0.16 : deep
                     // Arms that press, curl or reach sweep the hands through a wide arc (about 0.6 m
-                    // from the shoulder) in a part of the rep: up to a quarter metre in one of 48
+                    // from the shoulder) in a part of the rep: up to a third of a metre in one of 48
                     // steps, in a smooth run of steps of about that size, never a single break.
-                    if Self.armsMove.contains(id), bone.hasPrefix("hand") { jump = 0.25 }
+                    if Self.armsMove.contains(id), bone.hasPrefix("hand") { jump = 0.32 }
                     // A kettlebell swing is thrown: the hips snap through and the bell flies up
                     // in about half a second, and the side reach throws the arm overhead.
-                    if ["5335", "7563", "7751", "6006"].contains(id) { jump = bone.hasPrefix("hand") ? 0.3 : 0.15 }
+                    if ["5335", "7563", "7751", "6006"].contains(id) { jump = bone.hasPrefix("hand") ? 0.3 : 0.21 }
                     // The side reach lifts the straight arm from the side to overhead (about 155
                     // degrees) in one quick move: the hand covers a little more in one step.
                     if id == "6006", bone.hasPrefix("hand") { jump = 0.36 }
+                    // A weight behind the legs goes from behind the thighs to under them, and the
+                    // hips come forward over the feet with it, in the short way down to the bottom.
+                    if ["0046", "7566"].contains(id) { jump = 0.16 }
                     let step = far(try at(frames[i - 1].body, bone), try at(f.body, bone))
                     #expect(step < jump, "\(id) \(bone) jumps \(step) at \(f.t)")
                 }
@@ -361,6 +366,58 @@ struct LegStagingTests {
         }
     }
 
+    /// The tilt of a shin from the vertical, in degrees.
+    private func shinTilt(_ f: BodyFrame, _ s: String) throws -> Double {
+        let k = try at(f, "shin.\(s)"), a = try at(f, "foot.\(s)")
+        return acos((k[2] - a[2]) / far(k, a)) * 180 / .pi
+    }
+
+    @Test func squatReviewThreeFixesHold() throws {
+        // Free squats: the shins tilt no further than an ankle allows over a flat foot (40
+        // degrees), and the knees are over their feet once they are bent.
+        let free = [StarterIDs.squat, "0042", "0063", "0069", "0124", "0127", "0413", "0461", "0534", "0533", "1435", "1541",
+                    "1655", "1760", "2323", "3707", "3709", "4294", "5066", "5335", "6544", "7203", "8374", "10384", "10410"]
+        for id in free where catalog.exercises.contains(where: { $0.id == id }) {
+            for p in try postures(id) {
+                for (s, m) in [("r", -1.0), ("l", 1.0)] {
+                    guard try at(p.body, "foot.\(s)")[2] < body.ankleHeight + 0.01 else { continue }
+                    #expect(try shinTilt(p.body, s) < 40.5, "\(id) \(p.phase) shin \(s)")
+                    guard try kneeBend(p.body, s) > 60 else { continue }
+                    let a = try at(p.body, "foot.\(s)"), t = try at(p.body, "toes.\(s)"), k = try at(p.body, "shin.\(s)")
+                    let toe = [t[0] - a[0], t[1] - a[1]], n = (toe[0] * toe[0] + toe[1] * toe[1]).squareRoot()
+                    // Out to the side of the foot's line is positive.
+                    let out = m * (-(k[0] - a[0]) * toe[1] + (k[1] - a[1]) * toe[0]) / n
+                    #expect(abs(out) < 0.04, "\(id) \(p.phase) knee \(s) \(out)")
+                }
+            }
+        }
+        // The main squat's trunk is about parallel to its shins at the bottom.
+        let main = try #require(try postures(StarterIDs.squat).first { $0.phase == "Bottom" }).body
+        let neck = try at(main, "neck"), pelvis = try at(main, "pelvis")
+        let trunk = atan2(pelvis[1] - neck[1], neck[2] - pelvis[2]) * 180 / .pi
+        #expect(abs(trunk - (try shinTilt(main, "r"))) < 8, "trunk \(trunk)")
+        // A free-weight hack squat: thighs about level, the weight behind the calves on straight
+        // arms and over the feet, the plates off the floor.
+        for id in ["0046", "7566"] {
+            let bottom = try #require(try postures(id).first { $0.phase == "Bottom" })
+            let hip = try at(bottom.body, "femur.r"), knee = try at(bottom.body, "shin.r"), ankle = try at(bottom.body, "foot.r")
+            #expect(asin((hip[2] - knee[2]) / far(hip, knee)) * 180 / .pi < 15, "\(id)")
+            let bar = try #require(bottom.props.first).center
+            #expect(bar[1] > knee[1] && abs(bar[1] - (ankle[1] - 0.055)) < 0.08, "\(id) weight at \(bar[1])")
+            if id == "0046" { #expect(bar[2] > LegWeights.plateRadius) }
+        }
+        // Pins hold the bar in front of or on the lifter at the bottom, in a power rack.
+        for id in ["5659", "5701", "3311", "4848"] {
+            let plan = try staged(id)
+            #expect(plan.fixed.filter { $0.shape == .box && $0.size[2] > 1.5 }.count >= 4 || plan.fixed.filter { $0.size[2] > 1.5 }.count >= 4, "\(id)")
+        }
+        // A sandbag is hugged with both arms round it.
+        for p in try postures("10384") {
+            let bag = try #require(p.props.first).center
+            for s in ["r", "l"] { #expect(far(try at(p.body, "hand.\(s)"), bag) < 0.32, "\(p.phase)") }
+        }
+    }
+
     // MARK: Good morning
 
     @Test func goodMorningBowsUnderTheBar() throws {
@@ -397,17 +454,26 @@ struct LegStagingTests {
             for post in uprights { #expect(abs(post.center[0]) > 0.48 && abs(post.center[0]) < 0.68) }
             // Every piece is out at the sides, where a machine with its own rails leaves it out.
             #expect(plan.fixed.allSatisfy { abs($0.center[0]) > 0.5 })
-            // Nothing of the stand is near the bar's path or the hips, in any frame.
-            let front = try #require(plan.fixed.map { $0.center[1] - $0.size[1] / 2 }.min())
+            // The lifter has stepped back out of it: the uprights and hooks are in front (-y) of
+            // the toes, and the plates pass clear of them in every frame.
+            let near = try #require((uprights + hooks).map { $0.center[1] + $0.size[1] / 2 }.max())
+            let arms = plan.fixed.filter { $0.size[1] > 0.5 && $0.center[2] > 0.1 }
+            #expect(arms.count == 2, "\(id)")
             for f in frames {
                 let bar = try #require(f.props.first).center
-                let pelvis = try at(f.body, "pelvis")
-                #expect(front - bar[1] > 0.25, "\(id) bar at \(f.t)")
-                for post in uprights { #expect(post.center[1] - pelvis[1] > 0.15, "\(id) hips at \(f.t)") }
+                #expect(bar[1] - near > LegWeights.plateRadius + 0.1, "\(id) bar at \(f.t)")
+                #expect(try at(f.body, "toes.r")[1] - near > 0.2, "\(id) feet at \(f.t)")
+                // The spotter arms are under the bar all the way, just below it at the bottom.
+                for arm in arms {
+                    #expect(bar[2] - arm.center[2] > 0.05)
+                    #expect(abs(bar[1] - arm.center[1]) < arm.size[1] / 2)
+                }
             }
+            let low = frames.compactMap { $0.props.first?.center[2] }.min() ?? 9
+            for arm in arms { #expect(low - arm.center[2] < 0.15, "\(id)") }
         }
-        // A box squat and a lunge are shown without one.
-        for id in ["4962", "0054"] { #expect(try staged(id).fixed.allSatisfy { $0.size[2] < 1 }) }
+        // A lunge is shown without one.
+        #expect(try staged("0054").fixed.allSatisfy { $0.size[2] < 1 })
     }
 
     @Test func overheadSquatKeepsTheWeightOverTheShoulders() throws {

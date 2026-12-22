@@ -90,7 +90,8 @@ extension SquatStaging.Lifter {
         let u = pose.angles["path"] ?? 0
         if case .path(let path) = carry { carried = (path.point(u, body, grips, g, rel), path.mass) }
         var stood = g
-        let knee = min(120, pose.angles["kneeFlex"] ?? 0)
+        let kneels = LegMoves.value(pose, "kneelR") > 0 || LegMoves.value(pose, "kneelL") > 0
+        let knee = min(kneels ? 120 : 180, pose.angles["kneeFlex"] ?? 0)
         let rootS = body.stand(&stood, on: prints, knee: knee, kneeTurn: turnout, load: carried, sitBack: sitBack)["pelvis"] ?? V(0, 0, 0)
 
         let shin = (body.head["foot.r"].flatMap { a in body.head["shin.r"].map { (a - $0).length } }) ?? 0.42

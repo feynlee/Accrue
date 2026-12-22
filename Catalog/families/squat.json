@@ -139,7 +139,7 @@
       "fix": "Sit back a little more, or squat with your heels on small plates.",
       "why": "Limited ankle bend; it tips you and any weight forward and lets the knees cave in.",
       "pose": {
-        "ankleDorsi": -12,
+        "ankleDorsi": -18,
         "kneeFlex": 5
       },
       "detect": {
@@ -469,7 +469,7 @@
           "fix": "Sit back a little more, or squat with your heels on small plates.",
           "why": "Limited ankle bend; it tips you and any weight forward and lets the knees cave in.",
           "pose": {
-            "ankleDorsi": -12,
+            "ankleDorsi": -18,
             "kneeFlex": 5
           },
           "detect": {
@@ -564,7 +564,7 @@
           "hipAbd": 22,
           "hipRot": 10,
           "kneeFlex": 66,
-          "ankleDorsi": 18,
+          "ankleDorsi": 22,
           "shoulderFlex": 35,
           "shoulderAbd": 20,
           "elbowFlex": 135,
@@ -604,7 +604,7 @@
           "hipAbd": 22,
           "hipRot": 10,
           "kneeFlex": 66,
-          "ankleDorsi": 18,
+          "ankleDorsi": 22,
           "shoulderFlex": 35,
           "shoulderAbd": 20,
           "elbowFlex": 135,
@@ -713,7 +713,7 @@
           "fix": "Sit back a little more, or squat with your heels on small plates.",
           "why": "Limited ankle bend; it tips you and any weight forward and lets the knees cave in.",
           "pose": {
-            "ankleDorsi": -12,
+            "ankleDorsi": -18,
             "kneeFlex": 5
           },
           "detect": {
@@ -870,7 +870,7 @@
           "fix": "Sit back a little more, or squat with your heels on small plates.",
           "why": "Limited ankle bend; it tips you and any weight forward and lets the knees cave in.",
           "pose": {
-            "ankleDorsi": -12,
+            "ankleDorsi": -18,
             "kneeFlex": 5
           },
           "detect": {
@@ -1591,7 +1591,7 @@
           "fix": "Sit back a little more, or squat with your heels on small plates.",
           "why": "Limited ankle bend; it tips you and any weight forward and lets the knees cave in.",
           "pose": {
-            "ankleDorsi": -12,
+            "ankleDorsi": -18,
             "kneeFlex": 5
           },
           "detect": {
@@ -2738,7 +2738,7 @@
           "fix": "Sit back a little more, or squat with your heels on small plates.",
           "why": "Limited ankle bend; it tips you and any weight forward and lets the knees cave in.",
           "pose": {
-            "ankleDorsi": -12,
+            "ankleDorsi": -18,
             "kneeFlex": 5
           },
           "detect": {
@@ -3026,7 +3026,7 @@
           "fix": "Sit back a little more, or squat with your heels on small plates.",
           "why": "Limited ankle bend; it tips you and any weight forward and lets the knees cave in.",
           "pose": {
-            "ankleDorsi": -12,
+            "ankleDorsi": -18,
             "kneeFlex": 5
           },
           "detect": {
@@ -3422,7 +3422,7 @@
           "fix": "Sit back a little more, or squat with your heels on small plates.",
           "why": "Limited ankle bend; it tips you and any weight forward and lets the knees cave in.",
           "pose": {
-            "ankleDorsi": -12,
+            "ankleDorsi": -18,
             "kneeFlex": 5
           },
           "detect": {
@@ -3709,7 +3709,7 @@
           "fix": "Sit back a little more, or squat with your heels on small plates.",
           "why": "Limited ankle bend; it tips you and any weight forward and lets the knees cave in.",
           "pose": {
-            "ankleDorsi": -12,
+            "ankleDorsi": -18,
             "kneeFlex": 5
           },
           "detect": {
@@ -3824,7 +3824,7 @@
           "fix": "Sit back a little more, or squat with your heels on small plates.",
           "why": "Limited ankle bend; it pushes the bar forward and the knees inward.",
           "pose": {
-            "ankleDorsi": -12,
+            "ankleDorsi": -18,
             "kneeFlex": 5
           },
           "detect": {
@@ -4061,7 +4061,7 @@
           "fix": "Sit back a little more, or squat with your heels on small plates.",
           "why": "Limited ankle bend; it tips you and any weight forward and lets the knees cave in.",
           "pose": {
-            "ankleDorsi": -12,
+            "ankleDorsi": -18,
             "kneeFlex": 5
           },
           "detect": {
@@ -4295,7 +4295,7 @@
           "fix": "Sit back a little more, or squat with your heels on small plates.",
           "why": "Limited ankle bend; it tips you and any weight forward and lets the knees cave in.",
           "pose": {
-            "ankleDorsi": -12,
+            "ankleDorsi": -18,
             "kneeFlex": 5
           },
           "detect": {
@@ -4829,7 +4829,7 @@
           "fix": "Sit back a little more, or squat with your heels on small plates.",
           "why": "Limited ankle bend; it tips you and any weight forward and lets the knees cave in.",
           "pose": {
-            "ankleDorsi": -12,
+            "ankleDorsi": -18,
             "kneeFlex": 5
           },
           "detect": {
@@ -5133,7 +5133,7 @@
           "fix": "Sit back a little more, or squat with your heels on small plates.",
           "why": "Limited ankle bend; it tips you and any weight forward and lets the knees cave in.",
           "pose": {
-            "ankleDorsi": -12,
+            "ankleDorsi": -18,
             "kneeFlex": 5
           },
           "detect": {
@@ -5442,7 +5442,7 @@
           "fix": "Sit back a little more, or squat with your heels on small plates.",
           "why": "Limited ankle bend; it tips you and any weight forward and lets the knees cave in.",
           "pose": {
-            "ankleDorsi": -12,
+            "ankleDorsi": -18,
             "kneeFlex": 5
           },
           "detect": {
@@ -5768,7 +5768,7 @@
           "fix": "Sit back a little more, or squat with your heels on small plates.",
           "why": "Limited ankle bend; it tips you and any weight forward and lets the knees cave in.",
           "pose": {
-            "ankleDorsi": -12,
+            "ankleDorsi": -18,
             "kneeFlex": 5
           },
           "detect": {
@@ -6159,7 +6159,7 @@
           "fix": "Sit back a little more, or squat with your heels on small plates.",
           "why": "Limited ankle bend; it tips you and any weight forward and lets the knees cave in.",
           "pose": {
-            "ankleDorsi": -12,
+            "ankleDorsi": -18,
             "kneeFlex": 5
           },
           "detect": {
@@ -6495,7 +6495,7 @@
           "fix": "Sit back a little more, or squat with your heels on small plates.",
           "why": "Limited ankle bend; it tips you and any weight forward and lets the knees cave in.",
           "pose": {
-            "ankleDorsi": -12,
+            "ankleDorsi": -18,
             "kneeFlex": 5
           },
           "detect": {
@@ -6786,7 +6786,7 @@
           "fix": "Sit back a little more, or squat with your heels on small plates.",
           "why": "Limited ankle bend; it tips you and any weight forward and lets the knees cave in.",
           "pose": {
-            "ankleDorsi": -12,
+            "ankleDorsi": -18,
             "kneeFlex": 5
           },
           "detect": {
@@ -7370,7 +7370,7 @@
           "fix": "Sit back a little more and keep the whole foot down; touch the floor only as low as your heels allow.",
           "why": "Limited ankle bend; the weight moves onto the toes and the knees push forward.",
           "pose": {
-            "ankleDorsi": -12,
+            "ankleDorsi": -18,
             "kneeFlex": 5,
             "shoulderFlex": 20
           },
@@ -7708,7 +7708,7 @@
           "fix": "Sit back a little more, or squat with your heels on small plates.",
           "why": "Limited ankle bend; it tips you and any weight forward and lets the knees cave in.",
           "pose": {
-            "ankleDorsi": -12,
+            "ankleDorsi": -18,
             "kneeFlex": 5
           },
           "detect": {
@@ -7882,7 +7882,7 @@
           "fix": "Sit back a little more, or squat with your heels on small plates.",
           "why": "Limited ankle bend; it pushes the bar forward and the knees inward.",
           "pose": {
-            "ankleDorsi": -12,
+            "ankleDorsi": -18,
             "kneeFlex": 5
           },
           "detect": {
@@ -8248,7 +8248,7 @@
           "fix": "Sit back a little more, or squat with your heels on small plates.",
           "why": "Limited ankle bend; it pushes the bar forward and the knees inward.",
           "pose": {
-            "ankleDorsi": -12,
+            "ankleDorsi": -18,
             "kneeFlex": 5
           },
           "detect": {
@@ -8772,7 +8772,7 @@
           "fix": "Sit back a little more, or squat with your heels on small plates.",
           "why": "Limited ankle bend; it pushes the bar forward and the knees inward.",
           "pose": {
-            "ankleDorsi": -12,
+            "ankleDorsi": -18,
             "kneeFlex": 5
           },
           "detect": {
@@ -9406,7 +9406,7 @@
           "fix": "Sit back a little more, or squat with your heels on small plates.",
           "why": "Limited ankle bend; the weight moves onto the toes and the knees cave in.",
           "pose": {
-            "ankleDorsi": -12,
+            "ankleDorsi": -18,
             "kneeFlex": 5
           },
           "detect": {
@@ -9848,7 +9848,7 @@
           "fix": "Sit back a little more, or squat with your heels on small plates.",
           "why": "Limited ankle bend; the weight moves onto the toes and the knees cave in.",
           "pose": {
-            "ankleDorsi": -12,
+            "ankleDorsi": -18,
             "kneeFlex": 5
           },
           "detect": {
@@ -10270,7 +10270,7 @@
           "fix": "Sit back a little more, or squat with your heels on small plates.",
           "why": "Limited ankle bend; the weight moves onto the toes and the knees cave in.",
           "pose": {
-            "ankleDorsi": -12,
+            "ankleDorsi": -18,
             "kneeFlex": 5
           },
           "detect": {
@@ -10939,7 +10939,7 @@
           "fix": "Sit back a little more, or squat with your heels on small plates.",
           "why": "Limited ankle bend; it tips you and any weight forward and lets the knees cave in.",
           "pose": {
-            "ankleDorsi": -12,
+            "ankleDorsi": -18,
             "kneeFlex": 5
           },
           "detect": {
@@ -11210,7 +11210,7 @@
           "fix": "Sit back a little more, or squat with your heels on small plates.",
           "why": "Limited ankle bend; it pushes the bar forward and the knees inward.",
           "pose": {
-            "ankleDorsi": -12,
+            "ankleDorsi": -18,
             "kneeFlex": 5
           },
           "detect": {
@@ -11426,7 +11426,7 @@
           "fix": "Sit back a little more, or squat with your heels on small plates.",
           "why": "Limited ankle bend; it tips you and any weight forward and lets the knees cave in.",
           "pose": {
-            "ankleDorsi": -12,
+            "ankleDorsi": -18,
             "kneeFlex": 5
           },
           "detect": {
@@ -11645,7 +11645,7 @@
           "fix": "Sit back a little more, or squat with your heels on small plates.",
           "why": "Limited ankle bend; it tips you and any weight forward and lets the knees cave in.",
           "pose": {
-            "ankleDorsi": -12,
+            "ankleDorsi": -18,
             "kneeFlex": 5
           },
           "detect": {
@@ -11874,7 +11874,7 @@
           "fix": "Sit back a little more, or squat with your heels on small plates.",
           "why": "Limited ankle bend; it tips you and any weight forward and lets the knees cave in.",
           "pose": {
-            "ankleDorsi": -12,
+            "ankleDorsi": -18,
             "kneeFlex": 5
           },
           "detect": {
@@ -12124,7 +12124,7 @@
           "fix": "Sit back a little more, or squat with your heels on small plates.",
           "why": "Limited ankle bend; it tips you and any weight forward and lets the knees cave in.",
           "pose": {
-            "ankleDorsi": -12,
+            "ankleDorsi": -18,
             "kneeFlex": 5
           },
           "detect": {
