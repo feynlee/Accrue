@@ -49,6 +49,12 @@ family share its motion, unless a subtype has its own keyframes.
 - Joint names and angle conventions: `Catalog/families/README.md`.
 - After a JSON change, run `python3 Catalog/tools/build-app-catalog.py`, then
   `python3 Catalog/tools/check-key-poses.py <family>` (format checks; it must print OK).
+- Users see the subtype `change` text, the notes, steps, cues and mistakes. Never put
+  internal notes there ("reading to check", "tracking: hold"). Put doubts in the report.
+- A subtype without its own `setup`, `cues` or `mistakes` shows the family text, in the
+  how-to and on the detail page. Give each subtype its own text when the family text does
+  not fit word for word (other equipment, other body position, no bar). The check script
+  lists these subtypes as `review:` lines; read each one.
 
 Worked examples: `face-pull.json` (notes, refs, return posture, two variations with
 `stage`) and `push-up.json`.
