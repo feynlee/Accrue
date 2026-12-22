@@ -16,7 +16,7 @@ struct FreeWeightPressStaging: BodyStaging {
     /// chin. High enough that the elbows come under the bar or a little in front of it.
     static let onChest = V(0, -0.09, 0.0)
     /// How near the bar may come to the face and the head.
-    static let clear = 0.02
+    static let clear = 0.03
     /// How near the bar may come to the rods of the shoulders where it rests on them.
     static let rest = -0.01
     /// The bar's weight next to the body's, for the balance.
@@ -90,8 +90,22 @@ struct FreeWeightPressStaging: BodyStaging {
 
         // Knees just off locked: a leg at its full length is past what a planted foot can
         // reach exactly, and the feet would creep.
-        var h = body.stand(&g, on: lifter.feet, knee: max(3, given.angles["kneeFlex"] ?? 0), kneeTurn: lifter.kneeTurn,
-                           load: (bar, Self.mass), sitBack: 0.1)
+        let knee = max(3, given.angles["kneeFlex"] ?? 0)
+        var h = body.stand(&g, on: lifter.feet, knee: knee, kneeTurn: lifter.kneeTurn, load: (bar, Self.mass), sitBack: 0.1)
+        // The bar stays over the middle of the foot all the way up: where the weight of body
+        // and bar together would leave it in front, the lifter stands back under it, with the
+        // weight between the middle of the foot and the ankle. A press left out in front (a
+        // mistake) keeps the plain balance, so the bar shows in front.
+        let feet = lifter.feet.map { $0.ankle.y - 0.055 * abs($0.toe.y) }
+        let middle = feet.reduce(0, +) / Double(max(1, feet.count))
+        let ankle = lifter.feet.map(\.ankle.y).reduce(0, +) / Double(max(1, feet.count))
+        if !behind, let pelvis = h["pelvis"] {
+            let shift = max(0, middle - (pelvis + bar).y) * max(0, 1 - short / 10)
+            if shift > 0 {
+                h = body.stand(&g, on: lifter.feet, knee: knee, kneeTurn: lifter.kneeTurn, load: (bar, Self.mass),
+                               over: min(ankle, middle + shift), sitBack: 0.1)
+            }
+        }
         let root = h["pelvis"] ?? V(0, 0, 0)
         bar = root + bar
         // Elbows under the bar and a little in front of it, pointing out to the sides; behind

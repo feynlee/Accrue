@@ -323,6 +323,11 @@ struct FreeWeightStagingTests {
             let neck = try at(start, "neck"), chin = try at(start, "head"), elbow = try at(start, "ulna.r")
             #expect(low.z < chin.z - 0.02 && low.z > neck.z - 0.12 && low.y < neck.y - 0.1 && low.y > neck.y - 0.22, "\(id)")
             #expect(elbow.z < low.z - 0.15, "\(id)")
+            // In the rack the bar is already over the middle of the foot, and the elbows are
+            // under it or a little in front.
+            let foot = try at(start, "foot.r")
+            #expect(abs(low.y - (foot.y - 0.055)) < 0.02, "\(id) rack bar over \(low.y - foot.y) from the ankle")
+            if id == "1162" { #expect(elbow.y < low.y + 0.005 && elbow.y > low.y - 0.04, "\(id) elbow under the bar") }
             // It ends on long arms over the shoulders and the middle of the feet.
             let up = try #require(frames.max { $0.props[0].center[2] < $1.props[0].center[2] }).body
             let shoulder = try at(up, "humerus.r"), ankle = try at(up, "foot.r")
