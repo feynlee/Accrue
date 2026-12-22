@@ -117,7 +117,7 @@
       "why": "A flexed spine under a heavy load is a weaker and riskier posture.",
       "pose": {
         "lumbar": 25,
-        "trunk": 8
+        "trunk": -4
       },
       "detect": {
         "metric": "lumbar",
@@ -156,8 +156,7 @@
       "fix": "Squeeze your armpits and drag the bar up your legs.",
       "why": "A bar farther forward lengthens the lever on the hips and lower back.",
       "pose": {
-        "shoulderFlex": 15,
-        "trunk": 5
+        "shoulderFlex": 15
       },
       "detect": {
         "metric": "barFromMidfoot",
@@ -863,13 +862,13 @@
         {
           "t": 0.0,
           "phase": "Setup",
-          "trunk": 60,
+          "trunk": 81,
           "lumbar": -3,
           "neck": -10,
-          "hipFlex": 125,
-          "kneeFlex": 77,
-          "ankleDorsi": 6,
-          "shoulderFlex": 57,
+          "hipFlex": 126,
+          "kneeFlex": 58,
+          "ankleDorsi": 5,
+          "shoulderFlex": 78,
           "elbowFlex": 0,
           "scapula": {
             "protraction": -0.2,
@@ -886,13 +885,13 @@
         {
           "t": 0.1,
           "phase": "Pull",
-          "trunk": 53,
+          "trunk": 67,
           "lumbar": -3,
           "neck": -10,
-          "hipFlex": 92,
-          "kneeFlex": 35,
-          "ankleDorsi": -2,
-          "shoulderFlex": 51,
+          "hipFlex": 94,
+          "kneeFlex": 26,
+          "ankleDorsi": 0,
+          "shoulderFlex": 62,
           "elbowFlex": 0,
           "scapula": {
             "protraction": -0.2,
@@ -970,13 +969,13 @@
         {
           "t": 0.44,
           "phase": "Lower",
-          "trunk": 53,
+          "trunk": 67,
           "lumbar": -3,
           "neck": -10,
-          "hipFlex": 92,
-          "kneeFlex": 35,
-          "ankleDorsi": -2,
-          "shoulderFlex": 51,
+          "hipFlex": 94,
+          "kneeFlex": 26,
+          "ankleDorsi": 0,
+          "shoulderFlex": 62,
           "elbowFlex": 0,
           "scapula": {
             "protraction": -0.2,
@@ -992,13 +991,13 @@
         },
         {
           "t": 0.5,
-          "trunk": 60,
+          "trunk": 81,
           "lumbar": -3,
           "neck": -10,
-          "hipFlex": 125,
-          "kneeFlex": 77,
-          "ankleDorsi": 6,
-          "shoulderFlex": 57,
+          "hipFlex": 126,
+          "kneeFlex": 58,
+          "ankleDorsi": 5,
+          "shoulderFlex": 78,
           "elbowFlex": 0,
           "scapula": {
             "protraction": -0.2,
@@ -1009,13 +1008,13 @@
         },
         {
           "t": 0.6,
-          "trunk": 53,
+          "trunk": 67,
           "lumbar": -3,
           "neck": -10,
-          "hipFlex": 92,
-          "kneeFlex": 35,
-          "ankleDorsi": -2,
-          "shoulderFlex": 51,
+          "hipFlex": 94,
+          "kneeFlex": 26,
+          "ankleDorsi": 0,
+          "shoulderFlex": 62,
           "elbowFlex": 0,
           "scapula": {
             "protraction": -0.2,
@@ -1082,13 +1081,13 @@
         },
         {
           "t": 0.94,
-          "trunk": 53,
+          "trunk": 67,
           "lumbar": -3,
           "neck": -10,
-          "hipFlex": 92,
-          "kneeFlex": 35,
-          "ankleDorsi": -2,
-          "shoulderFlex": 51,
+          "hipFlex": 94,
+          "kneeFlex": 26,
+          "ankleDorsi": 0,
+          "shoulderFlex": 62,
           "elbowFlex": 0,
           "scapula": {
             "protraction": -0.2,
@@ -1099,13 +1098,13 @@
         },
         {
           "t": 1.0,
-          "trunk": 60,
+          "trunk": 81,
           "lumbar": -3,
           "neck": -10,
-          "hipFlex": 125,
-          "kneeFlex": 77,
-          "ankleDorsi": 6,
-          "shoulderFlex": 57,
+          "hipFlex": 126,
+          "kneeFlex": 58,
+          "ankleDorsi": 5,
+          "shoulderFlex": 78,
           "elbowFlex": 0,
           "scapula": {
             "protraction": -0.2,
@@ -1368,13 +1367,13 @@
         {
           "t": 0.0,
           "phase": "Setup",
-          "trunk": 60,
+          "trunk": 81,
           "lumbar": -3,
           "neck": -10,
-          "hipFlex": 125,
-          "kneeFlex": 77,
-          "ankleDorsi": 6,
-          "shoulderFlex": 57,
+          "hipFlex": 126,
+          "kneeFlex": 58,
+          "ankleDorsi": 5,
+          "shoulderFlex": 78,
           "elbowFlex": 0,
           "scapula": {
             "protraction": -0.2,
@@ -1389,13 +1388,13 @@
         {
           "t": 0.2,
           "phase": "Pull",
-          "trunk": 53,
+          "trunk": 67,
           "lumbar": -3,
           "neck": -10,
-          "hipFlex": 92,
-          "kneeFlex": 35,
-          "ankleDorsi": -2,
-          "shoulderFlex": 51,
+          "hipFlex": 94,
+          "kneeFlex": 26,
+          "ankleDorsi": 0,
+          "shoulderFlex": 62,
           "elbowFlex": 0,
           "scapula": {
             "protraction": -0.2,
@@ -1444,13 +1443,13 @@
         {
           "t": 0.8,
           "phase": "Lower",
-          "trunk": 53,
+          "trunk": 67,
           "lumbar": -3,
           "neck": -10,
-          "hipFlex": 92,
-          "kneeFlex": 35,
-          "ankleDorsi": -2,
-          "shoulderFlex": 51,
+          "hipFlex": 94,
+          "kneeFlex": 26,
+          "ankleDorsi": 0,
+          "shoulderFlex": 62,
           "elbowFlex": 0,
           "scapula": {
             "protraction": -0.2,
@@ -1464,13 +1463,13 @@
         },
         {
           "t": 1.0,
-          "trunk": 60,
+          "trunk": 81,
           "lumbar": -3,
           "neck": -10,
-          "hipFlex": 125,
-          "kneeFlex": 77,
-          "ankleDorsi": 6,
-          "shoulderFlex": 57,
+          "hipFlex": 126,
+          "kneeFlex": 58,
+          "ankleDorsi": 5,
+          "shoulderFlex": 78,
           "elbowFlex": 0,
           "scapula": {
             "protraction": -0.2,
@@ -2059,19 +2058,19 @@
       "id": "sumo",
       "name": "Sumo deadlift",
       "match": "^(?!.*romanian).*(sumo|frog stance)",
-      "change": "Wide stance, toes out, more upright trunk, hands inside knees.",
+      "change": "Wide stance, toes out, hands inside the knees: a more upright trunk and a shorter bar path.",
       "keyframes": [
         {
           "t": 0.0,
           "phase": "Setup",
-          "trunk": 55,
+          "trunk": 71,
           "lumbar": -3,
-          "hipFlex": 120,
+          "hipFlex": 118,
           "hipAbd": 30,
           "hipRot": 35,
-          "kneeFlex": 80,
+          "kneeFlex": 64,
           "ankleDorsi": 3,
-          "shoulderFlex": 57,
+          "shoulderFlex": 65,
           "elbowFlex": 0,
           "scapula": {
             "protraction": -0.2,
@@ -2086,14 +2085,14 @@
         {
           "t": 0.2,
           "phase": "Pull",
-          "trunk": 49,
+          "trunk": 59,
           "lumbar": -3,
           "hipFlex": 88,
           "hipAbd": 30,
           "hipRot": 35,
-          "kneeFlex": 38,
+          "kneeFlex": 24,
           "ankleDorsi": -4,
-          "shoulderFlex": 45,
+          "shoulderFlex": 52,
           "elbowFlex": 0,
           "scapula": {
             "protraction": -0.2,
@@ -2144,14 +2143,14 @@
         {
           "t": 0.8,
           "phase": "Lower",
-          "trunk": 49,
+          "trunk": 59,
           "lumbar": -3,
           "hipFlex": 88,
           "hipAbd": 30,
           "hipRot": 35,
-          "kneeFlex": 38,
+          "kneeFlex": 24,
           "ankleDorsi": -4,
-          "shoulderFlex": 45,
+          "shoulderFlex": 52,
           "elbowFlex": 0,
           "scapula": {
             "protraction": -0.2,
@@ -2164,14 +2163,14 @@
         },
         {
           "t": 1.0,
-          "trunk": 55,
+          "trunk": 71,
           "lumbar": -3,
-          "hipFlex": 120,
+          "hipFlex": 118,
           "hipAbd": 30,
           "hipRot": 35,
-          "kneeFlex": 80,
+          "kneeFlex": 64,
           "ankleDorsi": 3,
-          "shoulderFlex": 57,
+          "shoulderFlex": 65,
           "elbowFlex": 0,
           "scapula": {
             "protraction": -0.2,
@@ -2732,47 +2731,47 @@
       "id": "trap-bar",
       "name": "Trap bar deadlift",
       "match": "trap bar|hex",
-      "change": "Handles at the sides: more knee bend, more upright trunk.",
+      "change": "Handles at your sides, in line with the middle of the feet: a little more knee bend at the start, less load on the hips and lower back.",
       "keyframes": [
         {
           "t": 0.0,
           "phase": "Setup",
-          "trunk": 60,
+          "trunk": 73,
           "lumbar": -3,
-          "hipFlex": 130,
-          "kneeFlex": 83,
-          "ankleDorsi": 0,
-          "shoulderFlex": 55,
+          "hipFlex": 120,
+          "kneeFlex": 68,
+          "ankleDorsi": 5,
+          "shoulderFlex": 62,
           "elbowFlex": 0,
           "scapula": {
             "protraction": -0.2,
             "elevation": -0.3
           },
-          "note": "Inside the bar, handles in line with the middle of the feet; shoulders over the handles; more knee bend and a more upright trunk than a straight bar.",
+          "note": "Inside the bar, handles in line with the middle of the feet; hips a little above the knees; a little more knee bend than a straight bar; back flat.",
           "refs": [
             "strengthlog-trapbar",
             "swinton2011",
-            "camara2016"
+            "sussex-trap-bar"
           ]
         },
         {
           "t": 0.2,
           "phase": "Pull",
-          "trunk": 40,
+          "trunk": 50,
           "lumbar": -3,
-          "hipFlex": 95,
-          "kneeFlex": 65,
-          "ankleDorsi": 10,
-          "shoulderFlex": 35,
+          "hipFlex": 85,
+          "kneeFlex": 32,
+          "ankleDorsi": 0,
+          "shoulderFlex": 45,
           "elbowFlex": 0,
           "scapula": {
             "protraction": -0.2,
             "elevation": -0.3
           },
-          "note": "Handles just above the knees; shoulders still over them; legs drive, chest rises with the hips; arms long at your sides.",
+          "note": "Handles just above the knees; back angle near that of the start; legs drive, chest rises with the hips; arms long at your sides.",
           "refs": [
             "swinton2011",
-            "strengthlog-trapbar"
+            "sussex-trap-bar"
           ]
         },
         {
@@ -2811,12 +2810,12 @@
         {
           "t": 0.8,
           "phase": "Lower",
-          "trunk": 40,
+          "trunk": 50,
           "lumbar": -3,
-          "hipFlex": 95,
-          "kneeFlex": 65,
-          "ankleDorsi": 10,
-          "shoulderFlex": 35,
+          "hipFlex": 85,
+          "kneeFlex": 32,
+          "ankleDorsi": 0,
+          "shoulderFlex": 45,
           "elbowFlex": 0,
           "scapula": {
             "protraction": -0.2,
@@ -2829,12 +2828,12 @@
         },
         {
           "t": 1.0,
-          "trunk": 60,
+          "trunk": 73,
           "lumbar": -3,
-          "hipFlex": 130,
-          "kneeFlex": 83,
-          "ankleDorsi": 0,
-          "shoulderFlex": 55,
+          "hipFlex": 120,
+          "kneeFlex": 68,
+          "ankleDorsi": 5,
+          "shoulderFlex": 62,
           "elbowFlex": 0,
           "scapula": {
             "protraction": -0.2,
@@ -2852,12 +2851,12 @@
         {
           "t": 0.0,
           "phase": "Setup",
-          "trunk": 60,
+          "trunk": 73,
           "lumbar": -3,
-          "hipFlex": 130,
-          "kneeFlex": 83,
-          "ankleDorsi": 0,
-          "shoulderFlex": 55,
+          "hipFlex": 120,
+          "kneeFlex": 68,
+          "ankleDorsi": 5,
+          "shoulderFlex": 62,
           "elbowFlex": 0,
           "scapula": {
             "protraction": -0.2,
@@ -2870,19 +2869,19 @@
             "garagegym-suitcase",
             "bodybuilding-one-arm-side-deadlift"
           ],
-          "shoulderFlexL": 55,
+          "shoulderFlexL": 62,
           "shoulderAbdL": 60,
           "elbowFlexL": 0
         },
         {
           "t": 0.2,
           "phase": "Pull",
-          "trunk": 40,
+          "trunk": 50,
           "lumbar": -3,
-          "hipFlex": 95,
-          "kneeFlex": 65,
-          "ankleDorsi": 10,
-          "shoulderFlex": 35,
+          "hipFlex": 85,
+          "kneeFlex": 32,
+          "ankleDorsi": 0,
+          "shoulderFlex": 45,
           "elbowFlex": 0,
           "scapula": {
             "protraction": -0.2,
@@ -2893,7 +2892,7 @@
             "masterclass-db-deadlift",
             "swinton2011"
           ],
-          "shoulderFlexL": 35,
+          "shoulderFlexL": 45,
           "shoulderAbdL": 60,
           "elbowFlexL": 0
         },
@@ -2940,12 +2939,12 @@
         {
           "t": 0.8,
           "phase": "Lower",
-          "trunk": 40,
+          "trunk": 50,
           "lumbar": -3,
-          "hipFlex": 95,
-          "kneeFlex": 65,
-          "ankleDorsi": 10,
-          "shoulderFlex": 35,
+          "hipFlex": 85,
+          "kneeFlex": 32,
+          "ankleDorsi": 0,
+          "shoulderFlex": 45,
           "elbowFlex": 0,
           "scapula": {
             "protraction": -0.2,
@@ -2956,24 +2955,24 @@
             "masterclass-db-deadlift",
             "swinton2011"
           ],
-          "shoulderFlexL": 35,
+          "shoulderFlexL": 45,
           "shoulderAbdL": 60,
           "elbowFlexL": 0
         },
         {
           "t": 1.0,
-          "trunk": 60,
+          "trunk": 73,
           "lumbar": -3,
-          "hipFlex": 130,
-          "kneeFlex": 83,
-          "ankleDorsi": 0,
-          "shoulderFlex": 55,
+          "hipFlex": 120,
+          "kneeFlex": 68,
+          "ankleDorsi": 5,
+          "shoulderFlex": 62,
           "elbowFlex": 0,
           "scapula": {
             "protraction": -0.2,
             "elevation": -0.3
           },
-          "shoulderFlexL": 55,
+          "shoulderFlexL": 62,
           "shoulderAbdL": 60,
           "elbowFlexL": 0
         }
@@ -3426,44 +3425,44 @@
       {
         "t": 0.0,
         "phase": "Setup",
-        "trunk": 60,
+        "trunk": 81,
         "lumbar": -3,
         "neck": -10,
-        "hipFlex": 125,
-        "kneeFlex": 77,
-        "ankleDorsi": 6,
-        "shoulderFlex": 57,
+        "hipFlex": 126,
+        "kneeFlex": 58,
+        "ankleDorsi": 5,
+        "shoulderFlex": 78,
         "elbowFlex": 0,
         "scapula": {
           "protraction": -0.2,
           "elevation": -0.3
         },
-        "note": "Bar over midfoot, against the shins; shoulders just in front of the bar; hips above the knees, below the shoulders; back flat.",
+        "note": "Bar over midfoot, shins touching it; hips above the knees and below the shoulders; shoulders just in front of the bar; back flat.",
         "refs": [
-          "rippetoe2020",
           "edington2018",
-          "stronglifts-deadlift"
+          "escamilla2001",
+          "sussex-deadlift"
         ]
       },
       {
         "t": 0.2,
         "phase": "Pull",
-        "trunk": 53,
+        "trunk": 67,
         "lumbar": -3,
         "neck": -10,
-        "hipFlex": 92,
-        "kneeFlex": 35,
-        "ankleDorsi": -2,
-        "shoulderFlex": 51,
+        "hipFlex": 94,
+        "kneeFlex": 26,
+        "ankleDorsi": 0,
+        "shoulderFlex": 62,
         "elbowFlex": 0,
         "scapula": {
           "protraction": -0.2,
           "elevation": -0.3
         },
-        "note": "Bar at the knees, touching the legs; shins about vertical; chest risen a little with the hips; arms long, back flat.",
+        "note": "Bar passing the knees, on the legs; knees bent about 25°, shins near vertical; hips and chest rose together; back flat.",
         "refs": [
-          "hanen2025",
           "escamilla2001",
+          "hanen2025",
           "rippetoe2020"
         ]
       },
@@ -3505,19 +3504,19 @@
       {
         "t": 0.8,
         "phase": "Lower",
-        "trunk": 53,
+        "trunk": 67,
         "lumbar": -3,
         "neck": -10,
-        "hipFlex": 92,
-        "kneeFlex": 35,
-        "ankleDorsi": -2,
-        "shoulderFlex": 51,
+        "hipFlex": 94,
+        "kneeFlex": 26,
+        "ankleDorsi": 0,
+        "shoulderFlex": 62,
         "elbowFlex": 0,
         "scapula": {
           "protraction": -0.2,
           "elevation": -0.3
         },
-        "note": "On the way down, the same knee position: hips went back first, bar slid down the thighs and stays on the legs.",
+        "note": "On the way down, the same position: hips went back first, the bar slid down the thighs and is passing the knees.",
         "refs": [
           "stronglifts-deadlift",
           "rippetoe2020"
@@ -3525,13 +3524,13 @@
       },
       {
         "t": 1.0,
-        "trunk": 60,
+        "trunk": 81,
         "lumbar": -3,
         "neck": -10,
-        "hipFlex": 125,
-        "kneeFlex": 77,
-        "ankleDorsi": 6,
-        "shoulderFlex": 57,
+        "hipFlex": 126,
+        "kneeFlex": 58,
+        "ankleDorsi": 5,
+        "shoulderFlex": 78,
         "elbowFlex": 0,
         "scapula": {
           "protraction": -0.2,
@@ -3565,7 +3564,7 @@
         "good": "about 50-75 conventional"
       }
     ],
-    "basis": "Setup from edington2018 (bar over the navicular: tibia 9, knee 51, torso 78 from vertical; bar over the 3rd toe joint: tibia 20, knee 69, torso 69), swinton2011 (knee 72 at the start) and hanen2025 (hip 92 to 53 to 4, knee 59 to 25 to 7 from lift-off to knee passing to lockout). Bar over midfoot with the shins touching and the shoulders just in front of it from rippetoe2020; trunk 11° above horizontal at lift-off in escamilla2001. The staging fits the body to the bar: it sets the hips where the shins touch a bar over midfoot with the shoulders about 13 cm in front of it. This body's trunk does not round like a real spine, so its hips sit a little lower (thigh about 28° below level) than in the studies; the angles in the keyframes are those it shows."
+    "basis": "Setup from escamilla2001 (lift-off: trunk 11° above horizontal, thigh about 44° below it), edington2018 (bar over the navicular: tibia 9°, knee 51°, torso 78° from vertical; bar over the 3rd toe joint: tibia 20°, knee 69°, torso 69°) and sussex-deadlift (bar over midfoot, shoulders above the bar, hips higher than the knees). Knee passing from escamilla2001 (knee 159° included, about 21° bent) and hanen2025 (knee 59° to 25° from lift-off to knee passing). The staging fits the body to the bar: shins touching a bar over midfoot, the shoulders a little in front of it, the trunk as the keyframes lean it."
   },
   "sources": [
     {

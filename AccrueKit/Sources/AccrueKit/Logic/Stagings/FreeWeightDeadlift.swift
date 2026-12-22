@@ -639,6 +639,11 @@ struct FreeWeightTrapBarStaging: BodyStaging {
     /// The most a mistake swings the handles forward of the shoulders, in degrees: the frame has
     /// the legs inside it, so it can not swing far.
     static let swing = 10.0
+    /// How far in front of the handles the shoulders are at the start, as the arms' angle from
+    /// straight down, in degrees. sussex-trap-bar has the hips a little higher than the knees,
+    /// and swinton2011 has the trunk leaning about as far as in a bar deadlift; with the arms
+    /// straight down, this body's hips could not rise that far above the knees.
+    static let ahead = 9.0
 
     let lifter: FreeWeightLifter
     let look: Look
@@ -705,12 +710,15 @@ struct FreeWeightTrapBarStaging: BodyStaging {
         let shoulders = (rel["humerus.r"].flatMap { r in rel["humerus.l"].map { (r - $0).length / 2 } }) ?? 0.18
         let aside = half - shoulders
         let down = max(0.2, arm * arm - aside * aside).squareRoot()
-        // The shoulders are over the middle of the feet. A trunk that leans back past upright
-        // (a mistake) takes them only half as far behind it: the hips go forward the other half.
-        let over = lifter.middle + max(0, trunk.mid.y) / 2
+        // The handles are over the middle of the feet. With the trunk bowed, the shoulders are a
+        // little in front of them (the arms `ahead` degrees from straight down at a 70° lean), so
+        // the hips can sit above the knees. A trunk that leans back past upright (a mistake)
+        // takes the shoulders only half as far behind it: the hips go forward the other half.
+        let bow = min(1, max(0, (pose.angles["trunk"] ?? 0) / 70)) * Self.ahead * .pi / 180
+        let over = lifter.middle + max(0, trunk.mid.y) / 2 - down * sin(bow)
         // A mistake that lets the weight drift swings the handles forward of the shoulders; the
         // body stays where it was.
-        let a = min(Self.swing, max(-Self.swing / 2, course.off("shoulderFlex", pose))) * .pi / 180
+        let a = min(Self.swing, max(-Self.swing / 2, course.off("shoulderFlex", pose))) * .pi / 180 - bow
         // The handles are as high as leaves the knees bent as the keyframes bend them: on the
         // floor until the legs have pushed that far, and never higher than the legs can stand.
         func seat(_ z: Double) -> V { V(0, over - trunk.mid.y, z + down * cos(a) - trunk.mid.z) }
