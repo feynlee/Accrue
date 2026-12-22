@@ -1,8 +1,5 @@
 {
  "_about": "Exercises whose 3D demo is not verified yet. The app shows no demo for them. Remove an id when its demo passes the independent review (Body/anatomy/KEY-POSES.md).",
- "3124": "bench-press: band routed from wide posts behind, outside the arms (round 7), awaiting independent review",
- "3780": "bench-press: band routed from wide posts behind, outside the arms (round 7), awaiting independent review",
- "4079": "bench-press: band routed from wide posts behind, outside the arms (round 7), awaiting independent review",
  "5608": "bench-press: band routed from wide posts behind, outside the arms (round 7), awaiting independent review",
  "7620": "bench-press: bands or chains on the bar (shared fix)",
  "9932": "bench-press: bands or chains on the bar (shared fix)",
@@ -26,5 +23,8 @@
  "8618": "bench-press: sources disagree on the movement (Kovo: palms pressed together; the exercise's source library: fists, elbows at about 90 deg); no NSCA/ACE/peer-reviewed form source (round 7)",
  "8620": "bench-press: sources disagree on the movement (Kovo: palms pressed together; the exercise's source library: fists, elbows at about 90 deg); no NSCA/ACE/peer-reviewed form source (round 7)",
  "8622": "bench-press: sources disagree on the movement (Kovo: palms pressed together; the exercise's source library: fists, elbows at about 90 deg); no NSCA/ACE/peer-reviewed form source (round 7)",
- "3324": "bench-press: band alternate incline press with twist; the trunk twist is not shown (as 0989)"
+ "3324": "bench-press: band alternate incline press with twist; the trunk twist is not shown (as 0989)",
+ "4077": "bench-press: \"low\" is not shown and two sources disagree on the band anchor (LoadMuscle low anchor, Fitwill chest height)",
+ "3333": "bench-press: the wider hand path that the name asks for is not shown and no source gives it for one arm",
+ "5815": "bench-press: done sitting sideways on the seat with the working shoulder under the lever (Fitwill); the demo shows the normal seat position"
 }
