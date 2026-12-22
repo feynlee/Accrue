@@ -38,9 +38,12 @@ struct FreeWeightPressStaging: BodyStaging {
               let hip = body.head["femur.l"] else { return nil }
         // Every word of the name must be one this staging knows the meaning of.
         let words = LegLoad.words(guide)
-        guard words.contains("standing"), words.contains("press"),
+        // A military press is a standing press; the hanging-band version hangs weights from the
+        // bar on bands and is drawn with the plain bar.
+        guard words.contains("standing") || words.contains("military"), words.contains("press"),
               words.isSubset(of: ["barbell", "standing", "military", "press", "shoulder", "shoulders", "overhead", "front",
-                                  "without", "rack", "wide", "close", "grip", "behind", "neck", "head"])
+                                  "without", "rack", "wide", "close", "grip", "behind", "neck", "head",
+                                  "with", "hanging", "band", "technique"])
         else { return nil }
         // The behind-the-neck subtype has its own keyframes: head a little forward, trunk upright.
         behind = guide.subtypeID == "behind-neck"

@@ -49,14 +49,14 @@ struct HandstandStaging: BodyStaging {
     /// The front of an upside-down body along the forward line: the furthest of the chest,
     /// the hips, the knees and the toes, each with the flesh in front of its bone.
     static func front(_ h: [String: V]) -> Double {
-        let parts: [(String, Double)] = [("toes.r", 0.03), ("toes.l", 0.03), ("shin.r", 0.06), ("shin.l", 0.06),
+        let parts: [(String, Double)] = [("toes.r", 0.065), ("toes.l", 0.065), ("shin.r", 0.06), ("shin.l", 0.06),
                                          ("pelvis", 0.1), ("pec.r", 0.05), ("pec.l", 0.05)]
         return parts.compactMap { b, skin in h[b].map { $0.y + skin } }.max() ?? 0
     }
 
     /// The back of the feet in the plank: the heels that rest on the wall.
     static func heels(_ h: [String: V]) -> Double {
-        ["foot.r", "foot.l", "toes.r", "toes.l"].compactMap { h[$0]?.y }.max().map { $0 + 0.05 } ?? 0
+        ["foot.r", "foot.l", "toes.r", "toes.l"].compactMap { h[$0]?.y }.max().map { $0 + 0.068 } ?? 0
     }
 
     func frame(_ pose: JointPose) -> (body: BodyFrame, props: [PropPiece]) {
@@ -104,8 +104,16 @@ struct HandstandStaging: BodyStaging {
                 if let wrist = placed["hand.\(s)"] { gap = max(gap, wrist.z - want.z) }
             }
             h = body.place(g, root: root)
-            if gap > 0.002 {
+            if gap > 0.002, upside {
                 root = root - V(0, 0, gap)
+            } else if gap > 0.002 {
+                // The plank turns down about the toes, which stay on the floor.
+                let reach = max(0.3, abs((root - pivot).y) + 0.6)
+                let turn = M.x((fingers.y < 0 ? 1 : -1) * min(4, asin(min(1, gap / reach)) * 180 / .pi))
+                for (k, r) in g { g[k] = turn * r }
+                root = pivot + turn * (root - pivot)
+                h = body.place(g, root: root)
+                at = spots(h)
             } else if !upside, bend > 3 {
                 // The head is toward the fingers: turning it up raises the shoulders.
                 let turn = M.x((fingers.y < 0 ? -1 : 1) * min(4, bend * 0.12))

@@ -108,7 +108,7 @@ struct FreeWeightLandmineStaging: BodyStaging {
         let hand = end(rise + (low - rise) * u)
         let axis = (hand - pivot).unit
         // Thumbs toward the end of the sleeve; the right hand above the left on two hands.
-        let held: [(String, Double, V)] = oneArm ? [("r", 1, hand)] : [("r", 1, hand + axis * 0.045), ("l", -1, hand - axis * 0.045)]
+        let held: [(String, Double, V)] = oneArm ? [("r", 1, hand)] : [("r", 1, hand + axis * 0.03), ("l", -1, hand - axis * 0.03)]
         for (s, m, at) in held {
             guard let grip = grips[s] else { continue }
             body.hold(s, grip, at: at, across: axis * -1, pole: V(-m * 0.6, 0.2, -1), &g, h)
@@ -118,7 +118,8 @@ struct FreeWeightLandmineStaging: BodyStaging {
         let collar = hand - axis * (Self.toPlate + 0.05)
         // The shaft in two lengths that meet in the middle, so it is not taken for a free bar
         // whose sleeves would get bands of their own.
-        let base = pivot + V(0, 0, 0.08), middle = (base + collar) * 0.5
+        // The shaft runs from the pivot along the bar, so its pieces keep their length.
+        let base = pivot + axis * 0.08, middle = (base + collar) * 0.5
         var props = [PropPlan.rod(base, middle, Self.shaft, .metal), PropPlan.rod(middle, collar, Self.shaft, .metal),
                      PropPlan.rod(collar, tip, Self.sleeve, .metal),
                      PropPlan.disc(hand - axis * Self.toPlate, axis: axis, radius: Self.plate, thickness: 0.05, .plate)]

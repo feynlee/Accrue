@@ -664,10 +664,10 @@
           "phase": "Start",
           "trunk": -3,
           "lumbar": -5,
-          "shoulderFlex": 70,
+          "shoulderFlex": 66,
           "shoulderAbd": 20,
           "shoulderRot": 50,
-          "elbowFlex": 140,
+          "elbowFlex": 130,
           "forearm": -80,
           "wristExt": 5,
           "scapula": {
@@ -713,7 +713,7 @@
           "shoulderFlex": 175,
           "shoulderAbd": 12,
           "shoulderRot": 40,
-          "elbowFlex": 0,
+          "elbowFlex": -12,
           "forearm": 80,
           "wristExt": 10,
           "scapula": {
@@ -754,10 +754,10 @@
           "t": 1.0,
           "trunk": -3,
           "lumbar": -5,
-          "shoulderFlex": 70,
+          "shoulderFlex": 66,
           "shoulderAbd": 20,
           "shoulderRot": 50,
-          "elbowFlex": 140,
+          "elbowFlex": 130,
           "forearm": -80,
           "wristExt": 5,
           "scapula": {
@@ -1312,7 +1312,8 @@
             "crossfit-211",
             "boxrox-211",
             "crossfit-wallwalk"
-          ]
+          ],
+          "toeFlex": -60
         },
         {
           "t": 0.5,
@@ -1355,7 +1356,8 @@
             "protraction": 0.3,
             "elevation": 0,
             "upRot": 14
-          }
+          },
+          "toeFlex": -60
         }
       ],
       "steps": [
@@ -1606,8 +1608,8 @@
         {
           "t": 0.15,
           "phase": "Press",
-          "trunk": -6,
-          "lumbar": -8,
+          "trunk": -2,
+          "lumbar": -5,
           "neck": -12,
           "shoulderFlex": 70,
           "shoulderAbd": 40,
@@ -1636,7 +1638,7 @@
           "shoulderFlex": 180,
           "shoulderAbd": 10,
           "shoulderRot": 40,
-          "elbowFlex": 0,
+          "elbowFlex": -12,
           "forearm": 85,
           "wristExt": 10,
           "scapula": {
@@ -1654,8 +1656,8 @@
         {
           "t": 0.78,
           "phase": "Lower",
-          "trunk": -6,
-          "lumbar": -8,
+          "trunk": -2,
+          "lumbar": -5,
           "neck": -12,
           "shoulderFlex": 70,
           "shoulderAbd": 40,
@@ -1915,10 +1917,10 @@
           "trunk": 0,
           "lumbar": -4,
           "neck": 0,
-          "shoulderFlex": 185,
-          "shoulderAbd": 5,
+          "shoulderFlex": 178,
+          "shoulderAbd": 12,
           "shoulderRot": 0,
-          "elbowFlex": 0,
+          "elbowFlex": -12,
           "forearm": 0,
           "wristExt": 10,
           "scapula": {
@@ -2211,10 +2213,10 @@
           "trunk": 0,
           "lumbar": -4,
           "neck": 0,
-          "shoulderFlex": 185,
-          "shoulderAbd": 5,
+          "shoulderFlex": 178,
+          "shoulderAbd": 12,
           "shoulderRot": 40,
-          "elbowFlex": 0,
+          "elbowFlex": -12,
           "forearm": 85,
           "wristExt": 10,
           "scapula": {
@@ -2521,7 +2523,7 @@
           "shoulderFlex": 180,
           "shoulderAbd": 10,
           "shoulderRot": 40,
-          "elbowFlex": 0,
+          "elbowFlex": -12,
           "forearm": 85,
           "wristExt": 10,
           "scapula": {
@@ -2732,7 +2734,7 @@
           "shoulderFlex": 180,
           "shoulderAbd": 10,
           "shoulderRot": 40,
-          "elbowFlex": 0,
+          "elbowFlex": -12,
           "forearm": 85,
           "wristExt": 10,
           "scapula": {
@@ -3156,7 +3158,7 @@
           "shoulderFlex": 180,
           "shoulderAbd": 10,
           "shoulderRot": 40,
-          "elbowFlex": 0,
+          "elbowFlex": -12,
           "forearm": 85,
           "wristExt": 10,
           "scapula": {
@@ -3369,7 +3371,7 @@
           "shoulderFlex": 180,
           "shoulderAbd": 10,
           "shoulderRot": 40,
-          "elbowFlex": 0,
+          "elbowFlex": -12,
           "forearm": 85,
           "wristExt": 10,
           "scapula": {
