@@ -4188,7 +4188,7 @@
       "id": "deficit-rdl",
       "name": "Romanian deadlift from a deficit",
       "match": "romanian deadlift from deficit",
-      "change": "A Romanian deadlift standing on a low platform: with the feet higher than the floor, the bar can go lower than usual, below mid-shin, if the back stays flat.",
+      "change": "A Romanian deadlift standing on a low platform: with the feet higher than the floor, the bar can go lower than usual, well below the knees, toward mid-shin,, if the back stays flat.",
       "keyframes": [
         {
           "t": 0.0,
@@ -4246,7 +4246,7 @@
             "protraction": -0.1,
             "elevation": -0.2
           },
-          "note": "Bar below mid-shin, close to the shins, plates still off the floor; knees soft; hips far back; back flat, nearly level.",
+          "note": "Bar well below the knees, toward mid-shin, close to the shins, plates still off the floor; knees soft; hips far back; back flat, nearly level.",
           "refs": [
             "bodybuilding-deficit-rdl",
             "nsca2019rdl"
@@ -4304,7 +4304,7 @@
         },
         {
           "phase": "Bottom",
-          "text": "Go lower than in a normal Romanian deadlift, below mid-shin, only while your back stays flat. If it starts to round, stop higher."
+          "text": "Go lower than in a normal Romanian deadlift, well below the knees, toward mid-shin, only while your back stays flat. If it starts to round, stop higher."
         },
         {
           "phase": "Drive",
@@ -4695,7 +4695,7 @@
             "protraction": -0.2,
             "elevation": -0.3
           },
-          "note": "Handles over midfoot; knees bent about 80°, shins leaning forward; hips a little above the knees; back flat.",
+          "note": "Handles over midfoot; knees bent about 80 to 90°, shins leaning forward; hips a little above the knees; back flat.",
           "refs": [
             "jo2022hexbar",
             "swinton2011",
