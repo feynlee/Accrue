@@ -451,6 +451,9 @@ struct BenchPressStaging: BodyStaging {
                     // In a bridge the trunk slopes down to the head: the hands go by the floor, not by the trunk.
                     let (toFeet, up) = bridge ? (V(0, -1, 0), V(0, 0, 1)) : (feetward, outOfChest)
                     var low = V(-m * far, shoulder.y, shoulder.z) + up * 0.15 + toFeet * (down * (1 - wide))
+                    // A kettlebell's ball lies between the forearm and the upper arm: on a bench
+                    // the hand stops a little higher and further out, so the ball stays off the arm.
+                    if bell != nil, !grounded { low = low + up * 0.035 + toFeet * 0.025 + V(-m * 0.02, 0, 0) }
                     if squeeze {
                         let centre = onChest(BenchStagings.dumbbellHead + 0.01, low: 0.06)
                         low = V(-m * near, centre.y, centre.z)
