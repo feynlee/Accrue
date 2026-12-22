@@ -16,15 +16,16 @@ struct DipRingStaging: BodyStaging {
     enum Feet: Sendable { case free, under, legsOut }
 
     /// Half the distance between the hands, and between the straps on the beam.
-    static let halfHands = 0.27, halfBeam = 0.46
+    static let halfHands = 0.27, halfBeam = 0.5
     static let beam = 2.45, ringRadius = 0.104, gripRadius = 0.014
     /// How high the handles hang: free of the floor, or low enough for the feet to help.
     static let high = 1.15, low = 0.74, near = 0.45
     static let lowest = 0.15
     /// How far a ring or a handle's webbing leans off the arm, outward from the strap's line, in degrees.
     static let lean = 5.0
-    /// Feet on the floor: how far the ankles are in front of the hands.
-    static let feetAhead = 0.1
+    /// Feet flat on the floor: they carry weight too, so the shoulders come further over the
+    /// hands as the elbows bend. How far the ankles are in front of the hands.
+    static let feetAhead = 0.02
 
     let body: Body3D
     let handles: Handles
@@ -81,7 +82,8 @@ struct DipRingStaging: BodyStaging {
     func frame(_ pose: JointPose) -> (body: BodyFrame, props: [PropPiece]) {
         var g = body.rotations(pose)
         let at = ["r": hold("r"), "l": hold("l")]
-        let root = DipKit.root(body, g, grips: grips, at: at, bend: DipKit.bend(pose), lowest: Self.lowest, over: feet == .legsOut)
+        let root = DipKit.root(body, g, grips: grips, at: at, bend: DipKit.bend(pose), lowest: Self.lowest,
+                               back: feet == .under ? -0.0008 * DipKit.bend(pose) : 0, over: feet == .legsOut)
         var h = body.place(g, root: root)
         for (s, m) in [("r", 1.0), ("l", -1.0)] {
             guard let ankle = ankles[s] else { continue }

@@ -40,5 +40,17 @@
  "10730": "deadlift: sandbag Romanian deadlift; no two good sources describe the hold, and the bag overlaps the thighs.",
  "5988": "deadlift: water-jug deadlift; no good source describes it, and the jugs overlap the legs.",
  "6041": "deadlift: water-jug Romanian deadlift; no good source describes it, and the jugs overlap the thighs.",
- "6049": "deadlift: water-jug straight-leg deadlift; no good source describes it, and the jugs overlap the thighs."
+ "6049": "deadlift: water-jug straight-leg deadlift; no good source describes it, and the jugs overlap the thighs.",
+ "0639": "dip: one arm dip, no source that defines the position (Li)",
+ "0672": "dip: reverse dip, sources disagree: bench dip, Russian dip or kneeling push-up (Li)",
+ "1399": "dip: bench dip on floor, unclear whether hands or feet are on the bench (Li)",
+ "4352": "dip: bench dip on floor, unclear whether hands or feet are on the bench (Li)",
+ "1744": "dip: exercise ball dip, hands on a round ball not staged yet",
+ "3287": "dip: elbow dip, forearms on the bars not staged yet",
+ "3289": "dip: impossible dip, forearms on the bars not staged yet",
+ "3443": "dip: dip on floor with chair, unclear whether hands or feet are on the chair (Li)",
+ "4043": "dip: inverted shrug on parallel bars, no source (Li)",
+ "4775": "dip: push-up and dip in one exercise, no source for the change between them (Li)",
+ "5513": "dip: bench dip on stability ball, unclear whether hands or feet are on the ball (Li)",
+ "7415": "dip: planche dip, no source that defines the depth (Li)"
 }

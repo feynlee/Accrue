@@ -69,9 +69,10 @@ struct DipStaging: BodyStaging {
     func frame(_ pose: JointPose) -> (body: BodyFrame, props: [PropPiece]) {
         var pose = pose
         if height == Self.highBars {
-            // Long legs hang straight down from the hips.
+            // Long legs hang from the hips, a little behind the body as the trunk leans.
+            let trunk = pose.angles["trunk"] ?? 0
             pose.angles["kneeFlex"] = 4
-            pose.angles["hipFlex"] = (pose.angles["trunk"] ?? 0) + 4
+            pose.angles["hipFlex"] = trunk + (band == .foot ? 4 : -0.7 * max(0, trunk))
             if band == .foot {
                 // The other leg goes behind the band.
                 pose.angles["hipFlexL"] = (pose.angles["trunk"] ?? 0) - 14
@@ -147,6 +148,8 @@ struct BenchDipStaging: BodyStaging {
     static let halfHands = 0.21, halfApart = 0.29
     /// How far the hips stay in front of the bench's edge, and how near the floor they may come.
     static let hipsOut = 0.16, hipsLowest = 0.2
+    /// Between two benches or chairs the hands are beside the hips.
+    static let hipsBetween = 0.12
 
     let body: Body3D
     let hands: [String: HandPress]
@@ -186,7 +189,7 @@ struct BenchDipStaging: BodyStaging {
         }
         let leg = body.legSpan(bend: knee)
         let far = [high, low].map { max(0.01, leg * leg - ($0 - ankleZ) * ($0 - ankleZ)).squareRoot() }.min() ?? 0.5
-        let y = -Self.hipsOut - far
+        let y = -(apart ? Self.hipsBetween : Self.hipsOut) - far
         ankles = ["r": V(rHip.x - 0.015, y, ankleZ), "l": V(-rHip.x + 0.015, y, ankleZ)]
         foot = M.x(-toesUp)
         if feet == .raised { p += Self.bench(front: y - Self.depth + 0.1) }
@@ -240,7 +243,7 @@ struct BenchDipStaging: BodyStaging {
     static func root(_ pose: JointPose, bend: Double, body: Body3D, hands: [String: HandPress], apart: Bool) -> V {
         let g = body.rotations(pose)
         let rel = body.place(g, root: V(0, 0, 0))
-        let y = -hipsOut
+        let y = -(apart ? hipsBetween : hipsOut)
         var sum = 0.0, n = 0.0
         for s in ["r", "l"] {
             guard let shoulder = rel["humerus.\(s)"], let hand = hands[s] else { continue }
@@ -276,12 +279,15 @@ struct BenchDipStaging: BodyStaging {
             let line = (knee - hip).unit
             let up = V(1, 0, 0).cross(line).unit * (line.y < 0 ? -1 : 1)
             // The more the thighs tip up, the further from the belly it has to lie.
-            let tip = max(0, line.z), radius = load == .plate ? 0.15 : 0.06
-            let lap = V(0, hip.y, hip.z) + line * min(0.31, radius + (0.11 + 0.1 * tip) / max(0.5, -line.y))
+            let tip = max(0, line.z), radius = load == .plate ? 0.125 : 0.06
+            let along = min(0.36, radius + (0.14 + 0.16 * tip) / max(0.5, -line.y))
+            let lap = V(0, hip.y, hip.z) + line * along
+            // The thighs get thinner toward the knees.
+            let thin = 0.12 * max(0, along - 0.25)
             if load == .plate {
-                props.append(Plan.disc(lap + up * 0.105, axis: up, radius: radius, thickness: 0.035, .plate))
+                props.append(Plan.disc(lap + up * (0.105 - thin), axis: up, radius: radius, thickness: 0.035, .plate))
             } else {
-                let c = lap + up * 0.15
+                let c = lap + up * (0.15 - thin)
                 props.append(Plan.rod(c - V(0.13, 0, 0), c + V(0.13, 0, 0), 0.016, .metal))
                 for side in [-1.0, 1.0] {
                     props.append(Plan.disc(c + V(side * 0.1, 0, 0), axis: V(1, 0, 0), radius: 0.06, thickness: 0.07, .dark))

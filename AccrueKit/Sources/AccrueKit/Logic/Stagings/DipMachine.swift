@@ -14,7 +14,7 @@ struct DipMachineStaging: BodyStaging {
     /// From the axle to the handles, and how far the plates sit in front of the axle.
     static let lever = 0.78, horn = 0.34
     /// How far behind the shoulder joints the handles are, halfway down.
-    static let handsBack = 0.15
+    static let handsBack = 0.18
 
     let body: Body3D
     let chair: MachineChair
@@ -55,6 +55,8 @@ struct DipMachineStaging: BodyStaging {
         top = high
 
         var p = chair.pieces(top: 0.6)
+        // A narrow back pad leaves room for the elbows behind the body.
+        p[2] = chair.rest.backPad(from: 0.02, to: 0.6, width: 0.26)
         let column = pivot.y
         for x in [-leverX - 0.05, leverX + 0.05] {
             p.append(Plan.box(V(x, column, (pivot.z + 0.04) / 2), (0.06, 0.06, pivot.z + 0.04), .metal))

@@ -42,7 +42,8 @@
   "equipment": "machine",
   "mods": {
    "position": "kneeling"
-  }
+  },
+  "subtype": "assisted-chest"
  },
  "0010": {
   "family": "hanging-leg-raise",
@@ -121,7 +122,8 @@
   "equipment": "machine",
   "mods": {
    "position": "kneeling"
-  }
+  },
+  "subtype": "assisted-triceps"
  },
  "0020": {
   "family": "balance",
@@ -914,7 +916,7 @@
  "0129": {
   "family": "dip",
   "name": "bench dip (knees bent)",
-  "subtype": "bench"
+  "subtype": "bench-bent"
  },
  "0130": {
   "family": "glute-kickback",
@@ -3955,7 +3957,8 @@
   "equipment": "machine",
   "mods": {
    "grip": "overhand"
-  }
+  },
+  "subtype": "machine"
  },
  "0592": {
   "family": "biceps-curl",
@@ -4465,7 +4468,8 @@
  },
  "0677": {
   "family": "dip",
-  "name": "ring dips"
+  "name": "ring dips",
+  "subtype": "ring"
  },
  "0678": {
   "family": "pull-up",
@@ -5201,21 +5205,22 @@
  "0812": {
   "family": "dip",
   "name": "triceps dip (bench leg)",
-  "subtype": "bench"
+  "subtype": "bench-raised"
  },
  "0813": {
   "family": "dip",
   "name": "triceps dip (between benches)",
-  "subtype": "bench"
+  "subtype": "bench-raised"
  },
  "0814": {
   "family": "dip",
-  "name": "triceps dip"
+  "name": "triceps dip",
+  "subtype": "triceps"
  },
  "0815": {
   "family": "dip",
   "name": "triceps dips floor",
-  "subtype": "bench"
+  "subtype": "floor"
  },
  "0816": {
   "family": "triceps-extension",
@@ -6843,7 +6848,8 @@
   "equipment": "assisted",
   "mods": {
    "position": "standing"
-  }
+  },
+  "subtype": "assisted-standing"
  },
  "1029": {
   "family": "bench-press",
@@ -7823,7 +7829,8 @@
  "1072": {
   "family": "dip",
   "name": "suspender chest dip",
-  "equipment": "suspension"
+  "equipment": "suspension",
+  "subtype": "suspension-chest"
  },
  "10729": {
   "family": "stationary-bike",
@@ -8673,7 +8680,8 @@
  "1093": {
   "family": "dip",
   "name": "suspension self assisted chest dip",
-  "equipment": "suspension"
+  "equipment": "suspension",
+  "subtype": "assist-feet-chest"
  },
  "10930": {
   "family": "shoulder-rotation",
@@ -8743,7 +8751,8 @@
  "1095": {
   "family": "dip",
   "name": "suspension self assisted triceps dip",
-  "equipment": "suspension"
+  "equipment": "suspension",
+  "subtype": "assist-feet-triceps"
  },
  "10950": {
   "family": "push-up",
@@ -8903,7 +8912,8 @@
  "1103": {
   "family": "dip",
   "name": "suspension triceps dip",
-  "equipment": "suspension"
+  "equipment": "suspension",
+  "subtype": "suspension-triceps"
  },
  "1104": {
   "family": "triceps-extension",
@@ -12230,7 +12240,8 @@
   "equipment": "machine",
   "mods": {
    "position": "seated"
-  }
+  },
+  "subtype": "machine"
  },
  "1452": {
   "family": "crunch-sit-up",
@@ -14331,18 +14342,19 @@
  "1753": {
   "family": "dip",
   "name": "three bench dip",
-  "subtype": "bench"
+  "subtype": "bench-raised"
  },
  "1754": {
   "family": "dip",
   "name": "weighted three bench dips",
-  "subtype": "bench",
+  "subtype": "bench-raised",
   "equipment": "weighted"
  },
  "1755": {
   "family": "dip",
   "name": "weighted tricep dips",
-  "equipment": "weighted"
+  "equipment": "weighted",
+  "subtype": "triceps"
  },
  "1756": {
   "family": "single-leg-rdl",
@@ -14418,7 +14430,8 @@
  "1767": {
   "family": "dip",
   "name": "weighted triceps dip on high parallel bars",
-  "equipment": "weighted"
+  "equipment": "weighted",
+  "subtype": "triceps"
  },
  "1769": {
   "family": "biceps-curl",
@@ -15014,7 +15027,8 @@
  "1871": {
   "family": "dip",
   "name": "lever triceps dip (plate loaded)",
-  "equipment": "machine"
+  "equipment": "machine",
+  "subtype": "machine"
  },
  "1872": {
   "family": "biceps-curl",
@@ -16981,7 +16995,8 @@
   "mods": {
    "position": "kneeling",
    "grip": "wide"
-  }
+  },
+  "subtype": "assisted-chest"
  },
  "2365": {
   "family": "pullover",
@@ -17289,7 +17304,8 @@
  },
  "2462": {
   "family": "dip",
-  "name": "chest dip on straight bar"
+  "name": "chest dip on straight bar",
+  "subtype": "straight-bar"
  },
  "2463": {
   "family": "lying-leg-raise",
@@ -20321,7 +20337,8 @@
  "3313": {
   "family": "dip",
   "name": "weighted straight bar dip",
-  "equipment": "weighted"
+  "equipment": "weighted",
+  "subtype": "straight-bar"
  },
  "3314": {
   "family": "lever-hold",
@@ -25511,7 +25528,8 @@
  "4205": {
   "family": "dip",
   "name": "band assisted dip",
-  "equipment": "band"
+  "equipment": "band",
+  "subtype": "band"
  },
  "4206": {
   "family": "pull-up",
@@ -26268,7 +26286,7 @@
  "4360": {
   "family": "dip",
   "name": "bench dip with legs on bench",
-  "subtype": "bench"
+  "subtype": "bench-raised"
  },
  "4361": {
   "family": "shrug",
@@ -26289,7 +26307,7 @@
  "4364": {
   "family": "dip",
   "name": "single leg dip on floor",
-  "subtype": "bench",
+  "subtype": "floor-single",
   "mods": {
    "side": "single"
   }
@@ -28162,7 +28180,8 @@
  "4719": {
   "family": "dip",
   "name": "band assisted dip (version 2)",
-  "equipment": "band"
+  "equipment": "band",
+  "subtype": "band-feet"
  },
  "4720": {
   "family": "crunch-sit-up",
@@ -28227,7 +28246,7 @@
  "4729": {
   "family": "dip",
   "name": "dumbbell bench dip with legs elevated",
-  "subtype": "bench",
+  "subtype": "bench-raised",
   "equipment": "dumbbell"
  },
  "4730": {
@@ -30456,7 +30475,7 @@
  "5110": {
   "family": "dip",
   "name": "triceps dip floor",
-  "subtype": "bench"
+  "subtype": "floor"
  },
  "5118": {
   "family": "woodchop-rotation",
@@ -30532,7 +30551,7 @@
  "5130": {
   "family": "dip",
   "name": "triceps dip floor v. 2",
-  "subtype": "bench"
+  "subtype": "floor"
  },
  "5131": {
   "family": "neck",
@@ -36269,7 +36288,8 @@
  },
  "8143": {
   "family": "dip",
-  "name": "triceps dip on high parallel bars"
+  "name": "triceps dip on high parallel bars",
+  "subtype": "triceps"
  },
  "8146": {
   "family": "breathing-pelvic-floor",

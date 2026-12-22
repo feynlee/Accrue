@@ -107,12 +107,10 @@ enum DipKit {
             }
             return false
         }
-        var angle = 0.0
-        var plate = ring + V(0, -0.015, -chain)
-        while angle < 80, inLegs(plate) {
-            angle += 2
-            plate = ring + V(0, -0.015 - chain * sin(angle * .pi / 180), -chain * cos(angle * .pi / 180))
-        }
+        var angle = 3.0
+        func hung(_ angle: Double) -> V { ring + V(0, -chain * sin(angle * .pi / 180), -chain * cos(angle * .pi / 180)) }
+        while angle < 80, inLegs(hung(angle)) { angle += 2 }
+        let plate = hung(angle)
         p.append(PropPlan.rod(points[0], ring, 0.005, .metal))
         p.append(PropPlan.rod(ring, plate, 0.005, .metal))
         p.append(PropPlan.disc(plate, axis: V(0, 1, 0), radius: radius, thickness: thick, .plate))
