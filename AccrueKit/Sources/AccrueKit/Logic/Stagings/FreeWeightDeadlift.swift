@@ -560,7 +560,8 @@ struct FreeWeightHingeStaging: BodyStaging {
     static func plantBack(_ body: Body3D, _ back: LegFootprint, kneeTurn: Double, _ g: inout [String: M], _ h: [String: V], root: V) -> [String: V] {
         let a = kneeTurn * .pi / 180
         body.plant("l", ankle: back.ankle, foot: back.turn, pole: V(sin(a), -cos(a), 0), &g, h)
-        g["toes.l"] = back.turn
+        // The heel is up and the toes bend at the ball: they lie flat on the floor, not along the lifted foot.
+        g["toes.l"] = M.axis(V(0, 0, 1).cross(back.toe), -Self.backHeel) * back.turn
         return body.place(g, root: root)
     }
 
@@ -608,10 +609,7 @@ struct FreeWeightHingeStaging: BodyStaging {
                            over: (over ?? lifter.middle) + Self.standBack * (1 - depth) * (1 - depth), sitBack: 0.3)
             root = h["pelvis"] ?? root
             if over != nil {
-                let a = lifter.kneeTurn * .pi / 180
-                body.plant("l", ankle: feet[1].ankle, foot: feet[1].turn, pole: V(sin(a), -cos(a), 0), &g, h)
-                g["toes.l"] = feet[1].turn
-                h = body.place(g, root: root)
+                h = Self.plantBack(body, feet[1], kneeTurn: lifter.kneeTurn, &g, h, root: root)
             }
             bar = trap != nil ? hanging(h, swing: 0) : lifter.hang(g, h, back: Self.drawn, swing: -Self.skin)
             load = bar - root
@@ -702,8 +700,10 @@ struct FreeWeightTrapBarStaging: BodyStaging {
     let fixed: [PropPiece]
     /// A deficit platform, or bands from the sleeves to the floor.
     let dress: DeadliftDress
-    /// How far out the sleeves are, where bands hang.
-    static let sleeve = CarryStaging.trapHalf + 0.43
+    /// Where the bands hang from: the sleeve's end, just outside the plate.
+    static let sleeve = CarryStaging.trapHalf + 0.445
+    /// How much further out their floor anchors are, clear of the plate standing on the floor.
+    static let anchorOut = 0.06
     /// How many degrees further the knees bend at the bottom per metre of deficit.
     static let deficitBend = 400.0
     /// The keyframes' deepest knee bend.
@@ -742,7 +742,7 @@ struct FreeWeightTrapBarStaging: BodyStaging {
         dress = DeadliftDress(words)
         low = (look == .suitcase ? Self.bellRest : LegWeights.plateRadius) - dress.raise
         deepest = guide.keyframes.map { $0.pose.angles["kneeFlex"] ?? 0 }.max() ?? 90
-        fixed = dress.platform(ankle: lifter.feet[0].ankle.y) + dress.anchors(y: lifter.middle, out: Self.sleeve)
+        fixed = dress.platform(ankle: lifter.feet[0].ankle.y) + dress.anchors(y: lifter.middle, out: Self.sleeve + Self.anchorOut)
     }
 
     /// The frame, and the middle of the trap bar.
@@ -1200,8 +1200,20 @@ struct DeadliftBellStaging: BodyStaging {
                 y = min(y, leg.y - (reach * reach - dx * dx).squareRoot() - off.y)
             }
         }
+        // The front of the pelvis, between the hip joints: a weight hanging in front of the hips
+        // at the top stays in front of it.
+        if let r = h["femur.r"], let l = h["femur.l"] {
+            let joints = (r + l) * 0.5
+            for (off, rad) in parts {
+                let p = handle + off
+                guard p.z > joints.z - Self.pelvisBelow - rad, p.z < joints.z + Self.pelvisAbove + rad else { continue }
+                y = min(y, joints.y - Self.pelvisFront - rad - off.y)
+            }
+        }
         return y
     }
+    /// The front of the pelvis in front of the hip joints, and how far below and above them it reaches.
+    static let pelvisFront = 0.1, pelvisBelow = 0.08, pelvisAbove = 0.12
 
     func frame(_ pose: JointPose) -> (body: BodyFrame, props: [PropPiece]) {
         let (frame, handle) = solve(pose)
