@@ -1723,5 +1723,13 @@
  "motra-altdb": {
   "cite": "Motra. Dumbbell alternating bench press. Exercise library.",
   "url": "https://motra.com/exercises/dumbbellAlternatingBenchPress"
+ },
+ "fitwill-bandlowpress": {
+  "cite": "Fitwill. Band low chest press (anchor high behind, press forward and slightly down). Exercise library.",
+  "url": "https://fitwill.app/exercise/4074/band-low-chest-press/"
+ },
+ "motra-banddecline": {
+  "cite": "Motra. Resistance band decline chest press. Exercise library.",
+  "url": "https://motra.com/exercises/resistanceBandDeclineChestPress"
  }
 }

@@ -113,7 +113,9 @@ struct BenchUprightStaging: BodyStaging {
         neutral = close || load == .landmine
         // Suspension straps: the body leans forward, so the press runs square to the chest,
         // forward and down.
+        // A high-to-low band press: forward and about 15° down, to the lower chest.
         tilt = guide.subtypeID == "chair-incline" ? 30 : guide.subtypeID == "chair-decline" ? -25
+            : guide.subtypeID == "standing-decline" ? -15
             : load == .landmine ? 40 : load == .straps ? -(first.angles["trunk"] ?? 35)
             : has("incline") ? 30 : has("low") ? 0 : has("diagonal") ? 20 : 0
         chair = seated ? MachineChair(body, lean: 8) : nil
@@ -171,13 +173,14 @@ struct BenchUprightStaging: BodyStaging {
             }
             pieces.append(Plan.rod(axle - V(x + 0.1, 0, 0), axle + V(x + 0.1, 0, 0), 0.03, .metal))
         case .band:
-            // A post on each working side behind the shoulders, the band tied at chest height
-            // (near the floor for a low press).
-            let tie = V(0, mid.y + Self.postBehind, has("low") ? 0.25 : mid.z - 0.2)
+            // A post on each working side behind the shoulders, the band tied a little below the
+            // shoulders (above them for a high-to-low press).
+            let tie = V(0, mid.y + Self.postBehind, guide.subtypeID == "standing-decline" ? mid.z + 0.35 : mid.z - 0.2)
             for (s, side) in [("r", 1.0), ("l", -1.0)] where !(oneArm && s == "l") {
                 let x = -side * Self.postOut
                 wheels[s] = V(x, tie.y, tie.z)
-                pieces.append(Plan.box(V(x, tie.y, 0.8), (0.07, 0.07, 1.6), .metal))
+                let post = max(1.6, tie.z + 0.1)
+                pieces.append(Plan.box(V(x, tie.y, post / 2), (0.07, 0.07, post), .metal))
                 pieces.append(Plan.box(V(x, tie.y, 0.02), (0.3, 0.3, 0.04), .metal))
                 pieces.append(Plan.rod(V(x, tie.y, tie.z), V(x, tie.y - 0.06, tie.z), 0.02, .dark))
             }
@@ -275,7 +278,8 @@ struct BenchUprightStaging: BodyStaging {
         let aside = x - shoulder.x
         var outside = V(x, shoulder.y, shoulder.z) + dir * max(0.05, reach * reach - aside * aside).squareRoot()
         if load == .landmine { outside.x = x }
-        let z = shoulder.z - 0.1 + sin(t) * 0.08
+        // A high-to-low band press starts at mid-chest height, so the hands travel down a little.
+        let z = load == .band && tilt < 0 ? shoulder.z - 0.06 : shoulder.z - 0.1 + sin(t) * 0.08
         let front = CableKit.front(h, at: z)
         let inside = V(close || load == .landmine ? x : shoulder.x * (load == .straps ? 2.2 : 1.15), min(front, shoulder.y) - (close ? 0.1 : 0.07), z)
         return (inside, outside)
