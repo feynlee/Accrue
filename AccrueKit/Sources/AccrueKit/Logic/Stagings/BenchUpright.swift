@@ -22,7 +22,7 @@ struct BenchUprightStaging: BodyStaging {
     static let postOut = 0.55, postBehind = 0.45
     /// The suspension straps' anchors: behind the shoulders, their height, and how far out to
     /// each side of the middle they hang from the bar, so each strap runs outside its shoulder.
-    static let strapBehind = 0.7, strapTop = 2.4, strapOut = 0.45
+    static let strapBehind = 0.7, strapTop = 2.4, strapOut = 0.6
     /// Where the toes stay on the floor in a suspension press, behind the middle: the body
     /// pivots on them as it leans.
     static let strapToes = 0.5
@@ -50,6 +50,8 @@ struct BenchUprightStaging: BodyStaging {
     /// The landmine's pivot on the floor; a lever machine's axle.
     private(set) var pivot: V?
     private(set) var leverRadius = 0.0
+    /// A suspension strap's fixed length from its anchor to the handle.
+    private(set) var strapLength = 0.0
 
     init?(_ guide: HowToGuide, _ body: Body3D) {
         let name = guide.exerciseName
@@ -163,6 +165,9 @@ struct BenchUprightStaging: BodyStaging {
             let anchor = V(0, mid.y + Self.strapBehind, Self.strapTop)
             wheels["r"] = anchor - V(Self.strapOut, 0, 0)
             wheels["l"] = anchor + V(Self.strapOut, 0, 0)
+            // The straps are set so the arms are straight at the first posture; they do not
+            // stretch, so the hands stay on a sphere about each anchor and the body leans in.
+            if let tie = wheels["r"] { strapLength = (line(h, "r", 1).outside - tie).length }
             pieces.append(Plan.rod(anchor - V(0.75, 0, 0), anchor + V(0.75, 0, 0), 0.02, .metal))
             for x in [-0.75, 0.75] {
                 pieces.append(Plan.box(V(x, anchor.y, anchor.z / 2), (0.06, 0.06, anchor.z), .metal))
@@ -243,14 +248,14 @@ struct BenchUprightStaging: BodyStaging {
         let t = tilt * .pi / 180
         let dir = V(0, -cos(t), sin(t))
         // Suspension handles a little outside the shoulders, so the straps clear them.
-        let x = close ? -m * 0.05 : load == .landmine ? -m * 0.04 : across ? m * 0.12 : load == .straps ? shoulder.x * 1.5 : shoulder.x
+        let x = close ? -m * 0.05 : load == .landmine ? -m * 0.04 : across ? m * 0.12 : load == .straps ? shoulder.x * 1.6 : shoulder.x
         let reach = body.reach(s, grip, bend: 8)
         let aside = x - shoulder.x
         var outside = V(x, shoulder.y, shoulder.z) + dir * max(0.05, reach * reach - aside * aside).squareRoot()
         if load == .landmine { outside.x = x }
         let z = shoulder.z - 0.1 + sin(t) * 0.08
         let front = CableKit.front(h, at: z)
-        let inside = V(close || load == .landmine ? x : shoulder.x * (load == .straps ? 1.9 : 1.15), min(front, shoulder.y) - (close ? 0.1 : 0.07), z)
+        let inside = V(close || load == .landmine ? x : shoulder.x * (load == .straps ? 2.2 : 1.15), min(front, shoulder.y) - (close ? 0.1 : 0.07), z)
         return (inside, outside)
     }
 
@@ -259,7 +264,7 @@ struct BenchUprightStaging: BodyStaging {
         var (g, h) = posed(pose)
         let u = progress(pose)
         let thorax = g["thorax"] ?? .identity
-        let flare = min(70, max(15, (pose.angles["shoulderAbd"] ?? 40) + (neutral ? -15 : 5))) * .pi / 180
+        let flare = min(85, max(15, (pose.angles["shoulderAbd"] ?? 40) + (neutral ? -15 : 5))) * .pi / 180
         var holds: [(at: V, across: V)] = []
         for (s, m) in [("r", 1.0), ("l", -1.0)] {
             guard let grip = grips[s] else { continue }
@@ -268,6 +273,15 @@ struct BenchUprightStaging: BodyStaging {
             let own = opposed && s == "l" ? 1 - u : u
             let a = line(h, s, m)
             var at = mix(a.outside, a.inside, own)
+            if load == .straps, let tie = wheels[s] {
+                // The hand goes where its strap, at its fixed length, meets the press line.
+                var lo = -0.6, hi = 1.4
+                for _ in 0..<40 {
+                    let k = (lo + hi) / 2
+                    if (a.inside + (a.outside - a.inside) * k - tie).length < strapLength { lo = k } else { hi = k }
+                }
+                at = a.inside + (a.outside - a.inside) * ((lo + hi) / 2)
+            }
             if load == .landmine, let pivot {
                 // Both hands on the sleeve's end, which swings about the pivot.
                 let from = V(0, at.y, at.z) - pivot

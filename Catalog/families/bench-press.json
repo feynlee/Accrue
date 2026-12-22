@@ -4897,7 +4897,7 @@
         {
           "t": 0.6,
           "phase": "In",
-          "trunk": 40,
+          "trunk": 45,
           "hipFlex": 0,
           "kneeFlex": 0,
           "shoulderFlex": -5,
@@ -4911,7 +4911,7 @@
             "elevation": -0.2,
             "upRot": 10
           },
-          "note": "Body leaning about 40°, still straight; hands beside the chest, elbows about 45° from the sides.",
+          "note": "Body still straight, leaning about 40-45°; the hands stay where the straps hold them, beside the chest; elbows about 45-60° out.",
           "refs": [
             "trx-chestpress",
             "ace-trxchest"
@@ -4960,7 +4960,7 @@
           "fix": "Keep the elbows about 45-60° from the sides, a little below the hands.",
           "why": "Wide elbows load the front of the shoulder and the AC joint.",
           "pose": {
-            "shoulderAbd": 35
+            "shoulderAbd": 50
           },
           "refs": [
             "haff2016",
@@ -4994,7 +4994,8 @@
           "why": "A sagging hip loads the lower back and loses the plank.",
           "pose": {
             "lumbar": -20,
-            "hipFlex": -15
+            "hipFlex": -15,
+            "trunk": -10
           },
           "refs": [
             "ace-trxchest"

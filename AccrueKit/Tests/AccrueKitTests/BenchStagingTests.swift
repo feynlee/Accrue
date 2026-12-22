@@ -258,8 +258,8 @@ struct BenchStagingTests {
         }
     }
 
-    /// A suspension press pivots on fixed toes, and each strap runs clear of the shoulders, the
-    /// neck and the head (the close-grip press, 1111, is pending).
+    /// A suspension press pivots on fixed toes, each strap keeps its length, and each strap runs
+    /// clear of the shoulders, the neck and the head (the close-grip press, 1111, is pending).
     @Test func suspensionPressPivotsOnItsToesWithTheStrapsClear() throws {
         for id in ["1073", "1124", "1126", "5738"] {
             let g = try guide(id)
@@ -272,6 +272,8 @@ struct BenchStagingTests {
                 for (i, hold) in holds.enumerated() {
                     let tie = try #require(staging.wheels[i == 0 ? "r" : "l"])
                     let run = (tie - hold.at).unit
+                    // The strap does not stretch: the hands stay on a sphere about the anchor.
+                    #expect(abs((tie - hold.at).length - staging.strapLength) < 0.005, "\(id) strap length \((tie - hold.at).length)")
                     for bone in ["humerus.r", "humerus.l", "neck"] {
                         #expect(off(try at(f, bone), handle: hold.at + (tie - hold.at) * 0.5, along: run,
                                     length: (tie - hold.at).length) > 0.09, "\(id) strap near \(bone)")
