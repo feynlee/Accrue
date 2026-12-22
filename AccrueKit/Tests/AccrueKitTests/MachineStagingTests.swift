@@ -512,7 +512,7 @@ struct MachineStagingTests {
     @Test func dipMachinePushesTheHandlesDownBesideTheHips() throws {
         for id in ["1451", "0591", "1871"] {
             let plan = try staged(id)
-            #expect(plan.staging is MachinePressStaging, "\(id)")
+            #expect(plan.staging is DipMachineStaging, "\(id)")
             let frames = loop(plan)
             try stays(frames, ["pelvis"], slack: 0.03)
             try stays(frames, ["foot.r", "foot.l"], slack: 0.002)
@@ -585,17 +585,18 @@ struct MachineStagingTests {
     }
 
     @Test func assistedMachineCarriesTheKneesOnItsPad() throws {
-        // Pull-ups kneeling and standing, and dips kneeling.
-        for (id, kneeling) in [("0017", true), ("0572", true), ("0015", true), ("1432", false), ("0019", true), ("2364", true)] {
+        // Pull-ups and dips, kneeling and standing.
+        for (id, kneeling) in [("0017", true), ("0572", true), ("0015", true), ("1432", false), ("0019", true), ("2364", true), ("1028", false)] {
             let plan = try staged(id)
             let staging = try #require(plan.staging as? MachineAssistStaging)
             #expect(staging.kneeling == kneeling, "\(id)")
             let frames = loop(plan)
             // The hands stay where the plain bars hold them: only the wrists turn about the bar.
             try stays(frames, ["hand.r", "hand.l"], slack: 0.06, jump: 0.12)
-            var tops: [Double] = [], plates: [Double] = []
+            var tops: [Double] = [], plates: [Double] = [], depths: [Double] = []
             for f in frames {
                 let pad = try #require(f.props.first { $0.shape == .box && $0.size[0] > 0.4 && $0.size[0] < 0.5 }, "\(id)")
+                depths.append(pad.center[1])
                 let top = pad.center[2] + pad.size[2] / 2
                 tops.append(top)
                 #expect(pad.center[2] - pad.size[2] / 2 > 0, "\(id) at \(f.t)")
@@ -616,6 +617,12 @@ struct MachineStagingTests {
             }
             let ride = (tops.max() ?? 0) - (tops.min() ?? 0)
             #expect(ride > 0.2, "\(id) \(ride)")
+            // The pad runs on upright rails: it does not move forward or back, and the feet stay on their spot.
+            #expect((depths.max() ?? 0) - (depths.min() ?? 0) < 0.001, "\(id)")
+            for s in ["r", "l"] {
+                let moved = try sweep(frames, "foot.\(s)", 1)
+                #expect(moved < 0.01, "\(id) \(moved)")
+            }
             // The plates are up when the body is down.
             let lowest = try #require(tops.indices.min { tops[$0] < tops[$1] })
             #expect(plates[lowest] == plates.max(), "\(id)")

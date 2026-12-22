@@ -16986,7 +16986,8 @@
   "name": "wide-grip chest dip on high parallel bars",
   "mods": {
    "grip": "wide"
-  }
+  },
+  "subtype": "wide"
  },
  "2364": {
   "family": "dip",
@@ -16996,7 +16997,7 @@
    "position": "kneeling",
    "grip": "wide"
   },
-  "subtype": "assisted-chest"
+  "subtype": "assisted-wide"
  },
  "2365": {
   "family": "pullover",

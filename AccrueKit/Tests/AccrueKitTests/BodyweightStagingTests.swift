@@ -61,7 +61,7 @@ struct BodyweightStagingTests {
         // The starter pull-up keeps its own staging.
         #expect(try kind("pull-up") is PullUpStaging)
         // Rings, balls, one arm, jumps and climbs are other pictures.
-        for name in ["ring dips", "one arm dip", "korean dips", "triceps dips floor",
+        for name in ["one arm dip", "elbow dips", "exercise ball dip", "bench dip on floor",
                      "push-up (on stability ball)", "clap push up", "single arm push-up", "push-up (wall)", "pike push up",
                      "muscle up", "rope climb", "one arm chin-up",
                      "rear pull-up", "archer pull up", "hanging toes to bar", "captains chair leg raise"] {
