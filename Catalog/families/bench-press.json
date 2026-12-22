@@ -424,6 +424,7 @@
           },
           "note": "Sitting tall against the back rest, arms straight forward and down, hands at the level of the lower chest.",
           "refs": [
+            "ace-seateddecline",
             "haff2016",
             "noteboom2024"
           ]
@@ -435,7 +436,7 @@
           "hipFlex": 95,
           "kneeFlex": 90,
           "shoulderFlex": 0,
-          "shoulderAbd": 55,
+          "shoulderAbd": 26,
           "shoulderRot": 0,
           "elbowFlex": 95,
           "forearm": 60,
@@ -445,8 +446,9 @@
             "elevation": -0.2,
             "upRot": 10
           },
-          "note": "Hands beside the lower chest, elbows about 45° from the sides.",
+          "note": "Hands beside the lower chest; elbows below the shoulders, about 45-60° from the sides, in line behind the hands.",
           "refs": [
+            "ace-seateddecline",
             "faigenbaum2009",
             "noteboom2024"
           ]
@@ -496,7 +498,7 @@
         },
         {
           "joint": "elbows",
-          "cue": "Elbows about 45-60° from your sides, a little below the hands.",
+          "cue": "Elbows about 45-60° from your sides, below the shoulders and in line behind the hands.",
           "why": "Less abduction keeps the shoulder out of the end range where pain and injury are reported.",
           "refs": [
             "noteboom2024",
@@ -509,6 +511,7 @@
           "cue": "Press forward and down to straight arms; keep the back on the pad.",
           "why": "The downward path puts more of the work on the lower chest.",
           "refs": [
+            "ace-seateddecline",
             "haff2016"
           ]
         },
@@ -517,6 +520,7 @@
           "cue": "Back, hips and head against the pad, feet flat on the floor.",
           "why": "The pad is the base; leaving it turns the press into a back arch.",
           "refs": [
+            "ace-seateddecline",
             "haff2016"
           ]
         }
@@ -526,10 +530,10 @@
           "id": "flare",
           "name": "Elbows flare out",
           "looks": "Elbows go straight out to the sides, level with the shoulders, with the hands at the chest.",
-          "fix": "Keep the elbows about 45-60° from the sides, a little below the hands.",
+          "fix": "Keep the elbows about 45-60° from the sides, below the shoulders and in line behind the hands.",
           "why": "Wide elbows load the front of the shoulder and the AC joint.",
           "pose": {
-            "shoulderAbd": 35
+            "shoulderAbd": 60
           },
           "refs": [
             "haff2016",
@@ -4152,6 +4156,186 @@
       ]
     },
     {
+      "id": "seated-cable",
+      "name": "Seated cable chest press",
+      "match": "cable seated chest",
+      "change": "Sitting upright against a back pad between two cable stacks, a handle in each hand, the cables from behind at chest height; press straight forward at mid-chest.",
+      "keyframes": [
+        {
+          "t": 0.0,
+          "phase": "Out",
+          "trunk": -10,
+          "hipFlex": 95,
+          "kneeFlex": 90,
+          "shoulderFlex": 68,
+          "shoulderAbd": 20,
+          "shoulderRot": 0,
+          "elbowFlex": 8,
+          "forearm": 60,
+          "wristExt": 10,
+          "scapula": {
+            "protraction": -0.3,
+            "elevation": -0.2,
+            "upRot": 15
+          },
+          "note": "Sitting tall against the back pad, arms straight in front at mid-chest height, the cables taut from behind.",
+          "refs": [
+            "ace-seatedcable",
+            "haff2016",
+            "noteboom2024"
+          ]
+        },
+        {
+          "t": 0.6,
+          "phase": "In",
+          "trunk": -10,
+          "hipFlex": 95,
+          "kneeFlex": 90,
+          "shoulderFlex": -40,
+          "shoulderAbd": 28,
+          "shoulderRot": 10,
+          "elbowFlex": 115,
+          "forearm": 60,
+          "wristExt": 10,
+          "scapula": {
+            "protraction": -0.8,
+            "elevation": -0.2,
+            "upRot": 10
+          },
+          "note": "Hands beside the mid-chest; elbows below the shoulders, about 45-60° from the sides and a little below the hands.",
+          "refs": [
+            "ace-seatedcable",
+            "faigenbaum2009",
+            "noteboom2024"
+          ]
+        },
+        {
+          "t": 1.0,
+          "trunk": -10,
+          "hipFlex": 95,
+          "kneeFlex": 90,
+          "shoulderFlex": 68,
+          "shoulderAbd": 20,
+          "shoulderRot": 0,
+          "elbowFlex": 8,
+          "forearm": 60,
+          "wristExt": 10,
+          "scapula": {
+            "protraction": -0.3,
+            "elevation": -0.2,
+            "upRot": 15
+          }
+        }
+      ],
+      "steps": [
+        {
+          "phase": "Out",
+          "text": "Sit tall with your back against the pad and press both handles straight forward until your arms are almost straight."
+        },
+        {
+          "phase": "In",
+          "text": "Let the handles come back under control until they are beside your mid-chest, then press again."
+        }
+      ],
+      "mistakes": [
+        {
+          "id": "flare",
+          "name": "Elbows flare out",
+          "looks": "Elbows go straight out to the sides, level with the shoulders, with the hands at the chest.",
+          "fix": "Keep the elbows about 45-60° from the sides, a little below the hands.",
+          "why": "Wide elbows load the front of the shoulder and the AC joint.",
+          "pose": {
+            "shoulderAbd": 55,
+            "shoulderFlex": 30,
+            "shoulderRot": -85
+          },
+          "refs": [
+            "haff2016",
+            "noteboom2024"
+          ],
+          "phase": "In"
+        },
+        {
+          "id": "shrug",
+          "name": "Shoulders shrug up",
+          "looks": "At arms' length the shoulders rise toward the ears and roll forward.",
+          "fix": "Keep the shoulder blades back and down as the arms straighten.",
+          "why": "Shrugging moves the work to the upper trapezius and pinches the front of the shoulder.",
+          "pose": {
+            "scapula": {
+              "protraction": 1.5,
+              "elevation": 1.6
+            }
+          },
+          "refs": [
+            "haff2016",
+            "noteboom2024"
+          ],
+          "phase": "Out"
+        },
+        {
+          "id": "back-arch",
+          "name": "Lower back arches",
+          "looks": "The chest comes forward off the back pad and the lower back arches as the hands go out.",
+          "fix": "Keep the hips back and the back flat against the pad.",
+          "why": "It moves the load to the lower back and takes the chest out of the press.",
+          "pose": {
+            "lumbar": -20,
+            "trunk": 6
+          },
+          "refs": [
+            "haff2016",
+            "noteboom2024"
+          ],
+          "phase": "Out"
+        }
+      ],
+      "setup": [
+        "Set both pulleys at chest height and sit on the bench between them, back against the pad.",
+        "Feet flat on the floor; take a handle in each hand beside the mid-chest.",
+        "Shoulder blades pulled back and down."
+      ],
+      "cues": [
+        {
+          "joint": "shoulder blades",
+          "cue": "Keep them back and down as the arms straighten; do not let the shoulders shrug or roll forward.",
+          "why": "A retracted, depressed scapula lowers shoulder shear and keeps the work on the chest.",
+          "refs": [
+            "noteboom2024",
+            "haff2016"
+          ]
+        },
+        {
+          "joint": "elbows",
+          "cue": "Elbows about 45-60° from your sides, a little below the hands.",
+          "why": "Less abduction keeps the shoulder out of the end range where pain and injury are reported.",
+          "refs": [
+            "noteboom2024",
+            "fees1998",
+            "faigenbaum2009"
+          ]
+        },
+        {
+          "joint": "hand path",
+          "cue": "Press straight forward at mid-chest height until the arms are almost straight.",
+          "why": "Handles at mid-chest keep the arm angles of a flat bench press.",
+          "refs": [
+            "ace-seatedcable",
+            "haff2016"
+          ]
+        },
+        {
+          "joint": "body",
+          "cue": "Back, hips and head against the pad, feet flat on the floor.",
+          "why": "The pad is the base; leaving it turns the press into a back arch.",
+          "refs": [
+            "ace-seatedcable",
+            "haff2016"
+          ]
+        }
+      ]
+    },
+    {
       "id": "seated",
       "name": "Seated chest press",
       "match": "seated|seating|lever|machine|chair|hammer chest",
@@ -4176,6 +4360,7 @@
           },
           "note": "Sitting tall against the back rest, arms straight in front at mid-chest height, shoulder blades back.",
           "refs": [
+            "ace-seatedchest",
             "haff2016",
             "noteboom2024"
           ]
@@ -4187,7 +4372,7 @@
           "hipFlex": 95,
           "kneeFlex": 90,
           "shoulderFlex": 0,
-          "shoulderAbd": 55,
+          "shoulderAbd": 30,
           "shoulderRot": 0,
           "elbowFlex": 95,
           "forearm": 60,
@@ -4197,8 +4382,9 @@
             "elevation": -0.2,
             "upRot": 10
           },
-          "note": "Hands beside the mid-chest, elbows a little behind the body and about 45-60° from the sides.",
+          "note": "Hands beside the mid-chest; elbows below the shoulders, about 45-60° from the sides and a little below the hands.",
           "refs": [
+            "ace-seatedchest",
             "faigenbaum2009",
             "noteboom2024"
           ]
@@ -4239,7 +4425,7 @@
           "fix": "Keep the elbows about 45-60° from the sides, a little below the hands.",
           "why": "Wide elbows load the front of the shoulder and the AC joint.",
           "pose": {
-            "shoulderAbd": 35
+            "shoulderAbd": 55
           },
           "refs": [
             "haff2016",
@@ -4312,6 +4498,7 @@
           "cue": "Press straight forward at mid-chest height until the arms are straight; do not lock out hard.",
           "why": "The handles at mid-chest keep the arm angles of a flat bench press.",
           "refs": [
+            "ace-seatedchest",
             "haff2016"
           ]
         },
@@ -4320,6 +4507,7 @@
           "cue": "Back, hips and head against the pad, feet flat on the floor.",
           "why": "The pad is the base; leaving it turns the press into a back arch.",
           "refs": [
+            "ace-seatedchest",
             "haff2016"
           ]
         }

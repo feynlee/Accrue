@@ -165,7 +165,7 @@ enum CableStagings {
             let said = said.subtracting(["v", "3"])
             let flat = said.isSubset(of: ["cable", "bench", "press", "lying", "close"]) && has("bench", "lying")
             switch guide.subtypeID {
-            case "seated" where said == ["cable", "seated", "chest", "press"]:
+            case "seated-cable" where said == ["cable", "seated", "chest", "press"]:
                 return CableHandlesStaging(guide, body, on: .seat(back: true), pulleys: .chest)
             case "incline" where said == ["cable", "incline", "bench", "press"]:
                 return CableHandlesStaging(guide, body, on: .supine(tilt: 30), pulleys: .low)

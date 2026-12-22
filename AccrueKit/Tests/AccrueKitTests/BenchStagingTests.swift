@@ -294,6 +294,16 @@ struct BenchStagingTests {
             let f = staging.solve(out).frame
             let rise = try at(f, "hand.r").z - (try at(f, "humerus.r")).z
             #expect(rise < 0 && rise > -0.16, "\(id) hands \(rise) from the shoulders")
+            // In: hands at mid-chest, elbows well below the shoulders and a little below the
+            // hands, the upper arm 45-60 deg from the trunk (ACE seated chest press; Noteboom 2024).
+            let back = try #require(g.keyframes.first { $0.phase == "In" }?.pose)
+            let i = staging.solve(back).frame
+            let shoulder = try at(i, "humerus.r"), elbow = try at(i, "ulna.r"), hand = try at(i, "hand.r")
+            let trunk = (try at(i, "neck")) - (try at(i, "pelvis"))
+            let upper = elbow - shoulder
+            let arm = acos(max(-1, min(1, -upper.dot(trunk) / (upper.length * trunk.length)))) * 180 / .pi
+            #expect(arm > 42 && arm < 60, "\(id) upper arm \(arm) deg from the trunk")
+            #expect(elbow.z < shoulder.z - 0.12 && elbow.z < hand.z, "\(id) elbow \(elbow.z) shoulder \(shoulder.z) hand \(hand.z)")
         }
     }
 

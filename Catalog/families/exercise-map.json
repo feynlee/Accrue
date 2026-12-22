@@ -16175,7 +16175,7 @@
  "2144": {
   "family": "bench-press",
   "name": "cable seated chest press",
-  "subtype": "seated",
+  "subtype": "seated-cable",
   "equipment": "cable-stack",
   "mods": {
    "position": "seated"
