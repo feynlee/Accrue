@@ -160,8 +160,9 @@ struct BentRowStaging: BodyStaging {
         progress = ["r": FreeWeightRange(guide.keyframes, "elbowFlex"),
                     "l": FreeWeightRange(guide.keyframes, sub?.hasPrefix("alternating") == true || sub == "gorilla"
                                          ? "elbowFlexL" : "elbowFlex")]
-        // The Pendlay row is done with the chest level with the floor.
-        lean = words.contains("pendlay") ? 84 : nil
+        // The Pendlay row is done with the chest level with the floor, low enough for the plates
+        // to rest on it between the pulls.
+        lean = words.contains("pendlay") ? 87 : nil
         // Each bell stands on the floor under its handle; dumbbells stand on blocks as high.
         rest = gorilla ? RenegadeRowStaging.bellHandle : nil
 
@@ -267,11 +268,14 @@ struct BentRowStaging: BodyStaging {
         fixed = p
     }
 
+    /// How much more the knees bend with the lean above, in degrees, so that the plates reach the floor.
+    static let deeper = 6.0
     static func leaning(_ pose: JointPose, _ lean: Double?) -> JointPose {
         guard let lean else { return pose }
         var pose = pose
         let extra = lean - (pose.angles["trunk"] ?? lean)
         pose.angles["trunk"] = lean
+        pose.angles["kneeFlex"] = (pose.angles["kneeFlex"] ?? 0) + deeper
         pose.angles["hipFlex"] = (pose.angles["hipFlex"] ?? 90) + extra
         return pose
     }
