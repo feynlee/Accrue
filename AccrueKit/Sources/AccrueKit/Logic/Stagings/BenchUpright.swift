@@ -61,6 +61,8 @@ struct BenchUprightStaging: BodyStaging {
     /// The landmine's pivot on the floor; a lever machine's axle.
     private(set) var pivot: V?
     private(set) var leverRadius = 0.0
+    /// A lever machine's arms: how far out to each side they hang from the axle.
+    private(set) var leverHalf = 0.0
     /// A suspension strap's fixed length from its anchor to the handle.
     private(set) var strapLength = 0.0
 
@@ -89,7 +91,7 @@ struct BenchUprightStaging: BodyStaging {
         guard let r = body.grip("r", radius: radius), let l = body.grip("l", radius: radius) else { return nil }
         self.body = body
         grips = ["r": r, "l": l]
-        if palms {
+        if load == .hands {
             guard let fr = body.grip("r", radius: Self.palmRadius), let fl = body.grip("l", radius: Self.palmRadius) else { return nil }
             func flat(_ g: HandGrip) -> [String: Body3D.M] {
                 let back = M.axis(g.across, Self.fingerBack * Self.palmInward)
@@ -167,6 +169,7 @@ struct BenchUprightStaging: BodyStaging {
             pivot = axle
             leverRadius = (V(0, a.inside.y, a.inside.z) - axle).length
             let x = Self.leverX(h)
+            leverHalf = x
             for side in [-1.0, 1.0] {
                 pieces.append(Plan.box(V(side * (x + 0.06), axle.y, axle.z / 2), (0.08, 0.08, axle.z), .metal))
                 pieces.append(Plan.box(V(side * (x + 0.06), axle.y, 0.02), (0.1, 0.8, 0.04), .metal))
@@ -223,6 +226,8 @@ struct BenchUprightStaging: BodyStaging {
     }
 
     /// The lever arms stand just outside the shoulders.
+    /// The lever machine's grip, from its arm in toward the middle.
+    static let leverGrip = 0.19
     static func leverX(_ h: [String: V]) -> Double { abs(h["humerus.r"]?.x ?? 0.2) + 0.12 }
 
     /// The body as the keyframes pose it, standing on both feet or sitting on the seat; one
@@ -379,7 +384,15 @@ struct BenchUprightStaging: BodyStaging {
                 holds.append((p.at, p.across))
                 continue
             }
-            body.hold(s, grip, at: at, across: across, pole: pole, &g, h)
+            var held = grip
+            if load == .hands, let flat = flatFingers[s] {
+                // Empty hands (push and pull) stay open with the wrist straight, not curled
+                // round a handle.
+                held.turns = flat
+                held.wristBack = 0
+                for bone in ["f1a", "f1b", "f1c"] { held.turns["\(bone).\(s)"] = .identity }
+            }
+            body.hold(s, held, at: at, across: across, pole: pole, &g, h)
             holds.append((at, across))
         }
         h = body.place(g, root: h["pelvis"] ?? V(0, 0, 0))
@@ -399,14 +412,15 @@ struct BenchUprightStaging: BodyStaging {
                 p.append(Plan.rod(hold.at, rim, CableKit.cable, .cable))
             }
         case .lever:
-            guard let pivot, let h = frame.heads["humerus.r"] else { break }
-            let x = abs(h[0]) + 0.12
+            guard let pivot else { break }
+            // The machine is rigid: its arms and grips keep their place and length in every frame.
+            let x = leverHalf
             for hold in holds {
                 // Each arm runs from the axle down to its handle, the plates on a horn by the handle.
                 let side: Double = hold.at.x < 0 ? -1 : 1
                 let hinge = pivot + V(side * x, 0, 0), end = V(side * x, hold.at.y, hold.at.z)
                 p.append(Plan.rod(hinge, end, 0.025, .metal))
-                p.append(Plan.rod(end, hold.at - V(side * 0.07, 0, 0), BenchStagings.dumbbellHandle, .dark))
+                p.append(Plan.rod(end, end - V(side * Self.leverGrip, 0, 0), BenchStagings.dumbbellHandle, .dark))
                 let horn = hinge + (end - hinge) * 0.4
                 p.append(Plan.rod(horn, horn + V(side * 0.12, 0, 0), 0.02, .metal))
                 p.append(Plan.disc(horn + V(side * 0.08, 0, 0), axis: V(1, 0, 0), radius: 0.2, thickness: 0.04, .dark))

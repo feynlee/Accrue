@@ -133,12 +133,7 @@
       "looks": "Shoulder blades come off the bench and the shoulders rise toward the ears and forward (clearest from the front and the side: the shoulders ride up toward the bar).",
       "fix": "Reset: pull the blades back and down before each rep.",
       "why": "Losing retraction raises shear on the shoulder joint and rotator cuff demand.",
-      "pose": {
-        "scapula": {
-          "protraction": 2.6,
-          "elevation": 1.5
-        }
-      },
+      "pose": null,
       "detect": {
         "metric": "scapRetraction",
         "bad": "> -0.2"
