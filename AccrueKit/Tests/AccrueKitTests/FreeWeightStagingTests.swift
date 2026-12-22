@@ -703,6 +703,79 @@ struct FreeWeightStagingTests {
         #expect(FreeWeightStagings.make(try guide("0861"), body) == nil)
     }
 
+    /// The postures of a row that the app shows, by name.
+    private func postures(_ id: String) throws -> [String: BodyFrame] {
+        let g = try guide(id).armsInTurn(), plan = PropPlan(guide: g, body: body)
+        var out: [String: BodyFrame] = [:]
+        for shot in KeyPoses(g).shots {
+            if let phase = shot.keyframe.phase, out[phase] == nil { out[phase] = plan.frame(shot.pose, at: shot.start).0 }
+        }
+        return out
+    }
+
+    @Test func twistingRowsTurnTheChestTowardTheWorkingArm() throws {
+        /// How far the right shoulder is in front of the left one; the body looks toward -y.
+        func ahead(_ f: BodyFrame) throws -> Double { try at(f, "humerus.l").y - at(f, "humerus.r").y }
+        // A right-arm row: the working shoulder reaches forward, then goes back past the other one.
+        for (id, reach, squeeze) in [("1210", "Reach", "Squeeze"), ("1212", "Reach", "Squeeze"), ("4146", "Reach", "Squeeze"),
+                                     ("1205", "Reach", "Squeeze"), ("9875", "Reach", "Squeeze"), ("0990", "Reach", "Squeeze"),
+                                     ("1086", "Open", "Top")] {
+            let p = try postures(id)
+            let far = try ahead(#require(p[reach])), near = try ahead(#require(p[squeeze]))
+            #expect(far > 0.08 && near < -0.05, "\(id) reach \(far) squeeze \(near)")
+        }
+        // Square at the start, then toward the pulling side.
+        for (id, right, left) in [("0236", "Squeeze", nil), ("2464", "Right", "Left"), ("3325", "Squeeze", "Other side")] as [(String, String, String?)] {
+            let p = try postures(id)
+            #expect(abs(try ahead(#require(p["Reach"]))) < 0.02, "\(id)")
+            #expect(try ahead(#require(p[right])) < -0.08, "\(id)")
+            if let left { #expect(try ahead(#require(p[left])) > 0.08, "\(id)") }
+        }
+        // Bent over, the working shoulder comes up.
+        let p = try postures("5867")
+        for (phase, up, down) in [("Squeeze", "r", "l"), ("Other side", "l", "r")] {
+            let f = try #require(p[phase])
+            #expect(try at(f, "humerus.\(up)").z > at(f, "humerus.\(down)").z + 0.08, "\(phase)")
+        }
+    }
+
+    @Test func cableRowElbowsStayCloseHalfway() throws {
+        for (id, wide) in [("0189", 0.1), ("1319", 0.1), ("3859", 0.2), ("4011", 0.2), ("4367", 0.1), ("4368", 0.1), ("4147", 0.1),
+                           ("1210", 0.1), ("1212", 0.1)] {
+            let p = try postures(id)
+            for phase in ["Pull", "Lower"] {
+                let f = try #require(p[phase])
+                let up = (try at(f, "neck") - at(f, "thorax")).unit, arm = try at(f, "ulna.r") - at(f, "humerus.r")
+                #expect(-arm.dot(up) > 0.145, "\(id) \(phase) elbow toward the hip \(-arm.dot(up))")
+                #expect(-arm.x < wide, "\(id) \(phase) elbow out \(-arm.x)")
+            }
+        }
+    }
+
+    @Test func rowHandsGoStraightBetweenPostures() throws {
+        // The hand's way from one posture to the next has no detour.
+        for id in ["1210", "1212", "0236", "1205", "4147", "0189", "3859", "4368", "6776"] {
+            let g = try guide(id).armsInTurn(), plan = PropPlan(guide: g, body: body), keys = KeyPoses(g)
+            func hand(_ t: Double) throws -> V { try at(plan.frame(keys.pose(at: t), at: t).0, "hand.r") }
+            for (a, b) in zip(keys.shots, keys.shots.dropFirst()) {
+                let start = b.start, end = b.start + min(keys.blend, (b.start - a.start) * 0.5)
+                let way = try (0...12).map { try hand(start + (end - start) * Double($0) / 12) }
+                let path = zip(way, way.dropFirst()).map { ($1 - $0).length }.reduce(0, +)
+                #expect(path < max(0.05, (way[12] - way[0]).length * 1.2 + 0.01), "\(id) at \(b.start): \(path)")
+            }
+        }
+    }
+
+    @Test func palmsFacingOnUprightRowHandlesHaveTheThumbUp() throws {
+        for id in ["0214", "0234", "0930", "0988", "10668", "1212", "1318", "3325", "4147", "6511", "6776", "7564", "7587", "7597", "0861"] {
+            let f = try #require(try postures(id).first { $0.key == "Reach" || $0.key == "Spread" }).value
+            #expect(try at(f, "f2a.r").z > at(f, "f5a.r").z + 0.02, "\(id)")
+        }
+        // A landmine's bar runs forward out of the fist: the thumb points to the plate.
+        let f = try #require(try postures("4038")["Reach"])
+        #expect(try at(f, "f2a.r").y < at(f, "f5a.r").y - 0.03)
+    }
+
     @Test func rigidRowLeversKeepTheirLength() throws {
         // The incline bar, Smith and lever rows lie on the pad; the T-bar's lever turns on its
         // axle. Every rigid rod long enough to be a lever or a bar keeps its length.

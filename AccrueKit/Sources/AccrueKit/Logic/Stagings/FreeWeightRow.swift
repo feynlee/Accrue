@@ -1390,8 +1390,9 @@ struct StandingRowStaging: BodyStaging {
                   let carried = CardioSkiErgStaging.carried(s, g, h, grips) else { continue }
             let bend = pose.angles[s == "r" ? "elbowFlex" : "elbowFlexL"] ?? pose.angles["elbowFlex"] ?? 0
             ats[s] = shoulder + (carried - shoulder).unit * body.reach(s, grip, bend: bend)
-            if delt, let at = ats[s] {
-                // The hand comes back level with the shoulder, the elbow out wide.
+            if delt {
+                // The hand comes straight back level with the shoulder, the elbow out wide.
+                let at = shoulder + ((ties[s] ?? carried) - shoulder).unit * body.reach(s, grip, bend: 5)
                 var top = Self.deltTop
                 top.x *= s == "r" ? 1 : -1
                 let u = min(1, max(0, (bend - 5) / 100))

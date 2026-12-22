@@ -386,6 +386,10 @@ struct BentRowStaging: BodyStaging {
                 var beside = beside
                 beside.x *= m
                 var start = low + V(-m * half, 0, 0)
+                // When the chest turns, each weight hangs from its own shoulder.
+                if pose.angles["trunkRot"] ?? 0 != 0, let own = h["humerus.\(s)"] {
+                    start.z += own.z - lifter.shoulders(h).0.z
+                }
                 if let rest { start.z = rest }
                 // A weight that stands on the floor does not move with the trunk.
                 if let at = stands[s] { start = at }
@@ -1058,7 +1062,7 @@ struct ChestCableRowStaging: BodyStaging {
         if oneArm, let shoulder = h["humerus.l"] {
             // A grip on a post under the left shoulder. The elbow is bent, so the hand stays on
             // the grip as the shoulder blades move and when the chest comes off the pad.
-            let at = shoulder + V(0.02, 0, -body.reach("l", l, bend: 70))
+            let at = shoulder + V(0.02, 0, -body.reach("l", l, bend: 76))
             rest = at
             p.append(Plan.rod(at - V(0, 0.07, 0), at + V(0, 0.07, 0), 0.016, .dark))
             p.append(Plan.rod(at + V(0.03, 0, 0), V(at.x + 0.03, at.y, 0), 0.02, .metal))

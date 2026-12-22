@@ -2260,10 +2260,6 @@
   "cite": "Fitwill. Inverted row with straps. Accessed 2026-12-22.",
   "url": "https://fitwill.app/exercise/0498/inverted-row-with-straps/"
  },
- "fitwill-bandinverted": {
-  "cite": "Fitwill. Resistance band inverted row. Accessed 2026-12-22.",
-  "url": "https://fitwill.app/exercise/4379/resistance-band-inverted-row/"
- },
  "fitwill-bandrenegade": {
   "cite": "Fitwill. Resistance band renegade row. Accessed 2026-12-22.",
   "url": "https://fitwill.app/exercise/8224/resistance-band-renegade-row/"
@@ -2371,5 +2367,9 @@
  "loadmuscle-vbartwistrow": {
   "cite": "LoadMuscle. Cable standing twist row (V-bar). Accessed 2026-12-22.",
   "url": "https://loadmuscle.com/exercises/cable-standing-twist-row-v-bar"
+ },
+ "stack-bandinverted": {
+  "cite": "STACK. Build back strength and core stability with the banded inverted row. Accessed 2026-12-22.",
+  "url": "https://www.stack.com/?p=276091"
  }
 }
