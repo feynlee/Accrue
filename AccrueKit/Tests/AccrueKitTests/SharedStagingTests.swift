@@ -390,4 +390,38 @@ struct SharedStagingTests {
             }
         }
     }
+
+    @Test func aLeverMachinesArmsTakeTurnsWhenTheKeyframesDo() throws {
+        let ex = try #require(catalog.exercises.first { $0.id == "0571" })
+        var g = try #require(catalog.howTo(for: ex))
+        // The family's rep with the right arm, then with the left; the other arm stays long.
+        let reach = Keyframe(t: 0, pose: JointPose(angles: ["shoulderFlex": 80, "shoulderAbd": 10, "elbowFlex": 5, "elbowFlexL": 5]))
+        func bent(_ t: Double, _ r: Double, _ l: Double) -> Keyframe {
+            var p = reach.pose
+            p.angles["elbowFlex"] = r
+            p.angles["elbowFlexL"] = l
+            p.scapula = Scapula(protraction: r > 50 || l > 50 ? -0.9 : 0.7, elevation: 0, upRot: 5)
+            return Keyframe(t: t, pose: p)
+        }
+        g.keyframes = [bent(0, 5, 5), bent(0.25, 105, 5), bent(0.5, 5, 5), bent(0.75, 5, 105), bent(1, 5, 5)]
+        let staging = try #require(PropPlan(guide: g, body: body).staging as? MachinePressStaging)
+        #expect(staging.apart)
+        let rest = staging.frame(g.keyframes[0].pose), right = staging.frame(g.keyframes[1].pose), left = staging.frame(g.keyframes[3].pose)
+        func moved(_ a: BodyFrame, _ b: BodyFrame, _ s: String) throws -> Double { (try at(a, "hand.\(s)") - (try at(b, "hand.\(s)"))).length }
+        #expect(try moved(right.body, rest.body, "r") > 0.3)
+        #expect(try moved(right.body, rest.body, "l") < 0.01, "the left hand moved while the right pulled")
+        #expect(try moved(left.body, rest.body, "l") > 0.3)
+        #expect(try moved(left.body, rest.body, "r") < 0.01, "the right hand moved while the left pulled")
+        // The two reps mirror each other.
+        let r = try at(right.body, "hand.r"), l = try at(left.body, "hand.l")
+        #expect((V(-r.x, r.y, r.z) - l).length < 0.01)
+        // Both hands stay on their handles, and the arms' length does not change.
+        for f in [rest, right, left] {
+            for s in ["r", "l"] {
+                let fist = try at(f.body, "f3a.\(s)")
+                let grips = f.props.filter { $0.finish == .dark && $0.shape == .cylinder }.map { (V($0.center) - fist).length }
+                #expect((grips.min() ?? 1) < 0.07, "\(s) hand off its handle")
+            }
+        }
+    }
 }
