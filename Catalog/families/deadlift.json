@@ -34,7 +34,7 @@
   ],
   "setup": [
     "Feet hip width, the bar over the middle of your feet, close to your shins.",
-    "Push your hips back and bend your knees until your hands reach the bar just outside your legs.",
+    "Push your hips back and bend your knees until your hands reach the bar just outside your legs; hips stay above the knees.",
     "Chest up, back flat, shoulders over or just in front of the bar.",
     "Pull the slack out of the bar: arms long, armpits squeezed, brace your belly."
   ],
@@ -298,7 +298,7 @@
             "protraction": -0.2,
             "elevation": -0.3
           },
-          "note": "Bar at the knees between the legs; knees out over the toes; hips and chest rise together; hips square.",
+          "note": "Bar at mid-thigh between the legs; knees out over the toes; hips and chest rise together; hips square.",
           "refs": [
             "barbend-jefferson",
             "masterclass-jefferson"
@@ -465,6 +465,35 @@
             "usawa-jefferson"
           ],
           "phase": "Pull"
+        }
+      ],
+      "cues": [
+        {
+          "joint": "knees",
+          "cue": "Knees out over the toes all the way up.",
+          "why": "Knees that fall in load the knee badly and lose drive from the hips.",
+          "refs": [
+            "barbend-jefferson",
+            "masterclass-jefferson"
+          ]
+        },
+        {
+          "joint": "trunk",
+          "cue": "Chest faces forward; do not twist toward the front foot.",
+          "why": "The lift is done square; the mixed hold tempts the trunk to turn.",
+          "refs": [
+            "usawa-jefferson",
+            "barbend-jefferson"
+          ]
+        },
+        {
+          "joint": "back",
+          "cue": "Flat back from start to finish.",
+          "why": "Spine loads in a heavy pull are very high; a neutral spine keeps them on the strongest posture.",
+          "refs": [
+            "cholewicki1991",
+            "mcgill2009b"
+          ]
         }
       ]
     },
@@ -653,6 +682,26 @@
             "masterclass-hack-squat"
           ],
           "phase": "Pull"
+        }
+      ],
+      "cues": [
+        {
+          "joint": "chest",
+          "cue": "Chest up; the bar slides up the back of your legs.",
+          "why": "A tall trunk keeps the bar under the hips behind the legs.",
+          "refs": [
+            "loadmuscle-behind-back-deadlift",
+            "masterclass-hack-squat"
+          ]
+        },
+        {
+          "joint": "back",
+          "cue": "Flat back from start to finish.",
+          "why": "Spine loads in a heavy pull are very high; a neutral spine keeps them on the strongest posture.",
+          "refs": [
+            "cholewicki1991",
+            "mcgill2009b"
+          ]
         }
       ]
     },
@@ -848,6 +897,35 @@
             "edington2018"
           ],
           "phase": "Bottom"
+        }
+      ],
+      "cues": [
+        {
+          "joint": "front foot",
+          "cue": "Most of your weight on the front foot; the back toes only steady you.",
+          "why": "The front leg does the hinge; the back foot is only a kickstand.",
+          "refs": [
+            "catalyst-staggered-rdl",
+            "nfpt-kickstand-rdl"
+          ]
+        },
+        {
+          "joint": "handles",
+          "cue": "Handles straight down at your sides.",
+          "why": "At your sides the handles stay in line with the front foot.",
+          "refs": [
+            "strengthlog-trapbar",
+            "nfpt-kickstand-rdl"
+          ]
+        },
+        {
+          "joint": "back",
+          "cue": "Flat back from start to finish.",
+          "why": "Spine loads in a heavy pull are very high; a neutral spine keeps them on the strongest posture.",
+          "refs": [
+            "cholewicki1991",
+            "mcgill2009b"
+          ]
         }
       ]
     },
@@ -1184,6 +1262,26 @@
           ],
           "phase": "Row"
         }
+      ],
+      "cues": [
+        {
+          "joint": "row",
+          "cue": "Row the handle to the side of your waist, elbow close; shoulders level.",
+          "why": "The row works the back of the shoulder and upper back without turning the trunk.",
+          "refs": [
+            "loadmuscle-band-deadlift-row",
+            "loadmuscle-resistance-band-deadlift-row"
+          ]
+        },
+        {
+          "joint": "back",
+          "cue": "Flat back from start to finish.",
+          "why": "Spine loads in a heavy pull are very high; a neutral spine keeps them on the strongest posture.",
+          "refs": [
+            "cholewicki1991",
+            "mcgill2009b"
+          ]
+        }
       ]
     },
     {
@@ -1354,6 +1452,26 @@
             "coratella2022"
           ],
           "phase": "Bottom"
+        }
+      ],
+      "cues": [
+        {
+          "joint": "hips",
+          "cue": "Hips back; the end of the bar comes down and toward you on its arc.",
+          "why": "The landmine bar turns round its pivot, so it does not go straight down.",
+          "refs": [
+            "fitnessvolt-landmine-rdl",
+            "yourhouse-landmine"
+          ]
+        },
+        {
+          "joint": "back",
+          "cue": "Flat back from start to finish.",
+          "why": "Spine loads in a heavy pull are very high; a neutral spine keeps them on the strongest posture.",
+          "refs": [
+            "cholewicki1991",
+            "mcgill2009b"
+          ]
         }
       ]
     },
@@ -1540,6 +1658,34 @@
           ],
           "phase": "Lockout"
         }
+      ],
+      "cues": [
+        {
+          "joint": "hips",
+          "cue": "Hips back; the end of the bar comes down and toward you on its arc.",
+          "why": "The landmine bar turns round its pivot, so it does not go straight down.",
+          "refs": [
+            "fitnessvolt-landmine-rdl",
+            "yourhouse-landmine"
+          ]
+        },
+        {
+          "joint": "back",
+          "cue": "Flat back from start to finish.",
+          "why": "Spine loads in a heavy pull are very high; a neutral spine keeps them on the strongest posture.",
+          "refs": [
+            "cholewicki1991",
+            "mcgill2009b"
+          ]
+        },
+        {
+          "joint": "lockout",
+          "cue": "Finish with glutes, ribs down. Stand straight, not backwards.",
+          "why": "Leaning back at the top adds spine extension load without more hip work.",
+          "refs": [
+            "cholewicki1991"
+          ]
+        }
       ]
     },
     {
@@ -1714,7 +1860,7 @@
         },
         {
           "id": "drift",
-          "name": "Bar drifts forward",
+          "name": "Weight drifts forward",
           "looks": "The weight swings away from the legs, out over the toes.",
           "fix": "Pull the shoulders back and keep the weight close to your legs all the way down.",
           "why": "A bar farther forward lengthens the lever on the hips and lower back.",
@@ -1731,6 +1877,35 @@
             "edington2018"
           ],
           "phase": "Bottom"
+        }
+      ],
+      "cues": [
+        {
+          "joint": "front foot",
+          "cue": "Most of your weight on the front foot; the back toes only steady you.",
+          "why": "The front leg does the hinge; the back foot is only a kickstand.",
+          "refs": [
+            "catalyst-staggered-rdl",
+            "nfpt-kickstand-rdl"
+          ]
+        },
+        {
+          "joint": "hips",
+          "cue": "Hips square and level.",
+          "why": "Turning the hips open takes load off the front leg.",
+          "refs": [
+            "nfpt-kickstand-rdl",
+            "catalyst-staggered-rdl"
+          ]
+        },
+        {
+          "joint": "back",
+          "cue": "Flat back from start to finish.",
+          "why": "Spine loads in a heavy pull are very high; a neutral spine keeps them on the strongest posture.",
+          "refs": [
+            "cholewicki1991",
+            "mcgill2009b"
+          ]
         }
       ]
     },
@@ -1954,6 +2129,26 @@
           ],
           "phase": "Row"
         }
+      ],
+      "cues": [
+        {
+          "joint": "row",
+          "cue": "Keep the hinge while you row; only the arms move.",
+          "why": "Standing up to row turns the move into a shrug-and-swing.",
+          "refs": [
+            "coachweb-rdl-row",
+            "loadmuscle-db-deadlift-row"
+          ]
+        },
+        {
+          "joint": "back",
+          "cue": "Flat back from start to finish.",
+          "why": "Spine loads in a heavy pull are very high; a neutral spine keeps them on the strongest posture.",
+          "refs": [
+            "cholewicki1991",
+            "mcgill2009b"
+          ]
+        }
       ]
     },
     {
@@ -1968,8 +2163,8 @@
           "trunk": 10,
           "lumbar": -3,
           "neck": -5,
-          "hipFlex": 35,
-          "kneeFlex": 40,
+          "hipFlex": 30,
+          "kneeFlex": 35,
           "ankleDorsi": 15,
           "shoulderFlex": 15,
           "elbowFlex": 0,
@@ -1977,7 +2172,7 @@
             "protraction": 0.1,
             "elevation": -0.5
           },
-          "note": "Bar fixed at mid-thigh against the thighs; knees about 40 deg bent; trunk leaning a little; arms long; push the floor away.",
+          "note": "Bar fixed at mid-thigh against the thighs; knee angle about 145°, hip angle about 140°; trunk leaning a little; arms long; push the floor away.",
           "refs": [
             "miller2021imtp",
             "montano2021"
@@ -1988,8 +2183,8 @@
           "trunk": 10,
           "lumbar": -3,
           "neck": -5,
-          "hipFlex": 35,
-          "kneeFlex": 40,
+          "hipFlex": 30,
+          "kneeFlex": 35,
           "ankleDorsi": 15,
           "shoulderFlex": 15,
           "elbowFlex": 0,
@@ -2050,6 +2245,274 @@
             "miller2021imtp"
           ],
           "phase": "Pull"
+        }
+      ],
+      "cues": [
+        {
+          "joint": "legs",
+          "cue": "Push your feet into the floor as hard and fast as you can.",
+          "why": "The test measures peak force from the legs and hips against a fixed bar.",
+          "refs": [
+            "miller2021imtp",
+            "montano2021"
+          ]
+        },
+        {
+          "joint": "back",
+          "cue": "Back flat, arms long; do not lean back or bend the arms.",
+          "why": "Bending the arms or leaning back changes the position the test is made in.",
+          "refs": [
+            "montano2021"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sumo-weight",
+      "name": "Sumo deadlift with a kettlebell or dumbbell",
+      "match": "^(kettlebells?|dumbbell) sumo (deadlift|pull through)",
+      "change": "Sumo stance with the weight hanging between the legs: a kettlebell (or one in each hand), or one dumbbell held upright by its top head.",
+      "keyframes": [
+        {
+          "t": 0.0,
+          "phase": "Setup",
+          "trunk": 71,
+          "lumbar": -3,
+          "hipFlex": 118,
+          "hipAbd": 30,
+          "hipRot": 35,
+          "kneeFlex": 64,
+          "ankleDorsi": 3,
+          "shoulderFlex": 65,
+          "elbowFlex": 0,
+          "scapula": {
+            "protraction": -0.2,
+            "elevation": -0.3
+          },
+          "note": "Feet wide, toes out; the weight on the floor between the feet, under the hips; arms long; hips above the knees; back flat.",
+          "refs": [
+            "nasm-kb-deadlift",
+            "fitwill-db-sumo-deadlift",
+            "escamilla2000"
+          ]
+        },
+        {
+          "t": 0.2,
+          "phase": "Pull",
+          "trunk": 59,
+          "lumbar": -3,
+          "hipFlex": 88,
+          "hipAbd": 30,
+          "hipRot": 35,
+          "kneeFlex": 24,
+          "ankleDorsi": -4,
+          "shoulderFlex": 52,
+          "elbowFlex": 0,
+          "scapula": {
+            "protraction": -0.2,
+            "elevation": -0.3
+          },
+          "note": "Weight passing the knees between the legs; knees out over the toes; chest rises with the hips.",
+          "refs": [
+            "fitwill-db-sumo-deadlift",
+            "escamilla2000"
+          ]
+        },
+        {
+          "t": 0.4,
+          "phase": "Lockout",
+          "trunk": 0,
+          "lumbar": 0,
+          "hipFlex": 0,
+          "kneeFlex": 0,
+          "ankleDorsi": 0,
+          "shoulderFlex": 0,
+          "elbowFlex": 0,
+          "scapula": {
+            "protraction": -0.4,
+            "elevation": -0.3
+          },
+          "hipAbd": 30,
+          "hipRot": 35,
+          "note": "Standing tall: hips and knees straight, the weight hanging in front of the hips. No lean back.",
+          "refs": [
+            "nasm-kb-deadlift",
+            "fitwill-db-sumo-deadlift"
+          ]
+        },
+        {
+          "t": 0.55,
+          "trunk": 0,
+          "lumbar": 0,
+          "hipFlex": 0,
+          "kneeFlex": 0,
+          "ankleDorsi": 0,
+          "shoulderFlex": 0,
+          "elbowFlex": 0,
+          "scapula": {
+            "protraction": -0.4,
+            "elevation": -0.3
+          },
+          "hipAbd": 30,
+          "hipRot": 35
+        },
+        {
+          "t": 0.8,
+          "phase": "Lower",
+          "trunk": 59,
+          "lumbar": -3,
+          "hipFlex": 88,
+          "hipAbd": 30,
+          "hipRot": 35,
+          "kneeFlex": 24,
+          "ankleDorsi": -4,
+          "shoulderFlex": 52,
+          "elbowFlex": 0,
+          "scapula": {
+            "protraction": -0.2,
+            "elevation": -0.3
+          },
+          "note": "On the way down, the same position: hips back, knees out, the weight straight down between the feet.",
+          "refs": [
+            "nasm-kb-deadlift",
+            "fitwill-db-sumo-deadlift"
+          ]
+        },
+        {
+          "t": 1.0,
+          "trunk": 71,
+          "lumbar": -3,
+          "hipFlex": 118,
+          "hipAbd": 30,
+          "hipRot": 35,
+          "kneeFlex": 64,
+          "ankleDorsi": 3,
+          "shoulderFlex": 65,
+          "elbowFlex": 0,
+          "scapula": {
+            "protraction": -0.2,
+            "elevation": -0.3
+          }
+        }
+      ],
+      "setup": [
+        "Feet about twice hip width, toes turned out about 30-45°.",
+        "Stand the weight on the floor between your feet, under your hips: one kettlebell, two side by side, or one dumbbell upright on its end.",
+        "Push your hips back and bend your knees, knees out over the toes, and take the handle (or the dumbbell's top head) in both hands, arms long."
+      ],
+      "steps": [
+        {
+          "phase": "Setup",
+          "text": "Brace, flat back, chest up; the weight under your hips, arms hanging straight."
+        },
+        {
+          "phase": "Pull",
+          "text": "Push the floor apart; knees out, hips and chest rise together; the weight rises straight up between your legs."
+        },
+        {
+          "phase": "Lockout",
+          "text": "Stand tall and squeeze your glutes; the weight hangs in front of your hips. Do not lean back."
+        },
+        {
+          "phase": "Lower",
+          "text": "Hips back and knees out; lower the weight straight down between your feet, to the floor or as low as your back stays flat."
+        }
+      ],
+      "cues": [
+        {
+          "joint": "knees",
+          "cue": "Knees out over the toes the whole way.",
+          "why": "In the wide sumo stance the knees follow the toes; knees that cave in load the knee and lose hip drive.",
+          "refs": [
+            "escamilla2000",
+            "escamilla2002"
+          ]
+        },
+        {
+          "joint": "weight",
+          "cue": "The weight goes straight up and down between your feet.",
+          "why": "Kept under the hips, the weight stays close to the body's line of balance.",
+          "refs": [
+            "nasm-kb-deadlift",
+            "fitwill-db-sumo-deadlift"
+          ]
+        },
+        {
+          "joint": "back",
+          "cue": "Flat back from start to finish.",
+          "why": "Spine loads in a heavy pull are very high; a neutral spine keeps them on the strongest posture.",
+          "refs": [
+            "cholewicki1991",
+            "mcgill2009b"
+          ]
+        },
+        {
+          "joint": "lockout",
+          "cue": "Finish with glutes, ribs down. Stand straight, not backwards.",
+          "why": "Leaning back at the top adds spine extension load without more hip work.",
+          "refs": [
+            "cholewicki1991"
+          ]
+        }
+      ],
+      "mistakes": [
+        {
+          "id": "round",
+          "name": "Rounded back",
+          "looks": "The lower back curves like a cat as the weight leaves the floor.",
+          "fix": "Lower the weight, chest up, brace harder, keep the weight under your hips.",
+          "why": "A flexed spine under a heavy load is a weaker and riskier posture.",
+          "pose": {
+            "lumbar": 35
+          },
+          "detect": {
+            "metric": "lumbar",
+            "bad": "> 15"
+          },
+          "refs": [
+            "nasm-kb-deadlift",
+            "cholewicki1991"
+          ],
+          "phase": "Setup"
+        },
+        {
+          "id": "kneesin",
+          "name": "Knees cave in",
+          "looks": "As the weight leaves the floor the knees fall in, inside the feet.",
+          "fix": "Push the knees out over the toes all the way up.",
+          "why": "Knees that collapse inward load the knee badly and lose drive from the hips.",
+          "pose": {
+            "hipRot": -60
+          },
+          "detect": {
+            "metric": "hipRot",
+            "bad": "< 10"
+          },
+          "refs": [
+            "escamilla2000",
+            "barbend-jefferson"
+          ],
+          "phase": "Pull"
+        },
+        {
+          "id": "leanback",
+          "name": "Leaning back at lockout",
+          "looks": "At the top the hips push forward and the shoulders fall behind the heels.",
+          "fix": "Stop when you are standing straight; squeeze glutes, ribs down.",
+          "why": "Extra arch at the top loads the lumbar joints without adding hip work.",
+          "pose": {
+            "lumbar": -20,
+            "trunk": -10,
+            "hipFlex": -14
+          },
+          "detect": {
+            "metric": "lumbar",
+            "bad": "< -12"
+          },
+          "refs": [
+            "cholewicki1991"
+          ],
+          "phase": "Lockout"
         }
       ]
     },
@@ -2175,6 +2638,147 @@
             "protraction": -0.2,
             "elevation": -0.3
           }
+        }
+      ],
+      "setup": [
+        "Feet about twice hip width, toes turned out about 30-45°, the bar over the middle of your feet, close to your shins.",
+        "Push your hips back and bend your knees, knees out over the toes, until you can grip the bar with the hands inside the knees, about shoulder width.",
+        "Chest up, back flat, shoulders over or just in front of the bar; hips above the knees.",
+        "Pull the slack out of the bar: arms long, brace your belly."
+      ],
+      "steps": [
+        {
+          "phase": "Setup",
+          "text": "Brace, flat back, bar against your shins, knees pushed out."
+        },
+        {
+          "phase": "Pull",
+          "text": "Push the floor apart and away; knees stay out over the toes, hips and chest rise together, the bar slides up your legs."
+        },
+        {
+          "phase": "Lockout",
+          "text": "Stand tall: squeeze your glutes until your hips are straight. Do not lean back."
+        },
+        {
+          "phase": "Lower",
+          "text": "Hips back with the knees out; bend the knees once the bar passes them. Keep the bar close."
+        }
+      ],
+      "cues": [
+        {
+          "joint": "knees",
+          "cue": "Knees out over the toes the whole way.",
+          "why": "In the wide sumo stance the knees follow the toes; knees that cave in load the knee and lose hip drive.",
+          "refs": [
+            "escamilla2000",
+            "escamilla2002"
+          ]
+        },
+        {
+          "joint": "bar",
+          "cue": "Bar over midfoot and touching your legs the whole way.",
+          "why": "Where the bar starts changes knee, hip and trunk angles and which muscles work.",
+          "refs": [
+            "escamilla2000",
+            "edington2018"
+          ]
+        },
+        {
+          "joint": "back",
+          "cue": "Flat back from start to finish.",
+          "why": "Spine loads in a heavy pull are very high; a neutral spine keeps them on the strongest posture.",
+          "refs": [
+            "cholewicki1991",
+            "mcgill2009b"
+          ]
+        },
+        {
+          "joint": "lockout",
+          "cue": "Finish with glutes, ribs down. Stand straight, not backwards.",
+          "why": "Leaning back at the top adds spine extension load without more hip work.",
+          "refs": [
+            "cholewicki1991"
+          ]
+        }
+      ],
+      "mistakes": [
+        {
+          "id": "round",
+          "name": "Rounded back",
+          "looks": "The lower back curves like a cat as the bar leaves the floor.",
+          "fix": "Lower the weight, chest up, brace harder, start with the bar closer.",
+          "why": "A flexed spine under a heavy load is a weaker and riskier posture.",
+          "pose": {
+            "lumbar": 35
+          },
+          "detect": {
+            "metric": "lumbar",
+            "bad": "> 15"
+          },
+          "refs": [
+            "cholewicki1991",
+            "mcgill2009b"
+          ],
+          "phase": "Setup"
+        },
+        {
+          "id": "kneesin",
+          "name": "Knees cave in",
+          "looks": "As the bar leaves the floor the knees fall in, inside the feet.",
+          "fix": "Push the knees out over the toes all the way up.",
+          "why": "Knees that collapse inward load the knee badly and lose drive from the hips.",
+          "pose": {
+            "hipRot": -60
+          },
+          "detect": {
+            "metric": "hipRot",
+            "bad": "< 10"
+          },
+          "refs": [
+            "escamilla2000",
+            "barbend-jefferson"
+          ],
+          "phase": "Pull"
+        },
+        {
+          "id": "hipsfirst",
+          "name": "Hips shoot up",
+          "looks": "The hips rise before the bar moves; the legs straighten and the chest drops.",
+          "fix": "Push with the legs first; the chest rises with the hips, it never drops.",
+          "why": "The back ends up doing the lift the legs should start.",
+          "pose": {
+            "kneeFlex": -30,
+            "hipFlex": 10,
+            "trunk": 15
+          },
+          "detect": {
+            "metric": "hipRiseFirst",
+            "bad": "> 10"
+          },
+          "refs": [
+            "escamilla2000"
+          ],
+          "phase": "Pull"
+        },
+        {
+          "id": "leanback",
+          "name": "Leaning back at lockout",
+          "looks": "At the top the hips push forward and the shoulders fall behind the heels.",
+          "fix": "Stop when you are standing straight; squeeze glutes, ribs down.",
+          "why": "Extra arch at the top loads the lumbar joints without adding hip work.",
+          "pose": {
+            "lumbar": -20,
+            "trunk": -10,
+            "hipFlex": -14
+          },
+          "detect": {
+            "metric": "lumbar",
+            "bad": "< -12"
+          },
+          "refs": [
+            "cholewicki1991"
+          ],
+          "phase": "Lockout"
         }
       ]
     },
@@ -2303,6 +2907,34 @@
             "cholewicki1991"
           ],
           "phase": "Top"
+        }
+      ],
+      "cues": [
+        {
+          "joint": "knees",
+          "cue": "Knees only slightly bent.",
+          "why": "Nearly straight knees send the hips further back and stretch the hamstrings more.",
+          "refs": [
+            "strengthlog-pullthrough",
+            "strengthlog-sldl"
+          ]
+        },
+        {
+          "joint": "hips",
+          "cue": "Push the hips back toward the anchor, then drive them forward.",
+          "why": "The pull-through is a hip hinge; the cable pulls back, not down.",
+          "refs": [
+            "strengthlog-pullthrough"
+          ]
+        },
+        {
+          "joint": "top",
+          "cue": "Squeeze your glutes at the top; do not lean back.",
+          "why": "Leaning back against the pull adds spine extension without more hip work.",
+          "refs": [
+            "strengthlog-pullthrough",
+            "cholewicki1991"
+          ]
         }
       ]
     },
@@ -2474,7 +3106,7 @@
         },
         {
           "id": "drift",
-          "name": "Bar drifts forward",
+          "name": "Weight drifts forward",
           "looks": "The weight swings away from the legs, out over the toes.",
           "fix": "Pull the shoulders back and keep the weight close to your legs all the way down.",
           "why": "A bar farther forward lengthens the lever on the hips and lower back.",
@@ -2512,6 +3144,34 @@
             "cholewicki1991"
           ],
           "phase": "Top"
+        }
+      ],
+      "cues": [
+        {
+          "joint": "knees",
+          "cue": "Knees only slightly bent, and still.",
+          "why": "Nearly straight knees keep the hips high and stretch the hamstrings most.",
+          "refs": [
+            "strengthlog-sldl",
+            "coratella2022"
+          ]
+        },
+        {
+          "joint": "back",
+          "cue": "Go only as low as your back stays flat.",
+          "why": "The range ends where a flat back can no longer be held.",
+          "refs": [
+            "strengthlog-sldl",
+            "mcgill2009b"
+          ]
+        },
+        {
+          "joint": "lockout",
+          "cue": "Finish with glutes, ribs down. Stand straight, not backwards.",
+          "why": "Leaning back at the top adds spine extension load without more hip work.",
+          "refs": [
+            "cholewicki1991"
+          ]
         }
       ]
     },
@@ -2620,7 +3280,7 @@
       ],
       "setup": [
         "Stand tall with the weight in your hands, feet hip width, the weight over the middle of your feet.",
-        "Hands just outside your thighs, arms long.",
+        "Hold the weight in front of your thighs, arms long: a bar or two dumbbells with the hands just outside the thighs, or one kettlebell in both hands at its handle.",
         "Unlock your knees a little and keep about that bend for the whole rep."
       ],
       "steps": [
@@ -2685,7 +3345,7 @@
         },
         {
           "id": "drift",
-          "name": "Bar drifts forward",
+          "name": "Weight drifts forward",
           "looks": "The weight swings away from the legs, out over the toes.",
           "fix": "Pull the shoulders back and keep the weight close to your legs all the way down.",
           "why": "A bar farther forward lengthens the lever on the hips and lower back.",
@@ -2723,6 +3383,42 @@
             "cholewicki1991"
           ],
           "phase": "Top"
+        }
+      ],
+      "cues": [
+        {
+          "joint": "knees",
+          "cue": "Knees soft and nearly still; the hips go back.",
+          "why": "The hinge comes from the hips; bending the knees more turns it into a squat.",
+          "refs": [
+            "nsca2019rdl",
+            "coratella2022"
+          ]
+        },
+        {
+          "joint": "weight",
+          "cue": "Keep the weight close to your legs all the way down.",
+          "why": "A weight further forward lengthens the lever on the hips and lower back.",
+          "refs": [
+            "nsca2019rdl"
+          ]
+        },
+        {
+          "joint": "back",
+          "cue": "Stop where your back would start to round.",
+          "why": "The range ends where a flat back can no longer be held.",
+          "refs": [
+            "nsca2019rdl",
+            "mcgill2009b"
+          ]
+        },
+        {
+          "joint": "lockout",
+          "cue": "Finish with glutes, ribs down. Stand straight, not backwards.",
+          "why": "Leaning back at the top adds spine extension load without more hip work.",
+          "refs": [
+            "cholewicki1991"
+          ]
         }
       ]
     },
@@ -2839,13 +3535,138 @@
             "elevation": -0.3
           }
         }
+      ],
+      "setup": [
+        "Stand inside the trap bar, feet hip to shoulder width, the handles in line with the middle of your feet.",
+        "Push your hips back and bend your knees to take the handles, palms in, arms long at your sides.",
+        "Hips a little higher than the knees, chest up, back flat, head in line with the spine.",
+        "Brace your belly and pull the slack out of the handles."
+      ],
+      "steps": [
+        {
+          "phase": "Setup",
+          "text": "Brace, flat back, handles in line with the middle of your feet."
+        },
+        {
+          "phase": "Pull",
+          "text": "Push up through the whole foot; hips and chest rise together, the back angle the same until the handles pass the knees."
+        },
+        {
+          "phase": "Lockout",
+          "text": "Stand tall: hips and knees straight, arms long at your sides. Do not lean back."
+        },
+        {
+          "phase": "Lower",
+          "text": "Hips back and knees bend together; set the plates down under control."
+        }
+      ],
+      "cues": [
+        {
+          "joint": "feet",
+          "cue": "Push the floor away; hips and knees straighten together.",
+          "why": "The knees and hips extend at the same time; leading with either changes the lift.",
+          "refs": [
+            "sussex-trap-bar",
+            "swinton2011"
+          ]
+        },
+        {
+          "joint": "handles",
+          "cue": "Handles in line with the middle of your feet, arms long.",
+          "why": "Over the middle of the feet the load stays in line with your balance.",
+          "refs": [
+            "strengthlog-trapbar",
+            "sussex-trap-bar"
+          ]
+        },
+        {
+          "joint": "back",
+          "cue": "Flat back from start to finish.",
+          "why": "Spine loads in a heavy pull are very high; a neutral spine keeps them on the strongest posture.",
+          "refs": [
+            "cholewicki1991",
+            "mcgill2009b"
+          ]
+        },
+        {
+          "joint": "lockout",
+          "cue": "Finish with glutes, ribs down. Stand straight, not backwards.",
+          "why": "Leaning back at the top adds spine extension load without more hip work.",
+          "refs": [
+            "cholewicki1991"
+          ]
+        }
+      ],
+      "mistakes": [
+        {
+          "id": "round",
+          "name": "Rounded back",
+          "looks": "The lower back curves like a cat as the plates leave the floor.",
+          "fix": "Lower the weight, chest up, brace harder.",
+          "why": "A flexed spine under a heavy load is a weaker and riskier posture.",
+          "pose": {
+            "lumbar": 35
+          },
+          "detect": {
+            "metric": "lumbar",
+            "bad": "> 15"
+          },
+          "refs": [
+            "cholewicki1991",
+            "mcgill2009b",
+            "sussex-trap-bar"
+          ],
+          "phase": "Setup"
+        },
+        {
+          "id": "hipsfirst",
+          "name": "Hips shoot up",
+          "looks": "The hips rise before the plates move; the legs straighten and the chest drops.",
+          "fix": "Push with the legs first; the chest rises with the hips, it never drops.",
+          "why": "The back ends up doing the lift the legs should start.",
+          "pose": {
+            "kneeFlex": -30,
+            "hipFlex": 10,
+            "trunk": 15
+          },
+          "detect": {
+            "metric": "hipRiseFirst",
+            "bad": "> 10"
+          },
+          "refs": [
+            "escamilla2000",
+            "sussex-trap-bar"
+          ],
+          "phase": "Pull"
+        },
+        {
+          "id": "leanback",
+          "name": "Leaning back at lockout",
+          "looks": "At the top the hips push forward and the shoulders fall behind the heels.",
+          "fix": "Stop when you are standing straight; squeeze glutes, ribs down.",
+          "why": "Extra arch at the top loads the lumbar joints without adding hip work.",
+          "pose": {
+            "lumbar": -20,
+            "trunk": -10,
+            "hipFlex": -14
+          },
+          "detect": {
+            "metric": "lumbar",
+            "bad": "< -12"
+          },
+          "refs": [
+            "cholewicki1991",
+            "sussex-trap-bar"
+          ],
+          "phase": "Lockout"
+        }
       ]
     },
     {
-      "id": "beside",
-      "name": "Deadlift with weights at the sides",
-      "match": "suitcase|deadlift \\(neutral grip\\)|one arm side deadlift",
-      "change": "The weight is held beside the legs, palms in, like a trap bar's handles: a dumbbell in each hand, or one kettlebell or one barbell (held at its middle) in one hand (suitcase).",
+      "id": "suitcase",
+      "name": "Suitcase deadlift (one weight beside the leg)",
+      "match": "suitcase|one arm side deadlift",
+      "change": "One weight in one hand beside the foot, like a suitcase: the trunk must not lean or twist toward it.",
       "keyframes": [
         {
           "t": 0.0,
@@ -2861,12 +3682,229 @@
             "protraction": -0.2,
             "elevation": -0.3
           },
-          "note": "Weights beside the feet, handles in line with the middle of the feet; shoulders over them; back flat; arms long at your sides.",
+          "note": "The weight beside one foot, in line with its middle, palm in; the other arm hangs; hips above the knees; shoulders level.",
           "refs": [
-            "masterclass-db-deadlift",
             "masterclass-suitcase",
             "garagegym-suitcase",
             "bodybuilding-one-arm-side-deadlift"
+          ],
+          "shoulderFlexL": 62,
+          "shoulderAbdL": 8,
+          "elbowFlexL": 0
+        },
+        {
+          "t": 0.2,
+          "phase": "Pull",
+          "trunk": 50,
+          "lumbar": -3,
+          "hipFlex": 85,
+          "kneeFlex": 32,
+          "ankleDorsi": 0,
+          "shoulderFlex": 45,
+          "elbowFlex": 0,
+          "scapula": {
+            "protraction": -0.2,
+            "elevation": -0.3
+          },
+          "note": "The weight passing the knee beside the leg; hips and chest rise together; no lean toward the weight.",
+          "refs": [
+            "masterclass-suitcase",
+            "onnit-suitcase"
+          ],
+          "shoulderFlexL": 45,
+          "shoulderAbdL": 8,
+          "elbowFlexL": 0
+        },
+        {
+          "t": 0.4,
+          "phase": "Lockout",
+          "trunk": 0,
+          "lumbar": 0,
+          "hipFlex": 0,
+          "kneeFlex": 0,
+          "ankleDorsi": 0,
+          "shoulderFlex": 0,
+          "elbowFlex": 0,
+          "scapula": {
+            "protraction": -0.4,
+            "elevation": -0.3
+          },
+          "note": "Standing tall: hips and knees straight, shoulders level, the weight at your side.",
+          "refs": [
+            "masterclass-suitcase",
+            "onnit-suitcase"
+          ],
+          "shoulderFlexL": 0,
+          "shoulderAbdL": 8,
+          "elbowFlexL": 0
+        },
+        {
+          "t": 0.55,
+          "trunk": 0,
+          "lumbar": 0,
+          "hipFlex": 0,
+          "kneeFlex": 0,
+          "ankleDorsi": 0,
+          "shoulderFlex": 0,
+          "elbowFlex": 0,
+          "scapula": {
+            "protraction": -0.4,
+            "elevation": -0.3
+          },
+          "shoulderFlexL": 0,
+          "shoulderAbdL": 8,
+          "elbowFlexL": 0
+        },
+        {
+          "t": 0.8,
+          "phase": "Lower",
+          "trunk": 50,
+          "lumbar": -3,
+          "hipFlex": 85,
+          "kneeFlex": 32,
+          "ankleDorsi": 0,
+          "shoulderFlex": 45,
+          "elbowFlex": 0,
+          "scapula": {
+            "protraction": -0.2,
+            "elevation": -0.3
+          },
+          "note": "On the way down, hips back and knees bend together; the trunk stays square.",
+          "refs": [
+            "masterclass-suitcase",
+            "garagegym-suitcase"
+          ],
+          "shoulderFlexL": 45,
+          "shoulderAbdL": 8,
+          "elbowFlexL": 0
+        },
+        {
+          "t": 1.0,
+          "trunk": 73,
+          "lumbar": -3,
+          "hipFlex": 120,
+          "kneeFlex": 68,
+          "ankleDorsi": 5,
+          "shoulderFlex": 62,
+          "elbowFlex": 0,
+          "scapula": {
+            "protraction": -0.2,
+            "elevation": -0.3
+          },
+          "shoulderFlexL": 62,
+          "shoulderAbdL": 8,
+          "elbowFlexL": 0
+        }
+      ],
+      "setup": [
+        "Stand with the feet hip to shoulder width apart. Put the weight on the floor beside one foot, in line with the middle of the foot: a kettlebell, or a barbell running front to back, held at its middle.",
+        "Hinge and bend the knees to take the handle with the palm facing in; let the other arm hang at your side.",
+        "Back flat, shoulders down and level, arm long."
+      ],
+      "steps": [
+        {
+          "phase": "Setup",
+          "text": "Shoulders level, back flat, the weight beside your foot, arm long. Brace."
+        },
+        {
+          "phase": "Pull",
+          "text": "Push the floor away; hips and chest rise together, the weight close beside your leg. Do not twist or lean toward it."
+        },
+        {
+          "phase": "Lockout",
+          "text": "Stand tall with hips and knees straight, shoulders level."
+        },
+        {
+          "phase": "Lower",
+          "text": "Hips back and knees bend together to set the weight down beside your foot. Change hands next set."
+        }
+      ],
+      "mistakes": [
+        {
+          "id": "lean",
+          "name": "Leaning toward the weight",
+          "looks": "The trunk bends to the side of the weight and the shoulders tilt.",
+          "fix": "Keep the shoulders level and brace the side away from the weight, as if carrying a suitcase.",
+          "why": "The one-sided load is meant to train the trunk not to bend; letting it bend loses that and strains the low back.",
+          "pose": {
+            "trunkSide": 15
+          },
+          "detect": {
+            "metric": "trunkSide",
+            "bad": "> 6"
+          },
+          "refs": [
+            "masterclass-suitcase",
+            "onnit-suitcase"
+          ],
+          "phase": "Lockout"
+        },
+        {
+          "id": "round",
+          "name": "Rounded back",
+          "looks": "The lower back curves like a cat as the weight leaves the floor.",
+          "fix": "Lower the weight, chest up, brace harder.",
+          "why": "A flexed spine under a heavy load is a weaker and riskier posture.",
+          "pose": {
+            "lumbar": 25,
+            "trunk": 8
+          },
+          "detect": {
+            "metric": "lumbar",
+            "bad": "> 15"
+          },
+          "refs": [
+            "cholewicki1991",
+            "mcgill2009b"
+          ],
+          "phase": "Setup"
+        }
+      ],
+      "cues": [
+        {
+          "joint": "trunk",
+          "cue": "Shoulders level and square: do not lean or twist toward the weight.",
+          "why": "The load on one side tries to bend and turn the trunk; resisting it is the point of the lift.",
+          "refs": [
+            "onnit-suitcase",
+            "masterclass-suitcase"
+          ]
+        },
+        {
+          "joint": "back",
+          "cue": "Flat back from start to finish.",
+          "why": "Spine loads in a heavy pull are very high; a neutral spine keeps them on the strongest posture.",
+          "refs": [
+            "cholewicki1991",
+            "mcgill2009b"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beside",
+      "name": "Dumbbell deadlift (weights at the sides)",
+      "match": "^dumbbell deadlift( \\(neutral grip\\)| v\\. 2)?$",
+      "change": "A dumbbell beside each foot, handles in line with the middle of the feet, palms in: the arms hang at the sides, as with a trap bar.",
+      "keyframes": [
+        {
+          "t": 0.0,
+          "phase": "Setup",
+          "trunk": 73,
+          "lumbar": -3,
+          "hipFlex": 120,
+          "kneeFlex": 68,
+          "ankleDorsi": 5,
+          "shoulderFlex": 62,
+          "elbowFlex": 0,
+          "scapula": {
+            "protraction": -0.2,
+            "elevation": -0.3
+          },
+          "note": "Dumbbells beside the feet, handles over the middle of the feet, palms in; hips above the knees; back flat.",
+          "refs": [
+            "masterclass-db-deadlift",
+            "muscleandstrength-db-deadlift"
           ],
           "shoulderFlexL": 62,
           "shoulderAbdL": 60,
@@ -2886,10 +3924,10 @@
             "protraction": -0.2,
             "elevation": -0.3
           },
-          "note": "Weights just above the knees, beside the legs; legs drive, chest rises with the hips; shoulders level, no twist.",
+          "note": "Dumbbells passing the knees beside the legs; hips and chest rise together; arms long.",
           "refs": [
             "masterclass-db-deadlift",
-            "swinton2011"
+            "escamilla2000"
           ],
           "shoulderFlexL": 45,
           "shoulderAbdL": 60,
@@ -2909,10 +3947,10 @@
             "protraction": -0.4,
             "elevation": -0.3
           },
-          "note": "Standing tall, hips and knees straight, arms long at your sides, shoulders level. No lean back or to the side.",
+          "note": "Standing tall: hips and knees straight, the dumbbells at your sides. No lean back.",
           "refs": [
             "masterclass-db-deadlift",
-            "swinton2011"
+            "muscleandstrength-db-deadlift"
           ],
           "shoulderFlexL": 0,
           "shoulderAbdL": 60,
@@ -2949,10 +3987,9 @@
             "protraction": -0.2,
             "elevation": -0.3
           },
-          "note": "On the way down, the same position: hips back and knees bend together; the weights stay beside the legs.",
+          "note": "On the way down, hips back and knees bend together; the dumbbells beside the legs.",
           "refs": [
-            "masterclass-db-deadlift",
-            "swinton2011"
+            "masterclass-db-deadlift"
           ],
           "shoulderFlexL": 45,
           "shoulderAbdL": 60,
@@ -2977,57 +4014,37 @@
         }
       ],
       "setup": [
-        "Stand with the feet hip to shoulder width apart. Put the weight on the floor beside your foot, the handle in line with the middle of the foot: one dumbbell beside each foot, one kettlebell beside one foot, or a barbell beside one foot running front to back, held at its middle.",
-        "Hinge and bend the knees to take the handle with the palm facing in. In a suitcase deadlift lift the other arm out to the side and make a fist.",
-        "Back flat, shoulders down and level, arms long."
+        "Stand between two dumbbells, feet hip to shoulder width, the handles in line with the middle of your feet.",
+        "Push your hips back and bend your knees to take the handles, palms facing in, arms long at your sides.",
+        "Chest up, back flat, hips above the knees; brace."
       ],
       "steps": [
         {
           "phase": "Setup",
-          "text": "Shoulders over the handles, back flat, arms long at your sides. Brace."
+          "text": "Brace, flat back, shoulders over the handles, arms long."
         },
         {
           "phase": "Pull",
-          "text": "Push the floor away; hips and chest rise together, the weight close beside your legs. Do not twist or lean toward the weight."
+          "text": "Push the floor away; hips and chest rise together, the dumbbells close beside your legs."
         },
         {
           "phase": "Lockout",
-          "text": "Stand tall with hips and knees straight, shoulders level."
+          "text": "Stand tall with hips and knees straight. Do not lean back."
         },
         {
           "phase": "Lower",
-          "text": "Hips back and knees bend together to set the weight down beside your foot, or to mid-shin with dumbbells."
+          "text": "Hips back and knees bend together; lower the dumbbells to mid-shin or to the floor."
         }
       ],
       "mistakes": [
         {
-          "id": "lean",
-          "name": "Leaning toward the weight",
-          "looks": "In a suitcase deadlift the trunk bends to the side of the weight and the shoulders tilt.",
-          "fix": "Keep the shoulders level and brace the side away from the weight, as if carrying a suitcase.",
-          "why": "The one-sided load is meant to train the trunk not to bend; letting it bend loses that and strains the low back.",
-          "pose": {
-            "trunkSide": 15
-          },
-          "detect": {
-            "metric": "trunkSide",
-            "bad": "> 6"
-          },
-          "refs": [
-            "masterclass-suitcase",
-            "garagegym-suitcase"
-          ],
-          "phase": "Lockout"
-        },
-        {
           "id": "round",
           "name": "Rounded back",
-          "looks": "The lower back curves like a cat as the bar leaves the floor.",
-          "fix": "Lower the weight, chest up, brace harder, start with the bar closer.",
+          "looks": "The lower back curves like a cat as the dumbbells leave the floor.",
+          "fix": "Lower the weight, chest up, brace harder.",
           "why": "A flexed spine under a heavy load is a weaker and riskier posture.",
           "pose": {
-            "lumbar": 25,
-            "trunk": 8
+            "lumbar": 35
           },
           "detect": {
             "metric": "lumbar",
@@ -3038,6 +4055,74 @@
             "mcgill2009b"
           ],
           "phase": "Setup"
+        },
+        {
+          "id": "hipsfirst",
+          "name": "Hips shoot up",
+          "looks": "The hips rise before the dumbbells move; the legs straighten and the chest drops.",
+          "fix": "Push with the legs first; the chest rises with the hips, it never drops.",
+          "why": "The back ends up doing the lift the legs should start.",
+          "pose": {
+            "kneeFlex": -30,
+            "hipFlex": 10,
+            "trunk": 15
+          },
+          "detect": {
+            "metric": "hipRiseFirst",
+            "bad": "> 10"
+          },
+          "refs": [
+            "escamilla2000"
+          ],
+          "phase": "Pull"
+        },
+        {
+          "id": "leanback",
+          "name": "Leaning back at lockout",
+          "looks": "At the top the hips push forward and the shoulders fall behind the heels.",
+          "fix": "Stop when you are standing straight; squeeze glutes, ribs down.",
+          "why": "Extra arch at the top loads the lumbar joints without adding hip work.",
+          "pose": {
+            "lumbar": -20,
+            "trunk": -10,
+            "hipFlex": -14
+          },
+          "detect": {
+            "metric": "lumbar",
+            "bad": "< -12"
+          },
+          "refs": [
+            "cholewicki1991"
+          ],
+          "phase": "Lockout"
+        }
+      ],
+      "cues": [
+        {
+          "joint": "arms",
+          "cue": "Arms long, straight down at your sides.",
+          "why": "The dumbbells stay beside the middle of your feet, in line with your balance.",
+          "refs": [
+            "masterclass-db-deadlift",
+            "muscleandstrength-db-deadlift"
+          ]
+        },
+        {
+          "joint": "hips",
+          "cue": "Hips and shoulders rise together; the chest never drops.",
+          "why": "Hips that shoot up first put the load on the back.",
+          "refs": [
+            "escamilla2000"
+          ]
+        },
+        {
+          "joint": "back",
+          "cue": "Flat back from start to finish.",
+          "why": "Spine loads in a heavy pull are very high; a neutral spine keeps them on the strongest posture.",
+          "refs": [
+            "cholewicki1991",
+            "mcgill2009b"
+          ]
         }
       ]
     },
@@ -3045,7 +4130,7 @@
       "id": "rack-pull",
       "name": "Rack pull / block pull",
       "match": "rack pull|from blocks|2 3 deadlift|off pins",
-      "change": "Bar starts on pins just below the knees, or with the plates on blocks; only the top part of the lift.",
+      "change": "The bar starts higher: on the pins of a rack just below the knees, or with the plates on blocks; only the top part of the lift.",
       "keyframes": [
         {
           "t": 0.0,
@@ -3063,8 +4148,9 @@
           },
           "note": "Bar on the pins just below the knees (or on blocks), over midfoot, touching the legs; shoulders just in front of the bar; back flat, arms long.",
           "refs": [
-            "edington2018",
-            "stronglifts-deadlift"
+            "strengthlog-rack-pull",
+            "barbend-rack-pulls",
+            "edington2018"
           ]
         },
         {
@@ -3083,7 +4169,8 @@
           },
           "note": "Bar at mid-thigh, against the legs; hips drive forward, chest rises.",
           "refs": [
-            "stronglifts-deadlift"
+            "strengthlog-rack-pull",
+            "barbend-rack-pulls"
           ]
         },
         {
@@ -3102,7 +4189,8 @@
           },
           "note": "Standing tall: hips and knees straight, bar against the thighs. No lean back.",
           "refs": [
-            "stronglifts-deadlift"
+            "strengthlog-rack-pull",
+            "barbend-rack-pulls"
           ]
         },
         {
@@ -3135,7 +4223,8 @@
           },
           "note": "On the way down, the same position: hips back first, bar slides down the thighs.",
           "refs": [
-            "stronglifts-deadlift"
+            "strengthlog-rack-pull",
+            "barbend-rack-pulls"
           ]
         },
         {
@@ -3151,6 +4240,118 @@
             "protraction": -0.2,
             "elevation": -0.3
           }
+        }
+      ],
+      "setup": [
+        "Set the bar on the pins just below your knees, or stand the plates on blocks; the bar over the middle of your feet.",
+        "Feet hip width, hands just outside your legs, your normal deadlift grip.",
+        "Push your hips back and bend your knees a little until you reach the bar: chest up, back flat, shoulders just in front of the bar.",
+        "Brace and pull the bar into your legs with your lats."
+      ],
+      "steps": [
+        {
+          "phase": "Setup",
+          "text": "Brace, flat back, the bar against your legs."
+        },
+        {
+          "phase": "Pull",
+          "text": "Drive your feet into the floor and push your hips forward; the bar slides up your thighs."
+        },
+        {
+          "phase": "Lockout",
+          "text": "Stand tall with your hips locked; hold for a second. Do not lean back."
+        },
+        {
+          "phase": "Lower",
+          "text": "Hips back first; lower the bar to the pins or blocks under control."
+        }
+      ],
+      "cues": [
+        {
+          "joint": "bar",
+          "cue": "Bar close to your body the whole way.",
+          "why": "A bar that drifts forward lengthens the lever on the hips and back.",
+          "refs": [
+            "strengthlog-rack-pull",
+            "barbend-rack-pulls"
+          ]
+        },
+        {
+          "joint": "hips",
+          "cue": "Finish by pushing the hips forward, not by leaning back.",
+          "why": "The lockout is a hip extension; leaning back only loads the lower back.",
+          "refs": [
+            "barbend-rack-pulls",
+            "cholewicki1991"
+          ]
+        },
+        {
+          "joint": "back",
+          "cue": "Flat back from start to finish.",
+          "why": "Spine loads in a heavy pull are very high; a neutral spine keeps them on the strongest posture.",
+          "refs": [
+            "cholewicki1991",
+            "mcgill2009b"
+          ]
+        }
+      ],
+      "mistakes": [
+        {
+          "id": "round",
+          "name": "Rounded back",
+          "looks": "The lower back curves like a cat as the bar leaves the pins.",
+          "fix": "Lower the weight, chest up, brace harder.",
+          "why": "A flexed spine under a heavy load is a weaker and riskier posture.",
+          "pose": {
+            "lumbar": 35
+          },
+          "detect": {
+            "metric": "lumbar",
+            "bad": "> 15"
+          },
+          "refs": [
+            "cholewicki1991",
+            "mcgill2009b"
+          ],
+          "phase": "Setup"
+        },
+        {
+          "id": "drift",
+          "name": "Bar drifts forward",
+          "looks": "The bar swings away from the legs in front of the toes.",
+          "fix": "Squeeze your armpits and drag the bar up your legs.",
+          "why": "A bar farther forward lengthens the lever on the hips and lower back.",
+          "pose": {
+            "shoulderFlex": 15
+          },
+          "detect": {
+            "metric": "barFromMidfoot",
+            "bad": "> 5"
+          },
+          "refs": [
+            "edington2018"
+          ],
+          "phase": "Pull"
+        },
+        {
+          "id": "leanback",
+          "name": "Leaning back at lockout",
+          "looks": "At the top the hips push forward and the shoulders fall behind the heels.",
+          "fix": "Stop when you are standing straight; squeeze glutes, ribs down.",
+          "why": "Extra arch at the top loads the lumbar joints without adding hip work.",
+          "pose": {
+            "lumbar": -20,
+            "trunk": -10,
+            "hipFlex": -14
+          },
+          "detect": {
+            "metric": "lumbar",
+            "bad": "< -12"
+          },
+          "refs": [
+            "cholewicki1991"
+          ],
+          "phase": "Lockout"
         }
       ]
     },
@@ -3281,6 +4482,25 @@
           ],
           "phase": "Top"
         }
+      ],
+      "cues": [
+        {
+          "joint": "hips",
+          "cue": "Sit the hips back toward your heels with the chest tipping forward.",
+          "why": "Kneeling, the hinge is from the hips; the trunk tips as they go back.",
+          "refs": [
+            "strengthlog-pullthrough"
+          ]
+        },
+        {
+          "joint": "top",
+          "cue": "Squeeze your glutes at the top; do not lean back.",
+          "why": "Leaning back against the pull adds spine extension without more hip work.",
+          "refs": [
+            "strengthlog-pullthrough",
+            "cholewicki1991"
+          ]
+        }
       ]
     },
     {
@@ -3409,6 +4629,497 @@
           ],
           "phase": "Top"
         }
+      ],
+      "cues": [
+        {
+          "joint": "hips",
+          "cue": "Push the hips back toward the anchor, then drive them forward.",
+          "why": "The pull-through is a hip hinge; the cable pulls back, not down.",
+          "refs": [
+            "strengthlog-pullthrough"
+          ]
+        },
+        {
+          "joint": "top",
+          "cue": "Squeeze your glutes at the top; do not lean back.",
+          "why": "Leaning back against the pull adds spine extension without more hip work.",
+          "refs": [
+            "strengthlog-pullthrough",
+            "cholewicki1991"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "kettlebell-floor",
+      "name": "Kettlebell deadlift",
+      "match": "^kettlebell deadlift( v\\. 2)?$",
+      "change": "One kettlebell on the floor between the feet, held in both hands; the hips hinge back to reach it.",
+      "keyframes": [
+        {
+          "t": 0.0,
+          "phase": "Setup",
+          "trunk": 81,
+          "lumbar": -3,
+          "neck": -10,
+          "hipFlex": 126,
+          "kneeFlex": 58,
+          "ankleDorsi": 5,
+          "shoulderFlex": 78,
+          "elbowFlex": 0,
+          "scapula": {
+            "protraction": -0.2,
+            "elevation": -0.3
+          },
+          "note": "Bell on the floor between the feet, under the hips; both hands on the handle, arms long; hips above the knees; back flat.",
+          "refs": [
+            "nasm-kb-deadlift",
+            "barbend-kb-deadlift"
+          ]
+        },
+        {
+          "t": 0.2,
+          "phase": "Pull",
+          "trunk": 67,
+          "lumbar": -3,
+          "neck": -10,
+          "hipFlex": 94,
+          "kneeFlex": 26,
+          "ankleDorsi": 0,
+          "shoulderFlex": 62,
+          "elbowFlex": 0,
+          "scapula": {
+            "protraction": -0.2,
+            "elevation": -0.3
+          },
+          "note": "Bell passing the knees between the legs; knees bent about 25°; hips and chest rise together; back flat.",
+          "refs": [
+            "nasm-kb-deadlift",
+            "escamilla2001"
+          ]
+        },
+        {
+          "t": 0.42,
+          "phase": "Lockout",
+          "trunk": 0,
+          "lumbar": 0,
+          "hipFlex": 0,
+          "kneeFlex": 0,
+          "ankleDorsi": 0,
+          "shoulderFlex": 0,
+          "elbowFlex": 0,
+          "scapula": {
+            "protraction": -0.4,
+            "elevation": -0.3
+          },
+          "note": "Standing tall: hips and knees straight, the bell hanging in front of the hips. No lean back.",
+          "refs": [
+            "nasm-kb-deadlift",
+            "barbend-kb-deadlift"
+          ]
+        },
+        {
+          "t": 0.55,
+          "trunk": 0,
+          "lumbar": 0,
+          "hipFlex": 0,
+          "kneeFlex": 0,
+          "ankleDorsi": 0,
+          "shoulderFlex": 0,
+          "elbowFlex": 0,
+          "scapula": {
+            "protraction": -0.4,
+            "elevation": -0.3
+          }
+        },
+        {
+          "t": 0.8,
+          "phase": "Lower",
+          "trunk": 67,
+          "lumbar": -3,
+          "neck": -10,
+          "hipFlex": 94,
+          "kneeFlex": 26,
+          "ankleDorsi": 0,
+          "shoulderFlex": 62,
+          "elbowFlex": 0,
+          "scapula": {
+            "protraction": -0.2,
+            "elevation": -0.3
+          },
+          "note": "On the way down, hips back first; the bell goes straight down between the feet.",
+          "refs": [
+            "nasm-kb-deadlift",
+            "barbend-kb-deadlift"
+          ]
+        },
+        {
+          "t": 1.0,
+          "trunk": 81,
+          "lumbar": -3,
+          "neck": -10,
+          "hipFlex": 126,
+          "kneeFlex": 58,
+          "ankleDorsi": 5,
+          "shoulderFlex": 78,
+          "elbowFlex": 0,
+          "scapula": {
+            "protraction": -0.2,
+            "elevation": -0.3
+          }
+        }
+      ],
+      "setup": [
+        "Feet hip to shoulder width, the kettlebell on the floor between your feet, in line with the middle of your feet.",
+        "Push your hips back and bend your knees until you can grip the handle with both hands, arms long.",
+        "Chest up, back flat, hips above the knees; brace."
+      ],
+      "steps": [
+        {
+          "phase": "Setup",
+          "text": "Brace, flat back, the bell under your hips, arms long."
+        },
+        {
+          "phase": "Pull",
+          "text": "Push the floor away; hips and chest rise together; the bell rises straight up between your legs."
+        },
+        {
+          "phase": "Lockout",
+          "text": "Stand tall and squeeze your glutes; the bell hangs in front of your hips. Do not lean back."
+        },
+        {
+          "phase": "Lower",
+          "text": "Push your hips back and set the bell down between your feet; do not squat it down."
+        }
+      ],
+      "cues": [
+        {
+          "joint": "hips",
+          "cue": "Hinge: hips back, not a squat straight down.",
+          "why": "Bending the knees too much turns the lift into a squat.",
+          "refs": [
+            "nasm-kb-deadlift"
+          ]
+        },
+        {
+          "joint": "weight",
+          "cue": "The bell goes straight up and down between your feet.",
+          "why": "Under the hips, the bell stays in line with your balance.",
+          "refs": [
+            "nasm-kb-deadlift",
+            "barbend-kb-deadlift"
+          ]
+        },
+        {
+          "joint": "back",
+          "cue": "Flat back from start to finish.",
+          "why": "Spine loads in a heavy pull are very high; a neutral spine keeps them on the strongest posture.",
+          "refs": [
+            "cholewicki1991",
+            "mcgill2009b"
+          ]
+        },
+        {
+          "joint": "lockout",
+          "cue": "Finish with glutes, ribs down. Stand straight, not backwards.",
+          "why": "Leaning back at the top adds spine extension load without more hip work.",
+          "refs": [
+            "cholewicki1991"
+          ]
+        }
+      ],
+      "mistakes": [
+        {
+          "id": "round",
+          "name": "Rounded back",
+          "looks": "The lower back curves like a cat as the bell leaves the floor.",
+          "fix": "Lower the weight, chest up, brace harder, keep the bell under your hips.",
+          "why": "A flexed spine under a heavy load is a weaker and riskier posture.",
+          "pose": {
+            "lumbar": 35
+          },
+          "detect": {
+            "metric": "lumbar",
+            "bad": "> 15"
+          },
+          "refs": [
+            "cholewicki1991",
+            "mcgill2009b"
+          ],
+          "phase": "Setup"
+        },
+        {
+          "id": "hipsfirst",
+          "name": "Hips shoot up",
+          "looks": "The hips rise before the bell moves; the legs straighten and the chest drops.",
+          "fix": "Push with the legs first; the chest rises with the hips, it never drops.",
+          "why": "The back ends up doing the lift the legs should start.",
+          "pose": {
+            "kneeFlex": -30,
+            "hipFlex": 10,
+            "trunk": 15
+          },
+          "detect": {
+            "metric": "hipRiseFirst",
+            "bad": "> 10"
+          },
+          "refs": [
+            "escamilla2000"
+          ],
+          "phase": "Pull"
+        },
+        {
+          "id": "leanback",
+          "name": "Leaning back at lockout",
+          "looks": "At the top the hips push forward and the shoulders fall behind the heels.",
+          "fix": "Stop when you are standing straight; squeeze glutes, ribs down.",
+          "why": "Extra arch at the top loads the lumbar joints without adding hip work.",
+          "pose": {
+            "lumbar": -20,
+            "trunk": -10,
+            "hipFlex": -14
+          },
+          "detect": {
+            "metric": "lumbar",
+            "bad": "< -12"
+          },
+          "refs": [
+            "cholewicki1991"
+          ],
+          "phase": "Lockout"
+        }
+      ]
+    },
+    {
+      "id": "band-floor",
+      "name": "Band deadlift",
+      "match": "^(resistance )?band deadlift$",
+      "change": "Standing on the middle of a band with a handle or end in each hand: the band pulls down as a weight would, more at the top.",
+      "keyframes": [
+        {
+          "t": 0.0,
+          "phase": "Setup",
+          "trunk": 81,
+          "lumbar": -3,
+          "neck": -10,
+          "hipFlex": 126,
+          "kneeFlex": 58,
+          "ankleDorsi": 5,
+          "shoulderFlex": 78,
+          "elbowFlex": 0,
+          "scapula": {
+            "protraction": -0.2,
+            "elevation": -0.3
+          },
+          "note": "Feet on the middle of the band; a handle in each hand by the shins, arms long; hips above the knees; back flat.",
+          "refs": [
+            "trx-band-deadlift",
+            "nfpt-band-deadlift-row"
+          ]
+        },
+        {
+          "t": 0.2,
+          "phase": "Pull",
+          "trunk": 67,
+          "lumbar": -3,
+          "neck": -10,
+          "hipFlex": 94,
+          "kneeFlex": 26,
+          "ankleDorsi": 0,
+          "shoulderFlex": 62,
+          "elbowFlex": 0,
+          "scapula": {
+            "protraction": -0.2,
+            "elevation": -0.3
+          },
+          "note": "Hands passing the knees, close to the legs; knees bent about 25°; hips and chest rise together; back flat.",
+          "refs": [
+            "trx-band-deadlift",
+            "escamilla2001"
+          ]
+        },
+        {
+          "t": 0.42,
+          "phase": "Lockout",
+          "trunk": 0,
+          "lumbar": 0,
+          "hipFlex": 0,
+          "kneeFlex": 0,
+          "ankleDorsi": 0,
+          "shoulderFlex": 0,
+          "elbowFlex": 0,
+          "scapula": {
+            "protraction": -0.4,
+            "elevation": -0.3
+          },
+          "note": "Standing tall: hips and knees straight, the band taut. No lean back.",
+          "refs": [
+            "trx-band-deadlift",
+            "nfpt-band-deadlift-row"
+          ]
+        },
+        {
+          "t": 0.55,
+          "trunk": 0,
+          "lumbar": 0,
+          "hipFlex": 0,
+          "kneeFlex": 0,
+          "ankleDorsi": 0,
+          "shoulderFlex": 0,
+          "elbowFlex": 0,
+          "scapula": {
+            "protraction": -0.4,
+            "elevation": -0.3
+          }
+        },
+        {
+          "t": 0.8,
+          "phase": "Lower",
+          "trunk": 67,
+          "lumbar": -3,
+          "neck": -10,
+          "hipFlex": 94,
+          "kneeFlex": 26,
+          "ankleDorsi": 0,
+          "shoulderFlex": 62,
+          "elbowFlex": 0,
+          "scapula": {
+            "protraction": -0.2,
+            "elevation": -0.3
+          },
+          "note": "On the way down, hips back first, then the knees bend; hands close to the legs.",
+          "refs": [
+            "trx-band-deadlift",
+            "nfpt-band-deadlift-row"
+          ]
+        },
+        {
+          "t": 1.0,
+          "trunk": 81,
+          "lumbar": -3,
+          "neck": -10,
+          "hipFlex": 126,
+          "kneeFlex": 58,
+          "ankleDorsi": 5,
+          "shoulderFlex": 78,
+          "elbowFlex": 0,
+          "scapula": {
+            "protraction": -0.2,
+            "elevation": -0.3
+          }
+        }
+      ],
+      "setup": [
+        "Stand on the middle of the band, feet hip width, so it runs under the middle of each foot.",
+        "Push your hips back and bend your knees to take a handle (or the band's end) in each hand near your feet, arms long.",
+        "Chest up, back flat, hips above the knees; brace."
+      ],
+      "steps": [
+        {
+          "phase": "Setup",
+          "text": "Brace, flat back, hands by your shins."
+        },
+        {
+          "phase": "Pull",
+          "text": "Push the floor away; hips and chest rise together, hands close to your legs."
+        },
+        {
+          "phase": "Lockout",
+          "text": "Stand tall and squeeze your glutes. Do not lean back."
+        },
+        {
+          "phase": "Lower",
+          "text": "Hips back first, then bend the knees; control the band down."
+        }
+      ],
+      "cues": [
+        {
+          "joint": "hands",
+          "cue": "Hands close to your legs the whole way.",
+          "why": "Close to the legs the band pulls straight down, in line with your balance.",
+          "refs": [
+            "trx-band-deadlift",
+            "nfpt-band-deadlift-row"
+          ]
+        },
+        {
+          "joint": "back",
+          "cue": "Flat back from start to finish.",
+          "why": "Spine loads in a heavy pull are very high; a neutral spine keeps them on the strongest posture.",
+          "refs": [
+            "cholewicki1991",
+            "mcgill2009b"
+          ]
+        },
+        {
+          "joint": "lockout",
+          "cue": "Finish with glutes, ribs down. Stand straight, not backwards.",
+          "why": "Leaning back at the top adds spine extension load without more hip work.",
+          "refs": [
+            "cholewicki1991"
+          ]
+        }
+      ],
+      "mistakes": [
+        {
+          "id": "round",
+          "name": "Rounded back",
+          "looks": "The lower back curves like a cat as you reach for the handles.",
+          "fix": "Chest up, brace harder; grip the band higher if you cannot reach with a flat back.",
+          "why": "A flexed spine under a heavy load is a weaker and riskier posture.",
+          "pose": {
+            "lumbar": 35
+          },
+          "detect": {
+            "metric": "lumbar",
+            "bad": "> 15"
+          },
+          "refs": [
+            "cholewicki1991",
+            "mcgill2009b"
+          ],
+          "phase": "Setup"
+        },
+        {
+          "id": "hipsfirst",
+          "name": "Hips shoot up",
+          "looks": "The hips rise first; the legs straighten and the chest drops.",
+          "fix": "Push with the legs first; the chest rises with the hips, it never drops.",
+          "why": "The back ends up doing the lift the legs should start.",
+          "pose": {
+            "kneeFlex": -30,
+            "hipFlex": 10,
+            "trunk": 15
+          },
+          "detect": {
+            "metric": "hipRiseFirst",
+            "bad": "> 10"
+          },
+          "refs": [
+            "escamilla2000"
+          ],
+          "phase": "Pull"
+        },
+        {
+          "id": "leanback",
+          "name": "Leaning back at lockout",
+          "looks": "At the top the hips push forward and the shoulders fall behind the heels.",
+          "fix": "Stop when you are standing straight; squeeze glutes, ribs down.",
+          "why": "Extra arch at the top loads the lumbar joints without adding hip work.",
+          "pose": {
+            "lumbar": -20,
+            "trunk": -10,
+            "hipFlex": -14
+          },
+          "detect": {
+            "metric": "lumbar",
+            "bad": "< -12"
+          },
+          "refs": [
+            "cholewicki1991"
+          ],
+          "phase": "Lockout"
+        }
       ]
     }
   ],
@@ -3458,7 +5169,7 @@
           "protraction": -0.2,
           "elevation": -0.3
         },
-        "note": "Bar passing the knees, on the legs; knees bent about 25°, shins near vertical; hips and chest rose together; back flat.",
+        "note": "Bar passing the knees, on the legs; knees bent about 25°, shins near vertical; hips and chest rise together; back flat.",
         "refs": [
           "escamilla2001",
           "hanen2025",

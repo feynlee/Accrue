@@ -1,5 +1,22 @@
 import Foundation
 
+// MARK: - Subtypes that share a staging
+
+extension HowToGuide {
+    /// The deadlift form a subtype is staged as. Some subtypes exist only for their own text
+    /// (other equipment words, the same movement): a kettlebell or band deadlift from the floor
+    /// is staged as the plain lift, a dumbbell or kettlebell sumo deadlift as the sumo lift, a
+    /// one-handed suitcase deadlift as the deadlift with weights at the sides.
+    var deadliftForm: String? {
+        switch subtypeID {
+        case "kettlebell-floor", "band-floor": return nil
+        case "sumo-weight": return "sumo"
+        case "suitcase": return "beside"
+        default: return subtypeID
+        }
+    }
+}
+
 // MARK: - What a deadlift stands on and carries
 
 /// What a deadlift's weight carries besides its plates, and what the lifter stands on.
@@ -347,7 +364,7 @@ struct FreeWeightDeadliftStaging: BodyStaging {
         let dress = DeadliftDress(words)
         // A bar on the floor in front of feet on a deficit platform is that much lower than the feet.
         let floor = LegWeights.plateRadius - dress.raise
-        switch (guide.subtypeID, guide.equipment) {
+        switch (guide.deadliftForm, guide.equipment) {
         case (nil, "barbell"):
             guard words.isSubset(of: plain.union(["barbell", "hook", "grip", "weighted", "clean", "snatch"]).union(DeadliftDress.words))
             else { return nil }
@@ -672,12 +689,14 @@ struct FreeWeightTrapBarStaging: BodyStaging {
 
     init?(_ guide: HowToGuide, _ body: Body3D) {
         let words = LegLoad.words(guide)
-        switch (guide.subtypeID, guide.equipment) {
+        switch (guide.deadliftForm, guide.equipment) {
         case ("trap-bar", "trap-bar"):
             guard words.isSubset(of: ["trap", "bar", "hex", "deadlift", "from", "deficit", "banded"]) else { return nil }
             (look, half, kinds) = (.trapBar, Self.half, [.trapBar])
         case ("beside", "dumbbell"):
-            guard words == ["dumbbell", "deadlift", "neutral", "grip"] else { return nil }
+            // Dumbbells beside the feet, handles over the middle of the feet, palms in
+            // (masterclass-db-deadlift, muscleandstrength-db-deadlift).
+            guard [["dumbbell", "deadlift", "neutral", "grip"], ["dumbbell", "deadlift"], ["dumbbell", "deadlift", "v", "2"]].contains(words) else { return nil }
             (look, half, kinds) = (.dumbbells, Self.dumbbellHalf, [.dumbbell])
         case ("beside", "kettlebell"):
             guard words == ["kettlebell", "suitcase", "deadlift"] else { return nil }
@@ -805,7 +824,7 @@ struct DeadliftStandInStaging: BodyStaging {
     /// The free-weight lift that is the same movement, and how it is drawn.
     static func freeLift(_ guide: HowToGuide) -> (name: String, equipment: String, look: Look)? {
         let words = LegLoad.words(guide)
-        switch (guide.equipment, guide.subtypeID) {
+        switch (guide.equipment, guide.deadliftForm) {
         case ("band", "stiff-leg"):
             guard words.isSubset(of: ["band", "stiff", "straight", "leg", "legs", "legged", "back", "deadlift"]) else { return nil }
             return ("dumbbell stiff leg deadlift", "dumbbell", .band)
@@ -843,7 +862,7 @@ struct DeadliftStandInStaging: BodyStaging {
         free.equipment = equipment
         free.exerciseName = name
         // The row's own keyframes are the deadlift's with a row at the top.
-        if free.subtypeID == "deadlift-arm-row" { free.subtypeID = nil }
+        if free.subtypeID == "deadlift-arm-row" || free.deadliftForm == nil { free.subtypeID = nil }
         guard let inner = FreeWeightDeadliftStaging(free, body).map({ $0 as any BodyStaging })
                 ?? FreeWeightHingeStaging(free, body).map({ $0 as any BodyStaging }) else { return nil }
         self.inner = inner
@@ -986,7 +1005,7 @@ struct DeadliftBellStaging: BodyStaging {
         let top = guide.keyframes.first?.pose.angles ?? [:]
         let sumoStance = hip.x + 0.47 * sin((top["hipAbd"] ?? 30) * .pi / 180), sumoTurn = top["hipRot"] ?? 35
         var stance = hip.x + 0.11, turnout = 15.0
-        switch (guide.subtypeID, guide.equipment) {
+        switch (guide.deadliftForm, guide.equipment) {
         case (nil, "kettlebell"):
             guard words == ["kettlebell", "deadlift"] else { return nil }
             weight = .kettlebell

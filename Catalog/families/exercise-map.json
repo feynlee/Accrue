@@ -459,7 +459,7 @@
  "0066": {
   "family": "deadlift",
   "name": "barbell one arm side deadlift",
-  "subtype": "beside",
+  "subtype": "suitcase",
   "equipment": "barbell",
   "mods": {
    "side": "single"
@@ -1974,6 +1974,7 @@
  "0300": {
   "family": "deadlift",
   "name": "dumbbell deadlift",
+  "subtype": "beside",
   "equipment": "dumbbell"
  },
  "0301": {
@@ -18237,7 +18238,7 @@
  "2807": {
   "family": "deadlift",
   "name": "dumbbell sumo pull through v. 2",
-  "subtype": "sumo",
+  "subtype": "sumo-weight",
   "equipment": "dumbbell",
   "mods": {
    "stance": "sumo"
@@ -18246,7 +18247,7 @@
  "2808": {
   "family": "deadlift",
   "name": "dumbbell sumo pull through",
-  "subtype": "sumo",
+  "subtype": "sumo-weight",
   "equipment": "dumbbell",
   "mods": {
    "stance": "sumo"
@@ -20375,6 +20376,7 @@
  "3322": {
   "family": "deadlift",
   "name": "kettlebell deadlift",
+  "subtype": "kettlebell-floor",
   "equipment": "kettlebell"
  },
  "3323": {
@@ -24395,7 +24397,7 @@
  "4046": {
   "family": "deadlift",
   "name": "kettlebell sumo deadlift",
-  "subtype": "sumo",
+  "subtype": "sumo-weight",
   "equipment": "kettlebell",
   "mods": {
    "stance": "sumo"
@@ -25012,7 +25014,7 @@
  "4133": {
   "family": "deadlift",
   "name": "kettlebell suitcase deadlift",
-  "subtype": "beside",
+  "subtype": "suitcase",
   "equipment": "kettlebell"
  },
  "4134": {
@@ -26533,7 +26535,7 @@
  "4403": {
   "family": "deadlift",
   "name": "kettlebells sumo deadlift",
-  "subtype": "sumo",
+  "subtype": "sumo-weight",
   "equipment": "kettlebell",
   "mods": {
    "stance": "sumo"
@@ -27737,6 +27739,7 @@
  "4618": {
   "family": "deadlift",
   "name": "band deadlift",
+  "subtype": "band-floor",
   "equipment": "band"
  },
  "4619": {
@@ -30463,6 +30466,7 @@
  "5119": {
   "family": "deadlift",
   "name": "dumbbell deadlift v. 2",
+  "subtype": "beside",
   "equipment": "dumbbell"
  },
  "5120": {
@@ -36304,7 +36308,7 @@
  "8192": {
   "family": "deadlift",
   "name": "dumbbell sumo deadlift",
-  "subtype": "sumo",
+  "subtype": "sumo-weight",
   "equipment": "dumbbell",
   "mods": {
    "stance": "sumo"
@@ -37719,6 +37723,7 @@
  "9609": {
   "family": "deadlift",
   "name": "kettlebell deadlift v. 2",
+  "subtype": "kettlebell-floor",
   "equipment": "kettlebell"
  },
  "9610": {

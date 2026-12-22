@@ -197,7 +197,9 @@ struct FreeWeightStagingTests {
     }
 
     @Test func dumbbellDeadliftsHoldADumbbellInEachHand() throws {
-        for id in ["0300", "1459"] {
+        // A dumbbell Romanian deadlift holds them in front of the thighs; a dumbbell deadlift
+        // from the floor holds them beside the feet (weightsAtTheSidesHangBesideTheLegs).
+        for id in ["1459"] {
             let plan = try staged(id)
             #expect(plan.kinds == [.dumbbell])
             let frames = loop(plan)
@@ -453,7 +455,7 @@ struct FreeWeightStagingTests {
     }
 
     @Test func weightsAtTheSidesHangBesideTheLegs() throws {
-        for (id, kind, count) in [("4914", PropKind.dumbbell, 2), ("4133", .kettlebell, 1)] {
+        for (id, kind, count) in [("4914", PropKind.dumbbell, 2), ("0300", .dumbbell, 2), ("5119", .dumbbell, 2), ("4133", .kettlebell, 1)] {
             let plan = try staged(id)
             #expect(plan.staging is FreeWeightTrapBarStaging, "\(id)")
             #expect(plan.kinds == [kind], "\(id)")
@@ -465,9 +467,9 @@ struct FreeWeightStagingTests {
                 let handles = f.props.filter { $0.shape == .cylinder && abs((Body3D.M($0.rotation) * V(0, 0, 1)).y) > 0.9 }
                 #expect(Set(handles.map { $0.center[0] > 0 }).count == count, "\(id) sides at \(f.t)")
                 if id == "4133" {
-                    // The free arm out to the side (masterclass-suitcase), clear of the body.
+                    // The free arm hangs at the side, shoulders square (onnit-suitcase).
                     let free = try at(f.body, "f3a.l"), hip = try at(f.body, "femur.l")
-                    #expect(free.x > hip.x + 0.3, "free arm out at \(f.t)")
+                    #expect(free.x > hip.x && free.x < hip.x + 0.25, "free arm at the side at \(f.t)")
                 }
                 for p in f.props {
                     #expect(abs(p.center[0]) > knee + 0.05, "\(id) beside the legs at \(f.t)")
@@ -1005,7 +1007,9 @@ struct FreeWeightStagingTests {
             #expect(mid.z > LegWeights.plateRadius - 1e-6, "plates above the floor at \(f.t)")
             let hand = try at(f.body, "f3a.r")
             #expect((V(hand.x, 0, hand.z) - V(mid.x, 0, mid.z)).length < 0.06, "right hand on the bar at \(f.t)")
-            #expect(try at(f.body, "f3a.l").x > (try at(f.body, "femur.l")).x + 0.3, "free arm out at \(f.t)")
+            // The free arm hangs at the side, shoulders square (onnit-suitcase).
+            let free = try at(f.body, "f3a.l").x, hip = try at(f.body, "femur.l").x
+            #expect(free > hip && free < hip + 0.25, "free arm at the side at \(f.t)")
         }
     }
 
