@@ -49,6 +49,19 @@ struct PostureStagingTests {
         return (out?.length ?? 0, miss)
     }
 
+    @Test func seatedBehindTheNeckPressRacksTheBarOnTheTraps() throws {
+        // Seated behind the neck: the bar starts just behind the base of the neck, on the
+        // upper trapezius, not up behind the head.
+        let (g, s) = try staged("0086")
+        #expect(g.subtypeID == "behind-neck-seated")
+        let rack = try #require(g.keyframes.first { $0.phase == "Rack" })
+        let (f, props) = s.frame(rack.pose)
+        let bar = try #require(props.first { $0.shape == .cylinder && $0.size[2] > 1 })
+        let neck = try at(f, "neck")
+        #expect(bar.center[1] - neck.y > 0.04 && bar.center[1] - neck.y < 0.1, "behind the neck")
+        #expect(bar.center[2] - neck.z < 0.06, "at the base of the neck")
+    }
+
     @Test func seatedSitsOnTheBenchWithFeetFlat() throws {
         // Dumbbell curl, EZ-bar curl, barbell front raise, band curl, bent-over kickback, and a curl on a ball.
         for id in ["0391", "1458", "4411", "3123", "0394", "0390"] {

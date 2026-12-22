@@ -583,7 +583,7 @@
  "0086": {
   "family": "overhead-press",
   "name": "barbell seated behind head military press",
-  "subtype": "behind-neck",
+  "subtype": "behind-neck-seated",
   "equipment": "barbell",
   "mods": {
    "position": "seated"

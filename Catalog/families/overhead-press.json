@@ -235,6 +235,216 @@
   ],
   "subtypes": [
     {
+      "id": "behind-neck-seated",
+      "name": "Seated behind-the-neck press",
+      "match": "seated behind (the )?(neck|head)",
+      "change": "Seated on an upright bench, the bar starts on the upper back below the skull, with a wider grip and the elbows out to the sides. It needs full shoulder external rotation: higher shoulder risk than pressing in front.",
+      "keyframes": [
+        {
+          "t": 0.0,
+          "phase": "Rack",
+          "trunk": 0,
+          "lumbar": -5,
+          "neck": 10,
+          "shoulderFlex": -8,
+          "shoulderAbd": 28,
+          "shoulderRot": 100,
+          "elbowFlex": 140,
+          "forearm": 85,
+          "wristExt": 15,
+          "scapula": {
+            "protraction": 0,
+            "elevation": 0.05,
+            "upRot": 12
+          },
+          "note": "Bar on the upper traps below the skull; grip wider than the shoulders, forearms vertical, elbows out to the sides under the bar.",
+          "refs": [
+            "coratella2022ohp",
+            "mckean2015"
+          ]
+        },
+        {
+          "t": 0.15,
+          "phase": "Press",
+          "trunk": 0,
+          "lumbar": -5,
+          "neck": 15,
+          "shoulderFlex": 0,
+          "shoulderAbd": 70,
+          "shoulderRot": 50,
+          "elbowFlex": 95,
+          "forearm": 85,
+          "wristExt": 15,
+          "scapula": {
+            "protraction": 0,
+            "elevation": 0.15,
+            "upRot": 25
+          },
+          "note": "Head slightly forward: press the bar straight up behind the head; keep the trunk upright.",
+          "refs": [
+            "mckean2015",
+            "coratella2022ohp"
+          ]
+        },
+        {
+          "t": 0.45,
+          "phase": "Lockout",
+          "trunk": 0,
+          "lumbar": -5,
+          "neck": 0,
+          "shoulderFlex": 185,
+          "shoulderAbd": 15,
+          "shoulderRot": 40,
+          "elbowFlex": 0,
+          "forearm": 85,
+          "wristExt": 10,
+          "scapula": {
+            "protraction": 0.1,
+            "elevation": 0.4,
+            "upRot": 48
+          },
+          "note": "Arms straight by the ears, bar over the back of the head and the shoulders; shoulders shrugged up.",
+          "refs": [
+            "mckean2015",
+            "mcclure2001"
+          ]
+        },
+        {
+          "t": 0.78,
+          "phase": "Lower",
+          "trunk": 0,
+          "lumbar": -5,
+          "neck": 15,
+          "shoulderFlex": 0,
+          "shoulderAbd": 70,
+          "shoulderRot": 50,
+          "elbowFlex": 95,
+          "forearm": 85,
+          "wristExt": 15,
+          "scapula": {
+            "protraction": 0,
+            "elevation": 0.15,
+            "upRot": 25
+          },
+          "note": "Lower slowly straight down behind the head; stop at ear height if the shoulders feel pinched.",
+          "refs": [
+            "mckean2015",
+            "kolber2010"
+          ]
+        },
+        {
+          "t": 1.0,
+          "trunk": 0,
+          "lumbar": -5,
+          "neck": 10,
+          "shoulderFlex": -8,
+          "shoulderAbd": 28,
+          "shoulderRot": 100,
+          "elbowFlex": 140,
+          "forearm": 85,
+          "wristExt": 15,
+          "scapula": {
+            "protraction": 0,
+            "elevation": 0.05,
+            "upRot": 12
+          }
+        }
+      ],
+      "setup": [
+        "Sit tall with the backrest upright, feet flat about hip width.",
+        "Bar on the upper traps below the skull, grip wider than the shoulders, forearms vertical.",
+        "Only press behind the neck if you can turn the arm fully back without pain.",
+        "Brace, ribs down, back on the pad."
+      ],
+      "steps": [
+        {
+          "phase": "Rack",
+          "text": "Start with the bar on your upper back, elbows out to the sides under the bar."
+        },
+        {
+          "phase": "Press",
+          "text": "Push your head slightly forward and press the bar straight up."
+        },
+        {
+          "phase": "Lockout",
+          "text": "Finish with arms straight, the bar over the back of your head and your shoulders."
+        },
+        {
+          "phase": "Lower",
+          "text": "Lower slowly behind your head; stop at ear height if your shoulders feel pinched."
+        }
+      ],
+      "mistakes": [
+        {
+          "id": "lean-back",
+          "name": "Leaning back",
+          "looks": "The lower back arches and the chest points up as you press.",
+          "fix": "Squeeze glutes, ribs down; use less weight.",
+          "why": "It loads the lower back and moves the bar off the line over the feet.",
+          "pose": {
+            "trunk": -15,
+            "lumbar": -20
+          },
+          "detect": {
+            "metric": "lumbar",
+            "bad": "< -15"
+          },
+          "refs": [
+            "mckean2015"
+          ],
+          "phase": "Press"
+        },
+        {
+          "id": "short-lockout",
+          "name": "Bar finishes in front",
+          "looks": "At the top the bar has drifted in front of the head, arms angled forward.",
+          "fix": "Press straight up and finish with the arms by your ears.",
+          "why": "The load sits forward of the shoulder and the arms never reach full elevation.",
+          "pose": {
+            "shoulderFlex": -25
+          },
+          "detect": {
+            "metric": "armElevation",
+            "bad": "< 150"
+          },
+          "refs": [
+            "mcclure2001"
+          ],
+          "phase": "Lockout"
+        }
+      ],
+      "variations": [],
+      "cues": [
+        {
+          "joint": "trunk",
+          "cue": "Ribs down, glutes tight; trunk upright, head slightly forward.",
+          "why": "The bar passes behind the head, so the trunk stays more upright than in a front press.",
+          "refs": [
+            "mckean2015",
+            "coratella2022ohp"
+          ]
+        },
+        {
+          "joint": "elbows",
+          "cue": "Elbows out to the sides under the bar; forearms vertical from behind.",
+          "why": "The wider grip keeps the forearms vertical with the bar on the upper back.",
+          "refs": [
+            "coratella2022ohp",
+            "mckean2015"
+          ]
+        },
+        {
+          "joint": "shoulders",
+          "cue": "Lower only as far as your shoulders turn back without pain.",
+          "why": "The bottom puts the shoulder in about 90° abduction near full external rotation, a position linked to shoulder injury.",
+          "refs": [
+            "kolber2010",
+            "mckean2015"
+          ]
+        }
+      ]
+    },
+    {
       "id": "behind-neck",
       "name": "Behind-the-neck press",
       "match": "behind (the )?(neck|head)",
