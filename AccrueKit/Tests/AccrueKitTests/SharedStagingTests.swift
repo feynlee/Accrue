@@ -528,14 +528,17 @@ struct SharedStagingTests {
             let s = try #require(OneArmLandmineRowStaging(g, body), "\(name)")
             #expect(Stagings.make(g, body) is OneArmLandmineRowStaging, "\(name)")
             let motion = KeyPoses(g)
-            var feet: [V] = []
+            var feet: [V] = [], fars: [Double] = []
             for i in 0...40 {
                 let t = Double(i) / 40
                 let (f, props) = s.frame(motion.pose(at: t))
                 let h = f.heads.mapValues { V($0) }
                 let hand = try #require(PropPlan.grip(f, "r")).point
-                // A rigid bar: the hand stays one length from the pivot, behind on the floor.
-                #expect(abs((hand - s.arc.pivot).length - LandmineArc.length) < 0.015, "\(name) \(t)")
+                // A rigid bar: the hand stays one length from the pivot, behind on the floor. The
+                // point is under the middle knuckle, up to 2.5 cm along the bar from the palm's middle.
+                let far = (hand - s.arc.pivot).length
+                #expect(abs(far - LandmineArc.length) < 0.025, "\(name) \(t)")
+                fars.append(far)
                 #expect(s.arc.pivot.y > h["pelvis"]!.y + 0.5 && s.arc.pivot.z < 0.1, "\(name)")
                 // The plate stays off the trunk, the legs, the head and the working arm.
                 let plate = try #require(props.first { $0.finish == .plate })
@@ -547,6 +550,7 @@ struct SharedStagingTests {
                 feet.append(h["foot.r"]!)
             }
             #expect(feet.allSatisfy { ($0 - feet[0]).length < 0.005 })
+            #expect(fars.allSatisfy { abs($0 - fars[0]) < 0.005 }, "\(name): the hand does not slide along the bar")
             let bottom = s.frame(g.keyframes[0].pose).body, top = s.frame(g.keyframes[1].pose).body
             #expect(try bend(bottom, "humerus.r", "ulna.r", "hand.r") < 10, "\(name)")
             let hand = try #require(PropPlan.grip(top, "r")).point, ribs = try at(top, "thorax")

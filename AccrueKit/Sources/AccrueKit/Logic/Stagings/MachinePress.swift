@@ -210,8 +210,15 @@ struct MachinePressStaging: BodyStaging {
             pieces.append(Plan.box(V(x, column - side * 0.25, 0.02), (0.07, 1.0, 0.04), .metal))
             if abs(pivot.y - column) > 0.01 { pieces.append(Plan.rod(top - V(0, 0, 0.04), V(x, pivot.y, pivot.z), 0.03, .metal)) }
         }
-        pieces.append(Plan.rod(pivot - V(armX + 0.05, 0, 0), pivot + V(armX + 0.05, 0, 0), 0.025, .metal))
-        pieces.append(Plan.box(V(0, setup.plates ? pivot.y : column, 0.02), (2 * armX + 0.17, 0.07, 0.04), .metal))
+        // On a plate-loaded row each lever has its own short axle on its bracket, and the floor bar
+        // lies further back, so that the shins and the heels have room.
+        let open = setup.plates && setup.pull && front
+        for m in open ? [-1.0, 1.0] : [] {
+            pieces.append(Plan.rod(pivot + V(m * (armX - 0.04), 0, 0), pivot + V(m * (armX + 0.05), 0, 0), 0.025, .metal))
+        }
+        if !open { pieces.append(Plan.rod(pivot - V(armX + 0.05, 0, 0), pivot + V(armX + 0.05, 0, 0), 0.025, .metal)) }
+        let cross = open ? max(pivot.y, -0.25) : setup.plates ? pivot.y : column
+        pieces.append(Plan.box(V(0, cross, 0.02), (2 * armX + 0.17, 0.07, 0.04), .metal))
         if setup.plates {
             pieces.append(Plan.box(V(0, pivot.y / 2, 0.02), (0.08, abs(pivot.y) + 0.1, 0.04), .metal))
         } else {
