@@ -31,7 +31,7 @@ struct MachineHackSquatStaging: BodyStaging {
         let words = MachineStagings.words(guide)
         let lying = words.contains("lying")
         switch (guide.familyID, guide.subtypeID) {
-        case ("leg-press", "hack"), ("squat", nil), ("squat", "hack-machine"), ("squat", "hack-machine-close"), ("squat", "hack-machine-wide"),
+        case ("leg-press", "hack"), ("squat", nil), ("squat", "hack-machine"), ("squat", "hack-machine-full"), ("squat", "hack-machine-close"), ("squat", "hack-machine-wide"),
              ("squat", "hack-machine-single"):
             guard words.contains("squat"), !words.isDisjoint(with: ["hack", "pendulum"]) else { return nil }
         case ("leg-press", nil):

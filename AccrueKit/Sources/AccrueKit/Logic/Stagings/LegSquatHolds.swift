@@ -59,7 +59,7 @@ struct SquatSetup: Sendable {
         "bosu": "", "deficit": "", "deficit-hang": "", "deficit-band": "", "deficit-narrow": "", "heels": "", "band": "",
         "band-low": "", "bar-bands": "", "bar-chains": "", "bar-bells": "", "pause": "", "speed": "", "slow-explosive": "",
         "suspension": "", "plate-side-up": "", "safety-bar-heels": "",
-        "front-heels": "front", "front-heels-body": "front", "goblet-box": "front", "goblet-pause": "front", "clock": "front",
+        "front-core": "front", "front-heels": "front", "front-heels-body": "front", "goblet-box": "front", "goblet-pause": "front", "clock": "front",
         "chair": "box",
         "suspension-sumo": "sumo", "sumo-bench": "sumo", "sumo-raised": "sumo", "band-sumo": "sumo",
         "row-towel": "row", "step-from-squat": "lateral-step",
@@ -95,7 +95,8 @@ struct SquatSetup: Sendable {
         if take("from", "deficit") || take("deficit") || take("with", "platform") { deficit = Deficit(height: 0.1, support: .platform) }
         if take("off", "benches") { deficit = Deficit(height: SquatGear.benchTop, support: .benches) }
         if take("off", "stepbox") { deficit = Deficit(height: 0.3, support: .steps) }
-        // A BOSU turned flat side up: both feet on its platform, the dome on the floor.
+        // A BOSU with its flat side on the floor: both feet on the dome. The maker does not recommend
+        // standing on the flat side.
         if guide.equipment == "bosu" {
             words.subtract(["bosu", "ball", "on"])
             deficit = Deficit(height: SquatGear.bosuTop, support: .bosu)
@@ -180,7 +181,7 @@ struct SquatSetup: Sendable {
             if guide.equipment == "barbell" { return exactly("barbell", "squat", "on", "knees") ? .back : nil }
             return guide.equipment == "weighted" && exactly("bottle", "weighted", "kneeling", "squat") ? .bottle(hang: false) : nil
         case "kneel-stand":
-            return guide.equipment == nil && exactly("kneeling", "to", "standing", "squat") ? .free : nil
+            return guide.equipment == nil && exactly("kneeling", "to", "standing", "squat") ? .keyframed(.empty) : nil
         case "deck":
             return guide.equipment == "kettlebell" && exactly("kettlebell", "deck", "squat") ? .path(.deck) : nil
         case "duck-walk":
@@ -461,8 +462,9 @@ extension LegLoad {
         case .straps(let strap) where strap != .towel && strap != .pull:
             // The arms point up the straps: forward and up, or overhead; the free arm hangs.
             pose.scapula = nil
-            let flex = strap == .overhead ? 150 + 0.5 * trunk : 70 + trunk
-            pose.angles.merge(["shoulderFlex": flex, "shoulderAbd": 8, "shoulderRot": 0, "elbowFlex": 8, "forearm": 0]) { $1 }
+            let long = strap == .both ? min(1, max(0, LegMoves.value(pose, "taut"))) : 1
+            let flex = strap == .overhead ? 150 + 0.5 * trunk : 10 + 60 * long + trunk
+            pose.angles.merge(["shoulderFlex": flex, "shoulderAbd": 8, "shoulderRot": 0, "elbowFlex": 8 + 82 * (1 - long), "forearm": 0]) { $1 }
             if strap == .single {
                 pose.angles.merge(["shoulderFlexL": 0.9 * trunk, "shoulderAbdL": 12, "shoulderRotL": 0, "elbowFlexL": 10,
                                    "forearmL": 0]) { $1 }
@@ -569,9 +571,9 @@ extension LegLoad {
                     // The fist in front of the collarbone, the wrist straight, the elbow in at the
                     // ribs; the bell lies on the back of the forearm (KettlebellHold).
                     // However far the trunk leans, the forearm stays upright, so the bell stays on it.
-                    let point = neck + V(-m * 0.12, -0.2, -0.1)
+                    let point = neck + V(-m * 0.11, -0.16, -0.03)
                     guard let bell = KettlebellHold(body, bottomsUp: false)?
-                        .hold(s, body, at: point, pole: V(-m * 0.15, -0.3, -1), &g, h) else { continue }
+                        .hold(s, body, at: point, pole: V(m * 0.3, -0.5, -1), &g, h) else { continue }
                     held += [bell.grip.point, bell.grip.point + bell.grip.across, bell.grip.point + bell.toward]
                 } else {
                     // The handle in front of the shoulder, its back head resting on the top of it,
@@ -742,7 +744,7 @@ enum SquatGear {
 
     static let benchTop = 0.42, pinRadius = 0.016
     /// Half the stance (between the ankles) of a squat that shifts from side to side.
-    static let clockHalf = 0.44
+    static let clockHalf = 0.47
     /// Two uprights in front to hold for balance (a narrow door frame or a rack's uprights):
     /// half the gap between them, their radius, and the middle between the hands on them, at
     /// about chest height (Liftosaur; Hinge Health), an arm's length in front of the feet.
@@ -761,8 +763,9 @@ enum SquatGear {
         for x in [-frameHalf, frameHalf] { p.append(Plan.rod(V(x, y, 0), V(x, y, 2.0), postRadius, .metal)) }
         return p
     }
-    /// A BOSU turned over: the top of its platform, and the platform's radius.
-    static let bosuTop = 0.25, bosuRadius = 0.32
+    /// A BOSU, dome up: how high the soles are on the dome under the weight of the lifter, the
+    /// height of the dome between the feet, and the radius of its platform.
+    static let bosuTop = 0.2, bosuDome = 0.22, bosuRadius = 0.32
     /// The length of a band from under the foot to the hand at which it starts to go slack.
     static let bandRest = 1.25
     /// The small plates under raised heels: their thickness and radius.
@@ -805,10 +808,10 @@ enum SquatGear {
             return (feet.map { f in Plan.box(V(f.ankle.x, (front + back) / 2, d.height / 2), (0.28, back - front, d.height), .wood) },
                     [.step])
         case .bosu:
-            // The dome on the floor, the flat platform on top.
-            let c = V(0, (feet.map(\.ankle.y).reduce(0, +) / Double(max(1, feet.count))) - 0.04, 0)
-            return ([Plan.ball(V(c.x, c.y, d.height - 0.03 - bosuRadius), bosuRadius, .rubber),
-                     Plan.disc(V(c.x, c.y, d.height - 0.015), axis: V(0, 0, 1), radius: bosuRadius, thickness: 0.03, .dark)], [.bosu])
+            // The flat platform on the floor, the dome on top, the middle of the feet over its middle.
+            let c = V(0, (feet.map(\.ankle.y).reduce(0, +) / Double(max(1, feet.count))) - 0.055, 0)
+            return ([Plan.ball(V(c.x, c.y, 0.025), bosuRadius - 0.01, .rubber, squash: (bosuDome - 0.025) / (bosuRadius - 0.01)),
+                     Plan.disc(V(c.x, c.y, 0.015), axis: V(0, 0, 1), radius: bosuRadius, thickness: 0.03, .dark)], [.bosu])
         case .benches:
             var p: [PropPiece] = []
             for f in feet {

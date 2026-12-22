@@ -179,11 +179,13 @@ extension SquatStaging.Lifter {
             root = root + V(0, 0, (LegMoves.backDepth - back) * roll)
         }
         var h = body.place(g, root: root)
+        // A front knee that caves in points inside its toes.
+        let inward = min(0, depth.off("hipAbd", pose) + depth.off("hipRot", pose))
         for f in prints {
             // Rolled all the way back, the legs stay as the angles hold them, the feet in the air.
             if roll >= 0.999 { continue }
             let k = min(1, max(0, LegMoves.value(pose, f.side == "r" ? "kneelR" : "kneelL")))
-            let m = f.side == "r" ? 1.0 : -1.0, a = (turnout + LegMoves.sitKnees * sit + LegMoves.halfKneel * most * (1 - k)) * .pi / 180
+            let m = f.side == "r" ? 1.0 : -1.0, a = (turnout + LegMoves.sitKnees * sit + LegMoves.halfKneel * most * (1 - k) + inward) * .pi / 180
             let stand = f.ankle + V(0, 0, lift[f.side] ?? 0)
             let kneel = V(f.ankle.x, f.ankle.y + back, instep)
             // On its way the foot comes up off the floor, clear of it.

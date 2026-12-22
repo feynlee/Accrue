@@ -6443,7 +6443,7 @@
   "family": "squat",
   "name": "barbell core squat",
   "equipment": "barbell",
-  "subtype": "front"
+  "subtype": "front-core"
  },
  "10093": {
   "family": "woodchop-rotation",
@@ -15878,7 +15878,7 @@
   "family": "squat",
   "name": "sled full hack squat",
   "equipment": "machine",
-  "subtype": "hack-machine"
+  "subtype": "hack-machine-full"
  },
  "2071": {
   "family": "hip-thrust-bridge",

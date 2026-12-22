@@ -508,6 +508,8 @@ struct SquatStaging: BodyStaging {
         var shinLimit: Double? = 40
         /// The most lean that is added to keep the shins within `shinLimit`, in degrees.
         static let extraLean = 15.0
+        /// The least space between the middles of two knees that cave in: a knee is about 10 cm wide.
+        static let kneeRoom = 0.12
         /// A low-bar back squat: the bar lower on the back, on the rear deltoids, with a wider grip.
         var lowBar = false
         /// A low bar sits this much lower and further back than a high bar, from the neck in the
@@ -671,7 +673,7 @@ struct SquatStaging: BodyStaging {
                     let mid = (shift + most) / 2
                     let h = body.stand(&t, on: feet, knee: knee, kneeTurn: turnout, heel: heel, over: middle + mid, sitBack: sitBack)
                     guard let rs = h["humerus.r"], let ls = h["humerus.l"] else { break }
-                    let d = (strap == .towel ? (rs + ls) * 0.5 : rs) - from
+                    let d = (strap == .towel || strap == .both ? (rs + ls) * 0.5 : rs) - from
                     if d.length < far { shift = mid } else { most = mid }
                 }
                 over = middle + lean + (shift - lean) * hang
@@ -710,7 +712,25 @@ struct SquatStaging: BodyStaging {
                 }
             }
             // Knees that cave in point inside the toes; heels that lift leave the floor.
-            let turn = min(80, max(-25, good + depth.off("hipAbd", pose) + depth.off("hipRot", pose)))
+            let inward = depth.off("hipAbd", pose) + depth.off("hipRot", pose)
+            var turn = min(80, max(-25, good + inward))
+            if overToes, inward < -1, good > turn {
+                // The knees come toward each other, but the legs never go into each other.
+                func apart(_ turn: Double) -> Double {
+                    var t = g
+                    let h = body.stand(&t, on: feet, knee: knee, kneeTurn: turn, heel: heel, load: carried, over: over, sitBack: sitBack)
+                    guard let r = h["shin.r"], let l = h["shin.l"] else { return .infinity }
+                    return l.x - r.x
+                }
+                if apart(turn) < Self.kneeRoom {
+                    var (low, high) = (turn, good)
+                    for _ in 0..<12 {
+                        let mid = (low + high) / 2
+                        if apart(mid) < Self.kneeRoom { low = mid } else { high = mid }
+                    }
+                    turn = high
+                }
+            }
             let shift = LegMoves.value(pose, "shift")
             var h = shift != 0 ? shifted(pose, shift, turnout: turnout, load: carried, over: over, heel: heel, &g) : body.stand(&g, on: feet, knee: knee, kneeTurn: turn, heel: heel,
                                load: carried, over: over, sitBack: sitBack)
@@ -754,7 +774,9 @@ struct SquatStaging: BodyStaging {
             // held overhead go where the arms take them (taken in as the lifter goes down).
             if case .straps(let strap) = carry, let r = h["hand.r"], let l = h["hand.l"] {
                 let anchor = strap.anchor, fk = strap == .single || strap == .pull ? r : (r + l) * 0.5
-                if strap == .pull, taut > 0, let shoulder = h["humerus.r"] {
+                if strap == .both, taut > 0, let rs = h["humerus.r"], let ls = h["humerus.l"] {
+                    at = anchor.at + (fk + ((rs + ls) * 0.5 - fk) * taut - anchor.at).unit * anchor.length
+                } else if strap == .pull, taut > 0, let shoulder = h["humerus.r"] {
                     at = anchor.at + (fk + (shoulder - fk) * taut - anchor.at).unit * anchor.length
                 } else { at = strap == .towel ? SquatGear.towelGrip : strap == .overhead ? fk : anchor.at + (fk - anchor.at).unit * anchor.length }
             }
@@ -813,6 +835,8 @@ struct SquatStaging: BodyStaging {
         if name.contains("sumo"), subtype != "sumo" { (half, out) = (hip.x + 0.235, 40) }
         if carry == .sides { (half, out) = (hip.x + 0.05, 12) }
         if hinge { (half, out) = (hip.x + 0.07, 12) }
+        // Both feet on the top of the dome, about hip width.
+        if setup.deficit?.support == .bosu { (half, out) = (hip.x + 0.04, 14) }
         if name.contains("narrow") { (half, out) = (hip.x + 0.03, 8) }
         // A side shift needs a stance so wide that the other leg is straight when one knee bends to a
         // level thigh; both feet turn out a little.
@@ -892,6 +916,9 @@ struct SquatStaging: BodyStaging {
         }
         // Straps take a little of the weight: the hips sit further back.
         if case .straps(let strap) = carry, strap != .towel { lifter.leanBack = 0.1 }
+        // Both straps: the arms go long as the hips go back, until shoulder, hand and anchor are on
+        // one line at the bottom.
+        if carry == .straps(.both) { (lifter.leanWithDepth, lifter.sitBack) = (true, 0.65) }
         // One strap for a pull: the lifter hangs back from it on a long arm at the bottom.
         if carry == .straps(.pull) {
             (lifter.leanBack, lifter.leanWithDepth, lifter.sitBack) = (0.23, true, 0.65)
@@ -1066,12 +1093,7 @@ struct WallSitStaging: BodyStaging {
             ? ["r": h["foot.r"], "l": h["foot.l"]].compactMapValues { $0 } : nil
         var pieces = [PropPlan.box(V(0, face + 0.05, 1.0), (1.6, 0.1, 2.0), .wood)]
         var kinds = carry.kinds
-        if raised > 0, let r = h["foot.r"], let l = h["foot.l"] {
-            // A low platform under both feet.
-            let y = (r.y + l.y) / 2 - 0.04
-            pieces.append(PropPlan.box(V(0, y, raised / 2), (abs(r.x - l.x) + 0.45, 0.4, raised), .wood))
-            kinds.append(.step)
-        }
+        if raised > 0 { kinds.append(.step) }
         if ball != nil { kinds.append(.stabilityBall) }
         if band { kinds.append(.band) }
         self.kinds = kinds
@@ -1179,6 +1201,10 @@ struct WallSitStaging: BodyStaging {
             // the usual 26 cm to the floor when the name says "banded"; this handle is a little longer.
             for i in props.indices where props[i].shape == .cylinder && abs(props[i].size[2] - 0.26) < 0.01 { props[i].size[2] = 0.28 }
         }
+        if raised > 0, let r = h["foot.r"], let l = h["foot.l"] {
+            // A low platform under both feet, wherever they stand: too close to the wall in a mistake.
+            props.append(PropPlan.box(V(0, (r.y + l.y) / 2 - 0.04, raised / 2), (abs(r.x - l.x) + 0.45, 0.4, raised), .wood))
+        }
         if let ball, let chest = h["thorax"], let pelvis = h["pelvis"] {
             // The ball against the wall, at the height of the small of the back (between the
             // pelvis and the lower ribs), rolling with it.
@@ -1186,8 +1212,8 @@ struct WallSitStaging: BodyStaging {
         }
         if band, let r = h["shin.r"], let l = h["shin.l"], let fr = h["femur.r"], let fl = h["femur.l"] {
             // A loop pulled tight round both thighs: over the top, down the outsides and under.
-            let a = r + (fr - r).unit * 0.1, b = l + (fl - l).unit * 0.1, out = (a - b).unit * 0.08
-            let along = (fr - r).unit, top = (V(0, 0, 1) - along * along.z).unit * 0.068
+            let a = r + (fr - r).unit * 0.1, b = l + (fl - l).unit * 0.1, out = (a - b).unit * 0.095
+            let along = (fr - r).unit, top = (V(0, 0, 1) - along * along.z).unit * 0.083
             let ring = [a + out * 0.7 + top, b - out * 0.7 + top, b - out, b - out * 0.7 - top, a + out * 0.7 - top, a + out]
             for i in ring.indices { props.append(PropPlan.rod(ring[i], ring[(i + 1) % ring.count], 0.009, .accent)) }
         }

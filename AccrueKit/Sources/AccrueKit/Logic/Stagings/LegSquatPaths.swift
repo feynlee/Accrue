@@ -429,6 +429,9 @@ enum LegStrap: Sendable, Equatable {
         // A high anchor far enough in front for the strap to stay tight, and the arm in line with
         // it, at the bottom of the squat.
         case .pull: return (V(0, -1.5, 2.2), 1.72)
+        // The handles hang at waist height. In front of the chest standing tall, and in line with the
+        // long arms at the bottom, the strap is tight.
+        case .both: return (V(0, -1.3, 2.4), 1.55)
         default: return (V(0, -1.05, 2.3), 1.45)
         }
     }
