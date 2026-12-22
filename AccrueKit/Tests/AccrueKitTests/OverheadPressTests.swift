@@ -57,4 +57,91 @@ struct OverheadPressTests {
             }
         }
     }
+
+    // MARK: Where the bar rests
+
+    @Test func theBarStartsOnTheCollarbones() throws {
+        for id in ["1162", "1456", "1457", "0091", "9694", "0774"] {
+            let (f, props) = try held(try plan(id), "Rack")
+            let bars = props.filter { $0.shape == .cylinder && $0.size[2] > 0.9 && $0.size[0] < 0.05 && abs((Body3D.M($0.rotation) * V(0, 0, 1)).x) > 0.9 }
+            let shoulder = (try at(f, "humerus.r") + (try at(f, "humerus.l"))) * 0.5
+            let bar = try #require(bars.map { V($0.center) }.min { ($0 - shoulder).length < ($1 - shoulder).length }, "\(id)")
+            // 7 to 8 cm in front of the shoulder joints and 6 to 7 cm above them the bar lies on
+            // the collarbones and the front deltoids of the model.
+            #expect(shoulder.y - bar.y < 0.09 && bar.z - shoulder.z < 0.075, "\(id): bar \(shoulder.y - bar.y) m in front, \(bar.z - shoulder.z) m above")
+            let fore = try at(f, "hand.r") - (try at(f, "ulna.r"))
+            #expect(degrees(fore, V(0, 0, 1)) < 20, "\(id): forearm")
+        }
+    }
+
+    // MARK: Landmine
+
+    @Test func aLandminePressEndsHighInOneLine() throws {
+        for id in ["5094", "4202", "10056", "3525", "9695"] {
+            let p = try plan(id)
+            let (a, _) = try held(p, "Start"), (b, _) = try held(p, "Press")
+            let arm = try at(b, "hand.r") - (try at(b, "humerus.r"))
+            #expect(asin(arm.unit.z) * 180 / .pi > 43, "\(id): the arm ends too low")
+            #expect(degrees(arm, try at(b, "neck") - (try at(b, "pelvis"))) < 35, "\(id): the arm is off the trunk's line")
+            for joint in ["foot.r", "foot.l", "toes.r", "toes.l"] {
+                #expect((try at(a, joint) - (try at(b, joint))).length < 0.005, "\(id): \(joint) slides")
+            }
+        }
+    }
+
+    // MARK: The moves
+
+    @Test func aKettlebellStaysBelowTheFistInTheMoves() throws {
+        for id in ["0520", "0553", "2934", "3737"] {
+            for (t, f, props) in movie(try plan(id)) {
+                for s in ["r", "l"] {
+                    let wrist = try at(f, "hand.\(s)")
+                    let bells = props.filter { $0.shape == .sphere && $0.size[0] > 0.15 && (V($0.center) - wrist).length < 0.3 }
+                    guard let bell = bells.first else { continue }
+                    #expect(bell.center[2] < wrist.z, "\(id) \(t): bell above the hand")
+                    #expect(degrees(wrist - (try at(f, "ulna.\(s)")), V(0, 0, 1)) < 20, "\(id) \(t): forearm")
+                }
+            }
+        }
+    }
+
+    @Test func behindTheNeckTheHandsNeverComeInFront() throws {
+        for id in ["0086", "0788", "0747"] {
+            for (t, f, _) in movie(try plan(id)) {
+                let hand = try at(f, "hand.r"), shoulder = try at(f, "humerus.r")
+                #expect(hand.y > shoulder.y - 0.01, "\(id) \(t): the hand is \(shoulder.y - hand.y) m in front")
+            }
+        }
+    }
+
+    @Test func theHandsRiseAllTheWayUp() throws {
+        for id in ["0765", "0091", "0427", "0405", "0553", "1162"] {
+            let p = try plan(id), motion = KeyPoses(p.guide)
+            var last = -Double.infinity
+            for i in 0...60 {
+                let t = 0.1 + 0.5 * Double(i) / 60
+                let z = try at(p.frame(motion.pose(at: t), at: t).body, "hand.r").z
+                #expect(z > last - 0.012, "\(id) \(t): the hand drops by \(last - z) m")
+                last = z
+            }
+        }
+    }
+
+    // MARK: Mistakes and wrists
+
+    @Test func leaningBackOnASeatTipsTheChestUp() throws {
+        for id in ["0091", "0086", "0405", "0603", "0765"] {
+            let p = try plan(id)
+            let step = try #require(p.guide.steps.first { $0.mistakes.contains { $0.id.hasSuffix("lean-back") } }, "\(id)")
+            let fault = try #require(step.mistakes.first { $0.id.hasSuffix("lean-back") }?.pose, "\(id)")
+            let shots: [KeyPoses.Shot] = KeyPoses(p.guide).shots
+            let found = shots.filter { $0.keyframe.phase == "Press" }.first
+            let shot = try #require(found, "\(id)")
+            let clean = p.frame(shot.pose, at: shot.start).body
+            let lean = p.frame(Figure.applying(fault, to: shot.pose), at: shot.start).body
+            func chest(_ f: BodyFrame) throws -> V { try at(f, "neck") - (try at(f, "thorax")) }
+            #expect(degrees(try chest(clean), try chest(lean)) > 15, "\(id)")
+            #expect(try at(lean, "pelvis").y < (try at(clean, "pelvis").y) - 0.05, "\(id): the hips stay")
+        }
+    }
 }
