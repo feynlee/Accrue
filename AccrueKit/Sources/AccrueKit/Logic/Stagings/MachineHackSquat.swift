@@ -56,7 +56,7 @@ struct MachineHackSquatStaging: BodyStaging {
         (setup.rise, setup.recline, setup.hipHeight, setup.high) = (-(90 - lean), lean, 1.0, lying ? 0.1 : 0.27)
         // One leg works; the other is held in front, just off the plate.
         setup.single = !words.isDisjoint(with: ["one", "single"])
-        setup.free = (0.3, 0.3)
+        setup.free = (0.14, 0.34)
         if calves { (setup.calves, setup.apart, setup.turnout) = (true, 0.02, 8) }
         if words.contains("closer") { (setup.apart, setup.turnout) = (-0.015, 6) }
         if words.contains("wide") { (setup.apart, setup.turnout) = (0.15, 25) }

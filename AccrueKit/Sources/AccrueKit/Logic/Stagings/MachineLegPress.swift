@@ -324,6 +324,8 @@ struct MachineLegPressStaging: BodyStaging {
     /// The plate and the carriage that carries it along the rails.
     func carriage(_ travel: Double) -> [PropPiece] {
         if setup.alternate { return half(1, travel) + half(-1, opposite(travel)) }
+        // A seated squat machine with a plate for each leg: the resting leg's plate stays out.
+        if setup.single, setup.rise < 0 { return half(1, travel) + half(-1, far) }
         let face = probe.plateLine(travel)
         let size = Self.plate
         var p = [Plan.box(face + push * (size.thick / 2), (size.wide, size.tall, size.thick), z: push, .dark)]

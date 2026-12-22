@@ -647,9 +647,10 @@ struct SquatStaging: BodyStaging {
 
             // Weights on straight arms stay close to the legs, wherever the legs have come to.
             if case .path(let path) = carry, path.followsLegs, u <= 0 {
-                for _ in 0..<4 {
+                // (From the body without the weight, so a deep squat finds the place close to the calves.)
+                for i in 0..<5 {
                     var t = g
-                    let h = body.stand(&t, on: feet, knee: knee, kneeTurn: turnout, heel: heel, load: carried, over: over, sitBack: sitBack)
+                    let h = body.stand(&t, on: feet, knee: knee, kneeTurn: turnout, heel: heel, load: i == 0 ? nil : carried, over: over, sitBack: sitBack)
                     guard let root = h["pelvis"], let at = path.besideLegs(body, grips, h) else { break }
                     carried = (at - root, max(path.mass, barMass ?? 0))
                 }
@@ -818,6 +819,7 @@ struct SquatStaging: BodyStaging {
             if guide.subtypeID == "hold" { grip.z = SquatGear.lowGrip }
             lifter.support = grip
             lifter.leanBack = 0.15
+            lifter.leanWithDepth = true
         }
         // On tiptoe: the heels high off the floor all the way down and up.
         if setup.tiptoe { lifter.raise = SquatGear.tiptoe }
@@ -839,7 +841,10 @@ struct SquatStaging: BodyStaging {
         // Straps take a little of the weight: the hips sit further back.
         if case .straps(let strap) = carry, strap != .towel { lifter.leanBack = 0.1 }
         // One strap for a pull: the lifter hangs back from it on a long arm at the bottom.
-        if carry == .straps(.pull) { (lifter.leanBack, lifter.leanWithDepth, lifter.upright, lifter.sitBack) = (0.3, true, 0.6, 0.6) }
+        if carry == .straps(.pull) {
+            (lifter.leanBack, lifter.leanWithDepth, lifter.upright, lifter.sitBack) = (0.23, true, 0.8, 0.5)
+            lifter.seated = 0.45
+        }
         // A towel round a post: the lifter hangs back from it on long arms at the bottom, the
         // body leaning back from the ankles at the top, the trunk kept upright.
         if carry == .straps(.towel) {

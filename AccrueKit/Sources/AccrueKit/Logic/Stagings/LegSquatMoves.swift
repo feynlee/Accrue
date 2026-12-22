@@ -43,6 +43,8 @@ enum LegMoves {
     static let halfKneel = 12.0
     /// How much further out the knees point when sitting on the floor, in degrees.
     static let sitKnees = 22.0
+    /// How much the knees point up, next to forward and out, when sitting on the floor.
+    static let sitUp = 1.4
     /// How far the bone heads of the back are above the floor when lying on it.
     static let backDepth = 0.11
 }
@@ -133,7 +135,8 @@ extension SquatStaging.Lifter {
             var ankle = stand + (kneel - stand) * k + V(0, 0, 4 * k * (1 - k) * 0.2)
             if roll > 0, let free = h["foot.\(f.side)"] { ankle = ankle + (free - ankle) * roll }
             let foot = M.x(PostureStaging.footOver * k) * f.turn
-            let pole = V(-m * sin(a) * (1 - k), -cos(a) * (1 - k) - k, -k).unit
+            // Sitting with the feet flat and close, the knees point up more than out.
+            let pole = V(-m * sin(a) * (1 - k), -cos(a) * (1 - k) - k, LegMoves.sitUp * sit - k).unit
             body.plant(f.side, ankle: ankle, foot: foot, pole: pole, &g, h)
             g["toes.\(f.side)"] = foot
         }
