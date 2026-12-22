@@ -3808,6 +3808,7 @@
           "elbowFlex": 0,
           "note": "Standing tall, back to the low pulley, rope between the thighs, hands in front of the groin; knees straight but not locked; glutes squeezed.",
           "refs": [
+            "fitwill-straight-pullthrough",
             "strengthlog-pullthrough"
           ]
         },
@@ -3824,6 +3825,7 @@
           "elbowFlex": 0,
           "note": "Hips back, knees only slightly bent, back flat, nearly level; the rope draws the hands back between the thighs.",
           "refs": [
+            "fitwill-straight-pullthrough",
             "strengthlog-pullthrough"
           ]
         },
@@ -4004,7 +4006,7 @@
             "protraction": -0.1,
             "elevation": -0.2
           },
-          "note": "Weight below the knees, down the shins, close to the shins; knees only slightly bent; hips high; back flat, nearly level; shoulders in front of the hands.",
+          "note": "Weight below the knees, close to the shins; knees only slightly bent; hips high; back flat, nearly level; shoulders in front of the hands.",
           "refs": [
             "strengthlog-sldl",
             "coratella2022"
@@ -4690,7 +4692,7 @@
             "protraction": -0.2,
             "elevation": -0.3
           },
-          "note": "Handles in line with the middle of the feet; knees bent about 80°, shins leaning forward; hips a little above the knees; back flat, about halfway to level.",
+          "note": "Handles over midfoot; knees bent about 80°, shins leaning forward; hips a little above the knees; back flat.",
           "refs": [
             "jo2022hexbar",
             "swinton2011",
