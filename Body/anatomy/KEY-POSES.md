@@ -128,3 +128,12 @@ Report content:
 4. Variations: what, why, sources.
 5. What you changed (keyframes, staging code, text) and why.
 6. Exercises you checked, and any doubts left.
+
+## Before a hand-back
+
+1. Run `Body/anatomy/scan-poses.sh <worktree> <family>` (see SCAN-POSES.md). It checks each
+   held posture: load over the midfoot, knee line, shin angle, planted feet, props through the
+   body, rigid lengths. Fix each FAIL, or give the reason in the report. Look at each WARN.
+2. Give each held posture a source that you opened and that supports the angle or the cue.
+   Order of weight: peer-reviewed biomechanics; NSCA, ACSM, ACE, NASM; coaching sources that
+   agree. If you find no good source, put the exercise in `demo-pending.json`.
