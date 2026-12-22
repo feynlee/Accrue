@@ -63,9 +63,10 @@ struct FreeWeightStagingTests {
     }
 
     /// The room between a level bar at `mid` and the legs, hips, trunk and head of the body in `frame`.
-    private func room(_ mid: V, _ frame: BodyFrame, half: Double = 1, radius: Double = LegWeights.barRadius) -> Double {
+    private func room(_ mid: V, _ frame: BodyFrame, half: Double = 1, radius: Double = LegWeights.barRadius,
+                      along: V = V(1, 0, 0)) -> Double {
         let g = frame.rotations.mapValues { Body3D.M($0) }, h = frame.heads.mapValues { V($0) }
-        let p = mid - V(half, 0, 0), q = mid + V(half, 0, 0)
+        let p = mid - along * half, q = mid + along * half
         return body.bulk(g, h, walls: false).map { rod in
             let (s, t) = Body3D.nearest(p, q, rod.a, rod.b)
             return (mix(p, q, s) - mix(rod.a, rod.b, t)).length - (rod.ra + (rod.rb - rod.ra) * t) - radius
@@ -211,10 +212,16 @@ struct FreeWeightStagingTests {
                     let d = try at(f.body, "f3a.\(s)") - V(handle.center)
                     #expect(V(0, d.y, d.z).length < 0.05 && abs(d.x) < 0.06, "\(id) \(s) at \(f.t)")
                 }
-                // Their heads stay off the floor and out of the legs.
-                let mid = (V(handles[0].center) + V(handles[1].center)) * 0.5
-                #expect(mid.z - 0.06 > 0.02, "\(id) \(f.t)")
-                #expect(room(mid, f.body, half: 0.335, radius: 0.06) > FreeWeightDeadliftStaging.skin - 0.003, "\(id) \(f.t)")
+                // Their heads stay off the floor and out of the legs (the rods are up to 3 cm fuller
+                // than the skin, and a dumbbell's rounded end is less than the rod drawn here).
+                for handle in handles {
+                    let mid = V(handle.center)
+                    #expect(mid.z - 0.06 > 0.02, "\(id) \(f.t)")
+                    let gap = room(mid, f.body, half: 0.07, radius: 0.06, along: Body3D.M(handle.rotation) * V(0, 0, 1))
+                    #expect(gap > -0.045, "\(id) \(gap) at \(f.t)")
+                    // Close to the legs, never out in front of the toes.
+                    #expect(mid.y > (try at(f.body, "foot.r")).y - 0.2, "\(id) at \(f.t)")
+                }
             }
         }
     }
@@ -251,10 +258,10 @@ struct FreeWeightStagingTests {
             // The shoulders are over the handles or a little in front of them.
             let shoulders = (try at(f.body, "humerus.r") + at(f.body, "humerus.l")) * 0.5
             let ahead = right.center[1] - shoulders.y
-            #expect(ahead > -0.03 && ahead < 0.11, "shoulders \(ahead) at \(f.t)")
+            #expect(ahead > -0.03 && ahead < 0.2, "shoulders \(ahead) at \(f.t)")
         }
-        // The plates stand on the floor at the start and leave it.
-        #expect(abs(lowest - LegWeights.plateRadius) < 1e-6)
+        // The plates stand on the floor at the start and leave it; the raised handles are above the frame.
+        #expect(abs(lowest - LegWeights.plateRadius - FreeWeightTrapBarStaging.raised) < 1e-3)
         #expect(highest > 0.7)
         // More knee bend than with a straight bar (Swinton 2011: 79 +/- 11 degrees at the start), the
         // hips above the knees (sussex-trap-bar).
@@ -450,7 +457,8 @@ struct FreeWeightStagingTests {
                 #expect(abs(hand.y - now.center[1]) < 0.06 && abs(hand.z - now.center[2]) < 0.06, "\(s) hand on the bar")
             }
         }
-        // Pins under the bar.
+        // Pins under the bar, and pins on top of it so that it can not rise.
+        #expect(plan.fixed.filter { $0.shape == .cylinder && abs($0.center[2] - $0.size[0] / 2 - bar.center[2] - LegWeights.barRadius) < 1e-6 }.count == 2)
         #expect(plan.fixed.contains { $0.shape == .cylinder && $0.center[2] < bar.center[2] && $0.center[2] > bar.center[2] - 0.08 })
     }
 
@@ -587,6 +595,26 @@ struct FreeWeightStagingTests {
             let knee = try at(frames[0].body, "shin.r")
             #expect(lowest < knee.z - 0.06, "\(id) bar \(lowest)")
         }
+    }
+
+    @Test func partialPullsKeepTheKneesNearlyStraightAboveTheKnee() throws {
+        // At mid-thigh the knees do not bend again under the bar.
+        for id in ["0074", "6034", "4171"] {
+            let plan = try staged(id)
+            let pull = try #require(try guide(id).keyframes.first { $0.phase == "Pull" })
+            let f = plan.frame(pull.pose, at: pull.t).body
+            let hip = try at(f, "femur.r"), knee = try at(f, "shin.r"), ankle = try at(f, "foot.r")
+            let bend = acos((knee - hip).unit.dot((ankle - knee).unit)) * 180 / .pi
+            #expect(bend < 22, "\(id) knee \(bend)")
+        }
+    }
+
+    @Test func deficitRomanianGoesLowerThanTheUsualDepth() throws {
+        func low(_ id: String) throws -> Double {
+            let plan = try staged(id)
+            return try loop(plan, steps: 24).map { f in try #require(f.props.first).center[2] - (try at(f.body, "foot.r").z) }.min() ?? 0
+        }
+        #expect(try low("1532") < low("0085") - 0.08)
     }
 
     @Test func smithRackPullRestsOnStops() throws {

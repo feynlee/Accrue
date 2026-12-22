@@ -27,6 +27,15 @@ struct CablePullThroughStaging: BodyStaging {
     static let groin = 0.17
     /// The lowest the hands go between the knees of someone kneeling.
     static let kneelLow = 0.2
+    /// Kneeling, the groin is only some 45 cm up: the pulley is at the bottom of its mast and a
+    /// little nearer, and the hands a little further forward, so the rope passes under the groin.
+    static let kneelBehind = 0.85, kneelPulley = 0.09, kneelGroin = 0.21, kneelDrawn = 32.0
+    /// How much higher than the shared kneeling posture the shins lie, so their skin is on the floor.
+    static let shinUp = 0.034
+    /// How much the groin presses the kneeling lifter's rope down, at its swivel.
+    static let kneelPress = 0.04
+    /// How far under the hip joints the band passes the groin, and how far from the middle each strand is there.
+    static let crotch = 0.135, strand = 0.012
 
     let body: Body3D
     let footing: CableKit.Footing
@@ -66,7 +75,7 @@ struct CablePullThroughStaging: BodyStaging {
         band = guide.equipment == "band"
         self.kneel = kneel
         kinds = band ? [.band] : footing.kinds
-        pulley = V(0, Self.behind, Self.low)
+        pulley = V(0, kneel ? Self.kneelBehind : Self.behind, kneel ? Self.kneelPulley : Self.low)
         if band {
             // A short post with the band looped round it at the pulley's height.
             fixed = [Plan.box(V(0, Self.behind + 0.05, 0.2), (0.08, 0.08, 0.4), .metal),
@@ -74,7 +83,7 @@ struct CablePullThroughStaging: BodyStaging {
             return
         }
         // The station is built as if in front of the body and turned round to stand behind it.
-        let station = CableKit.mastStation(pulley: V(0, -Self.behind, Self.low), top: Self.top)
+        let station = CableKit.mastStation(pulley: V(0, -pulley.y, pulley.z), top: Self.top)
         fixed = CableKit.moved(station.pieces, turn: M.z(180), by: V(0, 0, 0))
         column = -station.column
         slack = (layout(bottom).eye - pulley).length
@@ -106,13 +115,13 @@ struct CablePullThroughStaging: BodyStaging {
         guard let kr = rel["shin.r"], let kl = rel["shin.l"], let rKnee = body.head["shin.r"],
               let rAnkle = body.head["foot.r"] else { return footing.settle(body, pose) }
         let knees = (kr + kl) * 0.5
-        let root = V(0, 0, PostureStaging.kneePad) - knees
+        let root = V(0, 0, PostureStaging.kneePad + Self.shinUp) - knees
         let h = body.place(g, root: root)
         let shin = (rAnkle - rKnee).length
         let back = max(0.05, shin * shin - pow(PostureStaging.kneePad - PostureStaging.instep, 2)).squareRoot()
         for s in ["r", "l"] {
             guard let knee = h["shin.\(s)"] else { continue }
-            let ankle = V(knee.x, knee.y + back, PostureStaging.instep)
+            let ankle = V(knee.x, knee.y + back, PostureStaging.instep + Self.shinUp)
             body.plant(s, ankle: ankle, foot: M.x(PostureStaging.footOver), pole: V(0, -1, -1), &g, h)
         }
         return (g, body.place(g, root: root), root)
@@ -136,12 +145,12 @@ struct CablePullThroughStaging: BodyStaging {
            let r = grips["r"], let l = grips["l"] {
             let shoulders = (rs + ls) * 0.5, joints = (hr + hl) * 0.5
             let reach = (body.reach("r", r, bend: 6) + body.reach("l", l, bend: 6)) / 2
-            let a = Self.drawn * depth * .pi / 180
+            let a = (kneel ? Self.kneelDrawn : Self.drawn) * depth * .pi / 180
             var mid = shoulders + V(0, sin(a), -cos(a)) * reach
             // On the knees the thighs slope down and forward from the hips as they sit back, so
             // the hands may pass under the groin as the hips go back; they stop short of the
             // floor between the knees.
-            let groin = kneel ? Self.groin * (1 - depth) : Self.groin
+            let groin = kneel ? Self.kneelGroin * (1 - depth) : Self.groin
             // Fully in front of it from 15 cm under the hip joints up, fading out over the 10 cm below.
             let w = min(1, max(0, (mid.z - (joints.z - 0.25)) / 0.1))
             mid.y = min(mid.y, mid.y + (joints.y - groin - mid.y) * w)
@@ -157,18 +166,31 @@ struct CablePullThroughStaging: BodyStaging {
         let held = CableKit.holdRope(body, grips, hands: hands, poles: poles, pulley: pulley, side: V(0, 0, 1),
                                      thumbsIn: false, &g, h, root: root)
         h = body.place(g, root: root)
-        return Layout(frame: body.made(g, h, floor: 0), hands: hands, run: held.run, eye: held.eye, rim: held.rim)
+        guard kneel else { return Layout(frame: body.made(g, h, floor: 0), hands: hands, run: held.run, eye: held.eye, rim: held.rim) }
+        let eye = held.eye - V(0, 0, Self.kneelPress)
+        return Layout(frame: body.made(g, h, floor: 0), hands: hands, run: held.run, eye: eye,
+                      rim: pulley + (eye - pulley).unit * CableKit.wheel)
     }
 
     func frame(_ pose: JointPose) -> (body: BodyFrame, props: [PropPiece]) {
         let at = layout(pose)
         if band {
-            // Each end of the band from the post through its fist.
+            // Each end of the band from the post through its fist. Standing tall, the strands come
+            // together under the groin and bend round it, as a band pulled back between the thighs does.
             var p: [PropPiece] = []
+            let hips = ["femur.r", "femur.l"].compactMap { at.frame.heads[$0].map { V($0) } }
+            let joints = hips.count == 2 ? (hips[0] + hips[1]) * 0.5 : V(0, 0, 1)
             for s in ["r", "l"] {
                 guard let hand = at.hands[s], let run = at.run[s] else { continue }
                 let edge = hand - run * CableKit.fist
-                p.append(Plan.rod(pulley, edge, 0.007, .accent))
+                let under = joints - V(0, 0, Self.crotch), w = (joints.y - edge.y) / (pulley.y - edge.y)
+                if w > 0, edge.z + (pulley.z - edge.z) * w > under.z {
+                    let via = V(hand.x < 0 ? -Self.strand : Self.strand, under.y, under.z)
+                    p.append(Plan.rod(pulley, via, 0.007, .accent))
+                    p.append(Plan.rod(via, edge, 0.007, .accent))
+                } else {
+                    p.append(Plan.rod(pulley, edge, 0.007, .accent))
+                }
                 p.append(Plan.rod(edge, hand + run * CableKit.fist, 0.007, .accent))
             }
             return (at.frame, p)

@@ -10196,7 +10196,7 @@
  "11789": {
   "family": "deadlift",
   "name": "barbell staggered stance stiff legged deadlift",
-  "subtype": "staggered",
+  "subtype": "staggered-stiff",
   "equipment": "barbell",
   "mods": {
    "stance": "split"
@@ -12690,7 +12690,7 @@
  "1532": {
   "family": "deadlift",
   "name": "barbell romanian deadlift from deficit",
-  "subtype": "romanian",
+  "subtype": "deficit-rdl",
   "equipment": "barbell"
  },
  "1533": {
@@ -18238,7 +18238,7 @@
  "2807": {
   "family": "deadlift",
   "name": "dumbbell sumo pull through v. 2",
-  "subtype": "sumo-weight",
+  "subtype": "sumo-pull-through",
   "equipment": "dumbbell",
   "mods": {
    "stance": "sumo"
@@ -18247,7 +18247,7 @@
  "2808": {
   "family": "deadlift",
   "name": "dumbbell sumo pull through",
-  "subtype": "sumo-weight",
+  "subtype": "sumo-pull-through",
   "equipment": "dumbbell",
   "mods": {
    "stance": "sumo"
@@ -29928,7 +29928,8 @@
   "equipment": "barbell",
   "mods": {
    "tempo": "pause"
-  }
+  },
+  "subtype": "paused"
  },
  "5017": {
   "family": "squat",
@@ -31906,7 +31907,7 @@
  "5577": {
   "family": "deadlift",
   "name": "barbell paused sumo deadlift",
-  "subtype": "sumo",
+  "subtype": "sumo-paused",
   "equipment": "barbell",
   "mods": {
    "stance": "sumo",
