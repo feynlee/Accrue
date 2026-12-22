@@ -468,6 +468,21 @@ struct MachineStagingTests {
         }
     }
 
+    @Test func leverShoulderPressesFinishWithStraightArms() throws {
+        // The machine is set from the shrugged shoulders at the top, so the arms straighten.
+        for id in ["0587", "0590", "0603", "1454", "2962"] {
+            let plan = try staged(id)
+            #expect(plan.staging is MachinePressStaging, "\(id)")
+            let shot = try #require(KeyPoses(try guide(id)).shots.first { $0.keyframe.phase == "Lockout" })
+            let (f, _) = plan.frame(shot.pose, at: shot.start)
+            let shoulder = try at(f, "humerus.r"), elbow = try at(f, "ulna.r"), wrist = try at(f, "hand.r")
+            let upper = (0..<3).map { elbow[$0] - shoulder[$0] }, lower = (0..<3).map { wrist[$0] - elbow[$0] }
+            let dot = zip(upper, lower).map(*).reduce(0, +)
+            let len = sqrt(upper.map { $0 * $0 }.reduce(0, +) * lower.map { $0 * $0 }.reduce(0, +))
+            #expect(acos(min(1, dot / len)) * 180 / .pi < 10, "\(id) elbow at lockout")
+        }
+    }
+
     @Test func oneArmOnThePressMachineLeavesTheOtherHandleAtRest() throws {
         // A row, a chest press and a pulldown done with one arm.
         for id in ["1235", "2974", "1347"] {

@@ -91,6 +91,9 @@ struct MachinePressStaging: BodyStaging {
         var axle = 0.1
         /// Only the right arm works; the left holds its handle where the machine rests.
         var single = false
+        /// Arms' length is measured from the shoulders where the straightest keyframe puts them,
+        /// not where they start: an overhead press shrugs them up at the top.
+        var topShoulders = false
     }
 
     static let gripRadius = 0.016, stackHeight = 1.75
@@ -145,12 +148,18 @@ struct MachinePressStaging: BodyStaging {
         let near = angle(start)
         // Arms long: as far round as the hands reach with the elbows all but straight.
         let reach = body.reach("r", r, bend: max(8, progress.low))
+        var top = mid
+        if setup.topShoulders, let straight = guide.keyframes.min(by: { ($0.pose.angles["elbowFlex"] ?? 0) < ($1.pose.angles["elbowFlex"] ?? 0) }) {
+            let high = chair.sit(straight.pose).h
+            let ends = ["r", "l"].compactMap { high["humerus.\($0)"] }
+            if ends.count == 2 { top = (ends[0] + ends[1]) * 0.5; top.x = 0 }
+        }
         let lateral = setup.half - wide
         var lo = near, hi = near + .pi / 2
         for _ in 0..<30 {
             let a = (lo + hi) / 2
             let at = pivot + (along * sin(a) - across * cos(a)) * radius
-            if (at - mid).length * (at - mid).length + lateral * lateral < reach * reach { lo = a } else { hi = a }
+            if (at - top).length * (at - top).length + lateral * lateral < reach * reach { lo = a } else { hi = a }
         }
         swing = (near, lo)
 
@@ -220,6 +229,7 @@ struct MachinePressStaging: BodyStaging {
             else { return nil }
             // Pressing straight up the line of the back pad: the axle is behind the shoulders.
             (setup.lean, setup.pitch, setup.near, setup.drop) = (8, 84, 0.1, 0.12)
+            setup.topShoulders = true
             if words.contains("hammer") { (setup.neutral, setup.half) = (true, 0.26) }
         case "row":
             guard guide.subtypeID == "seated", words.contains("row"),
