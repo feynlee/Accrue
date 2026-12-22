@@ -671,7 +671,7 @@
  },
  "kolber2010": {
   "cite": "Kolber MJ, Beekhuizen KS, Cheng MS, Hellman MA. Shoulder injuries attributed to resistance training: a brief review. J Strength Cond Res. 2010;24(6):1696-1704.",
-  "url": "https://lida.sport-iat.de/ta/Record/4018858"
+  "url": "https://scholars.nova.edu/en/publications/shoulder-injuries-attributed-to-resistance-training-a-brief-revie-2/"
  },
  "kossow2018": {
   "cite": "Kossow AJ, DeChiara TG, Neahous SM, Ebben WP. Kinetic analysis of horizontal plyometric exercise intensity. J Strength Cond Res. 2018;32(5):1222-1229.",
@@ -1967,5 +1967,9 @@
  "onnit-landmine": {
   "cite": "Hyson S. The expert's guide to the landmine press. Onnit Academy, July 10, 2025.",
   "url": "https://www.onnit.com/academy/the-experts-guide-to-the-landmine-press"
+ },
+ "rep-smith-press": {
+  "cite": "REP Fitness. Smith machine shoulder press. Accessed 2026-12-22.",
+  "url": "https://repfitness.com/blogs/training/smith-machine-shoulder-press"
  }
 }
