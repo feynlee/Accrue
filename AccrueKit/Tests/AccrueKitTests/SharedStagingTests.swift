@@ -549,4 +549,47 @@ struct SharedStagingTests {
             #expect(behind > 10 && behind < 60, "\(name) \(behind)")
         }
     }
+
+    // MARK: Fork levers
+
+    @Test func aForkLeverIsRigidAndItsPlatesKeepTheirSize() throws {
+        for name in ["lever deadlift", "lever t bar romanian deadlift", "lever romanian deadlift (plate loaded)",
+                     "lever t bar row", "lever incline prone row", "lever hip thrust"] {
+            let p = try plan(name)
+            // The row levers may get a staging of their own.
+            guard let s = p.staging as? MachineForkLeverStaging else {
+                #expect(name.contains("row"), "\(name)")
+                continue
+            }
+            #expect(!s.strapped)
+            var lengths: [Double] = [], plates: [Double] = [], bends: [Double] = []
+            for k in 0...40 {
+                let (f, props) = p.frame(at: Double(k) / 40)
+                let moving = props.dropFirst(p.fixed.count)
+                let cross = try #require(moving.first { $0.shape == .cylinder && $0.finish == .dark && $0.size[2] > 0.5 })
+                let c = V(cross.center)
+                lengths.append((c - s.pivot).length)
+                for piece in moving where piece.finish == .plate {
+                    plates.append(piece.size[0])
+                    #expect(piece.center[2] > piece.size[0] / 2, "\(name) plate in the floor at \(k)")
+                }
+                for side in ["r", "l"] {
+                    let hand = try at(f, "f3a.\(side)")
+                    #expect(V(0, hand.y - c.y, hand.z - c.z).length < 0.06, "\(name) hand \(side) at \(k)")
+                }
+                bends.append(try bend(f, "humerus.r", "ulna.r", "hand.r"))
+                // The bar stays in front of the shins and thighs.
+                if name.contains("deadlift") {
+                    let knee = try at(f, "shin.r"), hip = try at(f, "femur.r"), ankle = try at(f, "foot.r")
+                    for (a, b) in [(hip, knee), (knee, ankle)] {
+                        let near = Body3D.nearest(c, c, a, b).1
+                        #expect((V(0, c.y, c.z) - V(0, mix(a, b, near).y, mix(a, b, near).z)).length > 0.055, "\(name) bar in the leg at \(k)")
+                    }
+                }
+            }
+            #expect(lengths.max()! - lengths.min()! < 0.001, "\(name)")
+            #expect(plates.max()! - plates.min()! < 1e-9 && plates.min()! > 0.1, "\(name)")
+            if name.contains("deadlift") { #expect(bends.max()! < 12, "\(name) \(bends.max()!)") }
+        }
+    }
 }
