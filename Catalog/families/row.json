@@ -1846,7 +1846,7 @@
             "elevation": -0.1,
             "upRot": 0
           },
-          "note": "Bar up to the pad's underside below the chest; elbows past the torso as far as the pad allows, chest stays on the pad.",
+          "note": "Weight or handles up to the pad's underside below the chest; elbows past the torso as far as the pad allows, chest stays on the pad.",
           "refs": [
             "coachweb-inclinerow",
             "barbend-chestsupported"
@@ -2495,7 +2495,7 @@
             "elevation": 0.1,
             "upRot": 10
           },
-          "note": "Straight arms, the bar over the lower chest, arms slanting a little toward the feet; body straight from heels to head.",
+          "note": "Straight arms, the bar or handles over the lower chest, arms slanting a little toward the feet; body straight from heels to head.",
           "refs": [
             "snarr2013",
             "youdas2016"
@@ -2539,7 +2539,7 @@
             "elevation": -0.1,
             "upRot": 0
           },
-          "note": "Mid-chest up to the bar; elbows behind the body and about 45 degrees out, blades squeezed, body still straight.",
+          "note": "Mid-chest up to the bar or handles; elbows behind the body and about 45 degrees out, blades squeezed, body still straight.",
           "refs": [
             "snarr2013",
             "youdas2016"
@@ -2665,8 +2665,8 @@
         {
           "id": "short",
           "name": "Chest stops short",
-          "looks": "The elbows bend a little but the chest stays well below the bar.",
-          "fix": "Pull the shoulder blades back first and drive the elbows past the body until the chest touches the bar.",
+          "looks": "The elbows bend a little but the chest stays well below the hands.",
+          "fix": "Pull the shoulder blades back first and drive the elbows past the body until the chest reaches the hands.",
           "why": "A partial pull skips the end range where the mid back works hardest.",
           "pose": {
             "elbowFlex": -60,
