@@ -50,7 +50,7 @@ struct FreeWeightPressStaging: BodyStaging {
     /// Half the hands' distance apart: just outside the shoulders; close, at shoulder width;
     /// wide, as far as the forearms stay near vertical with the bar on the shoulders; behind the
     /// neck; and on the outer slopes of an EZ bar.
-    static let normalGrip = 0.255, closeGrip = 0.225, wideGrip = 0.31, neckGrip = 0.36, ezGrip = 0.165
+    static let normalGrip = 0.255, closeGrip = 0.225, wideGrip = 0.31, neckGrip = 0.33, ezGrip = 0.165
     /// How far the search for the most upright forearm aims to lean it back, in degrees: at the
     /// start, for elbows a little in front of the bar; and off the shoulders. There the short
     /// upper arm pulls the elbow forward, so the aim is past the upright.
@@ -91,11 +91,13 @@ struct FreeWeightPressStaging: BodyStaging {
     /// The same press by someone sitting or kneeling: `settle` puts the trunk and the legs of a
     /// pose on their support.
     init?(on settle: (JointPose) -> (g: [String: M], h: [String: V]), _ guide: HowToGuide, _ body: Body3D) {
-        guard guide.familyID == "overhead-press", guide.equipment == "barbell", ["seated", "kneeling"].contains(guide.subtypeID),
-              let hip = body.head["femur.l"],
-              let lifter = FreeWeightLifter(body, .barbell, stance: hip.x + 0.03, turnout: 12, grip: Self.normalGrip) else { return nil }
+        guard guide.familyID == "overhead-press", guide.equipment == "barbell", ["seated", "kneeling", "behind-neck-seated"].contains(guide.subtypeID),
+              let hip = body.head["femur.l"] else { return nil }
+        behind = guide.subtypeID == "behind-neck-seated"
+        guard let lifter = FreeWeightLifter(body, .barbell, stance: hip.x + 0.03, turnout: 12, grip: behind ? Self.neckGrip : Self.normalGrip)
+        else { return nil }
         self.lifter = lifter
-        (behind, ez, stands, kinds) = (false, false, false, [.barbell])
+        (ez, stands, kinds) = (false, false, [.barbell])
         progress = PullProgress(guide.keyframes)
         course = FreeWeightCourse(guide.keyframes, drivers: ["elbowFlex"])
         turns = learned(guide.keyframes) { pose in
