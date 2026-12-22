@@ -234,7 +234,7 @@ struct MachinePressStaging: BodyStaging {
     }
 
     /// The lever arms stand outside the hands when the handles lie across them.
-    static func armX(_ setup: Setup) -> Double { setup.plates ? max(setup.half + 0.1, 0.36) : setup.neutral ? setup.half : setup.half + 0.1 }
+    static func armX(_ setup: Setup) -> Double { setup.plates ? max(setup.half + 0.13, 0.39) : setup.neutral ? setup.half : setup.half + 0.1 }
 
     /// Which press the name describes, or nil for one this machine does not show honestly.
     static func setup(for guide: HowToGuide) -> Setup? {
@@ -345,7 +345,8 @@ struct MachinePressStaging: BodyStaging {
     /// The posed body, and how far the arms have swung.
     func solve(_ pose: JointPose) -> (frame: BodyFrame, angle: ArmSwing) {
         var pose = pose
-        let angle = swings(pose)
+        var angle = swings(pose)
+        let work = angle
         if apart {
             // Each shoulder blade goes forward and back with its own arm.
             func blade(_ a: Double) -> Double {
@@ -353,11 +354,25 @@ struct MachinePressStaging: BodyStaging {
             }
             pose.scapula?.protraction = blade(angle.r)
             pose.angles["scapProtractionL"] = blade(angle.l)
+        } else if setup.chestPad && setup.single {
+            pose.angles["scapProtractionL"] = blades.long
         }
         // A row whose chest comes off its pad leans the trunk back from the hips.
         let back = setup.chestPad ? (pose.angles["trunk"] ?? 0) - sway : 0
         var (g, h, root) = chair.sit(pose, forward: back < -1 ? back : 0)
         let thorax = g["thorax"] ?? .identity
+        if setup.chestPad && setup.single, let grip = grips["l"], let shoulder = h["humerus.l"] {
+            // The waiting hand stays on its handle: when the shoulder goes back, the long arm
+            // takes the lever with it.
+            let long = body.reach("l", grip, bend: 4)
+            var lo = swing.near, hi = swing.near + .pi / 2
+            for _ in 0..<30 {
+                let a = (lo + hi) / 2
+                if (handle(-1, a).at - shoulder).length < long { lo = a } else { hi = a }
+            }
+            let waits = apart ? max(0, 1 - (work.l - swing.far) / (swing.near - swing.far) * 5) : 1
+            angle.l = min(work.l, lo) * (1 - waits) + lo * waits
+        }
         // Elbows out as far as the keyframes flare them: under the hands for an overhead
         // press, behind them for a chest press.
         let flare = min(85, max(15, (pose.angles["shoulderAbd"] ?? 40) + (setup.flare ?? (setup.neutral ? -15 : 10)))) * .pi / 180

@@ -1630,7 +1630,7 @@
  "0236": {
   "family": "row",
   "name": "cable standing twist row (v-bar)",
-  "subtype": "standing-twist",
+  "subtype": "standing-twist-both",
   "equipment": "cable-stack",
   "mods": {
    "position": "standing"

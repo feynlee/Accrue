@@ -1219,6 +1219,13 @@ struct StandingRowStaging: BodyStaging {
     /// the bottom of the rib cage: in front of the upper ribs, close together.
     static let highBandRise = 40.0, highBandHalf = 0.03, highBandTop = V(-0.12, -0.21, 0.13)
     let highBand: Bool
+    /// The twisting rows. The long arm points straight at the anchor in front while the chest is
+    /// turned the other way (one arm) or square (both hands on a V-bar). The hand then comes back
+    /// in a straight line to the side of the waist, and the chest turns toward the working arm.
+    /// How far above level the anchor is from the shoulder, in degrees, and where the hand ends,
+    /// from the joint at the bottom of the rib cage in the waist's axes.
+    static let twistRise = (level: -6.0, high: 30.0, waist: -13.0), twistSide = V(-0.2, -0.09, -0.04), twistBoth = V(-0.12, -0.2, -0.04)
+    let twist: Bool
     let kinds: [PropKind]
     let fixed: [PropPiece]
 
@@ -1241,7 +1248,7 @@ struct StandingRowStaging: BodyStaging {
         let scapular = guide.subtypeID == "scapular-cable"
         // A band row on both knees comes under the seated (or seated one-arm) keyframes, which sit tall too.
         let kneeling = (guide.subtypeID == "seated" || guide.subtypeID == "seated-one-arm") && guide.equipment == "band" && words.contains("kneeling")
-        let twist = guide.subtypeID == "standing-twist"
+        let twist = guide.subtypeID == "standing-twist" || guide.subtypeID == "standing-twist-both"
         let one = guide.subtypeID == "standing-one-arm" || guide.subtypeID == "standing-one-arm-low" || guide.subtypeID == "rear-delt-one-arm" || scapular || (kneeling && !words.isDisjoint(with: ["one", "single"]))
             || (twist && !words.contains("v"))
         let cable = guide.equipment == "cable-stack"
@@ -1250,6 +1257,7 @@ struct StandingRowStaging: BodyStaging {
         // A band tied high in front, one end in each hand, close together.
         let highBand = guide.subtypeID == "standing-high-band"
         self.highBand = highBand
+        self.twist = twist
         guard guide.subtypeID == "standing" || one || kneeling || vBar || highBand,
               guide.equipment == "band" || (cable && (one || vBar)) else { return nil }
         guard words.contains("row"), scapular || kneeling || highBand || !words.isDisjoint(with: ["standing", "stance"]),
@@ -1303,6 +1311,12 @@ struct StandingRowStaging: BodyStaging {
                 let rise = Self.highBandRise * .pi / 180, far = 0.55 + Self.ahead
                 t[s] = V((at.x < 0 ? -1 : 1) * Self.highBandHalf, shoulder.y - far, shoulder.z + far * tan(rise))
                 post = shoulder.y - far
+            } else if twist, let r = stood.h["humerus.r"], let l = stood.h["humerus.l"] {
+                // In front of the reaching arm; in front of the body for both hands.
+                let from = vBar ? (r + l) * 0.5 : r, far = 0.55 + Self.ahead
+                let rise = (swing > 0 ? Self.twistRise.high : vBar ? Self.twistRise.waist : Self.twistRise.level) * .pi / 180
+                t[s] = V(vBar ? 0 : from.x * 0.7, from.y - far, from.z + far * tan(rise))
+                post = from.y - far
             } else if along, let shoulder = stood.h["humerus.\(s)"] {
                 let line = (at - shoulder).unit
                 t[s] = at + line * (Self.ahead / max(0.3, -line.y))
@@ -1388,8 +1402,17 @@ struct StandingRowStaging: BodyStaging {
                 var top = Self.highBandTop
                 top.x *= s == "r" ? 1 : -1
                 let long = shoulder + (tie - shoulder).unit * body.reach(s, grip, bend: 4)
-                ats[s] = mix(long, ribs + thorax * top, pow(progress(pose), 1.3))
+                ats[s] = mix(long, ribs + thorax * top, progress(pose))
             }
+        }
+        if twist, let ribs = h["thorax"], let tie = ties["r"], let r = h["humerus.r"], let l = h["humerus.l"], let grip = grips["r"] {
+            let from = vBar ? (r + l) * 0.5 : r
+            let aside = vBar ? (r - l).length / 2 - Self.vHalf : 0, arm = body.reach("r", grip, bend: 4)
+            // From a high anchor the straight way passes near the shoulder, so the hand leaves that part soon.
+            let long = from + (tie - from).unit * (arm * arm - aside * aside).squareRoot()
+            let at = mix(long, ribs + (g["lumbar"] ?? .identity) * (vBar ? Self.twistBoth : Self.twistSide),
+                         pow(progress(pose), swing > 0 ? 0.7 : 1))
+            for (s, _) in sides { ats[s] = at }
         }
         if vBar, let r = ats["r"], let l = ats["l"] {
             // Both hands close together on the V-bar's two grips, in front of the body's middle.
@@ -1408,10 +1431,10 @@ struct StandingRowStaging: BodyStaging {
         }
         for (s, m) in sides {
             guard let grip = grips[s], let tie = ties[s], let at = ats[s] else { continue }
-            // Palms facing: the handle stands upright across the band's or cable's line.
+            // Palms facing, thumbs up: the handle stands upright across the band's or cable's line.
             let line = (tie - at).unit
-            let across = (V(0, 0, 1) - line * line.z).unit
-            let pole = delt ? thorax * V(-m, 0.3, -0.05) : thorax * V(-m * 0.3, 1, -0.6)
+            let across = (V(0, 0, -1) + line * line.z).unit
+            let pole = delt ? thorax * V(-m, 0.3, -0.05) : highBand || twist ? thorax * V(-m * 0.15, 0.6, -1) : thorax * V(-m * 0.3, 1, -0.6)
             body.hold(s, grip, at: at, across: across, pole: pole, &g, h)
             let a = at - across * Self.halfHandle, b = at + across * Self.halfHandle
             p.append(Plan.rod(a, b, Self.gripRadius, .dark))
@@ -1704,7 +1727,7 @@ struct OneArmBentRowStaging: BodyStaging {
             // down to the pivot behind. One small plate sits on the sleeve just past the hand,
             // held by a collar, small enough to pass under the chest at the top.
             let along = (at - pivot).unit
-            across = along
+            across = along * -1
             p.append(Plan.rod(pivot, at + along * 0.03, 0.014, .metal))
             p.append(Plan.disc(at + along * 0.045, axis: along, radius: 0.025, thickness: 0.02, .metal))
             p.append(Plan.rod(at + along * 0.055, at + along * 0.42, 0.025, .metal))
@@ -1755,7 +1778,8 @@ struct OneArmBentRowStaging: BodyStaging {
         }
         // The elbow goes up past the back; with a landmine, whose bar keeps the hand forward,
         // it also points toward the hip so it stays close to the side.
-        let pole = V(-0.15, 1, -0.25)
+        // On a cable the hand passes near the shoulder, so the elbow points down toward the hip.
+        let pole = load == .cable ? V(-0.15, 0.6, -1) : V(-0.15, 1, -0.25)
         body.hold("r", grip, at: at, across: across, pole: thorax * pole, &g, h)
         h = body.place(g, root: root)
         switch load {

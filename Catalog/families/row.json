@@ -2053,7 +2053,7 @@
           "hipFlex": 0,
           "kneeFlex": 0,
           "ankleDorsi": -10,
-          "trunkRot": 35,
+          "trunkRot": -35,
           "shoulderFlex": 85,
           "shoulderAbd": 15,
           "elbowFlex": 5,
@@ -2080,7 +2080,7 @@
           "hipFlex": 0,
           "kneeFlex": 0,
           "ankleDorsi": -10,
-          "trunkRot": 10,
+          "trunkRot": -10,
           "shoulderFlex": 35,
           "shoulderAbd": 30,
           "elbowFlex": 60,
@@ -2107,7 +2107,7 @@
           "hipFlex": 0,
           "kneeFlex": 0,
           "ankleDorsi": -10,
-          "trunkRot": -15,
+          "trunkRot": 15,
           "shoulderFlex": -40,
           "shoulderAbd": 30,
           "elbowFlex": 120,
@@ -2133,7 +2133,7 @@
           "hipFlex": 0,
           "kneeFlex": 0,
           "ankleDorsi": -10,
-          "trunkRot": -15,
+          "trunkRot": 15,
           "shoulderFlex": -40,
           "shoulderAbd": 30,
           "elbowFlex": 120,
@@ -2155,7 +2155,7 @@
           "hipFlex": 0,
           "kneeFlex": 0,
           "ankleDorsi": -10,
-          "trunkRot": 10,
+          "trunkRot": -10,
           "shoulderFlex": 35,
           "shoulderAbd": 30,
           "elbowFlex": 60,
@@ -2180,7 +2180,7 @@
           "hipFlex": 0,
           "kneeFlex": 0,
           "ankleDorsi": -10,
-          "trunkRot": 35,
+          "trunkRot": -35,
           "shoulderFlex": 85,
           "shoulderAbd": 15,
           "elbowFlex": 5,
@@ -2201,7 +2201,7 @@
           "hipFlex": 0,
           "kneeFlex": 0,
           "ankleDorsi": -10,
-          "trunkRot": 35,
+          "trunkRot": -35,
           "shoulderFlex": 85,
           "shoulderAbd": 15,
           "elbowFlex": 5,
@@ -2256,7 +2256,7 @@
           "pose": {
             "elbowFlex": -50,
             "shoulderFlex": 45,
-            "trunkRot": 30
+            "trunkRot": -30
           },
           "phase": "Top",
           "refs": [
@@ -2323,8 +2323,7 @@
           "phase": "Spread",
           "note": "Standing tall, arms straight out in front at shoulder height; shoulder blades let forward, hands reaching.",
           "refs": [
-            "fitwill-scapulastanding",
-            "loadmuscle-standingscapula"
+            "fitwill-scapulastanding"
           ]
         },
         {
@@ -2345,8 +2344,7 @@
           "phase": "Squeeze",
           "note": "Shoulder blades drawn back and a little down; elbows still straight, so the hands move back only a few centimetres.",
           "refs": [
-            "fitwill-scapulastanding",
-            "loadmuscle-standingscapula"
+            "fitwill-scapulastanding"
           ]
         },
         {
@@ -2451,8 +2449,7 @@
           "cue": "Arms stay straight; only the shoulder blades move.",
           "why": "The aim is shoulder-blade retraction; bending the elbows turns it into a row.",
           "refs": [
-            "fitwill-scapulastanding",
-            "loadmuscle-standingscapula"
+            "fitwill-scapulastanding"
           ]
         },
         {
@@ -6959,7 +6956,7 @@
         {
           "joint": "shoulder blades",
           "cue": "Pull the shoulder blades back and down toward each other.",
-          "why": "Retraction without shrugging trains the mid and lower trapezius.",
+          "why": "The shrug works the upper trapezius most; the squeeze is for the middle back.",
           "refs": [
             "schory2016",
             "ekstrom2003"
@@ -7248,7 +7245,7 @@
       "id": "standing-twist",
       "name": "Standing twisting row",
       "match": "twist(ing)? .*standing|standing .*twist",
-      "change": "Standing, one arm rows (or both hands on a V-bar) toward the side of the waist while the trunk turns from facing the pulley or band anchor to facing past the working side.",
+      "change": "Standing, one arm rows toward the side of the waist while the trunk turns from the reach toward the working side.",
       "keyframes": [
         {
           "t": 0.0,
@@ -7270,8 +7267,8 @@
           "shoulderAbdL": 6,
           "elbowFlexL": 8,
           "forearmL": 0,
-          "trunkRot": 25,
-          "note": "Standing tall, knees soft; the working arm long toward the pulley or band anchor, waist turned toward it, free hand on the hip or at the side.",
+          "trunkRot": -25,
+          "note": "Standing tall, knees soft; the working arm and shoulder reach toward the pulley or band anchor, the waist turned with them; free hand at the side.",
           "refs": [
             "weighttraining-twistrow",
             "ace-singlerow",
@@ -7325,7 +7322,7 @@
           "shoulderAbdL": 6,
           "elbowFlexL": 8,
           "forearmL": 0,
-          "trunkRot": -25,
+          "trunkRot": 25,
           "note": "Handle at the side of the waist, elbow behind the body; the chest turned a little past square toward the working side.",
           "refs": [
             "weighttraining-twistrow",
@@ -7352,7 +7349,7 @@
           "shoulderAbdL": 6,
           "elbowFlexL": 8,
           "forearmL": 0,
-          "trunkRot": -25
+          "trunkRot": 25
         },
         {
           "t": 0.65,
@@ -7400,7 +7397,7 @@
           "shoulderAbdL": 6,
           "elbowFlexL": 8,
           "forearmL": 0,
-          "trunkRot": 25
+          "trunkRot": -25
         },
         {
           "t": 1.0,
@@ -7421,13 +7418,13 @@
           "shoulderAbdL": 6,
           "elbowFlexL": 8,
           "forearmL": 0,
-          "trunkRot": 25
+          "trunkRot": -25
         }
       ],
       "steps": [
         {
           "phase": "Reach",
-          "text": "Stand tall, knees soft, the working arm long toward the pulley or band anchor and the waist turned toward it."
+          "text": "Stand tall, knees soft, the working arm long and its shoulder reaching toward the pulley or band anchor."
         },
         {
           "phase": "Pull",
@@ -7439,13 +7436,13 @@
         },
         {
           "phase": "Lower",
-          "text": "Let the arm reach forward and the waist turn back toward the anchor, under control."
+          "text": "Let the arm and shoulder reach forward again and the waist turn with them, under control."
         }
       ],
       "setup": [
         "Set the pulley or band anchor at about chest height (for the high row, a little above head height).",
         "Stand facing it, feet hip width, knees soft.",
-        "Hold the handle in one hand (or a V-bar in both hands) with the arm straight, the waist turned toward the anchor."
+        "Hold the handle in one hand with the arm straight, the working shoulder reaching toward the anchor."
       ],
       "cues": [
         {
@@ -7467,6 +7464,285 @@
         {
           "joint": "elbows",
           "cue": "Pull the elbow back close to your side.",
+          "why": "Thinking about the back, not the arms, can raise lat work in the first reps; the effect is small and fades as you tire.",
+          "refs": [
+            "fujita2020"
+          ]
+        },
+        {
+          "joint": "shoulders",
+          "cue": "Shoulders down, away from your ears.",
+          "why": "The shrug works the upper trapezius most; keeping the shoulders down leaves the pull to the middle back.",
+          "refs": [
+            "schory2016",
+            "ekstrom2003"
+          ]
+        }
+      ],
+      "mistakes": [
+        {
+          "id": "shrug",
+          "name": "Shoulders shrug",
+          "looks": "Shoulders ride up toward the ears at the top instead of squeezing back.",
+          "fix": "Pull your shoulder blades back and down, elbows toward your hips.",
+          "why": "The shrug works the upper trapezius most; a row is for the lats and the middle back.",
+          "pose": {
+            "scapula": {
+              "elevation": 1.8
+            }
+          },
+          "detect": {
+            "metric": "scapElevation",
+            "bad": "> 0.3"
+          },
+          "refs": [
+            "schory2016",
+            "ekstrom2003"
+          ],
+          "phase": "Squeeze"
+        },
+        {
+          "id": "short",
+          "name": "Arms-only pull",
+          "looks": "The elbows bend but the shoulder blades never move; the weight stops short of the body.",
+          "fix": "Lead with your shoulder blades, then finish with the arms.",
+          "why": "The shoulder blades stay forward, so the row stops short and misses the squeeze.",
+          "pose": {
+            "elbowFlex": -30,
+            "shoulderFlex": 30,
+            "scapula": {
+              "protraction": 0.6
+            }
+          },
+          "detect": {
+            "metric": "scapRetraction",
+            "bad": "< 0.4"
+          },
+          "refs": [
+            "moseley1992",
+            "padovan2025"
+          ],
+          "phase": "Squeeze"
+        }
+      ]
+    },
+    {
+      "id": "standing-twist-both",
+      "name": "Standing twisting V-bar row",
+      "match": "standing twist row \\(v",
+      "change": "Standing square to a pulley at about waist height, both hands on a V-bar; the trunk turns to one side as both arms row the bar to that side of the waist.",
+      "keyframes": [
+        {
+          "t": 0.0,
+          "phase": "Reach",
+          "trunk": 3,
+          "neck": 0,
+          "hipFlex": 5,
+          "kneeFlex": 12,
+          "shoulderFlex": 85,
+          "shoulderAbd": 10,
+          "elbowFlex": 5,
+          "forearm": 0,
+          "scapula": {
+            "protraction": 0.6,
+            "elevation": 0.1,
+            "upRot": 12
+          },
+          "shoulderFlexL": 0,
+          "shoulderAbdL": 6,
+          "elbowFlexL": 8,
+          "forearmL": 0,
+          "trunkRot": 0,
+          "note": "Standing tall and square to the pulley, knees soft; both arms long along the cable to the V-bar.",
+          "refs": [
+            "loadmuscle-vbartwistrow"
+          ]
+        },
+        {
+          "t": 0.12,
+          "phase": "Pull",
+          "trunk": 3,
+          "neck": 0,
+          "hipFlex": 5,
+          "kneeFlex": 12,
+          "shoulderFlex": 35,
+          "shoulderAbd": 12,
+          "elbowFlex": 60,
+          "forearm": 0,
+          "scapula": {
+            "protraction": -0.5,
+            "elevation": 0.0,
+            "upRot": 5
+          },
+          "shoulderFlexL": 0,
+          "shoulderAbdL": 6,
+          "elbowFlexL": 8,
+          "forearmL": 0,
+          "trunkRot": 12,
+          "note": "Halfway: elbows bent, close to the sides; the chest starts to turn to the right.",
+          "refs": [
+            "loadmuscle-vbartwistrow"
+          ]
+        },
+        {
+          "t": 0.25,
+          "phase": "Squeeze",
+          "trunk": 3,
+          "neck": 0,
+          "hipFlex": 5,
+          "kneeFlex": 12,
+          "shoulderFlex": -30,
+          "shoulderAbd": 15,
+          "elbowFlex": 105,
+          "forearm": 0,
+          "scapula": {
+            "protraction": -0.9,
+            "elevation": -0.1,
+            "upRot": 0
+          },
+          "shoulderFlexL": 0,
+          "shoulderAbdL": 6,
+          "elbowFlexL": 8,
+          "forearmL": 0,
+          "trunkRot": 25,
+          "note": "Bar at the right side of the waist, elbows close to the body; chest turned about 25 degrees to the right, hips square.",
+          "refs": [
+            "loadmuscle-vbartwistrow"
+          ]
+        },
+        {
+          "t": 0.5,
+          "trunk": 3,
+          "neck": 0,
+          "hipFlex": 5,
+          "kneeFlex": 12,
+          "shoulderFlex": -30,
+          "shoulderAbd": 15,
+          "elbowFlex": 105,
+          "forearm": 0,
+          "scapula": {
+            "protraction": -0.9,
+            "elevation": -0.1,
+            "upRot": 0
+          },
+          "shoulderFlexL": 0,
+          "shoulderAbdL": 6,
+          "elbowFlexL": 8,
+          "forearmL": 0,
+          "trunkRot": 25
+        },
+        {
+          "t": 0.65,
+          "phase": "Lower",
+          "trunk": 3,
+          "neck": 0,
+          "hipFlex": 5,
+          "kneeFlex": 12,
+          "shoulderFlex": 35,
+          "shoulderAbd": 12,
+          "elbowFlex": 60,
+          "forearm": 0,
+          "scapula": {
+            "protraction": -0.5,
+            "elevation": 0.0,
+            "upRot": 5
+          },
+          "shoulderFlexL": 0,
+          "shoulderAbdL": 6,
+          "elbowFlexL": 8,
+          "forearmL": 0,
+          "trunkRot": 12,
+          "note": "Same halfway position on the way back; the twist comes from the waist, not the hips.",
+          "refs": [
+            "loadmuscle-vbartwistrow"
+          ]
+        },
+        {
+          "t": 0.85,
+          "trunk": 3,
+          "neck": 0,
+          "hipFlex": 5,
+          "kneeFlex": 12,
+          "shoulderFlex": 85,
+          "shoulderAbd": 10,
+          "elbowFlex": 5,
+          "forearm": 0,
+          "scapula": {
+            "protraction": 0.6,
+            "elevation": 0.1,
+            "upRot": 12
+          },
+          "shoulderFlexL": 0,
+          "shoulderAbdL": 6,
+          "elbowFlexL": 8,
+          "forearmL": 0,
+          "trunkRot": 0
+        },
+        {
+          "t": 1.0,
+          "trunk": 3,
+          "neck": 0,
+          "hipFlex": 5,
+          "kneeFlex": 12,
+          "shoulderFlex": 85,
+          "shoulderAbd": 10,
+          "elbowFlex": 5,
+          "forearm": 0,
+          "scapula": {
+            "protraction": 0.6,
+            "elevation": 0.1,
+            "upRot": 12
+          },
+          "shoulderFlexL": 0,
+          "shoulderAbdL": 6,
+          "elbowFlexL": 8,
+          "forearmL": 0,
+          "trunkRot": 0
+        }
+      ],
+      "steps": [
+        {
+          "phase": "Reach",
+          "text": "Stand tall and square to the pulley, knees soft, both arms long toward the bar."
+        },
+        {
+          "phase": "Pull",
+          "text": "Turn your chest to one side and pull both elbows back close to your body."
+        },
+        {
+          "phase": "Squeeze",
+          "text": "Bring the bar to that side of your waist and hold for a moment; the next set or rep goes to the other side."
+        },
+        {
+          "phase": "Lower",
+          "text": "Let the arms go long and turn back to square, under control."
+        }
+      ],
+      "setup": [
+        "Set the pulley at about waist height with a V-bar on it.",
+        "Stand square to it, feet about shoulder width, knees soft, a step back so the cable is tight.",
+        "Hold the V-bar with both hands, arms straight."
+      ],
+      "cues": [
+        {
+          "joint": "turn",
+          "cue": "The turn comes from the waist; the hips and feet stay put.",
+          "why": "The twisting row trains the row together with trunk rotation.",
+          "refs": [
+            "loadmuscle-vbartwistrow"
+          ]
+        },
+        {
+          "joint": "shoulder blades",
+          "cue": "Start each pull by squeezing your shoulder blades together.",
+          "why": "Rowing is one of the core exercises for the mid trapezius and rhomboids, which pull the shoulder blades back.",
+          "refs": [
+            "moseley1992"
+          ]
+        },
+        {
+          "joint": "elbows",
+          "cue": "Pull both elbows back close to your body.",
           "why": "Thinking about the back, not the arms, can raise lat work in the first reps; the effect is small and fades as you tire.",
           "refs": [
             "fujita2020"
@@ -8135,7 +8411,7 @@
       "id": "standing-high-band",
       "name": "Standing band high row",
       "match": "^band narrow grip high",
-      "change": "Standing tall facing a band tied high in front, an end in each hand close together; the elbows pull down and back, close to the sides, until the hands reach the upper chest.",
+      "change": "Standing tall facing a band tied high in front, an end in each hand close together; the elbows pull down and back, close to the sides, until the hands reach the upper ribs.",
       "keyframes": [
         {
           "t": 0.0,
@@ -9077,7 +9353,7 @@
           "shoulderAbdL": 10,
           "elbowFlexL": 5,
           "forearmL": 0,
-          "trunkRot": -12,
+          "trunkRot": 12,
           "phase": "Pull",
           "note": "Right elbow back close to the side and the waist turns with it; the left arm stays long.",
           "refs": [
@@ -9104,7 +9380,7 @@
           "shoulderAbdL": 10,
           "elbowFlexL": 5,
           "forearmL": 0,
-          "trunkRot": -25,
+          "trunkRot": 25,
           "phase": "Squeeze",
           "note": "Right handle at the side of the waist, elbow behind the body, chest turned past square.",
           "refs": [
@@ -9131,7 +9407,7 @@
           "shoulderAbdL": 10,
           "elbowFlexL": 5,
           "forearmL": 0,
-          "trunkRot": -12
+          "trunkRot": 12
         },
         {
           "t": 0.48,
@@ -9179,7 +9455,7 @@
           "shoulderAbdL": 12,
           "elbowFlexL": 55,
           "forearmL": 0,
-          "trunkRot": 12
+          "trunkRot": -12
         },
         {
           "t": 0.72,
@@ -9200,7 +9476,7 @@
           "shoulderAbdL": 15,
           "elbowFlexL": 105,
           "forearmL": 0,
-          "trunkRot": 25,
+          "trunkRot": -25,
           "phase": "Other side",
           "note": "Left handle at the side of the waist, the right arm long, chest turned the other way.",
           "refs": [
@@ -9227,7 +9503,7 @@
           "shoulderAbdL": 12,
           "elbowFlexL": 55,
           "forearmL": 0,
-          "trunkRot": 12
+          "trunkRot": -12
         },
         {
           "t": 1.0,
@@ -9385,7 +9661,7 @@
       "id": "seated-twist",
       "name": "Seated twisting one-arm row",
       "match": "twisting (seated )?row|sitting bench single arm twisting|row with twist",
-      "change": "Sitting tall, one arm rows a single handle to the side of the waist while the trunk turns from facing the pulley or band anchor to past square.",
+      "change": "Sitting tall, one arm rows a single handle to the side of the waist while the trunk turns from the reach toward the working side.",
       "keyframes": [
         {
           "t": 0.0,
@@ -9407,8 +9683,8 @@
           "shoulderAbdL": 8,
           "elbowFlexL": 10,
           "forearmL": 0,
-          "trunkRot": 25,
-          "note": "Sitting tall, chest over the hips; the working arm long toward the pulley or band anchor, waist turned toward it.",
+          "trunkRot": -25,
+          "note": "Sitting tall, chest over the hips; the working arm and shoulder reach toward the pulley or band anchor, the waist turned with them.",
           "refs": [
             "weighttraining-twistrow",
             "ace-seatedrow"
@@ -9461,7 +9737,7 @@
           "shoulderAbdL": 8,
           "elbowFlexL": 10,
           "forearmL": 0,
-          "trunkRot": -25,
+          "trunkRot": 25,
           "note": "Handle at the side of the waist, elbow behind the body, chest turned a little past square.",
           "refs": [
             "weighttraining-twistrow",
@@ -9487,7 +9763,7 @@
           "shoulderAbdL": 8,
           "elbowFlexL": 10,
           "forearmL": 0,
-          "trunkRot": -25
+          "trunkRot": 25
         },
         {
           "t": 0.65,
@@ -9535,7 +9811,7 @@
           "shoulderAbdL": 8,
           "elbowFlexL": 10,
           "forearmL": 0,
-          "trunkRot": 25
+          "trunkRot": -25
         },
         {
           "t": 1.0,
@@ -9556,7 +9832,7 @@
           "shoulderAbdL": 8,
           "elbowFlexL": 10,
           "forearmL": 0,
-          "trunkRot": 25
+          "trunkRot": -25
         }
       ],
       "setup": [
@@ -9567,7 +9843,7 @@
       "steps": [
         {
           "phase": "Reach",
-          "text": "Sit tall, the working arm long toward the pulley or band anchor and the waist turned toward it."
+          "text": "Sit tall, the working arm long and its shoulder reaching toward the pulley or band anchor."
         },
         {
           "phase": "Pull",
@@ -9579,7 +9855,7 @@
         },
         {
           "phase": "Lower",
-          "text": "Let the arm reach forward and the waist turn back toward the anchor, under control."
+          "text": "Let the arm and shoulder reach forward again and the waist turn with them, under control."
         }
       ],
       "cues": [
@@ -10685,7 +10961,7 @@
           "hipFlex": 88,
           "kneeFlex": 25,
           "forearm": 0,
-          "trunkRot": -20,
+          "trunkRot": 20,
           "shoulderFlex": 10,
           "shoulderAbd": 20,
           "elbowFlex": 110,
@@ -10735,7 +11011,7 @@
           "hipFlex": 88,
           "kneeFlex": 25,
           "forearm": 0,
-          "trunkRot": 20,
+          "trunkRot": -20,
           "shoulderFlex": 120,
           "shoulderAbd": 25,
           "elbowFlex": 15,
@@ -13033,7 +13309,7 @@
           "refs": [
             "fitwill-twistrow"
           ],
-          "trunkRot": -10
+          "trunkRot": 10
         },
         {
           "t": 0.2,
@@ -13061,7 +13337,7 @@
           "refs": [
             "fitwill-twistrow"
           ],
-          "trunkRot": -20
+          "trunkRot": 20
         },
         {
           "t": 0.3,
@@ -13084,7 +13360,7 @@
             "elevation": -0.1,
             "upRot": 0
           },
-          "trunkRot": -20
+          "trunkRot": 20
         },
         {
           "t": 0.4,
@@ -13112,7 +13388,7 @@
           "refs": [
             "fitwill-twistrow"
           ],
-          "trunkRot": -10
+          "trunkRot": 10
         },
         {
           "t": 0.5,
@@ -13167,7 +13443,7 @@
           "refs": [
             "fitwill-twistrow"
           ],
-          "trunkRot": 10
+          "trunkRot": -10
         },
         {
           "t": 0.7,
@@ -13195,7 +13471,7 @@
           "refs": [
             "fitwill-twistrow"
           ],
-          "trunkRot": 20
+          "trunkRot": -20
         },
         {
           "t": 0.8,
@@ -13218,7 +13494,7 @@
             "elevation": -0.1,
             "upRot": 0
           },
-          "trunkRot": 20
+          "trunkRot": -20
         },
         {
           "t": 0.9,
@@ -13246,7 +13522,7 @@
           "refs": [
             "fitwill-twistrow"
           ],
-          "trunkRot": 10
+          "trunkRot": -10
         },
         {
           "t": 1.0,
@@ -14007,7 +14283,7 @@
       "steps": [
         {
           "phase": "Reach",
-          "text": "Brace with the free hand, back flat, and let the working arm hang straight under the shoulder."
+          "text": "Brace with the free hand, back flat, and let the working arm go long to the end of the bar."
         },
         {
           "phase": "Pull",
@@ -15147,7 +15423,7 @@
             "elevation": 0.0,
             "upRot": 3
           },
-          "note": "Halfway up: shoulder blades already pulled back, elbows bent and rising past the back; chest angle unchanged.",
+          "note": "Halfway: shoulder blades already pulled back, elbows bent and close to the sides, pointing toward the hips; chest angle unchanged.",
           "refs": [
             "wiu-lift",
             "moseley1992"
@@ -16500,11 +16776,6 @@
       "url": "https://fitwill.app/exercise/4454/band-seated-wide-grip-row/"
     },
     {
-      "key": "loadmuscle-standingscapula",
-      "cite": "LoadMuscle. Bodyweight standing scapula row. Accessed 2026-12-22.",
-      "url": "https://loadmuscle.com/exercises/bodyweight-standing-scapula-row"
-    },
-    {
       "key": "prehabguys-bentscap",
       "cite": "The Prehab Guys. Bent-over scapular protraction and retraction (arm straight; move the shoulder blade only). Accessed 2026-12-22.",
       "url": "https://theprehabguys.com/vimeo-video/bent-over-scapular-protraction-and-retraction/"
@@ -16513,6 +16784,11 @@
       "key": "hingehealth-scapsqueeze",
       "cite": "Hinge Health. Scapular squeezes (elbows bent at 90 degrees at the sides). Accessed 2026-12-22.",
       "url": "https://www.hingehealth.com/gb/en/resources/articles/scapular-squeezes/"
+    },
+    {
+      "key": "loadmuscle-vbartwistrow",
+      "cite": "LoadMuscle. Cable standing twist row (V-bar). Accessed 2026-12-22.",
+      "url": "https://loadmuscle.com/exercises/cable-standing-twist-row-v-bar"
     }
   ],
   "confidence": "medium"

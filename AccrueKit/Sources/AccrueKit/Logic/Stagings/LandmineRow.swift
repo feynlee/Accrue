@@ -155,7 +155,7 @@ struct OneArmLandmineRowStaging: BodyStaging {
             let trunk = LandmineArc.plateRoom(hand: t.at, along: along, bulk)
             if trunk < 0.005, trunk <= worst { continue }
             var (g, h) = (up.g, up.h)
-            body.hold("r", grip, at: t.at, across: along, pole: thorax * Self.pole, &g, h)
+            body.hold("r", grip, at: t.at, across: along * -1, pole: thorax * Self.pole, &g, h)
             h = body.place(g, root: up.root)
             let room = min(trunk, LandmineArc.plateRoom(hand: t.at, along: along, BandKit.arm("r", h)))
             let score = min(room - 0.005, (Self.behind - Self.extension(g, h)) / 200)
@@ -222,10 +222,11 @@ struct OneArmLandmineRowStaging: BodyStaging {
             body.press("l", palm, at: mix(hip, knee, Self.onThigh) + out * Self.thighSkin, fingers: axis, normal: out,
                        pole: V(1, 0.3, 0), &g, h)
         }
+        // The thumb points forward, toward the plate, and the palm faces the body.
         // The hand from the arm's straight reach, along the arc, to beside the lower ribs.
         let low = arc.bottom(shoulder: h["humerus.r"] ?? root, reach: body.reach("r", grip, bend: Self.long))
         let slope = low + (arc.top - low) * progress(pose)
-        body.hold("r", grip, at: arc.hand(slope), across: LandmineArc.along(slope),
+        body.hold("r", grip, at: arc.hand(slope), across: LandmineArc.along(slope) * -1,
                   pole: (g["thorax"] ?? .identity) * Self.pole, &g, h)
         h = body.place(g, root: root)
         return (body.made(g, h, floor: 0), arc.bar(slope))

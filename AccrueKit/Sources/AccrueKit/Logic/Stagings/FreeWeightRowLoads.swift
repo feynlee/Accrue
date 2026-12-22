@@ -406,7 +406,9 @@ struct BentRowStaging: BodyStaging {
             across[s] = line
             guard let grip = lifter.grips[s], let at = hands[s] else { continue }
             let out = hand == .under ? 0.2 : hand == .over && (together || beside == acrossRibs) ? 0.8 : flare
-            body.hold(s, grip, at: at, across: line, pole: thorax * V(-m * out, 1, -0.2), &g, h)
+            // On a cable the hands pass near the shoulders: the elbows point down toward the hips.
+            let pole = drawn < 0 ? V(-m * out * 0.5, 0.6, -1) : V(-m * out, 1, -0.2)
+            body.hold(s, grip, at: at, across: line, pole: thorax * pole, &g, h)
         }
         h = body.place(g, root: root)
         return Solved(frame: body.made(g, h, floor: 0), hands: hands, across: across, centre: centre, g: g, h: h)
@@ -805,6 +807,8 @@ struct SeatedSidesRowStaging: BodyStaging {
     let progress: [String: FreeWeightRange]
     /// Where the band goes round each sole.
     let soles: [String: V]
+    /// How far forward the shoulder blade of a long arm is.
+    let planted: Double
     let kinds: [PropKind]
     let fixed: [PropPiece]
 
@@ -828,6 +832,7 @@ struct SeatedSidesRowStaging: BodyStaging {
         self.body = body
         self.seat = seat
         grips = ["r": r, "l": l]
+        planted = guide.keyframes.first?.pose.scapula?.protraction ?? 0
         progress = ["r": FreeWeightRange(guide.keyframes, "elbowFlex"), "l": FreeWeightRange(guide.keyframes, "elbowFlexL")]
         let sole = V(0, -0.06, -(rAnkle.z - rToe.z) - 0.025)
         var soles: [String: V] = [:]
@@ -866,6 +871,13 @@ struct SeatedSidesRowStaging: BodyStaging {
     }
 
     func frame(_ pose: JointPose) -> (body: BodyFrame, props: [PropPiece]) {
+        var pose = pose
+        if mode == .band, let blade = pose.scapula?.protraction {
+            // The blade of the long arm stays forward while the other arm rows.
+            let (r, l) = (progress["r"]?(pose) ?? 0, progress["l"]?(pose) ?? 0)
+            pose.angles["scapProtractionL"] = l > r ? blade : planted
+            if l > r { pose.scapula?.protraction = planted }
+        }
         var (g, h, root) = place(pose)
         let thorax = g["thorax"] ?? .identity, lumbar = g["lumbar"] ?? .identity
         let waist = h["thorax"] ?? root
@@ -930,7 +942,7 @@ struct SeatedSidesRowStaging: BodyStaging {
                 let at = mix(far, near, u[s] ?? 0)
                 hands[s] = at
                 let line = (anchor - at).unit
-                let upright = (V(0, 0, 1) - line * line.z).unit
+                let upright = (V(0, 0, -1) + line * line.z).unit
                 across[s] = upright
                 poles[s] = thorax * V(-m * 0.15, 1, -0.6)
                 let a = at - upright * 0.065, b = at + upright * 0.065
@@ -1044,9 +1056,9 @@ struct ChestCableRowStaging: BodyStaging {
         }
         self.pulleys = pulleys
         if oneArm, let shoulder = h["humerus.l"] {
-            // A grip on a post under the left shoulder, where the arm hangs with the elbow a
-            // little soft, so the hand stays on it as the shoulder blades move.
-            let at = shoulder + V(0.02, 0, -body.reach("l", l, bend: 32))
+            // A grip on a post under the left shoulder. The elbow is bent, so the hand stays on
+            // the grip as the shoulder blades move and when the chest comes off the pad.
+            let at = shoulder + V(0.02, 0, -body.reach("l", l, bend: 70))
             rest = at
             p.append(Plan.rod(at - V(0, 0.07, 0), at + V(0, 0.07, 0), 0.016, .dark))
             p.append(Plan.rod(at + V(0.03, 0, 0), V(at.x + 0.03, at.y, 0), 0.02, .metal))
@@ -1111,7 +1123,7 @@ struct ChestCableRowStaging: BodyStaging {
                 if lever && wide { beside.x = -0.3 }
                 beside.x *= m
                 var at = mix(low, ribs + thorax * beside, u)
-                let along = lever && wide ? V(1, 0, 0) : palmsForward ? V(m, 1, 0).unit : V(0, 1, 0)
+                let along = lever && wide ? V(-m, 0, 0) : palmsForward ? V(m, 1, 0).unit : V(0, 1, 0)
                 if let axle {
                     // On the lever's arc about its axle, at the height the straight line gives.
                     let dz = at.z - axle.z
@@ -1150,7 +1162,7 @@ struct ChestCableRowStaging: BodyStaging {
             let at = shoulder + dir * (r0.length + (r1.length - r0.length) * u)
             let rim = CableKit.rim(pulley, from: at, side: V(0, 0, 1))
             let line = (rim - at).unit
-            let across = (V(0, 0, 1) - line * line.z).unit
+            let across = (V(0, 0, -1) + line * line.z).unit
             // The elbows go out to the sides, about level with the shoulders.
             body.hold(s, grip, at: at, across: across, pole: V(-m * 1.0, 0.25, 0), &g, h)
             let a = at - across * 0.065, b = at + across * 0.065, eye = at + line * 0.1

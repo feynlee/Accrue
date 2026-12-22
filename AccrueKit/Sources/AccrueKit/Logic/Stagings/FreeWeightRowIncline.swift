@@ -216,7 +216,7 @@ struct InclineRowStaging: BodyStaging {
             if palmsUp { across = V(m, 1, 0).unit }
             if load == .cable {
                 let line = (pivot - at).unit
-                across = (V(0, 0, -1) + line * line.z).unit * -1
+                across = (V(0, 0, -1) + line * line.z).unit
             }
             body.hold(s, grip, at: at, across: across, pole: thorax * V(-m * 0.3, 1, -0.2), &g, h)
             if load == .dumbbells {
