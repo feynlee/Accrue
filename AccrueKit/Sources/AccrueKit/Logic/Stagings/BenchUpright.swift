@@ -19,7 +19,7 @@ struct BenchUprightStaging: BodyStaging {
     /// A landmine bar's length from its pivot to the end of the sleeve, and the plate on it.
     static let mineLength = 2.0, minePlate = 0.15
     /// A band's anchor post: how far out to each side and behind the shoulders it stands.
-    static let postOut = 0.55, postBehind = 0.45
+    static let postOut = 0.9, postBehind = 0.32
     /// The suspension straps' anchors: behind the shoulders, their height, and how far out to
     /// each side of the middle they hang from the bar, so each strap runs outside its shoulder.
     static let strapBehind = 0.7, strapTop = 2.4, strapOut = 0.6
@@ -151,7 +151,7 @@ struct BenchUprightStaging: BodyStaging {
         case .band:
             // A post on each working side behind the shoulders, the band tied at chest height
             // (near the floor for a low press).
-            let tie = V(0, mid.y + Self.postBehind, has("low") ? 0.25 : mid.z)
+            let tie = V(0, mid.y + Self.postBehind, has("low") ? 0.25 : mid.z - 0.2)
             for (s, side) in [("r", 1.0), ("l", -1.0)] where !(oneArm && s == "l") {
                 let x = -side * Self.postOut
                 wheels[s] = V(x, tie.y, tie.z)
