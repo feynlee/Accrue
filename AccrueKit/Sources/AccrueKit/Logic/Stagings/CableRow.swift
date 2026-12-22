@@ -36,6 +36,8 @@ struct SeatedRowGripStaging: BodyStaging {
 
     let body: Body3D
     let progress: PullProgress
+    /// The lean the trunk sways about, for the arm that rests.
+    let sway: Double
     let handle: Handle
     let halfGrip: Double
     let grips: [String: HandGrip]
@@ -69,6 +71,7 @@ struct SeatedRowGripStaging: BodyStaging {
               let rHip = body.head["femur.r"], let rKnee = body.head["shin.r"], let rAnkle = body.head["foot.r"],
               let rToe = body.tail["toes.r"] else { return nil }
         self.body = body
+        sway = CableKit.sway(guide.keyframes)
         self.handle = handle
         self.halfGrip = handle == .close ? Self.closeHalf : halfGrip
         self.seat = seat
@@ -150,7 +153,7 @@ struct SeatedRowGripStaging: BodyStaging {
     }
 
     func layout(_ pose: JointPose) -> Layout {
-        let pose = handle == .single ? CableKit.oneArmed(pose) : pose
+        let pose = handle == .single ? CableKit.oneArmed(pose, rest: sway) : pose
         var g: [String: M], h: [String: V], root = hip
         if let posture {
             (g, h, root) = posture.settle(pose)

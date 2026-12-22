@@ -48,6 +48,8 @@ public struct HowToGuide: Hashable, Sendable {
     public var variationID: String?
     /// The exercise's demo is not verified yet: show no demo (Exercise.demoPending).
     public var demoPending = false
+    /// The keyframes give each arm a rep of its own, the right arm first (`armsInTurn`).
+    public internal(set) var takesTurns = false
 
     /// The same guide done as one of its variations: its postures, and the words its
     /// staging reads added to the exercise name.
@@ -59,15 +61,47 @@ public struct HowToGuide: Hashable, Sendable {
         }
         var g = self
         g.variationID = id
-        if let keys = v.keyframes, !keys.isEmpty { g.keyframes = keys.sorted { $0.t < $1.t } }
+        if let keys = v.keyframes, !keys.isEmpty {
+            g.keyframes = keys.sorted { $0.t < $1.t }
+            if !FreeWeightArmsStaging.together(g.keyframes) { g.takesTurns = false }
+        }
         if let stage = v.stage, !stage.isEmpty { g.exerciseName += " " + stage }
+        return g.armsInTurn()
+    }
+
+    /// An "alternating" exercise whose keyframes move both arms as one, with the loop changed to a
+    /// full rep of the right arm and then a full rep of the left. The arm that waits stays where the
+    /// rep starts. The postures are in the keyframes themselves, so every player shows both arms at
+    /// work: the held postures, the quick moves and the smooth loop. The loop takes twice as long.
+    /// Other guides, and keyframes that already give the left arm its own angles, do not change.
+    func armsInTurn() -> HowToGuide {
+        guard FreeWeightArmsStaging.takesTurns(self) else { return self }
+        var g = self
+        g.keyframes = FreeWeightArmsStaging.inTurn(keyframes)
+        if !takesTurns { g.seconds *= 2 }
+        g.takesTurns = true
+        let hold = g.middleHold
+        // Each step shows the right arm: its window moves to the first half of the loop.
+        if !takesTurns {
+            for i in g.steps.indices {
+                let w = g.steps[i].window
+                g.steps[i].window = g.steps[i].kind == .mistakes ? hold...hold : w.lowerBound / 2...w.upperBound / 2
+            }
+        }
         return g
     }
 
     /// The family motion's middle keyframe, where most mistakes show. (The how-to's mistakes
     /// step shows them in the middle posture's hold instead, `middleHold`.)
     public var faultT: Double {
-        keyframes.isEmpty ? 0 : keyframes[keyframes.count / 2].t
+        // With the arms in turn, the working position of the right arm: the middle of the first half.
+        let keys = takesTurns ? keyframes.filter { $0.t <= 0.5 } : keyframes
+        return keys.isEmpty ? 0 : keys[keys.count / 2].t
+    }
+
+    /// The middle of the middle posture's hold: with the arms in turn, the right arm's.
+    var middleHold: Double {
+        takesTurns ? Self.middleHold(keyframes.filter { $0.t <= 0.5 }, until: 0.5) : Self.middleHold(keyframes)
     }
 
     /// The hold of the posture with this phase, as a single point in the middle of it (the
@@ -79,11 +113,11 @@ public struct HowToGuide: Hashable, Sendable {
         return (start + end) / 2...(start + end) / 2
     }
 
-    static func middleHold(_ keys: [Keyframe]) -> Double {
+    static func middleHold(_ keys: [Keyframe], until close: Double = 1) -> Double {
         let k = KeyPoses(keys, blend: 0)
         guard !k.shots.isEmpty else { return 0 }
         let i = k.shots.count / 2
-        let end = i + 1 < k.shots.count ? k.shots[i + 1].start : 1
+        let end = i + 1 < k.shots.count ? k.shots[i + 1].start : close
         return (k.shots[i].start + end) / 2
     }
 }
@@ -110,7 +144,7 @@ extension Catalog {
             bodyModel: family.bodyModel,
             steps: HowToGuide.steps(for: family, subtype: sub, keyframes: keys),
             variations: sub?.variations ?? family.motion.variations,
-            demoPending: exercise.demoPending)
+            demoPending: exercise.demoPending).armsInTurn()
     }
 }
 
