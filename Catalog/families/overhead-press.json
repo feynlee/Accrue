@@ -1409,7 +1409,7 @@
             "elevation": 0,
             "upRot": 12
           },
-          "note": "Dumbbells in front of the shoulders, below the chin, palms facing you; elbows in front of you, directly under the wrists.",
+          "note": "Dumbbells in front of the shoulders, at shoulder to chin height, palms facing you; elbows in front of you, directly under the wrists.",
           "refs": [
             "athlean-arnold",
             "garagegym-arnold"
@@ -1907,7 +1907,7 @@
             "elevation": 0.6,
             "upRot": 50
           },
-          "note": "Shoulders over the hands, hips over the shoulders, heels over the hips; arms straight by the ears, push tall; fingers point away from the wall.",
+          "note": "Shoulders over the hands, hips over the shoulders, heels over the hips; arms straight by the ears, push tall; fingers point away from the side your chest faces.",
           "refs": [
             "mcdonald2025",
             "torokhtiy-wall-handstand",
@@ -2914,8 +2914,7 @@
             "bad": "< -15"
           },
           "refs": [
-            "kbkings-press",
-            "breakingmuscle-kbpress"
+            "ace-seated-press"
           ],
           "phase": "Press"
         }
@@ -2936,8 +2935,8 @@
           "cue": "Forearm vertical the whole way; the elbow opens a little to the side.",
           "why": "A vertical forearm pushes the bell straight up.",
           "refs": [
-            "kbkings-press",
-            "breakingmuscle-kbpress"
+            "breakingmuscle-kbpress",
+            "kbkings-press"
           ]
         },
         {
@@ -2945,8 +2944,7 @@
           "cue": "Biceps by the ear, bell resting behind the forearm.",
           "why": "The bell then sits over the shoulder.",
           "refs": [
-            "kbkings-press",
-            "breakingmuscle-kbpress"
+            "cscca-military"
           ]
         }
       ]
