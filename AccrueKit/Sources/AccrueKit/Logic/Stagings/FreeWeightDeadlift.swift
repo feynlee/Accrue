@@ -939,10 +939,10 @@ struct DeadliftBellStaging: BodyStaging {
     static let mass = 0.25
     /// How far back the arms swing at the bottom of a pull-through, in degrees.
     static let drawn = 25.0
+    /// The most the arms hang back from straight down to keep the weight over the middle of the feet, in degrees.
+    static let drawBack = 30.0
     /// The furthest the trunk leans to bring the bell to the floor.
     static let flat = 80.0
-    /// Hip or knee centre to the handle, forward: thigh half-depth plus the ball's (or a head's) radius.
-    static let clear = 0.17
     /// The same for the landmine's sleeve, which is thin: thigh half-depth plus the sleeve.
     static let sleeveClear = 0.11
 
@@ -1033,7 +1033,7 @@ struct DeadliftBellStaging: BodyStaging {
         // A kettlebell rests on its ball; a dumbbell across goes as low as the arms take it, as in
         // the dumbbell deadlift (mid-shin), never through the floor.
         // A landmine's end, with the plate just in front of the hands, rests where the plate is on the floor.
-        rest = landmine ? Self.landminePlate + 0.03 : weight == .kettlebell ? 0.145 + 0.1 : 0.2
+        rest = landmine ? Self.landminePlate + 0.03 : weight == .kettlebell ? 0.145 + 0.1 : Self.span - Self.underHead + 0.035
         if landmine {
             // The pivot is where the bar reaches from the hands standing tall, the end just in
             // front of the thighs. Lower down the end comes back toward the shins, on its circle.
@@ -1042,7 +1042,8 @@ struct DeadliftBellStaging: BodyStaging {
             pivot = V(0, high.y - (Self.landmineBar * Self.landmineBar - rise * rise).squareRoot(), Self.pivotHeight)
             length = Self.landmineBar
         }
-        guard weight == .kettlebell, !through, !hinge else { return }
+        // A bell, or a dumbbell in a sumo deadlift, goes down to the floor (fitwill-db-sumo-deadlift: until the plates touch).
+        guard !through, !hinge else { return }
         var little = 0.0, much = max(0, Self.flat - (bottom.angles["trunk"] ?? 0))
         if solve(bottom).handle.z > rest + 0.005 {
             for _ in 0..<10 {
@@ -1051,29 +1052,56 @@ struct DeadliftBellStaging: BodyStaging {
             }
             sink = much
         }
+        // A dumbbell, longer than a bell is high, still short of the floor: the knees bend further.
+        if solve(bottom).handle.z > rest + 0.005 {
+            var little = 0.0, much = Self.deeper
+            for _ in 0..<10 {
+                bend = (little + much) / 2
+                if solve(bottom).handle.z > rest { little = bend } else { much = bend }
+            }
+            bend = much
+        }
     }
+
+    /// The most the knees bend further than the keyframes to bring the weight to the floor, in degrees.
+    static let deeper = 30.0
+    private(set) var bend = 0.0
 
     func solve(_ pose: JointPose) -> (frame: BodyFrame, handle: V) {
         let body = lifter.body
         var bowed = pose
         let depth = hips(pose)
         bowed.angles["trunk", default: 0] += sink * depth * depth
+        bowed.angles["kneeFlex", default: 0] += bend * depth * depth
         var g = body.rotations(bowed)
         let rel = body.place(g, root: V(0, 0, 0))
         let a = (through ? Self.drawn * depth : 0) * .pi / 180
         let (mid, reach) = lifter.shoulders(rel)
         let down = V(0, sin(a), -cos(a))
-        var h = body.stand(&g, on: back == nil ? lifter.feet : [lifter.feet[0]], knee: max(3, pose.angles["kneeFlex"] ?? 0),
+        var h = body.stand(&g, on: back == nil ? lifter.feet : [lifter.feet[0]], knee: max(3, bowed.angles["kneeFlex"] ?? 0),
                            kneeTurn: lifter.kneeTurn, load: (mid + down * reach, Self.mass), over: over ?? lifter.middle, sitBack: 0.3)
         let root = h["pelvis"] ?? V(0, 0, 0)
         if let back { h = FreeWeightHingeStaging.plantBack(body, back, kneeTurn: lifter.kneeTurn, &g, h, root: root) }
         var handle = lifter.shoulders(h).mid + down * reach
+        if !landmine, !through {
+            // The weight stays over the middle of the feet, under the hips: with the trunk bowed the
+            // shoulders are in front of that, and the arms hang back to it between the knees.
+            let shoulders = lifter.shoulders(h).mid, behind = (over ?? lifter.middle) - shoulders.y
+            if behind > 0 {
+                let a = asin(min(sin(Self.drawBack * .pi / 180), behind / reach))
+                handle = shoulders + V(0, sin(a), -cos(a)) * reach
+            }
+        }
         handle.x = 0
         handle.z = max(handle.z, rest)
-        if let hip = h["femur.l"], let knee = h["shin.l"] {
-            // The ball or the heads hang in front of the thighs, never between them: near the top the arms
-            // angle forward a little to carry it clear.
-            handle.y = min(handle.y, min(hip.y, knee.y) - (landmine ? Self.sleeveClear : Self.clear))
+        if landmine, let hip = h["femur.l"], let knee = h["shin.l"] {
+            // The sleeve is in front of the thighs: near the top the arms angle forward a little to carry it clear.
+            handle.y = min(handle.y, min(hip.y, knee.y) - Self.sleeveClear)
+        } else {
+            // The weight hangs between the legs, under the hips (nasm-kb-deadlift, fitwill-db-sumo-deadlift).
+            // Only where the legs are too close together for it (near the top, between the thighs) do the
+            // arms angle forward, just enough to carry it in front of them.
+            handle.y = min(handle.y, clearOfLegs(handle, h))
         }
         if length > 0 {
             // On the landmine's circle at that height: higher up, the end is further from the body.
@@ -1090,6 +1118,44 @@ struct DeadliftBellStaging: BodyStaging {
         }
         h = body.place(g, root: root)
         return (body.made(g, h, floor: 0), handle)
+    }
+
+    /// The parts of the weight, as balls (offset from the handle, radius) that must not go into the legs.
+    var parts: [(V, Double)] {
+        switch weight {
+        case .kettlebell:
+            // The handle's bar and the ball under it; two bells side by side for a pair.
+            let one: [(V, Double)] = [(V(0, 0, 0), pair ? 0.06 : 0.11), (V(0, 0, -Self.ball), 0.1)]
+            return pair ? [-1.0, 1.0].flatMap { m in one.map { (V(m * Self.pairHalf, 0, 0) + $0.0, $0.1) } } : one
+        case .dumbbell:
+            // Upright under the hands: the top head, the bar and the bottom head.
+            return [(V(0, 0, Self.underHead), Self.head), (V(0, 0, Self.underHead - 0.1), 0.02), (V(0, 0, Self.underHead - Self.span), Self.head)]
+        }
+    }
+    /// From a kettlebell's handle down to its ball's middle; a dumbbell's head radius, from one head's
+    /// middle to the other's, and from the hands up to the top head's middle.
+    static let ball = 0.145, head = 0.06, span = 0.2, underHead = 0.045
+
+    /// The furthest back (largest y) the handle can be with every part of the weight clear of
+    /// both legs: each leg as a rod from hip to knee to ankle, thick at the thigh and thin at the shin.
+    func clearOfLegs(_ handle: V, _ h: [String: V]) -> Double {
+        var y = Double.infinity
+        for side in ["r", "l"] {
+            guard let hip = h["femur.\(side)"], let knee = h["shin.\(side)"], let ankle = h["foot.\(side)"] else { continue }
+            for (off, r) in parts {
+                let p = handle + off
+                // The leg's middle and thickness at this height.
+                let (a, b, ra, rb): (V, V, Double, Double) = p.z >= knee.z ? (knee, hip, 0.06, 0.085) : (ankle, knee, 0.045, 0.06)
+                guard b.z > a.z else { continue }
+                let w = min(1, max(0, (p.z - a.z) / (b.z - a.z)))
+                if p.z > b.z + r || p.z < a.z - r { continue }
+                let leg = a + (b - a) * w, reach = r + ra + (rb - ra) * w
+                let dx = abs(leg.x - p.x)
+                guard dx < reach else { continue }
+                y = min(y, leg.y - (reach * reach - dx * dx).squareRoot() - off.y)
+            }
+        }
+        return y
     }
 
     func frame(_ pose: JointPose) -> (body: BodyFrame, props: [PropPiece]) {
@@ -1112,7 +1178,8 @@ struct DeadliftBellStaging: BodyStaging {
             }
             return (frame, PropPlan.kettlebell(handle: handle, across: V(1, 0, 0), half: 0.11, toward: V(0, 0, -1)))
         case .dumbbell:
-            return (frame, LegWeights.dumbbell(handle, along: V(1, 0, 0)))
+            // Upright, the hands just under its top head.
+            return (frame, LegWeights.dumbbell(handle + V(0, 0, Self.underHead - Self.span / 2), along: V(0, 0, 1)))
         }
     }
 }

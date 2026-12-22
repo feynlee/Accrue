@@ -116,8 +116,7 @@
       "fix": "Lower the weight, chest up, brace harder, start with the bar closer.",
       "why": "A flexed spine under a heavy load is a weaker and riskier posture.",
       "pose": {
-        "lumbar": 25,
-        "trunk": -4
+        "lumbar": 35
       },
       "detect": {
         "metric": "lumbar",

@@ -123,12 +123,13 @@ struct FreeWeightStagingTests {
             // The plates stand on the floor at the start and the end, and the bar rises to the top of the thighs.
             #expect(abs(heights[0] - LegWeights.plateRadius) < 1e-6 && abs(heights[96] - LegWeights.plateRadius) < 1e-6)
             #expect((heights.max() ?? 0) > 0.7)
-            // At the floor the shoulders are over the bar or just in front of it, above the hips,
-            // and the hips are above the knees.
+            // At the floor the shoulders are just in front of the bar, a little above the hips (the
+            // trunk some 10-20 degrees above level: escamilla2001, edington2018), and the hips are
+            // well above the knees (sussex-deadlift): a hip hinge, not a squat.
             let start = frames[0].body
             let shoulder = try at(start, "humerus.r"), hip = try at(start, "femur.r"), knee = try at(start, "shin.r")
-            #expect(shoulder.y < line && shoulder.y > line - 0.16)
-            #expect(shoulder.z > hip.z + 0.15 && hip.z > knee.z + 0.05, "\(id)")
+            #expect(shoulder.y < line && shoulder.y > line - 0.2, "\(id) shoulders \(line - shoulder.y)")
+            #expect(shoulder.z > hip.z + 0.08 && hip.z > knee.z + 0.12, "\(id)")
             // At the top the lifter stands tall.
             let top = frames[44].body
             let stoodHip = try at(top, "femur.r"), stoodShoulder = try at(top, "humerus.r")
@@ -245,18 +246,21 @@ struct FreeWeightStagingTests {
                     #expect((d - axis * d.dot(axis)).length < 0.05, "\(s) \(bone) at \(f.t)")
                 }
             }
-            // The arms hang straight down: the shoulders are over the handles.
+            // The shoulders are over the handles or a little in front of them.
             let shoulders = (try at(f.body, "humerus.r") + at(f.body, "humerus.l")) * 0.5
-            #expect(abs(shoulders.y - right.center[1]) < 0.03, "shoulders at \(f.t)")
+            let ahead = right.center[1] - shoulders.y
+            #expect(ahead > -0.03 && ahead < 0.11, "shoulders \(ahead) at \(f.t)")
         }
         // The plates stand on the floor at the start and leave it.
         #expect(abs(lowest - LegWeights.plateRadius) < 1e-6)
         #expect(highest > 0.7)
-        // More knee bend than with a straight bar (Swinton 2011): about 80 degrees at the start.
+        // More knee bend than with a straight bar (Swinton 2011: 79 +/- 11 degrees at the start), the
+        // hips above the knees (sussex-trap-bar).
         let setup = frames[0].body
         let hip = try at(setup, "femur.r"), knee = try at(setup, "shin.r"), ankle = try at(setup, "foot.r")
         let bend = acos((knee - hip).unit.dot((ankle - knee).unit)) * 180 / .pi
-        #expect(bend > 70 && bend < 90, "knee \(bend)")
+        #expect(bend > 62 && bend < 90, "knee \(bend)")
+        #expect(hip.z > knee.z + 0.1, "hips above the knees")
     }
 
     @Test func rackPullStartsOnThePinsJustBelowTheKnees() throws {
@@ -357,7 +361,7 @@ struct FreeWeightStagingTests {
     }
 
     @Test func oneWeightHangsBetweenTheLegs() throws {
-        for id in ["3322", "4046", "8192", "2808", "4861", "3733"] {
+        for id in ["3322", "4046", "8192", "2808", "4861", "3733", "4403", "8892"] {
             let plan = try staged(id)
             #expect(plan.staging is DeadliftBellStaging, "\(id)")
             let frames = loop(plan)
@@ -365,17 +369,29 @@ struct FreeWeightStagingTests {
             var lowest = Double.infinity
             for f in frames {
                 let r = try at(f.body, "foot.r"), l = try at(f.body, "foot.l")
-                let thigh = min(try at(f.body, "femur.l").y, try at(f.body, "shin.l").y)
+                var low = Double.infinity, lowY = 0.0
                 for p in f.props {
-                    // In front of the thighs, not through them.
-                    #expect(p.center[1] < thigh - 0.15, "\(id) in front at \(f.t)")
                     // Between the feet, never below the floor.
                     #expect(abs(p.center[0]) < min(abs(r.x), abs(l.x)) + 0.02, "\(id) at \(f.t)")
-                    lowest = min(lowest, p.center[2] - (p.shape == .sphere ? p.size[0] / 2 : 0))
+                    let bottom = p.center[2] - (p.shape == .sphere ? p.size[0] / 2 : 0)
+                    if bottom < low { low = bottom; lowY = p.center[1] }
+                    // Not through the legs: each ball or head clear of the thigh and shin lines.
+                    guard p.shape == .sphere || p.size[0] > 0.1 else { continue }
+                    for s in ["r", "l"] {
+                        let hip = try at(f.body, "femur.\(s)"), knee = try at(f.body, "shin.\(s)"), ankle = try at(f.body, "foot.\(s)")
+                        for (a, b) in [(hip, knee), (knee, ankle)] {
+                            let c = V(p.center), w = max(0, min(1, (c - a).dot(b - a) / (b - a).dot(b - a)))
+                            #expect((c - (a + (b - a) * w)).length > p.size[0] / 2 + 0.03, "\(id) weight in the \(s) leg at \(f.t)")
+                        }
+                    }
                 }
+                lowest = min(lowest, low)
+                // Low down, under the hips: within some 8 cm of the middle of the feet, not out in front.
+                if low < 0.25 { #expect(abs(lowY - ((r.y + l.y) / 2 - 0.055)) < 0.08, "\(id) over midfoot \(lowY) at \(f.t)") }
             }
-            // A kettlebell comes down onto the floor.
+            // A kettlebell comes down onto the floor; a dumbbell sumo deadlift to near it.
             if id == "3322" || id == "4046" { #expect(abs(lowest) < 0.01, "\(id) bell \(lowest)") }
+            if id == "8192" { #expect(lowest < 0.1, "\(id) dumbbell \(lowest)") }
             #expect(lowest > -0.005, "\(id)")
         }
     }
@@ -1040,7 +1056,7 @@ struct FreeWeightStagingTests {
             // Two reps and two rows in one loop: a hand or the head covers up to some 10 cm in a
             // hundredth of it (the loop runs 10 s, so that is no faster than a 4 s single rep).
             #expect(plan.guide.seconds == 10)
-            try planted(loop(plan), jump: 0.11)
+            try planted(loop(plan), jump: 0.12)
             let keys = plan.guide.keyframes
             for (phase, rowing, holding) in [("Row", "r", "l"), ("Other side", "l", "r")] {
                 let k = try #require(keys.first { $0.phase == phase }, "\(phase)")

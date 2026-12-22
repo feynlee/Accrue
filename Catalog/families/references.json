@@ -1715,5 +1715,29 @@
  "sussex-trap-bar": {
   "cite": "University of Sussex Sport. Trap bar deadlift: teaching points (exercise sheet). Accessed 2026-12-22.",
   "url": "https://www.sussex.ac.uk/sport/documents/trap-bar-deadlift.pdf"
+ },
+ "nasm-kb-deadlift": {
+  "cite": "NASM. Kettlebell deadlift. Exercise library. Accessed 2026-12-22.",
+  "url": "https://www.nasm.org/resource-center/exercise-library/kettlebell-deadlift"
+ },
+ "barbend-kb-deadlift": {
+  "cite": "BarBend. Kettlebell deadlift: how to, muscles worked and benefits. Accessed 2026-12-22.",
+  "url": "https://barbend.com/kettlebell-deadlift"
+ },
+ "fitwill-db-sumo-deadlift": {
+  "cite": "Fitwill. Dumbbell sumo deadlift: exercise guide. Accessed 2026-12-22.",
+  "url": "https://fitwill.app/exercise/8192/dumbbell-sumo-deadlift/"
+ },
+ "sweat-db-sumo-deadlift": {
+  "cite": "Sweat. Dumbbell sumo deadlift. Exercise library. Accessed 2026-12-22.",
+  "url": "https://www.sweat.com/exercises/dumbbell-sumo-deadlift"
+ },
+ "fitwill-db-sumo-pull-through": {
+  "cite": "Fitwill. Dumbbell sumo pull through: exercise guide. Accessed 2026-12-22.",
+  "url": "https://fitwill.app/exercise/2808/dumbbell-sumo-pull-through/"
+ },
+ "loadmuscle-db-sumo-pull-through": {
+  "cite": "LoadMuscle. Dumbbell sumo pull through: exercise guide. Accessed 2026-12-22.",
+  "url": "https://loadmuscle.com/exercises/dumbbell-sumo-pull-through"
  }
 }
