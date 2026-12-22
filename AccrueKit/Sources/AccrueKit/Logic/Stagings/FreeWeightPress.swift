@@ -20,6 +20,8 @@ struct FreeWeightPressStaging: BodyStaging {
     static let narrower = 0.22
     /// How near the bar may come to the face and the head.
     static let clear = 0.022
+    /// How many degrees out to the side the keyframes add in the mistake of flared elbows.
+    static let flared = 13.0
     /// How near the bar may come to the rods of the shoulders where it rests on them. The rods
     /// are fuller than the skin there.
     static let rest = -0.05
@@ -205,7 +207,7 @@ struct FreeWeightPressStaging: BodyStaging {
         // the neck they point out to the sides, under the bar.
         // Mistakes the keyframes add on top of the clean loop: elbows flared out to the sides
         // and behind the bar, and wrists bent back under it.
-        let flare = min(1, max(0, course.off("shoulderAbd", given)) / 25)
+        let flare = min(1, max(0, course.off("shoulderAbd", given)) / Self.flared)
         let bend = max(0, course.off("wristExt", given))
         var turn = turn(up)
         for (s, m) in FreeWeightLifter.sides {

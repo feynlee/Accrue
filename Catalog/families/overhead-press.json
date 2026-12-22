@@ -154,7 +154,7 @@
     {
       "id": "elbows-back",
       "name": "Elbows flare behind the bar",
-      "looks": "Elbows point straight out to the sides at the start, bar drifts forward.",
+      "looks": "At the start the elbows point out to the sides and sit behind the bar.",
       "fix": "Bring the elbows forward until they are under the bar, forearms vertical.",
       "why": "It puts the shoulder near the high-five position with the load behind it.",
       "pose": {
