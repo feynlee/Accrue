@@ -280,6 +280,7 @@
           "refs": [
             "barbend-jefferson",
             "garagegym-jefferson",
+            "masterclass-jefferson",
             "usawa-jefferson"
           ]
         },
@@ -302,7 +303,8 @@
           },
           "note": "Bar at mid-thigh between the legs; knees out over the toes; hips and chest rise together; hips square.",
           "refs": [
-            "barbend-jefferson"
+            "barbend-jefferson",
+            "masterclass-jefferson"
           ]
         },
         {
@@ -364,7 +366,7 @@
           },
           "note": "Squat straight down between the feet, chest up; the same knee position on the way down.",
           "refs": [
-            "barbend-jefferson"
+            "masterclass-jefferson"
           ]
         },
         {
@@ -473,7 +475,8 @@
           "cue": "Knees out over the toes all the way up.",
           "why": "Knees that fall in are no longer in line with the feet, and the hips push less well.",
           "refs": [
-            "barbend-jefferson"
+            "barbend-jefferson",
+            "masterclass-jefferson"
           ]
         },
         {
