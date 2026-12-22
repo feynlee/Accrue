@@ -1169,9 +1169,9 @@ struct InvertedRowStaging: BodyStaging {
 /// low row), or toward a cable pulley set at hand height on a mast: one arm on a stirrup, or both
 /// hands on a V-bar from one pulley. In the high and low scapular rows the straight arm points up
 /// or down along the cable to its pulley. Both hands on handles, or the right hand alone while
-/// the left arm hangs. In a split stance the left foot is forward. The feet stay flat, the hands
-/// go where the keyframes carry them, and the band or cable runs straight from each handle to
-/// its anchor.
+/// the left arm hangs. In a split stance the left foot is forward; in the one-arm twisting row
+/// the foot of the working side is, the other heel up. The hands go where the keyframes carry
+/// them, and the band or cable runs straight from each handle to its anchor.
 struct StandingRowStaging: BodyStaging {
     typealias V = Body3D.V
     typealias M = Body3D.M
@@ -1189,12 +1189,17 @@ struct StandingRowStaging: BodyStaging {
     static let vHalf = 0.05
     /// A split stance: how far forward the left foot and back the right foot stand.
     static let split = (front: 0.32, back: 0.22)
+    /// The one-arm twisting row: how far forward the foot of the working side and back the other
+    /// foot stand, and how far the back heel is up, in degrees.
+    static let stagger = (front: 0.26, back: 0.2, heel: 25.0)
 
     let body: Body3D
     let cable: Bool
     let grips: [String: HandGrip]
     let sides: [(String, Double)]
     let ankles: [String: V]
+    /// The back foot of the one-arm twisting row, on its ball with the heel up.
+    let back: LegFootprint?
     /// The body on both knees, for a kneeling band row.
     let knelt: PostureStaging?
     /// Where the band is tied, or where the cable leaves the pulley's centre, for each hand.
@@ -1282,9 +1287,12 @@ struct StandingRowStaging: BodyStaging {
         grips = ["r": r, "l": l]
         sides = one ? [("r", 1.0)] : [("r", 1.0), ("l", -1.0)]
         let split = words.contains("split")
-        let ankles = ["r": V(ar.x, split ? Self.split.back : 0, body.ankleHeight),
-                      "l": V(al.x, split ? -Self.split.front : 0, body.ankleHeight)]
+        let stagger = twist && !vBar
+        let ankles = ["r": V(ar.x, split ? Self.split.back : stagger ? -Self.stagger.front : 0, body.ankleHeight),
+                      "l": V(al.x, split ? -Self.split.front : stagger ? Self.stagger.back : 0, body.ankleHeight)]
         self.ankles = ankles
+        let back = stagger ? Self.backFoot(body, at: V(al.x, Self.stagger.back, 0)) : nil
+        self.back = back
         if kneeling {
             guard let knelt = PostureStaging(guide, body, .kneel(half: false)) else { return nil }
             self.knelt = knelt
@@ -1297,7 +1305,7 @@ struct StandingRowStaging: BodyStaging {
         if vBar && twist {
             for k in ["shoulderFlex", "shoulderAbd", "elbowFlex", "forearm"] { turned.angles[k + "L"] = turned.angles[k] }
         }
-        let stood = Self.place(turned, body: body, ankles: ankles, knelt: knelt)
+        let stood = Self.place(turned, body: body, ankles: ankles, back: back, knelt: knelt)
         var reach: [String: V] = [:]
         for (s, _) in sides { reach[s] = CardioSkiErgStaging.carried(s, stood.g, stood.h, grips) }
         guard let front = reach.values.map(\.y).min() else { return nil }
@@ -1346,7 +1354,7 @@ struct StandingRowStaging: BodyStaging {
 
     /// The posed body standing on its fixed feet, as on the ski ergometer, but with the hips
     /// low enough for both legs to reach feet set one in front of the other.
-    static func stand(_ pose: JointPose, body: Body3D, ankles: [String: V]) -> (g: [String: M], h: [String: V], root: V) {
+    static func stand(_ pose: JointPose, body: Body3D, ankles: [String: V], back: LegFootprint? = nil) -> (g: [String: M], h: [String: V], root: V) {
         var g = body.rotations(pose)
         guard let rHip = body.head["femur.r"], let rKnee = body.head["shin.r"], let rAnkle = body.head["foot.r"],
               let pelvis = body.head["pelvis"] else { return (g, body.heads(g), V(0, 0, 0)) }
@@ -1360,26 +1368,45 @@ struct StandingRowStaging: BodyStaging {
             root.y += mid - 0.06 - body.balance(g, h).y
             let far = ankles.values.map { abs($0.y - root.y) }.max() ?? 0
             root.z = body.ankleHeight + max(0.01, leg * leg - far * far - out * out).squareRoot()
+            if let back, let front = ankles["r"] {
+                // As high as both legs reach: the back ankle is up and further forward than a flat one.
+                root.z = [front, back.ankle].map { $0.z + max(0.01, leg * leg - ($0.y - root.y) * ($0.y - root.y) - out * out).squareRoot() }.min() ?? root.z
+            }
             h = body.place(g, root: root)
             for s in ["r", "l"] {
                 guard let ankle = ankles[s] else { continue }
-                body.plant(s, ankle: ankle, foot: .identity, pole: V(0, -1, 0.3), &g, h)
+                if let back, back.side == s {
+                    body.plant(s, ankle: back.ankle, foot: back.turn, pole: V(0, -1, 0.3), &g, h)
+                    // The toes stay flat on the floor and bend at the ball.
+                    g["toes.\(s)"] = M.axis(V(0, 0, 1).cross(back.toe), -Self.stagger.heel) * back.turn
+                } else {
+                    body.plant(s, ankle: ankle, foot: .identity, pole: V(0, -1, 0.3), &g, h)
+                }
             }
             h = body.place(g, root: root)
         }
         return (g, h, root)
     }
 
+    /// The left foot standing at `at` on its ball, the heel up.
+    static func backFoot(_ body: Body3D, at: V) -> LegFootprint? {
+        guard let ankle = body.head["foot.l"], let ball = body.head["toes.l"], let toe = body.tail["toes.l"] else { return nil }
+        let stood = V(at.x, at.y, body.ankleHeight)
+        let flat = LegFootprint(side: "l", ankle: stood, ball: stood + ball - ankle, turn: .identity, toe: (toe - ankle).flat.unit)
+        let up = body.lifted(flat, heel: Self.stagger.heel)
+        return LegFootprint(side: "l", ankle: up.ankle, ball: flat.ball, turn: up.foot, toe: flat.toe)
+    }
+
     /// The posed body standing on its fixed feet, or on both knees.
-    static func place(_ pose: JointPose, body: Body3D, ankles: [String: V], knelt: PostureStaging?)
+    static func place(_ pose: JointPose, body: Body3D, ankles: [String: V], back: LegFootprint? = nil, knelt: PostureStaging?)
         -> (g: [String: M], h: [String: V], root: V) {
         if let knelt { return knelt.settle(pose) }
-        return stand(pose, body: body, ankles: ankles)
+        return stand(pose, body: body, ankles: ankles, back: back)
     }
 
     func frame(_ pose: JointPose) -> (body: BodyFrame, props: [PropPiece]) {
         let pose = swung(pose)
-        var (g, h, root) = Self.place(pose, body: body, ankles: ankles, knelt: knelt)
+        var (g, h, root) = Self.place(pose, body: body, ankles: ankles, back: back, knelt: knelt)
         let thorax = g["thorax"] ?? .identity
         var p: [PropPiece] = []
         // The hand along the line the keyframes' arm points, as far out as their elbow bend

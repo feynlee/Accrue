@@ -7268,10 +7268,11 @@
           "elbowFlexL": 8,
           "forearmL": 0,
           "trunkRot": -25,
-          "note": "Standing tall, knees soft; the working arm and shoulder reach toward the pulley or band anchor, the waist turned with them; free hand at the side.",
+          "note": "Foot of the working side in front, the other heel up; the working arm and shoulder reach toward the anchor, the waist turned with them.",
           "refs": [
             "weighttraining-twistrow",
-            "ace-singlerow"
+            "exrx-twisthighrow",
+            "fitwill-twistrow"
           ]
         },
         {
@@ -7298,7 +7299,8 @@
           "note": "Halfway: elbow close to the side, the trunk turning back to square.",
           "refs": [
             "weighttraining-twistrow",
-            "ace-singlerow"
+            "exrx-twisthighrow",
+            "fitwill-twistrow"
           ]
         },
         {
@@ -7325,8 +7327,9 @@
           "note": "Handle at the side of the waist, elbow behind the body; the chest turned a little past square toward the working side.",
           "refs": [
             "weighttraining-twistrow",
-            "ace-singlerow",
-            "fitnessvolt-twisthighrow"
+            "fitnessvolt-twisthighrow",
+            "exrx-twisthighrow",
+            "fitwill-twistrow"
           ]
         },
         {
@@ -7374,7 +7377,8 @@
           "note": "Same halfway position on the way back; the twist comes from the waist, not the hips.",
           "refs": [
             "weighttraining-twistrow",
-            "ace-singlerow"
+            "exrx-twisthighrow",
+            "fitwill-twistrow"
           ]
         },
         {
@@ -7423,7 +7427,7 @@
       "steps": [
         {
           "phase": "Reach",
-          "text": "Stand tall, knees soft, the working arm long and its shoulder reaching toward the pulley or band anchor."
+          "text": "Stand tall, the foot of the working side in front, knees soft; the working arm long, its shoulder reaching toward the pulley or band anchor."
         },
         {
           "phase": "Pull",
@@ -7440,16 +7444,17 @@
       ],
       "setup": [
         "Set the pulley or band anchor at about chest height (for the high row, a little above head height).",
-        "Stand facing it, feet hip width, knees soft.",
+        "Stand facing it, the foot of the working side in front, the other foot back on its ball, knees soft.",
         "Hold the handle in one hand with the arm straight, the working shoulder reaching toward the anchor."
       ],
       "cues": [
         {
           "joint": "turn",
-          "cue": "The turn comes from the waist; the hips and feet stay put.",
+          "cue": "Most of the turn comes from the waist; the feet stay put.",
           "why": "The twisting row trains the row together with trunk rotation.",
           "refs": [
-            "weighttraining-twistrow"
+            "weighttraining-twistrow",
+            "exrx-twisthighrow"
           ]
         },
         {
@@ -16596,8 +16601,8 @@
     },
     {
       "key": "fitwill-twistrow",
-      "cite": "Fitwill. Kettlebell bent over alternate twist row. Accessed 2026-11-28.",
-      "url": "https://fitwill.app/exercise/5867/kettlebell-bent-over-alternate-twist-row"
+      "cite": "Fitwill. Cable twisting standing row. Accessed 2026-12-22.",
+      "url": "https://fitwill.app/exercise/1212/cable-twisting-standing-row/"
     },
     {
       "key": "fitnessvolt-kbaltrow",
@@ -16788,6 +16793,11 @@
       "key": "loadmuscle-vbartwistrow",
       "cite": "LoadMuscle. Cable standing twist row (V-bar). Accessed 2026-12-22.",
       "url": "https://loadmuscle.com/exercises/cable-standing-twist-row-v-bar"
+    },
+    {
+      "key": "exrx-twisthighrow",
+      "cite": "ExRx.net. Cable twisting standing high row. Accessed 2026-12-22.",
+      "url": "https://exrx.net/WeightExercises/BackGeneral/CBStandingTwistingHighRow"
     }
   ],
   "confidence": "medium"

@@ -2165,8 +2165,8 @@
   "url": "https://loadmuscle.com/exercises/kettlebell-bent-over-alternate-twist-row"
  },
  "fitwill-twistrow": {
-  "cite": "Fitwill. Kettlebell bent over alternate twist row. Accessed 2026-11-28.",
-  "url": "https://fitwill.app/exercise/5867/kettlebell-bent-over-alternate-twist-row"
+  "cite": "Fitwill. Cable twisting standing row. Accessed 2026-12-22.",
+  "url": "https://fitwill.app/exercise/1212/cable-twisting-standing-row/"
  },
  "ace-highrow336": {
   "cite": "American Council on Exercise. High row (rope at shoulder height; pull the elbows back until the hands are right in front of the shoulders). ACE exercise library. Accessed 2026-11-29.",
@@ -2371,5 +2371,9 @@
  "stack-bandinverted": {
   "cite": "STACK. Build back strength and core stability with the banded inverted row. Accessed 2026-12-22.",
   "url": "https://www.stack.com/?p=276091"
+ },
+ "exrx-twisthighrow": {
+  "cite": "ExRx.net. Cable twisting standing high row. Accessed 2026-12-22.",
+  "url": "https://exrx.net/WeightExercises/BackGeneral/CBStandingTwistingHighRow"
  }
 }
