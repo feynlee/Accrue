@@ -256,6 +256,27 @@ struct FreeWeightDeadliftStaging: BodyStaging {
                     angle = meet(upright.leaning(lean), want)
                 }
             }
+            // A bar that starts higher than the floor (on blocks) with the trunk as low as
+            // the keyframes lean it would put the hips so high the legs go straight: a pull
+            // from blocks keeps the knees bent, a little less than from the floor (about 20°
+            // less per 10 cm, strengthlog-rack-pull), so the trunk is that much more upright.
+            let raised = low - LegWeights.plateRadius
+            if raised > 0.01, u < 0.9, lean == 0 {
+                let target = max(0, (pose.angles["kneeFlex"] ?? 0) - 200 * raised * (1 - u))
+                func knee(_ l: Double) -> Double {
+                    let trunk = upright.leaning(l)
+                    return lifter.knee(trunk, root: seat(trunk, meet(trunk, want), want).root)
+                }
+                if knee(0) < target - 2 {
+                    var little = 0.0, much = -40.0
+                    for _ in 0..<10 {
+                        let between = (little + much) / 2
+                        if knee(between) < target { little = between } else { much = between }
+                    }
+                    lean = much
+                    angle = meet(upright.leaning(lean), want)
+                }
+            }
             var leaning = pose
             leaning.angles["trunk", default: 0] += lean
             var g = body.rotations(leaning)
