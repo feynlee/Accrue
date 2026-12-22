@@ -109,8 +109,8 @@ struct ExerciseDetailView: View {
                         }
                     }
                     block("Breathing") {
-                        Text(family.breathing)
-                        if let note = family.tempo?.note { Text("Tempo: \(note)").foregroundStyle(palette.secondary) }
+                        Text(subtype?.breathing ?? family.breathing)
+                        if let note = (subtype?.tempo ?? family.tempo)?.note { Text("Tempo: \(note)").foregroundStyle(palette.secondary) }
                     }
                     if !mistakes.isEmpty {
                         block("Common mistakes") {

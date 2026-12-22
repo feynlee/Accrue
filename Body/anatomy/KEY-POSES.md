@@ -51,6 +51,8 @@ family share its motion, unless a subtype has its own keyframes.
   `python3 Catalog/tools/check-key-poses.py <family>` (format checks; it must print OK).
 - Users see the subtype `change` text, the notes, steps, cues and mistakes. Never put
   internal notes there ("reading to check", "tracking: hold"). Put doubts in the report.
+- A subtype can also have its own `breathing` and `tempo` (`down`, `pause`, `up`, `hold`, `note`).
+  Give them to holds, marches and pause exercises.
 - A subtype without its own `setup`, `cues` or `mistakes` shows the family text, in the
   how-to and on the detail page. Give each subtype its own text when the family text does
   not fit word for word (other equipment, other body position, no bar). The check script
