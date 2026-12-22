@@ -2654,7 +2654,6 @@
             "bad": "< -15"
           },
           "refs": [
-            "barbend-cuban",
             "ace-seated-press"
           ],
           "phase": "Press"
@@ -2673,12 +2672,12 @@
           "trunk": -2,
           "lumbar": -4,
           "neck": 0,
-          "shoulderFlex": 29,
-          "shoulderAbd": 17,
-          "shoulderRot": 38,
-          "elbowFlex": 132,
+          "shoulderFlex": 32,
+          "shoulderAbd": 16,
+          "shoulderRot": 41,
+          "elbowFlex": 134,
           "forearm": -21,
-          "wristExt": 17,
+          "wristExt": 20,
           "scapula": {
             "protraction": 0,
             "elevation": 0,
@@ -2718,12 +2717,12 @@
           "trunk": 0,
           "lumbar": -4,
           "neck": 0,
-          "shoulderFlex": 177,
+          "shoulderFlex": 175,
           "shoulderAbd": 9,
-          "shoulderRot": 160,
-          "elbowFlex": -19,
-          "forearm": -7,
-          "wristExt": 11,
+          "shoulderRot": 173,
+          "elbowFlex": -11,
+          "forearm": 4,
+          "wristExt": 14,
           "scapula": {
             "protraction": 0.1,
             "elevation": 0.4,
@@ -2763,12 +2762,12 @@
           "trunk": -2,
           "lumbar": -4,
           "neck": 0,
-          "shoulderFlex": 29,
-          "shoulderAbd": 17,
-          "shoulderRot": 38,
-          "elbowFlex": 132,
+          "shoulderFlex": 32,
+          "shoulderAbd": 16,
+          "shoulderRot": 41,
+          "elbowFlex": 134,
           "forearm": -21,
-          "wristExt": 17,
+          "wristExt": 20,
           "scapula": {
             "protraction": 0,
             "elevation": 0,
@@ -2878,7 +2877,7 @@
       "setup": [
         "Clean the kettlebell to the rack: handle low in the palm, bell on the back of the forearm, close to the body.",
         "Wrist straight, forearm vertical, elbow down near the ribs.",
-        "Brace: legs locked, glutes and abs tight."
+        "Brace: glutes and abs tight; when you stand, keep your legs locked."
       ],
       "steps": [
         {
@@ -2947,6 +2946,116 @@
             "cscca-military"
           ]
         }
+      ],
+      "keyframes": [
+        {
+          "t": 0.0,
+          "phase": "Rack",
+          "trunk": -2,
+          "lumbar": -4,
+          "neck": 0,
+          "shoulderFlex": 25,
+          "shoulderAbd": 10,
+          "shoulderRot": 0,
+          "elbowFlex": 145,
+          "forearm": 0,
+          "wristExt": 0,
+          "scapula": {
+            "protraction": 0,
+            "elevation": 0,
+            "upRot": 12
+          },
+          "note": "Kettlebell in the rack: handle low in the palm, bell on the back of the forearm, wrist straight; elbow down near the ribs.",
+          "refs": [
+            "breakingmuscle-kbpress",
+            "kbkings-press"
+          ]
+        },
+        {
+          "t": 0.15,
+          "phase": "Press",
+          "trunk": -2,
+          "lumbar": -4,
+          "neck": 0,
+          "shoulderFlex": 102,
+          "shoulderAbd": 55,
+          "shoulderRot": 55,
+          "elbowFlex": 73,
+          "forearm": 25,
+          "wristExt": 0,
+          "scapula": {
+            "protraction": 0.1,
+            "elevation": 0.2,
+            "upRot": 35
+          },
+          "note": "The elbow opens to the side so the forearm stays vertical under the bell; hand about level with the top of the head.",
+          "refs": [
+            "breakingmuscle-kbpress",
+            "kbkings-press"
+          ]
+        },
+        {
+          "t": 0.45,
+          "phase": "Lockout",
+          "trunk": 0,
+          "lumbar": -4,
+          "neck": 0,
+          "shoulderFlex": 180,
+          "shoulderAbd": 5,
+          "shoulderRot": 0,
+          "elbowFlex": -10,
+          "forearm": 0,
+          "wristExt": 0,
+          "scapula": {
+            "protraction": 0.1,
+            "elevation": 0.4,
+            "upRot": 48
+          },
+          "note": "Arm straight by the ear, wrist straight, bell resting on the back of the forearm; ribs down.",
+          "refs": [
+            "cscca-military",
+            "kbkings-press"
+          ]
+        },
+        {
+          "t": 0.78,
+          "phase": "Lower",
+          "trunk": -2,
+          "lumbar": -4,
+          "neck": 0,
+          "shoulderFlex": 102,
+          "shoulderAbd": 55,
+          "shoulderRot": 55,
+          "elbowFlex": 73,
+          "forearm": 25,
+          "wristExt": 0,
+          "scapula": {
+            "protraction": 0.1,
+            "elevation": 0.2,
+            "upRot": 35
+          },
+          "note": "Pull the bell down the same way, forearm vertical, back to the rack.",
+          "refs": [
+            "breakingmuscle-kbpress"
+          ]
+        },
+        {
+          "t": 1.0,
+          "trunk": -2,
+          "lumbar": -4,
+          "neck": 0,
+          "shoulderFlex": 25,
+          "shoulderAbd": 10,
+          "shoulderRot": 0,
+          "elbowFlex": 145,
+          "forearm": 0,
+          "wristExt": 0,
+          "scapula": {
+            "protraction": 0,
+            "elevation": 0,
+            "upRot": 12
+          }
+        }
       ]
     },
     {
@@ -2962,11 +3071,11 @@
           "lumbar": -4,
           "neck": 0,
           "shoulderFlex": 25,
-          "shoulderAbd": 30,
-          "shoulderRot": 64,
-          "elbowFlex": 120,
-          "forearm": 47,
-          "wristExt": 21,
+          "shoulderAbd": 32,
+          "shoulderRot": 57,
+          "elbowFlex": 126,
+          "forearm": 51,
+          "wristExt": 20,
           "scapula": {
             "protraction": 0,
             "elevation": 0,
@@ -3009,10 +3118,10 @@
           "lumbar": -4,
           "neck": 0,
           "shoulderFlex": 178,
-          "shoulderAbd": 10,
-          "shoulderRot": 166,
-          "elbowFlex": -13,
-          "forearm": 90,
+          "shoulderAbd": 5,
+          "shoulderRot": 160,
+          "elbowFlex": -9,
+          "forearm": 85,
           "wristExt": 20,
           "scapula": {
             "protraction": 0.1,
@@ -3055,11 +3164,11 @@
           "lumbar": -4,
           "neck": 0,
           "shoulderFlex": 25,
-          "shoulderAbd": 30,
-          "shoulderRot": 64,
-          "elbowFlex": 120,
-          "forearm": 47,
-          "wristExt": 21,
+          "shoulderAbd": 32,
+          "shoulderRot": 57,
+          "elbowFlex": 126,
+          "forearm": 51,
+          "wristExt": 20,
           "scapula": {
             "protraction": 0,
             "elevation": 0,
