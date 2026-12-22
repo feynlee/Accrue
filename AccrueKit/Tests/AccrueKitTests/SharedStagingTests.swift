@@ -92,9 +92,7 @@ struct SharedStagingTests {
 
     @Test func oneArmWorksWithOneHand() throws {
         let p = try plan("barbell one arm bent over row")
-        let hands = try #require(p.hands)
-        #expect(hands.stance.oneArm == "r")
-        #expect(hands.stance.free == .thigh)
+        #expect(p.staging is OneArmBentRowStaging)
         for (f, props) in postures(p) {
             let b = V(try #require(bar(props)).center)
             #expect((b - (try at(f, "f3a.r"))).length < 0.12)

@@ -28,13 +28,32 @@ struct BentRowStaging: BodyStaging {
     static let atRibs = FreeWeightRowStaging.atRibs
     /// Where each hand finishes beside the lower ribs, in the rib cage's axes, for the right
     /// hand; the left is its mirror. The armpit row comes higher, beside the chest.
-    static let besideRibs = V(-0.2, -0.04, -0.08), besideChest = V(-0.19, -0.06, 0.06)
+    static let besideRibs = V(-0.21, -0.05, -0.03), besideChest = V(-0.2, -0.07, 0.06)
+    /// A kettlebell hangs below the hand, so it finishes a little higher and further out, clear of
+    /// the hip and the thigh.
+    static let bellBesideRibs = V(-0.26, -0.06, 0.0)
+    /// The gorilla row's thighs are out to the sides: the bell comes up in front of the hip.
+    static let gorillaBesideRibs = V(-0.32, -0.13, 0.04)
+    /// A rope's end sticks out behind the hand, so it finishes a little further out and forward.
+    static let ropeBesideRibs = V(-0.25, -0.08, -0.01)
+    /// Dumbbells held across the body come up in front of the lower ribs, like a bar in two parts:
+    /// the hands out past the waist, the heads just off the belly.
+    static let acrossRibs = V(-0.27, -0.235, 0.0)
+    /// A sandbag is thick: it stops higher up the trunk than a bar, in front of the ribs and clear
+    /// of the thighs.
+    static let bagHigher = V(0, -0.02, 0.06)
+    /// The T-bar's handle meets the top of the belly.
+    static let atBelly = V(0, -0.205, -0.035)
 
     let lifter: FreeWeightLifter
     let load: Load
     let hand: Hand
     let rope: Bool
-    let armpit: Bool
+    /// Where each hand finishes, from the joint at the bottom of the rib cage, for the right hand.
+    let beside: V
+    /// How far the straight arms slant back at the reach, in degrees: less for separate weights,
+    /// which hang free and must clear the shins, and for a thick sandbag.
+    let drawn: Double
     let wide: Bool
     let progress: [String: FreeWeightRange]
     let lean: Double?
@@ -55,14 +74,14 @@ struct BentRowStaging: BodyStaging {
 
     init?(_ guide: HowToGuide, _ body: Body3D) {
         let sub = guide.subtypeID
-        guard sub == nil || ["bent-over-weights", "alternating", "alternating-twist", "gorilla", "scapular-bent"].contains(sub),
+        guard sub == nil || ["bent-over-weights", "bent-over-cable", "head-supported", "t-bar", "alternating", "alternating-twist", "gorilla", "scapular-bent"].contains(sub),
               let hip = body.head["femur.l"] else { return nil }
         let words = LegLoad.words(guide)
         guard words.contains("row") || words.contains("batwing") else { return nil }
         // Other pictures: on a bench, a machine seat, the floor, a plank, one arm.
         guard words.isDisjoint(with: ["seated", "sitting", "lying", "incline", "bench", "chest", "smith", "landmine",
                                       "renegade", "plank", "inverted", "one", "single", "kneeling", "standing", "upright"])
-        else { return nil }
+            || sub == "head-supported" else { return nil }
         // The barbell bent-over rows of the family's own names keep their own staging.
         if sub == nil, FreeWeightRowStaging(guide, body) != nil { return nil }
         let load: Load
@@ -94,7 +113,7 @@ struct BentRowStaging: BodyStaging {
         self.load = load
         // A cable row whose palms turn holds two handles, as a rope's two ends.
         rope = words.contains("rope") || (load == .cable && words.contains("rotational"))
-        armpit = words.contains("armpit")
+        let armpit = words.contains("armpit")
         wide = words.contains("wide") || words.contains("batwing")
         let under = words.contains("reverse") || words.contains("underhand") || words.contains("supinated")
         let close = words.contains("close") || words.contains("narrow")
@@ -112,15 +131,26 @@ struct BentRowStaging: BodyStaging {
             default: hand = .neutral
             }
         }
+        let across = hand == .over || hand == .under
+        beside = armpit ? Self.besideChest : rope ? Self.ropeBesideRibs
+            : gorilla && load == .kettlebells ? Self.gorillaBesideRibs : load == .kettlebells ? Self.bellBesideRibs
+            : across && (load == .dumbbells || load == .bottles) ? Self.acrossRibs : Self.besideRibs
+        switch load {
+        case .dumbbells, .bottles, .kettlebells: drawn = 8
+        case .sandbag: drawn = 3
+        // The long arms reach along the cable, toward its low pulley in front.
+        case .cable: drawn = -20
+        default: drawn = FreeWeightRowStaging.drawnIn
+        }
         let half: Double
         switch load {
         case .barbell, .ezBar: half = wide ? 0.42 : close ? 0.16 : under ? 0.22 : 0.3
         case .trapBar: half = 0.29
         case .plate: half = 0.12
         case .sandbag: half = 0.2
-        case .tBar: half = wide ? 0.27 : under ? 0.2 : 0.06
+        case .tBar: half = wide ? 0.27 : under ? 0.2 : 0.07
         case .cable: half = rope ? 0.08 : wide ? 0.36 : close ? 0.12 : 0.22
-        default: half = wide ? 0.3 : close || gorilla ? 0.13 : 0.2
+        default: half = wide ? 0.3 : close || gorilla ? 0.13 : 0.23
         }
         let tool: FreeWeightTool = [.barbell, .ezBar, .trapBar, .plate].contains(load) ? .barbell : .dumbbells
         // The gorilla row stands with the feet wider than the two weights, toes and knees out.
@@ -158,12 +188,12 @@ struct BentRowStaging: BodyStaging {
         let toes = lifter.feet.map(\.toe.y).min() ?? -0.2
         if let first = guide.keyframes.first?.pose {
             let start = Self.solve(lifter, Self.leaning(first, lean), together: true, half: half, progress: progress,
-                                   armpit: armpit, tBarPivot: nil)
+                                   beside: beside, drawn: drawn, sandbag: load == .sandbag, tBar: load == .tBar)
             if let rest, load != .kettlebells {
                 // A low block under each dumbbell's heads (radius 0.06), or each bottle (radius
                 // 0.038), where it rests between rows.
-                let low = Self.solve(lifter, first, together: false, half: half, progress: progress, armpit: armpit,
-                                     tBarPivot: nil, rest: rest)
+                let low = Self.solve(lifter, first, together: false, half: half, progress: progress, beside: beside, drawn: drawn,
+                                     rest: rest)
                 let block = rest - (load == .bottles ? 0.038 : 0.06)
                 for at in low.hands.values {
                     p.append(Plan.box(V(at.x, at.y, block / 2), (0.16, 0.3, block), .pad))
@@ -181,7 +211,11 @@ struct BentRowStaging: BodyStaging {
             case .tBar:
                 // The T-bar's end sits in a pivot on the floor behind the heels; the bar runs
                 // between the legs to the handle.
-                anchor = V(0, 1.25, 0.06)
+                let top = guide.keyframes.max { ($0.pose.angles["elbowFlex"] ?? 0) < ($1.pose.angles["elbowFlex"] ?? 0) }?.pose ?? first
+                let belly = Self.solve(lifter, Self.leaning(top, lean), together: true, half: half, progress: progress,
+                                       tBar: true).centre
+                let up = belly.z - 0.06
+                anchor = V(0, belly.y + (Self.tBarLength * Self.tBarLength - up * up).squareRoot(), 0.06)
                 p.append(Plan.box(V(0, anchor.y + 0.05, 0.02), (0.3, 0.3, 0.04), .metal))
                 p.append(Plan.rod(V(0, anchor.y, 0.04), anchor + V(0, 0, 0.06), 0.035, .dark))
             default:
@@ -204,9 +238,23 @@ struct BentRowStaging: BodyStaging {
                 let forehead = at + turn * ((tip - rest) * 0.62) + face * 0.095
                 let pad = forehead + face * 0.035
                 p.append(Plan.box(pad, (0.2, 0.14, 0.05), x: V(1, 0, 0), z: face * -1, .pad))
-                let foot = V(pad.x, pad.y, 0)
-                p.append(Plan.rod(foot, pad + face * 0.03, 0.03, .metal))
-                p.append(Plan.box(foot + V(0, 0, 0.02), (0.4, 0.4, 0.04), .metal))
+                if words.contains("incline") {
+                    // The top of an incline bench's back: the back slopes down between the arms to
+                    // the seat between the feet.
+                    let top = pad + face * 0.03, hinge = V(0, -0.12, 0.45)
+                    let along = (top - hinge).unit
+                    let normal = V(0, along.z, -along.y)
+                    p.append(Plan.box((top + hinge) * 0.5 - normal * 0.035, (0.26, (top - hinge).length, 0.06),
+                                      x: V(1, 0, 0), z: normal, .pad))
+                    p.append(Plan.box(hinge + V(0, 0.16, -0.035), (0.16, 0.3, 0.07), .pad))
+                    p.append(Plan.rod(V(0, top.y + 0.12, 0.03), hinge + along * 0.35 - normal * 0.07, 0.025, .metal))
+                    p.append(Plan.rod(V(0, hinge.y + 0.1, 0.03), hinge + V(0, 0.1, -0.07), 0.03, .metal))
+                    p.append(Plan.box(V(0, (top.y + 0.12 + hinge.y + 0.1) / 2, 0.025), (0.06, abs(top.y - hinge.y) + 0.1, 0.05), .metal))
+                } else {
+                    let foot = V(pad.x, pad.y, 0)
+                    p.append(Plan.rod(foot, pad + face * 0.03, 0.03, .metal))
+                    p.append(Plan.box(foot + V(0, 0, 0.02), (0.4, 0.4, 0.04), .metal))
+                }
             }
             if words.contains("wall") {
                 // A wall the seat rests against, behind the hips.
@@ -239,34 +287,48 @@ struct BentRowStaging: BodyStaging {
 
     /// The body and where each hand goes. `together` keeps both hands on one bar's line.
     static func solve(_ lifter: FreeWeightLifter, _ pose: JointPose, together: Bool, half: Double,
-                      progress: [String: FreeWeightRange], armpit: Bool, tBarPivot: (V, Double)?,
+                      progress: [String: FreeWeightRange], beside: V = besideRibs, drawn: Double = FreeWeightRowStaging.drawnIn,
+                      sandbag: Bool = false, tBar: Bool = false, tBarPivot: V? = nil,
                       hand: Hand = .over, flare: Double = 0.3, rest: Double? = nil) -> Solved {
         let body = lifter.body
         var g = body.rotations(pose)
         let rel = body.place(g, root: V(0, 0, 0))
         let (mid, reach) = lifter.shoulders(rel)
         var h = body.stand(&g, on: lifter.feet, knee: pose.angles["kneeFlex"] ?? 0, kneeTurn: lifter.kneeTurn,
-                           load: (mid + V(0, 0, -0.7 * reach), mass), sitBack: 0.5)
+                           load: (FreeWeightRowStaging.hanging(mid, reach, max(0, drawn)), mass), sitBack: 0.5)
         let root = h["pelvis"] ?? V(0, 0, 0)
         let thorax = g["thorax"] ?? .identity
-        let low = lifter.hang(g, h, back: 0)
+        let low = lifter.hang(g, h, back: drawn)
         var hands: [String: V] = [:], across: [String: V] = [:]
         var centre = low
         if together {
             var high = low
-            if let ribs = h["thorax"], let rest = body.head["thorax"] { high = ribs + thorax * (atRibs - rest) }
+            if let ribs = h["thorax"], let rest = body.head["thorax"] {
+                high = ribs + thorax * (tBar ? atBelly : atRibs - rest + (sandbag ? bagHigher : V(0, 0, 0)))
+            }
             high.x = 0
-            centre = mix(low, high, progress["r"]?(pose) ?? 0)
+            let u = progress["r"]?(pose) ?? 0
+            centre = mix(low, high, u)
             centre.z = max(centre.z, lifter.tool.lowest)
-            if let (pivot, length) = tBarPivot {
-                // On the T-bar's arc about its pivot.
-                let dz = centre.z - pivot.z
-                centre.y = pivot.y - max(0.05, length * length - dz * dz).squareRoot()
+            if let pivot = tBarPivot {
+                // On the T-bar's arc about its pivot: from where the straight arms reach it to
+                // the belly, evenly in height.
+                func onArc(_ z: Double) -> V {
+                    let dz = z - pivot.z
+                    return V(0, pivot.y - max(0.05, tBarLength * tBarLength - dz * dz).squareRoot(), z)
+                }
+                let (mid, reach) = lifter.shoulders(h)
+                var least = 0.1, most = high.z
+                for _ in 0..<30 {
+                    let z = (least + most) / 2
+                    if (onArc(z) - mid).length > reach { least = z } else { most = z }
+                }
+                centre = onArc(most + (high.z - most) * u)
             }
             for (s, m) in FreeWeightLifter.sides { hands[s] = centre + V(-m * half, 0, 0) }
         } else {
             for (s, m) in FreeWeightLifter.sides {
-                var beside = armpit ? besideChest : besideRibs
+                var beside = beside
                 beside.x *= m
                 var start = low + V(-m * half, 0, 0)
                 if let rest { start.z = rest }
@@ -286,7 +348,7 @@ struct BentRowStaging: BodyStaging {
             }
             across[s] = line
             guard let grip = lifter.grips[s], let at = hands[s] else { continue }
-            let out = hand == .under ? 0.2 : together && hand == .over ? 0.8 : flare
+            let out = hand == .under ? 0.2 : hand == .over && (together || beside == acrossRibs) ? 0.8 : flare
             body.hold(s, grip, at: at, across: line, pole: thorax * V(-m * out, 1, -0.2), &g, h)
         }
         h = body.place(g, root: root)
@@ -296,13 +358,13 @@ struct BentRowStaging: BodyStaging {
     func frame(_ pose: JointPose) -> (body: BodyFrame, props: [PropPiece]) {
         let pose = Self.leaning(pose, lean)
         let half = lifter.half
-        let pivot: (V, Double)? = load == .tBar ? (anchor, Self.tBarLength) : nil
-        let s = Self.solve(lifter, pose, together: together, half: half, progress: progress, armpit: armpit,
-                           tBarPivot: pivot, hand: hand, flare: wide ? 0.9 : 0.3, rest: rest)
+        let s = Self.solve(lifter, pose, together: together, half: half, progress: progress, beside: beside, drawn: drawn,
+                           sandbag: load == .sandbag, tBar: load == .tBar, tBarPivot: load == .tBar ? anchor : nil, hand: hand, flare: wide ? 0.9 : 0.3, rest: rest)
         return (s.frame, props(s))
     }
 
-    static let tBarLength = 1.55
+    /// From the T-bar's pivot to the middle of the hands: a 2.2 m bar less one sleeve.
+    static let tBarLength = 1.75
 
     func props(_ s: Solved) -> [PropPiece] {
         var p: [PropPiece] = []
@@ -399,13 +461,16 @@ struct BentRowStaging: BodyStaging {
             }
             p += CardioSledStaging.sled(at: V(0, ring.y - 0.4, 0), half: 0.4, posts: nil, eye: ring)
         case .tBar:
-            // The bar from its pivot to just past the handle, a plate on its end, and the
-            // V-handle hooked under it.
+            // The bar from its pivot to past the handle, small plates on its sleeve in front of the
+            // hands, and the V-handle hooked under it: the grips are a little above the bar.
             let dir = (c - anchor).unit
-            let tip = anchor + dir * (Self.tBarLength + 0.25)
-            let onBar = anchor + dir * Self.tBarLength + V(0, 0, 0.06)
-            p.append(Plan.rod(anchor, tip, 0.025, .metal))
-            p.append(Plan.disc(anchor + dir * (Self.tBarLength + 0.12), axis: dir, radius: 0.16, thickness: 0.05, .plate))
+            let under = V(0, dir.z, -dir.y).unit * (dir.y < 0 ? -0.05 : 0.05)
+            let onBar = c + under
+            let base = anchor + under
+            let tip = onBar + dir * 0.36
+            p.append(Plan.rod(base, onBar + dir * 0.12, 0.016, .metal))
+            p.append(Plan.rod(onBar + dir * 0.12, tip, 0.025, .metal))
+            p.append(Plan.disc(onBar + dir * 0.22, axis: dir, radius: 0.115, thickness: 0.09, .plate))
             if lifter.half > 0.1 {
                 // A straight handle bar across, hooked under the lever at its middle.
                 p.append(Plan.rod(c - V(lifter.half + 0.08, 0, 0), c + V(lifter.half + 0.08, 0, 0), 0.015, .dark))
@@ -664,8 +729,9 @@ struct SeatedSidesRowStaging: BodyStaging {
 
     enum Mode: Sendable { case cable, band, kayak }
 
-    /// The kayak bar's half length between the hands.
-    static let kayakHalf = 0.3
+    /// The kayak bar's half length between the hands, how far in front of the feet its high pulley
+    /// is and how high, and the width of the stance.
+    static let kayakHalf = 0.32, kayakPulley = V(0, -0.85, 2.3), kayakStance = 0.13
 
     let body: Body3D
     let seat: SeatedRowGripStaging
@@ -702,11 +768,21 @@ struct SeatedSidesRowStaging: BodyStaging {
         var soles: [String: V] = [:]
         for (s, at) in seat.ankles { soles[s] = at + seat.foot * sole }
         self.soles = soles
-        kinds = mode == .band ? [.band] : seat.kinds
-        fixed = mode == .band ? [] : seat.fixed
+        kinds = mode == .band ? [.band] : mode == .kayak ? [.cable] : seat.kinds
+        if mode == .kayak {
+            // Standing in front of a high pulley, the knees soft.
+            let station = CableKit.mastStation(pulley: Self.kayakPulley, top: 2.5)
+            fixed = station.pieces
+        } else {
+            fixed = mode == .band ? [] : seat.fixed
+        }
     }
 
     func place(_ pose: JointPose) -> (g: [String: M], h: [String: V], root: V) {
+        if mode == .kayak {
+            let ankles = ["r": V(-Self.kayakStance, 0, body.ankleHeight), "l": V(Self.kayakStance, 0, body.ankleHeight)]
+            return StandingRowStaging.stand(pose, body: body, ankles: ankles)
+        }
         if let posture = seat.posture { return posture.settle(pose) }
         var g = body.rotations(pose)
         var h = body.place(g, root: seat.hip)
@@ -722,15 +798,15 @@ struct SeatedSidesRowStaging: BodyStaging {
         var (g, h, root) = place(pose)
         let thorax = g["thorax"] ?? .identity, lumbar = g["lumbar"] ?? .identity
         let waist = h["thorax"] ?? root
-        let aim = mode == .cable ? seat.wheel + V(0, 0, CableKit.wheel) : seat.wheel
+        let aim = mode == .cable ? seat.wheel + V(0, 0, CableKit.wheel) : mode == .kayak ? Self.kayakPulley : seat.wheel
         var hands: [String: V] = [:], across: [String: V] = [:], poles: [String: V] = [:]
         var p: [PropPiece] = []
         let u = ["r": progress["r"]?(pose) ?? 0, "l": progress["l"]?(pose) ?? 0]
         if mode == .kayak {
-            // Both hands on one bar of fixed length. Long overhead, the bar hangs level from the
-            // high pulley. The working hand pulls it down to beside its shoulder, the elbow bent
-            // and back; the other arm stays long, reaching up toward the pulley, so the bar
-            // comes down tilted like a paddle.
+            // Both hands on one bar of fixed length. At the reach both arms are long, up toward the
+            // high pulley, the bar level. The working hand then pulls its end down and back to
+            // beside the chest, the elbow down close to the side; the other arm stays long and
+            // comes down only as far as the bar's length makes it, so the bar tilts like a paddle.
             let side = (u["r"] ?? 0) >= (u["l"] ?? 0) ? "r" : "l"
             let other = side == "r" ? "l" : "r"
             let m = side == "r" ? 1.0 : -1.0
@@ -739,27 +815,37 @@ struct SeatedSidesRowStaging: BodyStaging {
                 return (body.made(g, h, floor: 0), p)
             }
             let length = 2 * Self.kayakHalf
-            // Long arms: each hand at arm's length toward the pulley, a bar's length apart.
             let centre = (sw + so) * 0.5
-            let reach = body.reach(other, go, bend: 8)
-            let lateral = max(0, abs(so.x - sw.x) / 2 - Self.kayakHalf)
+            let reach = body.reach(other, go, bend: 6)
+            let lateral = max(0, Self.kayakHalf - abs(so.x - sw.x) / 2)
             let far = centre + (aim - centre).unit * max(0.1, reach * reach - lateral * lateral).squareRoot()
-            let longOther = so + ((far + V(m * Self.kayakHalf, 0, 0)) - so).unit * reach
-            let otherHand = longOther
-            let startWorking = far + V(-m * Self.kayakHalf, 0, 0)
-            // Beside the working shoulder, a little in front of it and below.
-            let low = sw + thorax * V(-m * 0.06, -0.14, -0.12)
-            let target = mix(startWorking, low, k)
+            let start = far + V(-m * Self.kayakHalf, 0, 0)
+            let target = mix(start, sw + thorax * V(-m * 0.05, -0.1, -0.2), k)
+            // The long arm's height at which the two hands are a bar's length apart.
+            let dir = (far + V(m * Self.kayakHalf, 0, 0) - so).unit
+            let level = V(dir.x, -hypot(dir.y, dir.z), 0)
+            let most = atan2(dir.z, -dir.y)
+            func long(_ a: Double) -> V { so + V(level.x, level.y * cos(a), -level.y * sin(a)).unit * reach }
+            var under = -0.3, over = most
+            if (long(most) - target).length > length {
+                for _ in 0..<30 {
+                    let a = (under + over) / 2
+                    if (long(a) - target).length > length { over = a } else { under = a }
+                }
+            } else {
+                under = most
+            }
+            let otherHand = long(under)
             let working = otherHand + (target - otherHand).unit * length
             hands = [side: working, other: otherHand]
             let tilt = (otherHand - working).unit
             for (s, mm) in FreeWeightLifter.sides {
                 across[s] = tilt * (-m * mm)
             }
-            poles[side] = thorax * V(-m * 0.6, 1, -0.5)
+            poles[side] = thorax * V(-m * 0.15, 0.8, -1)
             poles[other] = thorax * V(m * 0.4, 0.3, -1)
             let mid = (working + otherHand) * 0.5
-            let rim = CableKit.rim(seat.wheel, from: mid, side: seat.leaves)
+            let rim = CableKit.rim(Self.kayakPulley, from: mid, side: V(0, 1, -1))
             let eye = mid + (rim - mid).unit * 0.075
             p.append(Plan.rod(working - tilt * 0.12, otherHand + tilt * 0.12, SeatedRowGripStaging.barRadius, .metal))
             p += CableKit.swivel(from: mid, eye: eye)
@@ -813,11 +899,10 @@ struct ChestCableRowStaging: BodyStaging {
 
     /// How far in front of the shoulders the pulleys are.
     static let ahead = 1.25
-    /// Where the hand ends in the high row, from the shoulder joint in the rib cage's axes, for
-    /// the right hand: out to the side and a little in front of the shoulder, just below it.
-    /// The elbow is then out wide about level with the shoulder and behind the body, bent about
-    /// 90 degrees, the forearm pointing on toward the pulley.
-    static let highHand = V(-0.34, -0.12, -0.12)
+    /// Where the hand ends in the high row, from the shoulder joint, for the right hand: right in
+    /// front of the shoulder along the level cable (ACE high row). The elbow is then out to the
+    /// side level with the shoulder, and the forearm points on along the cable to the pulley.
+    static let highHand = V(-0.1, -0.24, -0.01)
 
     let body: Body3D
     let posture: PostureStaging
@@ -838,6 +923,14 @@ struct ChestCableRowStaging: BodyStaging {
     let rest: V?
     let kinds: [PropKind]
     let fixed: [PropPiece]
+
+    /// How far outside the shoulder a wide handle is.
+    static let wideOut = 0.14
+
+    /// The hand of a straight arm hanging from `shoulder`, `out` to its side.
+    static func hang(_ shoulder: V, reach: Double, out: Double, m: Double) -> V {
+        V(shoulder.x - m * out, shoulder.y, shoulder.z - (reach * reach - out * out).squareRoot())
+    }
 
     init?(_ guide: HowToGuide, _ body: Body3D) {
         switch (guide.subtypeID, guide.equipment) {
@@ -889,7 +982,7 @@ struct ChestCableRowStaging: BodyStaging {
         if lever, let shoulder = h["humerus.r"],
            let top = guide.keyframes.max(by: { ($0.pose.angles["elbowFlex"] ?? 0) < ($1.pose.angles["elbowFlex"] ?? 0) }) {
             // The axle low behind, as far from the hanging hand as from the hand at the ribs.
-            let low = V(shoulder.x - 0.01, shoulder.y, shoulder.z - body.reach("r", r, bend: 4))
+            let low = Self.hang(shoulder, reach: body.reach("r", r, bend: 4), out: wide ? Self.wideOut : 0.01, m: 1)
             let (tg, th, _) = posture.settle(top.pose)
             let ribs = th["thorax"] ?? low
             let high = ribs + (tg["thorax"] ?? .identity) * OneArmRowStaging.besideRibs
@@ -924,11 +1017,15 @@ struct ChestCableRowStaging: BodyStaging {
             let u = progress[s]?(pose) ?? 0
             if dumbbell {
                 // Hanging straight under the shoulder, then beside the lower ribs, elbow close.
-                let low = V(shoulder.x - 0.01, shoulder.y, shoulder.z - body.reach(s, grip, bend: 4))
+                let low = Self.hang(shoulder, reach: body.reach(s, grip, bend: 4), out: lever && wide ? Self.wideOut : 0.01, m: m)
                 var beside = OneArmRowStaging.besideRibs
+                // Palm up, the dumbbell is turned half across the body and finishes clear of the
+                // ribs; a wide handle finishes further out, the elbow with it.
+                if palmsForward { beside.x = -0.31 }
+                if lever && wide { beside.x = -0.3 }
                 beside.x *= m
                 var at = mix(low, ribs + thorax * beside, u)
-                let along = palmsForward || (lever && wide) ? V(1, 0, 0) : V(0, 1, 0)
+                let along = lever && wide ? V(1, 0, 0) : palmsForward ? V(m, 1, 0).unit : V(0, 1, 0)
                 if let axle {
                     // On the lever's arc about its axle, at the height the straight line gives.
                     let dz = at.z - axle.z
@@ -961,7 +1058,7 @@ struct ChestCableRowStaging: BodyStaging {
             beside.x *= m
             // The hand turns from the long reach toward its end beside the shoulder while its
             // distance from the shoulder shrinks evenly, so the elbow bends steadily.
-            let near = shoulder + thorax * beside
+            let near = shoulder + beside
             let r0 = far - shoulder, r1 = near - shoulder
             let dir = (r0.unit * (1 - u) + r1.unit * u).unit
             let at = shoulder + dir * (r0.length + (r1.length - r0.length) * u)
@@ -969,7 +1066,7 @@ struct ChestCableRowStaging: BodyStaging {
             let line = (rim - at).unit
             let across = (V(0, 0, 1) - line * line.z).unit
             // The elbows go out to the sides, about level with the shoulders.
-            body.hold(s, grip, at: at, across: across, pole: thorax * V(-m * 1.0, 0.3, 0), &g, h)
+            body.hold(s, grip, at: at, across: across, pole: V(-m * 1.0, 0.25, 0), &g, h)
             let a = at - across * 0.065, b = at + across * 0.065, eye = at + line * 0.1
             p.append(Plan.rod(a, b, SeatedRowStaging.gripRadius, .dark))
             for e in [a, b] { p.append(Plan.rod(e, eye, 0.005, .metal)) }

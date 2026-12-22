@@ -249,9 +249,13 @@ struct FreeWeightStagingTests {
                 #expect(room(c, f.body) > -0.003, "\(id) in the body at \(f.t)")
                 #expect(c.z - LegWeights.plateRadius > 0.05, "\(id) \(f.t)")
             }
-            // It hangs under the shoulders and comes up to touch the trunk below the chest.
+            // The straight arms slant back a little to it, over the feet, and it comes up to touch
+            // the trunk below the chest.
             let shoulder = try at(first, "humerus.r")
-            #expect(abs(from.y - shoulder.y) < 0.03 && from.z < shoulder.z - 0.5, "\(id)")
+            let slant = atan2(from.y - shoulder.y, shoulder.z - from.z) * 180 / .pi
+            #expect(slant > 8 && slant < 20 && from.z < shoulder.z - 0.5, "\(id) \(slant)")
+            let ankle = try at(first, "foot.r"), toe = try at(first, "toes.r")
+            #expect(from.y < ankle.y && from.y > toe.y - 0.09, "\(id) not over the feet")
             let squeeze = frames[40].body
             #expect(to.z > from.z + 0.25 && room(to, squeeze) < 0.02, "\(id)")
             let ribs = try at(squeeze, "thorax"), chest = try at(squeeze, "neck")
