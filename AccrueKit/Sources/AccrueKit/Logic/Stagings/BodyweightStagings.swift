@@ -82,10 +82,10 @@ enum BodyweightStagings {
                                       "parallel", "hammer", "shoulder", "width", "chin", "chins", "mixed"]
             var known: Set<String> = ["pull", "up", "ups"]
             switch guide.subtypeID {
-            case nil, "rings", "chin-up", "chin-up-close", "close", "shoulder-width", "neutral", "neutral-close", "mixed",
+            case nil, "rings", "rings-wide", "chin-up", "chin-up-close", "close", "shoulder-width", "neutral", "neutral-close", "mixed",
                  "wide", "wide-chin-up", "weighted", "weighted-chin-up", "weighted-chin-up-close", "weighted-neutral":
                 known.formUnion(["weighted", "hang", "on", "dip", "cage", "ring"])
-            case "negative", "top-hold", "top-half":
+            case "negative", "negative-hold", "top-hold", "top-half":
                 known.formUnion(["negative", "isometric", "and", "hold", "top", "half", "bent", "arms", "eccentric"])
             case "band-assisted", "band-knee", "band-chin-up":
                 guard band else { return nil }
@@ -105,8 +105,8 @@ enum BodyweightStagings {
             }
             guard said.isSubset(of: known.union(grips)) else { return nil }
             // Rings take only plain, wide and chin-up pulls; a band only the plain lift.
-            if rings && guide.subtypeID != nil && guide.subtypeID != "rings" { return nil }
-            if guide.subtypeID == "rings" && !rings { return nil }
+            if rings && guide.subtypeID != nil && guide.subtypeID?.hasPrefix("rings") != true { return nil }
+            if guide.subtypeID?.hasPrefix("rings") == true && !rings { return nil }
             let resisted = guide.subtypeID == "band-resisted"
             if band && !resisted && guide.subtypeID?.hasPrefix("band-") != true { return nil }
             let under = !said.isDisjoint(with: ["chin", "chins", "reverse", "supinated", "biceps"])
@@ -121,7 +121,7 @@ enum BodyweightStagings {
                 : said.contains("wide") ? 0.36 : narrow ? 0.1 : under || shoulder || said.contains("mixed") ? 0.2 : 0.3
             if rings {
                 // Rings let the hands turn: palms face each other.
-                return BarHangStaging(guide, body, grip: .neutral, halfGrip: said.contains("wide") ? 0.3 : under ? 0.2 : 0.25,
+                return BarHangStaging(guide, body, grip: .neutral, halfGrip: said.contains("wide") ? 0.36 : under ? 0.2 : 0.25,
                                       gear: .rings)
             }
             if said.contains("mixed") {

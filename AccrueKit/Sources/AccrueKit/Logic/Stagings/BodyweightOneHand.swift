@@ -158,7 +158,7 @@ struct HangHoldStaging: BodyStaging {
         let z = barHeight
         switch gear {
         case .bar:
-            var p = BarHoldKit.bar(z: z)
+            var p = BarHoldKit.bar(z: z, post: post)
             if hands == .towel { p += towel() }
             return p
         case .lengthwise:
@@ -170,8 +170,8 @@ struct HangHoldStaging: BodyStaging {
             return p
         case .rings:
             let top = z + BarHangStaging.strapTop, rr = BarHangStaging.ringRadius
-            var p = [Plan.rod(V(-0.66, 0, top), V(0.66, 0, top), 0.03, .metal)]
-            for x in [-0.62, 0.62] {
+            var p = [Plan.rod(V(-post - 0.04, 0, top), V(post + 0.04, 0, top), 0.03, .metal)]
+            for x in [-post, post] {
                 p.append(Plan.rod(V(x, 0, 0), V(x, 0, top + 0.04), 0.03, .metal))
                 p.append(Plan.box(V(x, 0, 0.02), (0.09, 1.0, 0.04), .metal))
             }
@@ -225,10 +225,14 @@ struct HangHoldStaging: BodyStaging {
         }
     }
 
-    /// The rings' places: one each side; with one hand, the right ring over the body.
+    /// The uprights are this far each side: farther out for very wide hands, so that the elbow of
+    /// the pulling arm stays inside them.
+    var post: Double { halfGrip > 0.42 ? 0.8 : 0.62 }
+
+    /// The rings' places: one each side; with one hand, one ring over the body.
     func ringXs() -> [Double] {
         switch hands {
-        case .right, .wrist, .towel: return [0, 2 * halfGrip]
+        case .right, .wrist, .towel: return [0]
         default: return [-halfGrip, halfGrip]
         }
     }
@@ -379,11 +383,11 @@ struct HangHoldStaging: BodyStaging {
         default:
             break
         }
-        // Near the top of a one-arm pull the head goes beside the working hand (to the free
-        // side) and behind it. Lower down the body hangs as before, the face away from nothing.
+        // Near the top of a one-arm pull the head goes behind the bar and the working hand. On a
+        // ring, whose strap is in the way, it goes beside the hand (to the free side).
         let top = (chin?.share ?? 0) > 0
         if top, carrying.count == 1, gear != .lengthwise, !behind {
-            away = V(0.95, 0.3, 0)
+            away = gear == .bar ? V(0, 1, 0) : V(0.95, 0.3, 0)
         }
         // Under a rope the whole body is behind it.
         var root = HoldFit.place(body, g, holds: carrying, grips: grips, bends: bends, balance: ways,

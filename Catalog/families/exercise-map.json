@@ -28256,7 +28256,7 @@
  "4725": {
   "family": "pull-up",
   "name": "chin up (isometric and negative)",
-  "subtype": "negative",
+  "subtype": "negative-hold",
   "mods": {
    "grip": "underhand",
    "tempo": "negative"
@@ -35431,7 +35431,7 @@
   "mods": {
    "grip": "wide"
   },
-  "subtype": "rings"
+  "subtype": "rings-wide"
  },
  "7229": {
   "family": "plank",

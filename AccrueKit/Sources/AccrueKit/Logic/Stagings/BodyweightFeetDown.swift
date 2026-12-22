@@ -50,7 +50,9 @@ struct FeetDownStaging: BodyStaging {
     /// In a jumping pull, the feet are off the floor once the elbows bend this far, degrees.
     static let airborne = 60.0
     /// Seated on the floor, how far in front of the shoulders the bar is, metres.
-    static let seatedAhead = 0.35
+    static let seatedAhead = 0.35, raisedAhead = 0.15
+    /// At the top the hips may straighten by this part of their bend, before the elbows bend more.
+    static let openHips = 0.3
     /// A leg that is as good as straight: the hip to ankle distance as a part of the leg's length.
     static let longLeg = 0.98
     /// Feet flat under a bar: how far the ankles are in front of the hands, metres, in a squat
@@ -59,6 +61,8 @@ struct FeetDownStaging: BodyStaging {
     /// On a box: the balls of the feet are this far in front of the hands, metres; the feet are
     /// flat with the knees bent, and the heels come up this far with the legs long, degrees.
     static let boxAhead = 0.36, heelUp = (low: 2.0, top: 50.0)
+    /// The box is a plyo box on its middle side (24 inches); the bar is at the height that fits it.
+    static let boxHeight = 0.61
 
     let body: Body3D
     let feet: Feet
@@ -130,7 +134,7 @@ struct FeetDownStaging: BodyStaging {
         // The bar over the shoulders at the arms' reach; seated on the floor, in front of them
         // (the arms slope forward), so that the chin can come over it with the heels down.
         let reach = body.reach("r", r, bend: bend["r"] ?? 0)
-        let ahead = feet == .seated && rig != .lengthwise ? Self.seatedAhead : 0
+        let ahead = rig == .lengthwise ? 0 : feet == .seated ? Self.seatedAhead : feet == .raised ? Self.raisedAhead : 0
         bar = V(0, shoulder.y - 0.02 - ahead, shoulder.z + max(0.01, reach * reach - dx * dx - ahead * ahead).squareRoot())
         fixed = pieces()
     }
@@ -162,11 +166,15 @@ struct FeetDownStaging: BodyStaging {
             let ankleOver = M.x(Self.heelUp.top) * (ankle - toes)
             contact = V(feet == .boxOneLeg ? h.x : 0, bar.y - Self.boxAhead, 0)
             let dy = h.y - (contact.y + ankleOver.y)
-            support = h.z - max(0.01, leg * leg - dy * dy).squareRoot() - ankleOver.z - Self.ball
+            let rise = h.z - max(0.01, leg * leg - dy * dy).squareRoot() - ankleOver.z - Self.ball
+            bar.z -= rise - Self.boxHeight
+            support = Self.boxHeight
             contact.z = support
         }
     }
 
+    /// The round of the heel on the skin, from the ankle joint: from under it to the back of it.
+    static let heel = [V(0, 0.047, -0.073), V(0, 0.067, -0.067), V(0, 0.072, -0.06), V(0, 0.074, -0.051)]
     /// The joint at the base of the toes is this far over the ground with the toes flat, metres.
     static let ball = 0.024
     /// With the thighs up, the seat is this much lower than `buttocks` tells, metres.
@@ -290,7 +298,11 @@ struct FeetDownStaging: BodyStaging {
             let turn = g["foot.\(s)"] ?? .identity
             let drop = body.ankleHeight
             switch feet {
-            case .seated, .raised: sum = sum + ankle + turn * V(0, 0.045, -drop)
+            case .seated, .raised:
+                // The heel is round: its lowest point goes to its back as the toes turn up.
+                var heel = ankle + turn * V(0, 0.06, -drop)
+                heel.z = Self.heel.map { (ankle + turn * $0).z }.min() ?? heel.z
+                sum = sum + heel
             default: sum = sum + ankle + turn * V(0, -0.04, -drop)
             }
         }
@@ -377,11 +389,11 @@ struct FeetDownStaging: BodyStaging {
         return c.share > 0 ? c : nil
     }
 
-    /// The pose opened by `k`: from 0 to 1 the hips straighten by up to 80 percent; from 1 to 2 the
+    /// The pose opened by `k`: from 0 to 1 the hips straighten a little; from 1 to 2 the
     /// elbows bend further, up to the deepest.
     func opened(_ pose: JointPose, _ bends: [String: Double], _ k: Double) -> (JointPose, [String: Double]) {
         var p = pose, b = bends
-        let open = min(1, k) * 0.8
+        let open = min(1, k) * Self.openHips
         for j in ["hipFlex", "hipFlexL"] { if let v = p.angles[j], v > 0 { p.angles[j] = v * (1 - open) } }
         let more = max(0, k - 1)
         for (s, v) in bends { b[s] = v + max(0, PullUpStaging.deepest - v) * more }

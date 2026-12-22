@@ -73,8 +73,7 @@
       "why": "The lats are the main mover, and the biceps help.",
       "refs": [
         "marines-pullup",
-        "edelburg2017",
-        "dickie2017"
+        "edelburg2017"
       ]
     },
     {
@@ -83,7 +82,8 @@
       "why": "A very wide grip moves the shoulder blades less and brings more risk of a pinched shoulder.",
       "refs": [
         "nasm-pullup",
-        "prinold2016"
+        "prinold2016",
+        "snarr2017"
       ]
     },
     {
@@ -532,7 +532,7 @@
         {
           "id": "low",
           "name": "Pull too low",
-          "looks": "The pull stops with the bar at the chin or neck, so the chest cannot get over it.",
+          "looks": "The pull stops with the bar still at the face or above it, so the chest cannot get over it.",
           "fix": "Pull higher, toward the belly, before you lean over.",
           "why": "The transition needs the bar near the lower chest.",
           "pose": {
@@ -652,7 +652,7 @@
           "note": "Straight arms, body still; the plate hangs still from the belt.",
           "refs": [
             "gymshark-muscleup",
-            "masterclass-weighted"
+            "motra-weightedmuscleup"
           ]
         },
         {
@@ -852,12 +852,12 @@
         {
           "id": "low",
           "name": "Pull too low",
-          "looks": "The pull stops with the bar at the chin or neck, so the chest cannot get over it.",
+          "looks": "The pull stops with the bar still at the face or above it, so the chest cannot get over it.",
           "fix": "Pull higher, toward the belly, before you lean over.",
           "why": "The transition needs the bar near the lower chest.",
           "pose": {
-            "elbowFlex": -30,
-            "shoulderFlex": 60
+            "elbowFlex": -20,
+            "shoulderFlex": 130
           },
           "detect": {
             "metric": "elbowFlex",
@@ -916,7 +916,8 @@
           "cue": "Start each rep with the plate still.",
           "why": "A plate that swings pulls you off the line round the bar.",
           "refs": [
-            "masterclass-weighted"
+            "motra-weightedmuscleup",
+            "bullbar-dipbelt"
           ]
         },
         {
@@ -1185,12 +1186,12 @@
         {
           "id": "low",
           "name": "Pull too low",
-          "looks": "The pull stops with the bar at the chin or neck, so the chest cannot get over it.",
+          "looks": "The pull stops with the bar still at the face or above it, so the chest cannot get over it.",
           "fix": "Pull higher, toward the belly, before you lean over.",
           "why": "The transition needs the bar near the lower chest.",
           "pose": {
-            "elbowFlex": -30,
-            "shoulderFlex": 60
+            "elbowFlex": -20,
+            "shoulderFlex": 130
           },
           "detect": {
             "metric": "elbowFlex",
@@ -1518,12 +1519,12 @@
         {
           "id": "low",
           "name": "Pull too low",
-          "looks": "The pull stops with the bar at the chin or neck, so the chest cannot get over it.",
+          "looks": "The pull stops with the bar still at the face or above it, so the chest cannot get over it.",
           "fix": "Pull higher, toward the belly, before you lean over.",
           "why": "The transition needs the bar near the lower chest.",
           "pose": {
-            "elbowFlex": -30,
-            "shoulderFlex": 60
+            "elbowFlex": -20,
+            "shoulderFlex": 130
           },
           "detect": {
             "metric": "elbowFlex",
@@ -1630,7 +1631,7 @@
       "id": "chin-up",
       "name": "Chin-up",
       "match": "^(biceps pull-up|chin-up|reverse grip pull-up)$",
-      "change": "Palms toward you, hands about shoulder width. The biceps and chest work more than in the pull-up, the lower trapezius less.",
+      "change": "Palms toward you, hands about shoulder width. The chest works harder than in the pull-up. Coaches also use this grip for the biceps, but studies do not agree on that.",
       "keyframes": [
         {
           "t": 0.0,
@@ -1840,10 +1841,10 @@
         {
           "joint": "grip",
           "cue": "Palms toward you, hands about shoulder width.",
-          "why": "A palms-toward-you grip uses the biceps and the chest more than the pull-up does.",
+          "why": "The chest works harder in this grip. Coaches use it for the biceps too, but studies do not agree on that.",
           "refs": [
             "ace-chinup",
-            "edelburg2017",
+            "nasm-chinpull",
             "urbanczyk2020"
           ]
         },
@@ -2182,20 +2183,18 @@
         {
           "joint": "grip",
           "cue": "Hands about 20 cm apart. Move them apart if the wrists or elbows hurt.",
-          "why": "A straight bar turns the wrists far in a narrow grip.",
+          "why": "A narrower grip brings the biceps in more.",
           "refs": [
-            "nasm-pullup",
-            "ace-chinup",
-            "urbanczyk2020"
+            "nasm-pullup"
           ]
         },
         {
           "joint": "elbows",
           "cue": "Elbows close together in front, then down to the ribs.",
-          "why": "The narrow grip uses the biceps more.",
+          "why": "In this grip the arms work in front of the body.",
           "refs": [
-            "nasm-pullup",
-            "ace-chinup"
+            "ace-chinup",
+            "prinold2016"
           ]
         },
         {
@@ -2978,8 +2977,8 @@
           },
           "note": "Hang with straight arms, palms facing each other, hands about shoulder width; feet off the floor, legs together.",
           "refs": [
-            "dickie2017",
-            "marines-pullup"
+            "marines-pullup",
+            "nasm-pullup"
           ]
         },
         {
@@ -3051,8 +3050,8 @@
           },
           "note": "Chin over the handles, head neutral between the hands. Elbows down by the ribs, shoulders down.",
           "refs": [
-            "dickie2017",
-            "marines-pullup"
+            "marines-pullup",
+            "nasm-pullup"
           ]
         },
         {
@@ -3165,7 +3164,7 @@
         {
           "joint": "grip",
           "cue": "Palms facing each other, wrists straight.",
-          "why": "Peak muscle activity is about the same in neutral and palms-away grips.",
+          "why": "Peak muscle activity is about the same as with the palms away, except for the middle trapezius, which works harder with the palms away.",
           "refs": [
             "dickie2017"
           ]
@@ -3175,8 +3174,7 @@
           "cue": "Elbows go down in front of you, then to the ribs.",
           "why": "The lats do most of the lift.",
           "refs": [
-            "marines-pullup",
-            "dickie2017"
+            "marines-pullup"
           ]
         },
         {
@@ -3299,8 +3297,8 @@
           },
           "note": "Hang with straight arms, palms facing each other, hands about 25 cm apart; feet off the floor, legs together.",
           "refs": [
-            "dickie2017",
-            "marines-pullup"
+            "marines-pullup",
+            "nasm-pullup"
           ]
         },
         {
@@ -3372,8 +3370,8 @@
           },
           "note": "Chin over the handles, head neutral between the hands. Elbows down by the ribs, shoulders down.",
           "refs": [
-            "dickie2017",
-            "marines-pullup"
+            "marines-pullup",
+            "nasm-pullup"
           ]
         },
         {
@@ -3486,7 +3484,7 @@
         {
           "joint": "grip",
           "cue": "Palms facing each other, wrists straight.",
-          "why": "Peak muscle activity is about the same in neutral and palms-away grips.",
+          "why": "Peak muscle activity is about the same as with the palms away, except for the middle trapezius, which works harder with the palms away.",
           "refs": [
             "dickie2017"
           ]
@@ -3496,8 +3494,7 @@
           "cue": "Elbows go down in front of you, then to the ribs.",
           "why": "The lats do most of the lift.",
           "refs": [
-            "marines-pullup",
-            "dickie2017"
+            "marines-pullup"
           ]
         },
         {
@@ -3620,7 +3617,8 @@
           },
           "note": "Hang with straight arms, right palm toward you, left palm away, hands about shoulder width; feet off the floor.",
           "refs": [
-            "ggr-pullvariations",
+            "mns-mixedgrip",
+            "bb-mixedgrip",
             "marines-pullup"
           ]
         },
@@ -3693,8 +3691,8 @@
           },
           "note": "Chin over the bar in the middle, head neutral, shoulders level. Elbows down by the ribs.",
           "refs": [
-            "ggr-pullvariations",
-            "marines-pullup"
+            "marines-pullup",
+            "mns-mixedgrip"
           ]
         },
         {
@@ -3807,18 +3805,18 @@
         {
           "joint": "grip",
           "cue": "One palm toward you, one away; change them each set.",
-          "why": "The two grips load the muscles in different ways.",
+          "why": "Each arm works in both grips, so both sides get the same work.",
           "refs": [
-            "edelburg2017",
-            "dickie2017"
+            "mns-mixedgrip",
+            "bb-mixedgrip"
           ]
         },
         {
           "joint": "body",
           "cue": "Keep the chest square to the bar.",
-          "why": "The mixed grip tries to turn the body.",
+          "why": "A twist puts more of the load on one arm.",
           "refs": [
-            "ggr-pullvariations"
+            "marines-pullup"
           ]
         },
         {
@@ -4266,7 +4264,7 @@
           "note": "Hang with straight arms, palms toward you, hands wider than the shoulders; feet off the floor, legs together.",
           "refs": [
             "prinold2016",
-            "edelburg2017"
+            "ace-chinup"
           ]
         },
         {
@@ -4339,7 +4337,6 @@
           "note": "Chin over the bar, head neutral, palms toward you. Elbows down by the sides, shoulders down.",
           "refs": [
             "prinold2016",
-            "edelburg2017",
             "marines-pullup"
           ]
         },
@@ -4453,9 +4450,8 @@
         {
           "joint": "grip",
           "cue": "Palms toward you, hands wider than the shoulders.",
-          "why": "The biceps and chest work more with the palms toward you.",
+          "why": "The chest works harder with the palms toward you.",
           "refs": [
-            "edelburg2017",
             "urbanczyk2020"
           ]
         },
@@ -4606,8 +4602,9 @@
           },
           "note": "Dead hang with straight arms; the plate hangs still from the belt in front of the thighs. Legs together.",
           "refs": [
+            "marines-pullup",
             "masterclass-weighted",
-            "marines-pullup"
+            "bullbar-dipbelt"
           ]
         },
         {
@@ -4655,8 +4652,8 @@
           },
           "note": "Elbows drive down toward the ribs; the plate hangs still, no swing, no kick.",
           "refs": [
-            "masterclass-weighted",
-            "marines-pullup"
+            "marines-pullup",
+            "bullbar-dipbelt"
           ]
         },
         {
@@ -4679,8 +4676,8 @@
           },
           "note": "Chin over the bar, head neutral, chest toward the bar. Elbows down by the ribs, shoulders down.",
           "refs": [
-            "masterclass-weighted",
-            "marines-pullup"
+            "marines-pullup",
+            "nasm-pullup"
           ]
         },
         {
@@ -4803,7 +4800,7 @@
           "cue": "Wait until the plate hangs still before each pull.",
           "why": "A plate that swings pulls the body with it.",
           "refs": [
-            "masterclass-weighted"
+            "bullbar-dipbelt"
           ]
         },
         {
@@ -4811,7 +4808,6 @@
           "cue": "Straight arms at the bottom, chin over the bar at the top.",
           "why": "The full range is the same as without the weight.",
           "refs": [
-            "masterclass-weighted",
             "marines-pullup"
           ]
         }
@@ -4843,7 +4839,7 @@
           "id": "half",
           "name": "Half reps",
           "looks": "The chin stops below the bar.",
-          "fix": "Pull until the chin is over the bar. Use a band if you cannot finish.",
+          "fix": "Pull until the chin is over the bar. Use less weight if you cannot finish.",
           "why": "A short rep leaves out the hardest part of the range.",
           "pose": {
             "elbowFlex": -60,
@@ -4854,7 +4850,6 @@
             "bad": "< 120 at top"
           },
           "refs": [
-            "masterclass-weighted",
             "marines-pullup"
           ],
           "phase": "Top"
@@ -4863,7 +4858,7 @@
           "id": "swing",
           "name": "Kicking and swinging",
           "looks": "The knees drive up and the hips swing to throw the body to the bar.",
-          "fix": "Legs together, glutes tight, and slow down. Use a band or slow lowering reps if needed.",
+          "fix": "Legs together, glutes tight, and slow down. Use less weight if needed.",
           "why": "Momentum takes the work away from the back and arms.",
           "pose": {
             "hipFlex": 45,
@@ -4875,7 +4870,6 @@
             "bad": "> 30"
           },
           "refs": [
-            "masterclass-weighted",
             "marines-pullup"
           ],
           "phase": "Pull"
@@ -4927,8 +4921,9 @@
           },
           "note": "Dead hang with straight arms; the plate hangs still from the belt in front of the thighs. Legs together.",
           "refs": [
+            "marines-pullup",
             "masterclass-weighted",
-            "marines-pullup"
+            "bullbar-dipbelt"
           ]
         },
         {
@@ -4976,8 +4971,8 @@
           },
           "note": "Elbows drive down toward the ribs; the plate hangs still, no swing, no kick.",
           "refs": [
-            "masterclass-weighted",
-            "marines-pullup"
+            "marines-pullup",
+            "bullbar-dipbelt"
           ]
         },
         {
@@ -5000,8 +4995,8 @@
           },
           "note": "Chin over the bar, head neutral, palms toward you. Elbows down in front of the ribs, shoulders down.",
           "refs": [
-            "masterclass-weighted",
-            "marines-pullup"
+            "marines-pullup",
+            "nasm-pullup"
           ]
         },
         {
@@ -5124,7 +5119,7 @@
           "cue": "Wait until the plate hangs still before each pull.",
           "why": "A plate that swings pulls the body with it.",
           "refs": [
-            "masterclass-weighted"
+            "bullbar-dipbelt"
           ]
         },
         {
@@ -5132,7 +5127,6 @@
           "cue": "Straight arms at the bottom, chin over the bar at the top.",
           "why": "The full range is the same as without the weight.",
           "refs": [
-            "masterclass-weighted",
             "marines-pullup"
           ]
         }
@@ -5164,7 +5158,7 @@
           "id": "half",
           "name": "Half reps",
           "looks": "The chin stops below the bar.",
-          "fix": "Pull until the chin is over the bar. Use a band if you cannot finish.",
+          "fix": "Pull until the chin is over the bar. Use less weight if you cannot finish.",
           "why": "A short rep leaves out the hardest part of the range.",
           "pose": {
             "elbowFlex": -60,
@@ -5175,7 +5169,6 @@
             "bad": "< 120 at top"
           },
           "refs": [
-            "masterclass-weighted",
             "marines-pullup"
           ],
           "phase": "Top"
@@ -5184,7 +5177,7 @@
           "id": "swing",
           "name": "Kicking and swinging",
           "looks": "The knees drive up and the hips swing to throw the body to the bar.",
-          "fix": "Legs together, glutes tight, and slow down. Use a band or slow lowering reps if needed.",
+          "fix": "Legs together, glutes tight, and slow down. Use less weight if needed.",
           "why": "Momentum takes the work away from the back and arms.",
           "pose": {
             "hipFlex": 45,
@@ -5196,7 +5189,6 @@
             "bad": "> 30"
           },
           "refs": [
-            "masterclass-weighted",
             "marines-pullup"
           ],
           "phase": "Pull"
@@ -5266,8 +5258,9 @@
           },
           "note": "Dead hang with straight arms; the plate hangs still from the belt in front of the thighs. Legs together.",
           "refs": [
+            "marines-pullup",
             "masterclass-weighted",
-            "marines-pullup"
+            "bullbar-dipbelt"
           ]
         },
         {
@@ -5315,8 +5308,8 @@
           },
           "note": "Elbows drive down toward the ribs; the plate hangs still, no swing, no kick.",
           "refs": [
-            "masterclass-weighted",
-            "marines-pullup"
+            "marines-pullup",
+            "bullbar-dipbelt"
           ]
         },
         {
@@ -5339,8 +5332,8 @@
           },
           "note": "Chin over the bar between or above the hands, head neutral. Elbows close to the body, shoulders down.",
           "refs": [
-            "masterclass-weighted",
-            "marines-pullup"
+            "marines-pullup",
+            "nasm-pullup"
           ]
         },
         {
@@ -5463,7 +5456,7 @@
           "cue": "Wait until the plate hangs still before each pull.",
           "why": "A plate that swings pulls the body with it.",
           "refs": [
-            "masterclass-weighted"
+            "bullbar-dipbelt"
           ]
         },
         {
@@ -5471,7 +5464,6 @@
           "cue": "Straight arms at the bottom, chin over the bar at the top.",
           "why": "The full range is the same as without the weight.",
           "refs": [
-            "masterclass-weighted",
             "marines-pullup"
           ]
         }
@@ -5503,7 +5495,7 @@
           "id": "half",
           "name": "Half reps",
           "looks": "The chin stops below the bar.",
-          "fix": "Pull until the chin is over the bar. Use a band if you cannot finish.",
+          "fix": "Pull until the chin is over the bar. Use less weight if you cannot finish.",
           "why": "A short rep leaves out the hardest part of the range.",
           "pose": {
             "elbowFlex": -60,
@@ -5514,7 +5506,6 @@
             "bad": "< 120 at top"
           },
           "refs": [
-            "masterclass-weighted",
             "marines-pullup"
           ],
           "phase": "Top"
@@ -5523,7 +5514,7 @@
           "id": "swing",
           "name": "Kicking and swinging",
           "looks": "The knees drive up and the hips swing to throw the body to the bar.",
-          "fix": "Legs together, glutes tight, and slow down. Use a band or slow lowering reps if needed.",
+          "fix": "Legs together, glutes tight, and slow down. Use less weight if needed.",
           "why": "Momentum takes the work away from the back and arms.",
           "pose": {
             "hipFlex": 45,
@@ -5535,7 +5526,6 @@
             "bad": "> 30"
           },
           "refs": [
-            "masterclass-weighted",
             "marines-pullup"
           ],
           "phase": "Pull"
@@ -5605,8 +5595,9 @@
           },
           "note": "Dead hang with straight arms; the plate hangs still from the belt in front of the thighs. Legs together.",
           "refs": [
+            "marines-pullup",
             "masterclass-weighted",
-            "marines-pullup"
+            "bullbar-dipbelt"
           ]
         },
         {
@@ -5654,8 +5645,8 @@
           },
           "note": "Elbows drive down toward the ribs; the plate hangs still, no swing, no kick.",
           "refs": [
-            "masterclass-weighted",
-            "marines-pullup"
+            "marines-pullup",
+            "bullbar-dipbelt"
           ]
         },
         {
@@ -5678,8 +5669,8 @@
           },
           "note": "Chin over the handles, head neutral between the hands. Elbows down by the ribs, shoulders down.",
           "refs": [
-            "masterclass-weighted",
-            "marines-pullup"
+            "marines-pullup",
+            "nasm-pullup"
           ]
         },
         {
@@ -5802,7 +5793,7 @@
           "cue": "Wait until the plate hangs still before each pull.",
           "why": "A plate that swings pulls the body with it.",
           "refs": [
-            "masterclass-weighted"
+            "bullbar-dipbelt"
           ]
         },
         {
@@ -5810,7 +5801,6 @@
           "cue": "Straight arms at the bottom, chin over the handles at the top.",
           "why": "The full range is the same as without the weight.",
           "refs": [
-            "masterclass-weighted",
             "marines-pullup"
           ]
         }
@@ -5842,7 +5832,7 @@
           "id": "half",
           "name": "Half reps",
           "looks": "The chin stops below the handles.",
-          "fix": "Pull until the chin is over the handles. Use a band if you cannot finish.",
+          "fix": "Pull until the chin is over the handles. Use less weight if you cannot finish.",
           "why": "A short rep leaves out the hardest part of the range.",
           "pose": {
             "elbowFlex": -60,
@@ -5853,7 +5843,6 @@
             "bad": "< 120 at top"
           },
           "refs": [
-            "masterclass-weighted",
             "marines-pullup"
           ],
           "phase": "Top"
@@ -5862,7 +5851,7 @@
           "id": "swing",
           "name": "Kicking and swinging",
           "looks": "The knees drive up and the hips swing to throw the body to the handles.",
-          "fix": "Legs together, glutes tight, and slow down. Use a band or slow lowering reps if needed.",
+          "fix": "Legs together, glutes tight, and slow down. Use less weight if needed.",
           "why": "Momentum takes the work away from the back and arms.",
           "pose": {
             "hipFlex": 45,
@@ -5874,7 +5863,6 @@
             "bad": "> 30"
           },
           "refs": [
-            "masterclass-weighted",
             "marines-pullup"
           ],
           "phase": "Pull"
@@ -6161,7 +6149,7 @@
           "id": "half",
           "name": "Half reps",
           "looks": "The chin stops below the bar.",
-          "fix": "Pull until the chin is over the bar. Use a band if you cannot finish.",
+          "fix": "Pull until the chin is over the bar. Use a thicker band if you cannot finish.",
           "why": "A short rep leaves out the hardest part of the range.",
           "pose": {
             "elbowFlex": -60,
@@ -6459,7 +6447,7 @@
           "id": "half",
           "name": "Half reps",
           "looks": "The chin stops below the bar.",
-          "fix": "Pull until the chin is over the bar. Use a band if you cannot finish.",
+          "fix": "Pull until the chin is over the bar. Use a thicker band if you cannot finish.",
           "why": "A short rep leaves out the hardest part of the range.",
           "pose": {
             "elbowFlex": -60,
@@ -6775,7 +6763,7 @@
           "id": "half",
           "name": "Half reps",
           "looks": "The chin stops below the bar.",
-          "fix": "Pull until the chin is over the bar. Use a band if you cannot finish.",
+          "fix": "Pull until the chin is over the bar. Use a thicker band if you cannot finish.",
           "why": "A short rep leaves out the hardest part of the range.",
           "pose": {
             "elbowFlex": -60,
@@ -6860,7 +6848,7 @@
           "note": "Hang from one ring with a straight arm, shoulder pulled down a little, body braced, free arm out to the side.",
           "refs": [
             "fitnessvolt-onearm",
-            "masterclass-ringpullup"
+            "dummies-onearm"
           ]
         },
         {
@@ -6916,7 +6904,7 @@
           "note": "Chin over the hand on the ring, head beside the strap, upper arm close to the side. Hold for a moment.",
           "refs": [
             "fitnessvolt-onearm",
-            "masterclass-ringpullup"
+            "dummies-onearm"
           ]
         },
         {
@@ -7051,10 +7039,10 @@
         {
           "joint": "ring",
           "cue": "Let the ring turn with the hand.",
-          "why": "The free ring lets the wrist and elbow find their own path.",
+          "why": "A ring turns freely, so the hand does not have to stay in one grip.",
           "refs": [
-            "fitnessvolt-onearm",
-            "masterclass-ringpullup"
+            "dummies-onearm",
+            "fitnessvolt-onearm"
           ]
         },
         {
@@ -7179,7 +7167,7 @@
           "elbowFlexL": 15,
           "forearmL": 80,
           "phase": "Top",
-          "note": "Chin over the bar, head beside the working hand. The band helps least here.",
+          "note": "Chin over the bar, head just behind the working hand. The band helps least here.",
           "refs": [
             "fitnessvolt-onearm"
           ]
@@ -7392,7 +7380,7 @@
           "note": "One straight arm on the ring, both feet in the band loop, body braced, free arm out to the side.",
           "refs": [
             "fitnessvolt-onearm",
-            "masterclass-ringpullup"
+            "dummies-onearm"
           ]
         },
         {
@@ -7420,7 +7408,7 @@
           "note": "Shoulder down first, then the elbow down to the ribs; the band lifts part of your weight.",
           "refs": [
             "fitnessvolt-onearm",
-            "masterclass-ringpullup"
+            "dummies-onearm"
           ]
         },
         {
@@ -7448,7 +7436,7 @@
           "note": "Chin over the hand on the ring, head beside the strap. The band helps least here.",
           "refs": [
             "fitnessvolt-onearm",
-            "masterclass-ringpullup"
+            "dummies-onearm"
           ]
         },
         {
@@ -7659,7 +7647,7 @@
           "note": "One straight arm, the plate still in front of the thighs, body braced, free arm out to the side.",
           "refs": [
             "fitnessvolt-onearm",
-            "masterclass-weighted"
+            "bullbar-dipbelt"
           ]
         },
         {
@@ -7687,7 +7675,7 @@
           "note": "Shoulder down first, then the elbow down to the ribs; the plate stays still.",
           "refs": [
             "fitnessvolt-onearm",
-            "masterclass-weighted"
+            "bullbar-dipbelt"
           ]
         },
         {
@@ -7712,10 +7700,10 @@
           "elbowFlexL": 15,
           "forearmL": 80,
           "phase": "Top",
-          "note": "Chin over the bar, head beside the working hand, upper arm close to the side.",
+          "note": "Chin over the bar, head just behind the working hand, upper arm close to the side.",
           "refs": [
             "fitnessvolt-onearm",
-            "masterclass-weighted"
+            "bullbar-dipbelt"
           ]
         },
         {
@@ -7852,8 +7840,7 @@
           "cue": "Add only a small weight at a time.",
           "why": "One elbow and one shoulder carry the whole load.",
           "refs": [
-            "fitnessvolt-onearm",
-            "masterclass-weighted"
+            "fitnessvolt-onearm"
           ]
         },
         {
@@ -7923,7 +7910,7 @@
           "note": "Hang from two rings set wide apart, arms straight, palms facing each other, body still.",
           "refs": [
             "ggr-pullvariations",
-            "masterclass-ringpullup"
+            "calisthenicsworld-archer"
           ]
         },
         {
@@ -7950,7 +7937,7 @@
           "note": "Pull toward the right ring; the left arm stays straight and keeps its ring steady.",
           "refs": [
             "ggr-pullvariations",
-            "masterclass-ringpullup"
+            "calisthenicsworld-archer"
           ]
         },
         {
@@ -7977,7 +7964,7 @@
           "note": "Chin over the right hand, right elbow by the ribs; the left arm is straight out on its ring.",
           "refs": [
             "ggr-pullvariations",
-            "masterclass-ringpullup"
+            "calisthenicsworld-archer"
           ]
         },
         {
@@ -8004,7 +7991,7 @@
           "note": "Lower under control to the hang before you pull to the other ring.",
           "refs": [
             "ggr-pullvariations",
-            "masterclass-ringpullup"
+            "calisthenicsworld-archer"
           ]
         },
         {
@@ -8070,7 +8057,7 @@
           "note": "The other side: chin over the left hand, the right arm straight on its ring.",
           "refs": [
             "ggr-pullvariations",
-            "masterclass-ringpullup"
+            "calisthenicsworld-archer"
           ]
         },
         {
@@ -8139,12 +8126,14 @@
           "fix": "Keep the helping arm straight; let it only steady its ring.",
           "why": "The straight arm is what moves the load to one side.",
           "pose": {
-            "elbowFlexL": 60,
-            "shoulderAbdL": -30
+            "elbowFlexL": 95,
+            "shoulderFlexL": -70,
+            "shoulderAbdL": -40,
+            "elbowFlex": -15
           },
           "refs": [
             "ggr-pullvariations",
-            "masterclass-ringpullup"
+            "calisthenicsworld-archer"
           ],
           "phase": "Top"
         }
@@ -8161,15 +8150,15 @@
           "why": "It steadies the body. The bent arm does the work.",
           "refs": [
             "ggr-pullvariations",
-            "masterclass-ringpullup"
+            "calisthenicsworld-archer"
           ]
         },
         {
           "joint": "rings",
-          "cue": "Keep the pulling ring close to the shoulder.",
-          "why": "A ring that moves away makes the pull much harder.",
+          "cue": "Start with the rings a little closer together; set them wider as you get stronger.",
+          "why": "A wider grip is harder.",
           "refs": [
-            "masterclass-ringpullup"
+            "calisthenicsworld-archer"
           ]
         },
         {
@@ -8404,6 +8393,10 @@
           "rhomboids",
           "rear-delts"
         ]
+      },
+      "breathing": "Breathe with each move: in as you reach, out as you pull. Do not hold your breath.",
+      "tempo": {
+        "note": "About 2 seconds for each move, with no swing. Come down as slowly as you went up."
       }
     },
     {
@@ -8621,6 +8614,10 @@
           "lower-traps",
           "abs"
         ]
+      },
+      "breathing": "Breathe with each move: in as you reach, out as you pull. Do not hold your breath.",
+      "tempo": {
+        "note": "About 2 seconds for each move, with no swing. Come down as slowly as you went up."
       }
     },
     {
@@ -8788,9 +8785,10 @@
           "fix": "Start from a still hang; squeeze the legs together.",
           "why": "A swing takes the work off the back and arms.",
           "pose": {
-            "hipFlex": 40,
+            "hipFlex": 45,
             "kneeFlex": 60,
-            "trunk": -15
+            "elbowFlex": -30,
+            "elbowFlexL": -30
           },
           "refs": [
             "stack-rope",
@@ -8995,7 +8993,7 @@
         {
           "id": "arms",
           "name": "Arms only",
-          "looks": "The legs hang and the arms haul the whole body up.",
+          "looks": "The legs stay straight and the arms haul the whole body up.",
           "fix": "Bring the knees up and lock the rope with your feet each move.",
           "why": "The foot lock lets the legs do most of the climb; arms alone tire fast.",
           "pose": {
@@ -9067,6 +9065,10 @@
           "hamstrings",
           "adductors"
         ]
+      },
+      "breathing": "Breathe with each move: in as you reach and lock, out as you stand up. Do not hold your breath.",
+      "tempo": {
+        "note": "About 2 seconds for each move, with no swing. Come down as slowly as you went up."
       }
     },
     {
@@ -9263,7 +9265,11 @@
           ]
         }
       ],
-      "variations": []
+      "variations": [],
+      "breathing": "Breathe with each move: in as you reach, out as you pull. Do not hold your breath.",
+      "tempo": {
+        "note": "About 2 seconds for each move, with no swing. Come down as slowly as you went up."
+      }
     },
     {
       "id": "suspension-assisted",
@@ -9414,6 +9420,10 @@
           "text": "Pull up; push with the feet only as needed."
         },
         {
+          "phase": "Top",
+          "text": "Chin over the handles, elbows by your sides, feet still flat."
+        },
+        {
           "phase": "Lower",
           "text": "Lower until the seat touches the floor."
         }
@@ -9423,7 +9433,7 @@
           "id": "half",
           "name": "Half reps",
           "looks": "The chin stops below the handles.",
-          "fix": "Pull until the chin is over the handles. Use a band if you cannot finish.",
+          "fix": "Pull until the chin is over the handles. Help more with the legs if you cannot finish.",
           "why": "A short rep leaves out the hardest part of the range.",
           "pose": {
             "elbowFlex": -60,
@@ -9900,7 +9910,7 @@
           "id": "half",
           "name": "Half reps",
           "looks": "The chin stops below the hands.",
-          "fix": "Pull until the chin is over the hands. Use a band if you cannot finish.",
+          "fix": "Pull until the chin is over the hands. Help more with the legs if you cannot finish.",
           "why": "A short rep leaves out the hardest part of the range.",
           "pose": {
             "elbowFlex": -60,
@@ -10164,8 +10174,9 @@
           "pose": {
             "trunk": 35,
             "neck": 25,
-            "hipFlex": -35,
-            "shoulderFlex": 35
+            "hipFlex": -5,
+            "shoulderFlex": 35,
+            "elbowFlex": -17
           },
           "refs": [
             "bb-gironda",
@@ -10180,8 +10191,8 @@
           "fix": "Keep pulling until the collarbones pass the bar.",
           "why": "The last part of the pull is the point of the exercise.",
           "pose": {
-            "elbowFlex": -45,
-            "shoulderFlex": 55
+            "elbowFlex": -25,
+            "shoulderFlex": 30
           },
           "refs": [
             "bb-gironda",
@@ -11628,7 +11639,7 @@
           "id": "half",
           "name": "Half reps",
           "looks": "The chin stops below the bar.",
-          "fix": "Pull until the chin is over the bar. Use a band if you cannot finish.",
+          "fix": "Pull until the chin is over the bar. Help more with the legs if you cannot finish.",
           "why": "A short rep leaves out the hardest part of the range.",
           "pose": {
             "elbowFlex": -60,
@@ -12933,7 +12944,7 @@
           "id": "half",
           "name": "Half reps",
           "looks": "The chin stops below the bar.",
-          "fix": "Pull until the chin is over the bar. Use a band if you cannot finish.",
+          "fix": "Pull until the chin is over the bar. Help more with the legs if you cannot finish.",
           "why": "A short rep leaves out the hardest part of the range.",
           "pose": {
             "elbowFlex": -60,
@@ -13204,7 +13215,7 @@
           "id": "half",
           "name": "Half reps",
           "looks": "The chin stops below the bar.",
-          "fix": "Pull until the chin is over the bar. Use a band if you cannot finish.",
+          "fix": "Pull until the chin is over the bar. Help more with the legs if you cannot finish.",
           "why": "A short rep leaves out the hardest part of the range.",
           "pose": {
             "elbowFlex": -60,
@@ -13240,7 +13251,7 @@
         }
       ],
       "setup": [
-        "Put a stable box under the bar, high enough that your knees are well bent when your arms are straight.",
+        "Put a stable box or bench just in front of the bar, at a height that keeps your knees well bent when your arms are straight.",
         "Right foot on the box, a little in front of the bar; left foot behind you.",
         "Hands a little wider than your shoulders, palms away, arms straight."
       ],
@@ -13299,7 +13310,7 @@
       "id": "box-assisted",
       "name": "Box-assisted pull-up",
       "match": "box.*assisted|box assisted",
-      "change": "The feet stay on a box under the bar. The legs give only the help that the arms need.",
+      "change": "The feet stay on a box just in front of the bar. The legs give only the help that the arms need.",
       "keyframes": [
         {
           "t": 0,
@@ -13457,7 +13468,7 @@
           "id": "half",
           "name": "Half reps",
           "looks": "The chin stops below the bar.",
-          "fix": "Pull until the chin is over the bar. Use a band if you cannot finish.",
+          "fix": "Pull until the chin is over the bar. Help more with the legs if you cannot finish.",
           "why": "A short rep leaves out the hardest part of the range.",
           "pose": {
             "elbowFlex": -60,
@@ -13493,8 +13504,8 @@
         }
       ],
       "setup": [
-        "Put a stable box under the bar, high enough that your knees are well bent when your arms are straight.",
-        "Both feet on the front of the box, a little in front of the bar.",
+        "Put a stable box or bench just in front of the bar, at a height that keeps your knees well bent when your arms are straight.",
+        "Both feet on the box, a little in front of the bar.",
         "Hands a little wider than your shoulders, palms away, arms straight."
       ],
       "cues": [
@@ -14098,7 +14109,7 @@
           "elbowFlexL": 15,
           "forearmL": 80,
           "phase": "Top",
-          "note": "Chin over the bar, head beside the working hand, upper arm close to the side. Hold for a moment.",
+          "note": "Chin over the bar, head just behind the working hand, upper arm close to the side. Hold for a moment.",
           "refs": [
             "fitnessvolt-onearm",
             "dummies-onearm"
@@ -14214,14 +14225,14 @@
           "id": "half",
           "name": "Half rep",
           "looks": "The chin stops well below the bar.",
-          "fix": "Pull until the throat reaches the bar, or use an assist.",
+          "fix": "Pull until the chin is over the bar, or use an assist.",
           "why": "The top is the hardest and most useful part.",
           "pose": {
             "elbowFlex": -55,
             "shoulderFlex": 45
           },
           "refs": [
-            "dummies-onearm"
+            "fitnessvolt-onearm"
           ],
           "phase": "Top"
         }
@@ -14318,7 +14329,7 @@
               "elbowFlexL": 15,
               "forearmL": 80,
               "phase": "Top",
-              "note": "Chin over the bar (or the ring), head beside the working hand, upper arm tight to the side; the free hand round the working wrist.",
+              "note": "Chin over the bar, head just behind the working hand, upper arm tight to the side; the free hand round the working wrist.",
               "refs": [
                 "fitnessvolt-onearm",
                 "kavadlo-onearm",
@@ -14489,7 +14500,7 @@
               "elbowFlexL": 15,
               "forearmL": 80,
               "phase": "Top",
-              "note": "Chin over the bar (or the ring), head beside the working hand, upper arm tight to the side; the free hand low on the towel.",
+              "note": "Chin over the bar, head just behind the working hand, upper arm tight to the side; the free hand low on the towel.",
               "refs": [
                 "fitnessvolt-onearm",
                 "kavadlo-onearm",
@@ -14678,7 +14689,7 @@
           "why": "A fully relaxed one-arm hang loads the shoulder joint, not the muscles.",
           "pose": {
             "scapula": {
-              "elevation": 1.3
+              "elevation": 2.2
             }
           },
           "refs": [
@@ -14888,8 +14899,8 @@
           "fix": "Change hands slowly with the legs together and the body braced.",
           "why": "A swing adds jerks on the hand that holds.",
           "pose": {
-            "hipFlex": 30,
-            "kneeFlex": 40
+            "hipFlex": 45,
+            "kneeFlex": 60
           },
           "refs": [
             "gmb-hanging"
@@ -15001,7 +15012,7 @@
           "pose": {
             "elbowFlex": -23,
             "scapula": {
-              "elevation": 1.4
+              "elevation": 2.2
             }
           },
           "refs": [
@@ -15545,8 +15556,10 @@
           "fix": "Keep the helping arm straight; it only presses on the bar.",
           "why": "The straight arm is what moves the load to one side.",
           "pose": {
-            "elbowFlexL": 60,
-            "shoulderAbdL": -30
+            "elbowFlexL": 95,
+            "shoulderFlexL": -70,
+            "shoulderAbdL": -40,
+            "elbowFlex": -15
           },
           "refs": [
             "kavadlo-onearm"
@@ -15615,8 +15628,7 @@
           "phase": "Hang",
           "note": "Hang with straight arms, palms away, hands wide, body still.",
           "refs": [
-            "exercisecom-sidetoside",
-            "ggr-pullvariations"
+            "exercisecom-sidetoside"
           ]
         },
         {
@@ -15642,8 +15654,7 @@
           "phase": "Top",
           "note": "Pull up toward the right hand: chin over the bar beside that hand, body moved to the right.",
           "refs": [
-            "exercisecom-sidetoside",
-            "ggr-pullvariations"
+            "exercisecom-sidetoside"
           ]
         },
         {
@@ -15690,8 +15701,7 @@
           "phase": "Lower",
           "note": "Lower under control to the full hang, then pull to the other side.",
           "refs": [
-            "exercisecom-sidetoside",
-            "ggr-pullvariations"
+            "exercisecom-sidetoside"
           ]
         },
         {
@@ -15735,8 +15745,7 @@
           "phase": "Top",
           "note": "The next rep: pull up toward the left hand.",
           "refs": [
-            "exercisecom-sidetoside",
-            "ggr-pullvariations"
+            "exercisecom-sidetoside"
           ]
         },
         {
@@ -15830,8 +15839,7 @@
             "bad": "see looks"
           },
           "refs": [
-            "exercisecom-sidetoside",
-            "ggr-pullvariations"
+            "exercisecom-sidetoside"
           ],
           "phase": "Top"
         },
@@ -15850,8 +15858,7 @@
             "bad": "see looks"
           },
           "refs": [
-            "exercisecom-sidetoside",
-            "ggr-pullvariations"
+            "exercisecom-sidetoside"
           ],
           "phase": "Top"
         }
@@ -15867,8 +15874,7 @@
           "cue": "Pull up and toward one hand; go back to the hang; then the other hand.",
           "why": "The arm on that side does most of the work.",
           "refs": [
-            "exercisecom-sidetoside",
-            "ggr-pullvariations"
+            "exercisecom-sidetoside"
           ]
         },
         {
@@ -15876,8 +15882,7 @@
           "cue": "Keep the legs still and together.",
           "why": "The arms move the body, not a swing.",
           "refs": [
-            "marines-pullup",
-            "ggr-pullvariations"
+            "marines-pullup"
           ]
         },
         {
@@ -15885,8 +15890,7 @@
           "cue": "Chin over the bar on each side.",
           "why": "The full range on each side.",
           "refs": [
-            "exercisecom-sidetoside",
-            "ggr-pullvariations"
+            "exercisecom-sidetoside"
           ]
         }
       ],
@@ -16428,10 +16432,10 @@
       "variations": []
     },
     {
-      "id": "rings",
-      "name": "Ring pull-up",
-      "match": "^ring (wide )?pull up$",
-      "change": "Two rings on straps instead of a bar. The rings can turn, so the hands find their own path; here the palms face each other. The free rings also make the shoulders work to stay steady.",
+      "id": "rings-wide",
+      "name": "Wide ring pull-up",
+      "match": "^ring wide pull up$",
+      "change": "A ring pull-up with the rings clearly wider than the shoulders. The elbows go out to the sides more, and the way up is a little shorter.",
       "keyframes": [
         {
           "t": 0.0,
@@ -16451,9 +16455,9 @@
             "elevation": 0.8,
             "upRot": 50
           },
-          "note": "Hang from the rings with straight arms, palms facing each other, feet off the floor, rings still.",
+          "note": "Hang from two wide-set rings with straight arms, palms facing each other, feet off the floor, rings still.",
           "refs": [
-            "masterclass-ringpullup",
+            "pullupdip-ringpullup",
             "marines-pullup"
           ]
         },
@@ -16477,8 +16481,329 @@
           },
           "note": "Shoulder blades pull down and back with straight arms; the body rises a few cm.",
           "refs": [
+            "nasm-pullup",
+            "nasm-chinpull"
+          ]
+        },
+        {
+          "t": 0.22,
+          "phase": "Pull",
+          "trunk": -8,
+          "neck": 0,
+          "hipFlex": 5,
+          "kneeFlex": 0,
+          "ankleDorsi": -30,
+          "shoulderFlex": 95,
+          "shoulderAbd": 40,
+          "elbowFlex": 90,
+          "forearm": 80,
+          "wristExt": 5,
+          "scapula": {
+            "protraction": -0.5,
+            "elevation": -0.4,
+            "upRot": 25
+          },
+          "note": "Elbows drive down and out to the sides; keep the rings steady.",
+          "refs": [
             "masterclass-ringpullup",
             "nasm-pullup"
+          ]
+        },
+        {
+          "t": 0.32,
+          "phase": "Top",
+          "trunk": -12,
+          "neck": 0,
+          "hipFlex": 5,
+          "kneeFlex": 0,
+          "ankleDorsi": -30,
+          "shoulderFlex": 20,
+          "shoulderAbd": 30,
+          "elbowFlex": 135,
+          "forearm": 80,
+          "wristExt": 5,
+          "scapula": {
+            "protraction": -0.7,
+            "elevation": -0.5,
+            "upRot": 10
+          },
+          "note": "Chin over the hands, rings wide of the shoulders, head neutral. Shoulders down.",
+          "refs": [
+            "masterclass-ringpullup",
+            "marines-pullup"
+          ]
+        },
+        {
+          "t": 0.55,
+          "trunk": -12,
+          "neck": 0,
+          "hipFlex": 5,
+          "kneeFlex": 0,
+          "ankleDorsi": -30,
+          "shoulderFlex": 20,
+          "shoulderAbd": 30,
+          "elbowFlex": 135,
+          "forearm": 80,
+          "wristExt": 5,
+          "scapula": {
+            "protraction": -0.7,
+            "elevation": -0.5,
+            "upRot": 10
+          }
+        },
+        {
+          "t": 0.75,
+          "phase": "Lower",
+          "trunk": -8,
+          "neck": 0,
+          "hipFlex": 5,
+          "kneeFlex": 0,
+          "ankleDorsi": -30,
+          "shoulderFlex": 95,
+          "shoulderAbd": 40,
+          "elbowFlex": 90,
+          "forearm": 80,
+          "wristExt": 5,
+          "scapula": {
+            "protraction": -0.5,
+            "elevation": -0.4,
+            "upRot": 25
+          },
+          "note": "Lower under control to the full hang; the rings stay steady.",
+          "refs": [
+            "masterclass-ringpullup",
+            "nasm-pullup"
+          ]
+        },
+        {
+          "t": 0.9,
+          "trunk": -3,
+          "neck": 0,
+          "hipFlex": 5,
+          "kneeFlex": 0,
+          "ankleDorsi": -30,
+          "shoulderFlex": 160,
+          "shoulderAbd": 30,
+          "elbowFlex": 5,
+          "forearm": 80,
+          "wristExt": 0,
+          "scapula": {
+            "protraction": -0.2,
+            "elevation": -0.2,
+            "upRot": 40
+          }
+        },
+        {
+          "t": 1.0,
+          "trunk": 0,
+          "neck": 0,
+          "hipFlex": 5,
+          "kneeFlex": 0,
+          "ankleDorsi": -30,
+          "shoulderFlex": 165,
+          "shoulderAbd": 30,
+          "elbowFlex": 3,
+          "forearm": 80,
+          "wristExt": 0,
+          "scapula": {
+            "protraction": 0.2,
+            "elevation": 0.8,
+            "upRot": 50
+          }
+        }
+      ],
+      "steps": [
+        {
+          "phase": "Hang",
+          "text": "Hang from the rings, arms straight, palms facing."
+        },
+        {
+          "phase": "Set",
+          "text": "Pull your shoulder blades down and slightly back with straight arms."
+        },
+        {
+          "phase": "Pull",
+          "text": "Pull the elbows down and out to the sides; let the rings turn."
+        },
+        {
+          "phase": "Top",
+          "text": "Chin over the hands, the rings wide of your shoulders."
+        },
+        {
+          "phase": "Lower",
+          "text": "Lower to straight arms."
+        }
+      ],
+      "setup": [
+        "Two rings on straps, about one and a half times shoulder width apart, high enough to hang with straight arms.",
+        "Hold the rings with the thumbs round them, palms facing each other.",
+        "Pull your shoulders down before you pull."
+      ],
+      "cues": [
+        {
+          "joint": "rings",
+          "cue": "Let the rings turn as you pull, and keep them the same distance apart.",
+          "why": "Free rings let the wrists and elbows find their own path.",
+          "refs": [
+            "masterclass-ringpullup"
+          ]
+        },
+        {
+          "joint": "elbows",
+          "cue": "Elbows down and out to the sides.",
+          "why": "The wide hands keep the elbows away from the ribs.",
+          "refs": [
+            "prinold2016",
+            "nasm-pullup"
+          ]
+        },
+        {
+          "joint": "range",
+          "cue": "Straight arms at the bottom, chin over the hands at the top.",
+          "why": "The full range is the same as on a bar.",
+          "refs": [
+            "pullupdip-ringpullup",
+            "marines-pullup"
+          ]
+        }
+      ],
+      "mistakes": [
+        {
+          "id": "shrug",
+          "name": "Shoulders shrug up",
+          "looks": "The shoulders ride up to the ears and the neck looks short at the top.",
+          "fix": "Pull your shoulders down first and keep them down.",
+          "why": "The shoulder blades must turn down and back as you rise. A shrug leaves the back muscles out of the pull.",
+          "pose": {
+            "scapula": {
+              "elevation": 1.8,
+              "protraction": 0.4
+            }
+          },
+          "detect": {
+            "metric": "scapElevation",
+            "bad": "> 0.4 at top"
+          },
+          "refs": [
+            "prinold2016",
+            "marines-pullup"
+          ],
+          "phase": "Top"
+        },
+        {
+          "id": "half",
+          "name": "Half reps",
+          "looks": "The chin stops below the hands.",
+          "fix": "Pull until the chin is over the hands. Put your toes on a box for help if you cannot finish.",
+          "why": "A short rep leaves out the hardest part of the range.",
+          "pose": {
+            "elbowFlex": -60,
+            "shoulderFlex": 50
+          },
+          "detect": {
+            "metric": "elbowFlex",
+            "bad": "< 120 at top"
+          },
+          "refs": [
+            "masterclass-ringpullup",
+            "marines-pullup"
+          ],
+          "phase": "Top"
+        },
+        {
+          "id": "swing",
+          "name": "Kicking and swinging",
+          "looks": "The knees drive up and the hips swing to throw the body to the rings.",
+          "fix": "Legs together, glutes tight, and slow down. Do slow lowering reps if needed.",
+          "why": "Momentum takes the work away from the back and arms.",
+          "pose": {
+            "hipFlex": 45,
+            "kneeFlex": 60,
+            "lumbar": -15
+          },
+          "detect": {
+            "metric": "hipFlex",
+            "bad": "> 30"
+          },
+          "refs": [
+            "marines-pullup",
+            "nasm-pullup"
+          ],
+          "phase": "Pull"
+        },
+        {
+          "id": "chin",
+          "name": "Chin reaches",
+          "looks": "The head tips back to get the chin over the hands.",
+          "fix": "Keep the head neutral and pull the body higher.",
+          "why": "A lifted chin only looks like a full rep.",
+          "pose": {
+            "neck": -30
+          },
+          "detect": {
+            "metric": "neck",
+            "bad": "< -20"
+          },
+          "refs": [
+            "marines-pullup"
+          ],
+          "phase": "Top"
+        }
+      ],
+      "variations": []
+    },
+    {
+      "id": "rings",
+      "name": "Ring pull-up",
+      "match": "^ring pull up$",
+      "change": "Two rings on straps instead of a bar. The rings can turn, so the hands find their own path; here the palms face each other. The free rings also make the shoulders work to stay steady.",
+      "keyframes": [
+        {
+          "t": 0.0,
+          "phase": "Hang",
+          "trunk": 0,
+          "neck": 0,
+          "hipFlex": 5,
+          "kneeFlex": 0,
+          "ankleDorsi": -30,
+          "shoulderFlex": 165,
+          "shoulderAbd": 30,
+          "elbowFlex": 3,
+          "forearm": 80,
+          "wristExt": 0,
+          "scapula": {
+            "protraction": 0.2,
+            "elevation": 0.8,
+            "upRot": 50
+          },
+          "note": "Hang from the rings with straight arms, palms facing each other, feet off the floor, rings still.",
+          "refs": [
+            "pullupdip-ringpullup",
+            "marines-pullup"
+          ]
+        },
+        {
+          "t": 0.1,
+          "phase": "Set",
+          "trunk": -3,
+          "neck": 0,
+          "hipFlex": 5,
+          "kneeFlex": 0,
+          "ankleDorsi": -30,
+          "shoulderFlex": 160,
+          "shoulderAbd": 30,
+          "elbowFlex": 5,
+          "forearm": 80,
+          "wristExt": 0,
+          "scapula": {
+            "protraction": -0.2,
+            "elevation": -0.2,
+            "upRot": 40
+          },
+          "note": "Shoulder blades pull down and back with straight arms; the body rises a few cm.",
+          "refs": [
+            "nasm-pullup",
+            "nasm-chinpull"
           ]
         },
         {
@@ -16631,7 +16956,7 @@
         }
       ],
       "setup": [
-        "Two rings on straps, high enough to hang with straight arms, about shoulder width apart (wider for the wide version).",
+        "Two rings on straps, about shoulder width apart, high enough to hang with straight arms.",
         "Hold the rings with the thumbs round them, palms facing each other.",
         "Pull your shoulders down before you pull."
       ],
@@ -16658,7 +16983,7 @@
           "cue": "Straight arms at the bottom, chin over the hands at the top.",
           "why": "The full range is the same as on a bar.",
           "refs": [
-            "masterclass-ringpullup",
+            "pullupdip-ringpullup",
             "marines-pullup"
           ]
         }
@@ -16690,7 +17015,7 @@
           "id": "half",
           "name": "Half reps",
           "looks": "The chin stops below the hands.",
-          "fix": "Pull until the chin is over the hands. Use a band if you cannot finish.",
+          "fix": "Pull until the chin is over the hands. Put your toes on a box for help if you cannot finish.",
           "why": "A short rep leaves out the hardest part of the range.",
           "pose": {
             "elbowFlex": -60,
@@ -16710,7 +17035,7 @@
           "id": "swing",
           "name": "Kicking and swinging",
           "looks": "The knees drive up and the hips swing to throw the body to the rings.",
-          "fix": "Legs together, glutes tight, and slow down. Use a band or slow lowering reps if needed.",
+          "fix": "Legs together, glutes tight, and slow down. Do slow lowering reps if needed.",
           "why": "Momentum takes the work away from the back and arms.",
           "pose": {
             "hipFlex": 45,
@@ -16780,7 +17105,7 @@
           "id": "half",
           "name": "Half reps",
           "looks": "The chin stops below the hands.",
-          "fix": "Pull until the chin is over the hands. Use a band if you cannot finish.",
+          "fix": "Pull until the chin is over the hands. Add assistance if you cannot finish.",
           "why": "A short rep leaves out the hardest part of the range.",
           "pose": {
             "elbowFlex": -60,
@@ -17672,8 +17997,7 @@
           },
           "note": "Start with elbows at about 90°, upper arms about level, shoulders down.",
           "refs": [
-            "marines-pullup",
-            "edelburg2017"
+            "marines-pullup"
           ]
         },
         {
@@ -17801,8 +18125,7 @@
           "why": "The top half is the part being trained.",
           "refs": [
             "ace-pullup",
-            "marines-pullup",
-            "edelburg2017"
+            "marines-pullup"
           ]
         },
         {
@@ -17811,8 +18134,7 @@
           "why": "The lats finish the pull.",
           "refs": [
             "ace-pullup",
-            "marines-pullup",
-            "edelburg2017"
+            "marines-pullup"
           ]
         },
         {
@@ -17821,8 +18143,7 @@
           "why": "Staying in the range keeps the muscles under tension.",
           "refs": [
             "ace-pullup",
-            "marines-pullup",
-            "edelburg2017"
+            "marines-pullup"
           ]
         }
       ],
@@ -17832,6 +18153,238 @@
         "pause": 1,
         "down": 2,
         "note": "Work only between elbows at 90 degrees and chin over the bar."
+      }
+    },
+    {
+      "id": "negative-hold",
+      "name": "Hold and lower",
+      "match": "isometric and negative",
+      "change": "Step or jump up so the chin is over the bar, hold still for 5 to 10 seconds, then lower slowly (3 to 7 seconds) to straight arms.",
+      "seconds": 6.0,
+      "keyframes": [
+        {
+          "t": 0.0,
+          "phase": "Top",
+          "trunk": -12,
+          "neck": 0,
+          "hipFlex": 5,
+          "kneeFlex": 0,
+          "ankleDorsi": -30,
+          "shoulderFlex": 20,
+          "shoulderAbd": 30,
+          "elbowFlex": 135,
+          "forearm": 80,
+          "wristExt": 5,
+          "scapula": {
+            "protraction": -0.7,
+            "elevation": -0.5,
+            "upRot": 10
+          },
+          "note": "Hold for 5 to 10 seconds: chin over the bar, elbows down by the ribs, shoulders down.",
+          "refs": [
+            "marines-pullup",
+            "healthline-negative"
+          ]
+        },
+        {
+          "t": 0.4,
+          "trunk": -12,
+          "neck": 0,
+          "hipFlex": 5,
+          "kneeFlex": 0,
+          "ankleDorsi": -30,
+          "shoulderFlex": 20,
+          "shoulderAbd": 30,
+          "elbowFlex": 135,
+          "forearm": 80,
+          "wristExt": 5,
+          "scapula": {
+            "protraction": -0.7,
+            "elevation": -0.5,
+            "upRot": 10
+          }
+        },
+        {
+          "t": 0.6,
+          "phase": "Lower",
+          "trunk": -8,
+          "neck": 0,
+          "hipFlex": 5,
+          "kneeFlex": 0,
+          "ankleDorsi": -30,
+          "shoulderFlex": 95,
+          "shoulderAbd": 40,
+          "elbowFlex": 90,
+          "forearm": 80,
+          "wristExt": 5,
+          "scapula": {
+            "protraction": -0.5,
+            "elevation": -0.4,
+            "upRot": 25
+          },
+          "note": "Lower slowly, 3 to 7 seconds in all: elbows pass about 90° with the shoulders still down.",
+          "refs": [
+            "marines-pullup",
+            "healthline-negative"
+          ]
+        },
+        {
+          "t": 0.82,
+          "phase": "Hang",
+          "trunk": -3,
+          "neck": 0,
+          "hipFlex": 5,
+          "kneeFlex": 0,
+          "ankleDorsi": -30,
+          "shoulderFlex": 160,
+          "shoulderAbd": 30,
+          "elbowFlex": 5,
+          "forearm": 80,
+          "wristExt": 0,
+          "scapula": {
+            "protraction": -0.2,
+            "elevation": -0.2,
+            "upRot": 40
+          },
+          "note": "Arms fully straight at the bottom, feet still off the floor. Then step back up.",
+          "refs": [
+            "marines-pullup",
+            "healthline-negative"
+          ]
+        },
+        {
+          "t": 1.0,
+          "trunk": -12,
+          "neck": 0,
+          "hipFlex": 5,
+          "kneeFlex": 0,
+          "ankleDorsi": -30,
+          "shoulderFlex": 20,
+          "shoulderAbd": 30,
+          "elbowFlex": 135,
+          "forearm": 80,
+          "wristExt": 5,
+          "scapula": {
+            "protraction": -0.7,
+            "elevation": -0.5,
+            "upRot": 10
+          }
+        }
+      ],
+      "steps": [
+        {
+          "phase": "Top",
+          "text": "Step or jump up so your chin is over the bar. Hold still for 5 to 10 seconds, shoulders down."
+        },
+        {
+          "phase": "Lower",
+          "text": "Then lower as slowly as you can, 3 to 7 seconds."
+        },
+        {
+          "phase": "Hang",
+          "text": "Finish with straight arms, then step back up for the next rep."
+        }
+      ],
+      "mistakes": [
+        {
+          "id": "short",
+          "name": "Stops short",
+          "looks": "The arms never straighten: the rep ends with bent elbows.",
+          "fix": "Lower all the way to straight arms before you step down.",
+          "why": "The bottom of the range is where most beginners are weakest; skipping it leaves that part untrained.",
+          "pose": {
+            "elbowFlex": 50
+          },
+          "detect": {
+            "metric": "elbowFlex",
+            "bad": "> 30 at bottom"
+          },
+          "refs": [
+            "marines-pullup"
+          ],
+          "phase": "Hang"
+        },
+        {
+          "id": "shrug",
+          "name": "Shoulders shrug up",
+          "looks": "The shoulders ride up to the ears and the neck looks short at the top.",
+          "fix": "Pull your shoulders down first and keep them down.",
+          "why": "The shoulder blades must turn down and back as you rise. A shrug leaves the back muscles out of the pull.",
+          "pose": {
+            "scapula": {
+              "elevation": 1.8,
+              "protraction": 0.4
+            }
+          },
+          "detect": {
+            "metric": "scapElevation",
+            "bad": "> 0.4 at top"
+          },
+          "refs": [
+            "prinold2016",
+            "marines-pullup"
+          ],
+          "phase": "Top"
+        },
+        {
+          "id": "chin",
+          "name": "Chin reaches",
+          "looks": "The head tips back to get the chin over the bar.",
+          "fix": "Keep the head neutral and pull the body higher.",
+          "why": "A lifted chin only looks like a full rep.",
+          "pose": {
+            "neck": -30
+          },
+          "detect": {
+            "metric": "neck",
+            "bad": "< -20"
+          },
+          "refs": [
+            "marines-pullup"
+          ],
+          "phase": "Top"
+        }
+      ],
+      "setup": [
+        "A bar, and a box or step to reach the top.",
+        "Hands as in your normal grip: palms away for a pull-up, palms toward you for a chin-up.",
+        "Step up until the chin is over the bar, then take the feet off the box."
+      ],
+      "cues": [
+        {
+          "joint": "hold",
+          "cue": "Hold the top until you cannot keep the chin over the bar, 10 seconds at most.",
+          "why": "The hold trains the top of the pull; the slow lower trains the rest.",
+          "refs": [
+            "healthline-negative",
+            "marines-pullup"
+          ]
+        },
+        {
+          "joint": "lower",
+          "cue": "Lower slowly, 3 to 7 seconds, to straight arms.",
+          "why": "The slow lower builds pull-up strength.",
+          "refs": [
+            "healthline-negative",
+            "marines-pullup"
+          ]
+        },
+        {
+          "joint": "shoulders",
+          "cue": "Keep the shoulders down until the arms are straight.",
+          "why": "A set shoulder protects the joint.",
+          "refs": [
+            "healthline-negative",
+            "marines-pullup"
+          ]
+        }
+      ],
+      "variations": [],
+      "breathing": "Breathe slowly in the hold and as you lower; do not hold your breath.",
+      "tempo": {
+        "hold": 5,
+        "down": 5,
+        "note": "Hold the top for 5 to 10 seconds, lower in 3 to 7, then step back up."
       }
     },
     {
@@ -18802,6 +19355,11 @@
       "url": "https://bodybuilding.com/exercises/gorilla-chincrunch"
     },
     {
+      "key": "bb-mixedgrip",
+      "cite": "Bodybuilding.com. Mixed grip chin. Accessed 2026-12-22.",
+      "url": "https://bodybuilding.com/exercises/mixed-grip-chin"
+    },
+    {
       "key": "bb-rearpullup",
       "cite": "Bodybuilding.com exercise database. Wide-grip rear pull-up (with rotator cuff caution). Accessed 2026-11-28.",
       "url": "https://bodybuilding.com/exercises/wide-grip-rear-pull-up"
@@ -18827,6 +19385,16 @@
       "url": "https://breakingmuscle.com/resistance-not-assistance-the-case-for-banded-pull-ups/"
     },
     {
+      "key": "bullbar-dipbelt",
+      "cite": "Bullbar Fit. The best dip belt for weighted dips is the one that stops the swing. Accessed 2026-12-22.",
+      "url": "https://bullbarfit.com/blogs/updates/the-best-dip-belt-for-weighted-dips-is-the-one-that-stops-the-swing"
+    },
+    {
+      "key": "calisthenicsworld-archer",
+      "cite": "Calisthenics World. How to do archer pull-ups (bar and rings). Accessed 2026-12-22.",
+      "url": "https://calisthenicsworld.org/how-to-do-archer-pull-ups/"
+    },
+    {
       "key": "catalyst-scappull",
       "cite": "Catalyst Athletics. Exercise library: scap pull-up. Accessed 2026-11-27.",
       "url": "https://catalystathletics.com/exercise/918/Scap-Pull-Up/"
@@ -18848,7 +19416,7 @@
     },
     {
       "key": "edelburg2017",
-      "cite": "Edelburg HP. Electromyographic analysis of the back muscles during various back exercises. Master's thesis, University of Wisconsin-La Crosse; 2017.",
+      "cite": "Edelburg HR. Electromyographic analysis of the back during various back exercises. Master's thesis, University of Wisconsin-La Crosse; 2017.",
       "url": "https://minds.wisc.edu/server/api/core/bitstreams/fbcbc957-be96-4dd5-8358-1cfb6e570f13/content"
     },
     {
@@ -18977,6 +19545,16 @@
       "url": "https://www.masterclass.com/articles/weighted-pull-ups-guide"
     },
     {
+      "key": "mns-mixedgrip",
+      "cite": "Muscle & Strength. Mixed grip chin up. Accessed 2026-12-22.",
+      "url": "https://www.muscleandstrength.com/exercises/mixed-grip-chin-up"
+    },
+    {
+      "key": "motra-weightedmuscleup",
+      "cite": "Motra. Weighted muscle-up. Accessed 2026-12-22.",
+      "url": "https://motra.com/exercises/weightedMuscleUp"
+    },
+    {
       "key": "nasm-bandpullup",
       "cite": "National Academy of Sports Medicine. Exercise library: band-assisted pull-up. Accessed 2026-11-27.",
       "url": "https://www.nasm.org/resource-center/exercise-library/band-assisted-pull-up"
@@ -19002,6 +19580,11 @@
       "url": "https://www.pullup-dip.com/us/straight-bar-dips-"
     },
     {
+      "key": "pullupdip-ringpullup",
+      "cite": "Pullup & Dip. Tips for ring pull-ups. Accessed 2026-12-22.",
+      "url": "https://www.pullup-dip.com/blogs/training-camp/tips-for-ring-pull-ups"
+    },
+    {
       "key": "puregym-seated",
       "cite": "PureGym exercise guides. Seated pull-ups. Accessed 2026-11-28.",
       "url": "https://www.puregym.com/exercises/back/pull-up/seated-pull-ups/"
@@ -19012,9 +19595,19 @@
       "url": "https://www.rei.com/learn/expert-advice/how-to-use-a-hangboard-to-train-for-rock-climbing.html"
     },
     {
+      "key": "snarr2017",
+      "cite": "Snarr RL, Hallmark AV, Casey JC, Esco MR. Electromyographical comparison of a traditional, suspension device, and towel pull-up. J Hum Kinet. 2017;58:5-13.",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5548150/"
+    },
+    {
       "key": "spartan-monkeybars",
       "cite": "Spartan Race. Monkey bars tutorial (alternate hands, reach far, the feet swing like a pendulum). Accessed 2026-11-28.",
       "url": "https://shop.spartan.com/blogs/unbreakable-training/monkey-bars-tutorial"
+    },
+    {
+      "key": "sportskeeda-nobar",
+      "cite": "Sportskeeda. How to do pull-ups without a bar (broomstick across two chairs). Accessed 2026-12-22.",
+      "url": "https://sportskeeda.com/us/olympics/how-to-do-pull-ups-without-a-bar"
     },
     {
       "key": "stack-rope",

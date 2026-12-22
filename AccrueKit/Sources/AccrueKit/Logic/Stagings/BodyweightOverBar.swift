@@ -19,6 +19,9 @@ struct OverBarStaging: BodyStaging {
     /// weight is behind the bar, so this is more than in a hang.
     static let give = 0.35
 
+    /// The dip belt stands this far off the skin, metres.
+    static let beltThick = 0.021
+
     let body: Body3D
     let grips: [String: HandGrip]
     let loaded: Bool
@@ -50,11 +53,23 @@ struct OverBarStaging: BodyStaging {
         var g = body.rotations(pose)
         let holds = ["r", "l"].map { HoldFit.Hold(side: $0, at: hold($0), across: V($0 == "r" ? -1 : 1, 0, 0)) }
         let bends = BarHoldKit.bends(pose)
-        let bar = HoldFit.Rod(a: V(-0.66, 0, barHeight), b: V(0.66, 0, barHeight), radius: Self.barRadius)
+        var bar = HoldFit.Rod(a: V(-0.66, 0, barHeight), b: V(0.66, 0, barHeight), radius: Self.barRadius)
         // The weight goes straight under (or over) the hands: in a kip's arch the chest goes in
         // front of the bar and the legs behind it, in the hollow the other way round.
-        let root = HoldFit.place(body, g, holds: holds, grips: grips, bends: bends,
-                                 balance: [V(0, 1, 0)], rods: [bar], away: V(0, 1, 0), give: Self.give)
+        func placed() -> V {
+            HoldFit.place(body, g, holds: holds, grips: grips, bends: bends,
+                          balance: [V(0, 1, 0)], rods: [bar], away: V(0, 1, 0), give: Self.give)
+        }
+        var root = placed()
+        if loaded {
+            // Where the bar is level with the dip belt, the belt lies between it and the skin.
+            let level = body.place(g, root: root)["pelvis"].map { $0.z + BarHoldKit.beltUp } ?? 0
+            let near = min(1, max(0, (0.16 - abs(level - barHeight)) / 0.1))
+            if near > 0 {
+                bar.radius += Self.beltThick * near
+                root = placed()
+            }
+        }
         var h = body.place(g, root: root)
         let thorax = g["thorax"] ?? .identity
         for hold in holds {
@@ -76,10 +91,10 @@ struct OverBarStaging: BodyStaging {
 enum BarHoldKit {
     typealias V = Body3D.V
 
-    /// The fixed bar of the pull-up, on two uprights, at height `z`.
-    static func bar(z: Double) -> [PropPiece] {
-        var pieces = [PropPlan.rod(V(-0.66, 0, z), V(0.66, 0, z), PullUpStaging.barRadius, .metal)]
-        for x in [-0.62, 0.62] {
+    /// The fixed bar of the pull-up, on two uprights `post` metres each side, at height `z`.
+    static func bar(z: Double, post: Double = 0.62) -> [PropPiece] {
+        var pieces = [PropPlan.rod(V(-post - 0.04, 0, z), V(post + 0.04, 0, z), PullUpStaging.barRadius, .metal)]
+        for x in [-post, post] {
             pieces.append(PropPlan.rod(V(x, 0, 0), V(x, 0, z + 0.04), 0.03, .metal))
             pieces.append(PropPlan.box(V(x, 0, 0.02), (0.09, 1.0, 0.04), .metal))
         }
