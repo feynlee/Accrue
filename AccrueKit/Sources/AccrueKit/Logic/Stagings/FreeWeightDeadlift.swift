@@ -597,11 +597,15 @@ struct FreeWeightHingeStaging: BodyStaging {
         return (body.made(g, h, floor: 0), bar)
     }
 
-    /// The middle of a trap bar whose handles hang straight down from the shoulders on long
-    /// arms, out at the sides where nothing is in the way; `swing` degrees forward for a mistake.
+    /// The middle of a trap bar whose handles go straight down and up at the sides, over the
+    /// middle of the (front) foot (strengthlog-trapbar, nfpt-kickstand-rdl): with the trunk bowed
+    /// the shoulders are in front of them and the long arms hang back to them. `swing` degrees
+    /// forward for a mistake.
     func hanging(_ h: [String: V], swing: Double) -> V {
         let (mid, reach) = lifter.shoulders(h)
-        let a = swing * .pi / 180
+        let line = feet[0].ankle.y - 0.055
+        let back = max(0, min(reach * 0.6, line - mid.y))
+        let a = swing * .pi / 180 - asin(back / reach)
         return V(0, mid.y - reach * sin(a), mid.z - reach * cos(a))
     }
 
