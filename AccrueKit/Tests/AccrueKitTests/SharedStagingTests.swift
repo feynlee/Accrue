@@ -628,4 +628,79 @@ struct SharedStagingTests {
             #expect(lowest < top + (barbell ? -0.015 : 0.24), "\(name) \(lowest - top)")
         }
     }
+
+    // MARK: Arms in turn, as the app plays them
+
+    /// How far each hand gets from where the loop starts, seen from the rib cage, in the first and in
+    /// the second half of the loop as the app plays it (KeyPoses).
+    private func played(_ p: PropPlan) throws -> (right: [Double], left: [Double]) {
+        let motion = KeyPoses(p.guide)
+        func wrist(_ f: BodyFrame, _ s: String) throws -> V {
+            Body3D.M(try #require(f.rotations["thorax"])).t * (try at(f, "hand.\(s)") - (try at(f, "thorax")))
+        }
+        let first = p.frame(motion.shots[0].pose, at: motion.shots[0].start).body
+        var right = [0.0, 0.0], left = [0.0, 0.0]
+        for i in 0..<48 {
+            // Past the quick move into the first posture, which belongs to the end of the loop.
+            let t = (Double(i) + 0.5) / 48, half = i < 24 ? 0 : 1
+            guard motion.index(at: t).into >= 1 else { continue }
+            let f = p.frame(motion.pose(at: t), at: t).body
+            right[half] = max(right[half], (try wrist(f, "r") - (try wrist(first, "r"))).length)
+            left[half] = max(left[half], (try wrist(f, "l") - (try wrist(first, "l"))).length)
+        }
+        return (right, left)
+    }
+
+    @Test func alternatingArmsTakeTurnsAsTheAppPlaysThem() throws {
+        var seen: Set<String> = []
+        for ex in catalog.exercises where ex.name.lowercased().contains("alternat") {
+            let g = try #require(catalog.howTo(for: ex))
+            guard g.takesTurns else { continue }
+            seen.insert(ex.id)
+            let p = PropPlan(guide: g, body: body)
+            #expect(p.staging is FreeWeightArmsStaging, "\(ex.id)")
+            let m = try played(p)
+            // A full rep of the right arm while the left waits, then the same rep of the left arm.
+            #expect(m.right[0] > 0.2 && m.left[1] > 0.2, "\(ex.id) right \(m.right) left \(m.left)")
+            #expect(m.left[0] < 0.02 && m.right[1] < 0.02, "\(ex.id) right \(m.right) left \(m.left)")
+            #expect(abs(m.right[0] - m.left[1]) < 0.02, "\(ex.id) right \(m.right) left \(m.left)")
+            // The second half is the first with the arms changed over.
+            let shots = KeyPoses(g).shots
+            #expect(shots.count % 2 == 0, "\(ex.id)")
+            for (r, l) in zip(shots, shots.dropFirst(shots.count / 2)) {
+                #expect(abs(l.start - r.start - 0.5) < 1e-9, "\(ex.id)")
+                for key in FreeWeightArmsStaging.armKeys {
+                    #expect(r.pose.angles[key] == l.pose.angles[key + "L"], "\(ex.id) \(key)")
+                    #expect(r.pose.angles[key + "L"] == l.pose.angles[key], "\(ex.id) \(key)")
+                }
+            }
+            // The steps and the mistakes show the right arm at work, in the first half.
+            for step in g.steps { #expect(step.window.upperBound <= 0.75, "\(ex.id) \(step.title) \(step.window)") }
+            #expect(g.faultT < 0.5 && g.middleHold < 0.5, "\(ex.id)")
+            let t = g.middleHold, right = KeyPoses(g).pose(at: t)
+            #expect(right.angles != shots[0].pose.angles, "\(ex.id) the mistakes show the start")
+            // A second call changes nothing.
+            #expect(g.armsInTurn() == g, "\(ex.id)")
+        }
+        #expect(seen.isSuperset(of: ["0285", "0387", "0388", "0414", "0415", "0520", "3546", "3972", "4065", "4067", "4852", "6148"]))
+    }
+
+    @Test func keyframesWithTheirOwnLeftArmStayAsTheyAre() throws {
+        // A subtype that already lists the turns ("Top", "Right bottom", "Both up", "Left bottom").
+        var g = try guide("dumbbell standing alternate overhead press")
+        g.takesTurns = false
+        #expect(g.armsInTurn() == g)
+        // Both arms together stay together.
+        let both = try guide("dumbbell seated shoulder press")
+        #expect(!both.takesTurns && both.keyframes.allSatisfy { $0.pose.angles["elbowFlexL"] == nil })
+    }
+
+    @Test func holdsStayStillAsTheAppPlaysThem() throws {
+        for name in ["weighted front raise hold", "standing isometric biceps hold"] {
+            let p = try plan(name)
+            #expect(p.staging is FreeWeightArmsStaging, "\(name)")
+            let m = try played(p)
+            #expect((m.right + m.left).allSatisfy { $0 < 0.03 }, "\(name) right \(m.right) left \(m.left)")
+        }
+    }
 }

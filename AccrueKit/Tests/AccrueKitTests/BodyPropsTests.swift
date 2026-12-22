@@ -392,6 +392,7 @@ struct BodyPropsTests {
             if let words = ProcessInfo.processInfo.environment["BODY_DUMP_CONTACTS"] {
                 g.contacts = words.split(separator: ",").map(String.init)
             }
+            g = g.armsInTurn()
             var frames: [[String: Any]] = []
             // BODY_DUMP_FAULTS=1 adds one frame per common mistake after the loop's frames.
             var shots: [(Double, JointPose?)] = times.map { ($0, nil) }
@@ -418,7 +419,7 @@ struct BodyPropsTests {
                     for m in g.steps.flatMap(\.mistakes) {
                         guard let change = m.pose else { continue }
                         // Where the app shows it: the named posture, else the middle posture's hold.
-                        let t = g.hold(of: m.phase)?.lowerBound ?? HowToGuide.middleHold(g.keyframes)
+                        let t = g.hold(of: m.phase)?.lowerBound ?? g.middleHold
                         shots.append((t, Figure.applying(change, to: all.pose(at: t))))
                     }
                 }
