@@ -64,10 +64,9 @@
     {
       "joint": "grip",
       "cue": "Hands about 1.5 shoulder widths apart, not ultra wide.",
-      "why": "Grips wider than about 1.5 shoulder widths raise load on the AC joint; wide grip is linked to shoulder pain.",
+      "why": "Grips wider than about 1.5 shoulder widths raise the load on the AC joint.",
       "refs": [
-        "noteboom2024",
-        "kolber2010"
+        "noteboom2024"
       ]
     },
     {
@@ -163,14 +162,14 @@
       "name": "Bouncing off the chest",
       "looks": "The weight drops fast and bounces off the chest (a timing fault: the held picture looks the same).",
       "fix": "Lower under control and touch lightly.",
-      "why": "The fast drop at the bottom is the phase linked to pec tears and AC joint pain.",
+      "why": "Most pec tears in the bench press happen while the weight is lowered.",
       "pose": null,
       "detect": {
         "metric": "bottomPause",
         "bad": "< 0.1 s"
       },
       "refs": [
-        "kolber2010"
+        "ordasbayon2016"
       ],
       "phase": "Bottom"
     }
@@ -381,7 +380,7 @@
         {
           "joint": "grip",
           "cue": "Hands about 1.5 shoulder widths apart, not ultra wide.",
-          "why": "Grips wider than about 1.5 shoulder widths raise load on the AC joint.",
+          "why": "Grips wider than about 1.5 shoulder widths raise the load on the AC joint.",
           "refs": [
             "noteboom2024"
           ]
@@ -429,8 +428,7 @@
           "fix": "Tuck the elbows to about 45-60° from your sides and lower the bar to the lower chest, not the neck.",
           "why": "Wide elbows load the front of the shoulder and the AC joint.",
           "refs": [
-            "noteboom2024",
-            "kolber2010"
+            "noteboom2024"
           ],
           "phase": "Bottom",
           "pose": {
@@ -489,7 +487,7 @@
           "why": "A fast drop loads the pec tendon and the front of the shoulder at full stretch.",
           "refs": [
             "faigenbaum2009",
-            "kolber2010"
+            "ordasbayon2016"
           ],
           "phase": "Bottom",
           "detect": {
@@ -662,10 +660,9 @@
         {
           "joint": "grip",
           "cue": "Hands about 1.8 shoulder widths apart; keep the weight lower than usual.",
-          "why": "Grips wider than about 1.5 shoulder widths raise load on the AC joint; wide grip is linked to shoulder pain.",
+          "why": "Grips wider than about 1.5 shoulder widths raise the load on the AC joint.",
           "refs": [
-            "noteboom2024",
-            "kolber2010"
+            "noteboom2024"
           ]
         },
         {
@@ -702,8 +699,7 @@
           "fix": "Tuck the elbows to about 60° from your sides and lower the bar to the lower chest, not the neck.",
           "why": "Wide elbows load the front of the shoulder and the AC joint.",
           "refs": [
-            "noteboom2024",
-            "kolber2010"
+            "noteboom2024"
           ],
           "phase": "Bottom",
           "pose": {
@@ -762,7 +758,7 @@
           "why": "A fast drop loads the pec tendon and the front of the shoulder at full stretch.",
           "refs": [
             "faigenbaum2009",
-            "kolber2010"
+            "ordasbayon2016"
           ],
           "phase": "Bottom",
           "detect": {
@@ -939,7 +935,7 @@
         {
           "joint": "grip",
           "cue": "Hands about 1.5 shoulder widths apart, not ultra wide.",
-          "why": "Grips wider than about 1.5 shoulder widths raise load on the AC joint.",
+          "why": "Grips wider than about 1.5 shoulder widths raise the load on the AC joint.",
           "refs": [
             "noteboom2024"
           ]
@@ -987,8 +983,7 @@
           "fix": "Tuck the elbows to about 45-60° from your sides and lower the bar to the lower chest, not the neck.",
           "why": "Wide elbows load the front of the shoulder and the AC joint.",
           "refs": [
-            "noteboom2024",
-            "kolber2010"
+            "noteboom2024"
           ],
           "phase": "Bottom",
           "pose": {
@@ -1047,7 +1042,7 @@
           "why": "A fast drop loads the pec tendon and the front of the shoulder at full stretch.",
           "refs": [
             "faigenbaum2009",
-            "kolber2010"
+            "ordasbayon2016"
           ],
           "phase": "Bottom",
           "detect": {
@@ -1224,10 +1219,9 @@
         {
           "joint": "grip",
           "cue": "Hands about 1.8 shoulder widths apart; keep the weight lower than usual.",
-          "why": "Grips wider than about 1.5 shoulder widths raise load on the AC joint; wide grip is linked to shoulder pain.",
+          "why": "Grips wider than about 1.5 shoulder widths raise the load on the AC joint.",
           "refs": [
-            "noteboom2024",
-            "kolber2010"
+            "noteboom2024"
           ]
         },
         {
@@ -1272,8 +1266,7 @@
           "fix": "Tuck the elbows to about 60° from your sides and lower the bar to the lower chest, not the neck.",
           "why": "Wide elbows load the front of the shoulder and the AC joint.",
           "refs": [
-            "noteboom2024",
-            "kolber2010"
+            "noteboom2024"
           ],
           "phase": "Bottom",
           "pose": {
@@ -1332,7 +1325,7 @@
           "why": "A fast drop loads the pec tendon and the front of the shoulder at full stretch.",
           "refs": [
             "faigenbaum2009",
-            "kolber2010"
+            "ordasbayon2016"
           ],
           "phase": "Bottom",
           "detect": {
@@ -1540,8 +1533,7 @@
           "fix": "Tuck the elbows to about 45-60° from your sides and lower the dumbbells to the lower chest, not the neck.",
           "why": "Wide elbows load the front of the shoulder and the AC joint.",
           "refs": [
-            "noteboom2024",
-            "kolber2010"
+            "noteboom2024"
           ],
           "phase": "Bottom",
           "pose": {
@@ -1600,7 +1592,7 @@
           "why": "A fast drop loads the pec tendon and the front of the shoulder at full stretch.",
           "refs": [
             "faigenbaum2009",
-            "kolber2010"
+            "ordasbayon2016"
           ],
           "phase": "Bottom",
           "detect": {
@@ -1807,8 +1799,7 @@
           "fix": "Tuck the elbows to about 45° from your sides and lower the dumbbells to the lower chest, not the neck.",
           "why": "Wide elbows load the front of the shoulder and the AC joint.",
           "refs": [
-            "noteboom2024",
-            "kolber2010"
+            "noteboom2024"
           ],
           "phase": "Bottom",
           "pose": {
@@ -1867,7 +1858,7 @@
           "why": "A fast drop loads the pec tendon and the front of the shoulder at full stretch.",
           "refs": [
             "faigenbaum2009",
-            "kolber2010"
+            "ordasbayon2016"
           ],
           "phase": "Bottom",
           "detect": {
@@ -2084,8 +2075,7 @@
           "fix": "Tuck the elbow to about 45-60° from your side and lower the dumbbell to the lower chest, not the neck.",
           "why": "Wide elbows load the front of the shoulder and the AC joint.",
           "refs": [
-            "noteboom2024",
-            "kolber2010"
+            "noteboom2024"
           ],
           "phase": "Bottom",
           "pose": {
@@ -2158,7 +2148,7 @@
           "why": "A fast drop loads the pec tendon and the front of the shoulder at full stretch.",
           "refs": [
             "faigenbaum2009",
-            "kolber2010"
+            "ordasbayon2016"
           ],
           "phase": "Bottom",
           "detect": {
@@ -2365,8 +2355,7 @@
           "fix": "Tuck the elbows to about 45° from your sides and lower the dumbbells to the lower chest, not the neck.",
           "why": "Wide elbows load the front of the shoulder and the AC joint.",
           "refs": [
-            "noteboom2024",
-            "kolber2010"
+            "noteboom2024"
           ],
           "phase": "Bottom",
           "pose": {
@@ -2425,7 +2414,7 @@
           "why": "A fast drop loads the pec tendon and the front of the shoulder at full stretch.",
           "refs": [
             "faigenbaum2009",
-            "kolber2010"
+            "ordasbayon2016"
           ],
           "phase": "Bottom",
           "detect": {
@@ -2641,8 +2630,7 @@
           "fix": "Tuck the elbows to about 45° from your sides and lower the dumbbells to the lower chest, not the neck.",
           "why": "Wide elbows load the front of the shoulder and the AC joint.",
           "refs": [
-            "noteboom2024",
-            "kolber2010"
+            "noteboom2024"
           ],
           "phase": "Bottom",
           "pose": {
@@ -2701,7 +2689,7 @@
           "why": "A fast drop loads the pec tendon and the front of the shoulder at full stretch.",
           "refs": [
             "faigenbaum2009",
-            "kolber2010"
+            "ordasbayon2016"
           ],
           "phase": "Bottom",
           "detect": {
@@ -2920,8 +2908,7 @@
           "fix": "Tuck the elbows to about 15-20° from your sides.",
           "why": "Wide elbows load the front of the shoulder and the AC joint.",
           "refs": [
-            "noteboom2024",
-            "kolber2010"
+            "noteboom2024"
           ],
           "phase": "Bottom",
           "pose": {
@@ -2980,7 +2967,7 @@
           "why": "A fast drop loads the pec tendon and the front of the shoulder at full stretch.",
           "refs": [
             "faigenbaum2009",
-            "kolber2010"
+            "ordasbayon2016"
           ],
           "phase": "Bottom",
           "detect": {
@@ -3199,8 +3186,7 @@
           "fix": "Tuck the elbows to about 15-20° from your sides.",
           "why": "Wide elbows load the front of the shoulder and the AC joint.",
           "refs": [
-            "noteboom2024",
-            "kolber2010"
+            "noteboom2024"
           ],
           "phase": "Bottom",
           "pose": {
@@ -3259,7 +3245,7 @@
           "why": "A fast drop loads the pec tendon and the front of the shoulder at full stretch.",
           "refs": [
             "faigenbaum2009",
-            "kolber2010"
+            "ordasbayon2016"
           ],
           "phase": "Bottom",
           "detect": {
@@ -3475,8 +3461,7 @@
           "fix": "Tuck the elbow to about 45° from your side and lower the kettlebell to the lower chest, not the neck.",
           "why": "Wide elbows load the front of the shoulder and the AC joint.",
           "refs": [
-            "noteboom2024",
-            "kolber2010"
+            "noteboom2024"
           ],
           "phase": "Bottom",
           "pose": {
@@ -3549,7 +3534,7 @@
           "why": "A fast drop loads the pec tendon and the front of the shoulder at full stretch.",
           "refs": [
             "faigenbaum2009",
-            "kolber2010"
+            "ordasbayon2016"
           ],
           "phase": "Bottom",
           "detect": {
@@ -3773,8 +3758,7 @@
           "fix": "Tuck the elbow to about 45° from your side and lower the kettlebell to the lower chest, not the neck.",
           "why": "Wide elbows load the front of the shoulder and the AC joint.",
           "refs": [
-            "noteboom2024",
-            "kolber2010"
+            "noteboom2024"
           ],
           "phase": "Bottom",
           "pose": {
@@ -3847,7 +3831,7 @@
           "why": "A fast drop loads the pec tendon and the front of the shoulder at full stretch.",
           "refs": [
             "faigenbaum2009",
-            "kolber2010"
+            "ordasbayon2016"
           ],
           "phase": "Bottom",
           "detect": {
@@ -4051,8 +4035,7 @@
           "fix": "Tuck the elbows to about 45-60° from your sides and lower the handles to the lower chest, not the neck.",
           "why": "Wide elbows load the front of the shoulder and the AC joint.",
           "refs": [
-            "noteboom2024",
-            "kolber2010"
+            "noteboom2024"
           ],
           "phase": "Bottom",
           "pose": {
@@ -4111,7 +4094,7 @@
           "why": "A fast drop loads the pec tendon and the front of the shoulder at full stretch.",
           "refs": [
             "faigenbaum2009",
-            "kolber2010"
+            "ordasbayon2016"
           ],
           "phase": "Bottom",
           "detect": {
@@ -4318,8 +4301,7 @@
           "fix": "Tuck the elbows to about 30-40° from your sides and lower the handles to the lower chest, not the neck.",
           "why": "Wide elbows load the front of the shoulder and the AC joint.",
           "refs": [
-            "noteboom2024",
-            "kolber2010"
+            "noteboom2024"
           ],
           "phase": "Bottom",
           "pose": {
@@ -4378,7 +4360,7 @@
           "why": "A fast drop loads the pec tendon and the front of the shoulder at full stretch.",
           "refs": [
             "faigenbaum2009",
-            "kolber2010"
+            "ordasbayon2016"
           ],
           "phase": "Bottom",
           "detect": {
@@ -4586,8 +4568,7 @@
           "fix": "Tuck the elbows to about 45-60° from your sides and lower the band ends to the lower chest, not the neck.",
           "why": "Wide elbows load the front of the shoulder and the AC joint.",
           "refs": [
-            "noteboom2024",
-            "kolber2010"
+            "noteboom2024"
           ],
           "phase": "Bottom",
           "pose": {
@@ -4646,7 +4627,7 @@
           "why": "A fast drop loads the pec tendon and the front of the shoulder at full stretch.",
           "refs": [
             "faigenbaum2009",
-            "kolber2010"
+            "ordasbayon2016"
           ],
           "phase": "Bottom",
           "detect": {
@@ -4823,7 +4804,7 @@
         {
           "joint": "grip",
           "cue": "Hands about 1.5 shoulder widths apart, not ultra wide.",
-          "why": "Grips wider than about 1.5 shoulder widths raise load on the AC joint.",
+          "why": "Grips wider than about 1.5 shoulder widths raise the load on the AC joint.",
           "refs": [
             "noteboom2024"
           ]
@@ -4862,8 +4843,7 @@
           "fix": "Tuck the elbows to about 45-60° from your sides and lower the bar to the lower chest, not the neck.",
           "why": "Wide elbows load the front of the shoulder and the AC joint.",
           "refs": [
-            "noteboom2024",
-            "kolber2010"
+            "noteboom2024"
           ],
           "phase": "Bottom",
           "pose": {
@@ -4922,7 +4902,7 @@
           "why": "A fast drop loads the pec tendon and the front of the shoulder at full stretch.",
           "refs": [
             "faigenbaum2009",
-            "kolber2010"
+            "ordasbayon2016"
           ],
           "phase": "Bottom",
           "detect": {
@@ -5099,10 +5079,9 @@
         {
           "joint": "grip",
           "cue": "Hands about 1.8 shoulder widths apart; keep the weight lower than usual.",
-          "why": "Grips wider than about 1.5 shoulder widths raise load on the AC joint; wide grip is linked to shoulder pain.",
+          "why": "Grips wider than about 1.5 shoulder widths raise the load on the AC joint.",
           "refs": [
-            "noteboom2024",
-            "kolber2010"
+            "noteboom2024"
           ]
         },
         {
@@ -5138,8 +5117,7 @@
           "fix": "Tuck the elbows to about 60° from your sides and lower the bar to the lower chest, not the neck.",
           "why": "Wide elbows load the front of the shoulder and the AC joint.",
           "refs": [
-            "noteboom2024",
-            "kolber2010"
+            "noteboom2024"
           ],
           "phase": "Bottom",
           "pose": {
@@ -5198,7 +5176,7 @@
           "why": "A fast drop loads the pec tendon and the front of the shoulder at full stretch.",
           "refs": [
             "faigenbaum2009",
-            "kolber2010"
+            "ordasbayon2016"
           ],
           "phase": "Bottom",
           "detect": {
@@ -5378,7 +5356,7 @@
         {
           "joint": "grip",
           "cue": "Hands about 1.5 shoulder widths apart, not ultra wide.",
-          "why": "Grips wider than about 1.5 shoulder widths raise load on the AC joint.",
+          "why": "Grips wider than about 1.5 shoulder widths raise the load on the AC joint.",
           "refs": [
             "noteboom2024"
           ]
@@ -5425,8 +5403,7 @@
           "fix": "Tuck the elbows to about 45-60° from your sides and lower the bar to the lower chest, not the neck.",
           "why": "Wide elbows load the front of the shoulder and the AC joint.",
           "refs": [
-            "noteboom2024",
-            "kolber2010"
+            "noteboom2024"
           ],
           "phase": "Bottom",
           "pose": {
@@ -5485,7 +5462,7 @@
           "why": "A fast drop loads the pec tendon and the front of the shoulder at full stretch.",
           "refs": [
             "faigenbaum2009",
-            "kolber2010"
+            "ordasbayon2016"
           ],
           "phase": "Bottom",
           "detect": {
@@ -5704,8 +5681,7 @@
           "fix": "Tuck the elbows to about 30-40° from your sides and lower the bar to the lower chest, not the neck.",
           "why": "Wide elbows load the front of the shoulder and the AC joint.",
           "refs": [
-            "noteboom2024",
-            "kolber2010"
+            "noteboom2024"
           ],
           "phase": "Bottom",
           "pose": {
@@ -5764,7 +5740,7 @@
           "why": "A fast drop loads the pec tendon and the front of the shoulder at full stretch.",
           "refs": [
             "faigenbaum2009",
-            "kolber2010"
+            "ordasbayon2016"
           ],
           "phase": "Bottom",
           "detect": {
@@ -5993,8 +5969,7 @@
           "fix": "Tuck the elbows to about 30-40° from your sides and lower the bar to the lower chest, not the neck.",
           "why": "Wide elbows load the front of the shoulder and the AC joint.",
           "refs": [
-            "noteboom2024",
-            "kolber2010"
+            "noteboom2024"
           ],
           "phase": "Bottom",
           "pose": {
@@ -6053,7 +6028,7 @@
           "why": "A fast drop loads the pec tendon and the front of the shoulder at full stretch.",
           "refs": [
             "faigenbaum2009",
-            "kolber2010"
+            "ordasbayon2016"
           ],
           "phase": "Bottom",
           "detect": {
@@ -6222,7 +6197,7 @@
         {
           "joint": "grip",
           "cue": "Hands about 1.5 shoulder widths apart, not ultra wide.",
-          "why": "Grips wider than about 1.5 shoulder widths raise load on the AC joint.",
+          "why": "Grips wider than about 1.5 shoulder widths raise the load on the AC joint.",
           "refs": [
             "noteboom2024"
           ]
@@ -6270,8 +6245,7 @@
           "fix": "Tuck the elbows to about 45-60° from your sides and lower the bar to the lower chest, not the neck.",
           "why": "Wide elbows load the front of the shoulder and the AC joint.",
           "refs": [
-            "noteboom2024",
-            "kolber2010"
+            "noteboom2024"
           ],
           "phase": "Bottom",
           "pose": {
@@ -6330,7 +6304,7 @@
           "why": "A fast drop loads the pec tendon and the front of the shoulder at full stretch.",
           "refs": [
             "faigenbaum2009",
-            "kolber2010"
+            "ordasbayon2016"
           ],
           "phase": "Bottom",
           "detect": {
@@ -6495,10 +6469,9 @@
         {
           "joint": "grip",
           "cue": "Hands about 1.8 shoulder widths apart; keep the weight lower than usual.",
-          "why": "Grips wider than about 1.5 shoulder widths raise load on the AC joint; wide grip is linked to shoulder pain.",
+          "why": "Grips wider than about 1.5 shoulder widths raise the load on the AC joint.",
           "refs": [
-            "noteboom2024",
-            "kolber2010"
+            "noteboom2024"
           ]
         },
         {
@@ -6535,8 +6508,7 @@
           "fix": "Tuck the elbows to about 60° from your sides and lower the bar to the lower chest, not the neck.",
           "why": "Wide elbows load the front of the shoulder and the AC joint.",
           "refs": [
-            "noteboom2024",
-            "kolber2010"
+            "noteboom2024"
           ],
           "phase": "Bottom",
           "pose": {
@@ -6595,7 +6567,7 @@
           "why": "A fast drop loads the pec tendon and the front of the shoulder at full stretch.",
           "refs": [
             "faigenbaum2009",
-            "kolber2010"
+            "ordasbayon2016"
           ],
           "phase": "Bottom",
           "detect": {
@@ -6764,7 +6736,7 @@
         {
           "joint": "grip",
           "cue": "Hands about 1.5 shoulder widths apart, not ultra wide.",
-          "why": "Grips wider than about 1.5 shoulder widths raise load on the AC joint.",
+          "why": "Grips wider than about 1.5 shoulder widths raise the load on the AC joint.",
           "refs": [
             "noteboom2024"
           ]
@@ -6812,8 +6784,7 @@
           "fix": "Tuck the elbows to about 45-60° from your sides and lower the bar to the lower chest, not the neck.",
           "why": "Wide elbows load the front of the shoulder and the AC joint.",
           "refs": [
-            "noteboom2024",
-            "kolber2010"
+            "noteboom2024"
           ],
           "phase": "Bottom",
           "pose": {
@@ -6872,7 +6843,7 @@
           "why": "A fast drop loads the pec tendon and the front of the shoulder at full stretch.",
           "refs": [
             "faigenbaum2009",
-            "kolber2010"
+            "ordasbayon2016"
           ],
           "phase": "Bottom",
           "detect": {
@@ -7081,8 +7052,7 @@
           "fix": "Tuck the elbows to about 30-40° from your sides and lower the bar to the lower chest, not the neck.",
           "why": "Wide elbows load the front of the shoulder and the AC joint.",
           "refs": [
-            "noteboom2024",
-            "kolber2010"
+            "noteboom2024"
           ],
           "phase": "Bottom",
           "pose": {
@@ -7141,7 +7111,7 @@
           "why": "A fast drop loads the pec tendon and the front of the shoulder at full stretch.",
           "refs": [
             "faigenbaum2009",
-            "kolber2010"
+            "ordasbayon2016"
           ],
           "phase": "Bottom",
           "detect": {
@@ -7342,8 +7312,7 @@
           "fix": "Tuck the elbows to about 45-60° from your sides and lower the dumbbells to the lower chest, not the neck.",
           "why": "Wide elbows load the front of the shoulder and the AC joint.",
           "refs": [
-            "noteboom2024",
-            "kolber2010"
+            "noteboom2024"
           ],
           "phase": "Bottom",
           "pose": {
@@ -7402,7 +7371,7 @@
           "why": "A fast drop loads the pec tendon and the front of the shoulder at full stretch.",
           "refs": [
             "faigenbaum2009",
-            "kolber2010"
+            "ordasbayon2016"
           ],
           "phase": "Bottom",
           "detect": {
@@ -7602,8 +7571,7 @@
           "fix": "Tuck the elbows to about 45° from your sides and lower the dumbbells to the lower chest, not the neck.",
           "why": "Wide elbows load the front of the shoulder and the AC joint.",
           "refs": [
-            "noteboom2024",
-            "kolber2010"
+            "noteboom2024"
           ],
           "phase": "Bottom",
           "pose": {
@@ -7662,7 +7630,7 @@
           "why": "A fast drop loads the pec tendon and the front of the shoulder at full stretch.",
           "refs": [
             "faigenbaum2009",
-            "kolber2010"
+            "ordasbayon2016"
           ],
           "phase": "Bottom",
           "detect": {
@@ -7872,8 +7840,7 @@
           "fix": "Tuck the elbow to about 45-60° from your side and lower the dumbbell to the lower chest, not the neck.",
           "why": "Wide elbows load the front of the shoulder and the AC joint.",
           "refs": [
-            "noteboom2024",
-            "kolber2010"
+            "noteboom2024"
           ],
           "phase": "Bottom",
           "pose": {
@@ -7946,7 +7913,7 @@
           "why": "A fast drop loads the pec tendon and the front of the shoulder at full stretch.",
           "refs": [
             "faigenbaum2009",
-            "kolber2010"
+            "ordasbayon2016"
           ],
           "phase": "Bottom",
           "detect": {
@@ -8155,8 +8122,7 @@
           "fix": "Tuck the elbow to about 45° from your side and lower the dumbbell to the lower chest, not the neck.",
           "why": "Wide elbows load the front of the shoulder and the AC joint.",
           "refs": [
-            "noteboom2024",
-            "kolber2010"
+            "noteboom2024"
           ],
           "phase": "Bottom",
           "pose": {
@@ -8229,7 +8195,7 @@
           "why": "A fast drop loads the pec tendon and the front of the shoulder at full stretch.",
           "refs": [
             "faigenbaum2009",
-            "kolber2010"
+            "ordasbayon2016"
           ],
           "phase": "Bottom",
           "detect": {
@@ -8426,8 +8392,7 @@
           "fix": "Tuck the elbows to about 45-60° from your sides and lower the handles to the lower chest, not the neck.",
           "why": "Wide elbows load the front of the shoulder and the AC joint.",
           "refs": [
-            "noteboom2024",
-            "kolber2010"
+            "noteboom2024"
           ],
           "phase": "Bottom",
           "pose": {
@@ -8486,7 +8451,7 @@
           "why": "A fast drop loads the pec tendon and the front of the shoulder at full stretch.",
           "refs": [
             "faigenbaum2009",
-            "kolber2010"
+            "ordasbayon2016"
           ],
           "phase": "Bottom",
           "detect": {
@@ -8696,8 +8661,7 @@
           "fix": "Tuck the elbow to about 45-60° from your side and lower the handle to the lower chest, not the neck.",
           "why": "Wide elbows load the front of the shoulder and the AC joint.",
           "refs": [
-            "noteboom2024",
-            "kolber2010"
+            "noteboom2024"
           ],
           "phase": "Bottom",
           "pose": {
@@ -8770,7 +8734,7 @@
           "why": "A fast drop loads the pec tendon and the front of the shoulder at full stretch.",
           "refs": [
             "faigenbaum2009",
-            "kolber2010"
+            "ordasbayon2016"
           ],
           "phase": "Bottom",
           "detect": {
@@ -8935,7 +8899,7 @@
         {
           "joint": "grip",
           "cue": "Hands about 1.5 shoulder widths apart, not ultra wide.",
-          "why": "Grips wider than about 1.5 shoulder widths raise load on the AC joint.",
+          "why": "Grips wider than about 1.5 shoulder widths raise the load on the AC joint.",
           "refs": [
             "noteboom2024"
           ]
@@ -8974,8 +8938,7 @@
           "fix": "Tuck the elbows to about 45-60° from your sides and lower the bar to the lower chest, not the neck.",
           "why": "Wide elbows load the front of the shoulder and the AC joint.",
           "refs": [
-            "noteboom2024",
-            "kolber2010"
+            "noteboom2024"
           ],
           "phase": "Bottom",
           "pose": {
@@ -9034,7 +8997,7 @@
           "why": "A fast drop loads the pec tendon and the front of the shoulder at full stretch.",
           "refs": [
             "faigenbaum2009",
-            "kolber2010"
+            "ordasbayon2016"
           ],
           "phase": "Bottom",
           "detect": {
@@ -9199,10 +9162,9 @@
         {
           "joint": "grip",
           "cue": "Hands about 1.8 shoulder widths apart; keep the weight lower than usual.",
-          "why": "Grips wider than about 1.5 shoulder widths raise load on the AC joint; wide grip is linked to shoulder pain.",
+          "why": "Grips wider than about 1.5 shoulder widths raise the load on the AC joint.",
           "refs": [
-            "noteboom2024",
-            "kolber2010"
+            "noteboom2024"
           ]
         },
         {
@@ -9238,8 +9200,7 @@
           "fix": "Tuck the elbows to about 60° from your sides and lower the bar to the lower chest, not the neck.",
           "why": "Wide elbows load the front of the shoulder and the AC joint.",
           "refs": [
-            "noteboom2024",
-            "kolber2010"
+            "noteboom2024"
           ],
           "phase": "Bottom",
           "pose": {
@@ -9298,7 +9259,7 @@
           "why": "A fast drop loads the pec tendon and the front of the shoulder at full stretch.",
           "refs": [
             "faigenbaum2009",
-            "kolber2010"
+            "ordasbayon2016"
           ],
           "phase": "Bottom",
           "detect": {
@@ -9467,7 +9428,7 @@
         {
           "joint": "grip",
           "cue": "Hands about 1.5 shoulder widths apart, not ultra wide.",
-          "why": "Grips wider than about 1.5 shoulder widths raise load on the AC joint.",
+          "why": "Grips wider than about 1.5 shoulder widths raise the load on the AC joint.",
           "refs": [
             "noteboom2024"
           ]
@@ -9514,8 +9475,7 @@
           "fix": "Tuck the elbows to about 45-60° from your sides and lower the bar to the lower chest, not the neck.",
           "why": "Wide elbows load the front of the shoulder and the AC joint.",
           "refs": [
-            "noteboom2024",
-            "kolber2010"
+            "noteboom2024"
           ],
           "phase": "Bottom",
           "pose": {
@@ -9574,7 +9534,7 @@
           "why": "A fast drop loads the pec tendon and the front of the shoulder at full stretch.",
           "refs": [
             "faigenbaum2009",
-            "kolber2010"
+            "ordasbayon2016"
           ],
           "phase": "Bottom",
           "detect": {
@@ -9782,8 +9742,7 @@
           "fix": "Tuck the elbows to about 30-40° from your sides and lower the bar to the lower chest, not the neck.",
           "why": "Wide elbows load the front of the shoulder and the AC joint.",
           "refs": [
-            "noteboom2024",
-            "kolber2010"
+            "noteboom2024"
           ],
           "phase": "Bottom",
           "pose": {
@@ -9842,7 +9801,7 @@
           "why": "A fast drop loads the pec tendon and the front of the shoulder at full stretch.",
           "refs": [
             "faigenbaum2009",
-            "kolber2010"
+            "ordasbayon2016"
           ],
           "phase": "Bottom",
           "detect": {
@@ -10060,8 +10019,7 @@
           "fix": "Tuck the elbows to about 30-40° from your sides and lower the bar to the lower chest, not the neck.",
           "why": "Wide elbows load the front of the shoulder and the AC joint.",
           "refs": [
-            "noteboom2024",
-            "kolber2010"
+            "noteboom2024"
           ],
           "phase": "Bottom",
           "pose": {
@@ -10120,7 +10078,7 @@
           "why": "A fast drop loads the pec tendon and the front of the shoulder at full stretch.",
           "refs": [
             "faigenbaum2009",
-            "kolber2010"
+            "ordasbayon2016"
           ],
           "phase": "Bottom",
           "detect": {
@@ -10294,7 +10252,7 @@
         {
           "joint": "grip",
           "cue": "Hands about 1.5 shoulder widths apart, not ultra wide.",
-          "why": "Grips wider than about 1.5 shoulder widths raise load on the AC joint.",
+          "why": "Grips wider than about 1.5 shoulder widths raise the load on the AC joint.",
           "refs": [
             "noteboom2024"
           ]
@@ -10342,8 +10300,7 @@
           "fix": "Tuck the elbows to about 45-60° from your sides and lower the bar to the upper chest, not the neck.",
           "why": "Wide elbows load the front of the shoulder and the AC joint.",
           "refs": [
-            "noteboom2024",
-            "kolber2010"
+            "noteboom2024"
           ],
           "phase": "Bottom",
           "pose": {
@@ -10402,7 +10359,7 @@
           "why": "A fast drop loads the pec tendon and the front of the shoulder at full stretch.",
           "refs": [
             "faigenbaum2009",
-            "kolber2010"
+            "ordasbayon2016"
           ],
           "phase": "Bottom",
           "detect": {
@@ -10576,7 +10533,7 @@
         {
           "joint": "grip",
           "cue": "Hands about 1.5 shoulder widths apart, not ultra wide.",
-          "why": "Grips wider than about 1.5 shoulder widths raise load on the AC joint.",
+          "why": "Grips wider than about 1.5 shoulder widths raise the load on the AC joint.",
           "refs": [
             "noteboom2024"
           ]
@@ -10624,8 +10581,7 @@
           "fix": "Tuck the elbows to about 45-60° from your sides and lower the bar to the upper chest, not the neck.",
           "why": "Wide elbows load the front of the shoulder and the AC joint.",
           "refs": [
-            "noteboom2024",
-            "kolber2010"
+            "noteboom2024"
           ],
           "phase": "Bottom",
           "pose": {
@@ -10684,7 +10640,7 @@
           "why": "A fast drop loads the pec tendon and the front of the shoulder at full stretch.",
           "refs": [
             "faigenbaum2009",
-            "kolber2010"
+            "ordasbayon2016"
           ],
           "phase": "Bottom",
           "detect": {
@@ -10858,10 +10814,9 @@
         {
           "joint": "grip",
           "cue": "Hands about 1.8 shoulder widths apart; keep the weight lower than usual.",
-          "why": "Grips wider than about 1.5 shoulder widths raise load on the AC joint; wide grip is linked to shoulder pain.",
+          "why": "Grips wider than about 1.5 shoulder widths raise the load on the AC joint.",
           "refs": [
-            "noteboom2024",
-            "kolber2010"
+            "noteboom2024"
           ]
         },
         {
@@ -10907,8 +10862,7 @@
           "fix": "Tuck the elbows to about 45-60° from your sides and lower the bar to the upper chest, not the neck.",
           "why": "Wide elbows load the front of the shoulder and the AC joint.",
           "refs": [
-            "noteboom2024",
-            "kolber2010"
+            "noteboom2024"
           ],
           "phase": "Bottom",
           "pose": {
@@ -10967,7 +10921,7 @@
           "why": "A fast drop loads the pec tendon and the front of the shoulder at full stretch.",
           "refs": [
             "faigenbaum2009",
-            "kolber2010"
+            "ordasbayon2016"
           ],
           "phase": "Bottom",
           "detect": {
@@ -11181,8 +11135,7 @@
           "fix": "Tuck the elbows to about 30-40° from your sides and lower the bar to the upper chest, not the neck.",
           "why": "Wide elbows load the front of the shoulder and the AC joint.",
           "refs": [
-            "noteboom2024",
-            "kolber2010"
+            "noteboom2024"
           ],
           "phase": "Bottom",
           "pose": {
@@ -11241,7 +11194,7 @@
           "why": "A fast drop loads the pec tendon and the front of the shoulder at full stretch.",
           "refs": [
             "faigenbaum2009",
-            "kolber2010"
+            "ordasbayon2016"
           ],
           "phase": "Bottom",
           "detect": {
@@ -11447,8 +11400,7 @@
           "fix": "Tuck the elbows to about 45-60° from your sides and lower the dumbbells to the upper chest, not the neck.",
           "why": "Wide elbows load the front of the shoulder and the AC joint.",
           "refs": [
-            "noteboom2024",
-            "kolber2010"
+            "noteboom2024"
           ],
           "phase": "Bottom",
           "pose": {
@@ -11507,7 +11459,7 @@
           "why": "A fast drop loads the pec tendon and the front of the shoulder at full stretch.",
           "refs": [
             "faigenbaum2009",
-            "kolber2010"
+            "ordasbayon2016"
           ],
           "phase": "Bottom",
           "detect": {
@@ -11712,8 +11664,7 @@
           "fix": "Tuck the elbows to about 45° from your sides and lower the dumbbells to the upper chest, not the neck.",
           "why": "Wide elbows load the front of the shoulder and the AC joint.",
           "refs": [
-            "noteboom2024",
-            "kolber2010"
+            "noteboom2024"
           ],
           "phase": "Bottom",
           "pose": {
@@ -11772,7 +11723,7 @@
           "why": "A fast drop loads the pec tendon and the front of the shoulder at full stretch.",
           "refs": [
             "faigenbaum2009",
-            "kolber2010"
+            "ordasbayon2016"
           ],
           "phase": "Bottom",
           "detect": {
@@ -11977,8 +11928,7 @@
           "fix": "Tuck the elbows to about 45° from your sides and lower the dumbbells to the upper chest, not the neck.",
           "why": "Wide elbows load the front of the shoulder and the AC joint.",
           "refs": [
-            "noteboom2024",
-            "kolber2010"
+            "noteboom2024"
           ],
           "phase": "Bottom",
           "pose": {
@@ -12037,7 +11987,7 @@
           "why": "A fast drop loads the pec tendon and the front of the shoulder at full stretch.",
           "refs": [
             "faigenbaum2009",
-            "kolber2010"
+            "ordasbayon2016"
           ],
           "phase": "Bottom",
           "detect": {
@@ -12252,8 +12202,7 @@
           "fix": "Tuck the elbow to about 45-60° from your side and lower the dumbbell to the upper chest, not the neck.",
           "why": "Wide elbows load the front of the shoulder and the AC joint.",
           "refs": [
-            "noteboom2024",
-            "kolber2010"
+            "noteboom2024"
           ],
           "phase": "Bottom",
           "pose": {
@@ -12326,7 +12275,7 @@
           "why": "A fast drop loads the pec tendon and the front of the shoulder at full stretch.",
           "refs": [
             "faigenbaum2009",
-            "kolber2010"
+            "ordasbayon2016"
           ],
           "phase": "Bottom",
           "detect": {
@@ -12540,8 +12489,7 @@
           "fix": "Tuck the elbow to about 45° from your side and lower the dumbbell to the upper chest, not the neck.",
           "why": "Wide elbows load the front of the shoulder and the AC joint.",
           "refs": [
-            "noteboom2024",
-            "kolber2010"
+            "noteboom2024"
           ],
           "phase": "Bottom",
           "pose": {
@@ -12614,7 +12562,7 @@
           "why": "A fast drop loads the pec tendon and the front of the shoulder at full stretch.",
           "refs": [
             "faigenbaum2009",
-            "kolber2010"
+            "ordasbayon2016"
           ],
           "phase": "Bottom",
           "detect": {
@@ -12829,8 +12777,7 @@
           "fix": "Tuck the elbows to about 15-20° from your sides.",
           "why": "Wide elbows load the front of the shoulder and the AC joint.",
           "refs": [
-            "noteboom2024",
-            "kolber2010"
+            "noteboom2024"
           ],
           "phase": "Bottom",
           "pose": {
@@ -12889,7 +12836,7 @@
           "why": "A fast drop loads the pec tendon and the front of the shoulder at full stretch.",
           "refs": [
             "faigenbaum2009",
-            "kolber2010"
+            "ordasbayon2016"
           ],
           "phase": "Bottom",
           "detect": {
@@ -13103,8 +13050,7 @@
           "fix": "Tuck the elbows to about 45° from your sides and lower the dumbbells to the upper chest, not the neck.",
           "why": "Wide elbows load the front of the shoulder and the AC joint.",
           "refs": [
-            "noteboom2024",
-            "kolber2010"
+            "noteboom2024"
           ],
           "phase": "Bottom",
           "pose": {
@@ -13163,7 +13109,7 @@
           "why": "A fast drop loads the pec tendon and the front of the shoulder at full stretch.",
           "refs": [
             "faigenbaum2009",
-            "kolber2010"
+            "ordasbayon2016"
           ],
           "phase": "Bottom",
           "detect": {
@@ -13365,8 +13311,7 @@
           "fix": "Tuck the elbows to about 45-60° from your sides and lower the handles to the upper chest, not the neck.",
           "why": "Wide elbows load the front of the shoulder and the AC joint.",
           "refs": [
-            "noteboom2024",
-            "kolber2010"
+            "noteboom2024"
           ],
           "phase": "Bottom",
           "pose": {
@@ -13425,7 +13370,7 @@
           "why": "A fast drop loads the pec tendon and the front of the shoulder at full stretch.",
           "refs": [
             "faigenbaum2009",
-            "kolber2010"
+            "ordasbayon2016"
           ],
           "phase": "Bottom",
           "detect": {
@@ -13640,8 +13585,7 @@
           "fix": "Tuck the elbow to about 45-60° from your side and lower the handle to the upper chest, not the neck.",
           "why": "Wide elbows load the front of the shoulder and the AC joint.",
           "refs": [
-            "noteboom2024",
-            "kolber2010"
+            "noteboom2024"
           ],
           "phase": "Bottom",
           "pose": {
@@ -13714,7 +13658,7 @@
           "why": "A fast drop loads the pec tendon and the front of the shoulder at full stretch.",
           "refs": [
             "faigenbaum2009",
-            "kolber2010"
+            "ordasbayon2016"
           ],
           "phase": "Bottom",
           "detect": {
@@ -13920,8 +13864,7 @@
           "fix": "Tuck the elbows to about 45-60° from your sides and lower the band ends to the upper chest, not the neck.",
           "why": "Wide elbows load the front of the shoulder and the AC joint.",
           "refs": [
-            "noteboom2024",
-            "kolber2010"
+            "noteboom2024"
           ],
           "phase": "Bottom",
           "pose": {
@@ -13980,7 +13923,7 @@
           "why": "A fast drop loads the pec tendon and the front of the shoulder at full stretch.",
           "refs": [
             "faigenbaum2009",
-            "kolber2010"
+            "ordasbayon2016"
           ],
           "phase": "Bottom",
           "detect": {
@@ -14154,7 +14097,7 @@
         {
           "joint": "grip",
           "cue": "Hands about 1.5 shoulder widths apart, not ultra wide.",
-          "why": "Grips wider than about 1.5 shoulder widths raise load on the AC joint.",
+          "why": "Grips wider than about 1.5 shoulder widths raise the load on the AC joint.",
           "refs": [
             "noteboom2024"
           ]
@@ -14193,8 +14136,7 @@
           "fix": "Tuck the elbows to about 45-60° from your sides and lower the bar to the upper chest, not the neck.",
           "why": "Wide elbows load the front of the shoulder and the AC joint.",
           "refs": [
-            "noteboom2024",
-            "kolber2010"
+            "noteboom2024"
           ],
           "phase": "Bottom",
           "pose": {
@@ -14253,7 +14195,7 @@
           "why": "A fast drop loads the pec tendon and the front of the shoulder at full stretch.",
           "refs": [
             "faigenbaum2009",
-            "kolber2010"
+            "ordasbayon2016"
           ],
           "phase": "Bottom",
           "detect": {
@@ -14429,7 +14371,7 @@
         {
           "joint": "grip",
           "cue": "Hands about 1.5 shoulder widths apart, not ultra wide.",
-          "why": "Grips wider than about 1.5 shoulder widths raise load on the AC joint.",
+          "why": "Grips wider than about 1.5 shoulder widths raise the load on the AC joint.",
           "refs": [
             "noteboom2024"
           ]
@@ -14476,8 +14418,7 @@
           "fix": "Tuck the elbows to about 45-60° from your sides and lower the bar to the upper chest, not the neck.",
           "why": "Wide elbows load the front of the shoulder and the AC joint.",
           "refs": [
-            "noteboom2024",
-            "kolber2010"
+            "noteboom2024"
           ],
           "phase": "Bottom",
           "pose": {
@@ -14536,7 +14477,7 @@
           "why": "A fast drop loads the pec tendon and the front of the shoulder at full stretch.",
           "refs": [
             "faigenbaum2009",
-            "kolber2010"
+            "ordasbayon2016"
           ],
           "phase": "Bottom",
           "detect": {
@@ -14751,8 +14692,7 @@
           "fix": "Tuck the elbows to about 30-40° from your sides and lower the bar to the upper chest, not the neck.",
           "why": "Wide elbows load the front of the shoulder and the AC joint.",
           "refs": [
-            "noteboom2024",
-            "kolber2010"
+            "noteboom2024"
           ],
           "phase": "Bottom",
           "pose": {
@@ -14811,7 +14751,7 @@
           "why": "A fast drop loads the pec tendon and the front of the shoulder at full stretch.",
           "refs": [
             "faigenbaum2009",
-            "kolber2010"
+            "ordasbayon2016"
           ],
           "phase": "Bottom",
           "detect": {
@@ -14990,7 +14930,7 @@
         {
           "joint": "grip",
           "cue": "Hands about 1.5 shoulder widths apart, not ultra wide.",
-          "why": "Grips wider than about 1.5 shoulder widths raise load on the AC joint.",
+          "why": "Grips wider than about 1.5 shoulder widths raise the load on the AC joint.",
           "refs": [
             "noteboom2024"
           ]
@@ -15037,8 +14977,7 @@
           "fix": "Tuck the elbows to about 45-55° from your sides.",
           "why": "Wide elbows load the front of the shoulder and the AC joint.",
           "refs": [
-            "noteboom2024",
-            "kolber2010"
+            "noteboom2024"
           ],
           "phase": "Bottom",
           "pose": {
@@ -15315,8 +15254,7 @@
           "fix": "Tuck the elbow to about 45-55° from your side.",
           "why": "Wide elbows load the front of the shoulder and the AC joint.",
           "refs": [
-            "noteboom2024",
-            "kolber2010"
+            "noteboom2024"
           ],
           "phase": "Bottom",
           "pose": {
@@ -15599,8 +15537,7 @@
           "fix": "Tuck the elbows to about 45° from your sides.",
           "why": "Wide elbows load the front of the shoulder and the AC joint.",
           "refs": [
-            "noteboom2024",
-            "kolber2010"
+            "noteboom2024"
           ],
           "phase": "Bottom",
           "pose": {
@@ -15868,8 +15805,7 @@
           "fix": "Tuck the elbows to about 45° from your sides.",
           "why": "Wide elbows load the front of the shoulder and the AC joint.",
           "refs": [
-            "noteboom2024",
-            "kolber2010"
+            "noteboom2024"
           ],
           "phase": "Bottom",
           "pose": {
@@ -16146,8 +16082,7 @@
           "fix": "Tuck the elbow to about 45° from your side.",
           "why": "Wide elbows load the front of the shoulder and the AC joint.",
           "refs": [
-            "noteboom2024",
-            "kolber2010"
+            "noteboom2024"
           ],
           "phase": "Bottom",
           "pose": {
@@ -16440,8 +16375,7 @@
           "fix": "Tuck the elbows to about 15-20° from your sides.",
           "why": "Wide elbows load the front of the shoulder and the AC joint.",
           "refs": [
-            "noteboom2024",
-            "kolber2010"
+            "noteboom2024"
           ],
           "phase": "Bottom",
           "pose": {
@@ -16709,8 +16643,7 @@
           "fix": "Tuck the elbows to about 45° from your sides.",
           "why": "Wide elbows load the front of the shoulder and the AC joint.",
           "refs": [
-            "noteboom2024",
-            "kolber2010"
+            "noteboom2024"
           ],
           "phase": "Bottom",
           "pose": {
@@ -16987,8 +16920,7 @@
           "fix": "Tuck the elbow to about 45° from your side.",
           "why": "Wide elbows load the front of the shoulder and the AC joint.",
           "refs": [
-            "noteboom2024",
-            "kolber2010"
+            "noteboom2024"
           ],
           "phase": "Bottom",
           "pose": {
@@ -17288,8 +17220,7 @@
           "fix": "Tuck the elbow to about 45° from your side.",
           "why": "Wide elbows load the front of the shoulder and the AC joint.",
           "refs": [
-            "noteboom2024",
-            "kolber2010"
+            "noteboom2024"
           ],
           "phase": "Bottom",
           "pose": {
@@ -17572,8 +17503,7 @@
           "fix": "Tuck the elbows to about 45° from your sides.",
           "why": "Wide elbows load the front of the shoulder and the AC joint.",
           "refs": [
-            "noteboom2024",
-            "kolber2010"
+            "noteboom2024"
           ],
           "phase": "Bottom",
           "pose": {
@@ -17842,8 +17772,7 @@
           "fix": "Tuck the elbows to about 45-60° from your sides and lower the dumbbells to the chest, not the neck.",
           "why": "Wide elbows load the front of the shoulder and the AC joint.",
           "refs": [
-            "noteboom2024",
-            "kolber2010"
+            "noteboom2024"
           ],
           "phase": "Bottom",
           "pose": {
@@ -17897,7 +17826,7 @@
           "why": "A fast drop loads the pec tendon and the front of the shoulder at full stretch.",
           "refs": [
             "faigenbaum2009",
-            "kolber2010"
+            "ordasbayon2016"
           ],
           "phase": "Bottom",
           "detect": {
@@ -18117,8 +18046,7 @@
           "fix": "Tuck the elbow to about 45-60° from your side and lower the dumbbell to the chest, not the neck.",
           "why": "Wide elbows load the front of the shoulder and the AC joint.",
           "refs": [
-            "noteboom2024",
-            "kolber2010"
+            "noteboom2024"
           ],
           "phase": "Bottom",
           "pose": {
@@ -18186,7 +18114,7 @@
           "why": "A fast drop loads the pec tendon and the front of the shoulder at full stretch.",
           "refs": [
             "faigenbaum2009",
-            "kolber2010"
+            "ordasbayon2016"
           ],
           "phase": "Bottom",
           "detect": {
@@ -18405,8 +18333,7 @@
           "fix": "Tuck the elbow to about 45° from your side and lower the dumbbell to the chest, not the neck.",
           "why": "Wide elbows load the front of the shoulder and the AC joint.",
           "refs": [
-            "noteboom2024",
-            "kolber2010"
+            "noteboom2024"
           ],
           "phase": "Bottom",
           "pose": {
@@ -18474,7 +18401,7 @@
           "why": "A fast drop loads the pec tendon and the front of the shoulder at full stretch.",
           "refs": [
             "faigenbaum2009",
-            "kolber2010"
+            "ordasbayon2016"
           ],
           "phase": "Bottom",
           "detect": {
@@ -18681,8 +18608,7 @@
           "fix": "Tuck the elbows to about 45-60° from your sides and lower the handles to the chest, not the neck.",
           "why": "Wide elbows load the front of the shoulder and the AC joint.",
           "refs": [
-            "noteboom2024",
-            "kolber2010"
+            "noteboom2024"
           ],
           "phase": "Bottom",
           "pose": {
@@ -18736,7 +18662,7 @@
           "why": "A fast drop loads the pec tendon and the front of the shoulder at full stretch.",
           "refs": [
             "faigenbaum2009",
-            "kolber2010"
+            "ordasbayon2016"
           ],
           "phase": "Bottom",
           "detect": {
@@ -18956,8 +18882,7 @@
           "fix": "Tuck the elbow to about 45-60° from your side and lower the handle to the chest, not the neck.",
           "why": "Wide elbows load the front of the shoulder and the AC joint.",
           "refs": [
-            "noteboom2024",
-            "kolber2010"
+            "noteboom2024"
           ],
           "phase": "Bottom",
           "pose": {
@@ -19025,7 +18950,7 @@
           "why": "A fast drop loads the pec tendon and the front of the shoulder at full stretch.",
           "refs": [
             "faigenbaum2009",
-            "kolber2010"
+            "ordasbayon2016"
           ],
           "phase": "Bottom",
           "detect": {
@@ -19232,8 +19157,7 @@
           "fix": "Tuck the elbows to about 45° from your sides and lower the dumbbells to the upper chest, not the neck.",
           "why": "Wide elbows load the front of the shoulder and the AC joint.",
           "refs": [
-            "noteboom2024",
-            "kolber2010"
+            "noteboom2024"
           ],
           "phase": "Bottom",
           "pose": {
@@ -19287,7 +19211,7 @@
           "why": "A fast drop loads the pec tendon and the front of the shoulder at full stretch.",
           "refs": [
             "faigenbaum2009",
-            "kolber2010"
+            "ordasbayon2016"
           ],
           "phase": "Bottom",
           "detect": {
@@ -19504,8 +19428,7 @@
           "fix": "Tuck the elbow to about 45-60° from your side and lower the dumbbell to the upper chest, not the neck.",
           "why": "Wide elbows load the front of the shoulder and the AC joint.",
           "refs": [
-            "noteboom2024",
-            "kolber2010"
+            "noteboom2024"
           ],
           "phase": "Bottom",
           "pose": {
@@ -19573,7 +19496,7 @@
           "why": "A fast drop loads the pec tendon and the front of the shoulder at full stretch.",
           "refs": [
             "faigenbaum2009",
-            "kolber2010"
+            "ordasbayon2016"
           ],
           "phase": "Bottom",
           "detect": {
@@ -19789,8 +19712,7 @@
           "fix": "Tuck the elbow to about 45° from your side and lower the dumbbell to the upper chest, not the neck.",
           "why": "Wide elbows load the front of the shoulder and the AC joint.",
           "refs": [
-            "noteboom2024",
-            "kolber2010"
+            "noteboom2024"
           ],
           "phase": "Bottom",
           "pose": {
@@ -19858,7 +19780,7 @@
           "why": "A fast drop loads the pec tendon and the front of the shoulder at full stretch.",
           "refs": [
             "faigenbaum2009",
-            "kolber2010"
+            "ordasbayon2016"
           ],
           "phase": "Bottom",
           "detect": {
@@ -20075,8 +19997,7 @@
           "fix": "Tuck the elbow to about 45-60° from your side and lower the handle to the upper chest, not the neck.",
           "why": "Wide elbows load the front of the shoulder and the AC joint.",
           "refs": [
-            "noteboom2024",
-            "kolber2010"
+            "noteboom2024"
           ],
           "phase": "Bottom",
           "pose": {
@@ -20144,7 +20065,7 @@
           "why": "A fast drop loads the pec tendon and the front of the shoulder at full stretch.",
           "refs": [
             "faigenbaum2009",
-            "kolber2010"
+            "ordasbayon2016"
           ],
           "phase": "Bottom",
           "detect": {
@@ -20364,8 +20285,7 @@
           "fix": "Tuck the elbows to about 30-40° from your sides and lower the bar to the lower chest, not the neck.",
           "why": "Wide elbows load the front of the shoulder and the AC joint.",
           "refs": [
-            "noteboom2024",
-            "kolber2010"
+            "noteboom2024"
           ],
           "phase": "Bottom",
           "pose": {
@@ -20421,14 +20341,14 @@
           "name": "Bouncing off the pins",
           "looks": "The bar crashes onto the pins and rebounds (a timing fault: the held picture looks the same).",
           "fix": "Lower under control and let the bar settle on the pins before each press.",
-          "why": "The fast drop at the bottom is the phase linked to pec tears and AC joint pain.",
+          "why": "Most pec tears in the bench press happen while the weight is lowered.",
           "pose": null,
           "detect": {
             "metric": "bottomPause",
             "bad": "< 0.1 s"
           },
           "refs": [
-            "kolber2010"
+            "ordasbayon2016"
           ],
           "phase": "Bottom"
         }
@@ -20645,8 +20565,7 @@
           "fix": "Tuck the elbows to about 30-40° from your sides and lower the bar to the lower chest, not the neck.",
           "why": "Wide elbows load the front of the shoulder and the AC joint.",
           "refs": [
-            "noteboom2024",
-            "kolber2010"
+            "noteboom2024"
           ],
           "phase": "Bottom",
           "pose": {
@@ -20698,7 +20617,7 @@
           "why": "A fast drop loads the pec tendon and the front of the shoulder at full stretch.",
           "refs": [
             "faigenbaum2009",
-            "kolber2010"
+            "ordasbayon2016"
           ],
           "phase": "Bottom",
           "detect": {
@@ -20910,8 +20829,7 @@
           "fix": "Tuck the elbows to about 45-60° from your sides and lower the dumbbells to the lower chest, not the neck.",
           "why": "Wide elbows load the front of the shoulder and the AC joint.",
           "refs": [
-            "noteboom2024",
-            "kolber2010"
+            "noteboom2024"
           ],
           "phase": "Bottom",
           "pose": {
@@ -20963,7 +20881,7 @@
           "why": "A fast drop loads the pec tendon and the front of the shoulder at full stretch.",
           "refs": [
             "faigenbaum2009",
-            "kolber2010"
+            "ordasbayon2016"
           ],
           "phase": "Bottom",
           "detect": {
@@ -21167,7 +21085,7 @@
             "elevation": -0.2,
             "upRot": 15
           },
-          "note": "Sitting tall against the back rest, one arm pressed out straight at mid-chest height; the other arm rests, the trunk stays square.",
+          "note": "Sitting tall against the back rest, right arm pressed out straight at mid-chest height; the left hand rests, the trunk stays square.",
           "refs": [
             "ace-seatedchest",
             "noteboom2024"
@@ -22021,7 +21939,7 @@
             "elevation": -0.2,
             "upRot": 15
           },
-          "note": "Back pad reclined about 30°, arm straight forward and up, the handle above the upper chest.",
+          "note": "Back pad reclined about 30°, right arm straight forward and up, the handle above the upper chest.",
           "refs": [
             "cscca-incline",
             "noteboom2024"
@@ -23745,7 +23663,6 @@
           "why": "Less abduction keeps the shoulder out of the end range where pain and injury are reported.",
           "refs": [
             "noteboom2024",
-            "fees1998",
             "faigenbaum2009"
           ]
         },
@@ -23777,7 +23694,6 @@
             "shoulderAbd": 50
           },
           "refs": [
-            "haff2016",
             "noteboom2024"
           ],
           "phase": "In"
@@ -23795,7 +23711,6 @@
             }
           },
           "refs": [
-            "haff2016",
             "noteboom2024"
           ],
           "phase": "Out"
@@ -23931,7 +23846,6 @@
           "why": "Less abduction keeps the shoulder out of the end range where pain and injury are reported.",
           "refs": [
             "noteboom2024",
-            "fees1998",
             "faigenbaum2009"
           ]
         },
@@ -23955,7 +23869,6 @@
             "shoulderAbd": 50
           },
           "refs": [
-            "haff2016",
             "noteboom2024"
           ],
           "phase": "In"
@@ -23973,7 +23886,6 @@
             }
           },
           "refs": [
-            "haff2016",
             "noteboom2024"
           ],
           "phase": "Out"
@@ -24157,8 +24069,7 @@
           "cue": "Squeeze them back and down, keep them there.",
           "why": "A retracted scapula lowers shear across the shoulder joint and rotator cuff effort.",
           "refs": [
-            "noteboom2024",
-            "haff2016"
+            "noteboom2024"
           ]
         },
         {
@@ -24248,7 +24159,7 @@
             "bad": "off bench"
           },
           "refs": [
-            "haff2016"
+            "blakley-jm"
           ],
           "phase": "Press"
         },
@@ -24257,14 +24168,14 @@
           "name": "Bar bounces at the bottom",
           "looks": "The bar drops fast and the forearms slam into the biceps (a timing fault: the held picture looks the same).",
           "fix": "Lower under control until the forearms meet the biceps.",
-          "why": "The fast drop at the bottom is the phase linked to pec tears and AC joint pain.",
+          "why": "Most pec tears in the bench press happen while the weight is lowered.",
           "pose": null,
           "detect": {
             "metric": "bottomPause",
             "bad": "< 0.1 s"
           },
           "refs": [
-            "kolber2010"
+            "ordasbayon2016"
           ],
           "phase": "Bottom"
         }
@@ -24933,7 +24844,7 @@
             "trunk": -15
           },
           "refs": [
-            "noteboom2024"
+            "santana2007"
           ],
           "phase": "Out"
         }
@@ -25095,8 +25006,7 @@
           "fix": "Tuck the elbows to about 45-60° from your sides and lower the dumbbells to the upper chest, not the neck.",
           "why": "Wide elbows load the front of the shoulder and the AC joint.",
           "refs": [
-            "noteboom2024",
-            "kolber2010"
+            "noteboom2024"
           ],
           "phase": "Bottom",
           "pose": {
@@ -25150,7 +25060,7 @@
           "why": "A fast drop loads the pec tendon and the front of the shoulder at full stretch.",
           "refs": [
             "faigenbaum2009",
-            "kolber2010"
+            "ordasbayon2016"
           ],
           "phase": "Bottom",
           "detect": {
@@ -25495,14 +25405,14 @@
           "name": "Bouncing off the chest",
           "looks": "The weight drops fast and stops hard at the bottom.",
           "fix": "Lower under control and stop the weight beside the chest without a rebound.",
-          "why": "The fast drop at the bottom is the phase linked to pec tears and AC joint pain.",
+          "why": "Most pec tears in the bench press happen while the weight is lowered.",
           "pose": null,
           "detect": {
             "metric": "bottomPause",
             "bad": "< 0.1 s"
           },
           "refs": [
-            "kolber2010"
+            "ordasbayon2016"
           ],
           "phase": "Right bottom"
         },
@@ -25808,14 +25718,14 @@
           "name": "Bouncing off the chest",
           "looks": "The weight drops fast and stops hard at the bottom.",
           "fix": "Lower under control and stop the weight beside the chest without a rebound.",
-          "why": "The fast drop at the bottom is the phase linked to pec tears and AC joint pain.",
+          "why": "Most pec tears in the bench press happen while the weight is lowered.",
           "pose": null,
           "detect": {
             "metric": "bottomPause",
             "bad": "< 0.1 s"
           },
           "refs": [
-            "kolber2010"
+            "ordasbayon2016"
           ],
           "phase": "Right bottom"
         },
@@ -26129,14 +26039,14 @@
           "name": "Bouncing off the chest",
           "looks": "The weight drops fast and stops hard at the bottom.",
           "fix": "Lower under control and stop the weight beside the chest without a rebound.",
-          "why": "The fast drop at the bottom is the phase linked to pec tears and AC joint pain.",
+          "why": "Most pec tears in the bench press happen while the weight is lowered.",
           "pose": null,
           "detect": {
             "metric": "bottomPause",
             "bad": "< 0.1 s"
           },
           "refs": [
-            "kolber2010"
+            "ordasbayon2016"
           ],
           "phase": "Right bottom"
         },
@@ -26776,14 +26686,14 @@
           "name": "Bouncing off the chest",
           "looks": "The weight drops fast and stops hard at the bottom.",
           "fix": "Lower under control and stop the weight beside the chest without a rebound.",
-          "why": "The fast drop at the bottom is the phase linked to pec tears and AC joint pain.",
+          "why": "Most pec tears in the bench press happen while the weight is lowered.",
           "pose": null,
           "detect": {
             "metric": "bottomPause",
             "bad": "< 0.1 s"
           },
           "refs": [
-            "kolber2010"
+            "ordasbayon2016"
           ],
           "phase": "Right bottom"
         },
@@ -27139,7 +27049,7 @@
             "trunk": 6
           },
           "refs": [
-            "noteboom2024"
+            "ace-seatedchest"
           ],
           "phase": "Out"
         }
@@ -27287,7 +27197,7 @@
         {
           "joint": "grip",
           "cue": "Hands about 1.5 shoulder widths apart, not ultra wide.",
-          "why": "Grips wider than about 1.5 shoulder widths raise load on the AC joint.",
+          "why": "Grips wider than about 1.5 shoulder widths raise the load on the AC joint.",
           "refs": [
             "noteboom2024"
           ]
@@ -27327,8 +27237,7 @@
           "fix": "Tuck the elbows to about 45-60° from your sides and lower the bar to the upper chest, not the neck.",
           "why": "Wide elbows load the front of the shoulder and the AC joint.",
           "refs": [
-            "noteboom2024",
-            "kolber2010"
+            "noteboom2024"
           ],
           "phase": "Bottom",
           "pose": {
@@ -27387,7 +27296,7 @@
           "why": "A fast drop loads the pec tendon and the front of the shoulder at full stretch.",
           "refs": [
             "faigenbaum2009",
-            "kolber2010"
+            "ordasbayon2016"
           ],
           "phase": "Bottom",
           "detect": {
@@ -27546,7 +27455,7 @@
         {
           "joint": "grip",
           "cue": "Hands about 1.5 shoulder widths apart, not ultra wide.",
-          "why": "Grips wider than about 1.5 shoulder widths raise load on the AC joint.",
+          "why": "Grips wider than about 1.5 shoulder widths raise the load on the AC joint.",
           "refs": [
             "noteboom2024"
           ]
@@ -27592,8 +27501,7 @@
           "fix": "Tuck the elbows to about 45-60° from your sides and lower the bar to the lower chest, not the neck.",
           "why": "Wide elbows load the front of the shoulder and the AC joint.",
           "refs": [
-            "noteboom2024",
-            "kolber2010"
+            "noteboom2024"
           ],
           "phase": "Bottom",
           "pose": {
@@ -27652,7 +27560,7 @@
           "why": "A fast drop loads the pec tendon and the front of the shoulder at full stretch.",
           "refs": [
             "faigenbaum2009",
-            "kolber2010"
+            "ordasbayon2016"
           ],
           "phase": "Bottom",
           "detect": {
@@ -27835,8 +27743,7 @@
           "fix": "Tuck the elbows to about 45-60° from your sides and lower the bar to the chest, not the neck.",
           "why": "Wide elbows load the front of the shoulder and the AC joint.",
           "refs": [
-            "noteboom2024",
-            "kolber2010"
+            "noteboom2024"
           ],
           "phase": "Bottom",
           "pose": {
@@ -27890,7 +27797,7 @@
           "why": "A fast drop loads the pec tendon and the front of the shoulder at full stretch.",
           "refs": [
             "faigenbaum2009",
-            "kolber2010"
+            "ordasbayon2016"
           ],
           "phase": "Bottom",
           "detect": {
@@ -27917,7 +27824,7 @@
         {
           "joint": "grip",
           "cue": "Hands about 1.5 shoulder widths apart, not ultra wide.",
-          "why": "Grips wider than about 1.5 shoulder widths raise load on the AC joint.",
+          "why": "Grips wider than about 1.5 shoulder widths raise the load on the AC joint.",
           "refs": [
             "noteboom2024"
           ]
@@ -28109,8 +28016,7 @@
           "fix": "Tuck the elbows to about 45° from your sides.",
           "why": "Wide elbows load the front of the shoulder and the AC joint.",
           "refs": [
-            "noteboom2024",
-            "kolber2010"
+            "noteboom2024"
           ],
           "phase": "Bottom",
           "pose": {
@@ -28381,7 +28287,7 @@
         {
           "joint": "grip",
           "cue": "Hands about 1.5 shoulder widths apart, not ultra wide.",
-          "why": "Grips wider than about 1.5 shoulder widths raise load on the AC joint.",
+          "why": "Grips wider than about 1.5 shoulder widths raise the load on the AC joint.",
           "refs": [
             "noteboom2024"
           ]
@@ -28420,8 +28326,7 @@
           "fix": "Tuck the elbows to about 45-55° from your sides.",
           "why": "Wide elbows load the front of the shoulder and the AC joint.",
           "refs": [
-            "noteboom2024",
-            "kolber2010"
+            "noteboom2024"
           ],
           "phase": "Bottom",
           "pose": {
@@ -28650,10 +28555,9 @@
         {
           "joint": "grip",
           "cue": "Hands about 1.5 shoulder widths apart, not ultra wide.",
-          "why": "Grips wider than about 1.5 shoulder widths raise load on the AC joint; wide grip is linked to shoulder pain.",
+          "why": "Grips wider than about 1.5 shoulder widths raise the load on the AC joint.",
           "refs": [
-            "noteboom2024",
-            "kolber2010"
+            "noteboom2024"
           ]
         },
         {
@@ -28726,7 +28630,7 @@
         {
           "id": "butt-lift",
           "name": "Butt lifts off the bench",
-          "looks": "The butt lifts off the bench (or the floor) and the lower back arches as you press.",
+          "looks": "The butt lifts off the bench and the lower back arches as you press.",
           "fix": "Drive the feet down and back and keep the butt down; use a lighter weight.",
           "why": "It turns the lift into a decline and stresses the lower back.",
           "pose": {
@@ -28747,14 +28651,14 @@
           "name": "Bouncing off the boards",
           "looks": "The bar drops onto the boards and bounces off them (a timing fault: the held picture looks the same).",
           "fix": "Lower under control and touch the boards lightly.",
-          "why": "The fast drop at the bottom is the phase linked to pec tears and AC joint pain.",
+          "why": "Most pec tears in the bench press happen while the weight is lowered.",
           "pose": null,
           "detect": {
             "metric": "bottomPause",
             "bad": "< 0.1 s"
           },
           "refs": [
-            "kolber2010"
+            "ordasbayon2016"
           ],
           "phase": "Bottom"
         }
@@ -28926,7 +28830,7 @@
         {
           "joint": "grip",
           "cue": "Hands about 1.5 shoulder widths apart, not ultra wide.",
-          "why": "Grips wider than about 1.5 shoulder widths raise load on the AC joint.",
+          "why": "Grips wider than about 1.5 shoulder widths raise the load on the AC joint.",
           "refs": [
             "noteboom2024"
           ]
@@ -28966,8 +28870,7 @@
           "fix": "Tuck the elbows to about 45-60° from your sides and lower the bar to the lower chest, not the neck.",
           "why": "Wide elbows load the front of the shoulder and the AC joint.",
           "refs": [
-            "noteboom2024",
-            "kolber2010"
+            "noteboom2024"
           ],
           "phase": "Bottom",
           "pose": {
@@ -29023,14 +28926,14 @@
           "name": "Bouncing off the pins",
           "looks": "The bar crashes onto the pins and rebounds (a timing fault: the held picture looks the same).",
           "fix": "Lower under control and let the bar settle on the pins before each press.",
-          "why": "The fast drop at the bottom is the phase linked to pec tears and AC joint pain.",
+          "why": "Most pec tears in the bench press happen while the weight is lowered.",
           "pose": null,
           "detect": {
             "metric": "bottomPause",
             "bad": "< 0.1 s"
           },
           "refs": [
-            "kolber2010"
+            "ordasbayon2016"
           ],
           "phase": "Bottom"
         }
@@ -29290,7 +29193,7 @@
           "why": "A fast drop at the bottom loads the front of the shoulder and the pec tendon.",
           "pose": null,
           "refs": [
-            "kolber2010"
+            "ordasbayon2016"
           ],
           "phase": "Bottom"
         }
@@ -29437,7 +29340,7 @@
             "trunk": -15
           },
           "refs": [
-            "noteboom2024"
+            "santana2007"
           ],
           "phase": "Out"
         }
@@ -29613,7 +29516,7 @@
             "trunk": -15
           },
           "refs": [
-            "noteboom2024"
+            "santana2007"
           ],
           "phase": "Out"
         }
@@ -30177,7 +30080,7 @@
             "trunk": 6
           },
           "refs": [
-            "noteboom2024"
+            "ace-seatedchest"
           ],
           "phase": "Out"
         }
@@ -30348,7 +30251,7 @@
             "trunk": 6
           },
           "refs": [
-            "noteboom2024"
+            "ace-seatedchest"
           ],
           "phase": "Out"
         }
@@ -30531,7 +30434,7 @@
             "trunk": -15
           },
           "refs": [
-            "noteboom2024"
+            "santana2007"
           ],
           "phase": "Out"
         }
@@ -30717,7 +30620,7 @@
             "trunk": -15
           },
           "refs": [
-            "noteboom2024"
+            "santana2007"
           ],
           "phase": "Out"
         }
@@ -31072,7 +30975,7 @@
             "trunk": -15
           },
           "refs": [
-            "noteboom2024"
+            "santana2007"
           ],
           "phase": "Out"
         }
@@ -31808,14 +31711,14 @@
           "name": "Bar bounces at the bottom",
           "looks": "The bar drops fast and the forearms slam into the biceps (a timing fault: the held picture looks the same).",
           "fix": "Lower under control until the forearms meet the biceps.",
-          "why": "The fast drop at the bottom is the phase linked to pec tears and AC joint pain.",
+          "why": "Most pec tears in the bench press happen while the weight is lowered.",
           "pose": null,
           "detect": {
             "metric": "bottomPause",
             "bad": "< 0.1 s"
           },
           "refs": [
-            "kolber2010"
+            "ordasbayon2016"
           ],
           "phase": "Bottom"
         }
@@ -31845,7 +31748,7 @@
         {
           "joint": "grip",
           "cue": "Hands about 1.5 shoulder widths apart, not ultra wide.",
-          "why": "Grips wider than about 1.5 shoulder widths raise load on the AC joint.",
+          "why": "Grips wider than about 1.5 shoulder widths raise the load on the AC joint.",
           "refs": [
             "noteboom2024"
           ]
@@ -31885,8 +31788,7 @@
           "fix": "Tuck the elbows to about 45-60° from your sides and lower the bar to the lower chest, not the neck.",
           "why": "Wide elbows load the front of the shoulder and the AC joint.",
           "refs": [
-            "noteboom2024",
-            "kolber2010"
+            "noteboom2024"
           ],
           "phase": "Bottom",
           "pose": {
@@ -31938,7 +31840,7 @@
           "why": "A fast drop loads the pec tendon and the front of the shoulder at full stretch.",
           "refs": [
             "faigenbaum2009",
-            "kolber2010"
+            "ordasbayon2016"
           ],
           "phase": "Bottom",
           "detect": {
@@ -32155,8 +32057,7 @@
           "fix": "Tuck the elbows to about 30-40° from your sides and lower the bar to the lower chest, not the neck.",
           "why": "Wide elbows load the front of the shoulder and the AC joint.",
           "refs": [
-            "noteboom2024",
-            "kolber2010"
+            "noteboom2024"
           ],
           "phase": "Bottom",
           "pose": {
@@ -32215,7 +32116,7 @@
           "why": "A fast drop loads the pec tendon and the front of the shoulder at full stretch.",
           "refs": [
             "faigenbaum2009",
-            "kolber2010"
+            "ordasbayon2016"
           ],
           "phase": "Bottom",
           "detect": {
@@ -32557,14 +32458,14 @@
           "name": "Bouncing off the chest",
           "looks": "The weight drops fast and bounces at the bottom.",
           "fix": "Lower under control and touch lightly.",
-          "why": "The fast drop at the bottom is the phase linked to pec tears and AC joint pain.",
+          "why": "Most pec tears in the bench press happen while the weight is lowered.",
           "pose": null,
           "detect": {
             "metric": "bottomPause",
             "bad": "< 0.1 s"
           },
           "refs": [
-            "kolber2010"
+            "ordasbayon2016"
           ],
           "phase": "Bottom"
         }
@@ -32581,10 +32482,9 @@
         {
           "joint": "grip",
           "cue": "Hands about 1.5 shoulder widths apart, not ultra wide.",
-          "why": "Grips wider than about 1.5 shoulder widths raise load on the AC joint; wide grip is linked to shoulder pain.",
+          "why": "Grips wider than about 1.5 shoulder widths raise the load on the AC joint.",
           "refs": [
-            "noteboom2024",
-            "kolber2010"
+            "noteboom2024"
           ]
         },
         {
@@ -33084,24 +32984,9 @@
       "url": "https://doi.org/10.3389/fspor.2020.637066"
     },
     {
-      "key": "kolber2010",
-      "cite": "Kolber MJ, Beekhuizen KS, Cheng MS, Hellman MA. Shoulder injuries attributed to resistance training: a brief review. J Strength Cond Res. 2010;24(6):1696-1704.",
-      "url": "https://lida.sport-iat.de/ta/Record/4018858"
-    },
-    {
-      "key": "fees1998",
-      "cite": "Fees M, Decker T, Snyder-Mackler L, Axe MJ. Upper extremity weight-training modifications for the injured athlete: a clinical perspective. Am J Sports Med. 1998;26(5):732-742.",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/9784824/"
-    },
-    {
       "key": "mcclure2001",
       "cite": "McClure PW, Michener LA, Sennett BJ, Karduna AR. Direct 3-dimensional measurement of scapular kinematics during dynamic movements in vivo. J Shoulder Elbow Surg. 2001;10(3):269-277.",
       "url": "https://pages.uoregon.edu/biomech/obl/articles/2001_mcclure_jses2001.pdf"
-    },
-    {
-      "key": "haff2016",
-      "cite": "Haff GG, Triplett NT, eds. Essentials of Strength Training and Conditioning. 4th ed. National Strength and Conditioning Association. Human Kinetics; 2016.",
-      "url": "https://us.humankinetics.com/products/essentials-of-strength-training-and-conditioning-4th-edition"
     },
     {
       "key": "madsen1984",
@@ -33367,6 +33252,11 @@
       "key": "motra-banddecline",
       "cite": "Motra. Resistance band decline chest press. Exercise library.",
       "url": "https://motra.com/exercises/resistanceBandDeclineChestPress"
+    },
+    {
+      "key": "ordasbayon2016",
+      "cite": "Ordas Bayon A, Sandoval E, Valencia Mora M. Acute pectoralis major rupture captured on video. Case Rep Orthop. 2016;2016:2482189.",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4995344"
     },
     {
       "key": "rep-smith",
