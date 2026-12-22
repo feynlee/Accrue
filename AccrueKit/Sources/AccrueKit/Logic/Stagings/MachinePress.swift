@@ -109,6 +109,11 @@ struct MachinePressStaging: BodyStaging {
     let setup: Setup
     let chair: MachineChair
     let progress: PullProgress
+    /// The keyframes give the left arm its own elbow ("elbowFlexL"): each lever arm then follows
+    /// its own hand, so the arms can take turns.
+    let apart: Bool
+    /// How far each shoulder blade is forward with its elbow straight and with it bent.
+    let blades: (long: Double, bent: Double)
     let grips: [String: HandGrip]
     /// The line of the press and the direction square to it, toward the axle.
     let along: V, across: V
@@ -132,6 +137,10 @@ struct MachinePressStaging: BodyStaging {
         self.chair = chair
         grips = ["r": r, "l": l]
         progress = PullProgress(guide.keyframes)
+        apart = guide.keyframes.contains { $0.pose.angles["elbowFlexL"] != nil }
+        func elbow(_ k: Keyframe) -> Double { k.pose.angles["elbowFlex"] ?? 0 }
+        blades = (guide.keyframes.min { elbow($0) < elbow($1) }?.pose.scapula?.protraction ?? 0,
+                  guide.keyframes.max { elbow($0) < elbow($1) }?.pose.scapula?.protraction ?? 0)
         let rest = chair.rest
         let p = setup.pitch * .pi / 180
         let along = rest.out * cos(p) + rest.up * sin(p), across = rest.up * cos(p) - rest.out * sin(p)
@@ -276,14 +285,25 @@ struct MachinePressStaging: BodyStaging {
         return setup
     }
 
-    /// How far round the arm of side `m` is when the working arm is at `angle`: an arm that
-    /// does not work stays where the weight rests, in at the chest for a press and out at
-    /// arm's length for a pull.
-    func own(_ m: Double, _ angle: Double) -> Double {
+    /// How far round each lever arm has swung.
+    struct ArmSwing: Sendable { var r, l: Double }
+
+    /// The swing of both arms for a pose. An arm that does not work stays where the weight
+    /// rests: in at the chest for a press, and out at arm's length for a pull.
+    func swings(_ pose: JointPose) -> ArmSwing {
+        func at(_ u: Double) -> Double { swing.far + (swing.near - swing.far) * u }
+        let right = progress(pose)
+        if apart {
+            var left = pose
+            left.angles["elbowFlex"] = pose.angles["elbowFlexL"] ?? pose.angles["elbowFlex"]
+            return ArmSwing(r: at(right), l: at(progress(left)))
+        }
         // Just short of arm's length: the shoulder goes back a little as the other arm pulls.
-        setup.single && m < 0 ? (setup.pull ? swing.far + (swing.near - swing.far) * 0.15
-                                 : swing.near + (swing.far - swing.near) * setup.idle) : angle
+        return ArmSwing(r: at(right), l: setup.single ? at(setup.pull ? 0.15 : 1 - setup.idle) : at(right))
     }
+
+    /// The swing of the arm of side `m` (1 right, -1 left).
+    func own(_ m: Double, _ angle: ArmSwing) -> Double { m < 0 ? angle.l : angle.r }
 
     /// Where each hand's handle is when the arms have swung to `angle`, and the way the grip runs.
     func handle(_ m: Double, _ angle: Double) -> (at: V, grip: V) {
@@ -293,9 +313,18 @@ struct MachinePressStaging: BodyStaging {
     }
 
     /// The posed body, and how far the arms have swung.
-    func solve(_ pose: JointPose) -> (frame: BodyFrame, angle: Double) {
+    func solve(_ pose: JointPose) -> (frame: BodyFrame, angle: ArmSwing) {
+        var pose = pose
+        let angle = swings(pose)
+        if apart {
+            // Each shoulder blade goes forward and back with its own arm.
+            func blade(_ a: Double) -> Double {
+                blades.long + (blades.bent - blades.long) * (a - swing.far) / (swing.near - swing.far)
+            }
+            pose.scapula?.protraction = blade(angle.r)
+            pose.angles["scapProtractionL"] = blade(angle.l)
+        }
         var (g, h, root) = chair.sit(pose)
-        let angle = swing.far + (swing.near - swing.far) * progress(pose)
         let thorax = g["thorax"] ?? .identity
         // Elbows out as far as the keyframes flare them: under the hands for an overhead
         // press, behind them for a chest press.
@@ -341,7 +370,9 @@ struct MachinePressStaging: BodyStaging {
             }
         }
         // The plates the arms lift.
-        let travel = radius * abs(angle - swing.near) * 0.6
+        // They rest while a press is at the chest, and while a pull is at arm's length.
+        let rest = setup.pull ? swing.far : swing.near
+        let travel = radius * max(abs(angle.r - rest), apart ? abs(angle.l - rest) : 0) * 0.6
         p += liftedPlates(y: stackY, height: Self.stackHeight, travel: travel)
         return (frame, p)
     }

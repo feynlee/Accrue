@@ -30,6 +30,7 @@ enum Stagings {
     /// One maker per group of exercises, each in its own file under Stagings/. The first that
     /// knows the exercise stages it; an exercise none knows keeps the plain equipment of PropPlan.
     static let makers: [@Sendable (HowToGuide, Body3D) -> (any BodyStaging)?] = [
+        OneArmLandmineRowStaging.make, RaisedHingeStaging.make,
         BenchStagings.make, LegStagings.make, BodyweightStagings.make, CableStagings.make,
         MachineStagings.make, FreeWeightStagings.make, FloorStagings.make, CardioStagings.make,
         PostureStagings.make,
