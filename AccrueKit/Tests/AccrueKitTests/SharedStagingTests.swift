@@ -351,4 +351,25 @@ struct SharedStagingTests {
             }
         }
     }
+
+    @Test func dumbbellHandlesOfAPressMirrorEachOther() throws {
+        // Palms forward: one line across the body. Palms in: front to back.
+        for (id, forward) in [("0426", true), ("0405", true), ("4577", true), ("0290", true), ("5667", true), ("0427", false), ("0404", false)] {
+            for (i, (f, props)) in postures(try press(id)).enumerated() {
+                let left = (try at(f, "humerus.l") - (try at(f, "humerus.r"))).unit
+                let handles = props.filter { $0.shape == .cylinder && $0.finish == .metal && abs($0.size[2] - 0.26) < 0.01 }
+                #expect(handles.count == 2, "\(id)")
+                for piece in handles {
+                    let axis = Body3D.M(piece.rotation) * V(0, 0, 1), along = abs(axis.dot(left))
+                    #expect(forward ? along > 0.9 : along < 0.4, "\(id) posture \(i + 1) handle \(axis)")
+                }
+                // The wrists stay in line with the forearms, within what a wrist bends.
+                for s in ["r", "l"] {
+                    let wrist = try at(f, "hand.\(s)")
+                    let fore = (wrist - (try at(f, "ulna.\(s)"))).unit, fist = (try at(f, "f3a.\(s)") - wrist).unit
+                    #expect(fore.dot(fist) > 0.77, "\(id) posture \(i + 1) wrist \(s) bent \(fore.dot(fist))")
+                }
+            }
+        }
+    }
 }
