@@ -87,10 +87,26 @@ def check(fid):
     return problems
 
 
+def missing_refs(node, where):
+    """Each citation anywhere in a family file (cues, mistakes, reasons) that has no entry."""
+    if isinstance(node, dict):
+        for k, v in node.items():
+            if k == "refs" and isinstance(v, list):
+                for r in v:
+                    if r not in REFS:
+                        yield f"{where}: ref '{r}' is not in references.json"
+            else:
+                yield from missing_refs(v, f"{where}/{node.get('id') or k}")
+    elif isinstance(node, list):
+        for v in node:
+            yield from missing_refs(v, where)
+
+
 ids = [p.stem for p in FAM.glob("*.json") if "motion" in json.loads(p.read_text())] if "--all" in sys.argv else sys.argv[1:]
 bad = 0
 for fid in sorted(ids):
-    for p in check(fid):
+    extra = missing_refs(json.loads((FAM / f"{fid}.json").read_text()), fid)
+    for p in dict.fromkeys([*check(fid), *extra]):
         print(p)
         bad += 1
 for r in REVIEW:

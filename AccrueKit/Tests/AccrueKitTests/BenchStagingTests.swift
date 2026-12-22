@@ -175,6 +175,8 @@ struct BenchStagingTests {
             guard let g = catalog.howTo(for: ex), let staging = BenchPressStaging(g, body) else { continue }
             staged += 1
             let handles = staging.oneArm ? 1 : 2
+            // A kettlebell's handle lies deeper in the palm.
+            let bells = staging.load == .kettlebells
             for pose in poses(g, steps: 8, faults: true) {
                 let (f, holds, elbow) = staging.shown(pose)
                 #expect(holds.count == handles, "\(ex.name)")
@@ -182,20 +184,28 @@ struct BenchStagingTests {
                 for (i, s) in ["r", "l"].enumerated() where i < holds.count {
                     // The hand is closed on its handle, in the middle of it.
                     let knuckle = try at(f, "f3a.\(s)")
-                    #expect(off(knuckle, line: holds[i].at, along: holds[i].across) < 0.05, "\(ex.name)")
+                    #expect(off(knuckle, line: holds[i].at, along: holds[i].across) < (bells ? 0.055 : 0.05), "\(ex.name)")
                     #expect((knuckle - holds[i].at).length < 0.07, "\(ex.name)")
                     // Nothing held comes near the head or goes through the floor.
                     let clear = staging.load == .dumbbells ? BenchStagings.dumbbellHead : BenchPressStaging.barRadius
-                    let length = staging.load == .dumbbells ? 0.27 : 2.0
+                    let length = staging.load == .dumbbells ? 0.27 : bells ? 2 * KettlebellHold.half : 2.0
                     for p in try headPoints(f) {
                         #expect(off(p, handle: holds[i].at, along: holds[i].across, length: length) > clear + 0.02, "\(ex.name)")
                     }
                     #expect(holds[i].at.z > (staging.load == .dumbbells ? BenchStagings.dumbbellHead : 0.15), "\(ex.name)")
                 }
+                if bells {
+                    // The balls stay clear of the head and off the floor.
+                    for ball in staging.frame(pose).props where ball.shape == .sphere {
+                        let c = V(ball.center)
+                        #expect(try headPoints(f).allSatisfy { ($0 - c).length > KettlebellHold.ball + 0.01 }, "\(ex.name)")
+                        #expect(c.z > KettlebellHold.ball, "\(ex.name) \(c.z)")
+                    }
+                }
                 #expect(elbow > BenchPressStaging.elbowRoom - 0.003, "\(ex.name)")
                 // Planted feet are flat on the floor.
-                if staging.recline.kind != .decline, !staging.recline.legsOut {
-                    for s in ["r", "l"] { #expect(try at(f, "toes.\(s)").z < 0.03, "\(ex.name)") }
+                if staging.recline.kind != .decline, !staging.recline.legsOut, !staging.recline.legsUp {
+                    for s in ["r", "l"] where staging.recline.upLeg != s { #expect(try at(f, "toes.\(s)").z < 0.03, "\(ex.name)") }
                 }
             }
         }
@@ -203,11 +213,201 @@ struct BenchStagingTests {
     }
 
     @Test func otherPressesKeepThePlainEquipment() throws {
-        for name in ["dumbbell press on exercise ball", "barbell jm bench press", "smith bench press",
-                     "dumbbell alternate bench press (high start)", "cable bench press"] {
+        for name in ["smith bench press", "cable bench press"] {
             guard let ex = catalog.exercises.first(where: { $0.name == name }), let g = catalog.howTo(for: ex) else { continue }
             #expect(BenchStagings.make(g, body) == nil, "\(name)")
         }
+    }
+
+    /// Bands and chains on the weight are not drawn yet: those presses show no demo of their own
+    /// until they are, instead of the plain press without them.
+    @Test func bandedAndChainedPressesAreNotStaged() throws {
+        for id in ["7620", "9932", "1497", "3185", "4414", "4201", "4184"] {
+            guard let ex = catalog.exercises.first(where: { $0.id == id }), let g = catalog.howTo(for: ex) else { continue }
+            #expect(Stagings.make(g, body) == nil, "\(ex.name)")
+        }
+    }
+
+    /// Every bench-press member other than the banded and chained ones has a demo.
+    @Test func everyOtherPressIsStaged() throws {
+        let open: Set = ["7620", "9932", "1497", "3185", "4414", "4201", "4184"]
+        for ex in catalog.exercises where ex.familyID == "bench-press" && !open.contains(ex.id) {
+            let g = try #require(catalog.howTo(for: ex))
+            #expect(Stagings.make(g, body) != nil, "\(ex.id) \(ex.name)")
+        }
+    }
+
+    /// The presses done standing or sitting upright: the hands reach their handles, the feet
+    /// stay on the floor, and the hands go out and come back in.
+    @Test func uprightPressesHoldTheirHandles() throws {
+        let ids = ["3359", "3363", "11274", "11764", "1211", "5814", "3364", "3758", "5074",
+                   "8618", "8620", "8622", "1689", "0989", "3124", "3780", "4074", "4076", "4077", "4079",
+                   "0923", "4684", "1073", "1111", "1124", "1126", "5738"]
+        for id in ids {
+            let g = try guide(id)
+            let staging = try #require(BenchUprightStaging(g, body), "\(id) is not staged")
+            var reach: [Double] = []
+            for pose in poses(g, steps: 8) {
+                let (f, holds) = staging.solve(pose)
+                #expect(f.heads.values.allSatisfy { $0.allSatisfy(\.isFinite) }, "\(id)")
+                #expect(holds.count == (staging.oneArm ? 1 : 2), "\(id)")
+                for (i, s) in ["r", "l"].enumerated() where i < holds.count {
+                    let knuckle = try at(f, "f3a.\(s)")
+                    // An open hand (palms together) or two hands on one sleeve sit a little off the point.
+                    #expect((knuckle - holds[i].at).length < (staging.load == .hands ? 0.11 : 0.1), "\(id) \(s)")
+                }
+                // Both feet stay down; in a split stance the back heel is up, on the toes.
+                let toes = [try at(f, "toes.r").z, try at(f, "toes.l").z]
+                // On the balls of the feet in a suspension press (the toe joints a little higher);
+                // one foot lifted behind in the one-leg suspension press.
+                let ground = staging.load == .straps ? 0.075 : 0.05
+                #expect(toes.min()! < ground && (staging.oneLeg || toes.max()! < 0.1), "\(id) toes \(toes)")
+                if let hold = holds.first { reach.append((hold.at - (try at(f, "humerus.r"))).length) }
+            }
+            #expect((reach.max() ?? 0) - (reach.min() ?? 0) > 0.2, "\(id) hands travel")
+        }
+    }
+
+    /// A suspension press pivots on fixed toes, each strap keeps its length, and each strap runs
+    /// clear of the shoulders, the neck and the head (the close-grip press, 1111, is pending).
+    @Test func suspensionPressPivotsOnItsToesWithTheStrapsClear() throws {
+        for id in ["1073", "1124", "1126", "5738"] {
+            let g = try guide(id)
+            let staging = try #require(BenchUprightStaging(g, body), "\(id) is not staged")
+            #expect(staging.load == .straps, "\(id)")
+            var toes: [V] = []
+            for pose in poses(g, steps: 8) {
+                let (f, holds) = staging.solve(pose)
+                toes.append(try at(f, "toes.r"))
+                for (i, hold) in holds.enumerated() {
+                    let tie = try #require(staging.wheels[i == 0 ? "r" : "l"])
+                    let run = (tie - hold.at).unit
+                    // The strap does not stretch: the hands stay on a sphere about the anchor.
+                    #expect(abs((tie - hold.at).length - staging.strapLength) < 0.005, "\(id) strap length \((tie - hold.at).length)")
+                    for bone in ["humerus.r", "humerus.l", "neck"] {
+                        #expect(off(try at(f, bone), handle: hold.at + (tie - hold.at) * 0.5, along: run,
+                                    length: (tie - hold.at).length) > 0.09, "\(id) strap near \(bone)")
+                    }
+                    #expect(off(try at(f, "head"), handle: hold.at + (tie - hold.at) * 0.5, along: run,
+                                length: (tie - hold.at).length) > 0.13, "\(id) strap near the head")
+                }
+            }
+            #expect(toes.allSatisfy { ($0 - toes[0]).length < 0.015 }, "\(id) toes slide")
+            #expect(staging.fixed.allSatisfy { $0.center[2] - $0.size[2] / 2 > -0.001 || $0.shape == .cylinder }, "\(id) frame below the floor")
+        }
+    }
+
+    /// A seated chest press machine keeps the handles at mid-chest height at arm's length.
+    @Test func seatedChestPressStaysAtMidChest() throws {
+        for id in ["0576", "10671", "4213"] {
+            let g = try guide(id)
+            let staging = try #require(MachinePressStaging(g, body), "\(id) is not staged")
+            let out = try #require(g.keyframes.first?.pose)
+            let f = staging.solve(out).frame
+            let rise = try at(f, "hand.r").z - (try at(f, "humerus.r")).z
+            #expect(rise < 0 && rise > -0.16, "\(id) hands \(rise) from the shoulders")
+            // In: hands at mid-chest, elbows well below the shoulders and a little below the
+            // hands, the upper arm 45-60 deg from the trunk (ACE seated chest press; Noteboom 2024).
+            let back = try #require(g.keyframes.first { $0.phase == "In" }?.pose)
+            let i = staging.solve(back).frame
+            let shoulder = try at(i, "humerus.r"), elbow = try at(i, "ulna.r"), hand = try at(i, "hand.r")
+            let trunk = (try at(i, "neck")) - (try at(i, "pelvis"))
+            let upper = elbow - shoulder
+            let arm = acos(max(-1, min(1, -upper.dot(trunk) / (upper.length * trunk.length)))) * 180 / .pi
+            #expect(arm > 42 && arm < 60, "\(id) upper arm \(arm) deg from the trunk")
+            #expect(elbow.z < shoulder.z - 0.12 && elbow.z < hand.z, "\(id) elbow \(elbow.z) shoulder \(shoulder.z) hand \(hand.z)")
+        }
+    }
+
+    /// The one-arm side-lying press lies along a bench, the top arm straight at the top.
+    @Test func sideLyingPressLiesOnTheBench() throws {
+        let g = try guide("5816")
+        let staging = try #require(BenchSideStaging(g, body))
+        #expect(staging.fixed.count > 1)
+        let (f, _) = staging.frame(g.keyframes[0].pose)
+        let pelvis = try at(f, "pelvis"), wrist = try at(f, "hand.r"), shoulder = try at(f, "humerus.r")
+        #expect(pelvis.z > BenchSideStaging.top, "on the bench: \(pelvis.z)")
+        // At the top the hand is straight above the shoulder.
+        #expect(wrist.z - shoulder.z > 0.45, "arm up: \(wrist.z - shoulder.z)")
+    }
+
+    /// On a ball the hip mistake sags the hips; on a bench it lifts the butt.
+    @Test func hipMistakeSagsOnABall() throws {
+        for (id, down) in [("1293", true), ("4731", true), ("0025", false)] {
+            let (g, staging) = try press(id)
+            let fault = try #require(g.steps.flatMap(\.mistakes).first { $0.id == "hips-sag" || $0.id == "butt-lift" }?.pose)
+            let base = Figure.smooth(g.keyframes, at: g.faultT)
+            let good = try at(staging.shown(base).frame, "pelvis").z
+            let bad = try at(staging.shown(Figure.applying(fault, to: base)).frame, "pelvis").z
+            #expect(down ? bad < good - 0.04 : bad > good + 0.04, "\(id) \(good) -> \(bad)")
+        }
+    }
+
+    /// The cable bench press lies on the same bench, and its butt mistake lifts the hips as much.
+    @Test func cablePressMistakeLiftsTheHips() throws {
+        let g = try guide("0151")
+        let staging = try #require(Stagings.make(g, body))
+        let fault = try #require(g.steps.flatMap(\.mistakes).first { $0.id == "butt-lift" }?.pose)
+        let base = try #require(g.keyframes.first { $0.phase == "Press" }).pose
+        let good = try at(staging.frame(base).body, "pelvis").z
+        let bad = try at(staging.frame(Figure.applying(fault, to: base)).body, "pelvis").z
+        #expect(bad > good + 0.08, "\(good) -> \(bad)")
+    }
+
+    /// Halfway down an incline the forearms lean at most 20 degrees toward the head.
+    @Test func inclineForearmsStayNearUprightHalfway() throws {
+        for id in ["0314", "0321", "0324", "1214", "0169", "1265", "1618", "1620", "1623", "4544", "6218", "4015", "1719"] {
+            let (g, staging) = try press(id)
+            let f = staging.frame(try #require(g.keyframes.first { $0.phase == "Lower" }).pose).body
+            let fore = try at(f, "hand.r") - (try at(f, "ulna.r"))
+            let lean = atan2(fore.y, fore.z) * 180 / .pi
+            #expect(abs(lean) < 20.5, "\(id) \(lean)")
+        }
+    }
+
+    /// A kettlebell lies on the back of the forearm, outside the arm; bottoms up it stands over
+    /// the fist.
+    @Test func kettlebellsLieOnTheForearm() throws {
+        for id in ["1298", "3738", "4845", "0519", "3739", "4846"] {
+            let (g, staging) = try press(id)
+            for key in g.keyframes where key.phase != nil {
+                let (f, props) = staging.frame(key.pose)
+                let ball = V(try #require(props.first { $0.shape == .sphere }).center)
+                let wrist = try at(f, "hand.r"), elbow = try at(f, "ulna.r")
+                if ["3739", "4846"].contains(id) {
+                    #expect(ball.z > wrist.z + 0.15, "\(id) \(key.phase ?? "")")
+                } else {
+                    let away = off(ball, line: wrist, along: wrist - elbow) - KettlebellHold.ball
+                    #expect((0.01...0.05).contains(away), "\(id) \(key.phase ?? "") \(away)")
+                    #expect((ball - wrist).dot((elbow - wrist).unit) > 0, "\(id) below the wrist")
+                }
+            }
+        }
+    }
+
+    /// A trunk that twists on the floor rolls over the lower shoulder: that shoulder and the hips
+    /// stay on the floor and the other shoulder lifts.
+    @Test func twistOnTheFloorLiftsTheOtherShoulder() throws {
+        for id in ["5093", "0065", "0519"] {
+            let (g, staging) = try press(id)
+            let mistake = try #require(g.steps.flatMap(\.mistakes).first { $0.id == "twist" })
+            let base = try #require(g.keyframes.first { $0.phase == mistake.phase }).pose
+            let good = staging.frame(base).body, bad = staging.frame(Figure.applying(try #require(mistake.pose), to: base)).body
+            #expect(try at(bad, "humerus.l").z > (try at(good, "humerus.l")).z + 0.08, "\(id)")
+            #expect(abs(try at(bad, "humerus.r").z - (try at(good, "humerus.r")).z) < 0.03, "\(id)")
+            #expect(abs(try at(bad, "pelvis").z - (try at(good, "pelvis")).z) < 0.03, "\(id)")
+        }
+    }
+
+    /// The sprinter thrust press: upper back across a bench, hips level, left knee up.
+    @Test func sprinterPressLiesAcrossTheBench() throws {
+        let (g, staging) = try press("5284")
+        #expect(staging.recline.upLeg == "l")
+        let (f, _, _) = staging.shown(g.keyframes[0].pose)
+        let pelvis = try at(f, "pelvis"), neck = try at(f, "neck")
+        #expect(abs(pelvis.z - neck.z) < 0.08, "hips level: \(pelvis.z) \(neck.z)")
+        #expect(try at(f, "toes.r").z < 0.03)
+        #expect(try at(f, "shin.l").z > pelvis.z + 0.3, "left knee up")
     }
 
     // MARK: Fly, pullover and lying extension

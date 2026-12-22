@@ -2171,5 +2171,241 @@
  "charlton2017": {
   "cite": "Charlton JM, Hammond CA, Cochrane CK, Hatfield GL, Hunt MA. The effects of a heel wedge on hip, pelvis and trunk biomechanics during squatting in resistance trained individuals. J Strength Cond Res. 2017;31(6):1678-1687.",
   "url": "https://pubmed.ncbi.nlm.nih.gov/28538320/"
+ },
+ "madsen1984": {
+  "cite": "Madsen N, McLaughlin T. Kinematic factors influencing performance and injury risk in the bench press exercise. Med Sci Sports Exerc. 1984;16(4):376-381.",
+  "url": "https://pubmed.ncbi.nlm.nih.gov/6493018/"
+ },
+ "williams2007": {
+  "cite": "Williams R, Silver T, Fortenbaugh D, Ludwig K. Effects of the bench shirt on sagittal bar path. ISBS Conference Proceedings, 2007.",
+  "url": "https://ojs.ub.uni-konstanz.de/cpa/article/view/467"
+ },
+ "faigenbaum2009": {
+  "cite": "Faigenbaum AD, Westcott WL. Youth Strength Training. Human Kinetics; 2009. Excerpt: A step-by-step guide for a proper bench press.",
+  "url": "https://us.humankinetics.com/blogs/excerpt/a-step-by-step-guide-for-a-proper-bench-press"
+ },
+ "cscca-bench": {
+  "cite": "James Madison University Strength and Conditioning (CSCCa). Exercise technique: bench press.",
+  "url": "https://educ.jmu.edu/~strength/CSCCA/CSCCa_ex_tech_Bench_Press.htm"
+ },
+ "cscca-incline": {
+  "cite": "James Madison University Strength and Conditioning (CSCCa). Exercise technique: incline bench press.",
+  "url": "https://educ.jmu.edu/~strength/CSCCA/CSCCa_ex_tech_Incline_Bench_Press.htm"
+ },
+ "pallares2014": {
+  "cite": "Pallarés JG, Sánchez-Medina L, Pérez CE, De La Cruz-Sánchez E, Mora-Rodríguez R. Imposing a pause between the eccentric and concentric phases increases the reliability of isoinertial strength assessments. J Sports Sci. 2014;32(12):1165-1175.",
+  "url": "https://pubmed.ncbi.nlm.nih.gov/24575723/"
+ },
+ "blakley-jm": {
+  "cite": "Tate D, Blakley JM. How to perform the JM press: a step-by-step guide from the inventor. EliteFTS.",
+  "url": "https://elitefts.com/blogs/training/how-to-perform-the-jm-press-a-step-by-step-guide-from-the-inventor"
+ },
+ "catalyst-jm": {
+  "cite": "Catalyst Athletics. JM press. Exercise library.",
+  "url": "https://catalystathletics.com/exercise/801/JM-Press/"
+ },
+ "ptech-boards": {
+  "cite": "Powerlifting Technique. Boards for bench press: what they are and how to use them.",
+  "url": "https://powerliftingtechnique.com/boards-for-bench-press/"
+ },
+ "elitefts-board": {
+  "cite": "EliteFTS. 2-board press. Exercise index.",
+  "url": "https://www.elitefts.com/education/exercise-index/2-board-press"
+ },
+ "barbend-pin": {
+  "cite": "BarBend. Pin press guide: how to do it, benefits, and variations.",
+  "url": "https://barbend.com/pin-press-guide"
+ },
+ "westside-pin": {
+  "cite": "Westside Barbell. Pin press bench.",
+  "url": "https://www.westside-barbell.com/blogs/the-blog/pin-press-bench"
+ },
+ "muyor2019": {
+  "cite": "Muyor JM, Rodríguez-Ridao D, Martín-Fuentes I, Antequera-Vique JA. Evaluation and comparison of electromyographic activity in bench press with feet on the ground and active hip flexion. PLoS ONE. 2019;14(6):e0218209.",
+  "url": "https://doi.org/10.1371/journal.pone.0218209"
+ },
+ "ptech-legsup": {
+  "cite": "Powerlifting Technique. Bench press with legs up: benefits and how to do it.",
+  "url": "https://powerliftingtechnique.com/bench-press-with-legs-up/"
+ },
+ "mands-ballpress": {
+  "cite": "Muscle & Strength. Swiss ball dumbbell bench press. Exercise guide.",
+  "url": "https://www.muscleandstrength.com/exercises/swiss-ball-dumbbell-bench-press.html"
+ },
+ "wtguide-ballpress": {
+  "cite": "Weight Training Guide. Dumbbell press on a stability ball.",
+  "url": "https://weighttraining.guide/exercises/dumbbell-press-on-a-stability-ball"
+ },
+ "coachweb-bridgepress": {
+  "cite": "Coach. The glute bridge floor press.",
+  "url": "https://coachweb.com/exercises/shoulder-exercises/4321/the-glute-bridge-floor-press"
+ },
+ "nike-bridge": {
+  "cite": "Nike. How to do a glute bridge, with proper form.",
+  "url": "https://www.nike.com/a/glute-bridges-exercise"
+ },
+ "kovo-chairpress": {
+  "cite": "Kovo Fitness. Seated chest press on a chair. Exercise library.",
+  "url": "https://www.kovofitness.com/exercises/seated-chest-press-on-a-chair"
+ },
+ "loadmuscle-chairpress": {
+  "cite": "LoadMuscle. Seated chest press on a chair.",
+  "url": "https://loadmuscle.com/exercises/seated-chest-press-on-a-chair"
+ },
+ "fitnesskar-pushpull": {
+  "cite": "Fitnesskar. Push and pull bodyweight chest exercise.",
+  "url": "https://fitnesskar.com/en/exercises/1845-push-and-pull-bodyweight-chest-exercise"
+ },
+ "drmuscle-pushpull": {
+  "cite": "Dr. Muscle. Cable push-pull: a functional exercise for strength and stability.",
+  "url": "https://dr-muscle.com/cable-push-pull-a-functional-exercise-for-strength-stability/"
+ },
+ "ggr-landmine": {
+  "cite": "Garage Gym Reviews. How to do the landmine press.",
+  "url": "https://www.garagegymreviews.com/landmine-press"
+ },
+ "gymshark-landmine": {
+  "cite": "Gymshark. How to landmine press.",
+  "url": "https://row.gymshark.com/blog/article/how-to-landmine-press"
+ },
+ "budy-sprinter": {
+  "cite": "Budy. Dumbbell sprinter thrust chest press.",
+  "url": "https://budy.fit/exercises/dumbbell-sprinter-thrust-chest-press"
+ },
+ "justgains-sidelying": {
+  "cite": "JustGains. Dumbbell side-lying single-arm bench press.",
+  "url": "https://justgains.com/e/dumbbell-one-arm-side-lying-bench-press"
+ },
+ "kovo-sidelying": {
+  "cite": "Kovo Fitness. One-arm side-lying bench press.",
+  "url": "https://www.kovofitness.com/exercises/dumbell-one-arm-side-lying-bench-press"
+ },
+ "trx-chestpress": {
+  "cite": "TRX Training. TRX chest press: how to (back to the anchor, a standing plank on the toes).",
+  "url": "https://trxtraining.com/blogs/news/trx-chest-press"
+ },
+ "ace-trxchest": {
+  "cite": "American Council on Exercise. TRX chest press. Exercise library.",
+  "url": "https://www.acefitness.org/resources/everyone/exercise-library/85/trx-reg-chest-press/"
+ },
+ "mands-guillotine": {
+  "cite": "Muscle & Strength. Guillotine press. Exercise guide.",
+  "url": "https://www.muscleandstrength.com/exercises/guillotine-press.html"
+ },
+ "barbend-guillotine": {
+  "cite": "BarBend. Guillotine press: how to do it, muscles worked, benefits.",
+  "url": "https://barbend.com/guillotine-press/"
+ },
+ "ace-seatedchest": {
+  "cite": "American Council on Exercise. Seated chest press. Exercise library (handles level with the mid-chest, about nipple height).",
+  "url": "https://www.acefitness.org/resources/everyone/exercise-library/188/seated-chest-press/"
+ },
+ "ace-seatedcable": {
+  "cite": "American Council on Exercise. Seated cable press. Exercise library.",
+  "url": "https://www.acefitness.org/education-and-resources/lifestyle/exercise-library/165/seated-cable-press"
+ },
+ "ace-seateddecline": {
+  "cite": "American Council on Exercise. Seated decline cable press. Exercise library (handles from the lower chest forward toward the thighs).",
+  "url": "https://www.acefitness.org/education-and-resources/lifestyle/exercise-library/166/seated-decline-cable-press"
+ },
+ "wtguide-smithjm": {
+  "cite": "Weight Training Guide. Smith machine JM press. Exercise library.",
+  "url": "https://weighttraining.guide/exercises/smith-machine-jm-press"
+ },
+ "hk-dbbench": {
+  "cite": "Human Kinetics. How to perform a dumbbell bench press (one-arm and alternating pattern). Excerpt.",
+  "url": "https://us.humankinetics.com/blogs/excerpt/how-to-perform-a-dumbbell-bench-press"
+ },
+ "barbend-altdb": {
+  "cite": "BarBend. Alternating dumbbell press: how to do it, benefits and variations.",
+  "url": "https://barbend.com/alternating-dumbbell-press/"
+ },
+ "motra-altdb": {
+  "cite": "Motra. Dumbbell alternating bench press. Exercise library.",
+  "url": "https://motra.com/exercises/dumbbellAlternatingBenchPress"
+ },
+ "fitwill-bandlowpress": {
+  "cite": "Fitwill. Band low chest press (anchor high behind, press forward and slightly down). Exercise library.",
+  "url": "https://fitwill.app/exercise/4074/band-low-chest-press/"
+ },
+ "motra-banddecline": {
+  "cite": "Motra. Resistance band decline chest press. Exercise library.",
+  "url": "https://motra.com/exercises/resistanceBandDeclineChestPress"
+ },
+ "santana2007": {
+  "cite": "Santana JC, Vera-Garcia FJ, McGill SM. A kinetic and electromyographic comparison of the standing cable press and bench press. J Strength Cond Res. 2007;21(4):1271-1277.",
+  "url": "https://www.backfitpro.com/medical-scientific-articles/2007/Santana-and-McGill.pdf"
+ },
+ "ggr-floor": {
+  "cite": "Garage Gym Reviews. Floor press exercise: how to, benefits and mistakes.",
+  "url": "https://www.garagegymreviews.com/floor-press-exercise"
+ },
+ "barbend-larsen": {
+  "cite": "BarBend. Larsen press: a bench press with the legs held out.",
+  "url": "https://barbend.com/larsen-press/"
+ },
+ "fitwill-cableclose": {
+  "cite": "Fitwill. Cable lying close press. Exercise library.",
+  "url": "https://fitwill.app/exercise/3362/cable-lying-close-press/"
+ },
+ "fitwill-squeeze": {
+  "cite": "Fitwill. Dumbbell reverse grip squeeze bench press. Exercise library.",
+  "url": "https://fitwill.app/exercise/4836/dumbbell-reverse-grip-squeeze-bench-press/"
+ },
+ "rep-smith": {
+  "cite": "REP Fitness. How to bench the right way on a Smith machine.",
+  "url": "https://www.repfitness.com/blogs/training/smith-machine-bench-press"
+ },
+ "healthline-reverse": {
+  "cite": "Healthline. Reverse grip bench press: form, benefits and variations.",
+  "url": "https://www.healthline.com/health/fitness/reverse-grip-bench-press"
+ },
+ "fitwill-smithjm": {
+  "cite": "Fitwill. Smith JM bench press. Exercise library.",
+  "url": "https://fitwill.app/exercise/9385/smith-jm-bench-press/"
+ },
+ "fitwill-closestand": {
+  "cite": "Fitwill. Cable standing close press. Exercise library.",
+  "url": "https://fitwill.app/exercise/3363/cable-standing-close-press/"
+ },
+ "fitwill-bandcross": {
+  "cite": "Fitwill. Band cross body one arm chest press. Exercise library.",
+  "url": "https://fitwill.app/exercise/4076/band-cross-body-one-arm-chest-press/"
+ },
+ "fitwill-lowcable": {
+  "cite": "Fitwill. Cable low chest press. Exercise library.",
+  "url": "https://fitwill.app/exercise/5814/cable-low-chest-press/"
+ },
+ "fitwill-bandstand": {
+  "cite": "Fitwill. Band standing chest press. Exercise library.",
+  "url": "https://fitwill.app/exercise/3780/band-standing-chest-press/"
+ },
+ "ace-rotpress": {
+  "cite": "American Council on Exercise. Standing single-arm rotational press. Exercise library.",
+  "url": "https://www.acefitness.org/resources/everyone/exercise-library/339/standing-single-arm-rotational-press/"
+ },
+ "fitwill-bandincline": {
+  "cite": "Fitwill. Band standing incline chest press. Exercise library.",
+  "url": "https://fitwill.app/exercise/0923/band-standing-incline-chest-press/"
+ },
+ "kb-bottomsup": {
+  "cite": "BarBend. Bottoms-up kettlebell press: how to, benefits and the floor version.",
+  "url": "https://barbend.com/bottoms-up-kettlebell-press/"
+ },
+ "shi2022": {
+  "cite": "Shi L, Cai Z, Chen S, Han D. Acute effects of variable resistance training on force, velocity, and power measures: a systematic review and meta-analysis. PeerJ. 2022;10:e13870.",
+  "url": "https://doi.org/10.7717/peerj.13870"
+ },
+ "fitwill-kneel": {
+  "cite": "Fitwill. Band kneeling incline press. Exercise library (kneeling tall, press forward and slightly up).",
+  "url": "https://fitwill.app/exercise/4684/band-kneeling-incline-press/"
+ },
+ "ordasbayon2016": {
+  "cite": "Ordas Bayon A, Sandoval E, Valencia Mora M. Acute pectoralis major rupture captured on video. Case Rep Orthop. 2016;2016:2482189.",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4995344"
+ },
+ "strongfirst-kbpress": {
+  "cite": "Iardella S. The 3 key distinctions of the kettlebell press. StrongFirst.",
+  "url": "https://www.strongfirst.com/?p=58626"
  }
 }

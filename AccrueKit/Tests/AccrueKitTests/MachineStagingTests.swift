@@ -996,7 +996,7 @@ struct MachineStagingTests {
         }
         // Squat: the two banded squats (bands from the bar's ends to the floor) and the sumo
         // squat to a bench stand on the rails too.
-        #expect(counts == ["bench-press": 13, "squat": 14, "row": 6, "overhead-press": 3, "calf-raise": 4, "deadlift": 5,
+        #expect(counts == ["bench-press": 14, "squat": 14, "row": 6, "overhead-press": 3, "calf-raise": 4, "deadlift": 5,
                            "step-up": 1, "lunge-split-squat": 3, "hip-thrust-bridge": 1])
         for name in ["smith hip raise", "smith seated shoulder press", "smith one arm row", "smith behind neck press", "smith shrug",
                      "smith seated single arm neutral grip shoulders press"] {

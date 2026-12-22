@@ -232,7 +232,7 @@
  "0036": {
   "family": "bench-press",
   "name": "barbell decline wide-grip press",
-  "subtype": "decline",
+  "subtype": "decline_wide",
   "equipment": "barbell",
   "mods": {
    "position": "decline",
@@ -289,6 +289,7 @@
  "0045": {
   "family": "bench-press",
   "name": "barbell guillotine bench press",
+  "subtype": "guillotine",
   "equipment": "barbell"
  },
  "0046": {
@@ -309,7 +310,7 @@
  "0048": {
   "family": "bench-press",
   "name": "barbell incline reverse-grip press",
-  "subtype": "incline",
+  "subtype": "incline_reverse",
   "equipment": "barbell",
   "mods": {
    "position": "incline"
@@ -342,7 +343,7 @@
  "0052": {
   "family": "bench-press",
   "name": "barbell jm bench press",
-  "subtype": "close",
+  "subtype": "jm",
   "equipment": "barbell"
  },
  "0053": {
@@ -451,7 +452,7 @@
  "0065": {
   "family": "bench-press",
   "name": "barbell one arm floor press",
-  "subtype": "floor",
+  "subtype": "floor_barbell-one-arm",
   "equipment": "barbell",
   "mods": {
    "side": "single"
@@ -870,6 +871,7 @@
  "0122": {
   "family": "bench-press",
   "name": "barbell wide bench press",
+  "subtype": "flat_wide",
   "equipment": "barbell",
   "mods": {
    "grip": "wide"
@@ -1016,7 +1018,7 @@
  "0151": {
   "family": "bench-press",
   "name": "cable bench press",
-  "subtype": "standing",
+  "subtype": "flat_cable",
   "equipment": "cable-stack"
  },
  "0152": {
@@ -1137,7 +1139,7 @@
  "0169": {
   "family": "bench-press",
   "name": "cable incline bench press",
-  "subtype": "incline",
+  "subtype": "incline_cable",
   "equipment": "cable-stack",
   "mods": {
    "position": "incline"
@@ -1899,6 +1901,7 @@
  "0289": {
   "family": "bench-press",
   "name": "dumbbell bench press",
+  "subtype": "flat_dumbbell",
   "equipment": "dumbbell"
  },
  "0290": {
@@ -1947,7 +1950,7 @@
  "0296": {
   "family": "bench-press",
   "name": "dumbbell close-grip press",
-  "subtype": "close",
+  "subtype": "flat_dumbbell-squeeze",
   "equipment": "dumbbell",
   "mods": {
    "grip": "close"
@@ -1983,7 +1986,7 @@
  "0301": {
   "family": "bench-press",
   "name": "dumbbell decline bench press",
-  "subtype": "decline",
+  "subtype": "decline_dumbbell",
   "equipment": "dumbbell",
   "mods": {
    "position": "decline"
@@ -2000,7 +2003,7 @@
  "0303": {
   "family": "bench-press",
   "name": "dumbbell decline hammer press",
-  "subtype": "decline",
+  "subtype": "decline_dumbbell-neutral",
   "equipment": "dumbbell",
   "mods": {
    "position": "decline",
@@ -2081,7 +2084,7 @@
  "0314": {
   "family": "bench-press",
   "name": "dumbbell incline bench press",
-  "subtype": "incline",
+  "subtype": "incline_dumbbell",
   "equipment": "dumbbell",
   "mods": {
    "position": "incline"
@@ -2097,9 +2100,8 @@
   }
  },
  "0316": {
-  "family": "bench-press",
+  "family": "chest-fly",
   "name": "dumbbell incline breeding",
-  "subtype": "incline",
   "equipment": "dumbbell",
   "mods": {
    "position": "incline"
@@ -2144,7 +2146,7 @@
  "0321": {
   "family": "bench-press",
   "name": "dumbbell incline hammer press",
-  "subtype": "incline",
+  "subtype": "incline_dumbbell-neutral",
   "equipment": "dumbbell",
   "mods": {
    "position": "incline",
@@ -2172,7 +2174,7 @@
  "0324": {
   "family": "bench-press",
   "name": "dumbbell incline palm-in press",
-  "subtype": "incline",
+  "subtype": "incline_dumbbell-neutral",
   "equipment": "dumbbell",
   "mods": {
    "position": "incline"
@@ -2293,6 +2295,7 @@
  "0340": {
   "family": "bench-press",
   "name": "dumbbell lying hammer press",
+  "subtype": "flat_dumbbell-neutral",
   "equipment": "dumbbell",
   "mods": {
    "position": "lying",
@@ -2321,6 +2324,7 @@
  "0343": {
   "family": "bench-press",
   "name": "dumbbell lying one arm press",
+  "subtype": "flat_dumbbell-one-arm",
   "equipment": "dumbbell",
   "mods": {
    "position": "lying",
@@ -2407,6 +2411,7 @@
  "0352": {
   "family": "bench-press",
   "name": "dumbbell neutral grip bench press",
+  "subtype": "flat_dumbbell-neutral",
   "equipment": "dumbbell",
   "mods": {
    "grip": "neutral"
@@ -3130,7 +3135,7 @@
  "0450": {
   "family": "bench-press",
   "name": "ez barbell jm bench press",
-  "subtype": "close",
+  "subtype": "jm",
   "equipment": "ez-bar"
  },
  "0451": {
@@ -3484,7 +3489,7 @@
  "0519": {
   "family": "bench-press",
   "name": "kettlebell alternating press on floor",
-  "subtype": "floor",
+  "subtype": "floor-alternate",
   "equipment": "kettlebell",
   "mods": {
    "side": "alternating"
@@ -4829,6 +4834,7 @@
  "0748": {
   "family": "bench-press",
   "name": "smith bench press",
+  "subtype": "flat_smith",
   "equipment": "smith-machine"
  },
  "0749": {
@@ -4849,7 +4855,7 @@
  "0751": {
   "family": "bench-press",
   "name": "smith close-grip bench press",
-  "subtype": "close",
+  "subtype": "flat_smith-close",
   "equipment": "smith-machine",
   "mods": {
    "grip": "close"
@@ -4863,7 +4869,7 @@
  "0753": {
   "family": "bench-press",
   "name": "smith decline bench press",
-  "subtype": "decline",
+  "subtype": "decline_smith",
   "equipment": "smith-machine",
   "mods": {
    "position": "decline"
@@ -4872,7 +4878,7 @@
  "0754": {
   "family": "bench-press",
   "name": "smith decline reverse-grip press",
-  "subtype": "decline",
+  "subtype": "decline_smith-reverse",
   "equipment": "smith-machine",
   "mods": {
    "position": "decline"
@@ -4893,7 +4899,7 @@
  "0757": {
   "family": "bench-press",
   "name": "smith incline bench press",
-  "subtype": "incline",
+  "subtype": "incline_smith",
   "equipment": "smith-machine",
   "mods": {
    "position": "incline"
@@ -4902,7 +4908,7 @@
  "0758": {
   "family": "bench-press",
   "name": "smith incline reverse-grip press",
-  "subtype": "incline",
+  "subtype": "incline_smith-reverse",
   "equipment": "smith-machine",
   "mods": {
    "position": "incline"
@@ -4945,6 +4951,7 @@
  "0764": {
   "family": "bench-press",
   "name": "smith reverse-grip press",
+  "subtype": "flat_smith-reverse",
   "equipment": "smith-machine"
  },
  "0765": {
@@ -5765,7 +5772,7 @@
  "0923": {
   "family": "bench-press",
   "name": "band standing incline chest press",
-  "subtype": "incline",
+  "subtype": "standing-incline",
   "equipment": "band",
   "mods": {
    "position": "incline"
@@ -6288,7 +6295,7 @@
  "10042": {
   "family": "bench-press",
   "name": "dumbbell lying floor squeeze press",
-  "subtype": "floor",
+  "subtype": "floor_dumbbell-squeeze",
   "equipment": "dumbbell",
   "mods": {
    "position": "lying"
@@ -6553,7 +6560,7 @@
  "10115": {
   "family": "bench-press",
   "name": "barbell decline close grip press",
-  "subtype": "decline",
+  "subtype": "decline_close",
   "equipment": "barbell",
   "mods": {
    "position": "decline",
@@ -6563,7 +6570,7 @@
  "10116": {
   "family": "bench-press",
   "name": "smith incline close grip bench press",
-  "subtype": "incline",
+  "subtype": "incline_smith-close",
   "equipment": "smith-machine",
   "mods": {
    "position": "incline",
@@ -6860,7 +6867,7 @@
  "1029": {
   "family": "bench-press",
   "name": "lever parallel chest press",
-  "subtype": "seated",
+  "subtype": "seated_parallel",
   "equipment": "machine"
  },
  "10294": {
@@ -7048,11 +7055,11 @@
  "1041": {
   "family": "bench-press",
   "name": "lever lying chest press (plate loaded)",
-  "subtype": "seated",
   "equipment": "machine",
   "mods": {
    "position": "lying"
-  }
+  },
+  "subtype": "lever-lying"
  },
  "10410": {
   "family": "squat",
@@ -7350,9 +7357,8 @@
   }
  },
  "10553": {
-  "family": "bench-press",
+  "family": "punch",
   "name": "resistance band overhead hit",
-  "subtype": "standing",
   "equipment": "band"
  },
  "10554": {
@@ -7522,9 +7528,9 @@
   }
  },
  "10594": {
-  "family": "bench-press",
+  "family": "punch",
   "name": "resistance band lateral hit",
-  "subtype": "standing",
+  "subtype": "hook",
   "equipment": "band"
  },
  "10595": {
@@ -7728,7 +7734,7 @@
  "10669": {
   "family": "bench-press",
   "name": "lever stack seated incline chest press",
-  "subtype": "incline",
+  "subtype": "seated-incline",
   "equipment": "machine",
   "mods": {
    "position": "incline"
@@ -7743,7 +7749,7 @@
  "10670": {
   "family": "bench-press",
   "name": "lever stack seated incline single arm chest press",
-  "subtype": "incline",
+  "subtype": "seated-incline_one-arm",
   "equipment": "machine",
   "mods": {
    "position": "incline",
@@ -7762,7 +7768,7 @@
  "10672": {
   "family": "bench-press",
   "name": "lever stack seated single arm chest press",
-  "subtype": "seated",
+  "subtype": "seated_one-arm",
   "equipment": "machine",
   "mods": {
    "position": "seated",
@@ -7846,7 +7852,7 @@
  "1073": {
   "family": "bench-press",
   "name": "suspender chest press",
-  "subtype": "standing",
+  "subtype": "suspension",
   "equipment": "suspension"
  },
  "10730": {
@@ -9125,7 +9131,7 @@
  "1111": {
   "family": "bench-press",
   "name": "suspender close grip chest press",
-  "subtype": "standing",
+  "subtype": "suspension",
   "equipment": "suspension",
   "mods": {
    "grip": "close"
@@ -9197,7 +9203,7 @@
  "1124": {
   "family": "bench-press",
   "name": "suspender one arm chest press",
-  "subtype": "standing",
+  "subtype": "suspension_one-arm",
   "equipment": "suspension",
   "mods": {
    "side": "single"
@@ -9261,7 +9267,6 @@
  "11256": {
   "family": "bench-press",
   "name": "cable bench press v. 3",
-  "subtype": "standing",
   "equipment": "cable-stack"
  },
  "11257": {
@@ -9294,7 +9299,7 @@
  "1126": {
   "family": "bench-press",
   "name": "suspender one leg chest press",
-  "subtype": "standing",
+  "subtype": "suspension_one-leg",
   "equipment": "suspension",
   "mods": {
    "side": "single"
@@ -9426,7 +9431,7 @@
  "11274": {
   "family": "bench-press",
   "name": "cable standing alternating diagonal chest press v. 3",
-  "subtype": "standing",
+  "subtype": "standing-low",
   "equipment": "cable-stack",
   "mods": {
    "position": "standing",
@@ -10075,7 +10080,7 @@
  "1173": {
   "family": "bench-press",
   "name": "barbell incline wide reverse grip bench press",
-  "subtype": "incline",
+  "subtype": "incline_wide-reverse",
   "equipment": "barbell",
   "mods": {
    "position": "incline",
@@ -10125,7 +10130,7 @@
  "11764": {
   "family": "bench-press",
   "name": "cable standing single arm supinated grip chest press",
-  "subtype": "floor",
+  "subtype": "standing_underhand-one-arm",
   "equipment": "cable-stack",
   "mods": {
    "position": "standing",
@@ -10440,7 +10445,7 @@
  "1195": {
   "family": "bench-press",
   "name": "lever incline hammer chest press",
-  "subtype": "incline",
+  "subtype": "seated-incline_neutral",
   "equipment": "machine",
   "mods": {
    "position": "incline",
@@ -10568,7 +10573,7 @@
  "1211": {
   "family": "bench-press",
   "name": "cable twisting standing one arm chest press",
-  "subtype": "standing",
+  "subtype": "twisting",
   "equipment": "cable-stack",
   "mods": {
    "position": "standing",
@@ -10592,7 +10597,7 @@
  "1214": {
   "family": "bench-press",
   "name": "dumbbell incline reverse grip 30 degrees bench press",
-  "subtype": "incline",
+  "subtype": "incline_dumbbell-reverse",
   "equipment": "dumbbell",
   "mods": {
    "position": "incline",
@@ -10837,7 +10842,7 @@
  "1254": {
   "family": "bench-press",
   "name": "band bench press",
-  "subtype": "standing",
+  "subtype": "flat_band",
   "equipment": "band"
  },
  "1255": {
@@ -10851,7 +10856,7 @@
  "1256": {
   "family": "bench-press",
   "name": "barbell reverse grip decline bench press",
-  "subtype": "decline",
+  "subtype": "decline_reverse",
   "equipment": "barbell",
   "mods": {
    "position": "decline",
@@ -10861,7 +10866,7 @@
  "1257": {
   "family": "bench-press",
   "name": "barbell reverse grip incline bench press",
-  "subtype": "incline",
+  "subtype": "incline_reverse",
   "equipment": "barbell",
   "mods": {
    "position": "incline",
@@ -10871,6 +10876,7 @@
  "1258": {
   "family": "bench-press",
   "name": "barbell wide reverse grip bench press",
+  "subtype": "flat_wide-reverse",
   "equipment": "barbell",
   "mods": {
    "grip": "wide"
@@ -10885,7 +10891,7 @@
  "1260": {
   "family": "bench-press",
   "name": "cable decline one arm press",
-  "subtype": "decline",
+  "subtype": "decline_cable-one-arm",
   "equipment": "cable-stack",
   "mods": {
    "position": "decline",
@@ -10895,7 +10901,7 @@
  "1261": {
   "family": "bench-press",
   "name": "cable decline press",
-  "subtype": "decline",
+  "subtype": "decline_cable",
   "equipment": "cable-stack",
   "mods": {
    "position": "decline"
@@ -10930,7 +10936,7 @@
  "1265": {
   "family": "bench-press",
   "name": "cable one arm incline press",
-  "subtype": "incline",
+  "subtype": "incline_cable-one-arm",
   "equipment": "cable-stack",
   "mods": {
    "position": "incline",
@@ -10940,7 +10946,7 @@
  "1266": {
   "family": "bench-press",
   "name": "cable one arm incline press on exercise ball",
-  "subtype": "incline",
+  "subtype": "incline-ball_cable-one-arm",
   "equipment": "cable-stack",
   "mods": {
    "position": "incline",
@@ -10950,7 +10956,7 @@
  "1267": {
   "family": "bench-press",
   "name": "cable one arm press on exercise ball",
-  "subtype": "standing",
+  "subtype": "ball_cable-one-arm",
   "equipment": "cable-stack",
   "mods": {
    "side": "single"
@@ -10959,7 +10965,7 @@
  "1268": {
   "family": "bench-press",
   "name": "cable press on exercise ball",
-  "subtype": "standing",
+  "subtype": "ball_cable",
   "equipment": "cable-stack"
  },
  "1269": {
@@ -11043,7 +11049,7 @@
  "1281": {
   "family": "bench-press",
   "name": "dumbbell incline one arm press",
-  "subtype": "incline",
+  "subtype": "incline_dumbbell-one-arm",
   "equipment": "dumbbell",
   "mods": {
    "position": "incline",
@@ -11053,7 +11059,7 @@
  "1282": {
   "family": "bench-press",
   "name": "dumbbell incline one arm press on exercise ball",
-  "subtype": "incline",
+  "subtype": "incline-ball_one-arm",
   "equipment": "dumbbell",
   "mods": {
    "position": "incline",
@@ -11063,7 +11069,7 @@
  "1283": {
   "family": "bench-press",
   "name": "dumbbell incline press on exercise ball",
-  "subtype": "incline",
+  "subtype": "incline-ball",
   "equipment": "dumbbell",
   "mods": {
    "position": "incline"
@@ -11096,7 +11102,7 @@
  "1287": {
   "family": "bench-press",
   "name": "dumbbell one arm decline chest press",
-  "subtype": "decline",
+  "subtype": "decline_dumbbell-one-arm",
   "equipment": "dumbbell",
   "mods": {
    "position": "decline",
@@ -11114,7 +11120,7 @@
  "1289": {
   "family": "bench-press",
   "name": "dumbbell one arm incline chest press",
-  "subtype": "incline",
+  "subtype": "incline_dumbbell-one-arm",
   "equipment": "dumbbell",
   "mods": {
    "position": "incline",
@@ -11124,6 +11130,7 @@
  "1290": {
   "family": "bench-press",
   "name": "dumbbell one arm press on exercise ball",
+  "subtype": "ball_dumbbell-one-arm",
   "equipment": "dumbbell",
   "mods": {
    "side": "single"
@@ -11148,6 +11155,7 @@
  "1293": {
   "family": "bench-press",
   "name": "dumbbell press on exercise ball",
+  "subtype": "ball_dumbbell",
   "equipment": "dumbbell"
  },
  "1294": {
@@ -11177,7 +11185,7 @@
  "1298": {
   "family": "bench-press",
   "name": "kettlebell one arm floor press",
-  "subtype": "floor",
+  "subtype": "floor_kettlebell-one-arm",
   "equipment": "kettlebell",
   "mods": {
    "side": "single"
@@ -11186,7 +11194,7 @@
  "1299": {
   "family": "bench-press",
   "name": "lever incline chest press",
-  "subtype": "incline",
+  "subtype": "seated-incline",
   "equipment": "machine",
   "mods": {
    "position": "incline"
@@ -11195,7 +11203,7 @@
  "1300": {
   "family": "bench-press",
   "name": "lever decline chest press",
-  "subtype": "decline",
+  "subtype": "seated-decline",
   "equipment": "machine",
   "mods": {
    "position": "decline"
@@ -11204,7 +11212,7 @@
  "1301": {
   "family": "bench-press",
   "name": "machine inner chest press",
-  "subtype": "seated",
+  "subtype": "seated_inner",
   "equipment": "machine"
  },
  "1302": {
@@ -11246,6 +11254,7 @@
  "1308": {
   "family": "bench-press",
   "name": "smith wide grip bench press",
+  "subtype": "flat_smith-wide",
   "equipment": "smith-machine",
   "mods": {
    "grip": "wide"
@@ -11254,7 +11263,7 @@
  "1309": {
   "family": "bench-press",
   "name": "smith wide grip decline bench press",
-  "subtype": "decline",
+  "subtype": "decline_smith-wide",
   "equipment": "smith-machine",
   "mods": {
    "position": "decline",
@@ -12401,7 +12410,7 @@
  "1479": {
   "family": "bench-press",
   "name": "lever incline chest press v. 2",
-  "subtype": "incline",
+  "subtype": "seated-incline",
   "equipment": "machine",
   "mods": {
    "position": "incline"
@@ -12502,7 +12511,6 @@
  "1497": {
   "family": "bench-press",
   "name": "barbell reverse band bench press",
-  "subtype": "standing",
   "equipment": "barbell"
  },
  "1498": {
@@ -13291,7 +13299,7 @@
  "1617": {
   "family": "bench-press",
   "name": "dumbbell decline one arm hammer press",
-  "subtype": "decline",
+  "subtype": "decline_dumbbell-neutral-one-arm",
   "equipment": "dumbbell",
   "mods": {
    "position": "decline",
@@ -13302,7 +13310,7 @@
  "1618": {
   "family": "bench-press",
   "name": "dumbbell incline hammer press on exercise ball",
-  "subtype": "incline",
+  "subtype": "incline-ball_neutral",
   "equipment": "dumbbell",
   "mods": {
    "position": "incline",
@@ -13312,7 +13320,7 @@
  "1619": {
   "family": "bench-press",
   "name": "dumbbell incline one arm hammer press",
-  "subtype": "incline",
+  "subtype": "incline_dumbbell-neutral-one-arm",
   "equipment": "dumbbell",
   "mods": {
    "position": "incline",
@@ -13323,7 +13331,7 @@
  "1620": {
   "family": "bench-press",
   "name": "dumbbell incline one arm hammer press on exercise ball",
-  "subtype": "incline",
+  "subtype": "incline-ball_neutral-one-arm",
   "equipment": "dumbbell",
   "mods": {
    "position": "incline",
@@ -13334,6 +13342,7 @@
  "1621": {
   "family": "bench-press",
   "name": "dumbbell one arm hammer press on exercise ball",
+  "subtype": "ball_dumbbell-neutral-one-arm",
   "equipment": "dumbbell",
   "mods": {
    "side": "single",
@@ -13353,7 +13362,7 @@
  "1623": {
   "family": "bench-press",
   "name": "dumbbell palms in incline bench press",
-  "subtype": "incline",
+  "subtype": "incline_dumbbell-neutral",
   "equipment": "dumbbell",
   "mods": {
    "position": "incline"
@@ -13362,12 +13371,13 @@
  "1624": {
   "family": "bench-press",
   "name": "dumbbell reverse bench press",
+  "subtype": "flat_dumbbell-reverse",
   "equipment": "dumbbell"
  },
  "1625": {
   "family": "bench-press",
   "name": "smith machine decline close grip bench press",
-  "subtype": "decline",
+  "subtype": "decline_smith-close",
   "equipment": "smith-machine",
   "mods": {
    "position": "decline",
@@ -13377,7 +13387,7 @@
  "1626": {
   "family": "bench-press",
   "name": "smith machine reverse decline close grip bench press",
-  "subtype": "decline",
+  "subtype": "decline_smith-close-reverse",
   "equipment": "smith-machine",
   "mods": {
    "position": "decline",
@@ -13879,7 +13889,8 @@
  },
  "1689": {
   "family": "bench-press",
-  "name": "push and pull bodyweight"
+  "name": "push and pull bodyweight",
+  "subtype": "push-pull"
  },
  "1692": {
   "family": "lunge-split-squat",
@@ -14079,7 +14090,7 @@
  "1719": {
   "family": "bench-press",
   "name": "barbell incline close grip bench press",
-  "subtype": "incline",
+  "subtype": "incline_close",
   "equipment": "barbell",
   "mods": {
    "position": "incline",
@@ -14181,7 +14192,7 @@
  "1731": {
   "family": "bench-press",
   "name": "dumbbell close grip press",
-  "subtype": "close",
+  "subtype": "flat_dumbbell-squeeze",
   "equipment": "dumbbell",
   "mods": {
    "grip": "close"
@@ -14283,6 +14294,7 @@
  "1743": {
   "family": "bench-press",
   "name": "dumbbell twisting bench press",
+  "subtype": "flat_dumbbell-twist",
   "equipment": "dumbbell"
  },
  "1744": {
@@ -14345,8 +14357,8 @@
  "1751": {
   "family": "bench-press",
   "name": "barbell pin presses",
-  "subtype": "floor",
-  "equipment": "barbell"
+  "equipment": "barbell",
+  "subtype": "pin"
  },
  "1752": {
   "family": "triceps-extension",
@@ -16209,7 +16221,7 @@
  "2144": {
   "family": "bench-press",
   "name": "cable seated chest press",
-  "subtype": "seated",
+  "subtype": "seated-cable",
   "equipment": "cable-stack",
   "mods": {
    "position": "seated"
@@ -16356,7 +16368,7 @@
  "2187": {
   "family": "bench-press",
   "name": "barbell reverse close-grip bench press",
-  "subtype": "close",
+  "subtype": "flat_close-reverse",
   "equipment": "barbell",
   "mods": {
    "grip": "close"
@@ -16569,7 +16581,7 @@
  "2278": {
   "family": "bench-press",
   "name": "lever decline chest press v. 2",
-  "subtype": "decline",
+  "subtype": "seated-decline",
   "equipment": "machine",
   "mods": {
    "position": "decline"
@@ -17606,7 +17618,7 @@
  "2659": {
   "family": "bench-press",
   "name": "lever incline chest press (plate loaded)",
-  "subtype": "incline",
+  "subtype": "seated-incline",
   "equipment": "machine",
   "mods": {
    "position": "incline"
@@ -18942,9 +18954,9 @@
   "equipment": "kettlebell"
  },
  "2943": {
-  "family": "bench-press",
+  "family": "hip-abduction",
   "name": "resistance band spider crawls",
-  "subtype": "standing",
+  "subtype": "band-walk",
   "equipment": "band"
  },
  "2944": {
@@ -19091,7 +19103,7 @@
  "2974": {
   "family": "bench-press",
   "name": "lever one arm chest press (plate loaded)",
-  "subtype": "seated",
+  "subtype": "seated_one-arm",
   "equipment": "machine",
   "mods": {
    "side": "single"
@@ -19117,7 +19129,7 @@
  "2982": {
   "family": "bench-press",
   "name": "dumbbell alternating floor press",
-  "subtype": "floor",
+  "subtype": "floor-alternate",
   "equipment": "dumbbell",
   "mods": {
    "side": "alternating"
@@ -19548,7 +19560,7 @@
  "3124": {
   "family": "bench-press",
   "name": "resistance band seated chest press",
-  "subtype": "seated",
+  "subtype": "seated_band",
   "equipment": "band",
   "mods": {
    "position": "seated"
@@ -19707,7 +19719,8 @@
  "3174": {
   "family": "bench-press",
   "name": "barbell bench press (knees at 90 degrees)",
-  "equipment": "barbell"
+  "equipment": "barbell",
+  "subtype": "legs-up"
  },
  "3175": {
   "family": "chest-fly",
@@ -19762,7 +19775,6 @@
  "3185": {
   "family": "bench-press",
   "name": "barbell bench press (with hanging band technique)",
-  "subtype": "standing",
   "equipment": "barbell",
   "mods": {
    "position": "hanging"
@@ -20395,7 +20407,7 @@
  "3319": {
   "family": "bench-press",
   "name": "dumbbell lying on floor hammer press",
-  "subtype": "floor",
+  "subtype": "floor_dumbbell-neutral",
   "equipment": "dumbbell",
   "mods": {
    "position": "lying",
@@ -20431,7 +20443,7 @@
  "3324": {
   "family": "bench-press",
   "name": "band alternate incline chest press with twist",
-  "subtype": "incline",
+  "subtype": "incline-alternate",
   "equipment": "band",
   "mods": {
    "position": "incline",
@@ -20489,6 +20501,7 @@
  "3333": {
   "family": "bench-press",
   "name": "dumbbell one arm wide grip bench press",
+  "subtype": "flat_dumbbell-one-arm",
   "equipment": "dumbbell",
   "mods": {
    "side": "single",
@@ -20672,7 +20685,7 @@
  "3362": {
   "family": "bench-press",
   "name": "cable lying close press",
-  "subtype": "standing",
+  "subtype": "flat_cable-close",
   "equipment": "cable-stack",
   "mods": {
    "position": "lying",
@@ -20682,7 +20695,7 @@
  "3363": {
   "family": "bench-press",
   "name": "cable standing close press",
-  "subtype": "standing",
+  "subtype": "standing_close",
   "equipment": "cable-stack",
   "mods": {
    "position": "standing",
@@ -20692,7 +20705,7 @@
  "3364": {
   "family": "bench-press",
   "name": "cable seating close press",
-  "subtype": "standing",
+  "subtype": "seated_cable-close",
   "equipment": "cable-stack",
   "mods": {
    "grip": "close"
@@ -21707,7 +21720,7 @@
  "3545": {
   "family": "bench-press",
   "name": "dumbbell incline alternate press",
-  "subtype": "incline",
+  "subtype": "incline-alternate",
   "equipment": "dumbbell",
   "mods": {
    "position": "incline",
@@ -22291,7 +22304,7 @@
  "3668": {
   "family": "bench-press",
   "name": "dumbbell lying on floor chest press",
-  "subtype": "floor",
+  "subtype": "floor_dumbbell",
   "equipment": "dumbbell",
   "mods": {
    "position": "lying"
@@ -22391,6 +22404,7 @@
  "3681": {
   "family": "bench-press",
   "name": "dumbbell squeeze bench press",
+  "subtype": "flat_dumbbell-squeeze",
   "equipment": "dumbbell"
  },
  "3682": {
@@ -22498,7 +22512,8 @@
   "equipment": "dumbbell",
   "mods": {
    "side": "alternating"
-  }
+  },
+  "subtype": "alternate"
  },
  "3696": {
   "family": "rear-delt-fly",
@@ -22722,7 +22737,8 @@
  "3729": {
   "family": "bench-press",
   "name": "barbell chest press on stability ball",
-  "equipment": "barbell"
+  "equipment": "barbell",
+  "subtype": "ball"
  },
  "3730": {
   "family": "shrug",
@@ -22787,6 +22803,7 @@
  "3738": {
   "family": "bench-press",
   "name": "kettlebell one arm bench press",
+  "subtype": "flat_kettlebell-one-arm",
   "equipment": "kettlebell",
   "mods": {
    "side": "single"
@@ -22795,6 +22812,7 @@
  "3739": {
   "family": "bench-press",
   "name": "kettlebell bottom up one arm bench press",
+  "subtype": "flat_kettlebell-bottoms-up",
   "equipment": "kettlebell",
   "mods": {
    "side": "single"
@@ -22878,7 +22896,7 @@
  "3758": {
   "family": "bench-press",
   "name": "lever standing chest press",
-  "subtype": "seated",
+  "subtype": "standing_machine",
   "equipment": "machine",
   "mods": {
    "position": "standing"
@@ -23033,7 +23051,7 @@
  "3780": {
   "family": "bench-press",
   "name": "band standing chest press",
-  "subtype": "standing",
+  "subtype": "standing_band",
   "equipment": "band",
   "mods": {
    "position": "standing"
@@ -23731,7 +23749,7 @@
  "3917": {
   "family": "bench-press",
   "name": "barbell reverse grip floor press",
-  "subtype": "floor",
+  "subtype": "floor_reverse",
   "equipment": "barbell",
   "mods": {
    "grip": "underhand"
@@ -24241,7 +24259,7 @@
  "4015": {
   "family": "bench-press",
   "name": "dumbbell incline close grip press variation",
-  "subtype": "incline",
+  "subtype": "incline_dumbbell-squeeze",
   "equipment": "dumbbell",
   "mods": {
    "position": "incline",
@@ -24606,20 +24624,20 @@
  "4068": {
   "family": "bench-press",
   "name": "barbell bench press with 3 board",
-  "subtype": "floor",
-  "equipment": "barbell"
+  "equipment": "barbell",
+  "subtype": "board"
  },
  "4069": {
   "family": "bench-press",
   "name": "barbell bench press with 2 board",
-  "subtype": "floor",
-  "equipment": "barbell"
+  "equipment": "barbell",
+  "subtype": "board"
  },
  "4070": {
   "family": "bench-press",
   "name": "barbell bench press with 1 board",
-  "subtype": "floor",
-  "equipment": "barbell"
+  "equipment": "barbell",
+  "subtype": "board"
  },
  "4071": {
   "family": "front-raise",
@@ -24648,7 +24666,7 @@
  "4074": {
   "family": "bench-press",
   "name": "band low chest press",
-  "subtype": "standing",
+  "subtype": "standing-decline",
   "equipment": "band"
  },
  "4075": {
@@ -24660,7 +24678,7 @@
  "4076": {
   "family": "bench-press",
   "name": "band cross body one arm chest press",
-  "subtype": "standing",
+  "subtype": "standing_cross-body",
   "equipment": "band",
   "mods": {
    "side": "single"
@@ -24669,7 +24687,7 @@
  "4077": {
   "family": "bench-press",
   "name": "band low alternate chest press",
-  "subtype": "standing",
+  "subtype": "standing-alternate",
   "equipment": "band",
   "mods": {
    "side": "alternating"
@@ -24687,7 +24705,7 @@
  "4079": {
   "family": "bench-press",
   "name": "band standing alternate chest press",
-  "subtype": "standing",
+  "subtype": "standing-alternate",
   "equipment": "band",
   "mods": {
    "position": "standing",
@@ -25433,7 +25451,6 @@
  "4184": {
   "family": "bench-press",
   "name": "dumbbell banded bench press",
-  "subtype": "standing",
   "equipment": "dumbbell"
  },
  "4185": {
@@ -25627,7 +25644,7 @@
  "4213": {
   "family": "bench-press",
   "name": "lever banded chest press",
-  "subtype": "seated",
+  "subtype": "seated_banded",
   "equipment": "machine"
  },
  "4214": {
@@ -25805,7 +25822,7 @@
   }
  },
  "4237": {
-  "family": "bench-press",
+  "family": "overhead-press",
   "name": "dumbbell seated close grip press",
   "subtype": "seated",
   "equipment": "dumbbell",
@@ -26124,9 +26141,9 @@
   }
  },
  "4329": {
-  "family": "bench-press",
+  "family": "push-up",
   "name": "push with chair",
-  "subtype": "seated"
+  "subtype": "incline"
  },
  "4330": {
   "family": "lying-leg-raise",
@@ -26403,7 +26420,7 @@
  "4371": {
   "family": "bench-press",
   "name": "lever incline one arm chest press (plate loaded)",
-  "subtype": "incline",
+  "subtype": "seated-incline_one-arm",
   "equipment": "machine",
   "mods": {
    "position": "incline",
@@ -26658,7 +26675,6 @@
  "4414": {
   "family": "bench-press",
   "name": "barbell bench press with band suspended kettlebell",
-  "subtype": "standing",
   "equipment": "barbell"
  },
  "4415": {
@@ -27379,7 +27395,7 @@
  "4544": {
   "family": "bench-press",
   "name": "band incline bench press",
-  "subtype": "incline",
+  "subtype": "incline_band",
   "equipment": "band",
   "mods": {
    "position": "incline"
@@ -28030,7 +28046,7 @@
  "4684": {
   "family": "bench-press",
   "name": "band kneeling incline press",
-  "subtype": "incline",
+  "subtype": "kneeling",
   "equipment": "band",
   "mods": {
    "position": "incline"
@@ -28306,7 +28322,8 @@
  "4731": {
   "family": "bench-press",
   "name": "dumbbell bridge bench press",
-  "equipment": "dumbbell"
+  "equipment": "dumbbell",
+  "subtype": "bridge"
  },
  "4732": {
   "family": "lunge-split-squat",
@@ -28959,16 +28976,19 @@
   "equipment": "dumbbell",
   "mods": {
    "side": "alternating"
-  }
+  },
+  "subtype": "ball-alternate"
  },
  "4835": {
   "family": "bench-press",
   "name": "dumbbell rotational grip bench press",
+  "subtype": "flat_dumbbell-twist",
   "equipment": "dumbbell"
  },
  "4836": {
   "family": "bench-press",
   "name": "dumbbell reverse grip squeeze bench press",
+  "subtype": "flat_dumbbell-squeeze-reverse",
   "equipment": "dumbbell",
   "mods": {
    "grip": "underhand"
@@ -29030,7 +29050,7 @@
  "4845": {
   "family": "bench-press",
   "name": "kettlebell lying on floor chest press",
-  "subtype": "floor",
+  "subtype": "floor_kettlebell",
   "equipment": "kettlebell",
   "mods": {
    "position": "lying"
@@ -29039,7 +29059,7 @@
  "4846": {
   "family": "bench-press",
   "name": "kettlebell lying on floor single arm bottoms up chest press",
-  "subtype": "floor",
+  "subtype": "floor_kettlebell-bottoms-up",
   "equipment": "kettlebell",
   "mods": {
    "position": "lying",
@@ -29115,7 +29135,7 @@
  "4856": {
   "family": "bench-press",
   "name": "barbell pin close grip bench press",
-  "subtype": "floor",
+  "subtype": "pin_close",
   "equipment": "barbell",
   "mods": {
    "grip": "close"
@@ -29962,7 +29982,7 @@
  "5010": {
   "family": "bench-press",
   "name": "barbell pause decline bench press",
-  "subtype": "decline",
+  "subtype": "decline_pause",
   "equipment": "barbell",
   "mods": {
    "position": "decline",
@@ -29972,7 +29992,7 @@
  "5011": {
   "family": "bench-press",
   "name": "barbell pause incline bench press",
-  "subtype": "incline",
+  "subtype": "incline_pause",
   "equipment": "barbell",
   "mods": {
    "position": "incline",
@@ -29982,6 +30002,7 @@
  "5013": {
   "family": "bench-press",
   "name": "barbell pause bench press",
+  "subtype": "flat_pause",
   "equipment": "barbell",
   "mods": {
    "tempo": "pause"
@@ -30281,7 +30302,7 @@
  "5067": {
   "family": "bench-press",
   "name": "dumbbell incline squeeze press",
-  "subtype": "incline",
+  "subtype": "incline_dumbbell-squeeze",
   "equipment": "dumbbell",
   "mods": {
    "position": "incline"
@@ -30332,7 +30353,8 @@
  "5074": {
   "family": "bench-press",
   "name": "landmine press",
-  "equipment": "landmine"
+  "equipment": "landmine",
+  "subtype": "landmine"
  },
  "5075": {
   "family": "clean",
@@ -30407,6 +30429,7 @@
  "5091": {
   "family": "bench-press",
   "name": "barbell reverse grip bench press",
+  "subtype": "flat_reverse",
   "equipment": "barbell",
   "mods": {
    "grip": "underhand"
@@ -30424,7 +30447,7 @@
  "5093": {
   "family": "bench-press",
   "name": "dumbbell single arm floor press",
-  "subtype": "floor",
+  "subtype": "floor_dumbbell-one-arm",
   "equipment": "dumbbell",
   "mods": {
    "side": "single"
@@ -30459,7 +30482,7 @@
  "5097": {
   "family": "bench-press",
   "name": "dumbbell single arm alternate decline bench press",
-  "subtype": "decline",
+  "subtype": "decline-alternate",
   "equipment": "dumbbell",
   "mods": {
    "position": "decline",
@@ -31127,7 +31150,8 @@
  "5284": {
   "family": "bench-press",
   "name": "dumbbell sprinter thrust chest press",
-  "equipment": "dumbbell"
+  "equipment": "dumbbell",
+  "subtype": "sprinter"
  },
  "5286": {
   "family": "mobility-flow",
@@ -31964,7 +31988,7 @@
  "5576": {
   "family": "bench-press",
   "name": "lever one arm incline chest press (plate loaded)",
-  "subtype": "incline",
+  "subtype": "seated-incline_one-arm",
   "equipment": "machine",
   "mods": {
    "position": "incline",
@@ -32151,8 +32175,8 @@
  "5660": {
   "family": "bench-press",
   "name": "barbell pin chest press",
-  "subtype": "floor",
-  "equipment": "barbell"
+  "equipment": "barbell",
+  "subtype": "pin"
  },
  "5661": {
   "family": "row",
@@ -32325,7 +32349,7 @@
  "5738": {
   "family": "bench-press",
   "name": "suspension chest press",
-  "subtype": "standing",
+  "subtype": "suspension",
   "equipment": "suspension"
  },
  "5741": {
@@ -32398,13 +32422,13 @@
  "5814": {
   "family": "bench-press",
   "name": "cable low chest press",
-  "subtype": "standing",
+  "subtype": "standing-low",
   "equipment": "cable-stack"
  },
  "5815": {
   "family": "bench-press",
   "name": "lever one arm side chest press",
-  "subtype": "seated",
+  "subtype": "seated_one-arm",
   "equipment": "machine",
   "mods": {
    "side": "single"
@@ -32417,7 +32441,8 @@
   "mods": {
    "position": "lying",
    "side": "single"
-  }
+  },
+  "subtype": "side-lying"
  },
  "5817": {
   "family": "shoulder-rotation",
@@ -33273,6 +33298,7 @@
  "6057": {
   "family": "bench-press",
   "name": "bottle weighted lying chest press",
+  "subtype": "floor_bottle",
   "equipment": "weighted",
   "mods": {
    "position": "lying"
@@ -33702,7 +33728,7 @@
  "6218": {
   "family": "bench-press",
   "name": "dumbbell incline twist press",
-  "subtype": "incline",
+  "subtype": "incline_dumbbell-twist",
   "equipment": "dumbbell",
   "mods": {
    "position": "incline"
@@ -33859,13 +33885,13 @@
  "6270": {
   "family": "bench-press",
   "name": "barbell larsen press",
-  "subtype": "close",
+  "subtype": "larsen",
   "equipment": "barbell"
  },
  "6271": {
   "family": "bench-press",
   "name": "barbell close grip larsen press",
-  "subtype": "close",
+  "subtype": "larsen_close",
   "equipment": "barbell",
   "mods": {
    "grip": "close"
@@ -33874,7 +33900,7 @@
  "6272": {
   "family": "bench-press",
   "name": "dumbbell larsen press",
-  "subtype": "close",
+  "subtype": "larsen_dumbbell",
   "equipment": "dumbbell"
  },
  "6288": {
@@ -36048,14 +36074,13 @@
  "7620": {
   "family": "bench-press",
   "name": "barbell banded bench press",
-  "subtype": "standing",
   "equipment": "barbell"
  },
  "7621": {
   "family": "bench-press",
   "name": "barbell pin bench press conventional grip",
-  "subtype": "floor",
-  "equipment": "barbell"
+  "equipment": "barbell",
+  "subtype": "pin"
  },
  "7622": {
   "family": "stretch-hamstring",
@@ -36252,7 +36277,8 @@
  "7994": {
   "family": "bench-press",
   "name": "dumbbell glute bridge chest press",
-  "equipment": "dumbbell"
+  "equipment": "dumbbell",
+  "subtype": "bridge"
  },
  "7995": {
   "family": "lateral-raise",
@@ -36823,7 +36849,7 @@
  "8618": {
   "family": "bench-press",
   "name": "seated chest press on a chair",
-  "subtype": "seated",
+  "subtype": "chair",
   "mods": {
    "position": "seated"
   }
@@ -36838,7 +36864,7 @@
  "8620": {
   "family": "bench-press",
   "name": "seated decline chest press on a chair",
-  "subtype": "decline",
+  "subtype": "chair-decline",
   "mods": {
    "position": "decline"
   }
@@ -36854,7 +36880,7 @@
  "8622": {
   "family": "bench-press",
   "name": "seated incline chest press on a chair",
-  "subtype": "incline",
+  "subtype": "chair-incline",
   "mods": {
    "position": "incline"
   }
@@ -37551,7 +37577,7 @@
  "9385": {
   "family": "bench-press",
   "name": "smith jm bench press",
-  "subtype": "close",
+  "subtype": "jm_smith",
   "equipment": "smith-machine"
  },
  "9387": {
@@ -38185,7 +38211,6 @@
  "9932": {
   "family": "bench-press",
   "name": "barbell banded weighted plate bench press",
-  "subtype": "standing",
   "equipment": "barbell"
  },
  "9933": {
