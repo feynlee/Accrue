@@ -89,4 +89,17 @@ import Testing
         #expect(!verified.demoPending)
         #expect(Self.catalog.howTo(for: verified)?.demoPending == false)
     }
+
+    /// A subtype's own breathing replaces the family's in each step; without one the family's stays.
+    @Test func aSubtypeCanBreatheDifferently() throws {
+        let family = try #require(Self.catalog.families["squat"])
+        var hold = try #require(family.subtypes.first { $0.id == "wall-sit" })
+        let keys = (hold.keyframes ?? family.motion.keyframes).sorted { $0.t < $1.t }
+        hold.breathing = nil
+        #expect(HowToGuide.steps(for: family, subtype: hold, keyframes: keys)
+            .filter { $0.kind == .phase }.allSatisfy { $0.breath == family.breathing })
+        hold.breathing = "Keep breathing."
+        let steps = HowToGuide.steps(for: family, subtype: hold, keyframes: keys).filter { $0.kind == .phase }
+        #expect(!steps.isEmpty && steps.allSatisfy { $0.breath == "Keep breathing." })
+    }
 }

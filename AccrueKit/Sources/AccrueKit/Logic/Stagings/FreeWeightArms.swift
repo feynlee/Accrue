@@ -10,7 +10,8 @@ import Foundation
 /// - one arm: the working arm follows the keyframes and holds the weight; the other hangs at
 ///   the side with nothing in it;
 /// - in turn: the right arm does a whole rep in the first half of the loop while the left waits
-///   where the rep starts, then the left does one;
+///   where the rep starts, then the left does one (the guide's keyframes already say this:
+///   `HowToGuide.armsInTurn`);
 /// - a hold: the body stays at the working position, moving only a breath.
 struct FreeWeightArmsStaging: LoopStaging {
     typealias V = Body3D.V
@@ -51,8 +52,9 @@ struct FreeWeightArmsStaging: LoopStaging {
     let turn: Turn
     let under: Under
     let keys: [Keyframe]
-    /// The arms where a rep starts, and the part of the loop where the working position is.
-    let start: JointPose
+    /// The keyframes as the app plays them: held postures with quick moves between.
+    let motion: KeyPoses
+    /// The part of the loop where the working position is.
     let peak: Double
     let kinds: [PropKind]
     let fixed: [PropPiece]
@@ -62,13 +64,19 @@ struct FreeWeightArmsStaging: LoopStaging {
         // The plain triceps extension's keyframes push down in front of the body, as on a
         // cable: with a dumbbell that is another movement, whichever arm does it.
         if guide.familyID == "triceps-extension", guide.subtypeID == nil { return nil }
+        // Arms in turn: the picture underneath is that of the exercise with both arms, so it gets
+        // the rep back that both arms would do.
+        var guide = guide
+        if turn == .inTurn {
+            guard guide.takesTurns else { return nil }
+            guide.keyframes = Self.rep(guide.keyframes)
+            guide.takesTurns = false
+        }
         let keys = guide.keyframes
-        // The trunk stays up, and the keyframes do not already give the arms different work.
-        let own = Set(Self.armKeys.map { $0 + "L" })
-        guard keys.allSatisfy({ abs($0.pose.angles["trunk"] ?? 0) <= 30 && own.isDisjoint(with: $0.pose.angles.keys) }) else { return nil }
+        guard Self.together(keys) else { return nil }
         self.turn = turn
         self.keys = keys
-        start = Figure.smooth(keys, at: 0)
+        motion = KeyPoses(guide)
         // A raise is held at its top. A curl is held half way: the moment of the way up when
         // the forearms are level.
         var peak = guide.faultT
@@ -113,6 +121,53 @@ struct FreeWeightArmsStaging: LoopStaging {
         return nil
     }
 
+    /// The trunk stays up, and the keyframes do not already give the arms different work.
+    static func together(_ keys: [Keyframe]) -> Bool {
+        let own = Set(armKeys.map { $0 + "L" })
+        return keys.allSatisfy { abs($0.pose.angles["trunk"] ?? 0) <= 30 && own.isDisjoint(with: $0.pose.angles.keys) }
+    }
+
+    // MARK: Arms in turn
+
+    /// Whether the guide's name says that the arms take turns and its keyframes do not yet.
+    static func takesTurns(_ guide: HowToGuide) -> Bool {
+        families.contains(guide.familyID) && turn(for: guide) == .inTurn && guide.keyframes.count > 1
+            && !(guide.familyID == "triceps-extension" && guide.subtypeID == nil) && together(guide.keyframes)
+    }
+
+    /// One rep of both arms as two reps: the right arm's in the first half of the loop, then the
+    /// left arm's. The other arm waits where the rep starts.
+    static func inTurn(_ keys: [Keyframe]) -> [Keyframe] {
+        guard let first = keys.first?.pose else { return keys }
+        let right = keys.map { k in
+            var k = k
+            k.t = k.t / 2
+            k.pose = posed(k.pose, right: k.pose, left: first)
+            return k
+        }
+        var left = keys.map { k in
+            var k = k
+            k.t = 0.5 + k.t / 2
+            k.pose = posed(k.pose, right: first, left: k.pose)
+            k.phase = k.phase.map { $0 + " (left arm)" }
+            return k
+        }
+        // The end of the right arm's rep is the start of the left arm's.
+        if left.first?.pose == right.last?.pose { left.removeFirst() }
+        return right + left
+    }
+
+    /// The rep that `inTurn` was made from, for both arms.
+    static func rep(_ keys: [Keyframe]) -> [Keyframe] {
+        let left = Set(armKeys.map { $0 + "L" })
+        return keys.filter { $0.t <= 0.5 }.map { k in
+            var k = k
+            k.t = k.t * 2
+            k.pose.angles = k.pose.angles.filter { !left.contains($0.key) }
+            return k
+        }
+    }
+
     // MARK: Poses
 
     private static func angle(_ pose: JointPose, _ key: String, _ side: String) -> Double {
@@ -132,22 +187,29 @@ struct FreeWeightArmsStaging: LoopStaging {
         return p
     }
 
-    /// What a mistake adds to the clean pose at `t`: nothing when `pose` is the clean one.
+    /// What a mistake adds to the clean pose at `t`: nothing when `pose` is the clean one. The clean
+    /// pose is the one the smooth loop passes at `t` or the one that key-pose playback holds there,
+    /// whichever `pose` differs from in fewer angles.
     private func mistake(_ pose: JointPose, at t: Double) -> JointPose? {
-        let clean = Figure.smooth(keys, at: t)
-        var extra = JointPose()
-        for (key, value) in pose.angles where abs(value - (clean.angles[key] ?? 0)) > 1e-9 {
-            extra.angles[key] = value - (clean.angles[key] ?? 0)
+        let changes = [motion.pose(at: t), Figure.smooth(keys, at: t)].map { Self.change(from: $0, to: pose) }
+        func size(_ p: JointPose) -> Int {
+            p.angles.count + [p.scapula?.protraction, p.scapula?.elevation, p.scapula?.upRot].compactMap { $0 }.count
         }
+        return changes.min { size($0) < size($1) }.flatMap { size($0) == 0 ? nil : $0 }
+    }
+
+    private static func change(from clean: JointPose, to pose: JointPose) -> JointPose {
         func less(_ a: Double?, _ b: Double?) -> Double? {
-            guard let a, abs(a - (b ?? 0)) > 1e-9 else { return nil }
-            return a - (b ?? 0)
+            let d = (a ?? 0) - (b ?? 0)
+            return abs(d) > 1e-9 ? d : nil
         }
+        var extra = JointPose()
+        for key in Set(pose.angles.keys).union(clean.angles.keys) { extra.angles[key] = less(pose.angles[key], clean.angles[key]) }
         let blade = Scapula(protraction: less(pose.scapula?.protraction, clean.scapula?.protraction),
                             elevation: less(pose.scapula?.elevation, clean.scapula?.elevation),
                             upRot: less(pose.scapula?.upRot, clean.scapula?.upRot))
         if blade.protraction != nil || blade.elevation != nil || blade.upRot != nil { extra.scapula = blade }
-        return extra.angles.isEmpty && extra.scapula == nil ? nil : extra
+        return extra
     }
 
     /// The pose to draw at `t`, each arm with its own angles, and the side with nothing in its
@@ -158,11 +220,9 @@ struct FreeWeightArmsStaging: LoopStaging {
             let p = side == "r" ? Self.posed(pose, right: pose, left: Self.hanging) : Self.posed(pose, right: Self.hanging, left: pose)
             return (p, side == "r" ? "l" : "r", t ?? 0, nil)
         case .inTurn:
-            // A mistake is shown where the how-to shows it, in the right arm.
-            guard let t, mistake(pose, at: t) == nil else { return (Self.posed(pose, right: pose, left: start), nil, t ?? 0, nil) }
-            let part = t < 0.5 ? t * 2 : t * 2 - 1
-            let work = Figure.smooth(keys, at: part)
-            return (t < 0.5 ? Self.posed(work, right: work, left: start) : Self.posed(work, right: start, left: work), nil, part, nil)
+            // The pose already has each arm's own angles. A mistake changes the right arm's.
+            let t = t ?? 0
+            return (Self.posed(pose, right: pose, left: pose), nil, t < 0.5 ? t * 2 : t * 2 - 1, nil)
         case .hold:
             let now = peak + Self.breath * sin(2 * .pi * (t ?? 0))
             var p = Figure.smooth(keys, at: now)

@@ -23,6 +23,9 @@ struct MachineSmithStaging: LoopStaging {
     /// Each rail's distance from the middle.
     let railX: Double
     let grips: [String: HandGrip]
+    /// A stiff-leg deadlift: moved to the rails, the hips may also ride up, so that the knees
+    /// keep the bend the free lift has instead of folding a little more.
+    let stiff: Bool
     let kinds: [PropKind] = [.smith]
     let fixed: [PropPiece]
 
@@ -31,6 +34,7 @@ struct MachineSmithStaging: LoopStaging {
         self.body = body
         self.inner = inner
         self.follow = follow
+        stiff = guide.familyID == "deadlift" && guide.subtypeID == "stiff-leg"
 
         // Where the free bar goes through the loop.
         var path: [(y: Double, z: Double)] = []
@@ -59,7 +63,15 @@ struct MachineSmithStaging: LoopStaging {
         grips = ["r": r, "l": l]
 
         // A free bar's rack would stand where the rails do: only what the body rests on stays.
-        fixed = inner.fixed.filter { abs($0.center[0]) < 0.42 } + Self.rails(x: railX, y: railY)
+        var stops: [PropPiece] = []
+        if guide.familyID == "deadlift", guide.deadliftForm == "rack-pull" {
+            // A rack pull starts from rest: the bar sits on a safety stop on each rail.
+            let top = low.z - radius
+            for m in [-1.0, 1.0] {
+                stops.append(Plan.box(V(m * railX, railY, top - 0.025), (0.07, 0.09, 0.05), .metal))
+            }
+        }
+        fixed = inner.fixed.filter { abs($0.center[0]) < 0.42 } + Self.rails(x: railX, y: railY) + stops
     }
 
     /// The two rails, the posts behind them and the frame that joins them.
@@ -147,7 +159,7 @@ struct MachineSmithStaging: LoopStaging {
             // stand, and the hips ride as high as the legs then reach.
             // A bar on rails cannot slide along itself either: the body keeps under its middle.
             move.x = -bar.center[0]
-            var drop = 0.0
+            var drop = stiff ? Double.infinity : 0.0
             var legs: [(s: String, ankle: V, foot: M, toes: M, pole: V)] = []
             for s in ["r", "l"] {
                 guard let hip = h["femur.\(s)"], let knee = h["shin.\(s)"], let ankle = h["foot.\(s)"] else { continue }
@@ -157,7 +169,7 @@ struct MachineSmithStaging: LoopStaging {
                 drop = min(drop, ankle.z + (hip.z >= ankle.z ? up : -up) - hip.z)
                 legs.append((s, ankle, g["foot.\(s)"] ?? .identity, g["toes.\(s)"] ?? .identity, knee - (hip + ankle) * 0.5))
             }
-            move.z = drop
+            move.z = drop.isFinite ? drop : 0
             for (key, at) in h { h[key] = at + move }
             for leg in legs {
                 let pole = leg.pole.length > 0.02 ? leg.pole : V(0, -1, 0)
