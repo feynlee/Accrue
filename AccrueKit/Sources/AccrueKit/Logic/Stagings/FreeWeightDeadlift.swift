@@ -284,10 +284,11 @@ struct FreeWeightDeadliftStaging: BodyStaging {
             let s = seat(upright.leaning(lean), angle, want)
             var h = lifter.legs(&g, root: s.root)
 
-            // A bar that drifts forward swings out on the arms; the body stays where it was.
+            // A bar that drifts forward swings out on the arms; the body stays where it was. Less
+            // than a degree off the keyframes' course is rounding between them, not a mistake.
             var bar = s.bar
             let drift = min(40, max(0, course.off("shoulderFlex", pose)))
-            if drift > 0, let r = h["humerus.r"], let l = h["humerus.l"] {
+            if drift > 1, let r = h["humerus.r"], let l = h["humerus.l"] {
                 let shoulders = (r + l) * 0.5
                 bar = shoulders + M.x(-drift) * (bar - shoulders)
                 bar.z = max(bar.z, low)
