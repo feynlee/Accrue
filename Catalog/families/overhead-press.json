@@ -1454,7 +1454,7 @@
             "elevation": 0.4,
             "upRot": 48
           },
-          "note": "Arms straight overhead by the ears, palms forward, dumbbells over the shoulders; shoulders shrugged up.",
+          "note": "Each pressing arm straight by the ear, palms forward, dumbbells over the shoulders; shoulders shrugged up.",
           "refs": [
             "barbend-arnold",
             "garagegym-arnold",
@@ -2728,7 +2728,7 @@
             "elevation": 0.4,
             "upRot": 48
           },
-          "note": "Arms straight by the ears, dumbbells over the shoulders, palms still facing each other.",
+          "note": "Each pressing arm straight by the ear, dumbbells over the shoulders, palms still facing each other.",
           "refs": [
             "coachweb-neutral-press",
             "garagegym-db-press",
@@ -3117,18 +3117,18 @@
           "trunk": 0,
           "lumbar": -4,
           "neck": 0,
-          "shoulderFlex": 178,
-          "shoulderAbd": 5,
-          "shoulderRot": 160,
-          "elbowFlex": -9,
-          "forearm": 85,
+          "shoulderFlex": 177,
+          "shoulderAbd": 10,
+          "shoulderRot": 156,
+          "elbowFlex": -8,
+          "forearm": 80,
           "wristExt": 20,
           "scapula": {
             "protraction": 0.1,
             "elevation": 0.4,
             "upRot": 48
           },
-          "note": "Arms straight by the ears, palms forward, dumbbells over the shoulders and not touching; shoulders up a little.",
+          "note": "Each pressing arm straight by the ear, palms forward, dumbbells over the shoulders and not touching; shoulders up a little.",
           "refs": [
             "barbend-db-press",
             "garagegym-db-press",
@@ -3441,7 +3441,7 @@
             "elevation": 0.4,
             "upRot": 48
           },
-          "note": "Arms straight by the ears, hands over the shoulders; shoulders shrugged up.",
+          "note": "Each pressing arm straight by the ear, hands over the shoulders; shoulders shrugged up.",
           "refs": [
             "prehab-band-press",
             "bodylastics-band-press",

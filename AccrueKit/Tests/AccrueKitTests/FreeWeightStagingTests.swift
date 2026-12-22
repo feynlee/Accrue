@@ -374,6 +374,22 @@ struct FreeWeightStagingTests {
         }
     }
 
+    @Test func pressedDumbbellsDoNotTouch() throws {
+        for id in ["0426", "0290", "3690", "4577", "2137", "0427"] {
+            let plan = PropPlan(guide: try guide(id), body: body)
+            for shot in KeyPoses(try guide(id)).shots {
+                let (f, props) = plan.frame(shot.pose, at: shot.start)
+                let up = try at(f, "humerus.r").z
+                for p in props where p.shape == .cylinder && p.center[2] > up {
+                    // The end nearest the middle: along the piece's own axis, or its round side.
+                    let axis = Body3D.M(p.rotation) * V(0, 0, 1)
+                    let half = abs(axis.x) * p.size[2] / 2 + (1 - axis.x * axis.x).squareRoot() * p.size[0] / 2
+                    #expect(abs(p.center[0]) - half > 0.02, "\(id) \(shot.keyframe.phase ?? "")")
+                }
+            }
+        }
+    }
+
     @Test func ezBarPressStaysOverTheMiddleOfTheFoot() throws {
         let plan = try staged("1226")
         #expect(plan.staging is FreeWeightPressStaging && plan.kinds == [.ezBar])
