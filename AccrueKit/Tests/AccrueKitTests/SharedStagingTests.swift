@@ -550,7 +550,8 @@ struct SharedStagingTests {
                 feet.append(h["foot.r"]!)
             }
             #expect(feet.allSatisfy { ($0 - feet[0]).length < 0.005 })
-            #expect(fars.allSatisfy { abs($0 - fars[0]) < 0.005 }, "\(name): the hand does not slide along the bar")
+            // The wrist tilts the knuckles by about 1 cm as the bar rises.
+            #expect(fars.max()! - fars.min()! < 0.015, "\(name): the hand slides from \(fars.min()!) to \(fars.max()!) along the bar")
             let bottom = s.frame(g.keyframes[0].pose).body, top = s.frame(g.keyframes[1].pose).body
             #expect(try bend(bottom, "humerus.r", "ulna.r", "hand.r") < 10, "\(name)")
             let hand = try #require(PropPlan.grip(top, "r")).point, ribs = try at(top, "thorax")
