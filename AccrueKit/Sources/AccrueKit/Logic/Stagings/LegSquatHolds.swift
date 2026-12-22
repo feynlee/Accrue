@@ -566,12 +566,13 @@ extension LegLoad {
             for (s, m) in sides {
                 guard let grip = grips[s], let shoulder = h["humerus.\(s)"], !(single && s == "l") else { continue }
                 if kettlebell {
-                    // The handle in a fist in front of the collarbone, the forearm upright, the
-                    // elbow in at the ribs; the bell rests on the outside of the forearm.
-                    let point = neck + thorax * V(-m * 0.12, -0.2, -0.1)
-                    let along = thorax * V(0, -1, 0)
-                    body.hold(s, grip, at: point, across: along, pole: thorax * V(-m * 0.15, -0.3, -1), &g, h)
-                    held += [point, point + along, point + thorax * V(-m, 0, -0.1).unit]
+                    // The fist in front of the collarbone, the wrist straight, the elbow in at the
+                    // ribs; the bell lies on the back of the forearm (KettlebellHold).
+                    // However far the trunk leans, the forearm stays upright, so the bell stays on it.
+                    let point = neck + V(-m * 0.12, -0.2, -0.1)
+                    guard let bell = KettlebellHold(body, bottomsUp: false)?
+                        .hold(s, body, at: point, pole: V(-m * 0.15, -0.3, -1), &g, h) else { continue }
+                    held += [bell.grip.point, bell.grip.point + bell.grip.across, bell.grip.point + bell.toward]
                 } else {
                     // The handle in front of the shoulder, its back head resting on the top of it,
                     // the elbows pointing ahead at about shoulder height.
@@ -707,8 +708,9 @@ extension LegLoad {
             let n = kettlebell ? 3 : 2
             return stride(from: 0, to: held.count - n + 1, by: n).flatMap { i -> [PropPiece] in
                 let p = held[i], along = held[i + 1] - p
-                // Each bell hangs behind its fist, on the outside of the forearm.
-                return kettlebell ? PropPlan.kettlebell(handle: p, across: along, half: 0.06, toward: held[i + 2] - p)
+                // Each bell lies on the back of its forearm.
+                return kettlebell ? PropPlan.kettlebell(handle: p, across: along, half: KettlebellHold.half, toward: held[i + 2] - p,
+                                                         ball: KettlebellHold.ball, drop: KettlebellHold.drop)
                     : LegWeights.dumbbell(p, along: along)
             }
         case .hang(let kettlebell):
