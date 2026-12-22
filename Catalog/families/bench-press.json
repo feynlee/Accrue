@@ -2063,7 +2063,8 @@
           "cue": "Brace and keep both shoulders down; do not roll toward the weight.",
           "why": "With the weight on one side only, the trunk must resist rotation.",
           "refs": [
-            "santana2007"
+            "barbend-altdb",
+            "hk-dbbench"
           ]
         },
         {
@@ -2142,7 +2143,7 @@
           "fix": "Brace, keep both shoulder blades down, and use a lighter weight.",
           "why": "The twist takes load off the chest and puts it on the low back.",
           "refs": [
-            "santana2007"
+            "barbend-altdb"
           ],
           "phase": "Bottom",
           "pose": {
@@ -3453,7 +3454,8 @@
           "cue": "Brace and keep both shoulders down; do not roll toward the weight.",
           "why": "With the weight on one side only, the trunk must resist rotation.",
           "refs": [
-            "santana2007"
+            "barbend-altdb",
+            "hk-dbbench"
           ]
         },
         {
@@ -3532,7 +3534,7 @@
           "fix": "Brace, keep both shoulder blades down, and use a lighter weight.",
           "why": "The twist takes load off the chest and puts it on the low back.",
           "refs": [
-            "santana2007"
+            "barbend-altdb"
           ],
           "phase": "Bottom",
           "pose": {
@@ -3742,7 +3744,7 @@
           "cue": "Keep the bell straight above the hand; if it tips, stop and put it down.",
           "why": "Balancing the bell keeps the load light and the press slow.",
           "refs": [
-            "noteboom2024"
+            "kb-bottomsup"
           ]
         },
         {
@@ -3750,7 +3752,8 @@
           "cue": "Brace and keep both shoulders down; do not roll toward the weight.",
           "why": "With the weight on one side only, the trunk must resist rotation.",
           "refs": [
-            "santana2007"
+            "barbend-altdb",
+            "hk-dbbench"
           ]
         },
         {
@@ -3829,7 +3832,7 @@
           "fix": "Brace, keep both shoulder blades down, and use a lighter weight.",
           "why": "The twist takes load off the chest and puts it on the low back.",
           "refs": [
-            "santana2007"
+            "barbend-altdb"
           ],
           "phase": "Bottom",
           "pose": {
@@ -3882,7 +3885,6 @@
           },
           "note": "Arms straight, the handles over the shoulders; head, upper back, butt and both feet down.",
           "refs": [
-            "santana2007",
             "faigenbaum2009",
             "noteboom2024"
           ]
@@ -3908,7 +3910,6 @@
           },
           "note": "Halfway down: the handles come down and toward the lower chest; elbows about 45-60° from the sides.",
           "refs": [
-            "santana2007",
             "faigenbaum2009",
             "noteboom2024"
           ]
@@ -3934,7 +3935,6 @@
           },
           "note": "Handles beside the lower chest; forearms vertical, elbows about 45-60° from the sides.",
           "refs": [
-            "santana2007",
             "faigenbaum2009",
             "noteboom2024"
           ]
@@ -3960,7 +3960,6 @@
           },
           "note": "Halfway up: press the handles up and back toward the shoulders; butt and shoulder blades stay down.",
           "refs": [
-            "santana2007",
             "noteboom2024"
           ]
         },
@@ -4417,6 +4416,7 @@
           },
           "note": "Arms straight, the band ends over the shoulders; head, upper back, butt and both feet down.",
           "refs": [
+            "shi2022",
             "faigenbaum2009",
             "noteboom2024"
           ]
@@ -4442,6 +4442,7 @@
           },
           "note": "Halfway down: the band ends come down and toward the lower chest; elbows about 45-60° from the sides.",
           "refs": [
+            "shi2022",
             "faigenbaum2009",
             "noteboom2024"
           ]
@@ -4467,6 +4468,7 @@
           },
           "note": "Band ends beside the lower chest; forearms vertical, elbows about 45-60° from the sides.",
           "refs": [
+            "shi2022",
             "faigenbaum2009",
             "noteboom2024"
           ]
@@ -4492,7 +4494,7 @@
           },
           "note": "Halfway up: press the band ends up and back toward the shoulders; butt and shoulder blades stay down.",
           "refs": [
-            "faigenbaum2009",
+            "shi2022",
             "noteboom2024"
           ]
         },
@@ -7849,7 +7851,8 @@
           "cue": "Brace and keep both shoulders down; do not roll toward the weight.",
           "why": "With the weight on one side only, the trunk must resist rotation.",
           "refs": [
-            "santana2007"
+            "barbend-altdb",
+            "hk-dbbench"
           ]
         },
         {
@@ -7928,7 +7931,7 @@
           "fix": "Brace, keep both shoulder blades down, and use a lighter weight.",
           "why": "The twist takes load off the chest and puts it on the low back.",
           "refs": [
-            "santana2007"
+            "barbend-altdb"
           ],
           "phase": "Bottom",
           "pose": {
@@ -8131,7 +8134,8 @@
           "cue": "Brace and keep both shoulders down; do not roll toward the weight.",
           "why": "With the weight on one side only, the trunk must resist rotation.",
           "refs": [
-            "santana2007"
+            "barbend-altdb",
+            "hk-dbbench"
           ]
         },
         {
@@ -8210,7 +8214,7 @@
           "fix": "Brace, keep both shoulder blades down, and use a lighter weight.",
           "why": "The twist takes load off the chest and puts it on the low back.",
           "refs": [
-            "santana2007"
+            "barbend-altdb"
           ],
           "phase": "Bottom",
           "pose": {
@@ -8261,7 +8265,6 @@
           },
           "note": "Arms straight, the handles over the shoulders; head low, shins hooked under the rollers.",
           "refs": [
-            "santana2007",
             "rep-smith",
             "noteboom2024"
           ]
@@ -8285,7 +8288,6 @@
           },
           "note": "Halfway down: the handles come down and toward the lower chest; elbows about 45-60° from the sides.",
           "refs": [
-            "santana2007",
             "rep-smith",
             "faigenbaum2009",
             "noteboom2024"
@@ -8310,7 +8312,6 @@
           },
           "note": "Handles beside the lower chest; forearms vertical, elbows about 45-60° from the sides.",
           "refs": [
-            "santana2007",
             "rep-smith",
             "faigenbaum2009",
             "noteboom2024"
@@ -8335,7 +8336,6 @@
           },
           "note": "Halfway up: press the handles up and back over the shoulders; legs stay hooked.",
           "refs": [
-            "santana2007",
             "rep-smith",
             "noteboom2024"
           ]
@@ -8522,7 +8522,6 @@
           },
           "note": "Right arm straight, the handle over the shoulder; head low, shins hooked under the rollers.",
           "refs": [
-            "santana2007",
             "hk-dbbench",
             "rep-smith",
             "noteboom2024"
@@ -8547,10 +8546,10 @@
           },
           "note": "Halfway down: the handle comes down and toward the lower chest; elbow about 45-60° from the side.",
           "refs": [
-            "santana2007",
             "hk-dbbench",
             "rep-smith",
-            "faigenbaum2009"
+            "faigenbaum2009",
+            "noteboom2024"
           ]
         },
         {
@@ -8572,10 +8571,10 @@
           },
           "note": "Handle beside the lower chest; forearm vertical, elbow about 45-60° from the side.",
           "refs": [
-            "santana2007",
             "hk-dbbench",
             "rep-smith",
-            "faigenbaum2009"
+            "faigenbaum2009",
+            "noteboom2024"
           ]
         },
         {
@@ -8597,7 +8596,6 @@
           },
           "note": "Halfway up: press the handle up and back over the shoulder; legs stay hooked.",
           "refs": [
-            "santana2007",
             "hk-dbbench",
             "rep-smith",
             "noteboom2024"
@@ -8677,7 +8675,8 @@
           "cue": "Brace and keep both shoulders down; do not roll toward the weight.",
           "why": "With the weight on one side only, the trunk must resist rotation.",
           "refs": [
-            "santana2007"
+            "barbend-altdb",
+            "hk-dbbench"
           ]
         },
         {
@@ -8756,7 +8755,7 @@
           "fix": "Brace, keep both shoulder blades down, and use a lighter weight.",
           "why": "The twist takes load off the chest and puts it on the low back.",
           "refs": [
-            "santana2007"
+            "barbend-altdb"
           ],
           "phase": "Bottom",
           "pose": {
@@ -12232,7 +12231,8 @@
           "cue": "Brace and keep both shoulders down; do not roll toward the weight.",
           "why": "With the weight on one side only, the trunk must resist rotation.",
           "refs": [
-            "santana2007"
+            "barbend-altdb",
+            "hk-dbbench"
           ]
         },
         {
@@ -12311,7 +12311,7 @@
           "fix": "Brace, keep both shoulder blades down, and use a lighter weight.",
           "why": "The twist takes load off the chest and puts it on the low back.",
           "refs": [
-            "santana2007"
+            "barbend-altdb"
           ],
           "phase": "Bottom",
           "pose": {
@@ -12519,7 +12519,8 @@
           "cue": "Brace and keep both shoulders down; do not roll toward the weight.",
           "why": "With the weight on one side only, the trunk must resist rotation.",
           "refs": [
-            "santana2007"
+            "barbend-altdb",
+            "hk-dbbench"
           ]
         },
         {
@@ -12598,7 +12599,7 @@
           "fix": "Brace, keep both shoulder blades down, and use a lighter weight.",
           "why": "The twist takes load off the chest and puts it on the low back.",
           "refs": [
-            "santana2007"
+            "barbend-altdb"
           ],
           "phase": "Bottom",
           "pose": {
@@ -13199,7 +13200,6 @@
           },
           "note": "Arms straight, the handles over the shoulders and upper chest; bench at about 30°, back and butt on the pad.",
           "refs": [
-            "santana2007",
             "cscca-incline",
             "noteboom2024"
           ]
@@ -13224,7 +13224,6 @@
           },
           "note": "Halfway down: the handles come straight down toward the upper chest; elbows about 45-60° from the sides.",
           "refs": [
-            "santana2007",
             "cscca-incline",
             "faigenbaum2009",
             "noteboom2024"
@@ -13250,7 +13249,6 @@
           },
           "note": "Handles beside the upper chest, below the collarbones; forearms vertical, elbows about 45-60° from the sides.",
           "refs": [
-            "santana2007",
             "cscca-incline",
             "faigenbaum2009",
             "noteboom2024"
@@ -13276,7 +13274,6 @@
           },
           "note": "Halfway up: press the handles straight up over the shoulders; back and butt stay on the pad.",
           "refs": [
-            "santana2007",
             "cscca-incline",
             "noteboom2024"
           ]
@@ -13465,7 +13462,6 @@
           },
           "note": "Right arm straight, the handle over the shoulder and upper chest; bench at about 30°, back and butt on the pad.",
           "refs": [
-            "santana2007",
             "hk-dbbench",
             "cscca-incline",
             "noteboom2024"
@@ -13491,10 +13487,10 @@
           },
           "note": "Halfway down: the handle comes straight down toward the upper chest; elbow about 45-60° from the side.",
           "refs": [
-            "santana2007",
             "hk-dbbench",
             "cscca-incline",
-            "faigenbaum2009"
+            "faigenbaum2009",
+            "noteboom2024"
           ]
         },
         {
@@ -13517,10 +13513,10 @@
           },
           "note": "Handle beside the upper chest, below the collarbones; forearm vertical, elbow about 45-60° from the side.",
           "refs": [
-            "santana2007",
             "hk-dbbench",
             "cscca-incline",
-            "faigenbaum2009"
+            "faigenbaum2009",
+            "noteboom2024"
           ]
         },
         {
@@ -13543,7 +13539,6 @@
           },
           "note": "Halfway up: press the handle straight up over the shoulder; back and butt stay on the pad.",
           "refs": [
-            "santana2007",
             "hk-dbbench",
             "cscca-incline",
             "noteboom2024"
@@ -13624,7 +13619,8 @@
           "cue": "Brace and keep both shoulders down; do not roll toward the weight.",
           "why": "With the weight on one side only, the trunk must resist rotation.",
           "refs": [
-            "santana2007"
+            "barbend-altdb",
+            "hk-dbbench"
           ]
         },
         {
@@ -13703,7 +13699,7 @@
           "fix": "Brace, keep both shoulder blades down, and use a lighter weight.",
           "why": "The twist takes load off the chest and puts it on the low back.",
           "refs": [
-            "santana2007"
+            "barbend-altdb"
           ],
           "phase": "Bottom",
           "pose": {
@@ -13755,7 +13751,7 @@
           },
           "note": "Arms straight, the band ends over the shoulders and upper chest; bench at about 30°, back and butt on the pad.",
           "refs": [
-            "faigenbaum2009",
+            "shi2022",
             "cscca-incline",
             "noteboom2024"
           ]
@@ -13780,8 +13776,9 @@
           },
           "note": "Halfway down: the band ends come straight down toward the upper chest; elbows about 45-60° from the sides.",
           "refs": [
-            "faigenbaum2009",
+            "shi2022",
             "cscca-incline",
+            "faigenbaum2009",
             "noteboom2024"
           ]
         },
@@ -13805,8 +13802,9 @@
           },
           "note": "Band ends beside the upper chest, below the collarbones; forearms vertical, elbows about 45-60° from the sides.",
           "refs": [
-            "faigenbaum2009",
+            "shi2022",
             "cscca-incline",
+            "faigenbaum2009",
             "noteboom2024"
           ]
         },
@@ -13830,7 +13828,7 @@
           },
           "note": "Halfway up: press the band ends straight up over the shoulders; back and butt stay on the pad.",
           "refs": [
-            "faigenbaum2009",
+            "shi2022",
             "cscca-incline",
             "noteboom2024"
           ]
@@ -15296,7 +15294,8 @@
           "cue": "Brace and keep both shoulders down; do not roll toward the weight.",
           "why": "With the weight on one side only, the trunk must resist rotation.",
           "refs": [
-            "santana2007"
+            "barbend-altdb",
+            "hk-dbbench"
           ]
         },
         {
@@ -15375,7 +15374,7 @@
           "fix": "Brace, keep both shoulder blades down, and use a lighter weight.",
           "why": "The twist takes load off the chest and puts it on the low back.",
           "refs": [
-            "santana2007",
+            "barbend-altdb",
             "ggr-floor"
           ],
           "phase": "Bottom",
@@ -16126,7 +16125,8 @@
           "cue": "Brace and keep both shoulders down; do not roll toward the weight.",
           "why": "With the weight on one side only, the trunk must resist rotation.",
           "refs": [
-            "santana2007"
+            "barbend-altdb",
+            "hk-dbbench"
           ]
         },
         {
@@ -16205,7 +16205,7 @@
           "fix": "Brace, keep both shoulder blades down, and use a lighter weight.",
           "why": "The twist takes load off the chest and puts it on the low back.",
           "refs": [
-            "santana2007",
+            "barbend-altdb",
             "ggr-floor"
           ],
           "phase": "Bottom",
@@ -16966,7 +16966,8 @@
           "cue": "Brace and keep both shoulders down; do not roll toward the weight.",
           "why": "With the weight on one side only, the trunk must resist rotation.",
           "refs": [
-            "santana2007"
+            "barbend-altdb",
+            "hk-dbbench"
           ]
         },
         {
@@ -17045,7 +17046,7 @@
           "fix": "Brace, keep both shoulder blades down, and use a lighter weight.",
           "why": "The twist takes load off the chest and puts it on the low back.",
           "refs": [
-            "santana2007",
+            "barbend-altdb",
             "ggr-floor"
           ],
           "phase": "Bottom",
@@ -17258,7 +17259,7 @@
           "cue": "Keep the bell straight above the hand; if it tips, stop and put it down.",
           "why": "Balancing the bell keeps the load light and the press slow.",
           "refs": [
-            "noteboom2024"
+            "kb-bottomsup"
           ]
         },
         {
@@ -17266,7 +17267,8 @@
           "cue": "Brace and keep both shoulders down; do not roll toward the weight.",
           "why": "With the weight on one side only, the trunk must resist rotation.",
           "refs": [
-            "santana2007"
+            "barbend-altdb",
+            "hk-dbbench"
           ]
         },
         {
@@ -17345,7 +17347,7 @@
           "fix": "Brace, keep both shoulder blades down, and use a lighter weight.",
           "why": "The twist takes load off the chest and puts it on the low back.",
           "refs": [
-            "santana2007",
+            "barbend-altdb",
             "ggr-floor"
           ],
           "phase": "Bottom",
@@ -18094,7 +18096,8 @@
           "cue": "Brace and keep both shoulders down; do not roll toward the weight.",
           "why": "With the weight on one side only, the trunk must resist rotation.",
           "refs": [
-            "santana2007"
+            "barbend-altdb",
+            "hk-dbbench"
           ]
         },
         {
@@ -18168,7 +18171,7 @@
           "fix": "Brace, keep both shoulder blades down, and use a lighter weight.",
           "why": "The twist takes load off the chest and puts it on the low back.",
           "refs": [
-            "santana2007"
+            "barbend-altdb"
           ],
           "phase": "Bottom",
           "pose": {
@@ -18381,7 +18384,8 @@
           "cue": "Brace and keep both shoulders down; do not roll toward the weight.",
           "why": "With the weight on one side only, the trunk must resist rotation.",
           "refs": [
-            "santana2007"
+            "barbend-altdb",
+            "hk-dbbench"
           ]
         },
         {
@@ -18455,7 +18459,7 @@
           "fix": "Brace, keep both shoulder blades down, and use a lighter weight.",
           "why": "The twist takes load off the chest and puts it on the low back.",
           "refs": [
-            "santana2007"
+            "barbend-altdb"
           ],
           "phase": "Bottom",
           "pose": {
@@ -18508,7 +18512,6 @@
           },
           "note": "Arms straight, the handles over the shoulders; head and upper back on the ball, hips up, feet flat.",
           "refs": [
-            "santana2007",
             "mands-ballpress",
             "noteboom2024"
           ]
@@ -18534,7 +18537,6 @@
           },
           "note": "Halfway down: the handles come down toward the chest; elbows about 45-60° from the sides.",
           "refs": [
-            "santana2007",
             "mands-ballpress",
             "faigenbaum2009",
             "noteboom2024"
@@ -18561,7 +18563,6 @@
           },
           "note": "Handles beside the chest; forearms vertical, elbows about 45-60° from the sides.",
           "refs": [
-            "santana2007",
             "mands-ballpress",
             "faigenbaum2009",
             "noteboom2024"
@@ -18588,7 +18589,6 @@
           },
           "note": "Halfway up: press the handles up over the shoulders; hips up, ball still.",
           "refs": [
-            "santana2007",
             "mands-ballpress",
             "noteboom2024"
           ]
@@ -18774,7 +18774,6 @@
           },
           "note": "Right arm straight, the handle over the shoulder; head and upper back on the ball, hips up, feet flat.",
           "refs": [
-            "santana2007",
             "hk-dbbench",
             "mands-ballpress",
             "noteboom2024"
@@ -18801,10 +18800,10 @@
           },
           "note": "Halfway down: the handle comes down toward the chest; elbow about 45-60° from the side.",
           "refs": [
-            "santana2007",
             "hk-dbbench",
             "mands-ballpress",
-            "faigenbaum2009"
+            "faigenbaum2009",
+            "noteboom2024"
           ]
         },
         {
@@ -18828,10 +18827,10 @@
           },
           "note": "Handle beside the chest; forearm vertical, elbow about 45-60° from the side.",
           "refs": [
-            "santana2007",
             "hk-dbbench",
             "mands-ballpress",
-            "faigenbaum2009"
+            "faigenbaum2009",
+            "noteboom2024"
           ]
         },
         {
@@ -18855,7 +18854,6 @@
           },
           "note": "Halfway up: press the handle up over the shoulder; hips up, ball still.",
           "refs": [
-            "santana2007",
             "hk-dbbench",
             "mands-ballpress",
             "noteboom2024"
@@ -18937,7 +18935,8 @@
           "cue": "Brace and keep both shoulders down; do not roll toward the weight.",
           "why": "With the weight on one side only, the trunk must resist rotation.",
           "refs": [
-            "santana2007"
+            "barbend-altdb",
+            "hk-dbbench"
           ]
         },
         {
@@ -19011,7 +19010,7 @@
           "fix": "Brace, keep both shoulder blades down, and use a lighter weight.",
           "why": "The twist takes load off the chest and puts it on the low back.",
           "refs": [
-            "santana2007"
+            "barbend-altdb"
           ],
           "phase": "Bottom",
           "pose": {
@@ -19484,7 +19483,8 @@
           "cue": "Brace and keep both shoulders down; do not roll toward the weight.",
           "why": "With the weight on one side only, the trunk must resist rotation.",
           "refs": [
-            "santana2007"
+            "barbend-altdb",
+            "hk-dbbench"
           ]
         },
         {
@@ -19558,7 +19558,7 @@
           "fix": "Brace, keep both shoulder blades down, and use a lighter weight.",
           "why": "The twist takes load off the chest and puts it on the low back.",
           "refs": [
-            "santana2007"
+            "barbend-altdb"
           ],
           "phase": "Bottom",
           "pose": {
@@ -19768,7 +19768,8 @@
           "cue": "Brace and keep both shoulders down; do not roll toward the weight.",
           "why": "With the weight on one side only, the trunk must resist rotation.",
           "refs": [
-            "santana2007"
+            "barbend-altdb",
+            "hk-dbbench"
           ]
         },
         {
@@ -19842,7 +19843,7 @@
           "fix": "Brace, keep both shoulder blades down, and use a lighter weight.",
           "why": "The twist takes load off the chest and puts it on the low back.",
           "refs": [
-            "santana2007"
+            "barbend-altdb"
           ],
           "phase": "Bottom",
           "pose": {
@@ -19894,10 +19895,10 @@
           },
           "note": "Right arm straight, the handle over the shoulder; back and head on the ball at an incline, hips low, feet flat.",
           "refs": [
-            "santana2007",
             "hk-dbbench",
             "cscca-incline",
-            "mands-ballpress"
+            "mands-ballpress",
+            "noteboom2024"
           ]
         },
         {
@@ -19920,10 +19921,10 @@
           },
           "note": "Halfway down: the handle comes straight down toward the upper chest; elbow about 45-60° from the side.",
           "refs": [
-            "santana2007",
             "hk-dbbench",
             "cscca-incline",
-            "mands-ballpress"
+            "mands-ballpress",
+            "faigenbaum2009"
           ]
         },
         {
@@ -19946,10 +19947,10 @@
           },
           "note": "Handle beside the upper chest; forearm vertical, elbow about 45-60° from the side.",
           "refs": [
-            "santana2007",
             "hk-dbbench",
             "cscca-incline",
-            "mands-ballpress"
+            "mands-ballpress",
+            "faigenbaum2009"
           ]
         },
         {
@@ -19972,10 +19973,10 @@
           },
           "note": "Halfway up: press the handle straight up over the shoulder; hips and ball stay still.",
           "refs": [
-            "santana2007",
             "hk-dbbench",
             "cscca-incline",
-            "mands-ballpress"
+            "mands-ballpress",
+            "noteboom2024"
           ]
         },
         {
@@ -20053,7 +20054,8 @@
           "cue": "Brace and keep both shoulders down; do not roll toward the weight.",
           "why": "With the weight on one side only, the trunk must resist rotation.",
           "refs": [
-            "santana2007"
+            "barbend-altdb",
+            "hk-dbbench"
           ]
         },
         {
@@ -20127,7 +20129,7 @@
           "fix": "Brace, keep both shoulder blades down, and use a lighter weight.",
           "why": "The twist takes load off the chest and puts it on the low back.",
           "refs": [
-            "santana2007"
+            "barbend-altdb"
           ],
           "phase": "Bottom",
           "pose": {
@@ -21250,7 +21252,7 @@
           "cue": "Keep both shoulders against the pad; do not turn toward the pressing arm.",
           "why": "With one arm loaded, the trunk must resist rotation.",
           "refs": [
-            "santana2007"
+            "barbend-altdb"
           ]
         },
         {
@@ -21428,7 +21430,7 @@
           "cue": "Loop the same band on each lever arm; press through to straight arms.",
           "why": "A stretched band adds load near the end of the press.",
           "refs": [
-            "ace-seatedchest"
+            "shi2022"
           ]
         },
         {
@@ -22112,7 +22114,7 @@
           "cue": "Keep both shoulders against the pad; do not turn toward the pressing arm.",
           "why": "With one arm loaded, the trunk must resist rotation.",
           "refs": [
-            "santana2007"
+            "barbend-altdb"
           ]
         },
         {
@@ -22373,7 +22375,8 @@
           "ankleDorsiL": -25,
           "note": "Split stance, back heel up, trunk leaning slightly in; arms straight in front at shoulder height, the band taut from behind.",
           "refs": [
-            "santana2007"
+            "santana2007",
+            "fitwill-bandstand"
           ]
         },
         {
@@ -22400,6 +22403,7 @@
           "note": "Hands beside the chest, elbows about 45-60° from the sides; the trunk stays still, back heel up.",
           "refs": [
             "santana2007",
+            "fitwill-bandstand",
             "faigenbaum2009"
           ]
         },
@@ -23276,7 +23280,8 @@
           "ankleDorsiL": -25,
           "note": "Split stance, trunk leaning slightly in; arms straight forward and up about 30°, hands at head height, the band taut.",
           "refs": [
-            "santana2007"
+            "santana2007",
+            "fitwill-bandincline"
           ]
         },
         {
@@ -23303,6 +23308,7 @@
           "note": "Hands beside the upper chest, elbows about 45-60° from the sides; the trunk stays still, back heel up.",
           "refs": [
             "santana2007",
+            "fitwill-bandincline",
             "faigenbaum2009"
           ]
         },
@@ -23339,7 +23345,7 @@
         }
       ],
       "setup": [
-        "Anchor the band behind you at chest height or lower, one end in each hand; step forward until it is taut.",
+        "Anchor the band behind you at lower-chest height, one end in each hand; step forward until it is taut.",
         "Stand in a split stance, one foot a step ahead, knees soft, back heel up.",
         "Hands beside your upper chest; brace the abs, shoulder blades back and down."
       ],
@@ -23462,7 +23468,8 @@
           "wristExtL": 10,
           "note": "Split stance, trunk leaning slightly in; right arm straight in front at shoulder height, left hand beside the chest.",
           "refs": [
-            "santana2007"
+            "santana2007",
+            "fitwill-bandstand"
           ]
         },
         {
@@ -23495,6 +23502,7 @@
           "note": "The arms swap: left arm straight in front at shoulder height, right hand beside the chest; hips and trunk stay square.",
           "refs": [
             "santana2007",
+            "fitwill-bandstand",
             "faigenbaum2009"
           ]
         },
@@ -23563,7 +23571,7 @@
           "cue": "One hand goes out as the other comes back; both move under control.",
           "why": "The band pulls on both arms the whole time, so neither may let go.",
           "refs": [
-            "santana2007"
+            "fitwill-bandstand"
           ]
         },
         {
@@ -24782,7 +24790,8 @@
           },
           "note": "Kneeling tall, toes tucked and heels up, trunk leaning slightly into the press; arms straight forward and up about 30°.",
           "refs": [
-            "santana2007"
+            "santana2007",
+            "fitwill-kneel"
           ]
         },
         {
@@ -24807,7 +24816,8 @@
           "note": "Hands beside the upper chest, elbows about 45-60° from the sides; hips and trunk stay still.",
           "refs": [
             "santana2007",
-            "faigenbaum2009"
+            "faigenbaum2009",
+            "fitwill-kneel"
           ]
         },
         {
@@ -30412,7 +30422,8 @@
           },
           "note": "Split stance, back heel up, trunk leaning slightly in; arms straight forward and up about 20°, hands at face height.",
           "refs": [
-            "santana2007"
+            "santana2007",
+            "fitwill-lowcable"
           ],
           "ankleDorsi": 10,
           "ankleDorsiL": -25
@@ -30439,7 +30450,8 @@
           "note": "Hands beside the upper chest, elbows about 45-60° from the sides; trunk stays still; back heel up.",
           "refs": [
             "santana2007",
-            "faigenbaum2009"
+            "faigenbaum2009",
+            "fitwill-lowcable"
           ],
           "ankleDorsi": 10,
           "ankleDorsiL": -25
@@ -30552,7 +30564,8 @@
           "cue": "Press forward and up to face height.",
           "why": "Pressing up from low works the upper chest more.",
           "refs": [
-            "rodriguezridao2020"
+            "rodriguezridao2020",
+            "fitwill-lowcable"
           ]
         },
         {
@@ -30593,7 +30606,8 @@
           },
           "note": "The pressing shoulder turns forward with the trunk; arm straight in front at shoulder height.",
           "refs": [
-            "santana2007"
+            "santana2007",
+            "ace-rotpress"
           ],
           "trunkRot": 25,
           "ankleDorsi": 10,
@@ -30620,7 +30634,8 @@
           },
           "note": "Trunk turned back toward the cable, the hand beside the chest, elbow about 45-60° from the side.",
           "refs": [
-            "santana2007"
+            "santana2007",
+            "ace-rotpress"
           ],
           "trunkRot": -20,
           "ankleDorsi": 10,
@@ -30715,10 +30730,10 @@
       "cues": [
         {
           "joint": "trunk",
-          "cue": "Let the trunk turn as the hand presses forward; the hips stay square.",
+          "cue": "Let the trunk turn with the press and turn back as the hand returns.",
           "why": "The turn adds the trunk's rotation to the press.",
           "refs": [
-            "santana2007"
+            "ace-rotpress"
           ]
         },
         {
@@ -33239,6 +33254,11 @@
       "url": "https://barbend.com/guillotine-press/"
     },
     {
+      "key": "ace-rotpress",
+      "cite": "American Council on Exercise. Standing single-arm rotational press. Exercise library.",
+      "url": "https://www.acefitness.org/resources/everyone/exercise-library/339/standing-single-arm-rotational-press/"
+    },
+    {
       "key": "ace-seatedcable",
       "cite": "American Council on Exercise. Seated cable press. Exercise library.",
       "url": "https://www.acefitness.org/education-and-resources/lifestyle/exercise-library/165/seated-cable-press"
@@ -33274,9 +33294,19 @@
       "url": "https://fitwill.app/exercise/4076/band-cross-body-one-arm-chest-press/"
     },
     {
+      "key": "fitwill-bandincline",
+      "cite": "Fitwill. Band standing incline chest press. Exercise library.",
+      "url": "https://fitwill.app/exercise/0923/band-standing-incline-chest-press/"
+    },
+    {
       "key": "fitwill-bandlowpress",
       "cite": "Fitwill. Band low chest press (anchor high behind, press forward and slightly down). Exercise library.",
       "url": "https://fitwill.app/exercise/4074/band-low-chest-press/"
+    },
+    {
+      "key": "fitwill-bandstand",
+      "cite": "Fitwill. Band standing chest press. Exercise library.",
+      "url": "https://fitwill.app/exercise/3780/band-standing-chest-press/"
     },
     {
       "key": "fitwill-cableclose",
@@ -33287,6 +33317,16 @@
       "key": "fitwill-closestand",
       "cite": "Fitwill. Cable standing close press. Exercise library.",
       "url": "https://fitwill.app/exercise/3363/cable-standing-close-press/"
+    },
+    {
+      "key": "fitwill-kneel",
+      "cite": "Fitwill. Band kneeling incline press. Exercise library (kneeling tall, press forward and slightly up).",
+      "url": "https://fitwill.app/exercise/4684/band-kneeling-incline-press/"
+    },
+    {
+      "key": "fitwill-lowcable",
+      "cite": "Fitwill. Cable low chest press. Exercise library.",
+      "url": "https://fitwill.app/exercise/5814/cable-low-chest-press/"
     },
     {
       "key": "fitwill-smithjm",
@@ -33314,6 +33354,11 @@
       "url": "https://us.humankinetics.com/blogs/excerpt/how-to-perform-a-dumbbell-bench-press"
     },
     {
+      "key": "kb-bottomsup",
+      "cite": "BarBend. Bottoms-up kettlebell press: how to, benefits and the floor version.",
+      "url": "https://barbend.com/bottoms-up-kettlebell-press/"
+    },
+    {
       "key": "motra-altdb",
       "cite": "Motra. Dumbbell alternating bench press. Exercise library.",
       "url": "https://motra.com/exercises/dumbbellAlternatingBenchPress"
@@ -33332,6 +33377,11 @@
       "key": "santana2007",
       "cite": "Santana JC, Vera-Garcia FJ, McGill SM. A kinetic and electromyographic comparison of the standing cable press and bench press. J Strength Cond Res. 2007;21(4):1271-1277.",
       "url": "https://www.backfitpro.com/medical-scientific-articles/2007/Santana-and-McGill.pdf"
+    },
+    {
+      "key": "shi2022",
+      "cite": "Shi L, Cai Z, Chen S, Han D. Acute effects of variable resistance training on force, velocity, and power measures: a systematic review and meta-analysis. PeerJ. 2022;10:e13870.",
+      "url": "https://doi.org/10.7717/peerj.13870"
     }
   ],
   "confidence": "high"

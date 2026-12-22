@@ -1771,5 +1771,33 @@
  "fitwill-bandcross": {
   "cite": "Fitwill. Band cross body one arm chest press. Exercise library.",
   "url": "https://fitwill.app/exercise/4076/band-cross-body-one-arm-chest-press/"
+ },
+ "fitwill-lowcable": {
+  "cite": "Fitwill. Cable low chest press. Exercise library.",
+  "url": "https://fitwill.app/exercise/5814/cable-low-chest-press/"
+ },
+ "fitwill-bandstand": {
+  "cite": "Fitwill. Band standing chest press. Exercise library.",
+  "url": "https://fitwill.app/exercise/3780/band-standing-chest-press/"
+ },
+ "ace-rotpress": {
+  "cite": "American Council on Exercise. Standing single-arm rotational press. Exercise library.",
+  "url": "https://www.acefitness.org/resources/everyone/exercise-library/339/standing-single-arm-rotational-press/"
+ },
+ "fitwill-bandincline": {
+  "cite": "Fitwill. Band standing incline chest press. Exercise library.",
+  "url": "https://fitwill.app/exercise/0923/band-standing-incline-chest-press/"
+ },
+ "kb-bottomsup": {
+  "cite": "BarBend. Bottoms-up kettlebell press: how to, benefits and the floor version.",
+  "url": "https://barbend.com/bottoms-up-kettlebell-press/"
+ },
+ "shi2022": {
+  "cite": "Shi L, Cai Z, Chen S, Han D. Acute effects of variable resistance training on force, velocity, and power measures: a systematic review and meta-analysis. PeerJ. 2022;10:e13870.",
+  "url": "https://doi.org/10.7717/peerj.13870"
+ },
+ "fitwill-kneel": {
+  "cite": "Fitwill. Band kneeling incline press. Exercise library (kneeling tall, press forward and slightly up).",
+  "url": "https://fitwill.app/exercise/4684/band-kneeling-incline-press/"
  }
 }
