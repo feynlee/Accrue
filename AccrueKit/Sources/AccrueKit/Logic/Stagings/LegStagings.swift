@@ -551,7 +551,10 @@ struct SquatStaging: BodyStaging {
         func solve(_ pose: JointPose) -> (frame: BodyFrame, held: [V]) {
             var pose = pose
             // Raised heels add their tilt to what the ankles allow.
-            let limit = LegMoves.lowered(pose) ? nil : shinLimit.map { $0 + heelRise(pose) }
+            // Knees that cave in tilt the shins inward as well as forward: only the forward part is
+            // the ankle's, so a deep squat that caves in stays about as deep.
+            let caved = max(0, -(depth.off("hipAbd", pose) + depth.off("hipRot", pose)))
+            let limit = LegMoves.lowered(pose) ? nil : shinLimit.map { $0 + heelRise(pose) + min(15, 0.5 * caved) }
             // Too deep for the weight, the seat or the ankles: the squat stops where the weight
             // reaches its lowest, where the hips sit on a bench, or where the ankles bend no more.
             func fits(_ made: (frame: BodyFrame, held: [V])) -> Bool {
