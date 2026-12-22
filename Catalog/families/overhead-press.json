@@ -1631,7 +1631,7 @@
         {
           "t": 0.4,
           "phase": "Press",
-          "trunk": 10,
+          "trunk": 25,
           "hipFlex": 0,
           "hipFlexL": 105,
           "kneeFlex": 90,
@@ -1691,8 +1691,8 @@
           "fix": "Squeeze your glutes, ribs down.",
           "why": "It turns the press into an incline press and loads the lower back.",
           "pose": {
-            "trunk": -15,
-            "lumbar": -20
+            "trunk": -26,
+            "lumbar": -26
           },
           "detect": {
             "metric": "lumbar",
