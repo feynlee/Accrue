@@ -1807,5 +1807,225 @@
  "strongfirst-kbpress": {
   "cite": "Iardella S. The 3 key distinctions of the kettlebell press. StrongFirst.",
   "url": "https://www.strongfirst.com/?p=58626"
+ },
+ "hanen2025": {
+  "cite": "Hanen NC, Ben Mansour K, Ertel GN, Duchene Y, Gauchard GC. Biomechanical analysis of conventional and sumo deadlift. Front Bioeng Biotechnol. 2025;13:1597209.",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12148905/"
+ },
+ "escamilla2001": {
+  "cite": "Escamilla RF, Lowry TM, Osbahr DC, Speer KP. Biomechanical analysis of the deadlift during the 1999 Special Olympics World Games. Biomechanics Symposia 2001, University of San Francisco: 63-67.",
+  "url": "https://ojs.ub.uni-konstanz.de/cpa/article/view/3819"
+ },
+ "rippetoe2020": {
+  "cite": "Rippetoe M. The primary start position error in the deadlift. Starting Strength, June 2020.",
+  "url": "https://startingstrength.com/training/the-primary-start-position-error-in-the-deadlift"
+ },
+ "stronglifts-deadlift": {
+  "cite": "Mehdi. How to deadlift with proper form: the definitive guide. StrongLifts. Accessed 2026-11-27.",
+  "url": "https://stronglifts.com/deadlift/"
+ },
+ "nsca2019rdl": {
+  "cite": "NSCA. Romanian deadlift (RDL). Excerpt from Exercise Technique Manual for Resistance Training, 3rd ed. Kinetic Select, 2019.",
+  "url": "https://www.nsca.com/education/articles/kinetic-select/romanian-deadlift-rdl/"
+ },
+ "strengthlog-pullthrough": {
+  "cite": "StrengthLog. How to do cable pull-through: muscles worked and proper form. Accessed 2026-11-27.",
+  "url": "https://www.strengthlog.com/cable-pull-through/"
+ },
+ "camara2016": {
+  "cite": "Camara KD, Coburn JW, Dunnick DD, Brown LE, Galpin AJ, Costa PB. An examination of muscle activation and power characteristics while performing the deadlift exercise with straight and hexagonal barbells. J Strength Cond Res. 2016;30(5):1183-1188.",
+  "url": "https://pubmed.ncbi.nlm.nih.gov/26840440/"
+ },
+ "strengthlog-trapbar": {
+  "cite": "StrengthLog. How to do trap bar deadlift with low handles. Accessed 2026-11-27.",
+  "url": "https://www.strengthlog.com/trap-bar-deadlift-with-low-handles/"
+ },
+ "strengthlog-sldl": {
+  "cite": "StrengthLog. How to do stiff-legged deadlifts: muscles worked and proper form. Accessed 2026-11-28.",
+  "url": "https://www.strengthlog.com/stiff-legged-deadlift/"
+ },
+ "catalyst-staggered-rdl": {
+  "cite": "Catalyst Athletics. Staggered RDL: exercise description. Accessed 2026-11-28.",
+  "url": "https://catalystathletics.com/exercise/721/Staggered-RDL/"
+ },
+ "nfpt-kickstand-rdl": {
+  "cite": "National Federation of Professional Trainers. How to do a kickstand Romanian deadlift. Accessed 2026-11-28.",
+  "url": "https://www.nfpt.com/?p=64619"
+ },
+ "robertson-kickstand-rdl": {
+  "cite": "Robertson M. How to kickstand RDL. Robertson Training Systems. Accessed 2026-11-28.",
+  "url": "https://robertsontrainingsystems.com/?p=4889"
+ },
+ "miller2021imtp": {
+  "cite": "Miller BA, Arroyo E, Tagesen EC, Jajtner AR. Relationships between hex bar deadlift one-repetition maximum and maximal isometric pulls. Int J Exerc Sci. 2021;15(4):45-57.",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9987429/"
+ },
+ "montano2021": {
+  "cite": "Montano J, Torossian E, Martinez VGF, et al. Different barbell height positions affect maximal isometric deadlift force and subsequent squat jump performance in recreationally-trained men. Int J Exerc Sci. 2021;14(4):1247-1255.",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8758167/"
+ },
+ "masterclass-db-deadlift": {
+  "cite": "MasterClass. Dumbbell deadlift guide: how to master the dumbbell deadlift. Accessed 2026-11-28.",
+  "url": "https://www.masterclass.com/articles/dumbbell-deadlift-guide"
+ },
+ "masterclass-suitcase": {
+  "cite": "MasterClass. Suitcase deadlift guide. Accessed 2026-11-28.",
+  "url": "https://www.masterclass.com/articles/suitcase-deadlift-guide"
+ },
+ "garagegym-suitcase": {
+  "cite": "Garage Gym Reviews. Suitcase deadlift: how to do it, muscles worked and benefits. Accessed 2026-11-28.",
+  "url": "https://www.garagegymreviews.com/suitcase-deadlift"
+ },
+ "coachweb-rdl-row": {
+  "cite": "Coach. How to do the Romanian deadlift to row. Accessed 2026-11-28.",
+  "url": "https://www.coachweb.com/exercises/full-body-workouts/2672/combination-3-romanian-deadlift-row"
+ },
+ "loadmuscle-db-deadlift-row": {
+  "cite": "LoadMuscle. Dumbbell deadlift bent over row: exercise guide. Accessed 2026-11-28.",
+  "url": "https://loadmuscle.com/exercises/dumbbell-deadlift-bent-over-row"
+ },
+ "fitnessvolt-landmine-rdl": {
+  "cite": "Fitness Volt. Landmine RDLs: target your hamstrings, glutes, and core. Accessed 2026-11-28.",
+  "url": "https://fitnessvolt.com/landmine-rdls/"
+ },
+ "yourhouse-landmine": {
+  "cite": "Your House Fitness. Exercise tutorial: landmine deadlift. Accessed 2026-11-28.",
+  "url": "https://www.yourhousefitness.com/blog/exercise-tutorial-landmine-deadlift"
+ },
+ "powerliftingtechnique-reverse-band": {
+  "cite": "Powerlifting Technique. Reverse band deadlift: how to set up and use it. Accessed 2026-11-28.",
+  "url": "https://powerliftingtechnique.com/reverse-band-deadlift/"
+ },
+ "rusin-reverse-band": {
+  "cite": "Rusin J. How to use the lightening band (reverse band) method. Accessed 2026-11-28.",
+  "url": "https://drjohnrusin.com/how-to-use-the-lightening-band-aka-reverse-band-method"
+ },
+ "barbend-jefferson": {
+  "cite": "BarBend. Jefferson deadlift: how to, benefits, muscles worked. Accessed 2026-11-28.",
+  "url": "https://barbend.com/jefferson-deadlift"
+ },
+ "garagegym-jefferson": {
+  "cite": "Garage Gym Builder. Jefferson deadlift: when, why and how to perform this lift. Accessed 2026-11-28.",
+  "url": "https://garagegymbuilder.com/jefferson-deadlift"
+ },
+ "masterclass-jefferson": {
+  "cite": "MasterClass. How to do Jefferson squats with perfect form. Accessed 2026-11-28.",
+  "url": "https://www.masterclass.com/articles/jefferson-squat-guide"
+ },
+ "usawa-jefferson": {
+  "cite": "USAWA (United States All-Round Weightlifting Association). Jefferson lift technique (rule 18). Accessed 2026-11-28.",
+  "url": "https://usawa.com/?p=8520"
+ },
+ "bodybuilding-one-arm-side-deadlift": {
+  "cite": "Bodybuilding.com. Single-arm side deadlift. Accessed 2026-11-28.",
+  "url": "https://bodybuilding.com/exercises/one-arm-side-deadlift"
+ },
+ "breakingmuscle-one-hand-deadlift": {
+  "cite": "Breaking Muscle. Test grip strength and balance with the one-hand deadlift. Accessed 2026-11-28.",
+  "url": "https://breakingmuscle.com/test-grip-strength-and-balance-with-the-one-hand-deadlift/"
+ },
+ "loadmuscle-band-deadlift-row": {
+  "cite": "LoadMuscle. Band deadlift with single arm row. Accessed 2026-11-28.",
+  "url": "https://loadmuscle.com/exercises/band-deadlift-with-single-arm-row"
+ },
+ "loadmuscle-resistance-band-deadlift-row": {
+  "cite": "LoadMuscle. Resistance band deadlift with single arm row. Accessed 2026-11-28.",
+  "url": "https://loadmuscle.com/exercises/resistance-band-deadlift-with-single-arm-row"
+ },
+ "masterclass-hack-squat": {
+  "cite": "MasterClass. Hack squat guide: how to do barbell hack squats. Accessed 2026-11-28.",
+  "url": "https://www.masterclass.com/articles/hack-squat-exercise-guide"
+ },
+ "mikolo-behind-back-deadlift": {
+  "cite": "Gym Mikolo. The behind-the-back deadlift: a unique variation for strength and stability. Accessed 2026-11-28.",
+  "url": "https://gym-mikolo.com/blogs/home-gym/the-behind-the-back-deadlift-a-unique-variation-for-strength-and-stability"
+ },
+ "loadmuscle-behind-back-deadlift": {
+  "cite": "LoadMuscle. Barbell behind the back deadlift. Accessed 2026-11-28.",
+  "url": "https://loadmuscle.com/exercises/barbell-behind-the-back-deadlift"
+ },
+ "sussex-deadlift": {
+  "cite": "University of Sussex Sport. Barbell deadlift: teaching points (exercise sheet). Accessed 2026-12-22.",
+  "url": "https://www.sussex.ac.uk/sport/documents/barbell-deadlift.pdf"
+ },
+ "sussex-trap-bar": {
+  "cite": "University of Sussex Sport. Trap bar deadlift: teaching points (exercise sheet). Accessed 2026-12-22.",
+  "url": "https://www.sussex.ac.uk/sport/documents/trap-bar-deadlift.pdf"
+ },
+ "nasm-kb-deadlift": {
+  "cite": "NASM. Kettlebell deadlift. Exercise library. Accessed 2026-12-22.",
+  "url": "https://www.nasm.org/resource-center/exercise-library/kettlebell-deadlift"
+ },
+ "barbend-kb-deadlift": {
+  "cite": "BarBend. Kettlebell deadlift: how to, muscles worked and benefits. Accessed 2026-12-22.",
+  "url": "https://barbend.com/kettlebell-deadlift"
+ },
+ "fitwill-db-sumo-deadlift": {
+  "cite": "Fitwill. Dumbbell sumo deadlift: exercise guide. Accessed 2026-12-22.",
+  "url": "https://fitwill.app/exercise/8192/dumbbell-sumo-deadlift/"
+ },
+ "sweat-db-sumo-deadlift": {
+  "cite": "Sweat. Dumbbell sumo deadlift. Exercise library. Accessed 2026-12-22.",
+  "url": "https://www.sweat.com/exercises/dumbbell-sumo-deadlift"
+ },
+ "fitwill-db-sumo-pull-through": {
+  "cite": "Fitwill. Dumbbell sumo pull through: exercise guide. Accessed 2026-12-22.",
+  "url": "https://fitwill.app/exercise/2808/dumbbell-sumo-pull-through/"
+ },
+ "loadmuscle-db-sumo-pull-through": {
+  "cite": "LoadMuscle. Dumbbell sumo pull through: exercise guide. Accessed 2026-12-22.",
+  "url": "https://loadmuscle.com/exercises/dumbbell-sumo-pull-through"
+ },
+ "muscleandstrength-db-deadlift": {
+  "cite": "Muscle & Strength. Dumbbell deadlift: exercise guide. Accessed 2026-12-22.",
+  "url": "https://www.muscleandstrength.com/exercises/dumbbell-deadlift.html"
+ },
+ "strengthlog-rack-pull": {
+  "cite": "StrengthLog. How to rack pull: muscles worked and proper form. Accessed 2026-12-22.",
+  "url": "https://www.strengthlog.com/rack-pull/"
+ },
+ "barbend-rack-pulls": {
+  "cite": "BarBend. Rack pulls: how to, muscles worked and benefits. Accessed 2026-12-22.",
+  "url": "https://barbend.com/rack-pulls/"
+ },
+ "trx-band-deadlift": {
+  "cite": "TRX Training. Resistance band deadlifts: how to. Accessed 2026-12-22.",
+  "url": "https://www.trxtraining.com/blogs/news/resistance-band-deadlifts"
+ },
+ "nfpt-band-deadlift-row": {
+  "cite": "National Federation of Professional Trainers. Instructions: resistance band deadlift row. Accessed 2026-12-22.",
+  "url": "https://nfpt.com/instructions-resistance-band-deadlift-row/"
+ },
+ "onnit-suitcase": {
+  "cite": "Onnit Academy. Barbell exercise: 1-arm suitcase deadlift. Accessed 2026-12-22.",
+  "url": "https://www.onnit.com/academy/barbell-exercise-1-arm-suitcase-deadlift"
+ },
+ "jo2022hexbar": {
+  "cite": "Jo E, Valenzuela KA, Leyva W, Rivera J, Tomlinson K, Zeitz E. Electromyographic examination of hip and knee extension hex bar exercises varied by starting knee and torso angles. Int J Exerc Sci. 2022;15(1):541-551.",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9022700/"
+ },
+ "ramirez2022": {
+  "cite": "Ramirez VJ, Bazrgari B, Gao F, Samaan M. Low back biomechanics during repetitive deadlifts: a narrative review. IISE Trans Occup Ergon Hum Factors. 2022;10(1):34-46.",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9837526/"
+ },
+ "fitwill-kneeling-pullthrough": {
+  "cite": "Fitwill. Cable kneeling pull through: exercise guide. Accessed 2026-12-22.",
+  "url": "https://fitwill.app/exercise/3352/cable-kneeling-pull-through/"
+ },
+ "fitwill-db-sumo-pullthrough": {
+  "cite": "Fitwill. Dumbbell sumo pull through: exercise guide. Accessed 2026-12-22.",
+  "url": "https://fitwill.app/exercise/2808/dumbbell-sumo-pull-through/"
+ },
+ "bodybuilding-deficit-rdl": {
+  "cite": "Bodybuilding.com. Romanian deadlift from deficit. Accessed 2026-12-22.",
+  "url": "https://www.bodybuilding.com/exercises/romanian-deadlift-from-deficit"
+ },
+ "strengthlog-pause": {
+  "cite": "StrengthLog. Pause deadlifts: benefits and how to do them. Accessed 2026-12-22.",
+  "url": "https://www.strengthlog.com/pause-deadlift-benefits/"
+ },
+ "fitwill-straight-pullthrough": {
+  "cite": "Fitwill. Cable straight legs pull through with rope: exercise guide. Accessed 2026-12-22.",
+  "url": "https://fitwill.app/exercise/2324/cable-straight-legs-pull-through-with-rope/"
  }
 }

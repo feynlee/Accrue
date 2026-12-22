@@ -454,6 +454,8 @@ struct BenchPressStaging: BodyStaging {
                     // A kettlebell's ball lies between the forearm and the upper arm: on a bench
                     // the hand stops a little higher and further out, so the ball stays off the arm.
                     if bell != nil, !grounded { low = low + up * 0.035 + toFeet * 0.025 + V(-m * 0.02, 0, 0) }
+                    // A bottoms-up bell tips unless the forearm is upright under it.
+                    if bell?.bottomsUp == true { low = low + toFeet * 0.04 }
                     if squeeze {
                         let centre = onChest(BenchStagings.dumbbellHead + 0.01, low: 0.06)
                         low = V(-m * near, centre.y, centre.z)
@@ -464,6 +466,7 @@ struct BenchPressStaging: BodyStaging {
                     // The hands spread early on the way down, so the forearms stay near upright.
                     if !squeeze { at.x = top.x + (low.x - top.x) * pow(u, 0.6) }
                     at.y -= underway(u, twist ? 0.09 : neutral ? 0.065 : 0.05)
+                    if bell?.bottomsUp == true { at = at + V(-m * 0.09, -0.11, 0) * (4 * u * (1 - u)) }
                     holds.append((at, across))
                 }
             }
