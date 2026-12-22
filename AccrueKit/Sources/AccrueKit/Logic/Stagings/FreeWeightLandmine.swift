@@ -57,6 +57,11 @@ struct FreeWeightLandmineStaging: BodyStaging {
     let kinds: [PropKind] = [.landmine]
     let fixed: [PropPiece]
 
+    /// How late the body leans in with two hands: the power of the part of the press that is done.
+    static let late = 3.0
+    /// How far the head first moves back out of the bar's way, as a part of the whole lean.
+    static let away = 0.15
+
     init?(_ guide: HowToGuide, _ body: Body3D) {
         guard guide.subtypeID == "landmine", guide.equipment == "landmine", let first = guide.keyframes.first,
               let r = body.grip("r", radius: Self.sleeve), let l = body.grip("l", radius: Self.sleeve) else { return nil }
@@ -140,7 +145,12 @@ struct FreeWeightLandmineStaging: BodyStaging {
     func frame(_ pose: JointPose) -> (body: BodyFrame, props: [PropPiece]) {
         // How far the press has gone, from the keyframes' elbows.
         let u = min(1, max(0, (bent - (pose.angles["elbowFlex"] ?? bent)) / max(1, bent - long)))
-        var (g, h, floor) = Self.posed(body, pose, oneArm: oneArm, standing: standing, lean: lean, u: u)
+        // With two hands the bar is on the midline and goes up past the face. The body leans in
+        // late, when the bar is above the head.
+        var pose = pose
+        let gone = oneArm ? u : pow(u, Self.late) - Self.away * sin(u * .pi)
+        pose.angles["trunk", default: 0] -= (lean.end - lean.start) * (u - gone)
+        var (g, h, floor) = Self.posed(body, pose, oneArm: oneArm, standing: standing, lean: lean, u: gone)
         let root = h["pelvis"] ?? V(0, 0, 0)
         // The arc angle the arm reaches when it is long: found by halving, out from the start.
         let shoulder = h["humerus.r"] ?? V(0, 0, 1.4)

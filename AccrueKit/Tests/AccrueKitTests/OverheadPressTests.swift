@@ -89,6 +89,19 @@ struct OverheadPressTests {
         }
     }
 
+    @Test func aLandmineBarPassesInFrontOfTheFace() throws {
+        for id in ["5094", "10056", "3525", "9695"] {
+            for (t, f, props) in movie(try plan(id), 144) {
+                let g = f.rotations.mapValues { Body3D.M($0) }, h = f.heads.mapValues { V($0) }
+                let sleeve = props[2]
+                let axis = Body3D.M(sleeve.rotation) * V(0, 0, 1)
+                let out = Body3D.wayOut(V(sleeve.center), axis: axis, half: sleeve.size[2] / 2, radius: sleeve.size[0] / 2,
+                                        of: body.bulk(g, h, walls: false), front: Body3D.forward)
+                #expect((out?.length ?? 0) < 0.012, "\(id) \(t): the bar is \(out?.length ?? 0) m in the body")
+            }
+        }
+    }
+
     // MARK: The moves
 
     @Test func aKettlebellStaysBelowTheFistInTheMoves() throws {
