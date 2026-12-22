@@ -275,6 +275,9 @@ struct SquatSetup: Sendable {
         case "weighted":
             // A weight plate: at the chest, or held out in front as a counterweight.
             if words == ["weighted", "counterbalanced", "squat"] { return .plate(reach: true) }
+            // "Weighted squat" alone is the plain loaded squat, a bar on the upper back (the
+            // shared default); a plate at the chest is only for names that say so.
+            if words == ["weighted", "squat"] { return .back }
             return only("weighted") && !front && !sumo ? .plate(reach: false) : nil
         case "landmine":
             return only("landmine", "front") ? .landmine : nil
