@@ -19,6 +19,26 @@ struct MachineForkLeverStaging: BodyStaging {
     /// of this length.
     let strapped: Bool
     let strap: Double
+    /// The belt machine's lever: its length from the axle to the end the strap hangs from, and
+    /// the radius of its plates.
+    private(set) var lever = 0.0, plate = 0.15
+    /// The belt machine's axle: how far in front of the bar and how high; how high the lever's
+    /// end is with the bar on the floor; how far from the end toward the axle the plates sit.
+    static let reach = 1.05, axle = 0.45, endLow = 0.05, pegIn = 0.27
+
+    /// Where a lever of length `lever` round `pivot` has its end, a strap's length from the bar's
+    /// middle `mid`: of the two such points, the lower one (the lever is under the bar).
+    static func end(of mid: V, pivot: V, lever: Double, strap: Double) -> V {
+        let to = V(0, mid.y - pivot.y, mid.z - pivot.z), d = to.length
+        guard d > 1e-6 else { return pivot }
+        let u = to * (1 / d)
+        // Beyond reach the strap would have to stretch: the end is as close as the lever lets it be.
+        guard d < lever + strap, d > abs(lever - strap) else { return pivot + u * lever }
+        let a = (lever * lever - strap * strap + d * d) / (2 * d), h = max(0, lever * lever - a * a).squareRoot()
+        let n = V(0, -u.z, u.y)
+        let p1 = pivot + u * a + n * h, p2 = pivot + u * a - n * h
+        return p1.z < p2.z ? p1 : p2
+    }
     /// The fork's arc: how far the crossbar is from the axle, and the radius of the plates.
     private(set) var arm = 0.0, disc = 0.17
     /// How far from the crossbar toward the axle the plates are.
@@ -47,20 +67,32 @@ struct MachineForkLeverStaging: BodyStaging {
             zs.append(bar.center[2])
             for s in ["r", "l"] { wide = max(wide, abs(made.body.heads["f3a.\(s)"]?[0] ?? 0)) }
         }
-        guard let front = ys.min(), let low = zs.min(), let high = zs.max() else { return nil }
+        guard let front = ys.min(), let low = zs.min(), let high = zs.max(),
+              let bottom = zs.firstIndex(of: low) else { return nil }
         half = wide + 0.1
-        strap = max(0.05, low - 0.12)
         var p = inner.fixed
         if strapped {
-            // One lever along the floor from a low axle out in front.
-            let pivot = V(0, front - 0.95, 0.24)
+            // One rigid lever from a low axle out in front; the bar hangs from its end by a strap
+            // of fixed length. At the bottom the lever's end is just off the floor, under the bar;
+            // as the bar rises the end goes up round the axle and the strap leans a little toward it.
+            strap = max(0.1, low - Self.endLow)
+            let pivot = V(0, front - Self.reach, Self.axle)
             self.pivot = pivot
+            lever = (V(0, ys[bottom], low - strap) - pivot).length
+            // The plates' size: as large as stays off the floor all the way (they do not change size).
+            var floor = Double.infinity
+            for (y, z) in zip(ys, zs) {
+                let end = Self.end(of: V(0, y, z), pivot: pivot, lever: lever, strap: strap)
+                floor = min(floor, (end + (pivot - end).unit * Self.pegIn).z)
+            }
+            plate = min(0.15, max(0.05, floor - 0.01))
             for x in [-0.09, 0.09] { p.append(Plan.box(V(x, pivot.y, (pivot.z + 0.05) / 2), (0.05, 0.06, pivot.z + 0.05), .metal)) }
             p.append(Plan.rod(pivot - V(0.12, 0, 0), pivot + V(0.12, 0, 0), 0.022, .metal))
             p.append(Plan.box(V(0, pivot.y, 0.02), (0.6, 0.08, 0.04), .metal))
             fixed = p
             return
         }
+        strap = 0
         // The axle is where an arc about it is closest to the way the free bar goes. The arc runs
         // through the nearest of the bar's places, so the bar is never pushed into the legs.
         let path = zip(ys, zs).map { V(0, $0, $1) }
@@ -137,14 +169,14 @@ struct MachineForkLeverStaging: BodyStaging {
         if strapped {
             // The strap down from the middle of the bar to the lever's end, and the plates
             // on the lever a little way toward its axle, clear of the toes.
-            let end = mid - V(0, 0, strap)
+            let end = Self.end(of: mid, pivot: pivot, lever: lever, strap: strap)
             p.append(Plan.rod(mid, end, 0.006, .cable))
             p.append(Plan.rod(pivot, end, 0.028, .metal))
             p.append(Plan.ball(end, 0.03, .metal))
-            let peg = end + (pivot - end).unit * 0.27
+            let peg = end + (pivot - end).unit * Self.pegIn
             p.append(Plan.rod(peg - V(0.13, 0, 0), peg + V(0.13, 0, 0), 0.02, .metal))
             for x in [-0.085, 0.085] {
-                p.append(Plan.disc(peg + V(x, 0, 0), axis: V(1, 0, 0), radius: min(0.15, max(0.05, peg.z - 0.01)), thickness: 0.05, .plate))
+                p.append(Plan.disc(peg + V(x, 0, 0), axis: V(1, 0, 0), radius: plate, thickness: 0.05, .plate))
             }
             return (made.body, p)
         }
