@@ -89,7 +89,7 @@ enum CableStagings {
             // Seated on the row bench with the feet on the plates and both hands on one handle
             // from the low pulley. High pulleys, the floor, one arm, twists, standing and
             // kneeling are other pictures.
-            guard guide.subtypeID == "seated" || guide.subtypeID == "seated-one-arm" else { return nil }
+            guard ["seated", "seated-one-arm", "high-row", "high-row-one-arm"].contains(guide.subtypeID) else { return nil }
             // The other seats and pulleys, each by its own name: a high wheel pulled down to
             // the chest, the floor with the legs out, and the knees.
             switch name {

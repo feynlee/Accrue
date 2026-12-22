@@ -439,7 +439,7 @@
         {
           "id": "short",
           "name": "Arms-only pull",
-          "looks": "The elbows bend but the shoulder blades never move; the bar stops short of the body.",
+          "looks": "The elbows bend but the shoulder blades never move; the weight stops short of the body.",
           "fix": "Lead with your shoulder blades, then finish with the arms.",
           "why": "Without scapular retraction the mid trapezius and rhomboids do little; seated rows give their highest activity when the blades move.",
           "pose": {
@@ -458,6 +458,51 @@
             "moseley1992"
           ],
           "phase": "Squeeze"
+        }
+      ],
+      "cues": [
+        {
+          "joint": "back",
+          "cue": "Chest and hips stay on the bench the whole rep.",
+          "why": "The bench takes the load off the lower back; lifting the chest to throw the weight brings it back.",
+          "refs": [
+            "fenwick2009",
+            "strengthlog-sealrow"
+          ]
+        },
+        {
+          "joint": "shoulder blades",
+          "cue": "Start each pull by squeezing your shoulder blades together.",
+          "why": "Rowing is one of the core exercises for the mid trapezius and rhomboids, which pull the shoulder blades back.",
+          "refs": [
+            "moseley1992",
+            "lehman2004"
+          ]
+        },
+        {
+          "joint": "elbows",
+          "cue": "Drive the elbows up past your back, close to your sides.",
+          "why": "Thinking about the back, not the arms, raises lat activity and lowers rear-delt takeover.",
+          "refs": [
+            "fujita2020"
+          ]
+        },
+        {
+          "joint": "shoulders",
+          "cue": "Shoulders down, away from your ears.",
+          "why": "Shrugging shifts work to the upper trapezius instead of the mid and lower trapezius.",
+          "refs": [
+            "cools2007",
+            "youdas2020"
+          ]
+        },
+        {
+          "joint": "range",
+          "cue": "Arms fully long at the bottom, the weight up to the underside of the bench at the top.",
+          "why": "Letting the shoulder blades move through their range trains both the pull and the reach; fixing them only changes where the muscles work.",
+          "refs": [
+            "padovan2025"
+          ]
         }
       ]
     },
@@ -575,6 +620,39 @@
             "youdas2020"
           ],
           "phase": "Press"
+        }
+      ],
+      "setup": [
+        "Lie on your back on a mat, knees bent and feet flat on the floor.",
+        "Put your arms on the floor beside your body, elbows bent so the forearms point up.",
+        "Keep your head on the floor and your neck long."
+      ],
+      "cues": [
+        {
+          "joint": "elbows",
+          "cue": "Press the elbows and forearms down into the floor.",
+          "why": "Pressing the arms back into the floor makes the shoulder blades pull back and down, as in a row.",
+          "refs": [
+            "yahoo-lyingbackpress",
+            "cools2007"
+          ]
+        },
+        {
+          "joint": "hips",
+          "cue": "Hips stay on the floor; only the upper back lifts.",
+          "why": "The work is for the upper back; bridging the hips moves it to the glutes.",
+          "refs": [
+            "yahoo-lyingbackpress"
+          ]
+        },
+        {
+          "joint": "shoulders",
+          "cue": "Shoulders down, away from your ears.",
+          "why": "Shrugging shifts work to the upper trapezius instead of the mid and lower trapezius.",
+          "refs": [
+            "cools2007",
+            "youdas2020"
+          ]
         }
       ]
     },
@@ -733,6 +811,140 @@
           "shoulderAbdL": 25,
           "elbowFlexL": 5
         }
+      ],
+      "setup": [
+        "Set an incline bench to about 30 to 45 degrees and lie face down on it, chest on the top of the pad, feet on the floor.",
+        "Hold one dumbbell in the right hand, the arm hanging straight under the shoulder.",
+        "Hold the bench frame with the left hand."
+      ],
+      "steps": [
+        {
+          "phase": "Reach",
+          "text": "Start with the working arm hanging long, chest on the pad, the free hand on the bench frame."
+        },
+        {
+          "phase": "Pull",
+          "text": "Squeeze the shoulder blade back first, then drive the elbow up close to your side."
+        },
+        {
+          "phase": "Squeeze",
+          "text": "Bring the dumbbell beside your lower ribs without turning your chest, and hold for a moment."
+        },
+        {
+          "phase": "Lower",
+          "text": "Lower under control until the arm is long again."
+        }
+      ],
+      "cues": [
+        {
+          "joint": "chest",
+          "cue": "Chest stays on the pad from the first rep to the last.",
+          "why": "The pad takes the load off the lower back, which is why chest-supported rows suit a sore back.",
+          "refs": [
+            "fenwick2009",
+            "barbend-chestsupported"
+          ]
+        },
+        {
+          "joint": "shoulder blades",
+          "cue": "Start each pull by squeezing your shoulder blades together.",
+          "why": "Rowing is one of the core exercises for the mid trapezius and rhomboids, which pull the shoulder blades back.",
+          "refs": [
+            "moseley1992",
+            "lehman2004"
+          ]
+        },
+        {
+          "joint": "elbows",
+          "cue": "Drive the working elbow back past your body, close to your side.",
+          "why": "Thinking about the back, not the arms, raises lat activity and lowers rear-delt takeover.",
+          "refs": [
+            "fujita2020"
+          ]
+        },
+        {
+          "joint": "shoulders",
+          "cue": "Shoulders down, away from your ears.",
+          "why": "Shrugging shifts work to the upper trapezius instead of the mid and lower trapezius.",
+          "refs": [
+            "cools2007",
+            "youdas2020"
+          ]
+        },
+        {
+          "joint": "trunk",
+          "cue": "Chest stays square to the pad; the free hand does not pull.",
+          "why": "One-arm rows twist the trunk; a still chest keeps the work in the back.",
+          "refs": [
+            "saeterbakken2015"
+          ]
+        }
+      ],
+      "mistakes": [
+        {
+          "id": "heave",
+          "name": "Chest leaves the pad",
+          "looks": "The chest and head lift off the pad to throw the weight up.",
+          "fix": "Keep your chest on the pad the whole rep; use less weight.",
+          "why": "Momentum moves the work from the back to the hips and loads the lower back with each jerk.",
+          "pose": {
+            "trunk": -25,
+            "hipFlex": -25
+          },
+          "phase": "Squeeze",
+          "detect": {
+            "metric": "trunkChange",
+            "bad": "> 15"
+          },
+          "refs": [
+            "fenwick2009",
+            "nsca2016"
+          ]
+        },
+        {
+          "id": "shrug",
+          "name": "Shoulders shrug",
+          "looks": "Shoulders ride up toward the ears at the top instead of squeezing back.",
+          "fix": "Pull your shoulder blades back and down, elbows toward your hips.",
+          "why": "Upper-trapezius dominance is the imbalance scapular training aims to avoid.",
+          "pose": {
+            "scapula": {
+              "elevation": 1.8
+            }
+          },
+          "detect": {
+            "metric": "scapElevation",
+            "bad": "> 0.3"
+          },
+          "refs": [
+            "cools2007",
+            "youdas2020"
+          ],
+          "phase": "Squeeze"
+        },
+        {
+          "id": "short",
+          "name": "Arms-only pull",
+          "looks": "The elbows bend but the shoulder blades never move; the weight stops short of the body.",
+          "fix": "Lead with your shoulder blades, then finish with the arms.",
+          "why": "Without scapular retraction the mid trapezius and rhomboids do little; seated rows give their highest activity when the blades move.",
+          "pose": {
+            "elbowFlex": -30,
+            "shoulderFlex": 30,
+            "scapula": {
+              "protraction": 0.6
+            }
+          },
+          "detect": {
+            "metric": "scapRetraction",
+            "bad": "< 0.4"
+          },
+          "refs": [
+            "lehman2004",
+            "moseley1992"
+          ],
+          "phase": "Squeeze"
+        }
       ]
     },
     {
@@ -889,6 +1101,140 @@
           "shoulderAbdL": 25,
           "elbowFlexL": 5
         }
+      ],
+      "setup": [
+        "Set the seat so your chest is on the pad and the handles hang just in reach with straight arms.",
+        "Hold the working handle with the right hand.",
+        "Hold the fixed grip with the left hand; feet on the floor or the foot plate."
+      ],
+      "steps": [
+        {
+          "phase": "Reach",
+          "text": "Start with the working arm long to its handle, chest on the pad."
+        },
+        {
+          "phase": "Pull",
+          "text": "Squeeze the shoulder blade back first, then drive the elbow up past your body."
+        },
+        {
+          "phase": "Squeeze",
+          "text": "Bring the handle beside your ribs, chest still on the pad, and hold for a moment."
+        },
+        {
+          "phase": "Lower",
+          "text": "Lower under control until the arm is long again."
+        }
+      ],
+      "cues": [
+        {
+          "joint": "chest",
+          "cue": "Chest stays on the pad from the first rep to the last.",
+          "why": "The pad takes the load off the lower back, which is why chest-supported rows suit a sore back.",
+          "refs": [
+            "fenwick2009",
+            "barbend-chestsupported"
+          ]
+        },
+        {
+          "joint": "shoulder blades",
+          "cue": "Start each pull by squeezing your shoulder blades together.",
+          "why": "Rowing is one of the core exercises for the mid trapezius and rhomboids, which pull the shoulder blades back.",
+          "refs": [
+            "moseley1992",
+            "lehman2004"
+          ]
+        },
+        {
+          "joint": "elbows",
+          "cue": "Drive the working elbow back past your body, close to your side.",
+          "why": "Thinking about the back, not the arms, raises lat activity and lowers rear-delt takeover.",
+          "refs": [
+            "fujita2020"
+          ]
+        },
+        {
+          "joint": "shoulders",
+          "cue": "Shoulders down, away from your ears.",
+          "why": "Shrugging shifts work to the upper trapezius instead of the mid and lower trapezius.",
+          "refs": [
+            "cools2007",
+            "youdas2020"
+          ]
+        },
+        {
+          "joint": "trunk",
+          "cue": "Chest stays square to the pad; the free hand does not pull.",
+          "why": "One-arm rows twist the trunk; a still chest keeps the work in the back.",
+          "refs": [
+            "saeterbakken2015"
+          ]
+        }
+      ],
+      "mistakes": [
+        {
+          "id": "heave",
+          "name": "Chest leaves the pad",
+          "looks": "The chest and head lift off the pad to throw the weight up.",
+          "fix": "Keep your chest on the pad the whole rep; use less weight.",
+          "why": "Momentum moves the work from the back to the hips and loads the lower back with each jerk.",
+          "pose": {
+            "trunk": -25,
+            "hipFlex": -25
+          },
+          "phase": "Squeeze",
+          "detect": {
+            "metric": "trunkChange",
+            "bad": "> 15"
+          },
+          "refs": [
+            "fenwick2009",
+            "nsca2016"
+          ]
+        },
+        {
+          "id": "shrug",
+          "name": "Shoulders shrug",
+          "looks": "Shoulders ride up toward the ears at the top instead of squeezing back.",
+          "fix": "Pull your shoulder blades back and down, elbows toward your hips.",
+          "why": "Upper-trapezius dominance is the imbalance scapular training aims to avoid.",
+          "pose": {
+            "scapula": {
+              "elevation": 1.8
+            }
+          },
+          "detect": {
+            "metric": "scapElevation",
+            "bad": "> 0.3"
+          },
+          "refs": [
+            "cools2007",
+            "youdas2020"
+          ],
+          "phase": "Squeeze"
+        },
+        {
+          "id": "short",
+          "name": "Arms-only pull",
+          "looks": "The elbows bend but the shoulder blades never move; the weight stops short of the body.",
+          "fix": "Lead with your shoulder blades, then finish with the arms.",
+          "why": "Without scapular retraction the mid trapezius and rhomboids do little; seated rows give their highest activity when the blades move.",
+          "pose": {
+            "elbowFlex": -30,
+            "shoulderFlex": 30,
+            "scapula": {
+              "protraction": 0.6
+            }
+          },
+          "detect": {
+            "metric": "scapRetraction",
+            "bad": "< 0.4"
+          },
+          "refs": [
+            "lehman2004",
+            "moseley1992"
+          ],
+          "phase": "Squeeze"
+        }
       ]
     },
     {
@@ -1024,6 +1370,133 @@
             "elevation": 0.1,
             "upRot": 8
           }
+        }
+      ],
+      "setup": [
+        "Set the pulleys at about shoulder height when you lie on the pad.",
+        "Lie face down on an incline pad facing the cable station, feet on the floor.",
+        "Hold a handle in each hand with the arms long along the cables."
+      ],
+      "steps": [
+        {
+          "phase": "Reach",
+          "text": "Start with the arms long forward along the cables, chest on the pad."
+        },
+        {
+          "phase": "Pull",
+          "text": "Squeeze the shoulder blades back first, then pull the elbows out and back toward shoulder height."
+        },
+        {
+          "phase": "Squeeze",
+          "text": "Bring the handles beside the shoulders, elbows out wide at about shoulder height, and hold for a moment."
+        },
+        {
+          "phase": "Lower",
+          "text": "Let the arms go long again under control, chest on the pad."
+        }
+      ],
+      "cues": [
+        {
+          "joint": "chest",
+          "cue": "Chest stays on the pad from the first rep to the last.",
+          "why": "The pad takes the load off the lower back, which is why chest-supported rows suit a sore back.",
+          "refs": [
+            "fenwick2009",
+            "barbend-chestsupported"
+          ]
+        },
+        {
+          "joint": "shoulder blades",
+          "cue": "Start each pull by squeezing your shoulder blades together.",
+          "why": "Rowing is one of the core exercises for the mid trapezius and rhomboids, which pull the shoulder blades back.",
+          "refs": [
+            "moseley1992",
+            "lehman2004"
+          ]
+        },
+        {
+          "joint": "elbows",
+          "cue": "Elbows travel out to the sides at about shoulder height.",
+          "why": "A high row with the elbows out works the rear delts and the mid traps more than a low row.",
+          "refs": [
+            "ace-highrow",
+            "physitrack-highrow"
+          ]
+        },
+        {
+          "joint": "shoulders",
+          "cue": "Shoulders down, away from your ears.",
+          "why": "Shrugging shifts work to the upper trapezius instead of the mid and lower trapezius.",
+          "refs": [
+            "cools2007",
+            "youdas2020"
+          ]
+        }
+      ],
+      "mistakes": [
+        {
+          "id": "heave",
+          "name": "Chest leaves the pad",
+          "looks": "The chest and head lift off the pad to throw the weight up.",
+          "fix": "Keep your chest on the pad the whole rep; use less weight.",
+          "why": "Momentum moves the work from the back to the hips and loads the lower back with each jerk.",
+          "pose": {
+            "trunk": -25,
+            "hipFlex": -25
+          },
+          "phase": "Squeeze",
+          "detect": {
+            "metric": "trunkChange",
+            "bad": "> 15"
+          },
+          "refs": [
+            "fenwick2009",
+            "nsca2016"
+          ]
+        },
+        {
+          "id": "shrug",
+          "name": "Shoulders shrug",
+          "looks": "Shoulders ride up toward the ears at the top instead of squeezing back.",
+          "fix": "Pull your shoulder blades back and down, elbows toward your hips.",
+          "why": "Upper-trapezius dominance is the imbalance scapular training aims to avoid.",
+          "pose": {
+            "scapula": {
+              "elevation": 1.8
+            }
+          },
+          "detect": {
+            "metric": "scapElevation",
+            "bad": "> 0.3"
+          },
+          "refs": [
+            "cools2007",
+            "youdas2020"
+          ],
+          "phase": "Squeeze"
+        },
+        {
+          "id": "short",
+          "name": "Arms-only pull",
+          "looks": "The elbows bend but the shoulder blades never move; the weight stops short of the body.",
+          "fix": "Lead with your shoulder blades, then finish with the arms.",
+          "why": "Without scapular retraction the mid trapezius and rhomboids do little; seated rows give their highest activity when the blades move.",
+          "pose": {
+            "elbowFlex": -30,
+            "shoulderFlex": 30,
+            "scapula": {
+              "protraction": 0.6
+            }
+          },
+          "detect": {
+            "metric": "scapRetraction",
+            "bad": "< 0.4"
+          },
+          "refs": [
+            "lehman2004",
+            "moseley1992"
+          ],
+          "phase": "Squeeze"
         }
       ]
     },
@@ -1182,6 +1655,133 @@
           "shoulderAbdL": 25,
           "elbowFlexL": 5
         }
+      ],
+      "setup": [
+        "Set the pulleys at about shoulder height when you lie on the pad.",
+        "Lie face down on an incline pad facing the cable station, feet on the floor.",
+        "Hold one handle in the right hand with the arm long along its cable; hold the pad's grip with the left hand."
+      ],
+      "steps": [
+        {
+          "phase": "Reach",
+          "text": "Start with the arm long forward along the cable, chest on the pad."
+        },
+        {
+          "phase": "Pull",
+          "text": "Squeeze the shoulder blades back first, then pull the elbow out and back toward shoulder height."
+        },
+        {
+          "phase": "Squeeze",
+          "text": "Bring the handle beside the shoulder, elbow out wide at about shoulder height, and hold for a moment."
+        },
+        {
+          "phase": "Lower",
+          "text": "Let the arm go long again under control, chest on the pad."
+        }
+      ],
+      "cues": [
+        {
+          "joint": "chest",
+          "cue": "Chest stays on the pad from the first rep to the last.",
+          "why": "The pad takes the load off the lower back, which is why chest-supported rows suit a sore back.",
+          "refs": [
+            "fenwick2009",
+            "barbend-chestsupported"
+          ]
+        },
+        {
+          "joint": "shoulder blades",
+          "cue": "Start each pull by squeezing your shoulder blades together.",
+          "why": "Rowing is one of the core exercises for the mid trapezius and rhomboids, which pull the shoulder blades back.",
+          "refs": [
+            "moseley1992",
+            "lehman2004"
+          ]
+        },
+        {
+          "joint": "elbows",
+          "cue": "Elbows travel out to the sides at about shoulder height.",
+          "why": "A high row with the elbows out works the rear delts and the mid traps more than a low row.",
+          "refs": [
+            "ace-highrow",
+            "physitrack-highrow"
+          ]
+        },
+        {
+          "joint": "shoulders",
+          "cue": "Shoulders down, away from your ears.",
+          "why": "Shrugging shifts work to the upper trapezius instead of the mid and lower trapezius.",
+          "refs": [
+            "cools2007",
+            "youdas2020"
+          ]
+        }
+      ],
+      "mistakes": [
+        {
+          "id": "heave",
+          "name": "Chest leaves the pad",
+          "looks": "The chest and head lift off the pad to throw the weight up.",
+          "fix": "Keep your chest on the pad the whole rep; use less weight.",
+          "why": "Momentum moves the work from the back to the hips and loads the lower back with each jerk.",
+          "pose": {
+            "trunk": -25,
+            "hipFlex": -25
+          },
+          "phase": "Squeeze",
+          "detect": {
+            "metric": "trunkChange",
+            "bad": "> 15"
+          },
+          "refs": [
+            "fenwick2009",
+            "nsca2016"
+          ]
+        },
+        {
+          "id": "shrug",
+          "name": "Shoulders shrug",
+          "looks": "Shoulders ride up toward the ears at the top instead of squeezing back.",
+          "fix": "Pull your shoulder blades back and down, elbows toward your hips.",
+          "why": "Upper-trapezius dominance is the imbalance scapular training aims to avoid.",
+          "pose": {
+            "scapula": {
+              "elevation": 1.8
+            }
+          },
+          "detect": {
+            "metric": "scapElevation",
+            "bad": "> 0.3"
+          },
+          "refs": [
+            "cools2007",
+            "youdas2020"
+          ],
+          "phase": "Squeeze"
+        },
+        {
+          "id": "short",
+          "name": "Arms-only pull",
+          "looks": "The elbows bend but the shoulder blades never move; the weight stops short of the body.",
+          "fix": "Lead with your shoulder blades, then finish with the arms.",
+          "why": "Without scapular retraction the mid trapezius and rhomboids do little; seated rows give their highest activity when the blades move.",
+          "pose": {
+            "elbowFlex": -30,
+            "shoulderFlex": 30,
+            "scapula": {
+              "protraction": 0.6
+            }
+          },
+          "detect": {
+            "metric": "scapRetraction",
+            "bad": "< 0.4"
+          },
+          "refs": [
+            "lehman2004",
+            "moseley1992"
+          ],
+          "phase": "Squeeze"
+        }
       ]
     },
     {
@@ -1316,6 +1916,140 @@
             "elevation": 0.1,
             "upRot": 8
           }
+        }
+      ],
+      "setup": [
+        "Set an incline bench to about 30 to 45 degrees (or use the chest pad of the row machine).",
+        "Lie face down on it with your chest on the top of the pad and your feet on the floor or the foot plate.",
+        "Hold the bar, the dumbbells or the handles with straight arms hanging under your shoulders."
+      ],
+      "steps": [
+        {
+          "phase": "Reach",
+          "text": "Start with the arms hanging long and the chest on the pad."
+        },
+        {
+          "phase": "Pull",
+          "text": "Squeeze your shoulder blades back first, then drive your elbows up past your body."
+        },
+        {
+          "phase": "Squeeze",
+          "text": "Bring the weight up as far as the pad allows, chest still on the pad, and hold for a moment."
+        },
+        {
+          "phase": "Lower",
+          "text": "Lower under control until the arms are long again."
+        }
+      ],
+      "cues": [
+        {
+          "joint": "chest",
+          "cue": "Chest stays on the pad from the first rep to the last.",
+          "why": "The pad takes the load off the lower back, which is why chest-supported rows suit a sore back.",
+          "refs": [
+            "fenwick2009",
+            "barbend-chestsupported"
+          ]
+        },
+        {
+          "joint": "shoulder blades",
+          "cue": "Start each pull by squeezing your shoulder blades together.",
+          "why": "Rowing is one of the core exercises for the mid trapezius and rhomboids, which pull the shoulder blades back.",
+          "refs": [
+            "moseley1992",
+            "lehman2004"
+          ]
+        },
+        {
+          "joint": "elbows",
+          "cue": "Drive the elbows back past your body, close to your sides.",
+          "why": "Thinking about the back, not the arms, raises lat activity and lowers rear-delt takeover.",
+          "refs": [
+            "fujita2020"
+          ]
+        },
+        {
+          "joint": "shoulders",
+          "cue": "Shoulders down, away from your ears.",
+          "why": "Shrugging shifts work to the upper trapezius instead of the mid and lower trapezius.",
+          "refs": [
+            "cools2007",
+            "youdas2020"
+          ]
+        },
+        {
+          "joint": "range",
+          "cue": "Arms fully long at the bottom, elbows past the torso at the top.",
+          "why": "Letting the shoulder blades move through their range trains both the pull and the reach; fixing them only changes where the muscles work.",
+          "refs": [
+            "padovan2025"
+          ]
+        }
+      ],
+      "mistakes": [
+        {
+          "id": "heave",
+          "name": "Chest leaves the pad",
+          "looks": "The chest and head lift off the pad to throw the weight up.",
+          "fix": "Keep your chest on the pad the whole rep; use less weight.",
+          "why": "Momentum moves the work from the back to the hips and loads the lower back with each jerk.",
+          "pose": {
+            "trunk": -25,
+            "hipFlex": -25
+          },
+          "phase": "Squeeze",
+          "detect": {
+            "metric": "trunkChange",
+            "bad": "> 15"
+          },
+          "refs": [
+            "fenwick2009",
+            "nsca2016"
+          ]
+        },
+        {
+          "id": "shrug",
+          "name": "Shoulders shrug",
+          "looks": "Shoulders ride up toward the ears at the top instead of squeezing back.",
+          "fix": "Pull your shoulder blades back and down, elbows toward your hips.",
+          "why": "Upper-trapezius dominance is the imbalance scapular training aims to avoid.",
+          "pose": {
+            "scapula": {
+              "elevation": 1.8
+            }
+          },
+          "detect": {
+            "metric": "scapElevation",
+            "bad": "> 0.3"
+          },
+          "refs": [
+            "cools2007",
+            "youdas2020"
+          ],
+          "phase": "Squeeze"
+        },
+        {
+          "id": "short",
+          "name": "Arms-only pull",
+          "looks": "The elbows bend but the shoulder blades never move; the weight stops short of the body.",
+          "fix": "Lead with your shoulder blades, then finish with the arms.",
+          "why": "Without scapular retraction the mid trapezius and rhomboids do little; seated rows give their highest activity when the blades move.",
+          "pose": {
+            "elbowFlex": -30,
+            "shoulderFlex": 30,
+            "scapula": {
+              "protraction": 0.6
+            }
+          },
+          "detect": {
+            "metric": "scapRetraction",
+            "bad": "< 0.4"
+          },
+          "refs": [
+            "lehman2004",
+            "moseley1992"
+          ],
+          "phase": "Squeeze"
         }
       ]
     },
@@ -1539,6 +2273,39 @@
           },
           "phase": "Top"
         }
+      ],
+      "setup": [
+        "Set the suspension straps to mid length and hold one handle in one hand.",
+        "Face the anchor, feet hip width, and walk the feet in until the body leans back with the arm straight.",
+        "Brace so the body is straight from the heels to the head."
+      ],
+      "cues": [
+        {
+          "joint": "body",
+          "cue": "Body straight from heels to head while you turn.",
+          "why": "A rigid plank lets the turn come from the upper back and the arm, not a sagging hip.",
+          "refs": [
+            "trx-powerpull",
+            "fitbod-powerpull"
+          ]
+        },
+        {
+          "joint": "turn",
+          "cue": "Turn the chest away as the arm straightens and back as you pull.",
+          "why": "The power pull trains the row together with trunk rotation.",
+          "refs": [
+            "trx-powerpull"
+          ]
+        },
+        {
+          "joint": "shoulders",
+          "cue": "Shoulders down, away from your ears.",
+          "why": "Shrugging shifts work to the upper trapezius instead of the mid and lower trapezius.",
+          "refs": [
+            "cools2007",
+            "youdas2020"
+          ]
+        }
       ]
     },
     {
@@ -1677,6 +2444,31 @@
           "refs": [
             "cools2007",
             "moseley1992"
+          ]
+        }
+      ],
+      "setup": [
+        "Hold a fixed post, bar or straps at about chest height with both hands.",
+        "Walk the feet in and lean back until the arms are straight.",
+        "Brace so the body is straight from the heels to the head."
+      ],
+      "cues": [
+        {
+          "joint": "arms",
+          "cue": "Arms stay straight; only the shoulder blades move.",
+          "why": "The aim is shoulder-blade retraction; bending the elbows turns it into a row.",
+          "refs": [
+            "cools2007",
+            "youdas2016"
+          ]
+        },
+        {
+          "joint": "shoulders",
+          "cue": "Shoulders down, away from your ears.",
+          "why": "Shrugging shifts work to the upper trapezius instead of the mid and lower trapezius.",
+          "refs": [
+            "cools2007",
+            "youdas2020"
           ]
         }
       ]
@@ -1884,6 +2676,56 @@
             }
           },
           "phase": "Squeeze"
+        }
+      ],
+      "setup": [
+        "Set a bar (or straps, rings, a sturdy table edge or a door frame) at about waist height.",
+        "Lie under it and hold it with straight arms, hands a little wider than the shoulders, the bar over your lower chest.",
+        "Heels on the floor (or knees bent, feet flat, to make it easier); brace so the body is straight from heels to head."
+      ],
+      "cues": [
+        {
+          "joint": "body",
+          "cue": "Body straight from heels to head; hips do not sag.",
+          "why": "The inverted row loads the spine least of the rows tested, as long as the trunk stays rigid.",
+          "refs": [
+            "fenwick2009",
+            "youdas2016"
+          ]
+        },
+        {
+          "joint": "shoulder blades",
+          "cue": "Start each pull by squeezing your shoulder blades together.",
+          "why": "Rowing is one of the core exercises for the mid trapezius and rhomboids, which pull the shoulder blades back.",
+          "refs": [
+            "moseley1992",
+            "lehman2004"
+          ]
+        },
+        {
+          "joint": "elbows",
+          "cue": "Drive the elbows back past your body, about 45 degrees out.",
+          "why": "Thinking about the back, not the arms, raises lat activity and lowers rear-delt takeover.",
+          "refs": [
+            "fujita2020"
+          ]
+        },
+        {
+          "joint": "shoulders",
+          "cue": "Shoulders down, away from your ears.",
+          "why": "Shrugging shifts work to the upper trapezius instead of the mid and lower trapezius.",
+          "refs": [
+            "cools2007",
+            "youdas2020"
+          ]
+        },
+        {
+          "joint": "range",
+          "cue": "Arms straight at the bottom, chest to the bar or hands at the top.",
+          "why": "Letting the shoulder blades move through their range trains both the pull and the reach; fixing them only changes where the muscles work.",
+          "refs": [
+            "padovan2025"
+          ]
         }
       ]
     },
@@ -2112,7 +2954,7 @@
         {
           "id": "short",
           "name": "Arms-only pull",
-          "looks": "The elbows bend but the shoulder blades never move; the bar stops short of the body.",
+          "looks": "The elbow bends but the shoulder blade never moves; the weight stops short of the body.",
           "fix": "Lead with your shoulder blades, then finish with the arms.",
           "why": "Without scapular retraction the mid trapezius and rhomboids do little; seated rows give their highest activity when the blades move.",
           "pose": {
@@ -2131,6 +2973,47 @@
             "moseley1992"
           ],
           "phase": "Row"
+        }
+      ],
+      "setup": [
+        "Put two dumbbells (or kettlebells) on the floor about shoulder width apart.",
+        "Hold them and step into a high plank, hands under the shoulders, feet wider than the hips.",
+        "Brace so the body is straight from the heels to the head."
+      ],
+      "cues": [
+        {
+          "joint": "hips",
+          "cue": "Hips stay level and square to the floor.",
+          "why": "The renegade row trains the trunk to resist rotation while one arm rows.",
+          "refs": [
+            "ace-renegade",
+            "barbend-renegade"
+          ]
+        },
+        {
+          "joint": "feet",
+          "cue": "Feet wider than the hips.",
+          "why": "A wider base makes it easier to keep the hips square.",
+          "refs": [
+            "barbend-renegade"
+          ]
+        },
+        {
+          "joint": "elbows",
+          "cue": "Row the weight toward your hip, elbow close to your side.",
+          "why": "Thinking about the back, not the arms, raises lat activity and lowers rear-delt takeover.",
+          "refs": [
+            "fujita2020"
+          ]
+        },
+        {
+          "joint": "shoulders",
+          "cue": "Shoulders down, away from your ears.",
+          "why": "Shrugging shifts work to the upper trapezius instead of the mid and lower trapezius.",
+          "refs": [
+            "cools2007",
+            "youdas2020"
+          ]
         }
       ]
     },
@@ -2443,7 +3326,7 @@
         {
           "id": "short",
           "name": "Arms-only pull",
-          "looks": "The elbows bend but the shoulder blades never move; the bar stops short of the body.",
+          "looks": "The elbow bends but the shoulder blade never moves; the weight stops short of the body.",
           "fix": "Lead with your shoulder blades, then finish with the arms.",
           "why": "Without scapular retraction the mid trapezius and rhomboids do little; seated rows give their highest activity when the blades move.",
           "pose": {
@@ -2462,6 +3345,48 @@
             "moseley1992"
           ],
           "phase": "Top"
+        }
+      ],
+      "setup": [
+        "Put two dumbbells (or kettlebells) on the floor about shoulder width apart.",
+        "Hold them and step into a high plank, hands under the shoulders, feet wider than the hips.",
+        "Brace so the body is straight from the heels to the head.",
+        "Bear plank: knees bent under the hips and lifted just off the floor."
+      ],
+      "cues": [
+        {
+          "joint": "hips",
+          "cue": "Hips stay level and square to the floor.",
+          "why": "The renegade row trains the trunk to resist rotation while one arm rows.",
+          "refs": [
+            "ace-renegade",
+            "barbend-renegade"
+          ]
+        },
+        {
+          "joint": "feet",
+          "cue": "Feet wider than the hips.",
+          "why": "A wider base makes it easier to keep the hips square.",
+          "refs": [
+            "barbend-renegade"
+          ]
+        },
+        {
+          "joint": "elbows",
+          "cue": "Row the weight toward your hip, elbow close to your side.",
+          "why": "Thinking about the back, not the arms, raises lat activity and lowers rear-delt takeover.",
+          "refs": [
+            "fujita2020"
+          ]
+        },
+        {
+          "joint": "shoulders",
+          "cue": "Shoulders down, away from your ears.",
+          "why": "Shrugging shifts work to the upper trapezius instead of the mid and lower trapezius.",
+          "refs": [
+            "cools2007",
+            "youdas2020"
+          ]
         }
       ]
     },
@@ -2774,7 +3699,7 @@
         {
           "id": "short",
           "name": "Arms-only pull",
-          "looks": "The elbows bend but the shoulder blades never move; the bar stops short of the body.",
+          "looks": "The elbow bends but the shoulder blade never moves; the weight stops short of the body.",
           "fix": "Lead with your shoulder blades, then finish with the arms.",
           "why": "Without scapular retraction the mid trapezius and rhomboids do little; seated rows give their highest activity when the blades move.",
           "pose": {
@@ -2793,6 +3718,47 @@
             "moseley1992"
           ],
           "phase": "Top"
+        }
+      ],
+      "setup": [
+        "Put two dumbbells (or kettlebells) on the floor about shoulder width apart.",
+        "Hold them and step into a high plank, hands under the shoulders, feet wider than the hips.",
+        "Brace so the body is straight from the heels to the head."
+      ],
+      "cues": [
+        {
+          "joint": "hips",
+          "cue": "Hips stay level and square to the floor.",
+          "why": "The renegade row trains the trunk to resist rotation while one arm rows.",
+          "refs": [
+            "ace-renegade",
+            "barbend-renegade"
+          ]
+        },
+        {
+          "joint": "feet",
+          "cue": "Feet wider than the hips.",
+          "why": "A wider base makes it easier to keep the hips square.",
+          "refs": [
+            "barbend-renegade"
+          ]
+        },
+        {
+          "joint": "elbows",
+          "cue": "Row the weight toward your hip, elbow close to your side.",
+          "why": "Thinking about the back, not the arms, raises lat activity and lowers rear-delt takeover.",
+          "refs": [
+            "fujita2020"
+          ]
+        },
+        {
+          "joint": "shoulders",
+          "cue": "Shoulders down, away from your ears.",
+          "why": "Shrugging shifts work to the upper trapezius instead of the mid and lower trapezius.",
+          "refs": [
+            "cools2007",
+            "youdas2020"
+          ]
         }
       ]
     },
@@ -2961,6 +3927,38 @@
             "moseley1992"
           ]
         }
+      ],
+      "setup": [
+        "Stand with your feet hip width and your knees soft, a dumbbell in each hand.",
+        "Hinge at the hips until your chest is just above level with the floor, back flat.",
+        "Let your arms hang straight under your shoulders."
+      ],
+      "cues": [
+        {
+          "joint": "back",
+          "cue": "Flat back, hips hinged, trunk does not move.",
+          "why": "A still, braced trunk keeps the load on the shoulder blades, not the lower back.",
+          "refs": [
+            "fenwick2009"
+          ]
+        },
+        {
+          "joint": "arms",
+          "cue": "Arms stay straight; only the shoulder blades move.",
+          "why": "The aim is shoulder-blade retraction; bending the elbows turns it into a row.",
+          "refs": [
+            "cools2007"
+          ]
+        },
+        {
+          "joint": "shoulders",
+          "cue": "Shoulders down, away from your ears.",
+          "why": "Shrugging shifts work to the upper trapezius instead of the mid and lower trapezius.",
+          "refs": [
+            "cools2007",
+            "youdas2020"
+          ]
+        }
       ]
     },
     {
@@ -3109,6 +4107,38 @@
             "moseley1992"
           ]
         }
+      ],
+      "setup": [
+        "Set the pulley to the height the name gives (low, chest or high).",
+        "Stand tall facing it, feet hip width, knees soft.",
+        "Hold the handle in one hand with the arm straight; let the other arm hang."
+      ],
+      "cues": [
+        {
+          "joint": "arm",
+          "cue": "The arm stays straight; only the shoulder blade moves.",
+          "why": "The aim is shoulder-blade retraction; bending the elbow turns it into a row.",
+          "refs": [
+            "cools2007"
+          ]
+        },
+        {
+          "joint": "trunk",
+          "cue": "Chest stays square; do not turn toward the pulley.",
+          "why": "Turning the trunk moves the handle without the shoulder blade doing the work.",
+          "refs": [
+            "saeterbakken2015"
+          ]
+        },
+        {
+          "joint": "shoulders",
+          "cue": "Shoulders down, away from your ears.",
+          "why": "Shrugging shifts work to the upper trapezius instead of the mid and lower trapezius.",
+          "refs": [
+            "cools2007",
+            "youdas2020"
+          ]
+        }
       ]
     },
     {
@@ -3244,6 +4274,31 @@
             "moseley1992"
           ]
         }
+      ],
+      "setup": [
+        "Sit tall on the end of a bench, feet flat on the floor.",
+        "Let your arms hang straight down beside and a little behind the hips, palms facing back.",
+        "Chest up, shoulders down."
+      ],
+      "cues": [
+        {
+          "joint": "arms",
+          "cue": "Arms stay straight; the lift is small.",
+          "why": "The shoulder blades do the work; the arms only follow them.",
+          "refs": [
+            "loadmuscle-behindbackraise",
+            "cools2007"
+          ]
+        },
+        {
+          "joint": "shoulders",
+          "cue": "Shoulders down, away from your ears.",
+          "why": "Shrugging shifts work to the upper trapezius instead of the mid and lower trapezius.",
+          "refs": [
+            "cools2007",
+            "youdas2020"
+          ]
+        }
       ]
     },
     {
@@ -3351,13 +4406,311 @@
           ],
           "phase": "Squeeze"
         }
+      ],
+      "setup": [
+        "Sit tall on a chair or bench, feet flat on the floor.",
+        "Bend the elbows at your sides, forearms pointing forward.",
+        "Chest up, shoulders relaxed and down."
+      ],
+      "cues": [
+        {
+          "joint": "shoulder blades",
+          "cue": "Pull the shoulder blades back and down toward each other.",
+          "why": "Retraction without shrugging trains the mid and lower trapezius.",
+          "refs": [
+            "cools2007",
+            "youdas2020"
+          ]
+        },
+        {
+          "joint": "shoulders",
+          "cue": "Shoulders down, away from your ears.",
+          "why": "Shrugging shifts work to the upper trapezius instead of the mid and lower trapezius.",
+          "refs": [
+            "cools2007",
+            "youdas2020"
+          ]
+        },
+        {
+          "joint": "trunk",
+          "cue": "Sit tall; do not lean back or push the chest forward.",
+          "why": "The trunk staying still keeps the movement in the shoulder blades.",
+          "refs": [
+            "cools2007"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rear-delt-one-arm",
+      "name": "Standing one-arm rear-delt row",
+      "match": "single delt row|rear delt row",
+      "change": "Standing tall facing a pulley at chest height: one arm pulls the handle back to in front of the shoulder with the elbow out to the side at shoulder height, as a rear-delt row.",
+      "keyframes": [
+        {
+          "t": 0.0,
+          "phase": "Reach",
+          "trunk": 3,
+          "neck": 0,
+          "hipFlex": 5,
+          "kneeFlex": 12,
+          "shoulderFlex": 85,
+          "shoulderAbd": 10,
+          "elbowFlex": 5,
+          "forearm": 0,
+          "scapula": {
+            "protraction": 0.6,
+            "elevation": 0.1,
+            "upRot": 12
+          },
+          "shoulderFlexL": 0,
+          "shoulderAbdL": 6,
+          "elbowFlexL": 8,
+          "forearmL": 0,
+          "note": "Standing tall, knees soft; the working arm long toward the pulley at chest height, the free arm relaxed at the side.",
+          "refs": [
+            "exrx-reardeltrow",
+            "physitrack-reardeltrow"
+          ]
+        },
+        {
+          "t": 0.12,
+          "phase": "Pull",
+          "trunk": 3,
+          "neck": 0,
+          "hipFlex": 5,
+          "kneeFlex": 12,
+          "shoulderFlex": 55,
+          "shoulderAbd": 60,
+          "elbowFlex": 60,
+          "forearm": 0,
+          "scapula": {
+            "protraction": -0.5,
+            "elevation": 0.0,
+            "upRot": 5
+          },
+          "shoulderFlexL": 0,
+          "shoulderAbdL": 6,
+          "elbowFlexL": 8,
+          "forearmL": 0,
+          "note": "Halfway: shoulder blade back first, elbow out to the side and rising to shoulder height; chest square.",
+          "refs": [
+            "exrx-reardeltrow",
+            "bodybuilding-reardeltrow"
+          ]
+        },
+        {
+          "t": 0.25,
+          "phase": "Squeeze",
+          "trunk": 3,
+          "neck": 0,
+          "hipFlex": 5,
+          "kneeFlex": 12,
+          "shoulderFlex": 10,
+          "shoulderAbd": 85,
+          "elbowFlex": 105,
+          "forearm": 0,
+          "scapula": {
+            "protraction": -0.9,
+            "elevation": -0.1,
+            "upRot": 0
+          },
+          "shoulderFlexL": 0,
+          "shoulderAbdL": 6,
+          "elbowFlexL": 8,
+          "forearmL": 0,
+          "note": "Hand in front of the shoulder; elbow out to the side at about shoulder height and just behind the body; no twist.",
+          "refs": [
+            "exrx-reardeltrow",
+            "physitrack-reardeltrow",
+            "bodybuilding-reardeltrow"
+          ]
+        },
+        {
+          "t": 0.5,
+          "trunk": 3,
+          "neck": 0,
+          "hipFlex": 5,
+          "kneeFlex": 12,
+          "shoulderFlex": 10,
+          "shoulderAbd": 85,
+          "elbowFlex": 105,
+          "forearm": 0,
+          "scapula": {
+            "protraction": -0.9,
+            "elevation": -0.1,
+            "upRot": 0
+          },
+          "shoulderFlexL": 0,
+          "shoulderAbdL": 6,
+          "elbowFlexL": 8,
+          "forearmL": 0
+        },
+        {
+          "t": 0.65,
+          "phase": "Lower",
+          "trunk": 3,
+          "neck": 0,
+          "hipFlex": 5,
+          "kneeFlex": 12,
+          "shoulderFlex": 55,
+          "shoulderAbd": 60,
+          "elbowFlex": 60,
+          "forearm": 0,
+          "scapula": {
+            "protraction": -0.5,
+            "elevation": 0.0,
+            "upRot": 5
+          },
+          "shoulderFlexL": 0,
+          "shoulderAbdL": 6,
+          "elbowFlexL": 8,
+          "forearmL": 0,
+          "note": "Same halfway position on the way back; the trunk does not turn to follow the handle.",
+          "refs": [
+            "exrx-reardeltrow"
+          ]
+        },
+        {
+          "t": 0.85,
+          "trunk": 3,
+          "neck": 0,
+          "hipFlex": 5,
+          "kneeFlex": 12,
+          "shoulderFlex": 85,
+          "shoulderAbd": 10,
+          "elbowFlex": 5,
+          "forearm": 0,
+          "scapula": {
+            "protraction": 0.6,
+            "elevation": 0.1,
+            "upRot": 12
+          },
+          "shoulderFlexL": 0,
+          "shoulderAbdL": 6,
+          "elbowFlexL": 8,
+          "forearmL": 0
+        },
+        {
+          "t": 1.0,
+          "trunk": 3,
+          "neck": 0,
+          "hipFlex": 5,
+          "kneeFlex": 12,
+          "shoulderFlex": 85,
+          "shoulderAbd": 10,
+          "elbowFlex": 5,
+          "forearm": 0,
+          "scapula": {
+            "protraction": 0.6,
+            "elevation": 0.1,
+            "upRot": 12
+          },
+          "shoulderFlexL": 0,
+          "shoulderAbdL": 6,
+          "elbowFlexL": 8,
+          "forearmL": 0
+        }
+      ],
+      "setup": [
+        "Set the pulley at about chest height.",
+        "Stand facing it, feet hip width, knees soft.",
+        "Hold the handle in one hand with the arm straight; let the other arm hang."
+      ],
+      "steps": [
+        {
+          "phase": "Reach",
+          "text": "Stand tall, the working arm long toward the pulley."
+        },
+        {
+          "phase": "Pull",
+          "text": "Squeeze the shoulder blade back, then pull the elbow out to the side and back at shoulder height."
+        },
+        {
+          "phase": "Squeeze",
+          "text": "Bring the handle to in front of your shoulder, upper arm level with the floor, and hold for a moment."
+        },
+        {
+          "phase": "Lower",
+          "text": "Straighten the arm under control, chest and hips still square."
+        }
+      ],
+      "cues": [
+        {
+          "joint": "elbow",
+          "cue": "Upper arm level with the floor and out to the side.",
+          "why": "With the upper arm out at shoulder height the rear delt does the pulling, not the lat.",
+          "refs": [
+            "exrx-reardeltrow",
+            "physitrack-reardeltrow"
+          ]
+        },
+        {
+          "joint": "trunk",
+          "cue": "Chest and hips stay square to the pulley.",
+          "why": "Turning the trunk moves the handle without the shoulder doing the work.",
+          "refs": [
+            "saeterbakken2015"
+          ]
+        },
+        {
+          "joint": "shoulders",
+          "cue": "Shoulders down, away from your ears.",
+          "why": "Shrugging shifts work to the upper trapezius instead of the mid and lower trapezius.",
+          "refs": [
+            "cools2007",
+            "youdas2020"
+          ]
+        }
+      ],
+      "mistakes": [
+        {
+          "id": "heave",
+          "name": "Leaning back",
+          "looks": "The trunk leans back to pull the handle in.",
+          "fix": "Stand tall and use less weight.",
+          "why": "Momentum moves the work from the shoulder to the hips and lower back.",
+          "pose": {
+            "trunk": -15,
+            "hipFlex": -10
+          },
+          "phase": "Squeeze",
+          "detect": {
+            "metric": "trunkChange",
+            "bad": "> 15"
+          },
+          "refs": [
+            "bodybuilding-reardeltrow"
+          ]
+        },
+        {
+          "id": "shrug",
+          "name": "Shoulders shrug",
+          "looks": "Shoulders ride up toward the ears at the top instead of squeezing back.",
+          "fix": "Pull your shoulder blades back and down, elbows toward your hips.",
+          "why": "Upper-trapezius dominance is the imbalance scapular training aims to avoid.",
+          "pose": {
+            "scapula": {
+              "elevation": 1.8
+            }
+          },
+          "detect": {
+            "metric": "scapElevation",
+            "bad": "> 0.3"
+          },
+          "refs": [
+            "cools2007",
+            "youdas2020"
+          ],
+          "phase": "Squeeze"
+        }
       ]
     },
     {
       "id": "standing-twist",
       "name": "Standing twisting row",
       "match": "twist(ing)? .*standing|standing .*twist",
-      "change": "Standing, one arm rows toward the side of the waist while the trunk turns from facing the pulley or band anchor to facing past the working side.",
+      "change": "Standing, one arm rows (or both hands on a V-bar) toward the side of the waist while the trunk turns from facing the pulley or band anchor to facing past the working side.",
       "keyframes": [
         {
           "t": 0.0,
@@ -3547,6 +4900,93 @@
         {
           "phase": "Lower",
           "text": "Let the arm reach forward and the waist turn back toward the anchor, under control."
+        }
+      ],
+      "setup": [
+        "Set the pulley or band anchor at about chest height.",
+        "Stand facing it, feet hip width, knees soft.",
+        "Hold the handle in one hand (or a V-bar in both hands) with the arm straight, the waist turned toward the anchor."
+      ],
+      "cues": [
+        {
+          "joint": "turn",
+          "cue": "The turn comes from the waist; the hips and feet stay put.",
+          "why": "The twisting row trains the row together with trunk rotation.",
+          "refs": [
+            "weighttraining-twistrow"
+          ]
+        },
+        {
+          "joint": "shoulder blades",
+          "cue": "Start each pull by squeezing your shoulder blades together.",
+          "why": "Rowing is one of the core exercises for the mid trapezius and rhomboids, which pull the shoulder blades back.",
+          "refs": [
+            "moseley1992",
+            "lehman2004"
+          ]
+        },
+        {
+          "joint": "elbows",
+          "cue": "Pull the elbow back close to your side.",
+          "why": "Thinking about the back, not the arms, raises lat activity and lowers rear-delt takeover.",
+          "refs": [
+            "fujita2020"
+          ]
+        },
+        {
+          "joint": "shoulders",
+          "cue": "Shoulders down, away from your ears.",
+          "why": "Shrugging shifts work to the upper trapezius instead of the mid and lower trapezius.",
+          "refs": [
+            "cools2007",
+            "youdas2020"
+          ]
+        }
+      ],
+      "mistakes": [
+        {
+          "id": "shrug",
+          "name": "Shoulders shrug",
+          "looks": "Shoulders ride up toward the ears at the top instead of squeezing back.",
+          "fix": "Pull your shoulder blades back and down, elbows toward your hips.",
+          "why": "Upper-trapezius dominance is the imbalance scapular training aims to avoid.",
+          "pose": {
+            "scapula": {
+              "elevation": 1.8
+            }
+          },
+          "detect": {
+            "metric": "scapElevation",
+            "bad": "> 0.3"
+          },
+          "refs": [
+            "cools2007",
+            "youdas2020"
+          ],
+          "phase": "Squeeze"
+        },
+        {
+          "id": "short",
+          "name": "Arms-only pull",
+          "looks": "The elbows bend but the shoulder blades never move; the weight stops short of the body.",
+          "fix": "Lead with your shoulder blades, then finish with the arms.",
+          "why": "Without scapular retraction the mid trapezius and rhomboids do little; seated rows give their highest activity when the blades move.",
+          "pose": {
+            "elbowFlex": -30,
+            "shoulderFlex": 30,
+            "scapula": {
+              "protraction": 0.6
+            }
+          },
+          "detect": {
+            "metric": "scapRetraction",
+            "bad": "< 0.4"
+          },
+          "refs": [
+            "lehman2004",
+            "moseley1992"
+          ],
+          "phase": "Squeeze"
         }
       ]
     },
@@ -3741,6 +5181,117 @@
           "phase": "Lower",
           "text": "Straighten the arm under control, chest and hips still square."
         }
+      ],
+      "cues": [
+        {
+          "joint": "trunk",
+          "cue": "Stand tall and keep the trunk still: no lean back at the squeeze, no lean forward at the reach.",
+          "why": "Swinging the trunk moves the work from the back to the hips and lower back.",
+          "refs": [
+            "ace-standingrow",
+            "nsca2016"
+          ]
+        },
+        {
+          "joint": "shoulder blades",
+          "cue": "Start each pull by squeezing your shoulder blades together.",
+          "why": "Rowing is one of the core exercises for the mid trapezius and rhomboids, which pull the shoulder blades back.",
+          "refs": [
+            "moseley1992",
+            "lehman2004"
+          ]
+        },
+        {
+          "joint": "elbows",
+          "cue": "Elbow brushes your side and travel straight back.",
+          "why": "Thinking about the back, not the arms, raises lat activity and lowers rear-delt takeover.",
+          "refs": [
+            "fujita2020"
+          ]
+        },
+        {
+          "joint": "shoulders",
+          "cue": "Shoulders down, away from your ears.",
+          "why": "Shrugging shifts work to the upper trapezius instead of the mid and lower trapezius.",
+          "refs": [
+            "cools2007",
+            "youdas2020"
+          ]
+        },
+        {
+          "joint": "range",
+          "cue": "Arm fully long at the reach, handle to the lower ribs or waist at the squeeze.",
+          "why": "Letting the shoulder blades move through their range trains both the pull and the reach; fixing them only changes where the muscles work.",
+          "refs": [
+            "padovan2025"
+          ]
+        }
+      ],
+      "mistakes": [
+        {
+          "id": "heave",
+          "name": "Leaning back",
+          "looks": "The trunk leans back to pull the handle in, instead of the back and arms doing it.",
+          "fix": "Stand tall, brace and keep your chest over your hips; use less weight.",
+          "why": "Leaning back moves the work from the back to the hips and lower back.",
+          "pose": {
+            "trunk": -15,
+            "hipFlex": -10
+          },
+          "phase": "Squeeze",
+          "detect": {
+            "metric": "trunkChange",
+            "bad": "> 15"
+          },
+          "refs": [
+            "ace-standingrow",
+            "nsca2016"
+          ]
+        },
+        {
+          "id": "shrug",
+          "name": "Shoulders shrug",
+          "looks": "Shoulders ride up toward the ears at the top instead of squeezing back.",
+          "fix": "Pull your shoulder blades back and down, elbows toward your hips.",
+          "why": "Upper-trapezius dominance is the imbalance scapular training aims to avoid.",
+          "pose": {
+            "scapula": {
+              "elevation": 1.8
+            }
+          },
+          "detect": {
+            "metric": "scapElevation",
+            "bad": "> 0.3"
+          },
+          "refs": [
+            "cools2007",
+            "youdas2020"
+          ],
+          "phase": "Squeeze"
+        },
+        {
+          "id": "short",
+          "name": "Arms-only pull",
+          "looks": "The elbows bend but the shoulder blades never move; the weight stops short of the body.",
+          "fix": "Lead with your shoulder blades, then finish with the arms.",
+          "why": "Without scapular retraction the mid trapezius and rhomboids do little; seated rows give their highest activity when the blades move.",
+          "pose": {
+            "elbowFlex": -30,
+            "shoulderFlex": 30,
+            "scapula": {
+              "protraction": 0.6
+            }
+          },
+          "detect": {
+            "metric": "scapRetraction",
+            "bad": "< 0.4"
+          },
+          "refs": [
+            "lehman2004",
+            "moseley1992"
+          ],
+          "phase": "Squeeze"
+        }
       ]
     },
     {
@@ -3905,6 +5456,117 @@
         {
           "phase": "Lower",
           "text": "Straighten your arms under control without leaning toward the pulley or band anchor."
+        }
+      ],
+      "cues": [
+        {
+          "joint": "trunk",
+          "cue": "Stand tall and keep the trunk still: no lean back at the squeeze, no lean forward at the reach.",
+          "why": "Swinging the trunk moves the work from the back to the hips and lower back.",
+          "refs": [
+            "ace-standingrow",
+            "nsca2016"
+          ]
+        },
+        {
+          "joint": "shoulder blades",
+          "cue": "Start each pull by squeezing your shoulder blades together.",
+          "why": "Rowing is one of the core exercises for the mid trapezius and rhomboids, which pull the shoulder blades back.",
+          "refs": [
+            "moseley1992",
+            "lehman2004"
+          ]
+        },
+        {
+          "joint": "elbows",
+          "cue": "Elbows brush your sides and travel straight back.",
+          "why": "Thinking about the back, not the arms, raises lat activity and lowers rear-delt takeover.",
+          "refs": [
+            "fujita2020"
+          ]
+        },
+        {
+          "joint": "shoulders",
+          "cue": "Shoulders down, away from your ears.",
+          "why": "Shrugging shifts work to the upper trapezius instead of the mid and lower trapezius.",
+          "refs": [
+            "cools2007",
+            "youdas2020"
+          ]
+        },
+        {
+          "joint": "range",
+          "cue": "Arms fully long at the reach, handle to the lower ribs or waist at the squeeze.",
+          "why": "Letting the shoulder blades move through their range trains both the pull and the reach; fixing them only changes where the muscles work.",
+          "refs": [
+            "padovan2025"
+          ]
+        }
+      ],
+      "mistakes": [
+        {
+          "id": "heave",
+          "name": "Leaning back",
+          "looks": "The trunk leans back to pull the handle in, instead of the back and arms doing it.",
+          "fix": "Stand tall, brace and keep your chest over your hips; use less weight.",
+          "why": "Leaning back moves the work from the back to the hips and lower back.",
+          "pose": {
+            "trunk": -15,
+            "hipFlex": -10
+          },
+          "phase": "Squeeze",
+          "detect": {
+            "metric": "trunkChange",
+            "bad": "> 15"
+          },
+          "refs": [
+            "ace-standingrow",
+            "nsca2016"
+          ]
+        },
+        {
+          "id": "shrug",
+          "name": "Shoulders shrug",
+          "looks": "Shoulders ride up toward the ears at the top instead of squeezing back.",
+          "fix": "Pull your shoulder blades back and down, elbows toward your hips.",
+          "why": "Upper-trapezius dominance is the imbalance scapular training aims to avoid.",
+          "pose": {
+            "scapula": {
+              "elevation": 1.8
+            }
+          },
+          "detect": {
+            "metric": "scapElevation",
+            "bad": "> 0.3"
+          },
+          "refs": [
+            "cools2007",
+            "youdas2020"
+          ],
+          "phase": "Squeeze"
+        },
+        {
+          "id": "short",
+          "name": "Arms-only pull",
+          "looks": "The elbows bend but the shoulder blades never move; the weight stops short of the body.",
+          "fix": "Lead with your shoulder blades, then finish with the arms.",
+          "why": "Without scapular retraction the mid trapezius and rhomboids do little; seated rows give their highest activity when the blades move.",
+          "pose": {
+            "elbowFlex": -30,
+            "shoulderFlex": 30,
+            "scapula": {
+              "protraction": 0.6
+            }
+          },
+          "detect": {
+            "metric": "scapRetraction",
+            "bad": "< 0.4"
+          },
+          "refs": [
+            "lehman2004",
+            "moseley1992"
+          ],
+          "phase": "Squeeze"
         }
       ]
     },
@@ -4135,12 +5797,123 @@
           "text": "Row the right handle to the side of your waist, elbow close to your side; keep the left arm long."
         },
         {
+          "phase": "Squeeze",
+          "text": "Hold the right handle at the side of your waist for a moment, chest square."
+        },
+        {
           "phase": "Switch",
           "text": "Straighten the right arm under control."
         },
         {
           "phase": "Other side",
           "text": "Row the left handle the same way."
+        }
+      ],
+      "setup": [
+        "Sit on the row bench with your feet on the plates and your knees a little bent.",
+        "Hold a handle in each hand with the arms long toward the pulley.",
+        "Sit tall with your chest over your hips and your shoulders down."
+      ],
+      "cues": [
+        {
+          "joint": "trunk",
+          "cue": "Sit tall; no lean back as you pull.",
+          "why": "Swinging the trunk moves the work from the back to the hips and lower back.",
+          "refs": [
+            "ace-seatedrow"
+          ]
+        },
+        {
+          "joint": "shoulder blades",
+          "cue": "Start each pull by squeezing your shoulder blades together.",
+          "why": "Rowing is one of the core exercises for the mid trapezius and rhomboids, which pull the shoulder blades back.",
+          "refs": [
+            "moseley1992",
+            "lehman2004"
+          ]
+        },
+        {
+          "joint": "elbows",
+          "cue": "The working elbow brushes your side and travels straight back.",
+          "why": "Thinking about the back, not the arms, raises lat activity and lowers rear-delt takeover.",
+          "refs": [
+            "fujita2020"
+          ]
+        },
+        {
+          "joint": "shoulders",
+          "cue": "Shoulders down, away from your ears.",
+          "why": "Shrugging shifts work to the upper trapezius instead of the mid and lower trapezius.",
+          "refs": [
+            "cools2007",
+            "youdas2020"
+          ]
+        }
+      ],
+      "mistakes": [
+        {
+          "id": "heave",
+          "name": "Leaning back",
+          "looks": "The trunk leans back past upright to pull the handle in.",
+          "fix": "Keep your chest over your hips; if you need to lean, the weight is too heavy.",
+          "why": "Momentum moves the work from the back to the hips and loads the lower back.",
+          "pose": {
+            "trunk": -20,
+            "hipFlex": -20
+          },
+          "phase": "Squeeze",
+          "detect": {
+            "metric": "trunkChange",
+            "bad": "> 15"
+          },
+          "refs": [
+            "ace-seatedrow",
+            "unmc-cablerow"
+          ]
+        },
+        {
+          "id": "shrug",
+          "name": "Shoulders shrug",
+          "looks": "Shoulders ride up toward the ears at the top instead of squeezing back.",
+          "fix": "Pull your shoulder blades back and down, elbows toward your hips.",
+          "why": "Upper-trapezius dominance is the imbalance scapular training aims to avoid.",
+          "pose": {
+            "scapula": {
+              "elevation": 1.8
+            }
+          },
+          "detect": {
+            "metric": "scapElevation",
+            "bad": "> 0.3"
+          },
+          "refs": [
+            "cools2007",
+            "youdas2020"
+          ],
+          "phase": "Squeeze"
+        },
+        {
+          "id": "short",
+          "name": "Arms-only pull",
+          "looks": "The elbow bends but the shoulder blade never moves; the handle stops short of the body.",
+          "fix": "Lead with your shoulder blades, then finish with the arms.",
+          "why": "Without scapular retraction the mid trapezius and rhomboids do little; seated rows give their highest activity when the blades move.",
+          "pose": {
+            "elbowFlex": -30,
+            "shoulderFlex": 30,
+            "scapula": {
+              "protraction": 0.6
+            }
+          },
+          "detect": {
+            "metric": "scapRetraction",
+            "bad": "< 0.4"
+          },
+          "refs": [
+            "lehman2004",
+            "moseley1992"
+          ],
+          "phase": "Squeeze"
         }
       ]
     },
@@ -4380,12 +6153,124 @@
           "text": "Row the right handle to your waist and turn your chest to the right; keep the left arm long."
         },
         {
+          "phase": "Squeeze",
+          "text": "Hold the right handle at the side of your waist for a moment, chest turned toward it."
+        },
+        {
           "phase": "Switch",
           "text": "Return to square with both arms long."
         },
         {
           "phase": "Other side",
           "text": "Row the left handle and turn to the left."
+        }
+      ],
+      "setup": [
+        "Sit on the floor with your legs out and knees a little bent, the band round the soles of your feet.",
+        "Hold a handle in each hand with the arms long toward the feet.",
+        "Sit tall with your chest over your hips and your shoulders down."
+      ],
+      "cues": [
+        {
+          "joint": "trunk",
+          "cue": "The turn comes from the waist; sit tall and do not lean back.",
+          "why": "Swinging the trunk moves the work from the back to the hips and lower back.",
+          "refs": [
+            "ace-seatedrow",
+            "weighttraining-twistrow"
+          ]
+        },
+        {
+          "joint": "shoulder blades",
+          "cue": "Start each pull by squeezing your shoulder blades together.",
+          "why": "Rowing is one of the core exercises for the mid trapezius and rhomboids, which pull the shoulder blades back.",
+          "refs": [
+            "moseley1992",
+            "lehman2004"
+          ]
+        },
+        {
+          "joint": "elbows",
+          "cue": "The working elbow brushes your side and travels straight back.",
+          "why": "Thinking about the back, not the arms, raises lat activity and lowers rear-delt takeover.",
+          "refs": [
+            "fujita2020"
+          ]
+        },
+        {
+          "joint": "shoulders",
+          "cue": "Shoulders down, away from your ears.",
+          "why": "Shrugging shifts work to the upper trapezius instead of the mid and lower trapezius.",
+          "refs": [
+            "cools2007",
+            "youdas2020"
+          ]
+        }
+      ],
+      "mistakes": [
+        {
+          "id": "heave",
+          "name": "Leaning back",
+          "looks": "The trunk leans back past upright to pull the handle in.",
+          "fix": "Keep your chest over your hips; if you need to lean, the weight is too heavy.",
+          "why": "Momentum moves the work from the back to the hips and loads the lower back.",
+          "pose": {
+            "trunk": -20,
+            "hipFlex": -20
+          },
+          "phase": "Squeeze",
+          "detect": {
+            "metric": "trunkChange",
+            "bad": "> 15"
+          },
+          "refs": [
+            "ace-seatedrow",
+            "unmc-cablerow"
+          ]
+        },
+        {
+          "id": "shrug",
+          "name": "Shoulders shrug",
+          "looks": "Shoulders ride up toward the ears at the top instead of squeezing back.",
+          "fix": "Pull your shoulder blades back and down, elbows toward your hips.",
+          "why": "Upper-trapezius dominance is the imbalance scapular training aims to avoid.",
+          "pose": {
+            "scapula": {
+              "elevation": 1.8
+            }
+          },
+          "detect": {
+            "metric": "scapElevation",
+            "bad": "> 0.3"
+          },
+          "refs": [
+            "cools2007",
+            "youdas2020"
+          ],
+          "phase": "Squeeze"
+        },
+        {
+          "id": "short",
+          "name": "Arms-only pull",
+          "looks": "The elbow bends but the shoulder blade never moves; the handle stops short of the body.",
+          "fix": "Lead with your shoulder blades, then finish with the arms.",
+          "why": "Without scapular retraction the mid trapezius and rhomboids do little; seated rows give their highest activity when the blades move.",
+          "pose": {
+            "elbowFlex": -30,
+            "shoulderFlex": 30,
+            "scapula": {
+              "protraction": 0.6
+            }
+          },
+          "detect": {
+            "metric": "scapRetraction",
+            "bad": "< 0.4"
+          },
+          "refs": [
+            "lehman2004",
+            "moseley1992"
+          ],
+          "phase": "Squeeze"
         }
       ]
     },
@@ -4568,9 +6453,9 @@
         }
       ],
       "setup": [
-        "Sit on the bench with the feet braced, or kneel tall facing the pulley or band anchor.",
+        "Sit on the bench with the feet braced, or on the floor with a band round your feet, facing the pulley or band anchor.",
         "Hold the single handle in one hand with the arm straight; let the other arm rest at your side.",
-        "Sit or kneel tall with your chest over your hips and your shoulders down."
+        "Sit tall with your chest over your hips and your shoulders down."
       ],
       "steps": [
         {
@@ -4592,13 +6477,11 @@
       ],
       "cues": [
         {
-          "joint": "back",
-          "cue": "Sit tall and keep the trunk still: no lean forward at the reach, no lean back at the squeeze.",
-          "why": "Swinging the trunk moves the work from the back to the hips and lower back.",
+          "joint": "turn",
+          "cue": "The turn comes from the waist; the hips stay put.",
+          "why": "The twisting row trains the row together with trunk rotation.",
           "refs": [
-            "ace-seatedrow",
-            "unmc-cablerow",
-            "nsca2016"
+            "weighttraining-twistrow"
           ]
         },
         {
@@ -4634,6 +6517,72 @@
           "refs": [
             "padovan2025"
           ]
+        }
+      ],
+      "mistakes": [
+        {
+          "id": "heave",
+          "name": "Leaning back",
+          "looks": "The trunk leans back past upright to pull the handle in.",
+          "fix": "Keep your chest over your hips; if you need to lean, the weight is too heavy.",
+          "why": "Momentum moves the work from the back to the hips and loads the lower back.",
+          "pose": {
+            "trunk": -20,
+            "hipFlex": -20
+          },
+          "phase": "Squeeze",
+          "detect": {
+            "metric": "trunkChange",
+            "bad": "> 15"
+          },
+          "refs": [
+            "ace-seatedrow",
+            "unmc-cablerow"
+          ]
+        },
+        {
+          "id": "shrug",
+          "name": "Shoulders shrug",
+          "looks": "Shoulders ride up toward the ears at the top instead of squeezing back.",
+          "fix": "Pull your shoulder blades back and down, elbows toward your hips.",
+          "why": "Upper-trapezius dominance is the imbalance scapular training aims to avoid.",
+          "pose": {
+            "scapula": {
+              "elevation": 1.8
+            }
+          },
+          "detect": {
+            "metric": "scapElevation",
+            "bad": "> 0.3"
+          },
+          "refs": [
+            "cools2007",
+            "youdas2020"
+          ],
+          "phase": "Squeeze"
+        },
+        {
+          "id": "short",
+          "name": "Arms-only pull",
+          "looks": "The elbow bends but the shoulder blade never moves; the handle stops short of the body.",
+          "fix": "Lead with your shoulder blades, then finish with the arms.",
+          "why": "Without scapular retraction the mid trapezius and rhomboids do little; seated rows give their highest activity when the blades move.",
+          "pose": {
+            "elbowFlex": -30,
+            "shoulderFlex": 30,
+            "scapula": {
+              "protraction": 0.6
+            }
+          },
+          "detect": {
+            "metric": "scapRetraction",
+            "bad": "< 0.4"
+          },
+          "refs": [
+            "lehman2004",
+            "moseley1992"
+          ],
+          "phase": "Squeeze"
         }
       ]
     },
@@ -4809,9 +6758,9 @@
         }
       ],
       "setup": [
-        "Sit on the bench with the feet braced, or kneel tall facing the pulley or band anchor.",
-        "Hold the single handle in one hand with the arm straight; let the other arm rest at your side.",
-        "Sit or kneel tall with your chest over your hips and your shoulders down."
+        "Set the pulley at its lowest position.",
+        "Kneel on both knees facing it, sit the hips back a little and lean the trunk forward about 35 degrees, back flat.",
+        "Hold the single handle in one hand with the arm straight toward the pulley; the other hand rests on the thigh or at the side."
       ],
       "steps": [
         {
@@ -4834,11 +6783,10 @@
       "cues": [
         {
           "joint": "back",
-          "cue": "Sit tall and keep the trunk still: no lean forward at the reach, no lean back at the squeeze.",
-          "why": "Swinging the trunk moves the work from the back to the hips and lower back.",
+          "cue": "Back flat at the same forward lean the whole set.",
+          "why": "A still, braced trunk keeps the load on the back muscles, not the lower back.",
           "refs": [
-            "ace-seatedrow",
-            "unmc-cablerow",
+            "fenwick2009",
             "nsca2016"
           ]
         },
@@ -4875,6 +6823,400 @@
           "refs": [
             "padovan2025"
           ]
+        }
+      ],
+      "mistakes": [
+        {
+          "id": "round",
+          "name": "Back rounds",
+          "looks": "The lower back rounds and the shoulder rolls forward as the arm reaches for the handle.",
+          "fix": "Keep your back flat at the same lean; let only the shoulder blade glide forward.",
+          "why": "A rounded back under load raises spine stress; the trunk should stay still in a seated row.",
+          "pose": {
+            "lumbar": 20,
+            "neck": 15
+          },
+          "phase": "Reach",
+          "detect": {
+            "metric": "lumbar",
+            "bad": "> 15"
+          },
+          "refs": [
+            "ace-seatedrow",
+            "nsca2016"
+          ]
+        },
+        {
+          "id": "heave",
+          "name": "Trunk comes up",
+          "looks": "The trunk rises from its forward lean to pull the handle in.",
+          "fix": "Keep the same forward lean; use less weight.",
+          "why": "Momentum moves the work from the back to the hips and loads the lower back.",
+          "pose": {
+            "trunk": -25,
+            "hipFlex": -25
+          },
+          "phase": "Squeeze",
+          "detect": {
+            "metric": "trunkChange",
+            "bad": "> 15"
+          },
+          "refs": [
+            "fenwick2009"
+          ]
+        },
+        {
+          "id": "shrug",
+          "name": "Shoulders shrug",
+          "looks": "Shoulders ride up toward the ears at the top instead of squeezing back.",
+          "fix": "Pull your shoulder blades back and down, elbows toward your hips.",
+          "why": "Upper-trapezius dominance is the imbalance scapular training aims to avoid.",
+          "pose": {
+            "scapula": {
+              "elevation": 1.8
+            }
+          },
+          "detect": {
+            "metric": "scapElevation",
+            "bad": "> 0.3"
+          },
+          "refs": [
+            "cools2007",
+            "youdas2020"
+          ],
+          "phase": "Squeeze"
+        },
+        {
+          "id": "short",
+          "name": "Arms-only pull",
+          "looks": "The elbow bends but the shoulder blade never moves; the handle stops short of the body.",
+          "fix": "Lead with your shoulder blades, then finish with the arms.",
+          "why": "Without scapular retraction the mid trapezius and rhomboids do little; seated rows give their highest activity when the blades move.",
+          "pose": {
+            "elbowFlex": -30,
+            "shoulderFlex": 30,
+            "scapula": {
+              "protraction": 0.6
+            }
+          },
+          "detect": {
+            "metric": "scapRetraction",
+            "bad": "< 0.4"
+          },
+          "refs": [
+            "lehman2004",
+            "moseley1992"
+          ],
+          "phase": "Squeeze"
+        }
+      ]
+    },
+    {
+      "id": "high-row-one-arm",
+      "name": "One-arm cable high row",
+      "match": "one arm straight back high row|^cable single arm high row$",
+      "change": "Sitting or kneeling tall facing a high pulley: one arm reaches up toward it and pulls the handle to just in front of the shoulder, the elbow out to the side at about shoulder height; the free arm rests at the side.",
+      "keyframes": [
+        {
+          "t": 0.0,
+          "phase": "Reach",
+          "trunk": 3,
+          "neck": 0,
+          "hipFlex": 88,
+          "kneeFlex": 25,
+          "shoulderFlex": 115,
+          "shoulderAbd": 10,
+          "elbowFlex": 5,
+          "forearm": 0,
+          "scapula": {
+            "protraction": 0.7,
+            "elevation": 0.1,
+            "upRot": 10
+          },
+          "shoulderFlexL": 0,
+          "shoulderAbdL": 8,
+          "elbowFlexL": 10,
+          "forearmL": 0,
+          "note": "Sitting or kneeling tall; the working arm long up toward the high pulley, the free arm at the side.",
+          "refs": [
+            "ace-highrow336",
+            "physitrack-highrow"
+          ]
+        },
+        {
+          "t": 0.12,
+          "phase": "Pull",
+          "trunk": 3,
+          "neck": 0,
+          "hipFlex": 88,
+          "kneeFlex": 25,
+          "shoulderFlex": 60,
+          "shoulderAbd": 50,
+          "elbowFlex": 55,
+          "forearm": 0,
+          "scapula": {
+            "protraction": -0.5,
+            "elevation": 0.0,
+            "upRot": 4
+          },
+          "shoulderFlexL": 0,
+          "shoulderAbdL": 8,
+          "elbowFlexL": 10,
+          "forearmL": 0,
+          "note": "Halfway: shoulder blade back first, elbow out to the side and coming toward shoulder height; trunk square.",
+          "refs": [
+            "physitrack-highrow",
+            "sussex-highpull"
+          ]
+        },
+        {
+          "t": 0.25,
+          "phase": "Squeeze",
+          "trunk": 3,
+          "neck": 0,
+          "hipFlex": 88,
+          "kneeFlex": 25,
+          "shoulderFlex": 10,
+          "shoulderAbd": 80,
+          "elbowFlex": 105,
+          "forearm": 0,
+          "scapula": {
+            "protraction": -0.9,
+            "elevation": -0.1,
+            "upRot": 0
+          },
+          "shoulderFlexL": 0,
+          "shoulderAbdL": 8,
+          "elbowFlexL": 10,
+          "forearmL": 0,
+          "note": "Hand just in front of the shoulder; elbow out wide at about shoulder height, just behind the body; no twist.",
+          "refs": [
+            "ace-highrow336",
+            "physitrack-highrow",
+            "sussex-highpull",
+            "ace-highrow"
+          ]
+        },
+        {
+          "t": 0.5,
+          "trunk": 3,
+          "neck": 0,
+          "hipFlex": 88,
+          "kneeFlex": 25,
+          "shoulderFlex": 10,
+          "shoulderAbd": 80,
+          "elbowFlex": 105,
+          "forearm": 0,
+          "scapula": {
+            "protraction": -0.9,
+            "elevation": -0.1,
+            "upRot": 0
+          },
+          "shoulderFlexL": 0,
+          "shoulderAbdL": 8,
+          "elbowFlexL": 10,
+          "forearmL": 0
+        },
+        {
+          "t": 0.65,
+          "phase": "Lower",
+          "trunk": 3,
+          "neck": 0,
+          "hipFlex": 88,
+          "kneeFlex": 25,
+          "shoulderFlex": 60,
+          "shoulderAbd": 50,
+          "elbowFlex": 55,
+          "forearm": 0,
+          "scapula": {
+            "protraction": -0.5,
+            "elevation": 0.0,
+            "upRot": 4
+          },
+          "shoulderFlexL": 0,
+          "shoulderAbdL": 8,
+          "elbowFlexL": 10,
+          "forearmL": 0,
+          "note": "Same halfway position on the way back; the trunk does not turn or lean toward the pulley.",
+          "refs": [
+            "ace-highrow336",
+            "sussex-highpull"
+          ]
+        },
+        {
+          "t": 0.85,
+          "trunk": 3,
+          "neck": 0,
+          "hipFlex": 88,
+          "kneeFlex": 25,
+          "shoulderFlex": 115,
+          "shoulderAbd": 10,
+          "elbowFlex": 5,
+          "forearm": 0,
+          "scapula": {
+            "protraction": 0.7,
+            "elevation": 0.1,
+            "upRot": 10
+          },
+          "shoulderFlexL": 0,
+          "shoulderAbdL": 8,
+          "elbowFlexL": 10,
+          "forearmL": 0
+        },
+        {
+          "t": 1.0,
+          "trunk": 3,
+          "neck": 0,
+          "hipFlex": 88,
+          "kneeFlex": 25,
+          "shoulderFlex": 115,
+          "shoulderAbd": 10,
+          "elbowFlex": 5,
+          "forearm": 0,
+          "scapula": {
+            "protraction": 0.7,
+            "elevation": 0.1,
+            "upRot": 10
+          },
+          "shoulderFlexL": 0,
+          "shoulderAbdL": 8,
+          "elbowFlexL": 10,
+          "forearmL": 0
+        }
+      ],
+      "setup": [
+        "Set the pulley above head height.",
+        "Sit on the bench, or kneel tall, facing it; chest over the hips.",
+        "Hold the single handle in one hand with the arm long up toward the pulley; let the other arm rest at your side."
+      ],
+      "steps": [
+        {
+          "phase": "Reach",
+          "text": "Start with the working arm long up toward the pulley, the free arm at your side."
+        },
+        {
+          "phase": "Pull",
+          "text": "Squeeze the shoulder blade back first, then pull the elbow out and back toward shoulder height."
+        },
+        {
+          "phase": "Squeeze",
+          "text": "Bring the handle to just in front of your shoulder, elbow out wide, chest square, and hold for a moment."
+        },
+        {
+          "phase": "Lower",
+          "text": "Let the arm go long again under control, without turning toward the pulley."
+        }
+      ],
+      "cues": [
+        {
+          "joint": "trunk",
+          "cue": "Sit or kneel tall; no lean back as you pull.",
+          "why": "Leaning back moves the work from the upper back to the hips and lower back.",
+          "refs": [
+            "ace-highrow336",
+            "sussex-highpull"
+          ]
+        },
+        {
+          "joint": "shoulder blades",
+          "cue": "Start each pull by squeezing your shoulder blades together.",
+          "why": "Rowing is one of the core exercises for the mid trapezius and rhomboids, which pull the shoulder blades back.",
+          "refs": [
+            "moseley1992",
+            "lehman2004"
+          ]
+        },
+        {
+          "joint": "elbows",
+          "cue": "The elbow travels out to the side at about shoulder height.",
+          "why": "With the upper arm level and out to the side, a high row works the rear delt and the mid traps more than a low row.",
+          "refs": [
+            "physitrack-highrow",
+            "ace-highrow"
+          ]
+        },
+        {
+          "joint": "shoulders",
+          "cue": "Shoulders down, away from your ears.",
+          "why": "Shrugging shifts work to the upper trapezius instead of the mid and lower trapezius.",
+          "refs": [
+            "cools2007",
+            "youdas2020"
+          ]
+        },
+        {
+          "joint": "trunk",
+          "cue": "Chest stays square; do not turn toward the working side.",
+          "why": "One-arm rows make the trunk resist twisting.",
+          "refs": [
+            "saeterbakken2015"
+          ]
+        }
+      ],
+      "mistakes": [
+        {
+          "id": "heave",
+          "name": "Leaning back",
+          "looks": "The trunk leans back to drag the handle down and in.",
+          "fix": "Keep your chest over your hips; use less weight.",
+          "why": "Momentum moves the work from the back to the hips and loads the lower back.",
+          "pose": {
+            "trunk": -15,
+            "hipFlex": -15
+          },
+          "phase": "Squeeze",
+          "detect": {
+            "metric": "trunkChange",
+            "bad": "> 15"
+          },
+          "refs": [
+            "ace-highrow336",
+            "sussex-highpull"
+          ]
+        },
+        {
+          "id": "shrug",
+          "name": "Shoulders shrug",
+          "looks": "Shoulders ride up toward the ears at the top instead of squeezing back.",
+          "fix": "Pull your shoulder blades back and down, elbows toward your hips.",
+          "why": "Upper-trapezius dominance is the imbalance scapular training aims to avoid.",
+          "pose": {
+            "scapula": {
+              "elevation": 1.8
+            }
+          },
+          "detect": {
+            "metric": "scapElevation",
+            "bad": "> 0.3"
+          },
+          "refs": [
+            "cools2007",
+            "youdas2020"
+          ],
+          "phase": "Squeeze"
+        },
+        {
+          "id": "short",
+          "name": "Arms-only pull",
+          "looks": "The elbow bends but the shoulder blade never moves; the handle stops short of the shoulder.",
+          "fix": "Lead with your shoulder blades, then finish with the arms.",
+          "why": "Without scapular retraction the mid trapezius and rhomboids do little; seated rows give their highest activity when the blades move.",
+          "pose": {
+            "elbowFlex": -30,
+            "shoulderFlex": 30,
+            "scapula": {
+              "protraction": 0.6
+            }
+          },
+          "detect": {
+            "metric": "scapRetraction",
+            "bad": "< 0.4"
+          },
+          "refs": [
+            "lehman2004",
+            "moseley1992"
+          ],
+          "phase": "Squeeze"
         }
       ]
     },
@@ -5117,6 +7459,92 @@
             "padovan2025"
           ]
         }
+      ],
+      "mistakes": [
+        {
+          "id": "round",
+          "name": "Back rounds",
+          "looks": "The lower back rounds and the shoulders roll forward as the arm reaches for the handle.",
+          "fix": "Sit tall with your chest up; let only the shoulder blade glide forward.",
+          "why": "A rounded back under load raises spine stress; the trunk should stay still in a seated row.",
+          "pose": {
+            "lumbar": 20,
+            "neck": 15
+          },
+          "phase": "Reach",
+          "detect": {
+            "metric": "lumbar",
+            "bad": "> 15"
+          },
+          "refs": [
+            "ace-seatedrow",
+            "nsca2016"
+          ]
+        },
+        {
+          "id": "heave",
+          "name": "Leaning back",
+          "looks": "The trunk leans back past upright to pull the handle in.",
+          "fix": "Keep your chest over your hips; if you need to lean, the weight is too heavy.",
+          "why": "Momentum moves the work from the back to the hips and loads the lower back.",
+          "pose": {
+            "trunk": -20,
+            "hipFlex": -20
+          },
+          "phase": "Squeeze",
+          "detect": {
+            "metric": "trunkChange",
+            "bad": "> 15"
+          },
+          "refs": [
+            "ace-seatedrow",
+            "unmc-cablerow"
+          ]
+        },
+        {
+          "id": "shrug",
+          "name": "Shoulders shrug",
+          "looks": "Shoulders ride up toward the ears at the top instead of squeezing back.",
+          "fix": "Pull your shoulder blades back and down, elbows toward your hips.",
+          "why": "Upper-trapezius dominance is the imbalance scapular training aims to avoid.",
+          "pose": {
+            "scapula": {
+              "elevation": 1.8
+            }
+          },
+          "detect": {
+            "metric": "scapElevation",
+            "bad": "> 0.3"
+          },
+          "refs": [
+            "cools2007",
+            "youdas2020"
+          ],
+          "phase": "Squeeze"
+        },
+        {
+          "id": "short",
+          "name": "Arms-only pull",
+          "looks": "The elbow bends but the shoulder blade never moves; the handle stops short of the body.",
+          "fix": "Lead with your shoulder blades, then finish with the arms.",
+          "why": "Without scapular retraction the mid trapezius and rhomboids do little; seated rows give their highest activity when the blades move.",
+          "pose": {
+            "elbowFlex": -30,
+            "shoulderFlex": 30,
+            "scapula": {
+              "protraction": 0.6
+            }
+          },
+          "detect": {
+            "metric": "scapRetraction",
+            "bad": "< 0.4"
+          },
+          "refs": [
+            "lehman2004",
+            "moseley1992"
+          ],
+          "phase": "Squeeze"
+        }
       ]
     },
     {
@@ -5268,7 +7696,7 @@
         {
           "id": "round",
           "name": "Back rounds",
-          "looks": "The upper back rounds and the shoulders roll forward as the bar comes down to the hip.",
+          "looks": "The upper back rounds and the shoulders roll forward as the bar comes down to the chest.",
           "fix": "Sit tall with the chest up and pull with the elbow; use less weight.",
           "why": "A flexed lower spine under a hanging load raises spine compression; the bent-over row already has the highest load of the rows tested.",
           "pose": {
@@ -5304,13 +7732,894 @@
             "nsca2016"
           ]
         }
+      ],
+      "setup": [
+        "Set a wide bar on the high pulley and sit facing it, thighs under the pad or feet flat.",
+        "Hold the bar overhand, hands wider than the shoulders, arms long overhead.",
+        "Sit tall, chest up, shoulders down."
+      ],
+      "cues": [
+        {
+          "joint": "elbows",
+          "cue": "Pull with the elbow down and back, close to the side.",
+          "why": "Leading with the elbow keeps the work in the lat of the pulling side.",
+          "refs": [
+            "fitnessvolt-kayakrow"
+          ]
+        },
+        {
+          "joint": "trunk",
+          "cue": "Turn the trunk only a little toward the pull, like a paddle stroke.",
+          "why": "A small turn adds the obliques; a big swing takes the work off the back.",
+          "refs": [
+            "fitnessvolt-kayakrow"
+          ]
+        },
+        {
+          "joint": "shoulders",
+          "cue": "Shoulders down, away from your ears.",
+          "why": "Shrugging shifts work to the upper trapezius instead of the mid and lower trapezius.",
+          "refs": [
+            "cools2007",
+            "youdas2020"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "seated-band",
+      "name": "Seated band row",
+      "match": "^(band|resistance band) (seated|straight back seated|narrow grip high)",
+      "change": "Sitting on the floor with the legs out and the knees a little bent, a band round the soles of the feet; the arms reach toward the feet and pull the handles to the belly.",
+      "keyframes": [
+        {
+          "t": 0.0,
+          "phase": "Reach",
+          "trunk": 3,
+          "neck": 0,
+          "hipFlex": 88,
+          "kneeFlex": 25,
+          "shoulderFlex": 80,
+          "shoulderAbd": 10,
+          "elbowFlex": 5,
+          "forearm": 0,
+          "scapula": {
+            "protraction": 0.7,
+            "elevation": 0.1,
+            "upRot": 10
+          },
+          "note": "Sitting tall on the floor, legs out, knees a little bent, band round the feet; arms long, shoulder blades spread forward.",
+          "refs": [
+            "ace-seatedrow",
+            "unmc-cablerow"
+          ]
+        },
+        {
+          "t": 0.12,
+          "phase": "Pull",
+          "trunk": 3,
+          "neck": 0,
+          "hipFlex": 88,
+          "kneeFlex": 25,
+          "shoulderFlex": 30,
+          "shoulderAbd": 12,
+          "elbowFlex": 55,
+          "forearm": 0,
+          "scapula": {
+            "protraction": -0.5,
+            "elevation": 0.0,
+            "upRot": 4
+          },
+          "note": "Halfway: shoulder blades pulled back first, elbows close to the sides; trunk still upright.",
+          "refs": [
+            "ace-seatedrow",
+            "nsca2016"
+          ]
+        },
+        {
+          "t": 0.25,
+          "phase": "Squeeze",
+          "trunk": 3,
+          "neck": 0,
+          "hipFlex": 88,
+          "kneeFlex": 25,
+          "shoulderFlex": -35,
+          "shoulderAbd": 15,
+          "elbowFlex": 105,
+          "forearm": 0,
+          "scapula": {
+            "protraction": -0.9,
+            "elevation": -0.1,
+            "upRot": 0
+          },
+          "note": "Hands at the belly just above the navel; elbows slightly behind the body, close to the ribs; chest tall, no lean back.",
+          "refs": [
+            "ace-seatedrow",
+            "unmc-cablerow"
+          ]
+        },
+        {
+          "t": 0.5,
+          "trunk": 3,
+          "neck": 0,
+          "hipFlex": 88,
+          "kneeFlex": 25,
+          "shoulderFlex": -35,
+          "shoulderAbd": 15,
+          "elbowFlex": 105,
+          "forearm": 0,
+          "scapula": {
+            "protraction": -0.9,
+            "elevation": -0.1,
+            "upRot": 0
+          }
+        },
+        {
+          "t": 0.65,
+          "phase": "Lower",
+          "trunk": 3,
+          "neck": 0,
+          "hipFlex": 88,
+          "kneeFlex": 25,
+          "shoulderFlex": 30,
+          "shoulderAbd": 12,
+          "elbowFlex": 55,
+          "forearm": 0,
+          "scapula": {
+            "protraction": -0.5,
+            "elevation": 0.0,
+            "upRot": 4
+          },
+          "note": "Same halfway position on the way back; the trunk does not lean forward to follow the band.",
+          "refs": [
+            "ace-seatedrow",
+            "unmc-cablerow"
+          ]
+        },
+        {
+          "t": 0.85,
+          "trunk": 3,
+          "neck": 0,
+          "hipFlex": 88,
+          "kneeFlex": 25,
+          "shoulderFlex": 80,
+          "shoulderAbd": 10,
+          "elbowFlex": 5,
+          "forearm": 0,
+          "scapula": {
+            "protraction": 0.7,
+            "elevation": 0.1,
+            "upRot": 10
+          }
+        },
+        {
+          "t": 1.0,
+          "trunk": 3,
+          "neck": 0,
+          "hipFlex": 88,
+          "kneeFlex": 25,
+          "shoulderFlex": 80,
+          "shoulderAbd": 10,
+          "elbowFlex": 5,
+          "forearm": 0,
+          "scapula": {
+            "protraction": 0.7,
+            "elevation": 0.1,
+            "upRot": 10
+          }
+        }
+      ],
+      "setup": [
+        "Sit on the floor with your legs out and your knees a little bent.",
+        "Loop the band round the soles of your feet and hold an end (or handle) in each hand with straight arms; a wide or underhand grip as the name gives.",
+        "Sit tall with your chest over your hips and your shoulders down."
+      ],
+      "steps": [
+        {
+          "phase": "Reach",
+          "text": "Start with arms long and shoulder blades spread, sitting tall with your chest over your hips."
+        },
+        {
+          "phase": "Pull",
+          "text": "Squeeze your shoulder blades back first, then drive your elbows straight back, close to your sides."
+        },
+        {
+          "phase": "Squeeze",
+          "text": "Bring the hands to your belly with your chest tall, and hold for a moment."
+        },
+        {
+          "phase": "Lower",
+          "text": "Straighten your arms under control and let the shoulder blades glide forward, without leaning forward."
+        }
+      ],
+      "cues": [
+        {
+          "joint": "back",
+          "cue": "Sit tall and keep the trunk still: no lean forward at the reach, no lean back at the squeeze.",
+          "why": "Swinging the trunk moves the work from the back to the hips and lower back.",
+          "refs": [
+            "ace-seatedrow",
+            "unmc-cablerow",
+            "nsca2016"
+          ]
+        },
+        {
+          "joint": "shoulder blades",
+          "cue": "Start each pull by squeezing your shoulder blades together.",
+          "why": "Rowing is one of the core exercises for the mid trapezius and rhomboids, which pull the shoulder blades back.",
+          "refs": [
+            "moseley1992",
+            "lehman2004"
+          ]
+        },
+        {
+          "joint": "elbows",
+          "cue": "Elbows brush your sides and travel straight back.",
+          "why": "Thinking about the back, not the arms, raises lat activity and lowers rear-delt takeover.",
+          "refs": [
+            "fujita2020"
+          ]
+        },
+        {
+          "joint": "shoulders",
+          "cue": "Shoulders down, away from your ears.",
+          "why": "Shrugging shifts work to the upper trapezius instead of the mid and lower trapezius.",
+          "refs": [
+            "cools2007",
+            "youdas2020"
+          ]
+        },
+        {
+          "joint": "range",
+          "cue": "Arms fully long at the reach, hands to your belly just above the navel at the squeeze.",
+          "why": "Letting the shoulder blades move through their range trains both the pull and the reach; fixing them only changes where the muscles work.",
+          "refs": [
+            "padovan2025"
+          ]
+        }
+      ],
+      "mistakes": [
+        {
+          "id": "round",
+          "name": "Back rounds",
+          "looks": "The lower back rounds and the shoulders roll forward as the arms reach for the handle.",
+          "fix": "Sit tall with your chest up; let only the shoulder blades glide forward.",
+          "why": "A rounded back under load raises spine stress; the trunk should stay still in a seated row.",
+          "pose": {
+            "lumbar": 20,
+            "neck": 15
+          },
+          "phase": "Reach",
+          "detect": {
+            "metric": "lumbar",
+            "bad": "> 15"
+          },
+          "refs": [
+            "ace-seatedrow",
+            "nsca2016"
+          ]
+        },
+        {
+          "id": "heave",
+          "name": "Leaning back",
+          "looks": "The trunk leans back past upright to pull the handle in.",
+          "fix": "Keep your chest over your hips; if you need to lean, the weight is too heavy.",
+          "why": "Momentum moves the work from the back to the hips and loads the lower back.",
+          "pose": {
+            "trunk": -20,
+            "hipFlex": -20
+          },
+          "phase": "Squeeze",
+          "detect": {
+            "metric": "trunkChange",
+            "bad": "> 15"
+          },
+          "refs": [
+            "ace-seatedrow",
+            "unmc-cablerow"
+          ]
+        },
+        {
+          "id": "shrug",
+          "name": "Shoulders shrug",
+          "looks": "Shoulders ride up toward the ears at the top instead of squeezing back.",
+          "fix": "Pull your shoulder blades back and down, elbows toward your hips.",
+          "why": "Upper-trapezius dominance is the imbalance scapular training aims to avoid.",
+          "pose": {
+            "scapula": {
+              "elevation": 1.8
+            }
+          },
+          "detect": {
+            "metric": "scapElevation",
+            "bad": "> 0.3"
+          },
+          "refs": [
+            "cools2007",
+            "youdas2020"
+          ],
+          "phase": "Squeeze"
+        },
+        {
+          "id": "short",
+          "name": "Arms-only pull",
+          "looks": "The elbows bend but the shoulder blades never move; the hands stop short of the body.",
+          "fix": "Lead with your shoulder blades, then finish with the arms.",
+          "why": "Without scapular retraction the mid trapezius and rhomboids do little; seated rows give their highest activity when the blades move.",
+          "pose": {
+            "elbowFlex": -30,
+            "shoulderFlex": 30,
+            "scapula": {
+              "protraction": 0.6
+            }
+          },
+          "detect": {
+            "metric": "scapRetraction",
+            "bad": "< 0.4"
+          },
+          "refs": [
+            "lehman2004",
+            "moseley1992"
+          ],
+          "phase": "Squeeze"
+        }
+      ]
+    },
+    {
+      "id": "high-row",
+      "name": "Cable high row",
+      "match": "^cable (rope elevated seated row|upper row|high row \\(kneeling\\))",
+      "change": "Sitting or kneeling tall facing a high pulley: the arms reach up toward it and pull the handle to just in front of the shoulders, the elbows out to the sides at about shoulder height.",
+      "keyframes": [
+        {
+          "t": 0.0,
+          "phase": "Reach",
+          "trunk": 3,
+          "neck": 0,
+          "hipFlex": 88,
+          "kneeFlex": 25,
+          "shoulderFlex": 115,
+          "shoulderAbd": 10,
+          "elbowFlex": 5,
+          "forearm": 0,
+          "scapula": {
+            "protraction": 0.7,
+            "elevation": 0.1,
+            "upRot": 10
+          },
+          "note": "Sitting or kneeling tall, chest over the hips; arms long up toward the high pulley, shoulder blades spread.",
+          "refs": [
+            "ace-highrow336",
+            "physitrack-highrow"
+          ]
+        },
+        {
+          "t": 0.12,
+          "phase": "Pull",
+          "trunk": 3,
+          "neck": 0,
+          "hipFlex": 88,
+          "kneeFlex": 25,
+          "shoulderFlex": 60,
+          "shoulderAbd": 50,
+          "elbowFlex": 55,
+          "forearm": 0,
+          "scapula": {
+            "protraction": -0.5,
+            "elevation": 0.0,
+            "upRot": 4
+          },
+          "note": "Halfway: shoulder blades back first, elbows out to the sides and coming toward shoulder height; trunk upright.",
+          "refs": [
+            "physitrack-highrow",
+            "sussex-highpull"
+          ]
+        },
+        {
+          "t": 0.25,
+          "phase": "Squeeze",
+          "trunk": 3,
+          "neck": 0,
+          "hipFlex": 88,
+          "kneeFlex": 25,
+          "shoulderFlex": 10,
+          "shoulderAbd": 80,
+          "elbowFlex": 105,
+          "forearm": 0,
+          "scapula": {
+            "protraction": -0.9,
+            "elevation": -0.1,
+            "upRot": 0
+          },
+          "note": "Hands just in front of the shoulders; elbows out wide at about shoulder height, just behind the body; chest tall.",
+          "refs": [
+            "ace-highrow336",
+            "physitrack-highrow",
+            "sussex-highpull",
+            "ace-highrow"
+          ]
+        },
+        {
+          "t": 0.5,
+          "trunk": 3,
+          "neck": 0,
+          "hipFlex": 88,
+          "kneeFlex": 25,
+          "shoulderFlex": 10,
+          "shoulderAbd": 80,
+          "elbowFlex": 105,
+          "forearm": 0,
+          "scapula": {
+            "protraction": -0.9,
+            "elevation": -0.1,
+            "upRot": 0
+          }
+        },
+        {
+          "t": 0.65,
+          "phase": "Lower",
+          "trunk": 3,
+          "neck": 0,
+          "hipFlex": 88,
+          "kneeFlex": 25,
+          "shoulderFlex": 60,
+          "shoulderAbd": 50,
+          "elbowFlex": 55,
+          "forearm": 0,
+          "scapula": {
+            "protraction": -0.5,
+            "elevation": 0.0,
+            "upRot": 4
+          },
+          "note": "Same halfway position on the way back; the trunk does not lean toward the pulley.",
+          "refs": [
+            "ace-highrow336",
+            "sussex-highpull"
+          ]
+        },
+        {
+          "t": 0.85,
+          "trunk": 3,
+          "neck": 0,
+          "hipFlex": 88,
+          "kneeFlex": 25,
+          "shoulderFlex": 115,
+          "shoulderAbd": 10,
+          "elbowFlex": 5,
+          "forearm": 0,
+          "scapula": {
+            "protraction": 0.7,
+            "elevation": 0.1,
+            "upRot": 10
+          }
+        },
+        {
+          "t": 1.0,
+          "trunk": 3,
+          "neck": 0,
+          "hipFlex": 88,
+          "kneeFlex": 25,
+          "shoulderFlex": 115,
+          "shoulderAbd": 10,
+          "elbowFlex": 5,
+          "forearm": 0,
+          "scapula": {
+            "protraction": 0.7,
+            "elevation": 0.1,
+            "upRot": 10
+          }
+        }
+      ],
+      "setup": [
+        "Set the pulley above head height.",
+        "Sit on the bench, or kneel tall, facing it; chest over the hips.",
+        "Hold the rope or the bar overhand with the arms long up toward the pulley."
+      ],
+      "steps": [
+        {
+          "phase": "Reach",
+          "text": "Start with the arms long up toward the pulley and the shoulder blades spread, chest tall."
+        },
+        {
+          "phase": "Pull",
+          "text": "Squeeze your shoulder blades back first, then pull your elbows out and back toward shoulder height."
+        },
+        {
+          "phase": "Squeeze",
+          "text": "Bring the handle to just in front of your shoulders, elbows out wide, and hold for a moment."
+        },
+        {
+          "phase": "Lower",
+          "text": "Let the arms go long again under control, without leaning toward the pulley."
+        }
+      ],
+      "cues": [
+        {
+          "joint": "trunk",
+          "cue": "Sit or kneel tall; no lean back as you pull.",
+          "why": "Leaning back moves the work from the upper back to the hips and lower back.",
+          "refs": [
+            "ace-highrow336",
+            "sussex-highpull"
+          ]
+        },
+        {
+          "joint": "shoulder blades",
+          "cue": "Start each pull by squeezing your shoulder blades together.",
+          "why": "Rowing is one of the core exercises for the mid trapezius and rhomboids, which pull the shoulder blades back.",
+          "refs": [
+            "moseley1992",
+            "lehman2004"
+          ]
+        },
+        {
+          "joint": "elbows",
+          "cue": "Elbows travel out to the sides at about shoulder height.",
+          "why": "With the upper arms level and out to the side, a high row works the rear delts and the mid traps more than a low row.",
+          "refs": [
+            "physitrack-highrow",
+            "ace-highrow"
+          ]
+        },
+        {
+          "joint": "shoulders",
+          "cue": "Shoulders down, away from your ears.",
+          "why": "Shrugging shifts work to the upper trapezius instead of the mid and lower trapezius.",
+          "refs": [
+            "cools2007",
+            "youdas2020"
+          ]
+        }
+      ],
+      "mistakes": [
+        {
+          "id": "heave",
+          "name": "Leaning back",
+          "looks": "The trunk leans back to drag the handle down and in.",
+          "fix": "Keep your chest over your hips; use less weight.",
+          "why": "Momentum moves the work from the back to the hips and loads the lower back.",
+          "pose": {
+            "trunk": -15,
+            "hipFlex": -15
+          },
+          "phase": "Squeeze",
+          "detect": {
+            "metric": "trunkChange",
+            "bad": "> 15"
+          },
+          "refs": [
+            "ace-highrow336",
+            "sussex-highpull"
+          ]
+        },
+        {
+          "id": "shrug",
+          "name": "Shoulders shrug",
+          "looks": "Shoulders ride up toward the ears at the top instead of squeezing back.",
+          "fix": "Pull your shoulder blades back and down, elbows toward your hips.",
+          "why": "Upper-trapezius dominance is the imbalance scapular training aims to avoid.",
+          "pose": {
+            "scapula": {
+              "elevation": 1.8
+            }
+          },
+          "detect": {
+            "metric": "scapElevation",
+            "bad": "> 0.3"
+          },
+          "refs": [
+            "cools2007",
+            "youdas2020"
+          ],
+          "phase": "Squeeze"
+        },
+        {
+          "id": "short",
+          "name": "Arms-only pull",
+          "looks": "The elbows bend but the shoulder blades never move; the handle stops short of the shoulders.",
+          "fix": "Lead with your shoulder blades, then finish with the arms.",
+          "why": "Without scapular retraction the mid trapezius and rhomboids do little; seated rows give their highest activity when the blades move.",
+          "pose": {
+            "elbowFlex": -30,
+            "shoulderFlex": 30,
+            "scapula": {
+              "protraction": 0.6
+            }
+          },
+          "detect": {
+            "metric": "scapRetraction",
+            "bad": "< 0.4"
+          },
+          "refs": [
+            "lehman2004",
+            "moseley1992"
+          ],
+          "phase": "Squeeze"
+        }
+      ]
+    },
+    {
+      "id": "seated-machine",
+      "name": "Seated machine row",
+      "match": "^lever (alternating narrow|narrow grip seated|one arm seated|row|unilateral|seated|low row|one arm low|pronated grip seated|high row|reverse grip high|reverse grip vertical|one arm lateral)",
+      "change": "Sitting at a row machine with the chest against its pad; the arms reach to the handles and pull them back beside the ribs, with one arm or both.",
+      "keyframes": [
+        {
+          "t": 0.0,
+          "phase": "Reach",
+          "trunk": 3,
+          "neck": 0,
+          "hipFlex": 88,
+          "kneeFlex": 25,
+          "shoulderFlex": 80,
+          "shoulderAbd": 10,
+          "elbowFlex": 5,
+          "forearm": 0,
+          "scapula": {
+            "protraction": 0.7,
+            "elevation": 0.1,
+            "upRot": 10
+          },
+          "note": "Sitting tall, chest against the pad; arms long to the handles, shoulder blades spread forward.",
+          "refs": [
+            "ace-seatedrow",
+            "ace-highrow"
+          ]
+        },
+        {
+          "t": 0.12,
+          "phase": "Pull",
+          "trunk": 3,
+          "neck": 0,
+          "hipFlex": 88,
+          "kneeFlex": 25,
+          "shoulderFlex": 30,
+          "shoulderAbd": 12,
+          "elbowFlex": 55,
+          "forearm": 0,
+          "scapula": {
+            "protraction": -0.5,
+            "elevation": 0.0,
+            "upRot": 4
+          },
+          "note": "Halfway: shoulder blades pulled back first, elbows close to the sides; chest stays on the pad.",
+          "refs": [
+            "ace-seatedrow",
+            "nsca2016"
+          ]
+        },
+        {
+          "t": 0.25,
+          "phase": "Squeeze",
+          "trunk": 3,
+          "neck": 0,
+          "hipFlex": 88,
+          "kneeFlex": 25,
+          "shoulderFlex": -35,
+          "shoulderAbd": 15,
+          "elbowFlex": 105,
+          "forearm": 0,
+          "scapula": {
+            "protraction": -0.9,
+            "elevation": -0.1,
+            "upRot": 0
+          },
+          "note": "Handles beside the ribs; elbows at or just behind the body, close to the sides; chest still on the pad.",
+          "refs": [
+            "ace-seatedrow",
+            "fitnessvolt-machinehighrow"
+          ]
+        },
+        {
+          "t": 0.5,
+          "trunk": 3,
+          "neck": 0,
+          "hipFlex": 88,
+          "kneeFlex": 25,
+          "shoulderFlex": -35,
+          "shoulderAbd": 15,
+          "elbowFlex": 105,
+          "forearm": 0,
+          "scapula": {
+            "protraction": -0.9,
+            "elevation": -0.1,
+            "upRot": 0
+          }
+        },
+        {
+          "t": 0.65,
+          "phase": "Lower",
+          "trunk": 3,
+          "neck": 0,
+          "hipFlex": 88,
+          "kneeFlex": 25,
+          "shoulderFlex": 30,
+          "shoulderAbd": 12,
+          "elbowFlex": 55,
+          "forearm": 0,
+          "scapula": {
+            "protraction": -0.5,
+            "elevation": 0.0,
+            "upRot": 4
+          },
+          "note": "Same halfway position on the way back; the chest stays on the pad.",
+          "refs": [
+            "ace-seatedrow"
+          ]
+        },
+        {
+          "t": 0.85,
+          "trunk": 3,
+          "neck": 0,
+          "hipFlex": 88,
+          "kneeFlex": 25,
+          "shoulderFlex": 80,
+          "shoulderAbd": 10,
+          "elbowFlex": 5,
+          "forearm": 0,
+          "scapula": {
+            "protraction": 0.7,
+            "elevation": 0.1,
+            "upRot": 10
+          }
+        },
+        {
+          "t": 1.0,
+          "trunk": 3,
+          "neck": 0,
+          "hipFlex": 88,
+          "kneeFlex": 25,
+          "shoulderFlex": 80,
+          "shoulderAbd": 10,
+          "elbowFlex": 5,
+          "forearm": 0,
+          "scapula": {
+            "protraction": 0.7,
+            "elevation": 0.1,
+            "upRot": 10
+          }
+        }
+      ],
+      "setup": [
+        "Set the seat so the handles are about level with your lower chest, and the chest pad so your arms are straight when you hold them.",
+        "Sit tall with your chest against the pad and your feet flat on the floor or the foot rests.",
+        "Hold the handles with the grip the machine gives (palms facing, overhand or underhand); for a one-arm row, hold one handle."
+      ],
+      "steps": [
+        {
+          "phase": "Reach",
+          "text": "Start with the arms long to the handles and the shoulder blades spread, chest on the pad."
+        },
+        {
+          "phase": "Pull",
+          "text": "Squeeze your shoulder blades back first, then drive your elbows straight back."
+        },
+        {
+          "phase": "Squeeze",
+          "text": "Bring the handles beside your ribs with your chest on the pad, and hold for a moment."
+        },
+        {
+          "phase": "Lower",
+          "text": "Straighten your arms under control and let the shoulder blades glide forward."
+        }
+      ],
+      "cues": [
+        {
+          "joint": "chest",
+          "cue": "Chest stays on the pad the whole rep.",
+          "why": "The pad holds the trunk still, so the back muscles do the pulling.",
+          "refs": [
+            "ace-highrow",
+            "ace-seatedrow"
+          ]
+        },
+        {
+          "joint": "shoulder blades",
+          "cue": "Start each pull by squeezing your shoulder blades together.",
+          "why": "Rowing is one of the core exercises for the mid trapezius and rhomboids, which pull the shoulder blades back.",
+          "refs": [
+            "moseley1992",
+            "lehman2004"
+          ]
+        },
+        {
+          "joint": "elbows",
+          "cue": "Drive the elbows straight back, close to your sides.",
+          "why": "Thinking about the back, not the arms, raises lat activity and lowers rear-delt takeover.",
+          "refs": [
+            "fujita2020"
+          ]
+        },
+        {
+          "joint": "shoulders",
+          "cue": "Shoulders down, away from your ears.",
+          "why": "Shrugging shifts work to the upper trapezius instead of the mid and lower trapezius.",
+          "refs": [
+            "cools2007",
+            "youdas2020"
+          ]
+        },
+        {
+          "joint": "range",
+          "cue": "Arms fully long at the reach, handles beside the ribs at the squeeze.",
+          "why": "Letting the shoulder blades move through their range trains both the pull and the reach; fixing them only changes where the muscles work.",
+          "refs": [
+            "padovan2025"
+          ]
+        }
+      ],
+      "mistakes": [
+        {
+          "id": "heave",
+          "name": "Chest leaves the pad",
+          "looks": "The chest comes off the pad and the trunk leans back to pull the handles in.",
+          "fix": "Keep your chest on the pad; use less weight.",
+          "why": "Momentum moves the work from the back to the hips and loads the lower back.",
+          "pose": {
+            "trunk": -15,
+            "hipFlex": -15
+          },
+          "phase": "Squeeze",
+          "detect": {
+            "metric": "trunkChange",
+            "bad": "> 15"
+          },
+          "refs": [
+            "ace-highrow",
+            "ace-seatedrow"
+          ]
+        },
+        {
+          "id": "shrug",
+          "name": "Shoulders shrug",
+          "looks": "Shoulders ride up toward the ears at the top instead of squeezing back.",
+          "fix": "Pull your shoulder blades back and down, elbows toward your hips.",
+          "why": "Upper-trapezius dominance is the imbalance scapular training aims to avoid.",
+          "pose": {
+            "scapula": {
+              "elevation": 1.8
+            }
+          },
+          "detect": {
+            "metric": "scapElevation",
+            "bad": "> 0.3"
+          },
+          "refs": [
+            "cools2007",
+            "youdas2020"
+          ],
+          "phase": "Squeeze"
+        },
+        {
+          "id": "short",
+          "name": "Arms-only pull",
+          "looks": "The elbows bend but the shoulder blades never move; the handles stop short of the body.",
+          "fix": "Lead with your shoulder blades, then finish with the arms.",
+          "why": "Without scapular retraction the mid trapezius and rhomboids do little; seated rows give their highest activity when the blades move.",
+          "pose": {
+            "elbowFlex": -30,
+            "shoulderFlex": 30,
+            "scapula": {
+              "protraction": 0.6
+            }
+          },
+          "detect": {
+            "metric": "scapRetraction",
+            "bad": "< 0.4"
+          },
+          "refs": [
+            "lehman2004",
+            "moseley1992"
+          ],
+          "phase": "Squeeze"
+        }
       ]
     },
     {
       "id": "seated",
       "name": "Seated row",
       "match": "seated|sitting|low row|high row|upper row|elevated row|kneeling|floor.*row|kayak|lever (alternating|narrow|one arm seated|row|seated|unilateral|low|one arm low|pronated|reverse grip high|reverse grip vertical|one arm lateral)",
-      "change": "Sitting tall with feet braced, trunk upright; arms reach forward and pull to the belly.",
+      "change": "Sitting tall on the row bench (or on the floor) with the feet braced, trunk upright; the arms reach toward a low pulley and pull the handle to the belly.",
       "keyframes": [
         {
           "t": 0.0,
@@ -5452,8 +8761,8 @@
         }
       ],
       "setup": [
-        "Brace your feet on the plates with your knees slightly bent.",
-        "Hold the handle with straight arms, palms facing each other.",
+        "Sit facing the low pulley and brace your feet on the foot plates, knees slightly bent.",
+        "Hold the handle with straight arms: a V-handle or rope with the palms facing each other, a bar with the grip the name gives (wide, overhand or underhand).",
         "Sit tall with your chest over your hips and your shoulders down."
       ],
       "steps": [
@@ -5518,6 +8827,92 @@
           "refs": [
             "padovan2025"
           ]
+        }
+      ],
+      "mistakes": [
+        {
+          "id": "round",
+          "name": "Back rounds",
+          "looks": "The lower back rounds and the shoulders roll forward as the arms reach for the handle.",
+          "fix": "Sit tall with your chest up; let only the shoulder blades glide forward.",
+          "why": "A rounded back under load raises spine stress; the trunk should stay still in a seated row.",
+          "pose": {
+            "lumbar": 20,
+            "neck": 15
+          },
+          "phase": "Reach",
+          "detect": {
+            "metric": "lumbar",
+            "bad": "> 15"
+          },
+          "refs": [
+            "ace-seatedrow",
+            "nsca2016"
+          ]
+        },
+        {
+          "id": "heave",
+          "name": "Leaning back",
+          "looks": "The trunk leans back past upright to pull the handle in.",
+          "fix": "Keep your chest over your hips; if you need to lean, the weight is too heavy.",
+          "why": "Momentum moves the work from the back to the hips and loads the lower back.",
+          "pose": {
+            "trunk": -20,
+            "hipFlex": -20
+          },
+          "phase": "Squeeze",
+          "detect": {
+            "metric": "trunkChange",
+            "bad": "> 15"
+          },
+          "refs": [
+            "ace-seatedrow",
+            "unmc-cablerow"
+          ]
+        },
+        {
+          "id": "shrug",
+          "name": "Shoulders shrug",
+          "looks": "Shoulders ride up toward the ears at the top instead of squeezing back.",
+          "fix": "Pull your shoulder blades back and down, elbows toward your hips.",
+          "why": "Upper-trapezius dominance is the imbalance scapular training aims to avoid.",
+          "pose": {
+            "scapula": {
+              "elevation": 1.8
+            }
+          },
+          "detect": {
+            "metric": "scapElevation",
+            "bad": "> 0.3"
+          },
+          "refs": [
+            "cools2007",
+            "youdas2020"
+          ],
+          "phase": "Squeeze"
+        },
+        {
+          "id": "short",
+          "name": "Arms-only pull",
+          "looks": "The elbows bend but the shoulder blades never move; the handle stops short of the body.",
+          "fix": "Lead with your shoulder blades, then finish with the arms.",
+          "why": "Without scapular retraction the mid trapezius and rhomboids do little; seated rows give their highest activity when the blades move.",
+          "pose": {
+            "elbowFlex": -30,
+            "shoulderFlex": 30,
+            "scapula": {
+              "protraction": 0.6
+            }
+          },
+          "detect": {
+            "metric": "scapRetraction",
+            "bad": "< 0.4"
+          },
+          "refs": [
+            "lehman2004",
+            "moseley1992"
+          ],
+          "phase": "Squeeze"
         }
       ]
     },
@@ -5728,7 +9123,7 @@
         {
           "id": "short",
           "name": "Arms-only pull",
-          "looks": "The elbows bend but the shoulder blades never move; the bar stops short of the body.",
+          "looks": "The elbow bends but the shoulder blade never moves; the weight stops short of the body.",
           "fix": "Lead with your shoulder blades, then finish with the arms.",
           "why": "Without scapular retraction the mid trapezius and rhomboids do little; seated rows give their highest activity when the blades move.",
           "pose": {
@@ -5747,6 +9142,48 @@
             "moseley1992"
           ],
           "phase": "Row"
+        }
+      ],
+      "setup": [
+        "Put two kettlebells (or dumbbells) on the floor between your feet.",
+        "Stand with your feet wider than the weights, then hinge and bend your knees out until both hands hold the handles.",
+        "Back flat, chest near level with the floor, hips low and back."
+      ],
+      "cues": [
+        {
+          "joint": "back",
+          "cue": "Back flat, hips low and still.",
+          "why": "A still, braced trunk keeps the load on the back muscles, not the lower back.",
+          "refs": [
+            "fenwick2009",
+            "lifetime-gorillarow"
+          ]
+        },
+        {
+          "joint": "free hand",
+          "cue": "The other hand presses its weight into the floor.",
+          "why": "Pressing down braces the trunk against the twist of the rowing arm.",
+          "refs": [
+            "lifetime-gorillarow",
+            "strengthlog-gorillarow"
+          ]
+        },
+        {
+          "joint": "elbows",
+          "cue": "Row toward your hip, elbow close to your side.",
+          "why": "Thinking about the back, not the arms, raises lat activity and lowers rear-delt takeover.",
+          "refs": [
+            "fujita2020"
+          ]
+        },
+        {
+          "joint": "shoulders",
+          "cue": "Shoulders down, away from your ears.",
+          "why": "Shrugging shifts work to the upper trapezius instead of the mid and lower trapezius.",
+          "refs": [
+            "cools2007",
+            "youdas2020"
+          ]
         }
       ]
     },
@@ -6088,6 +9525,112 @@
             "upRot": 8
           }
         }
+      ],
+      "setup": [
+        "Stand with your feet hip width and your knees soft, a weight in each hand.",
+        "Hinge at the hips until your chest is at about 45 degrees or lower, back flat, neck long.",
+        "Let both arms hang straight under your shoulders."
+      ],
+      "cues": [
+        {
+          "joint": "back",
+          "cue": "Flat back, hips hinged, hips do not move.",
+          "why": "A still, braced trunk keeps the load on the back muscles, not the lower back.",
+          "refs": [
+            "fenwick2009"
+          ]
+        },
+        {
+          "joint": "turn",
+          "cue": "Turn the chest only a little toward the rowing arm.",
+          "why": "A small turn adds the obliques; a big twist takes the work off the back.",
+          "refs": [
+            "loadmuscle-twistrow",
+            "fitwill-twistrow"
+          ]
+        },
+        {
+          "joint": "elbows",
+          "cue": "Drive the elbow back toward your hip, close to your side.",
+          "why": "Thinking about the back, not the arms, raises lat activity and lowers rear-delt takeover.",
+          "refs": [
+            "fujita2020"
+          ]
+        },
+        {
+          "joint": "shoulders",
+          "cue": "Shoulders down, away from your ears.",
+          "why": "Shrugging shifts work to the upper trapezius instead of the mid and lower trapezius.",
+          "refs": [
+            "cools2007",
+            "youdas2020"
+          ]
+        }
+      ],
+      "mistakes": [
+        {
+          "id": "round",
+          "name": "Back rounds",
+          "looks": "The lower back curves and the chest drops toward the floor as you pull.",
+          "fix": "Brace, push your hips back and keep your chest proud; use less weight.",
+          "why": "A flexed lower spine under a hanging load raises spine compression; the bent-over row already has the highest load of the rows tested.",
+          "pose": {
+            "lumbar": 20,
+            "neck": 15
+          },
+          "phase": "Pull",
+          "detect": {
+            "metric": "lumbar",
+            "bad": "> 15"
+          },
+          "refs": [
+            "fenwick2009"
+          ]
+        },
+        {
+          "id": "shrug",
+          "name": "Shoulders shrug",
+          "looks": "Shoulders ride up toward the ears at the top instead of squeezing back.",
+          "fix": "Pull your shoulder blades back and down, elbows toward your hips.",
+          "why": "Upper-trapezius dominance is the imbalance scapular training aims to avoid.",
+          "pose": {
+            "scapula": {
+              "elevation": 1.8
+            }
+          },
+          "detect": {
+            "metric": "scapElevation",
+            "bad": "> 0.3"
+          },
+          "refs": [
+            "cools2007",
+            "youdas2020"
+          ],
+          "phase": "Squeeze"
+        },
+        {
+          "id": "short",
+          "name": "Arms-only pull",
+          "looks": "The elbow bends but the shoulder blade never moves; the weight stops short of the body.",
+          "fix": "Lead with your shoulder blades, then finish with the arms.",
+          "why": "Without scapular retraction the mid trapezius and rhomboids do little; seated rows give their highest activity when the blades move.",
+          "pose": {
+            "elbowFlex": -30,
+            "shoulderFlex": 30,
+            "scapula": {
+              "protraction": 0.6
+            }
+          },
+          "detect": {
+            "metric": "scapRetraction",
+            "bad": "< 0.4"
+          },
+          "refs": [
+            "lehman2004",
+            "moseley1992"
+          ],
+          "phase": "Squeeze"
+        }
       ]
     },
     {
@@ -6420,6 +9963,111 @@
             "upRot": 8
           }
         }
+      ],
+      "setup": [
+        "Stand with your feet hip width and your knees soft, a weight in each hand.",
+        "Hinge at the hips until your chest is just above level with the floor, back flat, neck long.",
+        "Let both arms hang straight under your shoulders."
+      ],
+      "cues": [
+        {
+          "joint": "back",
+          "cue": "Flat back, hips hinged, hips do not move.",
+          "why": "A still, braced trunk keeps the load on the back muscles, not the lower back.",
+          "refs": [
+            "fenwick2009"
+          ]
+        },
+        {
+          "joint": "trunk",
+          "cue": "Chest stays square to the floor while one arm rows.",
+          "why": "Rowing one arm at a time makes the trunk resist twisting.",
+          "refs": [
+            "saeterbakken2015"
+          ]
+        },
+        {
+          "joint": "elbows",
+          "cue": "Drive the elbow back toward your hip, close to your side.",
+          "why": "Thinking about the back, not the arms, raises lat activity and lowers rear-delt takeover.",
+          "refs": [
+            "fujita2020"
+          ]
+        },
+        {
+          "joint": "shoulders",
+          "cue": "Shoulders down, away from your ears.",
+          "why": "Shrugging shifts work to the upper trapezius instead of the mid and lower trapezius.",
+          "refs": [
+            "cools2007",
+            "youdas2020"
+          ]
+        }
+      ],
+      "mistakes": [
+        {
+          "id": "round",
+          "name": "Back rounds",
+          "looks": "The lower back curves and the chest drops toward the floor as you pull.",
+          "fix": "Brace, push your hips back and keep your chest proud; use less weight.",
+          "why": "A flexed lower spine under a hanging load raises spine compression; the bent-over row already has the highest load of the rows tested.",
+          "pose": {
+            "lumbar": 20,
+            "neck": 15
+          },
+          "phase": "Pull",
+          "detect": {
+            "metric": "lumbar",
+            "bad": "> 15"
+          },
+          "refs": [
+            "fenwick2009"
+          ]
+        },
+        {
+          "id": "shrug",
+          "name": "Shoulders shrug",
+          "looks": "Shoulders ride up toward the ears at the top instead of squeezing back.",
+          "fix": "Pull your shoulder blades back and down, elbows toward your hips.",
+          "why": "Upper-trapezius dominance is the imbalance scapular training aims to avoid.",
+          "pose": {
+            "scapula": {
+              "elevation": 1.8
+            }
+          },
+          "detect": {
+            "metric": "scapElevation",
+            "bad": "> 0.3"
+          },
+          "refs": [
+            "cools2007",
+            "youdas2020"
+          ],
+          "phase": "Squeeze"
+        },
+        {
+          "id": "short",
+          "name": "Arms-only pull",
+          "looks": "The elbow bends but the shoulder blade never moves; the weight stops short of the body.",
+          "fix": "Lead with your shoulder blades, then finish with the arms.",
+          "why": "Without scapular retraction the mid trapezius and rhomboids do little; seated rows give their highest activity when the blades move.",
+          "pose": {
+            "elbowFlex": -30,
+            "shoulderFlex": 30,
+            "scapula": {
+              "protraction": 0.6
+            }
+          },
+          "detect": {
+            "metric": "scapRetraction",
+            "bad": "< 0.4"
+          },
+          "refs": [
+            "lehman2004",
+            "moseley1992"
+          ],
+          "phase": "Squeeze"
+        }
       ]
     },
     {
@@ -6609,7 +10257,7 @@
       ],
       "setup": [
         "Dumbbell: left knee and left hand on a flat bench, right foot on the floor.",
-        "Other weights: free hand braced on the thigh, knees soft.",
+        "Other weights: stagger the feet and brace the free hand on the front thigh or on a rack.",
         "Back flat and chest just above level; the working arm hangs under the shoulder."
       ],
       "steps": [
@@ -6628,6 +10276,448 @@
         {
           "phase": "Lower",
           "text": "Lower under control until the arm is straight again."
+        }
+      ],
+      "cues": [
+        {
+          "joint": "back",
+          "cue": "Flat back, hips hinged, trunk does not move.",
+          "why": "A still, braced trunk keeps the load on the back muscles, not the lower back.",
+          "refs": [
+            "fenwick2009"
+          ]
+        },
+        {
+          "joint": "trunk",
+          "cue": "Shoulders and hips stay square; do not turn to lift the weight.",
+          "why": "One-arm rows make the trunk resist twisting; turning open moves the work away from the back.",
+          "refs": [
+            "saeterbakken2015",
+            "nfpt-onearmrow"
+          ]
+        },
+        {
+          "joint": "elbows",
+          "cue": "Drive the elbow up along your side toward your hip.",
+          "why": "Thinking about the back, not the arms, raises lat activity and lowers rear-delt takeover.",
+          "refs": [
+            "fujita2020"
+          ]
+        },
+        {
+          "joint": "shoulders",
+          "cue": "Shoulders down, away from your ears.",
+          "why": "Shrugging shifts work to the upper trapezius instead of the mid and lower trapezius.",
+          "refs": [
+            "cools2007",
+            "youdas2020"
+          ]
+        },
+        {
+          "joint": "range",
+          "cue": "Arm fully long at the bottom, weight beside the lower ribs at the top.",
+          "why": "Letting the shoulder blades move through their range trains both the pull and the reach; fixing them only changes where the muscles work.",
+          "refs": [
+            "padovan2025"
+          ]
+        }
+      ],
+      "mistakes": [
+        {
+          "id": "round",
+          "name": "Back rounds",
+          "looks": "The lower back curves and the chest drops toward the floor as you pull.",
+          "fix": "Brace, push your hips back and keep your chest proud; use less weight.",
+          "why": "A flexed lower spine under a hanging load raises spine compression; the bent-over row already has the highest load of the rows tested.",
+          "pose": {
+            "lumbar": 20,
+            "neck": 15
+          },
+          "phase": "Pull",
+          "detect": {
+            "metric": "lumbar",
+            "bad": "> 15"
+          },
+          "refs": [
+            "fenwick2009"
+          ]
+        },
+        {
+          "id": "twist",
+          "name": "Trunk twists",
+          "looks": "The chest turns open toward the working side to lift the weight higher.",
+          "fix": "Keep your shoulders and hips square to the floor; use less weight.",
+          "why": "Turning the trunk lifts the weight with the spine instead of the back muscles.",
+          "pose": {
+            "trunkRot": 25
+          },
+          "phase": "Squeeze",
+          "detect": {
+            "metric": "trunkRotation",
+            "bad": "> 15"
+          },
+          "refs": [
+            "nfpt-onearmrow",
+            "saeterbakken2015"
+          ]
+        },
+        {
+          "id": "shrug",
+          "name": "Shoulders shrug",
+          "looks": "Shoulders ride up toward the ears at the top instead of squeezing back.",
+          "fix": "Pull your shoulder blades back and down, elbows toward your hips.",
+          "why": "Upper-trapezius dominance is the imbalance scapular training aims to avoid.",
+          "pose": {
+            "scapula": {
+              "elevation": 1.8
+            }
+          },
+          "detect": {
+            "metric": "scapElevation",
+            "bad": "> 0.3"
+          },
+          "refs": [
+            "cools2007",
+            "youdas2020"
+          ],
+          "phase": "Squeeze"
+        },
+        {
+          "id": "short",
+          "name": "Arms-only pull",
+          "looks": "The elbows bend but the shoulder blades never move; the weight stops short of the body.",
+          "fix": "Lead with your shoulder blades, then finish with the arms.",
+          "why": "Without scapular retraction the mid trapezius and rhomboids do little; seated rows give their highest activity when the blades move.",
+          "pose": {
+            "elbowFlex": -30,
+            "shoulderFlex": 30,
+            "scapula": {
+              "protraction": 0.6
+            }
+          },
+          "detect": {
+            "metric": "scapRetraction",
+            "bad": "< 0.4"
+          },
+          "refs": [
+            "lehman2004",
+            "moseley1992"
+          ],
+          "phase": "Squeeze"
+        }
+      ]
+    },
+    {
+      "id": "bent-over-weights",
+      "name": "Bent-over row with dumbbells, kettlebells, a band or a cable",
+      "match": "^(dumbbell|kettlebell|band|resistance band|bottle weighted|weighted plate|weighted sandbag|cable palm rotational|cable bent over row with rope).*row",
+      "change": "Bent over with a weight or handle in each hand (or one plate or sandbag in both hands, or a band under the feet); same hinge and pull as the barbell row.",
+      "keyframes": [
+        {
+          "t": 0.0,
+          "phase": "Reach",
+          "trunk": 72,
+          "neck": -10,
+          "lumbar": 0,
+          "hipFlex": 90,
+          "kneeFlex": 22,
+          "ankleDorsi": 10,
+          "shoulderFlex": 72,
+          "shoulderAbd": 15,
+          "elbowFlex": 0,
+          "forearm": 80,
+          "scapula": {
+            "protraction": 0.5,
+            "elevation": 0.1,
+            "upRot": 8
+          },
+          "note": "Hips hinged, chest just above level with the floor, back flat; arms hang straight down under the shoulders, the weights below the knees.",
+          "refs": [
+            "nsca2016",
+            "wiu-lift",
+            "catalyst-bentrow"
+          ]
+        },
+        {
+          "t": 0.12,
+          "phase": "Pull",
+          "trunk": 72,
+          "neck": -10,
+          "lumbar": 0,
+          "hipFlex": 90,
+          "kneeFlex": 22,
+          "ankleDorsi": 10,
+          "shoulderFlex": 20,
+          "shoulderAbd": 30,
+          "elbowFlex": 55,
+          "forearm": 80,
+          "scapula": {
+            "protraction": -0.6,
+            "elevation": 0.0,
+            "upRot": 3
+          },
+          "note": "Halfway up: shoulder blades already pulled back, elbows bent and rising past the back; chest angle unchanged.",
+          "refs": [
+            "nsca2016",
+            "moseley1992"
+          ]
+        },
+        {
+          "t": 0.25,
+          "phase": "Squeeze",
+          "trunk": 72,
+          "neck": -10,
+          "lumbar": 0,
+          "hipFlex": 90,
+          "kneeFlex": 22,
+          "ankleDorsi": 10,
+          "shoulderFlex": -40,
+          "shoulderAbd": 35,
+          "elbowFlex": 100,
+          "forearm": 80,
+          "scapula": {
+            "protraction": -0.9,
+            "elevation": -0.1,
+            "upRot": 0
+          },
+          "note": "Weights or handles at the lower ribs or upper belly; elbows above the back, shoulder blades squeezed; back still flat.",
+          "refs": [
+            "nsca2016",
+            "wiu-lift",
+            "ace-bentrow",
+            "sussex-bentrow"
+          ]
+        },
+        {
+          "t": 0.5,
+          "trunk": 72,
+          "neck": -10,
+          "lumbar": 0,
+          "hipFlex": 90,
+          "kneeFlex": 22,
+          "ankleDorsi": 10,
+          "shoulderFlex": -40,
+          "shoulderAbd": 35,
+          "elbowFlex": 100,
+          "forearm": 80,
+          "scapula": {
+            "protraction": -0.9,
+            "elevation": -0.1,
+            "upRot": 0
+          }
+        },
+        {
+          "t": 0.65,
+          "phase": "Lower",
+          "trunk": 72,
+          "neck": -10,
+          "lumbar": 0,
+          "hipFlex": 90,
+          "kneeFlex": 22,
+          "ankleDorsi": 10,
+          "shoulderFlex": 20,
+          "shoulderAbd": 30,
+          "elbowFlex": 55,
+          "forearm": 80,
+          "scapula": {
+            "protraction": -0.6,
+            "elevation": 0.0,
+            "upRot": 3
+          },
+          "note": "Lower through the same halfway position under control; the chest does not rise or drop.",
+          "refs": [
+            "nsca2016",
+            "fenwick2009"
+          ]
+        },
+        {
+          "t": 0.85,
+          "trunk": 72,
+          "neck": -10,
+          "lumbar": 0,
+          "hipFlex": 90,
+          "kneeFlex": 22,
+          "ankleDorsi": 10,
+          "shoulderFlex": 72,
+          "shoulderAbd": 15,
+          "elbowFlex": 0,
+          "forearm": 80,
+          "scapula": {
+            "protraction": 0.5,
+            "elevation": 0.1,
+            "upRot": 8
+          }
+        },
+        {
+          "t": 1.0,
+          "trunk": 72,
+          "neck": -10,
+          "lumbar": 0,
+          "hipFlex": 90,
+          "kneeFlex": 22,
+          "ankleDorsi": 10,
+          "shoulderFlex": 72,
+          "shoulderAbd": 15,
+          "elbowFlex": 0,
+          "forearm": 80,
+          "scapula": {
+            "protraction": 0.5,
+            "elevation": 0.1,
+            "upRot": 8
+          }
+        }
+      ],
+      "setup": [
+        "Stand with your feet hip width and your knees soft; for a band, stand on its middle; for a cable, face a low pulley.",
+        "Hinge at the hips until your chest is just above level with the floor, back flat, neck long.",
+        "Let your arms hang straight under your shoulders with a dumbbell, kettlebell, handle or band end in each hand (a plate or sandbag in both hands)."
+      ],
+      "steps": [
+        {
+          "phase": "Reach",
+          "text": "Start with arms long and shoulder blades slightly spread, back flat."
+        },
+        {
+          "phase": "Pull",
+          "text": "Squeeze your shoulder blades back first, then drive your elbows back toward your hips."
+        },
+        {
+          "phase": "Squeeze",
+          "text": "Bring the weights or handles to your lower ribs or upper belly, elbows above your back, chest still, and hold for a moment."
+        },
+        {
+          "phase": "Lower",
+          "text": "Straighten your arms under control and let the shoulder blades glide forward again."
+        }
+      ],
+      "cues": [
+        {
+          "joint": "back",
+          "cue": "Flat back, hips hinged, trunk does not move.",
+          "why": "The bent-over row gives the highest lower-back load of common rows; a still, braced trunk keeps that load safe.",
+          "refs": [
+            "fenwick2009",
+            "saeterbakken2015"
+          ]
+        },
+        {
+          "joint": "shoulder blades",
+          "cue": "Start each pull by squeezing your shoulder blades together.",
+          "why": "Rowing is one of the core exercises for the mid trapezius and rhomboids, which pull the shoulder blades back.",
+          "refs": [
+            "moseley1992",
+            "lehman2004"
+          ]
+        },
+        {
+          "joint": "elbows",
+          "cue": "Drive your elbows back toward your hips, not your hands up.",
+          "why": "Thinking about the back, not the arms, raises lat activity and lowers rear-delt takeover.",
+          "refs": [
+            "fujita2020"
+          ]
+        },
+        {
+          "joint": "shoulders",
+          "cue": "Shoulders down, away from your ears.",
+          "why": "Shrugging shifts work to the upper trapezius instead of the mid and lower trapezius.",
+          "refs": [
+            "cools2007",
+            "youdas2020"
+          ]
+        },
+        {
+          "joint": "range",
+          "cue": "Arms fully long at the bottom, weights or handles to your lower ribs or belly at the top.",
+          "why": "Letting the shoulder blades move through their range trains both the pull and the reach; fixing them only changes where the muscles work.",
+          "refs": [
+            "padovan2025"
+          ]
+        }
+      ],
+      "mistakes": [
+        {
+          "id": "round",
+          "name": "Back rounds",
+          "looks": "The lower back curves and the chest drops toward the floor as you pull.",
+          "fix": "Brace, push your hips back and keep your chest proud; use less weight.",
+          "why": "A flexed lower spine under a hanging load raises spine compression; the bent-over row already has the highest load of the rows tested.",
+          "pose": {
+            "lumbar": 20,
+            "neck": 15
+          },
+          "phase": "Pull",
+          "detect": {
+            "metric": "lumbar",
+            "bad": "> 15"
+          },
+          "refs": [
+            "fenwick2009"
+          ]
+        },
+        {
+          "id": "heave",
+          "name": "Body heaves",
+          "looks": "The trunk swings up with each rep to throw the weights back.",
+          "fix": "Keep your chest angle fixed; if you need to swing, the weight is too heavy.",
+          "why": "Momentum moves the work from the back to the hips and loads the lower back with each jerk.",
+          "pose": {
+            "trunk": -25,
+            "hipFlex": -25
+          },
+          "phase": "Pull",
+          "detect": {
+            "metric": "trunkChange",
+            "bad": "> 15"
+          },
+          "refs": [
+            "fenwick2009",
+            "nsca2016"
+          ]
+        },
+        {
+          "id": "shrug",
+          "name": "Shoulders shrug",
+          "looks": "Shoulders ride up toward the ears at the top instead of squeezing back.",
+          "fix": "Pull your shoulder blades back and down, elbows toward your hips.",
+          "why": "Upper-trapezius dominance is the imbalance scapular training aims to avoid.",
+          "pose": {
+            "scapula": {
+              "elevation": 1.8
+            }
+          },
+          "detect": {
+            "metric": "scapElevation",
+            "bad": "> 0.3"
+          },
+          "refs": [
+            "cools2007",
+            "youdas2020"
+          ],
+          "phase": "Squeeze"
+        },
+        {
+          "id": "short",
+          "name": "Arms-only pull",
+          "looks": "The elbows bend but the shoulder blades never move; the weights stop short of the body.",
+          "fix": "Lead with your shoulder blades, then finish with the arms.",
+          "why": "Without scapular retraction the mid trapezius and rhomboids do little; seated rows give their highest activity when the blades move.",
+          "pose": {
+            "elbowFlex": -30,
+            "shoulderFlex": 30,
+            "scapula": {
+              "protraction": 0.6
+            }
+          },
+          "detect": {
+            "metric": "scapRetraction",
+            "bad": "< 0.4"
+          },
+          "refs": [
+            "lehman2004",
+            "moseley1992"
+          ],
+          "phase": "Squeeze"
         }
       ]
     }

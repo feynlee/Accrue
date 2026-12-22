@@ -1119,7 +1119,7 @@
  "0167": {
   "family": "row",
   "name": "cable high row (kneeling)",
-  "subtype": "seated",
+  "subtype": "high-row",
   "equipment": "cable-stack",
   "mods": {
    "position": "kneeling"
@@ -1325,7 +1325,7 @@
  "0193": {
   "family": "row",
   "name": "cable one arm straight back high row (kneeling)",
-  "subtype": "seated-one-arm",
+  "subtype": "high-row-one-arm",
   "equipment": "cable-stack",
   "mods": {
    "position": "kneeling",
@@ -1930,7 +1930,8 @@
   "equipment": "dumbbell",
   "mods": {
    "position": "bent-over"
-  }
+  },
+  "subtype": "bent-over-weights"
  },
  "0294": {
   "family": "biceps-curl",
@@ -3813,7 +3814,7 @@
  "0571": {
   "family": "row",
   "name": "lever alternating narrow grip seated row",
-  "subtype": "seated",
+  "subtype": "seated-machine",
   "equipment": "machine",
   "mods": {
    "position": "seated",
@@ -3878,7 +3879,7 @@
  "0581": {
   "family": "row",
   "name": "lever high row",
-  "subtype": "seated",
+  "subtype": "seated-machine",
   "equipment": "machine"
  },
  "0582": {
@@ -3927,7 +3928,7 @@
  "0588": {
   "family": "row",
   "name": "lever narrow grip seated row",
-  "subtype": "seated",
+  "subtype": "seated-machine",
   "equipment": "machine",
   "mods": {
    "position": "seated",
@@ -5625,7 +5626,8 @@
   "equipment": "band",
   "mods": {
    "position": "bent-over"
-  }
+  },
+  "subtype": "bent-over-weights"
  },
  "0893": {
   "family": "rear-delt-fly",
@@ -7025,7 +7027,8 @@
  "10389": {
   "family": "row",
   "name": "weighted sandbag row",
-  "equipment": "sandbag"
+  "equipment": "sandbag",
+  "subtype": "bent-over-weights"
  },
  "1039": {
   "family": "squat",
@@ -10734,7 +10737,7 @@
  "1235": {
   "family": "row",
   "name": "lever one arm seated row (seated row machine)",
-  "subtype": "seated",
+  "subtype": "seated-machine",
   "equipment": "machine",
   "mods": {
    "position": "seated",
@@ -10753,7 +10756,7 @@
  "1237": {
   "family": "row",
   "name": "lever row (plate loaded)",
-  "subtype": "seated",
+  "subtype": "seated-machine",
   "equipment": "machine"
  },
  "1238": {
@@ -11275,7 +11278,7 @@
  "1313": {
   "family": "row",
   "name": "lever unilateral row",
-  "subtype": "seated",
+  "subtype": "seated-machine",
   "equipment": "machine",
   "mods": {
    "side": "single"
@@ -11318,7 +11321,8 @@
  "1319": {
   "family": "row",
   "name": "cable palm rotational row",
-  "equipment": "cable-stack"
+  "equipment": "cable-stack",
+  "subtype": "bent-over-weights"
  },
  "1320": {
   "family": "row",
@@ -11332,7 +11336,7 @@
  "1321": {
   "family": "row",
   "name": "cable rope elevated seated row",
-  "subtype": "seated",
+  "subtype": "high-row",
   "equipment": "cable-stack",
   "mods": {
    "position": "seated"
@@ -11359,7 +11363,7 @@
  "1324": {
   "family": "row",
   "name": "cable upper row",
-  "subtype": "seated",
+  "subtype": "high-row",
   "equipment": "cable-stack"
  },
  "1325": {
@@ -11399,7 +11403,8 @@
   "equipment": "dumbbell",
   "mods": {
    "position": "bent-over"
-  }
+  },
+  "subtype": "bent-over-weights"
  },
  "1330": {
   "family": "row",
@@ -11513,7 +11518,8 @@
  "1345": {
   "family": "row",
   "name": "kettlebell two arm row",
-  "equipment": "kettlebell"
+  "equipment": "kettlebell",
+  "subtype": "bent-over-weights"
  },
  "1346": {
   "family": "stretch-chest-shoulder",
@@ -11535,7 +11541,7 @@
  "1348": {
   "family": "row",
   "name": "lever reverse grip vertical row",
-  "subtype": "seated",
+  "subtype": "seated-machine",
   "equipment": "machine",
   "mods": {
    "grip": "underhand"
@@ -11549,7 +11555,7 @@
  "1350": {
   "family": "row",
   "name": "lever seated row",
-  "subtype": "seated",
+  "subtype": "seated-machine",
   "equipment": "machine",
   "mods": {
    "position": "seated"
@@ -11588,7 +11594,7 @@
  "1356": {
   "family": "row",
   "name": "lever one arm lateral high row",
-  "subtype": "seated",
+  "subtype": "seated-machine",
   "equipment": "machine",
   "mods": {
    "side": "single"
@@ -16474,7 +16480,7 @@
  "2265": {
   "family": "row",
   "name": "lever seated row v. 2",
-  "subtype": "seated",
+  "subtype": "seated-machine",
   "equipment": "machine",
   "mods": {
    "position": "seated"
@@ -16783,7 +16789,8 @@
   "equipment": "dumbbell",
   "mods": {
    "grip": "neutral"
-  }
+  },
+  "subtype": "bent-over-weights"
  },
  "2326": {
   "family": "row",
@@ -16791,7 +16798,8 @@
   "equipment": "dumbbell",
   "mods": {
    "grip": "overhand"
-  }
+  },
+  "subtype": "bent-over-weights"
  },
  "2327": {
   "family": "row",
@@ -16799,7 +16807,8 @@
   "equipment": "dumbbell",
   "mods": {
    "grip": "underhand"
-  }
+  },
+  "subtype": "bent-over-weights"
  },
  "2328": {
   "family": "push-up",
@@ -17610,19 +17619,19 @@
  "2662": {
   "family": "row",
   "name": "lever high row (plate loaded) v. 2",
-  "subtype": "seated",
+  "subtype": "seated-machine",
   "equipment": "machine"
  },
  "2663": {
   "family": "row",
   "name": "lever high row (plate loaded) v. 3",
-  "subtype": "seated",
+  "subtype": "seated-machine",
   "equipment": "machine"
  },
  "2664": {
   "family": "row",
   "name": "lever seated row (plate loaded)",
-  "subtype": "seated",
+  "subtype": "seated-machine",
   "equipment": "machine",
   "mods": {
    "position": "seated"
@@ -19417,7 +19426,7 @@
  "3096": {
   "family": "row",
   "name": "lever alternating narrow grip seated row (plate loaded)",
-  "subtype": "seated",
+  "subtype": "seated-machine",
   "equipment": "machine",
   "mods": {
    "position": "seated",
@@ -19428,7 +19437,7 @@
  "3102": {
   "family": "row",
   "name": "lever narrow grip seated row (plate loaded)",
-  "subtype": "seated",
+  "subtype": "seated-machine",
   "equipment": "machine",
   "mods": {
    "position": "seated",
@@ -19497,7 +19506,7 @@
  "3121": {
   "family": "row",
   "name": "band seated straight back row",
-  "subtype": "seated",
+  "subtype": "seated-band",
   "equipment": "band",
   "mods": {
    "position": "seated"
@@ -19580,7 +19589,7 @@
  "3144": {
   "family": "row",
   "name": "resistance band seated straight back row",
-  "subtype": "seated",
+  "subtype": "seated-band",
   "equipment": "band",
   "mods": {
    "position": "seated"
@@ -23153,7 +23162,8 @@
   "equipment": "dumbbell",
   "mods": {
    "position": "bent-over"
-  }
+  },
+  "subtype": "bent-over-weights"
  },
  "3812": {
   "family": "push-up",
@@ -23215,7 +23225,8 @@
   "name": "bent over row with towel",
   "mods": {
    "position": "bent-over"
-  }
+  },
+  "subtype": "bent-over-weights"
  },
  "3829": {
   "family": "back-extension",
@@ -23280,7 +23291,7 @@
  "3845": {
   "family": "row",
   "name": "band straight back seated row",
-  "subtype": "seated",
+  "subtype": "seated-band",
   "equipment": "band",
   "mods": {
    "position": "seated"
@@ -23354,7 +23365,8 @@
   "equipment": "band",
   "mods": {
    "position": "bent-over"
-  }
+  },
+  "subtype": "bent-over-weights"
  },
  "3859": {
   "family": "row",
@@ -23370,7 +23382,8 @@
   "equipment": "plate",
   "mods": {
    "position": "bent-over"
-  }
+  },
+  "subtype": "bent-over-weights"
  },
  "3861": {
   "family": "ab-wheel-rollout",
@@ -23596,7 +23609,7 @@
  "3896": {
   "family": "row",
   "name": "band seated row",
-  "subtype": "seated",
+  "subtype": "seated-band",
   "equipment": "band",
   "mods": {
    "position": "seated"
@@ -23608,7 +23621,8 @@
   "equipment": "band",
   "mods": {
    "position": "bent-over"
-  }
+  },
+  "subtype": "bent-over-weights"
  },
  "3903": {
   "family": "glute-kickback",
@@ -25120,7 +25134,8 @@
   "equipment": "band",
   "mods": {
    "grip": "close"
-  }
+  },
+  "subtype": "bent-over-weights"
  },
  "4146": {
   "family": "row",
@@ -25135,7 +25150,7 @@
  "4147": {
   "family": "row",
   "name": "band narrow grip high row",
-  "subtype": "seated",
+  "subtype": "seated-band",
   "equipment": "band",
   "mods": {
    "grip": "close"
@@ -25144,7 +25159,7 @@
  "4148": {
   "family": "row",
   "name": "band narrow grip high row v. 2",
-  "subtype": "seated",
+  "subtype": "seated-band",
   "equipment": "band",
   "mods": {
    "grip": "close"
@@ -25588,13 +25603,13 @@
  "4214": {
   "family": "row",
   "name": "lever low row (plate loaded)",
-  "subtype": "seated",
+  "subtype": "seated-machine",
   "equipment": "machine"
  },
  "4215": {
   "family": "row",
   "name": "lever one arm low row (plate loaded)",
-  "subtype": "seated",
+  "subtype": "seated-machine",
   "equipment": "machine",
   "mods": {
    "side": "single"
@@ -26336,7 +26351,8 @@
   "equipment": "cable-stack",
   "mods": {
    "position": "bent-over"
-  }
+  },
+  "subtype": "bent-over-weights"
  },
  "4369": {
   "family": "biceps-curl",
@@ -26405,7 +26421,7 @@
  "4378": {
   "family": "row",
   "name": "lever reverse grip high row (plate loaded)",
-  "subtype": "seated",
+  "subtype": "seated-machine",
   "equipment": "machine",
   "mods": {
    "grip": "underhand"
@@ -26873,7 +26889,8 @@
   "mods": {
    "position": "bent-over",
    "grip": "wide"
-  }
+  },
+  "subtype": "bent-over-weights"
  },
  "4453": {
   "family": "row",
@@ -26889,7 +26906,7 @@
  "4454": {
   "family": "row",
   "name": "band seated wide grip row",
-  "subtype": "seated",
+  "subtype": "seated-band",
   "equipment": "band",
   "mods": {
    "position": "seated",
@@ -27490,7 +27507,8 @@
   "mods": {
    "position": "bent-over",
    "grip": "neutral"
-  }
+  },
+  "subtype": "bent-over-weights"
  },
  "4571": {
   "family": "push-up",
@@ -28086,7 +28104,8 @@
   "equipment": "band",
   "mods": {
    "position": "bent-over"
-  }
+  },
+  "subtype": "bent-over-weights"
  },
  "4699": {
   "family": "crunch-sit-up",
@@ -28329,7 +28348,8 @@
  "4741": {
   "family": "row",
   "name": "dumbbell head supported row",
-  "equipment": "dumbbell"
+  "equipment": "dumbbell",
+  "subtype": "bent-over-weights"
  },
  "4742": {
   "family": "hip-thrust-bridge",
@@ -29868,7 +29888,7 @@
  "5005": {
   "family": "row",
   "name": "band seated underhand grip row",
-  "subtype": "seated",
+  "subtype": "seated-band",
   "equipment": "band",
   "mods": {
    "position": "seated",
@@ -31597,7 +31617,7 @@
  "5447": {
   "family": "row",
   "name": "lever pronated grip seated row (plate loaded)",
-  "subtype": "seated",
+  "subtype": "seated-machine",
   "equipment": "machine",
   "mods": {
    "position": "seated",
@@ -33230,7 +33250,8 @@
   "equipment": "weighted",
   "mods": {
    "position": "bent-over"
-  }
+  },
+  "subtype": "bent-over-weights"
  },
  "6060": {
   "family": "pullover",
@@ -33310,7 +33331,8 @@
  "6072": {
   "family": "row",
   "name": "bottle weighted armpit row",
-  "equipment": "weighted"
+  "equipment": "weighted",
+  "subtype": "bent-over-weights"
  },
  "6073": {
   "family": "front-raise",
@@ -33474,7 +33496,8 @@
   "equipment": "dumbbell",
   "mods": {
    "position": "bent-over"
-  }
+  },
+  "subtype": "bent-over-weights"
  },
  "6147": {
   "family": "biceps-curl",
@@ -33533,7 +33556,8 @@
   "equipment": "kettlebell",
   "mods": {
    "position": "bent-over"
-  }
+  },
+  "subtype": "bent-over-weights"
  },
  "6158": {
   "family": "triceps-extension",
@@ -34220,7 +34244,7 @@
  "6510": {
   "family": "row",
   "name": "cable single arm high row",
-  "subtype": "seated-one-arm",
+  "subtype": "high-row-one-arm",
   "equipment": "cable-stack",
   "mods": {
    "side": "single"
@@ -34822,7 +34846,7 @@
  "6776": {
   "family": "row",
   "name": "cable standing single delt row",
-  "subtype": "standing-one-arm",
+  "subtype": "rear-delt-one-arm",
   "equipment": "cable-stack",
   "mods": {
    "position": "standing",

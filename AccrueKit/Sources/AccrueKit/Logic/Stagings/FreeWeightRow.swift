@@ -1010,7 +1010,7 @@ struct StandingRowStaging: BodyStaging {
         // A band row on both knees comes under the seated (or seated one-arm) keyframes, which sit tall too.
         let kneeling = (guide.subtypeID == "seated" || guide.subtypeID == "seated-one-arm") && guide.equipment == "band" && words.contains("kneeling")
         let twist = guide.subtypeID == "standing-twist"
-        let one = guide.subtypeID == "standing-one-arm" || scapular || (kneeling && !words.isDisjoint(with: ["one", "single"]))
+        let one = guide.subtypeID == "standing-one-arm" || guide.subtypeID == "rear-delt-one-arm" || scapular || (kneeling && !words.isDisjoint(with: ["one", "single"]))
             || (twist && !words.contains("v"))
         let cable = guide.equipment == "cable-stack"
         // Two hands on a cable: one V-bar handle from a single pulley at chest height.

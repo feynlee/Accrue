@@ -55,7 +55,7 @@ struct BentRowStaging: BodyStaging {
 
     init?(_ guide: HowToGuide, _ body: Body3D) {
         let sub = guide.subtypeID
-        guard sub == nil || ["alternating", "alternating-twist", "gorilla", "scapular-bent"].contains(sub),
+        guard sub == nil || ["bent-over-weights", "alternating", "alternating-twist", "gorilla", "scapular-bent"].contains(sub),
               let hip = body.head["femur.l"] else { return nil }
         let words = LegLoad.words(guide)
         guard words.contains("row") || words.contains("batwing") else { return nil }
@@ -439,7 +439,7 @@ enum RowCableSeats {
         case ("seated", "cable elevated row"):
             // As the rope elevated seated row: the handle from a pulley above the hips.
             return SeatedRowGripStaging(guide, body, handle: .close, from: .high)
-        case ("seated", "cable upper row"):
+        case ("high-row", "cable upper row"):
             // A wide bar from a high pulley to the top of the chest, the elbows out.
             return SeatedRowGripStaging(guide, body, handle: .barOver, halfGrip: 0.3, from: .high)
         case ("seated-twist", _):
@@ -469,7 +469,7 @@ struct SeatedBandRowStaging: BodyStaging {
 
     init?(_ guide: HowToGuide, _ body: Body3D) {
         let sub = guide.subtypeID
-        guard sub == "seated" || sub == "seated-twist" || sub == "seated-one-arm" else { return nil }
+        guard sub == "seated" || sub == "seated-band" || sub == "seated-twist" || sub == "seated-one-arm" else { return nil }
         let words = LegLoad.words(guide)
         towel = guide.equipment == nil && words.contains("towel")
         guard guide.equipment == "band" || towel, words.contains("row"),
@@ -477,7 +477,7 @@ struct SeatedBandRowStaging: BodyStaging {
               words.isSubset(of: ["band", "resistance", "seated", "row", "straight", "back", "wide", "narrow", "grip", "high",
                                   "underhand", "one", "arm", "twisting", "alternate", "low", "with", "twist", "towel", "close"])
         else { return nil }
-        let one = sub != "seated"
+        let one = sub != "seated" && sub != "seated-band"
         let handle: SeatedRowGripStaging.Handle
         var half = 0.0
         if one {

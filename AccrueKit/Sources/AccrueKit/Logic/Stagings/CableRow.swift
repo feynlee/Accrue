@@ -33,6 +33,8 @@ struct SeatedRowGripStaging: BodyStaging {
     /// A high wheel's height above the hip joints, the mast's height, and the floor row's
     /// wheel: its height and how far beyond the feet it stands.
     static let highAbove = 1.3, mastTop = 2.2, floorWheel = 0.36, beyondFeet = 0.42
+    /// How far above the thorax joint a high row's hands finish: just under shoulder height.
+    static let highTop = 0.26
 
     let body: Body3D
     let progress: PullProgress
@@ -182,12 +184,14 @@ struct SeatedRowGripStaging: BodyStaging {
         case (.barUnder, .low): near = waist + lumbar * V(0, -0.185, -0.06)
         case (.rope, .low): near = waist + lumbar * V(0, -0.12, -0.02)
         case (.close, .low): near = waist + lumbar * V(0, -0.235, -0.03)
-        case (.barOver, .high), (.barUnder, .high): near = waist + thorax * V(0, -0.205, 0.15)
-        case (.rope, .high): near = waist + thorax * V(0, -0.14, 0.14)
+        // A high row: the hands come right in front of the shoulders, the elbows out to the
+        // sides at about shoulder height (ACE high row, Physitrack high cable row).
+        case (.barOver, .high), (.barUnder, .high): near = waist + thorax * V(0, -0.24, Self.highTop)
+        case (.rope, .high): near = waist + thorax * V(0, -0.22, Self.highTop)
         case (.close, .high): near = waist + thorax * V(0, -0.25, 0.13)
         // One hand comes back beside the ribs, or down beside the chest.
         case (.single, .low): near = waist + lumbar * V(-Self.beside, -0.07, -0.04)
-        case (.single, .high): near = waist + thorax * V(-Self.beside, -0.1, 0.12)
+        case (.single, .high): near = waist + thorax * V(-Self.beside, -0.2, Self.highTop)
         // Pulled down from overhead, the hand finishes beside the shoulder.
         case (_, .overhead): near = waist + thorax * V(handle == .single ? -Self.beside - 0.03 : 0, -0.12, 0.2)
         }
@@ -211,7 +215,9 @@ struct SeatedRowGripStaging: BodyStaging {
         let c = (rim - centre).unit
         var eye = centre + c * (handle == .close ? Self.closeEye : handle == .single ? Self.ring : 0.075)
         // Pulling down from a high wheel the elbows travel down as well as back.
-        let down = from == .high ? -0.5 : from == .overhead ? -1.2 : 0.0
+        let down = from == .overhead ? -1.2 : 0.0
+        // A high row: each elbow points out to its side at shoulder height.
+        let flare = from == .high
         var hands: [String: V] = [:], across: [String: V] = [:], run: [String: V] = [:], poles: [String: V] = [:]
         for (s, m) in handle == .single ? [("r", 1.0)] : [("r", 1.0), ("l", -1.0)] {
             hands[s] = centre + V(-m * half, 0, 0)
@@ -234,6 +240,9 @@ struct SeatedRowGripStaging: BodyStaging {
                 across[s] = SeatedRowStaging.axes(centre, pulley: rim).grip * -1
                 poles[s] = thorax * V(-m * 0.25, 1, -0.5 + down)
             }
+        }
+        if flare {
+            for (s, m) in [("r", 1.0), ("l", -1.0)] where poles[s] != nil { poles[s] = thorax * V(-m, 0.25, 0.1) }
         }
         if handle == .rope {
             let held = CableKit.holdRope(body, grips, hands: hands, poles: poles, pulley: wheel, side: top, lean: V(0, 0, -1), &g, h, root: root)
