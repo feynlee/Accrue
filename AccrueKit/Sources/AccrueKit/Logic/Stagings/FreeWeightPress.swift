@@ -15,9 +15,9 @@ struct FreeWeightPressStaging: BodyStaging {
     /// cage's own axes: on the collarbones and the front of the deltoids, under the chin (NSCA:
     /// the bar touches "the clavicles and anterior deltoids").
     static let onChest = V(0, -0.093, 0.01)
-    /// A narrower grip folds the elbows more: for each metre that the hands are closer than
-    /// the normal grip, the bar starts this much further forward.
-    static let narrower = 0.22
+    /// A grip closer than shoulder width (an EZ bar) folds the elbows more: for each metre that
+    /// the hands are closer than that, the bar starts this much further forward.
+    static let narrower = 0.15
     /// How near the bar may come to the face and the head.
     static let clear = 0.022
     /// How many degrees out to the side the keyframes add in the mistake of flared elbows.
@@ -175,7 +175,7 @@ struct FreeWeightPressStaging: BodyStaging {
         // From the chest to straight above the shoulders. A press that stops short leaves the
         // bar out in front, as far as the keyframes leave the arms short of upright.
         let short = short(given)
-        let rack = neck + thorax * (behind ? Self.onNeck : Self.onChest - V(0, max(0, Self.normalGrip - lifter.half) * Self.narrower, 0))
+        let rack = neck + thorax * (behind ? Self.onNeck : Self.onChest - V(0, max(0, Self.closeGrip - lifter.half) * Self.narrower, 0))
         let top = mid + (stands ? thorax : .identity) * (M.x(short) * V(0, 0, reach))
         var bar = mix(rack, top, up)
         bar.x = 0
