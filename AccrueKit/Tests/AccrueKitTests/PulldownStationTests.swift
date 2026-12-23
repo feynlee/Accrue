@@ -191,6 +191,19 @@ struct PulldownStationTests {
         }
     }
 
+    @Test(arguments: ["", "wide", "neutral", "underhand", "lean"])
+    func theMistakeBehindTheNeckIsBehindTheNeck(_ variation: String) throws {
+        let ex = try #require(catalog.exercises.first { $0.id == "0198" })
+        var g = try #require(catalog.howTo(for: ex))
+        if !variation.isEmpty { g = g.with(variation: variation) }
+        let staging = try #require(Stagings.make(g, body) as? PulldownStationStaging)
+        let end = try #require(g.keyframes.first { $0.phase == "Squeeze" })
+        let faults = g.steps.flatMap(\.mistakes)
+        let mistake = try #require(faults.first(where: { $0.id == "behind" })?.pose)
+        let at = staging.layout(Figure.applying(mistake, to: end.pose))
+        #expect(try at.centre.y > point(at.frame, "neck").y, "\(variation)")
+    }
+
     @Test func eachNameAsksForItsOwnStation() throws {
         func setup(_ id: String) throws -> PulldownStationStaging.Setup { try made(id).1.setup }
         #expect(try setup("0198").half == PulldownStationStaging.medium)

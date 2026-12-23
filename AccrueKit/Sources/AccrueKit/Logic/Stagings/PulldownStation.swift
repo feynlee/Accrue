@@ -429,8 +429,8 @@ struct PulldownStationStaging: BodyStaging {
     }
 
     func layout(_ pose: JointPose) -> Layout {
-        if !setup.behind, setup.handle == .latBar, setup.rig == .wheel, (pose.angles["neck"] ?? 0) > Self.bowed {
-            // The mistake "behind the neck": the head drops forward and the bar passes behind it.
+        if !setup.behind, [.latBar, .parallelBar].contains(setup.handle), setup.rig == .wheel, (pose.angles["neck"] ?? 0) > Self.bowed {
+            // The mistake "behind the neck": the head drops forward and the handle passes behind it.
             var other = self
             other.setup.behind = true
             return other.layout(pose)
