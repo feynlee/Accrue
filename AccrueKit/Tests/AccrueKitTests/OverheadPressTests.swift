@@ -68,7 +68,10 @@ struct OverheadPressTests {
             let bar = try #require(bars.map { V($0.center) }.min { ($0 - shoulder).length < ($1 - shoulder).length }, "\(id)")
             // 7 to 8 cm in front of the shoulder joints and 6 to 7 cm above them the bar lies on
             // the collarbones and the front deltoids of the model.
-            #expect(shoulder.y - bar.y < 0.09 && bar.z - shoulder.z < 0.075, "\(id): bar \(shoulder.y - bar.y) m in front, \(bar.z - shoulder.z) m above")
+            let front = shoulder.y - bar.y, above = bar.z - shoulder.z
+            #expect(front < 0.09 && above < 0.075, "\(id): bar \(front) m in front, \(above) m above")
+            // Nearer than that it would be in the throat, and lower in the chest.
+            #expect(front > 0.065 && above > 0.045, "\(id): bar \(front) m in front, \(above) m above, in the body")
             let fore = try at(f, "hand.r") - (try at(f, "ulna.r"))
             #expect(degrees(fore, V(0, 0, 1)) < 20, "\(id): forearm")
         }
@@ -86,6 +89,67 @@ struct OverheadPressTests {
             for joint in ["foot.r", "foot.l", "toes.r", "toes.l"] {
                 #expect((try at(a, joint) - (try at(b, joint))).length < 0.005, "\(id): \(joint) slides")
             }
+        }
+    }
+
+    /// The front foot is flat, the back foot is on its ball, and the front knee is over the foot.
+    @Test func aLandminePressStandsOnAFlatFrontFoot() throws {
+        for (id, kneeling) in [("5094", false), ("4202", false), ("10056", false), ("3525", true), ("9695", true)] {
+            let p = try plan(id)
+            for phase in ["Start", "Press"] {
+                let f = try held(p, phase).body, name = "\(id) \(phase)"
+                let ankle = try at(f, "foot.l"), toes = try at(f, "toes.l"), knee = try at(f, "shin.l")
+                #expect(abs(ankle.z - body.ankleHeight) < 0.005, "\(name): front ankle \(ankle.z) m up")
+                let flat = try #require(body.head["foot.l"]).z - (try #require(body.head["toes.l"]).z)
+                #expect(abs(ankle.z - toes.z - flat) < 0.005, "\(name): the front heel is up")
+                #expect((try at(f, "foot.r")).z > body.ankleHeight + 0.03, "\(name): the back heel is down")
+                #expect((try at(f, "toes.r")).z < 0.03, "\(name): the back toes are off the floor")
+                let shin = knee - ankle
+                let lean = atan2(-shin.y, shin.z) * 180 / .pi
+                #expect(kneeling ? abs(lean) < 16 : lean > -5 && lean < 20, "\(name): front shin \(lean)")
+                #expect(abs(shin.x) < 0.06, "\(name): the front knee is \(shin.x) m to the side of the foot")
+                if kneeling { #expect(abs((try at(f, "shin.r")).z - FreeWeightLandmineStaging.downKnee) < 0.01, "\(name): the back knee is off the floor") }
+            }
+        }
+    }
+
+    @Test func aLandmineBandGoesUnderTheBackFoot() throws {
+        for id in ["4202", "10056"] {
+            for (t, f, props) in movie(try plan(id), 24) {
+                let band = props.filter { $0.finish == .accent }, sides = band.filter { $0.shape == .cylinder }
+                #expect(band.count == 3 && sides.count == 2, "\(id) \(t)")
+                let ball = try at(f, "toes.r")
+                for side in sides {
+                    let c = V(side.center), half = Body3D.M(side.rotation) * V(0, 0, 1) * (side.size[2] / 2)
+                    let low = [c - half, c + half].min { $0.z < $1.z } ?? c
+                    #expect(low.z > 0 && low.z < 0.02 && abs(low.y - ball.y) < 0.01, "\(id) \(t): band ends at \(low)")
+                    #expect(abs(low.x - ball.x) > 0.05, "\(id) \(t): the band goes into the foot")
+                }
+            }
+        }
+    }
+
+    @Test func aSmithPressKeepsTheKneesOfTheFreePress() throws {
+        for id in ["0747", "0772", "0766", "0774", "1224"] {
+            let f = try held(try plan(id), "Lockout").body
+            for s in ["r", "l"] {
+                let bend = degrees((try at(f, "shin.\(s)")) - (try at(f, "femur.\(s)")), (try at(f, "foot.\(s)")) - (try at(f, "shin.\(s)")))
+                #expect(bend < 6, "\(id): knee \(bend)")
+            }
+        }
+    }
+
+    /// The text about a kettlebell on a band, or a band under the foot, is only on the exercises that have it.
+    @Test func bandTextIsOnlyOnTheBandedPresses() throws {
+        func setup(_ id: String) throws -> String {
+            let step = try plan(id).guide.steps.first { $0.kind == .setup }
+            return try #require(step?.body, "\(id)").lowercased()
+        }
+        for id in ["1162", "0766", "5328", "5094", "3525", "9695"] {
+            #expect(try !setup(id).contains("band"), "\(id)")
+        }
+        for id in ["3186", "4202", "10056"] {
+            #expect(try setup(id).contains("band"), "\(id)")
         }
     }
 

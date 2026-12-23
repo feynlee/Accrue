@@ -27,15 +27,29 @@ struct FreeWeightLandmineStaging: BodyStaging {
     static let overShoulder = 0.85
     /// Two hands start this much farther forward, so that the end of the bar stays in front of
     /// the chin.
-    static let clearChin = 0.03
-    /// The trunk's lean of the pose that sets the feet.
-    static let stance = 10.0
+    static let clearChin = 0.05
+    /// How far the toes of each foot turn out, and how far the back heel is up, in degrees: on the
+    /// ball of the foot in the split stance, and with the toes tucked under in a half-kneel.
+    static let turnout = 6.0, heelUp = (standing: 28.0, kneeling: 55.0)
+    /// From the ankle of the front foot back to the ankle of the back foot in the split stance.
+    static let split = 0.30
+    /// How far behind the origin the back ankle is with the foot still flat: the body is then near
+    /// the middle of the picture.
+    static let backFoot = (standing: 0.19, kneeling: 0.47)
+    /// The height of the knee joint that rests on the floor.
+    static let downKnee = 0.08
+    /// In a half-kneel the front ankle is this much farther forward than the front knee at the
+    /// start, so that the shin is near vertical through the whole press.
+    static let shinBack = 0.01
     /// How far the line from the back foot to the hips leans forward at the start and at the end
     /// of a standing press, and the bend of the back knee, in degrees. In a half-kneel the thigh
     /// of the down leg leans as the trunk does.
     static let legLean = (start: 14.0, end: 24.0), backKnee = (start: 36.0, end: 7.0)
     /// The pelvis leans about this much more than the line from the hips to the neck.
     static let pelvisLead = 3.0
+    /// The band of a banded press: its radius, and how far each side of the loop is from the middle
+    /// at the bar and beside the foot.
+    static let bandRadius = 0.006, bandOn = 0.02, bandUnder = 0.06
     /// How long the arm is at the end of the press, as a part of its full reach.
     static let straight = 0.98
 
@@ -63,7 +77,7 @@ struct FreeWeightLandmineStaging: BodyStaging {
     static let away = 0.15
 
     init?(_ guide: HowToGuide, _ body: Body3D) {
-        guard guide.subtypeID == "landmine", guide.equipment == "landmine", let first = guide.keyframes.first,
+        guard guide.subtypeID == "landmine" || guide.subtypeID == "landmine-band", guide.equipment == "landmine", let first = guide.keyframes.first,
               let r = body.grip("r", radius: Self.sleeve), let l = body.grip("l", radius: Self.sleeve) else { return nil }
         let words = LegLoad.words(guide)
         guard words.contains("press") else { return nil }
@@ -88,47 +102,49 @@ struct FreeWeightLandmineStaging: BodyStaging {
                  PropPlan.rod(pivot + V(0, 0, 0.03), pivot + V(0, 0, 0.1), 0.035, .metal)]
     }
 
-    /// The pose as staged and placed on the floor: in a short split stance unless kneeling, with
-    /// the free arm down by the side for a one-arm press. Kneeling, the down knee rests on the
-    /// floor and not under it. The feet and the down knee stay where they are, and the hips go
-    /// forward as the press goes from the start (`u` 0) to the long arm (1).
+    /// The pose as staged and placed on the floor: in a short split stance or a half-kneel, with
+    /// the free arm down by the side for a one-arm press. The front foot stands flat. The back
+    /// foot is on its ball, and in a half-kneel the knee above it rests on the floor. The feet and
+    /// the down knee stay where they are, and the hips go forward as the press goes from the
+    /// start (`u` 0) to the long arm (1).
     static func posed(_ body: Body3D, _ given: JointPose, oneArm: Bool, standing: Bool, lean: (start: Double, end: Double), u: Double)
         -> (g: [String: M], h: [String: V], floor: Double?) {
         var pose = given
-        if standing {
-            for (k, v) in [("hipFlex", -8.0), ("kneeFlex", 8.0), ("hipFlexL", 15.0), ("kneeFlexL", 18.0)] { pose.angles[k] = v }
-        }
         if oneArm {
             for (k, v) in [("shoulderFlexL", 5.0), ("shoulderAbdL", standing ? 8.0 : 24.0), ("shoulderRotL", 0.0), ("elbowFlexL", 10.0), ("forearmL", 0.0)] {
                 pose.angles[k] = v
             }
         }
-        // The feet are set once, by a pose that does not change.
-        var set = pose
-        set.angles["trunk"] = stance
-        set.angles["lumbar"] = 0
-        var p = body.posed(set, contacts: ["feet"])
-        let knees = ["shin.r", "shin.l"].compactMap { p.h[$0]?.z }
-        if let low = knees.min(), low < 0.05 { p.h = p.h.mapValues { $0 + V(0, 0, 0.05 - low) } }
-        guard let hip = p.h["femur.r"], let root = p.h["pelvis"], let knee = p.h["shin.r"], let ankle = p.h["foot.r"] else { return p }
-        // The hips over the back foot or the down knee, on a line that leans forward.
-        let from = standing ? ankle : knee
-        let length = standing ? Body3D.span((knee - hip).length, (ankle - knee).length, bend: backKnee.start + (backKnee.end - backKnee.start) * u) : (knee - hip).length
-        let line = standing ? legLean : (start: lean.start - pelvisLead, end: lean.end - pelvisLead)
-        let angle = (line.start + (line.end - line.start) * u) * .pi / 180
-        let aside = hip.x - from.x, tall = (length * length - aside * aside).squareRoot()
-        let at = V(hip.x, from.y - tall * sin(angle), from.z + tall * cos(angle))
         var g = body.rotations(pose)
         let rel = body.place(g, root: V(0, 0, 0))
-        let to = V(root.x, at.y - (rel["femur.r"]?.y ?? 0), at.z - (rel["femur.r"]?.z ?? 0))
-        let h = body.place(g, root: to)
-        for s in ["r", "l"] {
-            guard let ankle = p.h["foot.\(s)"], let foot = p.g["foot.\(s)"], let was = p.h["shin.\(s)"], let top = p.h["femur.\(s)"] else { continue }
-            let out = was - (top + ankle) * 0.5
-            body.plant(s, ankle: ankle, foot: foot, pole: out.length > 0.02 ? out : V(0, -1, 0), &g, h)
-            g["toes.\(s)"] = p.g["toes.\(s)"]
+        guard let hip = rel["femur.r"], let joint = body.head["femur.r"], let shin = body.head["shin.r"], let foot = body.head["foot.r"],
+              let print = body.footprint("r", x: hip.x, y: standing ? backFoot.standing : backFoot.kneeling, turnout: turnout) else { return body.posed(pose, contacts: ["feet"]) }
+        let thigh = (shin - joint).length, calf = (foot - shin).length
+        let raised = body.lifted(print, heel: standing ? heelUp.standing : heelUp.kneeling)
+        // The hips go over the back ankle or the down knee, on a line that leans forward.
+        let leg = standing ? Body3D.span(thigh, calf, bend: backKnee.start + (backKnee.end - backKnee.start) * u) : thigh
+        let line = standing ? legLean : (start: lean.start - pelvisLead, end: lean.end - pelvisLead)
+        let angle = (line.start + (line.end - line.start) * u) * .pi / 180
+        // Half-kneeling, the shin goes back from the down knee to the raised ankle.
+        let drop = raised.ankle.z - downKnee
+        let knee = V(hip.x, raised.ankle.y - (calf * calf - drop * drop).squareRoot(), downKnee)
+        let from = standing ? raised.ankle : knee
+        func hips(_ angle: Double, _ leg: Double) -> V {
+            let aside = hip.x - from.x, tall = (leg * leg - aside * aside).squareRoot()
+            return V(hip.x, from.y - tall * sin(angle), from.z + tall * cos(angle))
         }
-        return (g, body.place(g, root: to), p.floor)
+        let at = hips(angle, leg)
+        let root = V(0, at.y - hip.y, at.z - hip.z)
+        let h = body.place(g, root: root)
+        // The front foot: a short step ahead, or under its knee as the half-kneel starts.
+        let ahead = standing ? raised.ankle.y - split : hips(line.start * .pi / 180, thigh).y - thigh - shinBack
+        if let front = body.footprint("l", x: -hip.x, y: ahead, turnout: turnout) {
+            body.plant("l", ankle: front.ankle, foot: front.turn, pole: front.toe, &g, h)
+        }
+        let out = standing ? print.toe : knee - (at + raised.ankle) * 0.5
+        body.plant("r", ankle: raised.ankle, foot: raised.foot, pole: out, &g, h)
+        g["toes.r"] = print.turn
+        return (g, body.place(g, root: root), 0)
     }
 
     /// Where the hands hold the sleeve at the start: in front of the upper chest, in the
@@ -177,15 +193,15 @@ struct FreeWeightLandmineStaging: BodyStaging {
         var props = [PropPlan.rod(base, middle, Self.shaft, .metal), PropPlan.rod(middle, collar, Self.shaft, .metal),
                      PropPlan.rod(collar, tip, Self.sleeve, .metal),
                      PropPlan.disc(hand - axis * Self.toPlate, axis: axis, radius: Self.plate, thickness: 0.05, .plate)]
-        if banded, let ankle = h["foot.r"], let toes = h["toes.r"] {
-            // The band loops over the collar, by the plate, and runs down to under the middle of
-            // the right foot, which stands on it.
+        if banded, let ball = h["toes.r"] {
+            // The band loops over the collar, by the plate. It runs down on both sides of the back
+            // foot and under its ball, which stands on it.
             let on = hand - axis * (Self.toPlate + 0.08)
-            let sole = (ankle + toes) * 0.5
-            let under = V(sole.x, sole.y, max(0.005, (floor ?? 0) + 0.005))
-            for dx in [-0.012, 0.012] {
-                props.append(PropPlan.rod(on + V(dx, 0, 0), under + V(dx, 0, 0), 0.006, .accent))
+            let under = V(ball.x, ball.y, floor ?? 0)
+            for m in [-1.0, 1.0] {
+                props.append(PropPlan.rod(on + V(m * Self.bandOn, 0, 0), under + V(m * Self.bandUnder, 0, Self.bandRadius), Self.bandRadius, .accent))
             }
+            props.append(PropPlan.box(under + V(0, 0, 0.002), (2 * Self.bandUnder, 0.012, 0.004), .accent))
         }
         return (body.made(g, h, floor: floor), props)
     }

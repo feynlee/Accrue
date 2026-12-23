@@ -48,7 +48,7 @@ struct FreeWeightPressStaging: BodyStaging {
     private var turns: [(up: Double, turn: Double)] = []
 
     /// The subtypes that stand with one bar; "" is the family's own.
-    static let subtypes: Set<String> = ["", "behind-neck", "close-grip", "wide-grip", "ez-bar"]
+    static let subtypes: Set<String> = ["", "hanging-band", "behind-neck", "close-grip", "wide-grip", "ez-bar"]
     /// Half the hands' distance apart: just outside the shoulders; close, at shoulder width;
     /// wide, as far as the forearms stay near vertical with the bar on the shoulders; behind the
     /// neck; and on the outer slopes of an EZ bar.

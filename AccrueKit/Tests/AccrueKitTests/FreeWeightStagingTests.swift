@@ -894,18 +894,18 @@ struct FreeWeightStagingTests {
             #expect(high.z > low.z + 0.2 && high.y < low.y - 0.15, "\(id)")
             #expect((lengths.max() ?? 0) - (lengths.min() ?? 0) < 0.5, "\(id)")
         }
-        // A banded press: the band runs from the sleeve to under the right foot, which stays put;
+        // A banded press: the band runs from the sleeve to under the ball of the right foot, which stays put;
         // the bar is not taken for a free bar with bands on both sleeves.
         let banded = try staged("10056")
         #expect(banded.staging is FreeWeightLandmineStaging)
         for f in loop(banded, steps: 8) {
-            let bands = f.props.filter { $0.finish == .accent }
+            let bands = f.props.filter { $0.finish == .accent && $0.shape == .cylinder }
             #expect(bands.count == 2, "band pieces at \(f.t)")
-            let ankle = try at(f.body, "foot.r"), toes = try at(f.body, "toes.r")
+            let ball = try at(f.body, "toes.r")
             for band in bands {
                 let axis = Body3D.M(band.rotation) * V(0, 0, 1), c = V(band.center)
                 let low = [c + axis * (band.size[2] / 2), c - axis * (band.size[2] / 2)].min { $0.z < $1.z }!
-                #expect(low.z < 0.02 && abs(low.y - (ankle.y + toes.y) / 2) < 0.03, "band under the foot at \(f.t)")
+                #expect(low.z < 0.02 && abs(low.y - ball.y) < 0.01, "band under the foot at \(f.t)")
             }
         }
     }

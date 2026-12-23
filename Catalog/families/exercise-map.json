@@ -6387,7 +6387,7 @@
  "10056": {
   "family": "overhead-press",
   "name": "landmine banded press",
-  "subtype": "landmine",
+  "subtype": "landmine-band",
   "equipment": "landmine"
  },
  "10057": {
@@ -19746,7 +19746,8 @@
   "equipment": "barbell",
   "mods": {
    "position": "hanging"
-  }
+  },
+  "subtype": "hanging-band"
  },
  "3187": {
   "family": "jump-squat-tuck",
@@ -25504,7 +25505,7 @@
  "4202": {
   "family": "overhead-press",
   "name": "landmine resistance band one arm shoulder press",
-  "subtype": "landmine",
+  "subtype": "landmine-band",
   "equipment": "landmine",
   "mods": {
    "side": "single"

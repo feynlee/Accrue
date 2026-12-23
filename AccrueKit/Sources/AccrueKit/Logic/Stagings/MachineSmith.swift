@@ -23,8 +23,8 @@ struct MachineSmithStaging: LoopStaging {
     /// Each rail's distance from the middle.
     let railX: Double
     let grips: [String: HandGrip]
-    /// A stiff-leg deadlift: moved to the rails, the hips may also ride up, so that the knees
-    /// keep the bend the free lift has instead of folding a little more.
+    /// A stiff-leg deadlift or a standing press: moved to the rails, the hips may also ride up, so
+    /// that the knees keep the bend the free lift has instead of folding a little more.
     let stiff: Bool
     let kinds: [PropKind] = [.smith]
     let fixed: [PropPiece]
@@ -34,7 +34,7 @@ struct MachineSmithStaging: LoopStaging {
         self.body = body
         self.inner = inner
         self.follow = follow
-        stiff = guide.familyID == "deadlift" && guide.subtypeID == "stiff-leg"
+        stiff = guide.familyID == "overhead-press" || guide.familyID == "deadlift" && guide.subtypeID == "stiff-leg"
 
         // Where the free bar goes through the loop.
         var path: [(y: Double, z: Double)] = []

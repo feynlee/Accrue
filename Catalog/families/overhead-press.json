@@ -34,8 +34,7 @@
     "Stand with heels about hip width, toes turned out a little.",
     "Grip just outside the shoulders, bar low in the palm over the forearm, wrists nearly straight.",
     "Bar on your collarbones and front shoulder muscles, under the chin; forearms vertical, elbows under the bar.",
-    "Squeeze glutes and brace, ribs down: no big lean back.",
-    "Hanging-band version: a kettlebell hangs on a band from each end of the bar and swings a little. Use a light weight and press slowly."
+    "Squeeze glutes and brace, ribs down: no big lean back."
   ],
   "steps": [
     {
@@ -78,7 +77,7 @@
     {
       "joint": "shoulder blades",
       "cue": "Shrug up at the top and reach tall.",
-      "why": "At full arm elevation the shoulder blade rotates up about 50° and tilts back; the shrug finishes that and clears room for the rotator cuff.",
+      "why": "At full arm elevation the shoulder blade rotates up about 50° and tilts back. With the shrug, the upper traps help to hold the bar.",
       "refs": [
         "mcclure2001",
         "ludewig2009",
@@ -235,6 +234,280 @@
   ],
   "subtypes": [
     {
+      "id": "hanging-band",
+      "name": "Hanging-band press",
+      "match": "hanging band",
+      "change": "The standing press with a kettlebell hanging on a band from each end of the bar. The weights swing and bounce, so you must hold the bar steady.",
+      "setup": [
+        "Stand with heels about hip width, toes turned out a little.",
+        "Grip just outside the shoulders, bar low in the palm over the forearm, wrists nearly straight.",
+        "Bar on your collarbones and front shoulder muscles, under the chin; forearms vertical, elbows under the bar.",
+        "A kettlebell hangs on a band from each end of the bar, clear of the floor. Use a light weight.",
+        "Squeeze glutes and brace, ribs down: no big lean back. Wait until the kettlebells hang still."
+      ],
+      "steps": [
+        {
+          "phase": "Rack",
+          "text": "Start with the bar on your collarbones and front shoulders, under your chin; forearms vertical, elbows under the bar."
+        },
+        {
+          "phase": "Press",
+          "text": "Pull your chin back and press the bar straight up under control, close past your chin and nose. Do not let the kettlebells swing."
+        },
+        {
+          "phase": "Lockout",
+          "text": "Once the bar passes your forehead, move your head through. Finish with arms straight by your ears, bar over your shoulders and mid-foot, shoulders shrugged up."
+        },
+        {
+          "phase": "Lower",
+          "text": "Pull your chin back again and lower the bar under control on the same straight line to your shoulders."
+        }
+      ],
+      "cues": [
+        {
+          "joint": "trunk",
+          "cue": "Ribs down, glutes tight: stand tall, do not lean back.",
+          "why": "Standing presses need a stiff trunk: the abdominal muscles work harder standing than seated, and arching the lower back to help the bar up can hurt it.",
+          "refs": [
+            "saeterbakken2012",
+            "stronglifts-ohp"
+          ]
+        },
+        {
+          "joint": "bar path",
+          "cue": "Bar straight up over your mid-foot: chin back on the way up, head through at the top.",
+          "why": "A vertical bar path over the middle of the foot keeps the lifter balanced; moving the head lets the bar travel straight instead of around the face.",
+          "refs": [
+            "lewis2022press",
+            "flagg-hk",
+            "stronglifts-ohp"
+          ]
+        },
+        {
+          "joint": "shoulder blades",
+          "cue": "Shrug up at the top and reach tall.",
+          "why": "At full arm elevation the shoulder blade rotates up about 50° and tilts back. With the shrug, the upper traps help to hold the bar.",
+          "refs": [
+            "mcclure2001",
+            "ludewig2009",
+            "lewis2022press"
+          ]
+        },
+        {
+          "joint": "elbows",
+          "cue": "Elbows under the bar, forearms vertical.",
+          "why": "Vertical forearms push the load straight up through the arm; the grip width that gives them is just outside the shoulders.",
+          "refs": [
+            "stronglifts-ohp",
+            "lewis2022press",
+            "cscca-military",
+            "nsca-proficiency"
+          ]
+        },
+        {
+          "joint": "wrists",
+          "cue": "Bar low in the palm, wrists only slightly bent.",
+          "why": "Bent-back wrists move the bar behind the forearm and strain the wrist.",
+          "refs": [
+            "stronglifts-ohp"
+          ]
+        }
+      ],
+      "mistakes": [
+        {
+          "id": "lean-back",
+          "name": "Leaning back",
+          "looks": "The lower back arches and the chest points up as you press.",
+          "fix": "Squeeze glutes, ribs down; use less weight.",
+          "why": "It turns the press into an incline press and loads the lower back.",
+          "pose": {
+            "trunk": -15,
+            "lumbar": -20
+          },
+          "detect": {
+            "metric": "lumbar",
+            "bad": "< -15"
+          },
+          "refs": [
+            "stronglifts-ohp"
+          ],
+          "phase": "Press"
+        },
+        {
+          "id": "short-lockout",
+          "name": "Bar stays in front",
+          "looks": "At the top the bar is in front of the head, arms angled forward.",
+          "fix": "Push your head through once the bar passes your forehead.",
+          "why": "The load sits forward of the shoulder and the arms never reach full elevation.",
+          "pose": {
+            "shoulderFlex": -25
+          },
+          "detect": {
+            "metric": "armElevation",
+            "bad": "< 150"
+          },
+          "refs": [
+            "mcclure2001",
+            "lewis2022press"
+          ],
+          "phase": "Lockout"
+        },
+        {
+          "id": "elbows-back",
+          "name": "Elbows flare behind the bar",
+          "looks": "At the start the elbows point out to the sides and sit behind the bar.",
+          "fix": "Bring the elbows forward until they are under the bar, forearms vertical.",
+          "why": "It puts the shoulder near the high-five position with the load behind it.",
+          "pose": {
+            "shoulderFlex": -30,
+            "shoulderAbd": 13,
+            "shoulderRot": 25
+          },
+          "detect": {
+            "metric": "elbowFlare",
+            "bad": "> 80"
+          },
+          "refs": [
+            "kolber2010"
+          ],
+          "phase": "Rack"
+        },
+        {
+          "id": "wrist",
+          "name": "Wrists bent back",
+          "looks": "Knuckles point back and the wrist folds well back; the bar sits on the fingers.",
+          "fix": "Bar low in the palm over the forearm.",
+          "why": "The bar's weight bends the wrist instead of stacking on the forearm.",
+          "pose": {
+            "wristExt": 52
+          },
+          "detect": {
+            "metric": "wristExt",
+            "bad": "> 35"
+          },
+          "refs": [
+            "stronglifts-ohp"
+          ],
+          "phase": "Rack"
+        }
+      ],
+      "variations": [],
+      "keyframes": [
+        {
+          "t": 0.0,
+          "phase": "Rack",
+          "trunk": -3,
+          "lumbar": -5,
+          "neck": -6,
+          "shoulderFlex": 30,
+          "shoulderAbd": 15,
+          "shoulderRot": 65,
+          "elbowFlex": 148,
+          "forearm": 85,
+          "wristExt": 20,
+          "scapula": {
+            "protraction": 0.3,
+            "elevation": 0.3,
+            "upRot": 8
+          },
+          "note": "Bar on the collarbones and front delts, under the chin, over mid-foot; hands just outside the shoulders; forearms near vertical, elbows under the bar.",
+          "refs": [
+            "nsca-proficiency",
+            "stronglifts-ohp",
+            "flagg-hk"
+          ]
+        },
+        {
+          "t": 0.15,
+          "phase": "Press",
+          "trunk": -6,
+          "lumbar": -8,
+          "neck": -12,
+          "shoulderFlex": 70,
+          "shoulderAbd": 40,
+          "shoulderRot": 70,
+          "elbowFlex": 117,
+          "forearm": 85,
+          "wristExt": 15,
+          "scapula": {
+            "protraction": 0.1,
+            "elevation": 0.15,
+            "upRot": 25
+          },
+          "note": "Chin back: the bar goes straight up close past the chin and nose; elbows under the bar; hips stay over the feet.",
+          "refs": [
+            "flagg-hk",
+            "lewis2022press",
+            "stronglifts-ohp"
+          ]
+        },
+        {
+          "t": 0.45,
+          "phase": "Lockout",
+          "trunk": 2,
+          "lumbar": -4,
+          "neck": 0,
+          "shoulderFlex": 180,
+          "shoulderAbd": 10,
+          "shoulderRot": 40,
+          "elbowFlex": 0,
+          "forearm": 85,
+          "wristExt": 10,
+          "scapula": {
+            "protraction": 0.1,
+            "elevation": 0.4,
+            "upRot": 48
+          },
+          "note": "Arms straight by the ears, bar over the shoulders and mid-foot; head through, shoulders shrugged up; ribs down, glutes tight.",
+          "refs": [
+            "lewis2022press",
+            "cscca-military",
+            "mcclure2001"
+          ]
+        },
+        {
+          "t": 0.78,
+          "phase": "Lower",
+          "trunk": -6,
+          "lumbar": -8,
+          "neck": -12,
+          "shoulderFlex": 70,
+          "shoulderAbd": 40,
+          "shoulderRot": 70,
+          "elbowFlex": 117,
+          "forearm": 85,
+          "wristExt": 15,
+          "scapula": {
+            "protraction": 0.1,
+            "elevation": 0.15,
+            "upRot": 25
+          },
+          "note": "Chin back again and lower the bar the same straight line past the face to the shoulders.",
+          "refs": [
+            "flagg-hk",
+            "nsca-proficiency"
+          ]
+        },
+        {
+          "t": 1.0,
+          "trunk": -3,
+          "lumbar": -5,
+          "neck": -6,
+          "shoulderFlex": 30,
+          "shoulderAbd": 15,
+          "shoulderRot": 65,
+          "elbowFlex": 148,
+          "forearm": 85,
+          "wristExt": 20,
+          "scapula": {
+            "protraction": 0.3,
+            "elevation": 0.3,
+            "upRot": 8
+          }
+        }
+      ]
+    },
+    {
       "id": "close-grip",
       "name": "Close-grip press",
       "match": "^barbell standing close grip",
@@ -286,7 +559,7 @@
         {
           "joint": "shoulder blades",
           "cue": "Shrug up at the top and reach tall.",
-          "why": "At full arm elevation the shoulder blade rotates up about 50° and tilts back; the shrug finishes that and clears room for the rotator cuff.",
+          "why": "At full arm elevation the shoulder blade rotates up about 50° and tilts back. With the shrug, the upper traps help to hold the bar.",
           "refs": [
             "mcclure2001",
             "ludewig2009",
@@ -535,7 +808,7 @@
         {
           "joint": "shoulder blades",
           "cue": "Shrug up at the top and reach tall.",
-          "why": "At full arm elevation the shoulder blade rotates up about 50° and tilts back; the shrug finishes that and clears room for the rotator cuff.",
+          "why": "At full arm elevation the shoulder blade rotates up about 50° and tilts back. With the shrug, the upper traps help to hold the bar.",
           "refs": [
             "mcclure2001",
             "ludewig2009",
@@ -784,7 +1057,7 @@
         {
           "joint": "shoulder blades",
           "cue": "Shrug up at the top and reach tall.",
-          "why": "At full arm elevation the shoulder blade rotates up about 50° and tilts back; the shrug finishes that and clears room for the rotator cuff.",
+          "why": "At full arm elevation the shoulder blade rotates up about 50° and tilts back. With the shrug, the upper traps help to hold the bar.",
           "refs": [
             "mcclure2001",
             "ludewig2009",
@@ -1125,7 +1398,7 @@
           "name": "Leaning back",
           "looks": "The hips slide forward, the lower back arches off the pad and the chest points up as you press.",
           "fix": "Hips back against the pad, ribs down; use less weight.",
-          "why": "It loads the lower back and moves the bar off the line over the feet.",
+          "why": "It loads the lower back, and the back pad no longer supports you.",
           "pose": {
             "trunk": -15,
             "lumbar": -20
@@ -1600,6 +1873,154 @@
       ]
     },
     {
+      "id": "landmine-band",
+      "name": "Banded landmine press",
+      "match": "landmine.*band",
+      "change": "The landmine press with a band that you stand on. The band gets tighter as the bar goes up, so the top of the press is harder.",
+      "keyframes": [
+        {
+          "t": 0.0,
+          "phase": "Start",
+          "trunk": 10,
+          "hipFlex": 0,
+          "hipFlexL": 105,
+          "kneeFlex": 90,
+          "kneeFlexL": 105,
+          "shoulderFlex": 55,
+          "shoulderAbd": -30,
+          "shoulderRot": -85,
+          "elbowFlex": 108,
+          "forearm": 0,
+          "wristExt": 15,
+          "scapula": {
+            "protraction": 0,
+            "elevation": 0,
+            "upRot": 10
+          },
+          "note": "End of the bar at shoulder height, about a fist in front of you: one hand in front of that shoulder, two hands at the midline. Elbow down, glutes squeezed.",
+          "refs": [
+            "onnit-landmine",
+            "legion-landmine",
+            "wellman-landmine"
+          ]
+        },
+        {
+          "t": 0.4,
+          "phase": "Press",
+          "trunk": 25,
+          "hipFlex": 0,
+          "hipFlexL": 105,
+          "kneeFlex": 90,
+          "kneeFlexL": 105,
+          "shoulderFlex": 145,
+          "shoulderAbd": -35,
+          "shoulderRot": -85,
+          "elbowFlex": 5,
+          "forearm": 0,
+          "wristExt": 10,
+          "scapula": {
+            "protraction": 0.6,
+            "elevation": 0.1,
+            "upRot": 38
+          },
+          "note": "Lean into the bar as you press, until the arm is nearly straight. The back leg (or the down thigh), the trunk and the arm end close to one straight line.",
+          "refs": [
+            "baechle-landmine",
+            "legion-landmine",
+            "onnit-landmine"
+          ]
+        },
+        {
+          "t": 1.0,
+          "trunk": 10,
+          "hipFlex": 0,
+          "hipFlexL": 105,
+          "kneeFlex": 90,
+          "kneeFlexL": 105,
+          "shoulderFlex": 55,
+          "shoulderAbd": -30,
+          "shoulderRot": -85,
+          "elbowFlex": 108,
+          "forearm": 0,
+          "wristExt": 15,
+          "scapula": {
+            "protraction": 0,
+            "elevation": 0,
+            "upRot": 10
+          }
+        }
+      ],
+      "steps": [
+        {
+          "phase": "Start",
+          "text": "Stand in a short split stance, the band under your back foot, with the end of the bar at shoulder height, about a fist in front of you: one hand in front of that shoulder, or two hands in the middle. Brace and squeeze your glutes."
+        },
+        {
+          "phase": "Press",
+          "text": "Press the bar up and forward and lean your whole body into it, until the arm is nearly straight and close to one line with your trunk. Do not twist or arch. Then lower under control to shoulder height."
+        }
+      ],
+      "mistakes": [
+        {
+          "id": "lean-back",
+          "name": "Leaning back",
+          "looks": "The lower back arches and the chest points up as you press.",
+          "fix": "Squeeze your glutes, ribs down.",
+          "why": "It turns the press into an incline press and loads the lower back.",
+          "pose": {
+            "trunk": -26,
+            "lumbar": -26
+          },
+          "detect": {
+            "metric": "lumbar",
+            "bad": "< -15"
+          },
+          "refs": [
+            "athlean-landmine",
+            "legion-landmine"
+          ],
+          "phase": "Press"
+        }
+      ],
+      "variations": [],
+      "setup": [
+        "Stand in a short split stance: front foot flat, back foot on its toes.",
+        "Loop the band over the bar just below the plate. Stand on the other end with the ball of your back foot.",
+        "Hold the end of the bar at shoulder height, about a fist in front of you, elbow down: one hand in front of that shoulder, or both hands in the middle.",
+        "Start close to upright; brace and squeeze your glutes. You lean into the bar as you press."
+      ],
+      "cues": [
+        {
+          "joint": "bar path",
+          "cue": "Press up and forward along the bar's line, not straight up.",
+          "why": "The bar turns about its floor end, so the hand travels on that arc.",
+          "refs": [
+            "athlean-landmine",
+            "baechle-landmine"
+          ]
+        },
+        {
+          "joint": "shoulder",
+          "cue": "Finish with a soft elbow, the arm in line with your trunk.",
+          "why": "The lean lets the hand end high while the arm stays in front of the head, so the shoulder does not need full overhead range.",
+          "refs": [
+            "athlean-landmine",
+            "legion-landmine"
+          ]
+        },
+        {
+          "joint": "trunk",
+          "cue": "Lean forward as one piece: ribs down, glutes tight, no twist and no arch.",
+          "why": "The bar pushes back at you, on one side with one arm. The trunk must resist it.",
+          "refs": [
+            "athlean-landmine",
+            "legion-landmine",
+            "baechle-landmine"
+          ]
+        }
+      ]
+    },
+    {
       "id": "landmine",
       "name": "Landmine press",
       "match": "landmine|angled",
@@ -1711,11 +2132,10 @@
       ],
       "variations": [],
       "setup": [
-        "Stand with feet hip width or in a split stance, or half-kneel.",
+        "Stand with feet hip width or in a split stance, or half-kneel. In a split stance or half-kneel the front foot is flat and the back foot is on its toes.",
         "Hold the end of the bar at shoulder height, about a fist in front of you, elbow down: one hand in front of that shoulder, or both hands in the middle.",
         "Start close to upright; brace and squeeze your glutes. You lean into the bar as you press.",
-        "For one arm in a half-kneel, press on the side of the knee that is down.",
-        "With a band: loop it over the end of the bar and stand on the other end with your back foot."
+        "For one arm in a half-kneel, press on the side of the knee that is down."
       ],
       "cues": [
         {
@@ -4062,7 +4482,7 @@
           },
           "note": "Arms straight, shoulders up; on fixed rails the bar ends about a hand's length in front of the shoulders. Back stays on the pad.",
           "refs": [
-            "rep-smith-press"
+            "nsca-proficiency"
           ]
         },
         {
@@ -4964,7 +5384,7 @@
     {
       "key": "kolber2010",
       "cite": "Kolber MJ, Beekhuizen KS, Cheng MS, Hellman MA. Shoulder injuries attributed to resistance training: a brief review. J Strength Cond Res. 2010;24(6):1696-1704.",
-      "url": "https://scholars.nova.edu/en/publications/shoulder-injuries-attributed-to-resistance-training-a-brief-revie-2/"
+      "url": "https://paulogentil.com/pdf/Shoulder%20Injuries%20Attributed%20to%20Resistance%20Training%20-%20A%20Brief%20Review.pdf"
     },
     {
       "key": "mcdonald2025",
