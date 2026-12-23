@@ -20,7 +20,8 @@ second Docker daemon. It changes nothing in the repository.
 
 `REUSE=1` keeps the old dump, so do not use it after a change to the poses.
 
-With a dump of your own (it needs `BODY_DUMP_POSTURES=1`, without `BODY_DUMP_FAULTS`):
+With a dump of your own (it needs `BODY_DUMP_POSTURES=1`; `BODY_DUMP_FAULTS=1` adds the mistake
+pictures and `BODY_DUMP_MOVES=1` three frames of each quick move, both for the limb check only):
 
     /tmp/claude-0/body/.venv/bin/python $T/scan_poses.py Accrue/Body/Body.usdz dump.json \
         --map Catalog/families/exercise-map.json --pending Catalog/families/demo-pending.json \
@@ -86,7 +87,26 @@ They are in `LIMITS` at the top of `scan_poses.py`. They are working limits, not
 | floor: body below the floor | 1 | 3 |
 | prop_floor: equipment below the floor | 0.6 | 2 |
 | length: rigid part changes length (cables, straps, bands may) | 0.6 | 1.5 |
+| limb: middle line of a forearm, shin or foot inside the skin of another part | 0 | 0.5 |
+| limb, fist | 1 | 2.5 |
+| limb, upper arm (outer two thirds) | 2 | 3.5 |
 | hand: hand off a handle it holds in other postures, or nothing held at all | 2 | 5 |
+
+## Limb in the body (`limb`)
+
+The scan takes the middle line of each upper arm, forearm, fist, shin and foot. It measures how deep
+the line is inside the posed skin of the trunk (with neck and head), of a leg, and of the other arm.
+It does this in each held posture, in each mistake picture and at 30, 50 and 70 % of each quick move.
+The finding names the frame: `Squeeze`, `mistake at Squeeze`, `move into Squeeze`.
+
+- A forearm that lies on the skin has its middle line about 3 cm outside. A line at 0 is half sunk.
+- The limits come from the row, deadlift, bench press, pull-up and squat families. Forearm: contact
+  gives 0.4 cm or less, and each forearm that a user sees disappear has 1 cm or more.
+- An upper arm at the side gives up to 2 cm (the skin of the armpit moves with the arm). A palm on
+  the thigh gives a fist depth of up to 2 cm. Both are normal.
+- `limbs` in the JSON holds the depth for each frame, also when it is negative (outside, up to 6 cm).
+  `more` holds the mistake pictures and the moves.
+- `test_scan_poses.py` runs the check on eight saved postures (four faults, four correct).
 
 ## What to check by eye
 
@@ -100,4 +120,4 @@ They are in `LIMITS` at the top of `scan_poses.py`. They are working limits, not
   drawn between the thighs often does too. Look before you change a pose.
 - **A step** under 8 cm looks like a slide.
 - **Not covered**: depth against the text, the side the rack stands on, whether name and
-  motion match, mistake poses, and the moves between postures.
+  motion match. In mistake poses and in the moves between postures only the limbs are checked.
