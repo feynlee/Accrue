@@ -22,6 +22,9 @@ struct FacePullStaging: BodyStaging {
     static let top = 2.2, away = 0.62
     /// How far beyond the outstretched hands the band's post stands, and the band's half thickness.
     static let post = 0.8, band = 0.009
+    /// The rope from its swivel to each fist: the hands hold it near the knobs, so that the
+    /// parted ends stay clear of the face.
+    static let strand = 0.31
     /// The eyes above the neck joint.
     static let eyes = 0.11
     /// How far a knelt body is raised so that the shin lies on the floor and not in it.
@@ -146,7 +149,7 @@ struct FacePullStaging: BodyStaging {
         let side = V(0, 0, -1)
         let rim = CableKit.rim(pulley, from: mid, side: side)
         let eye = line == .band ? pulley
-            : mid + (rim - mid).unit * max(0.02, CableKit.strand * CableKit.strand - apart * apart).squareRoot()
+            : mid + (rim - mid).unit * max(0.02, Self.strand * Self.strand - apart * apart).squareRoot()
         return Layout(frame: body.made(g, h, floor: 0), hands: hands, across: across, run: run, eye: eye,
                       rim: line == .band ? pulley : CableKit.rim(pulley, from: eye, side: side))
     }
@@ -170,7 +173,7 @@ struct FacePullStaging: BodyStaging {
             // An end that no hand holds hangs from the swivel.
             for s in ["r", "l"] where at.hands[s] == nil {
                 let m = s == "r" ? 1.0 : -1.0
-                let end = at.eye + V(-m * 0.02, 0.02, -(CableKit.strand + 0.1))
+                let end = at.eye + V(-m * 0.02, 0.02, -(Self.strand + 0.1))
                 p.append(Plan.rod(at.eye, end, CableKit.rope, .dark))
                 p.append(Plan.ball(end, 0.024, .rubber))
             }

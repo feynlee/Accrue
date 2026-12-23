@@ -99,7 +99,7 @@ struct FacePullArms: Sendable {
         // The mistakes: a pull to the chest with the elbows down, and a stop in front of the face.
         if fault.low > 0 {
             let chest = straps ? V(-m * 0.17, -0.33, -0.05)
-                : load == .dumbbell ? V(-m * 0.24, -0.15, -0.40) : V(-m * 0.15, -0.24, -0.17)
+                : load == .dumbbell ? V(-m * 0.30, -0.18, -0.36) : V(-m * 0.15, -0.24, -0.17)
             p = mix(p, chest, fault.low * u)
         }
         if fault.short > 0, load != .dumbbell { p = mix(p, V(-m * 0.12, -0.36, 0.08), fault.short * u) }
