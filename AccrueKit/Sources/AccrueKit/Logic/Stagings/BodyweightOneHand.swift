@@ -63,6 +63,8 @@ struct HangHoldStaging: BodyStaging {
     static let raised = 110.0
     /// In a hang that changes hands, an arm raised less than this (degrees) is on its way down.
     static let hanging = 160.0
+    /// A free arm raised more than this (degrees) is on its way to the bar.
+    static let leaving = 30.0
     /// An arm bent less than this (degrees) while the other bends far more only helps.
     static let helpBend = 25.0
     /// A neck bent forward this far (degrees) takes the head in front of the bar.
@@ -429,6 +431,22 @@ struct HangHoldStaging: BodyStaging {
                 body.hold(hold.side, hand, at: hold.at, across: hold.across, pole: $0, &$1, h)
             }
             body.hold(hold.side, hand, at: hold.at, across: hold.across, pole: clear, &g, h)
+        }
+        if case .either = hands, holds.count == 1, let stay = holds.first {
+            // The free hand goes to the bar and comes from it on a smooth way: more and more as the keyframes'
+            // arm it follows comes up.
+            let s = stay.side == "r" ? "l" : "r"
+            let flex = pose.angles["shoulderFlex"] ?? 0, up = s == "r" ? flex : pose.angles["shoulderFlexL"] ?? flex
+            let k = min(1, max(0, (up - Self.leaving) / (Self.raised - Self.leaving))), share = k * k * (3 - 2 * k)
+            if share > 0, let hand = grips[s], let shoulder = h["humerus.\(s)"] {
+                let to = HoldFit.Hold(side: s, at: barHold(s), across: across(s)), m = s == "r" ? 1.0 : -1.0
+                let way = to.at - shoulder, reach = min(way.length, body.reach(s, hand, bend: 3))
+                var t = g
+                body.hold(s, hand, at: shoulder + way.unit * reach, across: to.across, pole: thorax * V(-m * 0.5, -0.15, -1), &t, h)
+                for bone in g.keys where Body3D.isArm(bone, s) {
+                    g[bone] = body.part(from: g[bone] ?? .identity, to: t[bone] ?? .identity, share: share)
+                }
+            }
         }
         h = body.place(g, root: root)
         if hands == .wrist, let soft, let wrist = h["hand.r"], let elbow = h["ulna.r"] {
