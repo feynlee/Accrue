@@ -215,5 +215,8 @@ struct FacePullTests {
             #expect(abs(try arm(at.frame, s).elbowUp) < 0.02)
             #expect(try point(at.frame, "hand.\(other)").z < point(at.frame, "pelvis").z + 0.05)
         }
+        // A hand holds the rope at every moment, also while the arms change as the app plays it.
+        let app = KeyPoses(g)
+        for i in 0..<240 { #expect(!made.layout(app.pose(at: Double(i) / 240)).hands.isEmpty, "\(i)") }
     }
 }

@@ -215,9 +215,10 @@ struct FacePullCourse: Sendable {
     }
 
     /// How much the arm holds the load. An arm with a bent elbow is in the pull, also in a mistake
-    /// that drops the elbow.
+    /// that drops the elbow. When the arms change, the arm that comes up takes its end of the rope
+    /// before the other lets go, so the rope never hangs in the air.
     func holds(_ pose: JointPose, _ s: String) -> Double {
-        oneArm ? max(Self.raised(pose, s), min(1, progress(pose, s) / 0.3)) : 1
+        oneArm ? max(min(1, Self.raised(pose, s) / 0.5), min(1, progress(pose, s) / 0.3)) : 1
     }
 
     func progress(_ pose: JointPose, _ s: String) -> Double {
