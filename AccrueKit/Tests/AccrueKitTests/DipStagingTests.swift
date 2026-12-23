@@ -257,7 +257,8 @@ struct DipStagingTests {
                 let hold = try #require(g.hold(of: m.phase))
                 let f = plan.frame(at: hold.lowerBound, fault: try #require(m.pose)).body
                 for s in ["r", "l"] {
-                    #expect(try at(f, "humerus.\(s)")[2] < at(f, "f3a.\(s)")[2], "\(id)")
+                    let below = try PullUpStaging.barHeight - at(f, "humerus.\(s)")[2]
+                    #expect(below > 0.06, "\(id) \(below)")
                 }
             }
         }
