@@ -311,7 +311,7 @@ struct BenchDipStaging: BodyStaging {
             }
             let lap = V(0, hip.y, hip.z) + line * along
             // The thighs get thinner toward the knees.
-            let thin = (load == .plate ? 0.12 : 0.06) * max(0, along - 0.25)
+            let thin = (load == .plate ? 0.12 : 0.06) * max(0, min(along, 0.36) - 0.25)
             if load == .plate {
                 props.append(Plan.disc(lap + up * (0.105 - thin), axis: up, radius: radius, thickness: 0.035, .plate))
             } else {
