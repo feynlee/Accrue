@@ -444,8 +444,8 @@ struct MachineStagingTests {
 
     @Test func machinePressesSwingTheHandlesWithTheHands() throws {
         // Chest press, incline, decline, palms-in, shoulder press, palms-in shoulder press.
-        // Then the same machine pulled: seated rows (level, high, low, palms down) and pulldowns.
-        for id in ["0576", "1299", "1300", "1029", "0603", "1350", "0581", "4214", "5447", "0579", "2736"] {
+        // Then the same machine pulled: seated rows (level, high, low, palms down).
+        for id in ["0576", "1299", "1300", "1029", "0603", "1350", "0581", "4214", "5447"] {
             let plan = try staged(id)
             let staging = try #require(plan.staging as? MachinePressStaging)
             let frames = loop(plan)
@@ -469,8 +469,8 @@ struct MachineStagingTests {
     }
 
     @Test func oneArmOnThePressMachineLeavesTheOtherHandleAtRest() throws {
-        // A row, a chest press and a pulldown done with one arm.
-        for id in ["1235", "2974", "1347"] {
+        // A row and a chest press done with one arm.
+        for id in ["1235", "2974"] {
             let plan = try staged(id)
             let staging = try #require(plan.staging as? MachinePressStaging)
             #expect(staging.setup.single, "\(id)")
@@ -826,9 +826,8 @@ struct MachineStagingTests {
         #expect(counts["chest-fly", default: 0] >= 2)
         #expect(counts["rear-delt-fly", default: 0] >= 2)
         #expect(counts["row", default: 0] >= 12)
-        #expect(counts["lat-pulldown", default: 0] >= 5)
         #expect(Set(counts.keys).isSubset(of: ["leg-press", "leg-extension", "leg-curl", "calf-raise", "bench-press",
-                                               "overhead-press", "chest-fly", "rear-delt-fly", "row", "lat-pulldown", "squat", "back-extension", "single-leg-squat", "deadlift",
+                                               "overhead-press", "chest-fly", "rear-delt-fly", "row", "squat", "back-extension", "single-leg-squat", "deadlift",
                                                "dip", "biceps-curl", "triceps-extension", "hip-abduction", "hip-adduction", "pull-up", "lateral-raise", "hip-thrust-bridge", "crunch-sit-up"]))
         // Machines it has not built, and one-sided versions, keep the plain equipment.
         for name in ["sled reverse hack squat", "lever chair squat", "lever belt squat", "sled side leg press", "lever kneeling leg curl",
