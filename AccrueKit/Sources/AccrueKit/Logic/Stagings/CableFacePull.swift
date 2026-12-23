@@ -109,8 +109,14 @@ struct FacePullStaging: BodyStaging {
         let m = s == "r" ? 1.0 : -1.0
         guard let shoulder = h["humerus.\(s)"], let grip = arms.grips[s] else { return pulley }
         let aim = line == .rope ? pulley - V(0, 0, CableKit.wheel) : pulley
-        let far = shoulder.y - 1, share = (far - shoulder.y) / (aim.y - shoulder.y)
-        let to = V(-m * FacePullArms.together, far, shoulder.z + (aim.z - shoulder.z) * share)
+        // As far as the arm reaches, on the line's height there.
+        let long = body.reach(s, grip, bend: 4), x = -m * FacePullArms.together
+        var to = V(x, shoulder.y - long, shoulder.z)
+        for _ in 0..<4 {
+            to.z = shoulder.z + (aim.z - shoulder.z) * (to.y - shoulder.y) / (aim.y - shoulder.y)
+            let dx = x - shoulder.x, dz = to.z - shoulder.z
+            to.y = shoulder.y - max(0.01, long * long - dx * dx - dz * dz).squareRoot()
+        }
         return CableKit.within(body, s, grip, shoulder: shoulder, to, bend: 4)
     }
 

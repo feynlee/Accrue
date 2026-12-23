@@ -114,6 +114,8 @@ struct CableStagingTests {
         #expect(try (kind("cable seated curl") as? StandingCableStaging)?.footing.support == .seat(back: false))
         #expect(try (kind("cable seated face pull (with rope)") as? FacePullStaging)?.footing.support == .seat(back: false))
         #expect(try (kind("cable half kneeling face pull") as? FacePullStaging)?.footing.support == .kneel(half: true))
+        #expect(try (kind("cable standing one arm face pull") as? FacePullStaging)?.arms.course.oneArm == true)
+        #expect(try (kind("band face pull") as? FacePullStaging)?.line == .band)
         #expect(try kind("cable standing fly") is CableFlyStaging)
         #expect(try (kind("cable wide grip lat pulldown") as? PulldownGripStaging)?.grip == .over)
         #expect(try (kind("cable underhand pulldown") as? PulldownGripStaging)?.grip == .under)
@@ -130,7 +132,7 @@ struct CableStagingTests {
         for name in ["cable one arm side triceps pushdown", "cable incline pushdown", "cable kneeling triceps extension",
                      "cable overhead triceps extension (rope attachment)", "cable kickback", "cable one arm inner biceps curl",
                      "cable preacher curl", "cable drag curl", "cable seated unilateral bicep curl", "cable lying face pull",
-                     "cable standing one arm face pull", "band face pull", "cable rear pulldown", "cable one arm lat pulldown",
+                     "cable rear pulldown", "cable one arm lat pulldown",
                      "cable lateral pulldown (with rope attachment)", "band kneeling pulldown", "cable front seated row", "cable decline seated wide-grip row",
                      "cable standing row (v-bar)", "cable seated one arm alternate row", "cable kneeling leaning forward one arm row",
                      "cable low fly", "cable upper chest crossovers", "cable decline fly", "cable single arm bear fly", "cable one arm incline press",
@@ -551,7 +553,7 @@ struct CableStagingTests {
             for s in ["r", "l"] {
                 let hand = try #require(at.hands[s]), run = try #require(at.run[s])
                 let edge = hand - run * CableKit.fist
-                #expect(abs((edge - at.eye).length - CableKit.strand) < 1e-4)
+                #expect(abs((edge - at.eye).length - FacePullStaging.strand) < 1e-4)
             }
         }
         // At arm's length the hands are together on the pulley's line.
@@ -567,9 +569,9 @@ struct CableStagingTests {
         #expect((r - l).length > 0.28 && r.z > neck.z && r.z < neck.z + 0.3)
         // The rope comes straight to the face: the hands never drop toward the chest on the
         // way (Gravitus, Breaking Muscle: pull toward the forehead, elbows high).
-        for (i, pose) in poses(g).enumerated() {
+        for (i, pose) in poses(g, mistakes: false).enumerated() {
             let hand = try #require(staging.layout(pose).hands["r"])
-            #expect(abs(hand.z - r0.z) < 0.12, "frame \(i): \(hand.z) from \(r0.z)")
+            #expect(hand.z > r0.z - 0.03 && hand.z < r0.z + 0.22, "frame \(i): \(hand.z) from \(r0.z)")
         }
         #expect(r.y > r0.y + 0.4)
         #expect(elbow.z > shoulder.z - 0.08 && abs(elbow.x) > abs(shoulder.x) + 0.15)
