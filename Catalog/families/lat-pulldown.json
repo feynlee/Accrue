@@ -5206,7 +5206,7 @@
    "steps": [
     {
      "phase": "Top",
-     "text": "The working arm is straight overhead, out to the side, palm forward. Sit tall. The free hand rests on the thigh."
+     "text": "Reach straight up and out with the working arm, palm forward. Sit tall. The free hand rests on the thigh."
     },
     {
      "phase": "Set",
@@ -5346,7 +5346,7 @@
       "elevation": 0.8,
       "upRot": 50
      },
-     "note": "The working arm is straight overhead, out to the side, palm forward. Sit tall. The free hand rests on the thigh.",
+     "note": "Reach straight up and out with the working arm, palm forward. Sit tall. The free hand rests on the thigh.",
      "refs": [
       "hammer-front-pulldown",
       "legion-onearm-pulldown",
@@ -5497,7 +5497,7 @@
    "steps": [
     {
      "phase": "Top",
-     "text": "The working arm is straight overhead, palm toward you. Sit tall. The free hand rests on the thigh."
+     "text": "Reach straight up with the working arm, palm toward you. Sit tall. The free hand rests on the thigh."
     },
     {
      "phase": "Set",
@@ -5637,7 +5637,7 @@
       "elevation": 0.8,
       "upRot": 50
      },
-     "note": "The working arm is straight overhead, palm toward you. Sit tall. The free hand rests on the thigh.",
+     "note": "Reach straight up with the working arm, palm toward you. Sit tall. The free hand rests on the thigh.",
      "refs": [
       "lifefitness-front-pulldown",
       "hammer-front-pulldown",
