@@ -306,12 +306,14 @@ struct MachineLeverSquatStaging: BodyStaging {
     typealias M = Body3D.M
 
     /// The column stands clear of hips that go back as the knees bend.
-    static let column = 0.95
+    static let clear = 0.95
 
     let body: Body3D
     let inner: any BodyStaging
     let grips: [String: HandGrip]
     let hinge: Double
+    /// How far behind the lifter the column with the lever's hinge stands.
+    let column: Double
     let kinds: [PropKind] = [.machine]
     let fixed: [PropPiece]
 
@@ -328,15 +330,29 @@ struct MachineLeverSquatStaging: BodyStaging {
         self.body = body
         self.inner = inner
         grips = ["r": r, "l": l]
-        // The hinge is level with the pads halfway down, so the arms' reach changes least.
-        var heights: [Double] = []
+        // The lever is rigid: the point where each arm leaves its pad keeps one distance from
+        // the hinge all through the squat. The hinge is put where the arm's ends at the top and
+        // at the bottom are the same distance from it (on the line halfway between them), on a
+        // column as near behind as gives the least change between all the postures.
+        var ends: [(y: Double, z: Double)] = []
         for key in guide.keyframes {
             let made = inner.frame(key.pose).body
             let g = made.rotations.mapValues { M($0) }, h = made.heads.mapValues { V($0) }
-            heights.append(MachineStandingCalfStaging.pads(body, g, h).r.z)
+            let pad = MachineStandingCalfStaging.pads(body, g, h).r
+            ends.append((pad.y - 0.2, pad.z + 0.085))
         }
-        hinge = ((heights.min() ?? 1.2) + (heights.max() ?? 1.5)) / 2
-        fixed = inner.fixed + MachineStandingCalfStaging.tower(Self.column)
+        guard let low = ends.min(by: { $0.z < $1.z }), let high = ends.max(by: { $0.z < $1.z }), high.z - low.z > 0.05 else { return nil }
+        var best = (spread: Double.infinity, y: Self.clear, z: (low.z + high.z) / 2)
+        for k in 0...80 {
+            let y = Self.clear + Double(k) * 0.01
+            let z = (pow(y - low.y, 2) - pow(y - high.y, 2) + low.z * low.z - high.z * high.z) / (2 * (low.z - high.z))
+            let lengths = ends.map { ((y - $0.y) * (y - $0.y) + (z - $0.z) * (z - $0.z)).squareRoot() }
+            let spread = (lengths.max() ?? 0) - (lengths.min() ?? 0)
+            if spread < best.spread, z > 0.3, z < 2.0 { best = (spread, y, z) }
+        }
+        column = best.y
+        hinge = best.z - 0.085
+        fixed = inner.fixed + MachineStandingCalfStaging.tower(column)
     }
 
     func frame(_ pose: JointPose) -> (body: BodyFrame, props: [PropPiece]) {
@@ -344,7 +360,7 @@ struct MachineLeverSquatStaging: BodyStaging {
         var g = made.body.rotations.mapValues { M($0) }
         var h = made.body.heads.mapValues { V($0) }
         guard let root = h["pelvis"] else { return made }
-        let p = MachineStandingCalfStaging.yoke(body, grips, hinge: hinge, column: Self.column, &g, h)
+        let p = MachineStandingCalfStaging.yoke(body, grips, hinge: hinge, column: column, &g, h)
         h = body.place(g, root: root)
         return (body.made(g, h, floor: made.body.floor), made.props + p)
     }

@@ -36,6 +36,11 @@ LIMITS = {
     "floor": (1.0, 3.0),                    # body below the floor
     "prop_floor": (0.6, 2.0),               # equipment below the floor
     "length": (0.6, 1.5),                   # a rigid part that changes length
+    # Middle line of a limb inside the skin of another part. A limb that lies on the skin has its middle
+    # line 2 to 4 cm outside. An upper arm at the side sinks in the armpit, a palm presses on a thigh.
+    "limb": (0.0, 0.5),                     # forearm, shin, foot
+    "limb_fist": (1.0, 2.5),
+    "limb_upper": (2.0, 3.5),
     "hand": (2.0, 5.0),                     # a hand off the handle it holds in other postures
 }
 STRETCHY = {"cable", "accent"}              # cables, straps, bands: may change length
@@ -43,6 +48,12 @@ SOFT = {"pad", "accent", "wood", "rubber"}  # what a body may press into
 SEAT = re.compile(r"^(pelvis|lumbar|thorax|lat|scapula|blade\d|hip1|femur|neck|head|knee1|shin)(\.|$)")
 HAND = re.compile(r"^(hand|f\d[abc])\.")
 FOOT = re.compile(r"^(foot|toes?)\.")
+TRUNK = re.compile(r"^(pelvis|lumbar|thorax|neck|head|clavicle|scapula)(\.|$)")
+LEG = re.compile(r"^(hip1|femur|knee1|shin|foot|toes)\.")
+ARM = re.compile(r"^(humerus|elbow1|ulna|radius|fore\d|hand|f\d[abc])\.")
+# Middle lines: name -> (from joint, to joint, first part of it to look at)
+LIMBS = {"upper arm": ("humerus", "ulna", 1 / 3), "forearm": ("ulna", "hand", 0.12), "fist": ("hand", "f3b", 0.2),
+         "shin": ("shin", "foot", 0.12), "foot": ("foot", "toes", 0.0)}
 MACHINE = {"machine", "smith", "cable", "band", "suspension", "landmine", "sled", "lever"}
 HELD = {"barbell", "ezBar", "trapBar", "dumbbell", "kettlebell", "plate", "medicineBall", "sandbag"}
 HEEL_UP = re.compile(r"tip ?toe|heels? (\w+ ){0,2}(up|lifted|raised|high|off)|balls? of|on (the|your) toes", re.I)
@@ -165,12 +176,60 @@ def measure():
         return float(abs(R[2, 2]) * h[2] + math.sqrt(max(0, 1 - R[2, 2] ** 2)) * min(h[0], h[1]))
 
     r1 = lambda x: round(float(x) * 100, 1)
+    of = lambda rx, s="": np.array([bool(rx.match(b)) and b.endswith(s) for b in label])
+    region = {"trunk": of(TRUNK), "r leg": of(LEG, ".r"), "l leg": of(LEG, ".l"), "r arm": of(ARM, ".r"), "l arm": of(ARM, ".l")}
+    region = {k: np.unique(tris[m[tris].all(1)], return_inverse=True) for k, m in region.items()}
+    region = {k: (used, at.reshape(-1, 3), at.reshape(-1, 3).tolist()) for k, (used, at) in region.items()}
+
+    seen = {}                                                 # the way back repeats the poses of the way there
+
+    def limbs(X, h):
+        key = tuple(round(float(x), 3) for b in sorted(h) for x in h[b])
+        if key not in seen:
+            seen[key] = limbs_(X, h)
+        return seen[key]
+
+    def limbs_(X, h):
+        """How deep the middle line of each limb is inside the skin of the trunk, a leg or the other arm:
+        {"r forearm in trunk": cm}. Negative: distance outside. More than 6 cm outside is left out."""
+        out, trees = {}, {}
+        for s, o in (("r", "l"), ("l", "r")):
+            for limb, (a, b, first) in LIMBS.items():
+                a, b = h[a + "." + s], h[b + "." + s]
+                Q = [a + (b - a) * u for u in np.linspace(first, 1, max(3, int(np.linalg.norm(b - a) * (1 - first) / 0.012)))]
+                armlike = limb not in ("shin", "foot")
+                for where in ["trunk", o + " leg"] + ([s + " leg", o + " arm"] if armlike else []):
+                    if where not in trees:
+                        used, T, faces_ = region[where]
+                        P = X[used]
+                        trees[where] = [None, P, P[T].astype(np.float32), faces_, P.min(0) - 0.06, P.max(0) + 0.06]
+                    tree, P, skin_now, faces_, lo, hi = trees[where]
+                    worst = None
+                    for q in Q:
+                        if (q < lo).any() or (q > hi).any():
+                            continue
+                        if tree is None:
+                            tree = trees[where][0] = BVHTree.FromPolygons(P.tolist(), faces_)
+                        c, _, _, dist = tree.find_nearest(Vector(q), 0.25)
+                        if c is not None and inside(skin_now, q):
+                            worst = max(dist, -9 if worst is None else worst)
+                        elif c is not None and dist < 0.06:
+                            worst = max(-dist, -9 if worst is None else worst)
+                    if worst is not None:
+                        out[f"{s} {limb} in {where}"] = r1(worst)
+        return out
+
     res = []
     for e in json.load(open(A.dump))[k::n]:
         if A.ids and e["id"] not in A.ids.split(","):
             continue
-        E = {"id": e["id"], "name": e["name"], "family": e["family"], "kinds": e["kinds"], "frames": []}
-        F = e["frames"]
+        E = {"id": e["id"], "name": e["name"], "family": e["family"], "kinds": e["kinds"], "frames": [], "more": []}
+        seen.clear()
+        F = [f for f in e["frames"] if f.get("kind", "posture") == "posture"]
+        for f in e["frames"]:                                 # mistakes and moves: only the limbs
+            if f.get("kind", "posture") != "posture":
+                E["more"].append({"kind": f["kind"], "phase": f["phase"], "t": round(f["t"], 3),
+                                  "limbs": limbs(skin(f), {b: np.array(v) for b, v in f["heads"].items()})})
         same = len({tuple((p["shape"], p["finish"]) for p in f["props"]) for f in F}) == 1
         E["same_props"] = same
         fixed = []                                            # which props stand still in every posture
@@ -182,6 +241,7 @@ def measure():
             h = {b: np.array(v) for b, v in f["heads"].items()}
             props, z = f["props"], np.array([0, 0, 1.0])
             r = {"phase": f["phase"], "note": f["note"], "t": round(f["t"], 3)}
+            r["limbs"] = limbs(X, h)
             trunk = h["neck"] - h["pelvis"]
             r["trunk"] = round(ang(trunk, z))
             D = [depth(p, X) for p in props]
@@ -318,10 +378,11 @@ def measure():
 def inside(tri, p):
     """Winding number of the skin round a point: 1 inside, 0 outside, also where shells overlap."""
     import numpy as np
-    a, b, c = tri[:, 0] - p, tri[:, 1] - p, tri[:, 2] - p
-    la, lb, lc = (np.sqrt((x * x).sum(1)) for x in (a, b, c))
-    num = np.einsum("ij,ij->i", a, np.cross(b, c))
-    den = la * lb * lc + (a * b).sum(1) * lc + (b * c).sum(1) * la + (c * a).sum(1) * lb
+    p = np.asarray(p, dtype=tri.dtype)
+    ax, ay, az, bx, by, bz, cx, cy, cz = (tri.reshape(-1, 9) - np.tile(p, 3)).T
+    la, lb, lc = np.sqrt(ax * ax + ay * ay + az * az), np.sqrt(bx * bx + by * by + bz * bz), np.sqrt(cx * cx + cy * cy + cz * cz)
+    num = ax * (by * cz - bz * cy) + ay * (bz * cx - bx * cz) + az * (bx * cy - by * cx)
+    den = la * lb * lc + (ax * bx + ay * by + az * bz) * lc + (bx * cx + by * cy + bz * cz) * la + (cx * ax + cy * ay + cz * az) * lb
     return abs(np.arctan2(num, den).sum() / (2 * math.pi)) > 0.5
 
 
@@ -420,6 +481,11 @@ def judge(e):
             if len(F) == 1 and not {a["what"].split(":")[1], b["what"].split(":")[1]} & SOFT:
                 continue
             flag("prop_prop", d, f, f"{a['what']}#{i} {d} cm into {b['what']}#{j}")
+    for f in F + e["more"]:
+        where = {"mistake": "mistake at ", "move": "move into "}.get(f.get("kind"), "") + (f["phase"] or "-")
+        for what, v in f["limbs"].items():
+            kind = "limb_upper" if "upper" in what else "limb_fist" if "fist" in what else "limb"
+            flag("limb", v, {"phase": where}, f"middle line of {what}: {v} cm", LIMITS[kind])
     if e["same_props"]:
         for i, p in enumerate(F[0]["props"]):
             if p["what"].split(":")[1] in STRETCHY:

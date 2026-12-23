@@ -128,7 +128,7 @@ struct MachineLegPressStaging: BodyStaging {
         case "squat", "single-leg-squat":
             // A seated squat machine: upright against the back pad, pushing a plate that is
             // below the hips and in front of them.
-            guard guide.subtypeID == nil || guide.subtypeID == "sumo", words.isSuperset(of: ["lever", "seated", "squat"])
+            guard [nil, "lever-seated", "lever-seated-wide", "lever-seated-single"].contains(guide.subtypeID), words.isSuperset(of: ["lever", "seated", "squat"])
             else { return nil }
             known = ["lever", "seated", "squat", "wide", "one", "leg"]
             (setup.rise, setup.recline, setup.hipHeight) = (-20, 18, 0.85)
@@ -324,6 +324,8 @@ struct MachineLegPressStaging: BodyStaging {
     /// The plate and the carriage that carries it along the rails.
     func carriage(_ travel: Double) -> [PropPiece] {
         if setup.alternate { return half(1, travel) + half(-1, opposite(travel)) }
+        // A seated squat machine with a plate for each leg: the resting leg's plate stays out.
+        if setup.single, setup.rise < 0 { return half(1, travel) + half(-1, far) }
         let face = probe.plateLine(travel)
         let size = Self.plate
         var p = [Plan.box(face + push * (size.thick / 2), (size.wide, size.tall, size.thick), z: push, .dark)]
