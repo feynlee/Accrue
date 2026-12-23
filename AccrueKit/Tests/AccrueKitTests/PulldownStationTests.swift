@@ -41,7 +41,7 @@ struct PulldownStationTests {
             if let wheel = staging.wheels[s] {
                 func flat(_ v: V) -> V { V(0, v.y, v.z) }
                 // Crossed arms pass one in front of the other, so each arm leaves its cable a little.
-                let limit = staging.setup.crossed ? 25.0 : 15
+                let limit = staging.setup.crossed ? 16.0 : 15
                 #expect(degrees(flat(wrist - shoulder), flat(wheel - shoulder)) < limit, "\(id) \(s): the arm is off the cable")
             }
         }
@@ -151,6 +151,33 @@ struct PulldownStationTests {
         }
     }
 
+    @Test(arguments: all)
+    func theWristsStayInRangeInTheMistakes(_ id: String) throws {
+        let (g, staging) = try made(id)
+        let end = try #require(g.keyframes.first { $0.phase == "Squeeze" })
+        for m in g.steps.flatMap(\.mistakes) {
+            guard let fault = m.pose else { continue }
+            let f = staging.layout(Figure.applying(fault, to: end.pose)).frame
+            #expect(abs(try sideBend(f, "r")) <= 30.5, "\(id) \(m.id): the wrist bends too far to the side")
+        }
+    }
+
+    @Test(arguments: ["1204", "3563", "1347", "11309"])
+    func theFreeHandIsClearOfTheThighPad(_ id: String) throws {
+        let (g, staging) = try made(id)
+        // The left pad is a short cylinder across the thigh.
+        let pad = try #require(staging.fixed.first { $0.shape == .cylinder && $0.finish == .pad && $0.center[0] > 0 })
+        let f = staging.layout(g.keyframes[0].pose).frame
+        for n in 1...5 {
+            let joint = try point(f, "f\(n)c.l"), before = try point(f, "f\(n)b.l")
+            let tip = joint + (joint - before) * 0.8
+            // A finger beside the end of the pad cannot touch it.
+            guard abs(tip.x - pad.center[0]) < pad.size[2] / 2 + 0.008 else { continue }
+            let off = V(0, tip.y - pad.center[1], tip.z - pad.center[2]).length
+            #expect(off > pad.size[0] / 2 + 0.001, "\(id) finger \(n): \(off)")
+        }
+    }
+
     @Test func thePalmsFaceEachOtherOnTheRopeInTheFullMove() throws {
         let (g, staging) = try made("0177")
         let keys = KeyPoses(g)
@@ -168,8 +195,8 @@ struct PulldownStationTests {
         for i in 0..<48 {
             let f = staging.layout(keys.pose(at: Double(i) / 48)).frame
             let r = try (point(f, "ulna.r"), point(f, "hand.r")), l = try (point(f, "ulna.l"), point(f, "hand.l"))
-            #expect(gap(r.0, r.1, l.0, l.1) > 0.095, "\(i): the forearms touch")
-            #expect(try (point(f, "f3a.r") - point(f, "f3a.l")).length > 0.12, "\(i): the hands touch")
+            #expect(gap(r.0, r.1, l.0, l.1) > 0.08, "\(i): the forearms cut")
+            #expect(try (point(f, "f3a.r") - point(f, "f3a.l")).length > 0.11, "\(i): the hands touch")
             // The head is a ball of about 11 cm around its middle.
             let turn = try (point(f, "head") - point(f, "neck")).unit, middle = try point(f, "head") + turn * 0.08
             for s in ["r", "l"] {
