@@ -15,6 +15,9 @@ family share its motion, unless a subtype has its own keyframes.
 - An exercise that has no correct demo yet goes into `Catalog/families/demo-pending.json`
   (`"id": "family: reason"`). The app then shows "Demo is being checked" instead of a
   wrong demo. Take the id out when its demo passes the independent review.
+- A family that has not passed the independent review shows no demo at all. When it passes,
+  add it to `Catalog/families/checked-families.json` and to `onlyCheckedFamiliesShowDemos`
+  in `CatalogTests.swift`. Tests that filter on `demoPending` see no member before that.
 - Never use openGym or Gym images or clips, and never give them to an AI tool.
 - Muscles are never transparent. Do not change the look of the body.
 - Edit only your family: its JSON file, its entries in `references.json`, and the cases for
@@ -40,9 +43,10 @@ family share its motion, unless a subtype has its own keyframes.
   and `mistakes` text when it is wrong.
 - `motion.variations` (or `subtypes[].variations`): 0 to 4 recommended ways to do it
   differently, each a real option a coach would give:
-  `{ "id", "name", "note", "why", "refs", "keyframes"?, "stage"? }`. `keyframes` gives the
+  `{ "id", "name", "note", "why", "refs", "keyframes"?, "stage"?, "muscles"? }`. `keyframes` gives the
   variation its own postures. `stage` adds words to the exercise name, which the staging
-  maker reads (for example "overhand" in the face pull). Each variation must render
+  maker reads (for example "overhand" in the face pull). `muscles` (as in a subtype) replaces
+  the exercise's muscles where the variation works other ones. Each variation must render
   correctly, the same as the main version.
 - New sources go into `Catalog/families/references.json` as `"id": {"cite", "url"}`. Keep
   its indent of 1 space.

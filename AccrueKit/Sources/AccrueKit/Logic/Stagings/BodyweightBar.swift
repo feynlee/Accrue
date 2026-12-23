@@ -238,6 +238,8 @@ struct BarHangStaging: BodyStaging {
             let high = min(want, hips(bend: deepest, y: y))
             z = hips(bend: bend, y: y) + (high - hips(bend: top, y: y)) * w
         }
+        // Shrugged shoulders stay under the two handles: the chin comes down instead.
+        if grip == .neutral, gear == .bar, let r = rel["humerus.r"], let l = rel["humerus.l"] { z = min(z, z0 - 0.065 - max(r.z, l.z)) }
         let root = V(0, y, z)
         var h = body.place(g, root: root)
         for (s, m) in [("r", 1.0), ("l", -1.0)] {

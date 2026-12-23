@@ -27,11 +27,19 @@ struct CableHandlesStaging: BodyStaging {
     static let gripRadius = 0.015, ring = 0.13, clear = 0.012
     /// Half the distance between the fists when they meet in the middle.
     static let together = 0.055
+    /// How far in front of the forearm the ring of a level handle hangs.
+    static let front = 0.065
+    /// How far in front of the hands the low wheels of an overhead press stand, so that each
+    /// cable passes in front of the elbow.
+    static let ahead = 0.17
 
     let body: Body3D
     let grips: [String: HandGrip]
     let posture: PostureStaging
     let pulleys: Pulleys
+    /// The grips stay level and square across the forearms, as in an overhead press: the ring
+    /// slides along the handle's strap. Else each grip lies square across its cable.
+    let level: Bool
     let kinds: [PropKind]
     private(set) var fixed: [PropPiece] = []
     /// The middle of each side's wheel, how that side's station is turned and placed, and
@@ -49,6 +57,7 @@ struct CableHandlesStaging: BodyStaging {
         self.body = body
         self.posture = posture
         self.pulleys = pulleys
+        level = guide.familyID == "overhead-press"
         grips = ["r": r, "l": l]
         var kinds: [PropKind] = [.cable]
         for kind in posture.kinds where !kinds.contains(kind) { kinds.append(kind) }
@@ -73,7 +82,7 @@ struct CableHandlesStaging: BodyStaging {
         guard n > 0, m > 0 else { return nil }
         shoulder = shoulder * (1 / m)
         let out = max(Self.spread, wide + Self.margin)
-        let wheel = pulleys == .low ? V(0, depth / n, Self.low) : V(0, shoulder.y + Self.behind, shoulder.z)
+        let wheel = pulleys == .low ? V(0, depth / n - (level ? Self.ahead : 0), Self.low) : V(0, shoulder.y + Self.behind, shoulder.z)
 
         // A mast and its stack on each side, turned to face the body.
         var pieces = posture.fixed
@@ -148,6 +157,7 @@ struct CableHandlesStaging: BodyStaging {
                 if other.dot(hand * grip.across) < 0 { other = other * -1 }
                 line = line + (other - c * other.dot(c))
             }
+            if level { line = V(own, 0, 0) }
             guard line.length > 1e-6 else { continue }
             line = line.unit
             // The elbow stays on the side of the arm's line the keyframes have it.
@@ -156,8 +166,14 @@ struct CableHandlesStaging: BodyStaging {
             body.hold(s, grip, at: at, across: line, pole: pole, &g, h)
             hands[s] = at
             across[s] = line
-            rings[s] = at + c * Self.ring
-            rims[s] = CableKit.rim(wheel, axis: V(0, 1, 0), from: at + c * Self.ring, side: rim - wheel)
+            var ring = at + c * Self.ring
+            if level, let elbow = body.place(g, root: root)["ulna.\(s)"], let wrist = body.place(g, root: root)["hand.\(s)"] {
+                // The straps pass the forearm on the palm side.
+                let fore = (elbow - wrist).unit, off = at - wrist
+                ring = at + (c * Self.ring + (off - fore * off.dot(fore)).unit * Self.front).unit * Self.ring
+            }
+            rings[s] = ring
+            rims[s] = CableKit.rim(wheel, axis: V(0, 1, 0), from: ring, side: rim - wheel)
         }
         h = body.place(g, root: root)
         return Layout(frame: body.made(g, h, floor: 0), hands: hands, across: across, rings: rings, rims: rims,
