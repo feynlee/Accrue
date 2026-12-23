@@ -98,7 +98,7 @@ enum LegPath: Sendable, Equatable {
 
     /// How far in front of the straight line between two postures a weight passes the body on its way up or down,
     /// for a press past the face, and how far in front of the shoulders the weight of a curl hangs (metres).
-    static let round = 0.08, pressRound = 0.1, curlOut = 0.24
+    static let round = 0.08, pressRound = 0.1, curlRound = 0.12, curlOut = 0.24
 
     /// How far the straight arms reach from the shoulder to the hand's grip, with the hands
     /// `out` from the middle of the shoulders.
@@ -175,7 +175,7 @@ enum LegPath: Sendable, Equatable {
             // The forearms lie on the front of the hips, not in it, on soft elbows.
             let low = V(shoulders.x, shoulders.y - Self.curlOut, shoulders.z - max(0.05, up * up - Self.curlOut * Self.curlOut).squareRoot() + 0.01)
             let k = min(1, max(0, u))
-            return between([chest, low]) + V(0, -Self.round * 4 * k * (1 - k), 0)
+            return between([chest, low]) + V(0, -Self.curlRound * 4 * k * (1 - k), 0)
         case .swingClean(let press):
             let (up, r) = Self.reach(body, grips, (rs, ls), out: Self.bellHalf, bend: 4)
             // Between the legs on hanging arms, level in front at the top of the swing, in front
