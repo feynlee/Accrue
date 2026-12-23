@@ -289,7 +289,7 @@ struct TricepsStaging: BodyStaging {
         Self.lay(body, s, grips[s], line, across: across, back: back, close: close, &g, &h)
     }
 
-    static func lay(_ body: Body3D, _ s: String, _ grip: HandGrip?, _ line: Line, across: V, back: Double = 0, close: Bool = true,
+    static func lay(_ body: Body3D, _ s: String, _ grip: HandGrip?, _ line: Line, across: V, back: Double = 0, close: Bool = true, flat: HandPress? = nil,
                     _ g: inout [String: M], _ h: inout [String: V]) -> V {
         let m = s == "r" ? 1.0 : -1.0
         guard let grip, let shoulder = h["humerus.\(s)"], let rShoulder = body.head["humerus.\(s)"],
@@ -303,6 +303,8 @@ struct TricepsStaging: BodyStaging {
             let fingers = hand * grip.along, palm = hand * grip.palm
             hand = M.axis(fingers.cross(palm * -1), back) * hand
         }
+        // A palm on the side of a weight: it faces the other palm.
+        if let flat { hand = body.pressTurn(flat, fingers: line.fore, normal: V(-m, 0, 0)) }
         var pronation = 90.0, ulna = M.identity, wrist = elbow
         for _ in 0..<6 {
             let v = toRadius + M.axis(axis, -m * pronation) * toWrist
@@ -320,7 +322,7 @@ struct TricepsStaging: BodyStaging {
         for f in 1...5 {
             for seg in ["a", "b", "c"] {
                 let bone = "f\(f)\(seg).\(s)"
-                g[bone] = close ? hand * (grip.turns[bone] ?? .identity) : hand
+                g[bone] = close ? hand * ((flat?.turns ?? grip.turns)[bone] ?? .identity) : hand
             }
         }
         h["ulna.\(s)"] = elbow
@@ -429,7 +431,7 @@ struct TricepsStaging: BodyStaging {
             for s in ["r", "l"] {
                 guard let line = lines[s], let at = fists[s] else { continue }
                 // The fist holds the rope as nearly along it as the wrist allows.
-                out.across[s] = CableKit.keep((at - eye).unit, from: line.fore, within: 65...120)
+                out.across[s] = CableKit.keep((at - eye).unit, from: line.fore, within: 74...110)
                 (out.fore[s], out.fold[s]) = (line.fore, line.fold)
             }
         }
@@ -448,14 +450,15 @@ struct TricepsStaging: BodyStaging {
         for s in ["r", "l"] {
             let m = s == "r" ? 1.0 : -1.0
             guard let shoulder = h["humerus.\(s)"], let open = body.grip(s, radius: BenchStagings.openHand) else { continue }
-            let line = self.line(pose, s, shoulder: shoulder, half: half + 0.012)
+            let flat = setup.load == .oneDumbbell ? nil : body.flatHand(s, curl: Gear.claspCurl(setup.load))
+            let line = self.line(pose, s, shoulder: shoulder, half: half + (flat == nil ? 0.012 : 0.022))
             let fold = V(0, line.fold.y, line.fold.z).unit
             var across = fold * -1
             if setup.load == .oneDumbbell { across = (across * cos(0.5) + V(-m, 0, 0) * sin(0.5)).unit }
-            _ = Self.lay(body, s, open, line, across: across, &g, &h)
+            _ = Self.lay(body, s, open, line, across: across, flat: flat, &g, &h)
             // The middle of the palm.
             if let wrist = h["hand.\(s)"], let hand = g["hand.\(s)"] {
-                out.fists[s] = wrist + hand * (open.along * 0.075 + open.palm * 0.012)
+                out.fists[s] = wrist + hand * (open.along * 0.075 + open.palm * (flat == nil ? 0.012 : 0.022))
             }
             (out.across[s], out.fore[s], out.fold[s]) = (across, line.fore, fold)
         }

@@ -5919,7 +5919,7 @@
       "change": "No weight: learn the movement or warm up.",
       "setup": [
         "Stand with your feet hip width apart and your knees soft.",
-        "Put your hands together over your head.",
+        "Lift your hands over your head, palms facing each other.",
         "Point your elbows up."
       ],
       "steps": [
@@ -6061,7 +6061,7 @@
             "elevation": 0.4,
             "upRot": 50
           },
-          "note": "Arms straight overhead, the hands together.",
+          "note": "Arms straight overhead, palms facing each other.",
           "refs": [
             "fitwill-4667",
             "wtguide-seatedoverhead"
@@ -12533,8 +12533,9 @@
           "why": "The chest and the shoulders then move more of the weight.",
           "pose": {
             "shoulderFlex": -42,
-            "shoulderAbd": -40,
-            "shoulderRot": 88
+            "shoulderAbd": -45,
+            "shoulderRot": 90,
+            "elbowFlex": -30
           },
           "phase": "Bottom",
           "detect": {
@@ -12598,10 +12599,10 @@
           "lumbar": -6,
           "hipFlex": 20,
           "kneeFlex": 85,
-          "shoulderFlex": 82,
-          "shoulderAbd": 52,
-          "shoulderRot": -88,
-          "elbowFlex": 125,
+          "shoulderFlex": 80,
+          "shoulderAbd": 55,
+          "shoulderRot": -90,
+          "elbowFlex": 129,
           "forearm": 90,
           "wristExt": 0,
           "scapula": {
@@ -16380,8 +16381,8 @@
           "neck": -22,
           "hipFlex": 95,
           "kneeFlex": 95,
-          "shoulderFlex": 64,
-          "shoulderAbd": -30,
+          "shoulderFlex": 66,
+          "shoulderAbd": -28,
           "shoulderRot": 0,
           "elbowFlex": 92,
           "forearm": 90,
@@ -16405,8 +16406,8 @@
           "neck": -22,
           "hipFlex": 95,
           "kneeFlex": 95,
-          "shoulderFlex": 64,
-          "shoulderAbd": -30,
+          "shoulderFlex": 66,
+          "shoulderAbd": -28,
           "shoulderRot": 0,
           "elbowFlex": 4,
           "forearm": 90,
@@ -16429,8 +16430,8 @@
           "neck": -22,
           "hipFlex": 95,
           "kneeFlex": 95,
-          "shoulderFlex": 64,
-          "shoulderAbd": -30,
+          "shoulderFlex": 66,
+          "shoulderAbd": -28,
           "shoulderRot": 0,
           "elbowFlex": 92,
           "forearm": 90,
@@ -17321,7 +17322,7 @@
         {
           "t": 0.0,
           "phase": "Hands",
-          "trunk": 72,
+          "trunk": 74.4,
           "lumbar": 0,
           "neck": -4,
           "hipFlex": 0,
@@ -17370,7 +17371,7 @@
         },
         {
           "t": 1.0,
-          "trunk": 72,
+          "trunk": 74.4,
           "lumbar": 0,
           "neck": -4,
           "hipFlex": 0,
@@ -17726,7 +17727,7 @@
         {
           "t": 0.5,
           "phase": "Bottom",
-          "trunk": 70,
+          "trunk": 76,
           "lumbar": 0,
           "neck": -4,
           "hipFlex": 0,
@@ -17734,7 +17735,7 @@
           "shoulderFlex": 90,
           "shoulderAbd": 0,
           "shoulderRot": 0,
-          "elbowFlex": 105,
+          "elbowFlex": 116,
           "forearm": 90,
           "wristExt": 0,
           "scapula": {

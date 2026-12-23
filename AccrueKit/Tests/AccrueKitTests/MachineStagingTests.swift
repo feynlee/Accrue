@@ -528,8 +528,8 @@ struct MachineStagingTests {
     }
 
     @Test func armLeverTurnsTheForearmsAboutElbowsOnThePads() throws {
-        // Curls palms up, thumbs up and palms down, and a triceps extension.
-        for id in ["0575", "0592", "1615", "1616", "0607"] {
+        // Curls palms up, thumbs up and palms down.
+        for id in ["0575", "0592", "1615", "1616"] {
             let plan = try staged(id)
             let staging = try #require(plan.staging as? MachineArmLeverStaging)
             let frames = loop(plan)
@@ -829,7 +829,7 @@ struct MachineStagingTests {
         #expect(counts["lat-pulldown", default: 0] >= 5)
         #expect(Set(counts.keys).isSubset(of: ["leg-press", "leg-extension", "leg-curl", "calf-raise", "bench-press",
                                                "overhead-press", "chest-fly", "rear-delt-fly", "row", "lat-pulldown", "squat", "back-extension", "single-leg-squat", "deadlift",
-                                               "dip", "biceps-curl", "triceps-extension", "hip-abduction", "hip-adduction", "pull-up", "lateral-raise", "hip-thrust-bridge", "crunch-sit-up"]))
+                                               "dip", "biceps-curl", "hip-abduction", "hip-adduction", "pull-up", "lateral-raise", "hip-thrust-bridge", "crunch-sit-up"]))
         // Machines it has not built, and one-sided versions, keep the plain equipment.
         for name in ["sled reverse hack squat", "lever chair squat", "lever belt squat", "sled side leg press", "lever kneeling leg curl",
                      "lever standing leg curl", "lever rotary calf", "sled forward angled calf raise", "lever sitting toe raise",

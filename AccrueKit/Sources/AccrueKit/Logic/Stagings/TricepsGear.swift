@@ -43,10 +43,19 @@ extension TricepsStaging {
         /// Half the distance between the palms on a weight that both hands hold.
         static func claspHalf(_ load: Load) -> Double {
             switch load {
-            case .plate: return disc.radius - 0.012
-            case .oneBottle: return bottle.radius + 0.012
-            case .oneKettlebell: return KettlebellHold.ball + 0.006
+            case .plate: return disc.radius
+            case .oneBottle: return bottle.radius
+            case .oneKettlebell: return KettlebellHold.ball
             default: return 0.04
+            }
+        }
+
+        /// How the fingers bend round it.
+        static func claspCurl(_ load: Load) -> [Double] {
+            switch load {
+            case .oneBottle: return [24, 22, 14]
+            case .oneKettlebell: return [20, 22, 14]
+            default: return [12, 18, 12]
             }
         }
 

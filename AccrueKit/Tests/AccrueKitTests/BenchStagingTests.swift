@@ -410,7 +410,7 @@ struct BenchStagingTests {
         #expect(try at(f, "shin.l").z > pelvis.z + 0.3, "left knee up")
     }
 
-    // MARK: Fly, pullover and lying extension
+    // MARK: Fly and pullover
 
     private func lying(_ id: String) throws -> (HowToGuide, BenchLyingStaging) {
         let g = try guide(id)
@@ -528,45 +528,10 @@ struct BenchStagingTests {
         #expect(far - near > 0.3 && far > pad.headEnd, "from \(near) to \(far)")
     }
 
-    @Test func lyingExtensionFoldsOnlyTheElbows() throws {
-        for id in ["0061", "5873", "0351"] {
-            let (g, staging) = try lying(id)
-            #expect(staging.move == .triceps)
-            let pad = staging.recline
-            let first = staging.shown(g.keyframes[0].pose).frame
-            var high = -Double.infinity, low = Double.infinity
-            for pose in poses(g) {
-                let (f, holds, _, clear) = staging.shown(pose)
-                #expect(holds.count == 2)
-                try handsHold(f, holds, id)
-                try lies(f, like: first, on: pad, id)
-                // The elbows stay where the first pose has them.
-                for s in ["r", "l"] {
-                    #expect((try at(f, "ulna.\(s)") - (try at(first, "ulna.\(s)"))).length < 0.03, "\(id) elbow \(s)")
-                }
-                #expect(clear > -0.004, "\(id) clear \(clear)")
-                if staging.load == .dumbbells {
-                    for hold in holds {
-                        for p in try headPoints(f) {
-                            #expect(off(p, handle: hold.at, along: hold.across, length: 0.27) > BenchStagings.dumbbellHead + 0.01, "\(id)")
-                        }
-                    }
-                } else {
-                    let bar = (holds[0].at + holds[1].at) * 0.5
-                    #expect(abs(holds[0].at.z - holds[1].at.z) < 1e-9)
-                    for p in try headPoints(f) { #expect(off(p, line: bar, along: V(1, 0, 0)) > 0.06, "\(id)") }
-                }
-                high = max(high, holds[0].at.z)
-                low = min(low, holds[0].at.z)
-            }
-            #expect(high - low > 0.2, "\(id) travels \(high - low)")
-        }
-    }
-
-    /// Every fly, pullover and extension the staging takes on, through its loop and its mistakes.
+    /// Every fly and pullover the staging takes on, through its loop and its mistakes.
     @Test func everyStagedLyingMoveHoldsItsWeight() throws {
         var staged: [BenchLyingStaging.Move: Int] = [:]
-        for ex in catalog.exercises where ["chest-fly", "pullover", "triceps-extension"].contains(ex.familyID) {
+        for ex in catalog.exercises where ["chest-fly", "pullover"].contains(ex.familyID) {
             guard let g = catalog.howTo(for: ex), let staging = BenchLyingStaging(g, body) else { continue }
             staged[staging.move, default: 0] += 1
             for pose in poses(g, steps: 8, faults: true) {
@@ -585,7 +550,6 @@ struct BenchStagingTests {
         }
         #expect(staged[.fly, default: 0] >= 8, "\(staged)")
         #expect(staged[.pullover, default: 0] >= 12, "\(staged)")
-        #expect(staged[.triceps, default: 0] >= 10, "\(staged)")
     }
 
     // MARK: Hip thrust and bridge
@@ -652,7 +616,7 @@ struct BenchStagingTests {
     }
 
     @Test func otherLyingMovesKeepThePlainEquipment() throws {
-        for name in ["dumbbell fly on exercise ball", "cable lying fly", "dumbbell lying extension (across face)",
+        for name in ["dumbbell fly on exercise ball", "cable lying fly",
                      "barbell pullover to press", "barbell one leg hip thrust", "barbell hip thrust with resistance band",
                      "barbell kas glute bridge", "dumbbell incline twisted flyes", "lever pec deck fly",
                      "cable straight arm pulldown", "smith hip thrust"] {
