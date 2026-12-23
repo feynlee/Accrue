@@ -36,6 +36,10 @@ struct LegPressStaging: BodyStaging {
         /// The resting foot stands on the floor in front of the seat (a level press), or on a step
         /// of the frame.
         var restsOnFloor = false
+        /// The frame has a step for the foot that does not press.
+        var steps = false
+        /// From the ankle joint to the sole.
+        var sole = 0.075
         /// A Smith bar lets the foot tilt round it: the tilt with the knees bent most.
         var tilt = 0.0
     }
@@ -144,15 +148,16 @@ struct LegPressStaging: BodyStaging {
             (setup.rise, setup.recline, setup.hipHeight, setup.high) = (90, 90, 0.36, 0)
         case "smith":
             setup.drive = .smith
-            (setup.rise, setup.recline, setup.hipHeight) = (90, 90, MachineFit.back)
+            (setup.rise, setup.recline, setup.hipHeight) = (90, 90, MachineFit.back + 0.008)
             (setup.high, setup.tilt) = (-0.12, 20)
         case "band":
             setup.drive = .band
-            (setup.rise, setup.recline, setup.hipHeight) = (45, 90, MachineFit.back)
+            (setup.rise, setup.recline, setup.hipHeight) = (45, 90, MachineFit.back + 0.008)
         default: return nil
         }
         setup.single = guide.subtypeID?.hasSuffix("-single") ?? false
         if setup.single { setup.stance = 0.12 }
+        setup.steps = (setup.single && !setup.restsOnFloor) || guide.subtypeID == "sled-negative"
         if guide.subtypeID == "sled-wide" { (setup.stance, setup.turnout) = (0.27, 30) }
         if guide.subtypeID == "sled-narrow" { (setup.stance, setup.turnout) = (0.12, 6) }
         if guide.subtypeID == "sled-high" { (setup.stance, setup.turnout, setup.high) = (0.25, 25, 0.2) }
@@ -218,8 +223,16 @@ struct LegPressStaging: BodyStaging {
         if setup.restsOnFloor {
             return (V(-m * 0.15, rest.hip.y - 0.38, body.ankleHeight), .identity)
         }
-        return (V(-m * 0.15, 0, 0) + rest.hip + push * 0.33 - toes * 0.37, flat[s] ?? .identity)
+        return (Self.step(m, hip: rest.hip, push: push, toes: toes), Self.stepTurn)
     }
+
+    /// The ankle of a foot that rests on the step of the frame, below the lowest place of the plate.
+    static func step(_ m: Double, hip: V, push: V, toes: V) -> V {
+        hip + V(-m * 0.15, 0, 0) + push * 0.33 - toes * 0.37
+    }
+
+    /// The step is level, with its far edge a little higher.
+    static let stepTurn = M.x(-20)
 
     /// The posed body, and how far each foot's plate is along the push.
     func solve(_ pose: JointPose) -> (frame: BodyFrame, travel: [String: Double], hands: [String: V]) {
@@ -280,6 +293,7 @@ struct LegPressStaging: BodyStaging {
             body.hold(s, grip, at: at, across: toes * -1, pole: V(-m * 0.5, 1, -0.6), &g, h)
         }
         h = body.place(g, root: root)
+        if setup.drive == .smith { FloorSupine(body).layHead(&g, &h, nod: 0, held: 0) }
         return (body.made(g, h, floor: 0), travel, [:])
     }
 
@@ -293,9 +307,10 @@ struct LegPressStaging: BodyStaging {
             // The fists stay beside the upper chest; the elbows stay on the floor.
             let at = shoulder + V(-m * 0.06, -0.13, 0.2)
             hands[s] = at
-            body.hold(s, grip, at: at, across: V(0, -0.5, -1).unit, pole: V(-m * 0.5, -0.4, -1), &g, h)
+            body.hold(s, grip, at: at, across: V(0, -0.5, -1).unit, pole: V(-m * 1.0, -0.3, -0.7), &g, h)
         }
         h = body.place(g, root: root)
+        FloorSupine(body).layHead(&g, &h, nod: 0, held: 0)
         return (body.made(g, h, floor: 0), [:], hands)
     }
 
@@ -341,11 +356,12 @@ struct LegPressStaging: BodyStaging {
             p.append(Plan.rod(sleeve - push * 0.08, hold - toes * 0.17, 0.022, .metal))
             p.append(Plan.rod(sleeve + push * 0.1, hold + toes * 0.12, 0.022, .metal))
             // The horn stands out to the side, behind the plate.
-            let horn = sleeve + push * 0.02
+            let horn = sleeve + push * 0.2 - toes * 0.02
+            p.append(Plan.rod(sleeve + push * 0.1, horn, 0.024, .metal))
             p.append(Plan.rod(horn, horn + axis * (m * 0.3), 0.024, .metal))
             for i in 0..<2 {
                 let out: Double = 0.1 + 0.06 * Double(i)
-                p.append(Plan.disc(horn + axis * (m * out), axis: axis, radius: 0.2, thickness: 0.05, .plate))
+                p.append(Plan.disc(horn + axis * (m * out), axis: axis, radius: 0.18, thickness: 0.05, .plate))
             }
         }
         return p
@@ -423,7 +439,7 @@ struct LegPressStaging: BodyStaging {
         let s: Double = near - (near + far) / 2
         let first = (push * s + toes * (Self.arm * Self.arm - s * s).squareRoot()).unit
         let rise: Double = max(0, (tower.pulley - end).length - (tower.pulley - crank(axle, first)).length)
-        let low = 0.42 + rise
+        let low = 0.37 + rise
         return [Plan.rod(axle + V(-0.22, 0, 0), axle + V(0.22, 0, 0), 0.024, .metal),
                 Plan.rod(axle, end, 0.024, .metal),
                 Plan.rod(end, tower.pulley + V(0, 0.03, 0), 0.004, .cable),
@@ -438,7 +454,7 @@ struct LegPressStaging: BodyStaging {
         for m in [-1.0, 1.0] {
             p.append(Plan.rod(at + V(m * 0.6, 0, -0.07), at + V(m * 0.6, 0, 0.07), 0.035, .dark))
             p.append(Plan.rod(at + V(m * 0.68, 0, 0), at + V(m * 0.95, 0, 0), 0.025, .metal))
-            for i in 0..<2 { p.append(Plan.disc(at + V(m * (0.74 + 0.06 * Double(i)), 0, 0), axis: V(1, 0, 0), radius: 0.18, thickness: 0.05, .plate)) }
+            for i in 0..<2 { p.append(Plan.disc(at + V(m * (0.74 + 0.06 * Double(i)), 0, 0), axis: V(1, 0, 0), radius: 0.15, thickness: 0.05, .plate)) }
         }
         return p
     }
@@ -534,6 +550,15 @@ struct LegPressStaging: BodyStaging {
         let wide = setup.drive == .rails ? railX : 0.3
         for x in [-wide, wide] { p.append(Plan.box(V(x, (back + front) / 2, 0.025), (0.07, back - front, 0.05), .metal)) }
         for y in [high.y, under.y, front + 0.035] { p.append(Plan.box(V(0, y, 0.025), (2 * wide, 0.07, 0.05), .metal)) }
+
+        // The step for the foot that does not press, on an arm from the frame under the seat.
+        if setup.steps {
+            for m in setup.single ? [-1.0] : [-1.0, 1.0] {
+                let tread = step(m, hip: hip, push: push, toes: toes) + stepTurn * V(0, -0.055, -setup.sole - 0.015)
+                p.append(Plan.box(tread, (0.15, 0.27, 0.03), z: stepTurn * V(0, 0, 1), .dark))
+                p.append(Plan.rod(tread, V(tread.x, tread.y, 0.04), 0.02, .metal))
+            }
+        }
 
         // A post beside each hip to hold on to.
         for (s, m) in sides {

@@ -23,6 +23,8 @@ struct MachineHackSquatStaging: BodyStaging {
     /// Where the shoulder joints are on the carriage, in the solved press.
     let shoulders: [String: V]
     let far: Double
+    /// How far the shoulder pads are above the shoulder joints, along the back.
+    let padUp: Double
     let kinds: [PropKind] = [.machine]
     let fixed: [PropPiece]
 
@@ -43,6 +45,9 @@ struct MachineHackSquatStaging: BodyStaging {
         default: return nil
         }
         let calves = guide.familyID == "calf-raise"
+        // The sled of the lying squat is high enough that its weights stay clear of the floor.
+        let raised = guide.familyID == "leg-press"
+        padUp = raised ? 0.105 : 0.085
         // A pendulum squat swings its carriage on arms instead of sliding it on rails; the
         // body, the pads and the plate are the same.
         guard words.isSubset(of: ["sled", "lever", "leverage", "hack", "squat", "closer", "full", "legs", "form", "check", "wide",
@@ -54,7 +59,7 @@ struct MachineHackSquatStaging: BodyStaging {
         var setup = MachineLegPressStaging.Setup()
         // The plate is square to the back pad and below it; the feet stand well in front of
         // the line of the hips, so the knees stay behind the toes.
-        (setup.rise, setup.recline, setup.hipHeight, setup.high) = (-(90 - lean), lean, 1.0, lying ? 0.1 : 0.27)
+        (setup.rise, setup.recline, setup.hipHeight, setup.high) = (-(90 - lean), lean, 1.0, lying ? (raised ? 0.28 : 0.1) : 0.27)
         // One leg works; the other is held in front, just off the plate.
         setup.single = !words.isDisjoint(with: ["one", "single"])
         setup.free = (0.14, 0.34)
@@ -77,7 +82,7 @@ struct MachineHackSquatStaging: BodyStaging {
         let plate = MachineLegPressStaging.plate
         let face = press.probe.plateLine(0)
         let low = (face - press.toes * (plate.tall / 2) + press.push * plate.thick).z
-        let lift = V(0, 0, 0.05 - min(low, (face - press.toes * (plate.tall / 2)).z))
+        let lift = V(0, 0, (raised ? 0.31 : 0.05) - min(low, (face - press.toes * (plate.tall / 2)).z))
         self.lift = lift
 
         var p = [Plan.box(face + lift + press.push * (plate.thick / 2), (plate.wide, plate.tall, plate.thick), z: press.push, .dark)]
@@ -92,6 +97,11 @@ struct MachineHackSquatStaging: BodyStaging {
             if a.z > 0.12 { p.append(Plan.box(V(a.x, a.y, a.z / 2), (0.06, 0.06, a.z), .metal)) }
             p.append(Plan.box(V(a.x, (a.y + b.y) / 2 - 0.25, 0.025), (0.07, abs(b.y - a.y) + 0.7, 0.05), .metal))
             p.append(Plan.rod(a, face + lift + press.push * 0.04 + V(m * Self.railX, 0, 0), 0.02, .metal))
+        }
+        if raised {
+            // The raised plate stands on two legs.
+            let edge = face + lift - press.toes * (plate.tall / 2 - 0.06) + press.push * (plate.thick + 0.02)
+            for x in [-0.25, 0.25] { p.append(Plan.box(V(x, edge.y, edge.z / 2), (0.05, 0.05, edge.z), .metal)) }
         }
         let end = line + rest.up * top
         p.append(Plan.box(V(0, end.y, end.z), (2 * Self.railX + 0.06, 0.06, 0.06), .metal))
@@ -121,7 +131,7 @@ struct MachineHackSquatStaging: BodyStaging {
         for (s, m) in [("r", 1.0), ("l", -1.0)] {
             guard let shoulder = shoulders[s] else { continue }
             // A pad on the muscle over each shoulder, on an arm from the carriage.
-            let pad = V(-m * 0.15, shoulder.y, shoulder.z) + rest.up * 0.085 + rest.out * 0.02
+            let pad = V(-m * 0.15, shoulder.y, shoulder.z) + rest.up * padUp + rest.out * 0.02
             p.append(Plan.box(pad, (0.11, 0.07, 0.2), x: V(1, 0, 0), z: rest.out, .pad))
             p.append(Plan.rod(pad + rest.up * 0.04, rest.behind((pad - rest.hip).dot(rest.up) + 0.04, 0.1, x: pad.x), 0.02, .metal))
             // The grip stands out in front of the pad.
