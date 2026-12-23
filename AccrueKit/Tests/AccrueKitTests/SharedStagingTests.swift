@@ -94,9 +94,7 @@ struct SharedStagingTests {
 
     @Test func oneArmWorksWithOneHand() throws {
         let p = try plan("barbell one arm bent over row")
-        let hands = try #require(p.hands)
-        #expect(hands.stance.oneArm == "r")
-        #expect(hands.stance.free == .thigh)
+        #expect(p.staging is OneArmBentRowStaging)
         for (f, props) in postures(p) {
             let b = V(try #require(bar(props)).center)
             #expect((b - (try at(f, "f3a.r"))).length < 0.12)
@@ -155,9 +153,12 @@ struct SharedStagingTests {
 
     @Test func inclinePadComesUpUnderTheChestAndTheArmsHang() throws {
         let g = try guide("barbell incline row")
-        let s = try #require(Stagings.make(g, body) as? PostureStaging)
+        // The row family stages its bar rows on the incline with InclineRowStaging, which lies
+        // the body on the pad with the same PostureStaging and puts the hands on the bar.
+        let made = try #require(Stagings.make(g, body))
+        let s = try #require((made as? InclineRowStaging)?.posture ?? made as? PostureStaging)
         let pad = try #require(s.fixed.first { $0.finish == .pad })
-        let (f, _) = s.frame(g.keyframes[0].pose)
+        let (f, _) = made.frame(g.keyframes[0].pose)
         let shoulders = (try at(f, "humerus.r") + (try at(f, "humerus.l"))) * 0.5
         // The pad's top edge: its far end up the trunk.
         let along = Body3D.M(pad.rotation) * V(0, 1, 0)
@@ -527,14 +528,17 @@ struct SharedStagingTests {
             let s = try #require(OneArmLandmineRowStaging(g, body), "\(name)")
             #expect(Stagings.make(g, body) is OneArmLandmineRowStaging, "\(name)")
             let motion = KeyPoses(g)
-            var feet: [V] = []
+            var feet: [V] = [], fars: [Double] = []
             for i in 0...40 {
                 let t = Double(i) / 40
                 let (f, props) = s.frame(motion.pose(at: t))
                 let h = f.heads.mapValues { V($0) }
                 let hand = try #require(PropPlan.grip(f, "r")).point
-                // A rigid bar: the hand stays one length from the pivot, behind on the floor.
-                #expect(abs((hand - s.arc.pivot).length - LandmineArc.length) < 0.015, "\(name) \(t)")
+                // A rigid bar: the hand stays one length from the pivot, behind on the floor. The
+                // point is under the middle knuckle, up to 2.5 cm along the bar from the palm's middle.
+                let far = (hand - s.arc.pivot).length
+                #expect(abs(far - LandmineArc.length) < 0.025, "\(name) \(t)")
+                fars.append(far)
                 #expect(s.arc.pivot.y > h["pelvis"]!.y + 0.5 && s.arc.pivot.z < 0.1, "\(name)")
                 // The plate stays off the trunk, the legs, the head and the working arm.
                 let plate = try #require(props.first { $0.finish == .plate })
@@ -546,6 +550,8 @@ struct SharedStagingTests {
                 feet.append(h["foot.r"]!)
             }
             #expect(feet.allSatisfy { ($0 - feet[0]).length < 0.005 })
+            // The wrist tilts the knuckles by about 1 cm as the bar rises.
+            #expect(fars.max()! - fars.min()! < 0.015, "\(name): the hand slides from \(fars.min()!) to \(fars.max()!) along the bar")
             let bottom = s.frame(g.keyframes[0].pose).body, top = s.frame(g.keyframes[1].pose).body
             #expect(try bend(bottom, "humerus.r", "ulna.r", "hand.r") < 10, "\(name)")
             let hand = try #require(PropPlan.grip(top, "r")).point, ribs = try at(top, "thorax")

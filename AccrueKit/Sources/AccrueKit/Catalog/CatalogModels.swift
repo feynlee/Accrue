@@ -185,9 +185,11 @@ public struct Variation: Codable, Hashable, Sendable, Identifiable {
     public var keyframes: [Keyframe]?
     /// Words the staging reads from the name ("overhand"), where only the equipment or the hold changes.
     public var stage: String?
+    /// Its own working muscles, where they differ from the exercise's.
+    public var muscles: MuscleSet?
 
     public init(id: String, name: String, note: String, why: String? = nil, refs: [String]? = nil,
-                keyframes: [Keyframe]? = nil, stage: String? = nil) {
+                keyframes: [Keyframe]? = nil, stage: String? = nil, muscles: MuscleSet? = nil) {
         self.id = id
         self.name = name
         self.note = note
@@ -195,6 +197,7 @@ public struct Variation: Codable, Hashable, Sendable, Identifiable {
         self.refs = refs
         self.keyframes = keyframes
         self.stage = stage
+        self.muscles = muscles
     }
 }
 

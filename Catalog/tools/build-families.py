@@ -22,7 +22,8 @@ FAM = os.path.join(HERE, "..", "families")
 sys.path.insert(0, HERE)
 import families as rules  # noqa: E402
 
-SHARED = {"index", "exercise-map", "references", "met", "muscles", "props", "overrides"}
+SHARED = {"index", "exercise-map", "references", "met", "muscles", "props", "overrides",
+          "demo-pending", "checked-families"}
 JOINTS = {"t", "phase", "trunk", "roll", "trunkRot", "trunkSide", "neckSide", "neckRot", "ankleEv", "toeFlex", "neck", "lumbar", "hipFlex", "hipAbd", "hipRot", "kneeFlex", "ankleDorsi",
           "shoulderFlex", "shoulderAbd", "shoulderRot", "elbowFlex", "forearm", "wristExt", "scapula", "note"}
 SCAP = {"protraction", "elevation", "upRot", "tilt"}

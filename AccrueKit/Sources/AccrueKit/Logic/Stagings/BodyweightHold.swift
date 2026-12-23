@@ -80,7 +80,10 @@ enum HoldFit {
         let e = 1e-5
         for _ in 0..<60 where c > 1e-14 {
             let fx = f(x + V(e, 0, 0)), fy = f(x + V(0, e, 0)), fz = f(x + V(0, 0, e))
-            let jac = (0..<r.count).map { i in V((fx[i] - r[i]) / e, (fy[i] - r[i]) / e, (fz[i] - r[i]) / e) }
+            let jac: [V] = (0..<r.count).map { (i: Int) -> V in
+                let dx: Double = fx[i] - r[i], dy: Double = fy[i] - r[i], dz: Double = fz[i] - r[i]
+                return V(dx / e, dy / e, dz / e)
+            }
             var a0 = V(0, 0, 0), a1 = V(0, 0, 0), a2 = V(0, 0, 0), b = V(0, 0, 0)
             for (j, ri) in zip(jac, r) {
                 a0 = a0 + j * j.x

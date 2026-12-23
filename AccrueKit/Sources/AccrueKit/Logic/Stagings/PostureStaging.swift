@@ -69,6 +69,8 @@ struct PostureStaging: BodyStaging {
     /// The toes' own turn where they stay flat on the floor under a lifted heel.
     private(set) var toes: [String: M] = [:]
     let chair: MachineChair?
+    /// The lower back's curve in the clean loop of an overhead press.
+    let curve: Double?
     let recline: BenchStagings.Recline?
     /// The pad and posts a bar has to stay out of.
     let blocks: [BulkRod]
@@ -77,6 +79,9 @@ struct PostureStaging: BodyStaging {
     private(set) var trail: [(mid: V, off: V)] = []
     /// Where a bar hangs clear of the bench at the start of the loop.
     private(set) var hang: V?
+    /// A barbell press by someone sitting or kneeling: the bar and the arms are fitted as in the
+    /// standing press.
+    private(set) var press: FreeWeightPressStaging?
 
     init?(_ guide: HowToGuide, _ body: Body3D, _ support: Support) {
         guard let first = guide.keyframes.first?.pose, let rHip = body.head["femur.r"], let lHip = body.head["femur.l"],
@@ -183,6 +188,7 @@ struct PostureStaging: BodyStaging {
             for y in [near, far] { pieces.append(Plan.box(V(0, y, 0.02), (0.45, 0.06, 0.04), .metal)) }
         }
         self.chair = chair
+        curve = MachineChair.curve(guide)
         self.recline = recline
         self.blocks = blocks
         fixed = pieces
@@ -216,6 +222,10 @@ struct PostureStaging: BodyStaging {
             if mids.count == offs.count { trail = Array(zip(mids, offs)).map { (mid: $0.0, off: $0.1) } }
             if !blocks.isEmpty, let first = trail.first { hang = first.mid + first.off }
         }
+        press = FreeWeightPressStaging(on: { pose in
+            let (g, h, _) = settle(pose)
+            return (g, h)
+        }, guide, body)
     }
 
     /// How far off the hands' line the bar is carried when that line's middle is at `mid`:
@@ -292,7 +302,7 @@ struct PostureStaging: BodyStaging {
                 }
             }
             if let chair {
-                let sat = chair.sit(pose)
+                let sat = chair.sit(pose, arch: (curve ?? -.infinity) - (pose.angles["lumbar"] ?? 0))
                 return (sat.g, sat.h, sat.root)
             }
             if baseLean > 30 {
@@ -342,11 +352,16 @@ struct PostureStaging: BodyStaging {
 
     /// Closes the hands on what they hold, as the plain picture does: a bar in both hands is
     /// kept out of the body and its support, and both arms are fitted to it.
-    func fit(_ g: inout [String: M], _ h: inout [String: V], root: V) -> Held {
+    func fit(_ g: inout [String: M], _ h: inout [String: V], root: V, _ pose: JointPose) -> Held {
         var held = Held()
         guard let hands = plan.hands else { return held }
         let free = hands.stance.oneArm.map { $0 == "r" ? "l" : "r" }
-        if hands.bar != nil, !clears {
+        if let press {
+            let bar = press.bar(pose, g, h)
+            press.arms(pose, bar: bar, &g, h)
+            h = body.place(g, root: root)
+            held.bar = (bar, V(1, 0, 0))
+        } else if hands.bar != nil, !clears {
             // Forearms that rest on the thighs keep the hands where the keyframes have them, just
             // past the knees, and the bar lies in them: fitting the arms to a bar kept clear of
             // the legs would lift them off the thighs.
@@ -466,7 +481,7 @@ struct PostureStaging: BodyStaging {
     /// The body for one pose, and what its hands hold.
     func solve(_ pose: JointPose) -> (frame: BodyFrame, held: Held) {
         var (g, h, root) = settle(pose)
-        let held = fit(&g, &h, root: root)
+        let held = fit(&g, &h, root: root, pose)
         return (body.made(g, h, floor: 0), held)
     }
 
