@@ -18,8 +18,9 @@ struct DipStaging: BodyStaging {
     static let barHeight = 1.2, halfWidth = 0.27, barRadius = 0.019
     /// High bars leave room for long legs under them.
     static let highBars = 1.42
-    /// The shoulders never sink closer to the bars than this, however deep the elbows are asked to bend.
-    static let lowest = 0.17
+    /// The shoulders never sink closer to the bars than this, however deep the elbows are asked to
+    /// bend. No correct dip comes near it; the "too deep" mistake does.
+    static let lowest = 0.1
     /// Where the band is tied: behind the hands for the shins, in front of them for the foot.
     static let tie = (shins: 0.13, foot: -0.1)
 
@@ -145,11 +146,20 @@ struct BenchDipStaging: BodyStaging {
 
     static let top = 0.44, depth = 0.3
     /// Half the distance between the hands: on one bench, and on the ends of a bench at each side.
-    static let halfHands = 0.21, halfApart = 0.29
-    /// How far the hips stay in front of the bench's edge, and how near the floor they may come.
-    static let hipsOut = 0.16, hipsLowest = 0.2
-    /// Between two benches or chairs the hands are beside the hips.
-    static let hipsBetween = 0.12
+    static let halfHands = 0.21, halfApart = 0.26
+    /// How far the hips are in front of the bench's edge with straight arms and at the bottom. The
+    /// legs stay long and the heels stay in place, so the hips glide: back to the edge as they sink
+    /// toward the heels' height, forward when the heels are as high as the hands.
+    static func hipsOut(_ feet: Feet) -> (top: Double, bottom: Double) {
+        switch feet {
+        case .heels: (0.185, 0.145)
+        case .raised: (0.14, 0.195)
+        case .flat: (0.16, 0.16)
+        }
+    }
+    static let hipsLowest = 0.2
+    /// Between two benches or chairs the hands are beside the hips: this much less far out.
+    static let hipsBetween = 0.04
 
     let body: Body3D
     let hands: [String: HandPress]
@@ -163,6 +173,14 @@ struct BenchDipStaging: BodyStaging {
 
     /// Each hand on the end of a bench of its own, the hips between the two.
     let apart: Bool
+    /// The elbow bend at the top and at the bottom of the loop.
+    let bend: (top: Double, bottom: Double)
+
+    /// How far in front of the edge the hips are with the elbows bent by `now`.
+    static func out(_ now: Double, _ bend: (top: Double, bottom: Double), _ feet: Feet, apart: Bool) -> Double {
+        let out = hipsOut(feet), u = min(1, max(0, (now - bend.top) / (bend.bottom - bend.top)))
+        return out.top + (out.bottom - out.top) * u - (apart ? hipsBetween : 0)
+    }
 
     init?(_ guide: HowToGuide, _ body: Body3D, feet: Feet, apart: Bool = false, chairs: Bool = false) {
         guard let r = body.flatHand("r", curl: [72, 25, 10]), let l = body.flatHand("l", curl: [72, 25, 10]),
@@ -170,29 +188,33 @@ struct BenchDipStaging: BodyStaging {
         self.body = body
         self.feet = feet
         self.apart = apart
-        hands = ["r": r, "l": l]
+        let hands = ["r": r, "l": l]
+        self.hands = hands
         load = guide.equipment == "dumbbell" ? .dumbbell : guide.equipment == "weighted" ? .plate : nil
         kinds = [.bench] + (load.map { [$0] } ?? [])
 
         var p = apart ? [-1.0, 1.0].flatMap { chairs ? Self.sideChair($0) : Self.sideBench($0) } : Self.bench(front: 0)
-        // The hips' height at the top and at the deepest the loop (or a mistake) takes them.
-        let bends = guide.keyframes.map { $0.pose.angles["elbowFlex"] ?? 0 }
-        let first = guide.keyframes.first?.pose ?? JointPose(angles: [:])
-        let high = Self.root(first, bend: bends.min() ?? 5, body: body, hands: hands, apart: apart).z
-        let low = Self.root(first, bend: min(125, (bends.max() ?? 95) + 20), body: body, hands: hands, apart: apart).z
+        // The hips with the arms straight and at the deepest that the loop takes them.
+        func elbows(_ pose: JointPose) -> Double { pose.angles["elbowFlex"] ?? 0 }
+        let poses = guide.keyframes.map(\.pose).sorted { elbows($0) < elbows($1) }
+        guard let high = poses.first, let low = poses.last else { return nil }
+        let bend = (top: elbows(high), bottom: max(elbows(low), elbows(high) + 1))
+        self.bend = bend
+        let hips = [high, low].map { pose in
+            Self.root(pose, bend: elbows(pose), out: Self.out(elbows(pose), bend, feet, apart: apart), body: body, hands: hands, apart: apart)
+        }
         // The feet go as far out as the legs reach all the way down and up without sliding.
         let toesUp: Double, ankleZ: Double, knee: Double
         switch feet {
-        case .heels: (toesUp, ankleZ, knee) = (50, Self.heelLift(body, toesUp: 50), 12)
-        case .raised: (toesUp, ankleZ, knee) = (50, Self.top + Self.heelLift(body, toesUp: 50), 12)
+        case .heels: (toesUp, ankleZ, knee) = (50, Self.heelLift(body, toesUp: 50), 8)
+        case .raised: (toesUp, ankleZ, knee) = (50, Self.top + Self.heelLift(body, toesUp: 50), 8)
         case .flat: (toesUp, ankleZ, knee) = (0, body.ankleHeight, 75)
         }
         let leg = body.legSpan(bend: knee)
-        let far = [high, low].map { max(0.01, leg * leg - ($0 - ankleZ) * ($0 - ankleZ)).squareRoot() }.min() ?? 0.5
-        let y = -(apart ? Self.hipsBetween : Self.hipsOut) - far
+        let y = hips.map { $0.y - max(0.01, leg * leg - ($0.z - ankleZ) * ($0.z - ankleZ)).squareRoot() }.max() ?? -0.7
         ankles = ["r": V(rHip.x - 0.015, y, ankleZ), "l": V(-rHip.x + 0.015, y, ankleZ)]
         foot = M.x(-toesUp)
-        if feet == .raised { p += Self.bench(front: y - Self.depth + 0.1) }
+        if feet == .raised { p += Self.bench(front: y - Self.depth + 0.07) }
         fixed = p
     }
 
@@ -207,7 +229,7 @@ struct BenchDipStaging: BodyStaging {
 
     /// A flat bench that runs back from the hand of side `m`, its end at the hand.
     static func sideBench(_ m: Double) -> [PropPiece] {
-        let x = m * (halfApart + 0.05)
+        let x = m * (halfApart + 0.08)
         return [Plan.box(V(x, 0.55, top - 0.04), (0.28, 1.1, 0.08), .pad)] + [0.15, 0.95].flatMap { y in
             [Plan.box(V(x, y, (top - 0.08) / 2), (0.06, 0.06, top - 0.08), .metal), Plan.box(V(x, y, 0.02), (0.3, 0.06, 0.04), .metal)]
         }
@@ -216,7 +238,7 @@ struct BenchDipStaging: BodyStaging {
     /// A chair at the hand of side `m` that faces the same way as the body: the hand is on the
     /// front edge of its seat.
     static func sideChair(_ m: Double) -> [PropPiece] {
-        let x = m * (halfApart + 0.13)
+        let x = m * (halfApart + 0.16)
         var p = [Plan.box(V(x, 0.21, top - 0.02), (0.42, 0.42, 0.04), .wood)]
         for side in [-0.18, 0.18] {
             p.append(Plan.box(V(x + side, 0.04, (top - 0.04) / 2), (0.04, 0.04, top - 0.04), .wood))
@@ -238,12 +260,12 @@ struct BenchDipStaging: BodyStaging {
         return V(s == "r" ? -x : x, -0.012, top)
     }
 
-    /// The pelvis for one pose with the elbows bent by `bend`: just in front of the bench, as
+    /// The pelvis for one pose with the elbows bent by `bend`: `out` in front of the edge, as
     /// high as the arms hold the shoulders over the hands.
-    static func root(_ pose: JointPose, bend: Double, body: Body3D, hands: [String: HandPress], apart: Bool) -> V {
+    static func root(_ pose: JointPose, bend: Double, out: Double, body: Body3D, hands: [String: HandPress], apart: Bool) -> V {
         let g = body.rotations(pose)
         let rel = body.place(g, root: V(0, 0, 0))
-        let y = -(apart ? hipsBetween : hipsOut)
+        let y = -out
         var sum = 0.0, n = 0.0
         for s in ["r", "l"] {
             guard let shoulder = rel["humerus.\(s)"], let hand = hands[s] else { continue }
@@ -259,7 +281,7 @@ struct BenchDipStaging: BodyStaging {
     func frame(_ pose: JointPose) -> (body: BodyFrame, props: [PropPiece]) {
         var g = body.rotations(pose)
         let bend = min(125, max(4, pose.angles["elbowFlex"] ?? 0))
-        let root = Self.root(pose, bend: bend, body: body, hands: hands, apart: apart)
+        let root = Self.root(pose, bend: bend, out: Self.out(bend, self.bend, feet, apart: apart), body: body, hands: hands, apart: apart)
         var h = body.place(g, root: root)
         for s in ["r", "l"] {
             guard let ankle = ankles[s] else { continue }

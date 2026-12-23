@@ -83,14 +83,16 @@
    "why": "Trained lifters lean this much in a bar dip. The lean brings in more chest.",
    "refs": [
     "mckenzie2022b",
-    "ms-band-dip"
+    "ms-band-dip",
+    "e3rehab-dips"
    ]
   },
   {
    "joint": "control",
-   "cue": "Lower in about 2 seconds, with no drop and bounce.",
-   "why": "The shoulder is stretched most at the bottom, so stay in control there.",
+   "cue": "Lower slowly, with no drop and bounce.",
+   "why": "Only go as low as you can control and as is comfortable.",
    "refs": [
+    "stronglifts-dips",
     "e3rehab-dips"
    ]
   }
@@ -107,12 +109,12 @@
    "id": "too-deep",
    "name": "Going too deep",
    "looks": "The shoulders sink far below the elbows and roll forward.",
-   "fix": "Stop when your upper arms are about level, then press up.",
-   "why": "Deeper takes the shoulder past the range that a dip needs and loads the front of it.",
+   "fix": "Stop when your shoulders are just below your elbows, then press up.",
+   "why": "A dip that is too low can hurt the shoulders. More shoulder extension can strain the front of the joint.",
    "phase": "Bottom",
    "pose": {
     "shoulderFlex": -20,
-    "elbowFlex": 26,
+    "elbowFlex": 34,
     "scapula": {
      "protraction": 0.6,
      "elevation": 0.6
@@ -124,7 +126,7 @@
    },
    "refs": [
     "stronglifts-dips",
-    "mckenzie2022b"
+    "mckenzie2022a"
    ]
   },
   {
@@ -171,7 +173,7 @@
  ],
  "safety": [
   "Pain at the front of the shoulder: stop higher, or use a dip machine or a band.",
-  "A bench dip needs more shoulder extension than a bar dip. Choose the bar dip or the machine if bench dips hurt your shoulders.",
+  "A bench dip takes the shoulder to about its full range of extension. The parallel bars or the dip machine need less. Choose them, most of all if bench dips hurt your shoulders.",
   "Add weight only when your bodyweight dips are clean and easy."
  ],
  "variants": [
@@ -511,14 +513,14 @@
     {
      "t": 0.0,
      "phase": "Top",
-     "note": "The bar is behind the hips, palms back. Arms straight, hips a little forward, shoulders down.",
+     "note": "The bar is behind the hips, palms back. Arms straight, body almost upright, shoulders down.",
      "refs": [
       "gb-korean-dip",
       "cw-korean-dip"
      ],
-     "trunk": -2,
-     "hipFlex": -8,
-     "kneeFlex": 15,
+     "trunk": 0,
+     "hipFlex": -10,
+     "kneeFlex": 70,
      "shoulderFlex": -15,
      "shoulderAbd": 12,
      "shoulderRot": 0,
@@ -531,38 +533,16 @@
      }
     },
     {
-     "t": 0.33,
-     "phase": "Lower",
-     "note": "Elbows bend back over the bar. The body stays close to the bar and almost upright.",
-     "refs": [
-      "gb-korean-dip",
-      "cw-korean-dip"
-     ],
-     "trunk": 4,
-     "hipFlex": -10,
-     "kneeFlex": 25,
-     "shoulderFlex": -50,
-     "shoulderAbd": 14,
-     "shoulderRot": 0,
-     "elbowFlex": 55,
-     "wristExt": 85,
-     "scapula": {
-      "protraction": -0.2,
-      "elevation": -0.2,
-      "upRot": -3
-     }
-    },
-    {
-     "t": 0.6,
+     "t": 0.5,
      "phase": "Bottom",
-     "note": "The back is close to the bar, elbows high behind you, chest up. The legs stay behind.",
+     "note": "Upper arms level: this is the safe depth. The bar is behind the lower ribs, chest up.",
      "refs": [
       "gb-korean-dip",
       "cw-korean-dip"
      ],
-     "trunk": 10,
+     "trunk": 12,
      "hipFlex": -12,
-     "kneeFlex": 35,
+     "kneeFlex": 90,
      "shoulderFlex": -85,
      "shoulderAbd": 15,
      "shoulderRot": 0,
@@ -575,32 +555,9 @@
      }
     },
     {
-     "t": 0.8,
-     "phase": "Press",
-     "note": "Push the bar down and stay close to it until the arms are straight.",
-     "refs": [
-      "gb-korean-dip",
-      "cw-korean-dip"
-     ],
-     "trunk": 4,
+     "trunk": 0,
      "hipFlex": -10,
-     "kneeFlex": 25,
-     "shoulderFlex": -50,
-     "shoulderAbd": 14,
-     "shoulderRot": 0,
-     "elbowFlex": 55,
-     "wristExt": 85,
-     "scapula": {
-      "protraction": -0.2,
-      "elevation": -0.2,
-      "upRot": -3
-     }
-    },
-    {
-     "t": 1.0,
-     "trunk": -2,
-     "hipFlex": -8,
-     "kneeFlex": 15,
+     "kneeFlex": 70,
      "shoulderFlex": -15,
      "shoulderAbd": 12,
      "shoulderRot": 0,
@@ -610,7 +567,8 @@
       "protraction": 0,
       "elevation": -0.5,
       "upRot": 0
-     }
+     },
+     "t": 1.0
     }
    ],
    "variations": [],
@@ -635,43 +593,34 @@
    "steps": [
     {
      "phase": "Top",
-     "text": "Start on straight arms, the bar behind your hips."
-    },
-    {
-     "phase": "Lower",
-     "text": "Bend your elbows back and slide down close to the bar."
+     "text": "Start on straight arms, the bar behind your hips, knees bent."
     },
     {
      "phase": "Bottom",
-     "text": "Stop when the bar is near your upper back, or earlier if the shoulders feel tight."
-    },
-    {
-     "phase": "Press",
-     "text": "Push the bar down until your arms are straight."
+     "text": "Bend your elbows back and slide down close to the bar. Stop when your upper arms are level; the bar is behind your lower ribs. Then push up."
     }
    ],
    "cues": [
     {
      "joint": "path",
-     "cue": "Stay close to the bar.",
-     "why": "Your weight stays over your hands, so you do not tip forward.",
+     "cue": "Stay almost upright, your back close to the bar.",
+     "why": "Push the hips a little forward so that they pass the bar.",
      "refs": [
-      "gb-korean-dip",
-      "cw-korean-dip"
+      "gb-korean-dip"
      ]
     },
     {
      "joint": "chest",
      "cue": "Keep your chest up.",
-     "why": "It keeps the shoulders from rolling forward at the bottom.",
+     "why": "It keeps the shoulders back and the back from bending.",
      "refs": [
       "cw-korean-dip"
      ]
     },
     {
      "joint": "depth",
-     "cue": "Go only as deep as your shoulders allow.",
-     "why": "This dip needs more shoulder extension than a bar dip. Build the range slowly.",
+     "cue": "Stop when your upper arms are level.",
+     "why": "Some athletes go down until the bar touches the bottom of the shoulder blades. That needs prepared, mobile shoulders.",
      "refs": [
       "gb-korean-dip"
      ]
@@ -695,16 +644,16 @@
       "bad": "> 0.3"
      },
      "refs": [
-      "gb-korean-dip",
-      "cw-korean-dip"
+      "cw-korean-dip",
+      "stronglifts-dips"
      ]
     },
     {
      "id": "tip",
      "name": "Body tips forward",
-     "looks": "The chest drops forward and the bar moves away from the back.",
+     "looks": "The chest drops forward and the body is no longer upright.",
      "fix": "Keep your chest up and slide close to the bar.",
-     "why": "Your weight leaves your hands, so you swing and lose control.",
+     "why": "This dip is done almost upright, with the chest up.",
      "phase": "Bottom",
      "pose": {
       "trunk": 28
@@ -733,7 +682,6 @@
       "bad": "< 80"
      },
      "refs": [
-      "gb-korean-dip",
       "cw-korean-dip"
      ]
     }
@@ -743,25 +691,25 @@
     "down": 3,
     "pause": 0,
     "up": 1,
-    "note": "Slow down; no drop into the bottom."
+    "note": "Slow and under control; no drop into the bottom."
    }
   },
   {
-   "id": "straight-bar",
-   "name": "Straight bar dip",
-   "match": "straight bar",
-   "change": "One straight bar in front of you, palms down. The chest leans over the bar and the legs go forward under it for balance.",
+   "id": "straight-bar-weighted",
+   "name": "Weighted straight bar dip",
+   "match": "weighted straight bar",
+   "change": "A straight bar dip with a plate on a dip belt. The plate stays between your thighs, behind the bar.",
    "keyframes": [
     {
      "t": 0.0,
      "phase": "Top",
-     "note": "Arms straight, palms down, the bar in front of the hips. Shoulders a little in front of the hands.",
+     "note": "Arms straight, chest over the bar. The plate is between the thighs, on your side of the bar.",
      "refs": [
       "gornation-straight-bar-dip",
-      "geniron-straight-bar-dip"
+      "e3rehab-dips"
      ],
-     "trunk": 24,
-     "hipFlex": 16,
+     "trunk": 38,
+     "hipFlex": 44,
      "kneeFlex": 4,
      "shoulderFlex": 0,
      "shoulderAbd": 15,
@@ -778,10 +726,266 @@
     {
      "t": 0.33,
      "phase": "Lower",
-     "note": "Elbows bend back. The chest leans over the bar and the hips go back.",
+     "note": "Elbows bend back, close to the body. The chest leans over the bar and the hips go back.",
+     "refs": [
+      "gornation-straight-bar-dip"
+     ],
+     "trunk": 41,
+     "hipFlex": 54,
+     "kneeFlex": 4,
+     "shoulderFlex": -35,
+     "shoulderAbd": 18,
+     "shoulderRot": 0,
+     "elbowFlex": 60,
+     "wristExt": 85,
+     "scapula": {
+      "protraction": 0.1,
+      "elevation": -0.35,
+      "upRot": -3
+     },
+     "neck": -12
+    },
+    {
+     "t": 0.6,
+     "phase": "Bottom",
+     "note": "The chest is close to the bar, upper arms about level. The plate stays between the thighs.",
+     "refs": [
+      "gornation-straight-bar-dip",
+      "geniron-straight-bar-dip",
+      "e3rehab-dips"
+     ],
+     "trunk": 55,
+     "hipFlex": 88,
+     "kneeFlex": 4,
+     "shoulderFlex": -60,
+     "shoulderAbd": 20,
+     "shoulderRot": 0,
+     "elbowFlex": 118,
+     "wristExt": 85,
+     "scapula": {
+      "protraction": 0.2,
+      "elevation": -0.2,
+      "upRot": -5
+     },
+     "neck": -18
+    },
+    {
+     "t": 0.8,
+     "phase": "Press",
+     "note": "Push the bar down and back; the chest stays over the bar until the arms are straight.",
      "refs": [
       "gornation-straight-bar-dip",
       "geniron-straight-bar-dip"
+     ],
+     "trunk": 41,
+     "hipFlex": 54,
+     "kneeFlex": 4,
+     "shoulderFlex": -35,
+     "shoulderAbd": 18,
+     "shoulderRot": 0,
+     "elbowFlex": 60,
+     "wristExt": 85,
+     "scapula": {
+      "protraction": 0.1,
+      "elevation": -0.35,
+      "upRot": -3
+     },
+     "neck": -12
+    },
+    {
+     "t": 1.0,
+     "trunk": 38,
+     "hipFlex": 44,
+     "kneeFlex": 4,
+     "shoulderFlex": 0,
+     "shoulderAbd": 15,
+     "shoulderRot": 0,
+     "elbowFlex": 4,
+     "wristExt": 85,
+     "scapula": {
+      "protraction": 0,
+      "elevation": -0.5,
+      "upRot": 0
+     },
+     "neck": -8
+    }
+   ],
+   "variations": [],
+   "muscles": {
+    "primary": [
+     "chest",
+     "triceps",
+     "front-delts"
+    ],
+    "secondary": [
+     "serratus-anterior",
+     "lower-traps",
+     "pec-minor",
+     "abs"
+    ]
+   },
+   "setup": [
+    "Grip one straight bar, palms down, a little wider than your shoulders.",
+    "Jump or press up to straight arms, the bar in front of your hips.",
+    "Hang the plate from a belt round your hips and hold it between your thighs. Keep your legs straight."
+   ],
+   "steps": [
+    {
+     "phase": "Top",
+     "text": "Start on straight arms, chest over the bar, shoulders in front of your hands."
+    },
+    {
+     "phase": "Lower",
+     "text": "Bend your elbows back and lean your chest over the bar."
+    },
+    {
+     "phase": "Bottom",
+     "text": "Stop when your chest is close to the bar."
+    },
+    {
+     "phase": "Press",
+     "text": "Push the bar down until your arms are straight."
+    }
+   ],
+   "cues": [
+    {
+     "joint": "lean",
+     "cue": "Lean your chest over the bar.",
+     "why": "The bar is in front of you. Without the lean you lose range.",
+     "refs": [
+      "gornation-straight-bar-dip"
+     ]
+    },
+    {
+     "joint": "elbows",
+     "cue": "Keep your elbows close.",
+     "why": "Wide elbows put more stress on the shoulders.",
+     "refs": [
+      "gornation-straight-bar-dip"
+     ]
+    },
+    {
+     "joint": "legs",
+     "cue": "Keep your legs straight; let them come forward as you go down.",
+     "why": "The legs are a counterweight to the chest.",
+     "refs": [
+      "geniron-straight-bar-dip",
+      "gornation-straight-bar-dip"
+     ]
+    },
+    {
+     "joint": "weight",
+     "cue": "Hold the plate between your thighs.",
+     "why": "There it swings less, and it stays clear of the bar.",
+     "refs": [
+      "e3rehab-dips"
+     ]
+    }
+   ],
+   "mistakes": [
+    {
+     "id": "flare",
+     "name": "Elbows flare out",
+     "looks": "The elbows point to the sides, not back.",
+     "fix": "Point your elbows back and keep them close to your sides.",
+     "why": "Wide elbows put more stress on the shoulders and you lose control.",
+     "phase": "Bottom",
+     "pose": {
+      "shoulderAbd": 35,
+      "shoulderRot": -15
+     },
+     "detect": {
+      "metric": "elbowFlare",
+      "bad": "> 50"
+     },
+     "refs": [
+      "gornation-straight-bar-dip"
+     ]
+    },
+    {
+     "id": "half-rep",
+     "name": "Half reps",
+     "looks": "The chest stays high above the bar.",
+     "fix": "Lower until your chest is close to the bar.",
+     "why": "A short range trains less of the movement.",
+     "phase": "Bottom",
+     "pose": {
+      "elbowFlex": -50
+     },
+     "detect": {
+      "metric": "elbowFlex",
+      "bad": "< 80"
+     },
+     "refs": [
+      "gornation-straight-bar-dip",
+      "geniron-straight-bar-dip"
+     ]
+    },
+    {
+     "id": "shrug",
+     "name": "Shoulders shrug up",
+     "looks": "The shoulders ride up to the ears and the neck looks short.",
+     "fix": "Push the bar down and make your neck long.",
+     "why": "The shoulder blades lose their firm, low position.",
+     "phase": "Top",
+     "pose": {
+      "scapula": {
+       "elevation": 1.6
+      }
+     },
+     "detect": {
+      "metric": "scapElevation",
+      "bad": "> 0.3"
+     },
+     "refs": [
+      "stronglifts-dips",
+      "e3rehab-dips"
+     ]
+    }
+   ],
+   "breathing": "Breathe in on the way down, out as you push up.",
+   "tempo": {
+    "down": 2,
+    "pause": 0,
+    "up": 1,
+    "note": "Slow down, press up in about 1 s."
+   }
+  },
+  {
+   "id": "straight-bar",
+   "name": "Straight bar dip",
+   "match": "straight bar",
+   "change": "One straight bar in front of you, palms down. The chest leans over the bar and the straight legs balance it.",
+   "keyframes": [
+    {
+     "t": 0.0,
+     "phase": "Top",
+     "note": "Arms straight, palms down, the bar in front of the hips. The chest leans over the bar, legs straight.",
+     "refs": [
+      "gornation-straight-bar-dip",
+      "geniron-straight-bar-dip"
+     ],
+     "trunk": 34,
+     "hipFlex": 34,
+     "kneeFlex": 4,
+     "shoulderFlex": 0,
+     "shoulderAbd": 15,
+     "shoulderRot": 0,
+     "elbowFlex": 4,
+     "wristExt": 85,
+     "scapula": {
+      "protraction": 0,
+      "elevation": -0.5,
+      "upRot": 0
+     },
+     "neck": -8
+    },
+    {
+     "t": 0.33,
+     "phase": "Lower",
+     "note": "Elbows bend back, close to the body. The chest leans over the bar and the hips go back.",
+     "refs": [
+      "gornation-straight-bar-dip"
      ],
      "trunk": 38,
      "hipFlex": 46,
@@ -801,7 +1005,7 @@
     {
      "t": 0.6,
      "phase": "Bottom",
-     "note": "The chest is close to the bar, upper arms about level. The legs reach forward under the bar.",
+     "note": "The chest is close to the bar, upper arms about level. The straight legs balance the chest.",
      "refs": [
       "gornation-straight-bar-dip",
       "geniron-straight-bar-dip"
@@ -845,9 +1049,8 @@
      "neck": -12
     },
     {
-     "t": 1.0,
-     "trunk": 24,
-     "hipFlex": 16,
+     "trunk": 34,
+     "hipFlex": 34,
      "kneeFlex": 4,
      "shoulderFlex": 0,
      "shoulderAbd": 15,
@@ -859,7 +1062,8 @@
       "elevation": -0.5,
       "upRot": 0
      },
-     "neck": -8
+     "neck": -8,
+     "t": 1.0
     }
    ],
    "variations": [],
@@ -884,7 +1088,7 @@
    "steps": [
     {
      "phase": "Top",
-     "text": "Start on straight arms, shoulders a little in front of your hands."
+     "text": "Start on straight arms, chest over the bar, shoulders in front of your hands."
     },
     {
      "phase": "Lower",
@@ -903,26 +1107,26 @@
     {
      "joint": "lean",
      "cue": "Lean your chest over the bar.",
-     "why": "The bar is in front of you, so the lean keeps your weight over your hands.",
+     "why": "The bar is in front of you. Without the lean you lose range.",
      "refs": [
-      "gornation-straight-bar-dip",
-      "geniron-straight-bar-dip"
+      "gornation-straight-bar-dip"
      ]
     },
     {
      "joint": "elbows",
      "cue": "Keep your elbows close.",
-     "why": "They point back, not out, and press straight down.",
+     "why": "Wide elbows put more stress on the shoulders.",
      "refs": [
       "gornation-straight-bar-dip"
      ]
     },
     {
      "joint": "legs",
-     "cue": "Let your legs go forward as you go down.",
-     "why": "They balance the chest on the other side of the bar.",
+     "cue": "Keep your legs straight; let them come forward as you go down.",
+     "why": "The legs are a counterweight to the chest.",
      "refs": [
-      "geniron-straight-bar-dip"
+      "geniron-straight-bar-dip",
+      "gornation-straight-bar-dip"
      ]
     }
    ],
@@ -931,8 +1135,8 @@
      "id": "flare",
      "name": "Elbows flare out",
      "looks": "The elbows point to the sides, not back.",
-     "fix": "Point your elbows back, forearms upright over your hands.",
-     "why": "A bar dip has only about 30 degrees of upper arm angle from the sides; wide elbows turn the shoulder in.",
+     "fix": "Point your elbows back and keep them close to your sides.",
+     "why": "Wide elbows put more stress on the shoulders and you lose control.",
      "phase": "Bottom",
      "pose": {
       "shoulderAbd": 35,
@@ -943,8 +1147,7 @@
       "bad": "> 50"
      },
      "refs": [
-      "gornation-straight-bar-dip",
-      "geniron-straight-bar-dip"
+      "gornation-straight-bar-dip"
      ]
     },
     {
@@ -983,8 +1186,8 @@
       "bad": "> 0.3"
      },
      "refs": [
-      "gornation-straight-bar-dip",
-      "geniron-straight-bar-dip"
+      "stronglifts-dips",
+      "e3rehab-dips"
      ]
     }
    ],
@@ -1050,10 +1253,10 @@
     {
      "t": 0.6,
      "phase": "Bottom",
-     "note": "The hands are beside the lower chest. Upper arms about level, trunk leans about 30 degrees.",
+     "note": "Upper arms about level, trunk leans about 30 degrees. The rings are close to the body.",
      "refs": [
-      "torokhtiy-ring-dip",
-      "mckenzie2022a"
+      "mckenzie2022a",
+      "torokhtiy-ring-dip"
      ],
      "trunk": 32,
      "hipFlex": 18,
@@ -1154,9 +1357,8 @@
     {
      "joint": "rings",
      "cue": "Keep the rings close to your body.",
-     "why": "Rings that drift out make the hold much harder.",
+     "why": "The hands stay next to the hips at the top and next to the chest at the bottom.",
      "refs": [
-      "ms-ring-dip",
       "torokhtiy-ring-dip"
      ]
     },
@@ -1180,7 +1382,7 @@
     {
      "joint": "control",
      "cue": "Go slowly.",
-     "why": "The rings make more muscles work to keep you still.",
+     "why": "Rings are less stable than bars, so you need more control.",
      "refs": [
       "mckenzie2022a"
      ]
@@ -1211,11 +1413,11 @@
      "name": "Going too deep",
      "looks": "The shoulders sink far below the elbows and roll forward.",
      "fix": "Stop when your upper arms are about level, then press up.",
-     "why": "Deeper takes the shoulder past the range that a dip needs and loads the front of it.",
+     "why": "A dip that is too low can hurt the shoulders. More shoulder extension can strain the front of the joint.",
      "phase": "Bottom",
      "pose": {
       "shoulderFlex": -20,
-      "elbowFlex": 26,
+      "elbowFlex": 34,
       "scapula": {
        "protraction": 0.6,
        "elevation": 0.6
@@ -1226,7 +1428,7 @@
       "bad": "> 130"
      },
      "refs": [
-      "torokhtiy-ring-dip",
+      "stronglifts-dips",
       "mckenzie2022a"
      ]
     },
@@ -1312,7 +1514,7 @@
     {
      "t": 0.6,
      "phase": "Bottom",
-     "note": "Upper arms about level with the floor, handles close to the body. The trunk leans about 37 degrees.",
+     "note": "Shoulders just below the elbows, handles close to the body. The trunk leans about 37 degrees.",
      "refs": [
       "motra-suspension-dip",
       "mckenzie2022b"
@@ -1402,7 +1604,7 @@
     },
     {
      "phase": "Bottom",
-     "text": "Stop when your upper arms are about level with the floor."
+     "text": "Stop when your shoulders are just below your elbows."
     },
     {
      "phase": "Press",
@@ -1420,24 +1622,25 @@
     },
     {
      "joint": "elbows",
-     "cue": "Elbows straight back.",
-     "why": "The straps run outside your arms; wide elbows push into them.",
+     "cue": "Elbows straight back, close to your sides.",
+     "why": "Elbows that open to the sides are a common fault in this dip.",
      "refs": [
       "motra-suspension-dip"
      ]
     },
     {
      "joint": "depth",
-     "cue": "Stop with your upper arms about level.",
-     "why": "Deeper loads the front of the shoulder.",
+     "cue": "Stop when your shoulders are just below your elbows.",
+     "why": "Deeper takes the shoulder further back and can strain the front of it.",
      "refs": [
-      "motra-suspension-dip"
+      "motra-suspension-dip",
+      "mckenzie2022a"
      ]
     },
     {
      "joint": "help",
-     "cue": "Put your feet on the floor if you need help.",
-     "why": "You can finish the rep safely.",
+     "cue": "Put your feet on the floor if you cannot finish the rep.",
+     "why": "Your feet take some of the weight, so you need no other help.",
      "refs": [
       "motra-suspension-dip"
      ]
@@ -1448,12 +1651,12 @@
      "id": "too-deep",
      "name": "Going too deep",
      "looks": "The shoulders sink far below the elbows and roll forward.",
-     "fix": "Stop when your upper arms are about level, then press up.",
-     "why": "Deeper takes the shoulder past the range that a dip needs and loads the front of it.",
+     "fix": "Stop when your shoulders are just below your elbows, then press up.",
+     "why": "A dip that is too low can hurt the shoulders. More shoulder extension can strain the front of the joint.",
      "phase": "Bottom",
      "pose": {
       "shoulderFlex": -20,
-      "elbowFlex": 26,
+      "elbowFlex": 34,
       "scapula": {
        "protraction": 0.6,
        "elevation": 0.6
@@ -1464,7 +1667,8 @@
       "bad": "> 130"
      },
      "refs": [
-      "motra-suspension-dip"
+      "motra-suspension-dip",
+      "mckenzie2022a"
      ]
     },
     {
@@ -1674,8 +1878,8 @@
     },
     {
      "joint": "elbows",
-     "cue": "Elbows straight back.",
-     "why": "The straps run outside your arms; wide elbows push into them.",
+     "cue": "Elbows straight back, close to your sides.",
+     "why": "Elbows that open to the sides are a common fault in this dip.",
      "refs": [
       "motra-suspension-dip"
      ]
@@ -1683,15 +1887,16 @@
     {
      "joint": "depth",
      "cue": "Stop with your upper arms about level.",
-     "why": "Deeper loads the front of the shoulder.",
+     "why": "Deeper takes the shoulder further back and can strain the front of it.",
      "refs": [
-      "motra-suspension-dip"
+      "motra-suspension-dip",
+      "mckenzie2022a"
      ]
     },
     {
      "joint": "help",
-     "cue": "Put your feet on the floor if you need help.",
-     "why": "You can finish the rep safely.",
+     "cue": "Put your feet on the floor if you cannot finish the rep.",
+     "why": "Your feet take some of the weight, so you need no other help.",
      "refs": [
       "motra-suspension-dip"
      ]
@@ -1703,11 +1908,11 @@
      "name": "Going too deep",
      "looks": "The shoulders sink far below the elbows and roll forward.",
      "fix": "Stop when your upper arms are about level, then press up.",
-     "why": "Deeper takes the shoulder past the range that a dip needs and loads the front of it.",
+     "why": "A dip that is too low can hurt the shoulders. More shoulder extension can strain the front of the joint.",
      "phase": "Bottom",
      "pose": {
       "shoulderFlex": -20,
-      "elbowFlex": 26,
+      "elbowFlex": 34,
       "scapula": {
        "protraction": 0.6,
        "elevation": 0.6
@@ -1718,7 +1923,8 @@
       "bad": "> 130"
      },
      "refs": [
-      "motra-suspension-dip"
+      "motra-suspension-dip",
+      "mckenzie2022a"
      ]
     },
     {
@@ -1962,7 +2168,7 @@
    "id": "assist-feet-triceps",
    "name": "Feet-assisted triceps dip",
    "match": "suspension self assisted triceps",
-   "change": "The legs are long in front of you with the heels on the floor, so they take part of your weight. The hips go down and up between the handles.",
+   "change": "The legs are long in front of you with the heels on the floor, so they take part of your weight. The body goes down and up between the handles.",
    "keyframes": [
     {
      "t": 0.0,
@@ -1989,11 +2195,12 @@
     {
      "t": 0.5,
      "phase": "Bottom",
-     "note": "Elbows bend straight back. The hips are low but do not touch the floor.",
+     "note": "Elbows bend straight back to about 90 degrees. The hips stay off the floor, the heels stay in place.",
      "refs": [
-      "physitrack-suspension-dip"
+      "physitrack-suspension-dip",
+      "e3rehab-dips"
      ],
-     "trunk": 15,
+     "trunk": 17,
      "hipFlex": 95,
      "kneeFlex": 8,
      "shoulderFlex": -60,
@@ -2040,18 +2247,18 @@
     ]
    },
    "setup": [
-    "Set the handles low, about knee height.",
+    "Set the handles at about the height of your shoulders when you sit on the floor.",
     "Sit between them, legs long in front, heels on the floor.",
     "Grip the handles close to your hips and press up to straight arms."
    ],
    "steps": [
     {
      "phase": "Top",
-     "text": "Start on straight arms, hips off the floor."
+     "text": "Start on straight arms, hips high, legs long."
     },
     {
      "phase": "Bottom",
-     "text": "Bend your elbows straight back until the hips are just above the floor, then press up."
+     "text": "Bend your elbows straight back until they are at about 90 degrees, then press up. Do not sit on the floor."
     }
    ],
    "cues": [
@@ -2084,8 +2291,8 @@
     {
      "id": "half-rep",
      "name": "Half reps",
-     "looks": "The hips stay high and the elbows hardly bend.",
-     "fix": "Lower until the hips are just above the floor.",
+     "looks": "The body stays high and the elbows hardly bend.",
+     "fix": "Lower until your elbows are at about 90 degrees.",
      "why": "A short range trains less of the movement.",
      "phase": "Bottom",
      "pose": {
@@ -2096,7 +2303,7 @@
       "bad": "< 80"
      },
      "refs": [
-      "physitrack-suspension-dip"
+      "e3rehab-dips"
      ]
     },
     {
@@ -2155,7 +2362,7 @@
     {
      "t": 0.0,
      "phase": "Start",
-     "note": "Back on the pad, feet flat. Elbows bent about 90 degrees and close to the sides.",
+     "note": "Back on the pad, feet flat. Elbows bent about 90 degrees and close to the sides, hands beside the hips.",
      "refs": [
       "wtg-machine-dip",
       "bbcom-dip-machine"
@@ -2246,13 +2453,14 @@
      "cue": "Keep your elbows close to your sides.",
      "why": "It keeps the work on the triceps.",
      "refs": [
-      "wtg-machine-dip"
+      "wtg-machine-dip",
+      "bbcom-dip-machine"
      ]
     },
     {
      "joint": "back",
      "cue": "Keep your back on the pad.",
-     "why": "The trunk stays still, so the arms do the work.",
+     "why": "An upright trunk keeps the work on the triceps.",
      "refs": [
       "wtg-machine-dip"
      ]
@@ -2262,7 +2470,7 @@
      "cue": "Do not let the handles pull your shoulders up.",
      "why": "The shoulder blades give your arms a firm base.",
      "refs": [
-      "e3rehab-dips"
+      "wtg-machine-dip"
      ]
     }
    ],
@@ -2284,15 +2492,15 @@
       "bad": "> 0.3"
      },
      "refs": [
-      "e3rehab-dips"
+      "wtg-machine-dip"
      ]
     },
     {
      "id": "flare",
      "name": "Elbows flare out",
      "looks": "The elbows point to the sides, not back.",
-     "fix": "Point your elbows back, forearms upright over your hands.",
-     "why": "A bar dip has only about 30 degrees of upper arm angle from the sides; wide elbows turn the shoulder in.",
+     "fix": "Point your elbows back and keep them close to your sides.",
+     "why": "Wide elbows take work away from the triceps.",
      "phase": "Start",
      "pose": {
       "shoulderAbd": 38,
@@ -2386,10 +2594,10 @@
     {
      "t": 0.6,
      "phase": "Bottom",
-     "note": "Upper arms about level with the floor, forearms upright. The trunk leans about 25 degrees.",
+     "note": "Upper arms about level with the floor, elbows close. The trunk leans about 25 degrees.",
      "refs": [
-      "fitbod-assisted-dip",
-      "e3rehab-dips"
+      "strengthlog-assisted-dip",
+      "fitbod-assisted-dip"
      ],
      "trunk": 27,
      "hipFlex": 27,
@@ -2492,11 +2700,11 @@
     },
     {
      "joint": "elbows",
-     "cue": "Point your elbows back, forearms upright.",
-     "why": "The upper arms stay about 30 degrees from your sides; upright forearms press straight down.",
+     "cue": "Elbows back and close to your sides.",
+     "why": "It keeps the work on the triceps.",
      "refs": [
-      "mckenzie2022b",
-      "stronglifts-dips"
+      "strengthlog-assisted-dip",
+      "ms-band-dip"
      ]
     },
     {
@@ -2511,9 +2719,9 @@
     {
      "joint": "feet",
      "cue": "Do not push with your feet.",
-     "why": "The arms must do the work; the machine gives a fixed amount of help.",
+     "why": "The arms must do the work.",
      "refs": [
-      "strengthlog-assisted-dip"
+      "sussex-assisted-dip"
      ]
     }
    ],
@@ -2523,11 +2731,11 @@
      "name": "Going too deep",
      "looks": "The shoulders sink far below the elbows and roll forward.",
      "fix": "Stop when your upper arms are about level, then press up.",
-     "why": "Deeper takes the shoulder past the range that a dip needs and loads the front of it.",
+     "why": "A dip that is too low can hurt the shoulders. More shoulder extension can strain the front of the joint.",
      "phase": "Bottom",
      "pose": {
       "shoulderFlex": -20,
-      "elbowFlex": 26,
+      "elbowFlex": 34,
       "scapula": {
        "protraction": 0.6,
        "elevation": 0.6
@@ -2538,8 +2746,8 @@
       "bad": "> 130"
      },
      "refs": [
-      "sussex-assisted-dip",
-      "stronglifts-dips"
+      "stronglifts-dips",
+      "mckenzie2022a"
      ]
     },
     {
@@ -2559,16 +2767,16 @@
       "bad": "> 0.3"
      },
      "refs": [
-      "strengthlog-assisted-dip",
-      "stronglifts-dips"
+      "stronglifts-dips",
+      "e3rehab-dips"
      ]
     },
     {
      "id": "flare",
      "name": "Elbows flare out",
      "looks": "The elbows point to the sides, not back.",
-     "fix": "Point your elbows back, forearms upright over your hands.",
-     "why": "A bar dip has only about 30 degrees of upper arm angle from the sides; wide elbows turn the shoulder in.",
+     "fix": "Point your elbows back and keep them close to your sides.",
+     "why": "Wide elbows take work away from the triceps.",
      "phase": "Bottom",
      "pose": {
       "shoulderAbd": 32,
@@ -2579,8 +2787,8 @@
       "bad": "> 50"
      },
      "refs": [
-      "fitbod-assisted-dip",
-      "stronglifts-dips"
+      "strengthlog-assisted-dip",
+      "fitbod-assisted-dip"
      ]
     }
    ],
@@ -2645,7 +2853,7 @@
     {
      "t": 0.6,
      "phase": "Bottom",
-     "note": "Upper arms about level with the floor, forearms upright. The trunk leans about 20 degrees.",
+     "note": "Upper arms about level with the floor, elbows close. The trunk leans about 20 degrees.",
      "refs": [
       "sussex-assisted-dip",
       "fitbod-assisted-dip"
@@ -2751,11 +2959,11 @@
     },
     {
      "joint": "elbows",
-     "cue": "Point your elbows back, forearms upright.",
-     "why": "The upper arms stay about 30 degrees from your sides; upright forearms press straight down.",
+     "cue": "Elbows back and close to your sides.",
+     "why": "It keeps the work on the triceps.",
      "refs": [
-      "mckenzie2022b",
-      "stronglifts-dips"
+      "strengthlog-assisted-dip",
+      "ms-band-dip"
      ]
     },
     {
@@ -2770,9 +2978,9 @@
     {
      "joint": "knees",
      "cue": "Do not push with your knees.",
-     "why": "The arms must do the work; the machine gives a fixed amount of help.",
+     "why": "The arms must do the work.",
      "refs": [
-      "strengthlog-assisted-dip"
+      "sussex-assisted-dip"
      ]
     }
    ],
@@ -2782,11 +2990,11 @@
      "name": "Going too deep",
      "looks": "The shoulders sink far below the elbows and roll forward.",
      "fix": "Stop when your upper arms are about level, then press up.",
-     "why": "Deeper takes the shoulder past the range that a dip needs and loads the front of it.",
+     "why": "A dip that is too low can hurt the shoulders. More shoulder extension can strain the front of the joint.",
      "phase": "Bottom",
      "pose": {
       "shoulderFlex": -20,
-      "elbowFlex": 26,
+      "elbowFlex": 34,
       "scapula": {
        "protraction": 0.6,
        "elevation": 0.6
@@ -2797,8 +3005,8 @@
       "bad": "> 130"
      },
      "refs": [
-      "sussex-assisted-dip",
-      "stronglifts-dips"
+      "stronglifts-dips",
+      "mckenzie2022a"
      ]
     },
     {
@@ -2818,16 +3026,16 @@
       "bad": "> 0.3"
      },
      "refs": [
-      "strengthlog-assisted-dip",
-      "stronglifts-dips"
+      "stronglifts-dips",
+      "e3rehab-dips"
      ]
     },
     {
      "id": "flare",
      "name": "Elbows flare out",
      "looks": "The elbows point to the sides, not back.",
-     "fix": "Point your elbows back, forearms upright over your hands.",
-     "why": "A bar dip has only about 30 degrees of upper arm angle from the sides; wide elbows turn the shoulder in.",
+     "fix": "Point your elbows back and keep them close to your sides.",
+     "why": "Wide elbows take work away from the triceps.",
      "phase": "Bottom",
      "pose": {
       "shoulderAbd": 32,
@@ -2838,8 +3046,8 @@
       "bad": "> 50"
      },
      "refs": [
-      "fitbod-assisted-dip",
-      "stronglifts-dips"
+      "strengthlog-assisted-dip",
+      "fitbod-assisted-dip"
      ]
     }
    ],
@@ -2904,18 +3112,18 @@
     {
      "t": 0.6,
      "phase": "Bottom",
-     "note": "Upper arms about level with the floor, forearms upright. The trunk leans about 37 degrees.",
+     "note": "Shoulders just below the elbows, forearms upright. The trunk leans about 37 degrees.",
      "refs": [
-      "sussex-assisted-dip",
+      "stronglifts-dips",
       "mckenzie2022b"
      ],
      "trunk": 40,
      "hipFlex": 20,
      "kneeFlex": 90,
-     "shoulderFlex": -68,
+     "shoulderFlex": -54,
      "shoulderAbd": 32,
      "shoulderRot": 9,
-     "elbowFlex": 112,
+     "elbowFlex": 100,
      "wristExt": 85,
      "scapula": {
       "protraction": 0.2,
@@ -2992,7 +3200,7 @@
     },
     {
      "phase": "Bottom",
-     "text": "Stop when your upper arms are about level with the floor."
+     "text": "Stop when your shoulders are just below your elbows."
     },
     {
      "phase": "Press",
@@ -3002,11 +3210,11 @@
    "cues": [
     {
      "joint": "depth",
-     "cue": "Go down until your upper arms are about level.",
-     "why": "It is the depth of a full dip, so the help prepares you for it.",
+     "cue": "Stop when your shoulders are just below your elbows.",
+     "why": "Trained lifters use about this depth on the bars. Deeper can hurt the shoulders.",
      "refs": [
-      "sussex-assisted-dip",
-      "strengthlog-assisted-dip"
+      "mckenzie2022b",
+      "stronglifts-dips"
      ]
     },
     {
@@ -3030,9 +3238,9 @@
     {
      "joint": "knees",
      "cue": "Do not push with your knees.",
-     "why": "The arms must do the work; the machine gives a fixed amount of help.",
+     "why": "The arms must do the work.",
      "refs": [
-      "strengthlog-assisted-dip"
+      "sussex-assisted-dip"
      ]
     }
    ],
@@ -3041,12 +3249,12 @@
      "id": "too-deep",
      "name": "Going too deep",
      "looks": "The shoulders sink far below the elbows and roll forward.",
-     "fix": "Stop when your upper arms are about level, then press up.",
-     "why": "Deeper takes the shoulder past the range that a dip needs and loads the front of it.",
+     "fix": "Stop when your shoulders are just below your elbows, then press up.",
+     "why": "A dip that is too low can hurt the shoulders. More shoulder extension can strain the front of the joint.",
      "phase": "Bottom",
      "pose": {
       "shoulderFlex": -20,
-      "elbowFlex": 26,
+      "elbowFlex": 34,
       "scapula": {
        "protraction": 0.6,
        "elevation": 0.6
@@ -3057,8 +3265,8 @@
       "bad": "> 130"
      },
      "refs": [
-      "sussex-assisted-dip",
-      "stronglifts-dips"
+      "stronglifts-dips",
+      "mckenzie2022a"
      ]
     },
     {
@@ -3078,8 +3286,8 @@
       "bad": "> 0.3"
      },
      "refs": [
-      "strengthlog-assisted-dip",
-      "stronglifts-dips"
+      "stronglifts-dips",
+      "e3rehab-dips"
      ]
     },
     {
@@ -3098,8 +3306,8 @@
       "bad": "> 50"
      },
      "refs": [
-      "fitbod-assisted-dip",
-      "stronglifts-dips"
+      "stronglifts-dips",
+      "mckenzie2022b"
      ]
     }
    ],
@@ -3164,9 +3372,9 @@
     {
      "t": 0.6,
      "phase": "Bottom",
-     "note": "Upper arms about level with the floor, forearms upright. The trunk leans about 37 degrees.",
+     "note": "Shoulders just below the elbows, forearms upright. The trunk leans about 37 degrees.",
      "refs": [
-      "sussex-assisted-dip",
+      "stronglifts-dips",
       "mckenzie2022b"
      ],
      "trunk": 40,
@@ -3252,7 +3460,7 @@
     },
     {
      "phase": "Bottom",
-     "text": "Stop when your upper arms are about level with the floor."
+     "text": "Stop when your shoulders are just below your elbows."
     },
     {
      "phase": "Press",
@@ -3262,11 +3470,11 @@
    "cues": [
     {
      "joint": "depth",
-     "cue": "Go down until your upper arms are about level.",
-     "why": "It is the depth of a full dip, so the help prepares you for it.",
+     "cue": "Stop when your shoulders are just below your elbows.",
+     "why": "Trained lifters use about this depth on the bars. Deeper can hurt the shoulders.",
      "refs": [
-      "sussex-assisted-dip",
-      "strengthlog-assisted-dip"
+      "mckenzie2022b",
+      "stronglifts-dips"
      ]
     },
     {
@@ -3290,9 +3498,9 @@
     {
      "joint": "knees",
      "cue": "Do not push with your knees.",
-     "why": "The arms must do the work; the machine gives a fixed amount of help.",
+     "why": "The arms must do the work.",
      "refs": [
-      "strengthlog-assisted-dip"
+      "sussex-assisted-dip"
      ]
     }
    ],
@@ -3301,12 +3509,12 @@
      "id": "too-deep",
      "name": "Going too deep",
      "looks": "The shoulders sink far below the elbows and roll forward.",
-     "fix": "Stop when your upper arms are about level, then press up.",
-     "why": "Deeper takes the shoulder past the range that a dip needs and loads the front of it.",
+     "fix": "Stop when your shoulders are just below your elbows, then press up.",
+     "why": "A dip that is too low can hurt the shoulders. More shoulder extension can strain the front of the joint.",
      "phase": "Bottom",
      "pose": {
       "shoulderFlex": -20,
-      "elbowFlex": 26,
+      "elbowFlex": 34,
       "scapula": {
        "protraction": 0.6,
        "elevation": 0.6
@@ -3317,8 +3525,8 @@
       "bad": "> 130"
      },
      "refs": [
-      "sussex-assisted-dip",
-      "stronglifts-dips"
+      "stronglifts-dips",
+      "mckenzie2022a"
      ]
     },
     {
@@ -3338,8 +3546,8 @@
       "bad": "> 0.3"
      },
      "refs": [
-      "strengthlog-assisted-dip",
-      "stronglifts-dips"
+      "stronglifts-dips",
+      "e3rehab-dips"
      ]
     },
     {
@@ -3358,8 +3566,8 @@
       "bad": "> 50"
      },
      "refs": [
-      "fitbod-assisted-dip",
-      "stronglifts-dips"
+      "stronglifts-dips",
+      "mckenzie2022b"
      ]
     }
    ],
@@ -3403,8 +3611,8 @@
      "phase": "Lower",
      "note": "Elbows bend back and the trunk leans. The band gets longer and helps more.",
      "refs": [
-      "ms-band-dip",
-      "motra-band-dip"
+      "motra-band-dip",
+      "e3rehab-dips"
      ],
      "trunk": 26,
      "hipFlex": 30,
@@ -3426,7 +3634,8 @@
      "note": "Shoulders just below the elbows, forearms upright. The band helps most here.",
      "refs": [
       "mckenzie2022b",
-      "ms-band-dip"
+      "stronglifts-dips",
+      "e3rehab-dips"
      ],
      "trunk": 40,
      "hipFlex": 44,
@@ -3522,9 +3731,9 @@
     {
      "joint": "band",
      "cue": "Keep the band in the middle.",
-     "why": "It pushes straight up only when it is central.",
+     "why": "Then it pushes you straight up.",
      "refs": [
-      "ms-band-dip"
+      "motra-band-dip"
      ]
     },
     {
@@ -3548,9 +3757,10 @@
     {
      "joint": "control",
      "cue": "Do not bounce on the band.",
-     "why": "The band helps most at the bottom, so a fast drop hides weak control.",
+     "why": "Bouncing at the bottom is a common fault. The band helps most there.",
      "refs": [
-      "ms-band-dip"
+      "motra-band-dip",
+      "e3rehab-dips"
      ]
     }
    ],
@@ -3559,12 +3769,12 @@
      "id": "too-deep",
      "name": "Going too deep",
      "looks": "The shoulders sink far below the elbows and roll forward.",
-     "fix": "Stop when your upper arms are about level, then press up.",
-     "why": "Deeper takes the shoulder past the range that a dip needs and loads the front of it.",
+     "fix": "Stop when your shoulders are just below your elbows, then press up.",
+     "why": "A dip that is too low can hurt the shoulders. More shoulder extension can strain the front of the joint.",
      "phase": "Bottom",
      "pose": {
       "shoulderFlex": -20,
-      "elbowFlex": 26,
+      "elbowFlex": 34,
       "scapula": {
        "protraction": 0.6,
        "elevation": 0.6
@@ -3576,7 +3786,7 @@
      },
      "refs": [
       "stronglifts-dips",
-      "mckenzie2022b"
+      "mckenzie2022a"
      ]
     },
     {
@@ -3662,8 +3872,8 @@
      "phase": "Lower",
      "note": "Elbows bend back and the trunk leans. The band gets longer and helps more.",
      "refs": [
-      "ms-band-dip",
-      "motra-band-dip"
+      "motra-band-dip",
+      "e3rehab-dips"
      ],
      "trunk": 26,
      "hipFlex": 8,
@@ -3685,7 +3895,8 @@
      "note": "Shoulders just below the elbows, forearms upright. The band helps most here.",
      "refs": [
       "mckenzie2022b",
-      "ms-band-dip"
+      "stronglifts-dips",
+      "e3rehab-dips"
      ],
      "trunk": 40,
      "hipFlex": 8,
@@ -3781,9 +3992,9 @@
     {
      "joint": "band",
      "cue": "Keep the band in the middle.",
-     "why": "It pushes straight up only when it is central.",
+     "why": "Then it pushes you straight up.",
      "refs": [
-      "ms-band-dip"
+      "motra-band-dip"
      ]
     },
     {
@@ -3807,9 +4018,10 @@
     {
      "joint": "control",
      "cue": "Do not bounce on the band.",
-     "why": "The band helps most at the bottom, so a fast drop hides weak control.",
+     "why": "Bouncing at the bottom is a common fault. The band helps most there.",
      "refs": [
-      "ms-band-dip"
+      "motra-band-dip",
+      "e3rehab-dips"
      ]
     }
    ],
@@ -3818,12 +4030,12 @@
      "id": "too-deep",
      "name": "Going too deep",
      "looks": "The shoulders sink far below the elbows and roll forward.",
-     "fix": "Stop when your upper arms are about level, then press up.",
-     "why": "Deeper takes the shoulder past the range that a dip needs and loads the front of it.",
+     "fix": "Stop when your shoulders are just below your elbows, then press up.",
+     "why": "A dip that is too low can hurt the shoulders. More shoulder extension can strain the front of the joint.",
      "phase": "Bottom",
      "pose": {
       "shoulderFlex": -20,
-      "elbowFlex": 26,
+      "elbowFlex": 34,
       "scapula": {
        "protraction": 0.6,
        "elevation": 0.6
@@ -3835,7 +4047,7 @@
      },
      "refs": [
       "stronglifts-dips",
-      "mckenzie2022b"
+      "mckenzie2022a"
      ]
     },
     {
@@ -4003,10 +4215,10 @@
     },
     {
      "joint": "shoulders",
-     "cue": "Open your chest, shoulders away from your ears.",
+     "cue": "Open your chest, shoulders back.",
      "why": "It keeps the shoulders from rolling forward.",
      "refs": [
-      "e3rehab-dips"
+      "spotebi-single-leg-dip"
      ]
     }
    ],
@@ -4193,10 +4405,10 @@
     },
     {
      "joint": "shoulders",
-     "cue": "Open your chest, shoulders away from your ears.",
+     "cue": "Open your chest, shoulders back.",
      "why": "It keeps the shoulders from rolling forward.",
      "refs": [
-      "e3rehab-dips"
+      "spotebi-single-leg-dip"
      ]
     }
    ],
@@ -4216,7 +4428,7 @@
       "bad": "< 80"
      },
      "refs": [
-      "peloton-dips"
+      "spotebi-single-leg-dip"
      ]
     },
     {
@@ -4236,7 +4448,7 @@
       "bad": "> 0.3"
      },
      "refs": [
-      "peloton-dips"
+      "spotebi-single-leg-dip"
      ]
     },
     {
@@ -4254,7 +4466,7 @@
       "bad": "> 25"
      },
      "refs": [
-      "peloton-dips"
+      "spotebi-single-leg-dip"
      ]
     }
    ],
@@ -4267,18 +4479,19 @@
    }
   },
   {
-   "id": "bench-raised",
-   "name": "Bench dip, legs raised",
-   "match": "bench leg|between benches|three bench|legs on bench|legs elevated",
-   "change": "The heels rest on a second bench, so your arms carry more of your weight.",
+   "id": "bench-weighted",
+   "name": "Weighted bench dip",
+   "match": "(weighted|dumbbell) bench dip$",
+   "change": "A bench dip with a weight on your lap. The form is the same as without weight.",
    "keyframes": [
     {
      "t": 0.0,
      "phase": "Top",
-     "note": "Hands on the edge behind you, arms straight, heels on a second bench. Hips just in front of the hands.",
+     "note": "Hands on the edge behind you, fingers forward, arms straight. Legs long, heels down, trunk upright.",
      "refs": [
       "nasm-bench-dip",
-      "catalyst-bench-dip"
+      "catalyst-bench-dip",
+      "healthline-bench-dip"
      ],
      "trunk": 0,
      "hipFlex": 82,
@@ -4297,11 +4510,11 @@
     {
      "t": 0.5,
      "phase": "Bottom",
-     "note": "Elbows about 90 degrees and straight back; upper arms level. The heels stay on the raised support.",
+     "note": "Elbows about 90 degrees and straight back, upper arms level. The knees bend a little; the heels stay.",
      "refs": [
       "mckenzie2022a",
-      "nasm-bench-dip",
-      "jefit-three-bench-dip"
+      "healthline-bench-dip",
+      "nasm-bench-dip"
      ],
      "trunk": 8,
      "hipFlex": 100,
@@ -4347,9 +4560,10 @@
     ]
    },
    "setup": [
-    "Put a second bench in front of you, a leg length away. (For the three bench dip, put one bench under each hand.)",
-    "Put your hands on the edges, fingers forward, and your heels on the far bench.",
-    "Press up to straight arms. If you use a weight, lay it on your lap; a partner can help."
+    "Use a stable bench that cannot slide.",
+    "Put your hands on the edge, fingers forward, and your legs long in front, heels down.",
+    "Press up to straight arms, hips just off the edge.",
+    "Lay the weight on your thighs, close to your hips. A partner can put it there."
    ],
    "steps": [
     {
@@ -4365,10 +4579,18 @@
     {
      "joint": "depth",
      "cue": "Stop when your upper arms are level with the floor.",
-     "why": "A bench dip takes the shoulder close to its end range, about 88 degrees of extension.",
+     "why": "At this depth the shoulder is already at about its full range of extension.",
      "refs": [
       "mckenzie2022a",
       "healthline-bench-dip"
+     ]
+    },
+    {
+     "joint": "safety",
+     "cue": "Sore shoulders? Use the parallel bars or the dip machine.",
+     "why": "A bench dip takes the shoulder to about its full range. The study that measured this advises against bench dips in regular training.",
+     "refs": [
+      "mckenzie2022a"
      ]
     },
     {
@@ -4389,10 +4611,20 @@
     },
     {
      "joint": "shoulders",
-     "cue": "Chest up, shoulders down.",
-     "why": "It keeps the shoulders from rolling forward.",
+     "cue": "Shoulders down, neck long.",
+     "why": "Shrugged shoulders put more stress on the shoulder joint.",
      "refs": [
-      "e3rehab-dips"
+      "nasm-bench-dip",
+      "healthline-chair-dip"
+     ]
+    },
+    {
+     "joint": "weight",
+     "cue": "Keep the weight still on your lap.",
+     "why": "Use a plate or a dumbbell, and add it only when the dip without weight is easy.",
+     "refs": [
+      "healthline-bench-dip",
+      "catalyst-bench-dip"
      ]
     }
    ],
@@ -4401,8 +4633,8 @@
      "id": "flare",
      "name": "Elbows flare out",
      "looks": "The elbows point to the sides, not back.",
-     "fix": "Point your elbows straight back, in line with your hands.",
-     "why": "Wide elbows move the load from the triceps to the shoulder.",
+     "fix": "Point your elbows straight back.",
+     "why": "It puts more stress on the shoulder and less work on the triceps.",
      "phase": "Bottom",
      "pose": {
       "shoulderAbd": 40
@@ -4412,7 +4644,6 @@
       "bad": "> 45"
      },
      "refs": [
-      "healthline-bench-dip",
       "nasm-bench-dip"
      ]
     },
@@ -4421,7 +4652,7 @@
      "name": "Shoulders shrug up",
      "looks": "The shoulders ride up to the ears and the neck looks short.",
      "fix": "Push the bench down and make your neck long.",
-     "why": "The shoulder blades lose their firm, low position.",
+     "why": "It puts more stress on the shoulder and less work on the triceps.",
      "phase": "Top",
      "pose": {
       "scapula": {
@@ -4433,7 +4664,7 @@
       "bad": "> 0.3"
      },
      "refs": [
-      "e3rehab-dips"
+      "nasm-bench-dip"
      ]
     },
     {
@@ -4441,10 +4672,844 @@
      "name": "Trunk folds forward",
      "looks": "The chest drops toward the thighs.",
      "fix": "Stay upright; let your elbows do the movement.",
-     "why": "The trunk moves, so the arms do less of the work.",
+     "why": "The lean moves work from the triceps to the chest and shoulders.",
      "phase": "Bottom",
      "pose": {
-      "trunk": 28
+      "trunk": 20
+     },
+     "detect": {
+      "metric": "trunk",
+      "bad": "> 25"
+     },
+     "refs": [
+      "nasm-bench-dip"
+     ]
+    }
+   ],
+   "breathing": "Breathe in on the way down, out as you push up.",
+   "tempo": {
+    "down": 2,
+    "pause": 0,
+    "up": 1,
+    "note": "Slow down, press up in about 1 s."
+   }
+  },
+  {
+   "id": "bench-raised-weighted",
+   "name": "Weighted bench dip, legs raised",
+   "match": "(weighted|dumbbell) bench dip with legs elevated",
+   "change": "The heels rest on a second bench and a weight lies on your lap. This is the hardest bench dip.",
+   "keyframes": [
+    {
+     "t": 0.0,
+     "phase": "Top",
+     "note": "Hands on the edge behind you, arms straight, heels on a second bench. The knees are almost straight.",
+     "refs": [
+      "nasm-bench-dip",
+      "catalyst-bench-dip"
+     ],
+     "trunk": 0,
+     "hipFlex": 82,
+     "kneeFlex": 10,
+     "shoulderFlex": -30,
+     "shoulderAbd": 15,
+     "shoulderRot": 0,
+     "elbowFlex": 4,
+     "wristExt": 85,
+     "scapula": {
+      "protraction": -0.3,
+      "elevation": -0.4,
+      "upRot": 0
+     }
+    },
+    {
+     "t": 0.5,
+     "phase": "Bottom",
+     "note": "Elbows about 90 degrees and straight back, upper arms level. The heels stay on the far bench.",
+     "refs": [
+      "mckenzie2022a",
+      "nasm-bench-dip"
+     ],
+     "trunk": 8,
+     "hipFlex": 100,
+     "kneeFlex": 10,
+     "shoulderFlex": -80,
+     "shoulderAbd": 18,
+     "shoulderRot": 5,
+     "elbowFlex": 92,
+     "wristExt": 85,
+     "scapula": {
+      "protraction": -0.1,
+      "elevation": -0.1,
+      "upRot": -5
+     }
+    },
+    {
+     "t": 1.0,
+     "trunk": 0,
+     "hipFlex": 82,
+     "kneeFlex": 10,
+     "shoulderFlex": -30,
+     "shoulderAbd": 15,
+     "shoulderRot": 0,
+     "elbowFlex": 4,
+     "wristExt": 85,
+     "scapula": {
+      "protraction": -0.3,
+      "elevation": -0.4,
+      "upRot": 0
+     }
+    }
+   ],
+   "variations": [],
+   "muscles": {
+    "primary": [
+     "triceps"
+    ],
+    "secondary": [
+     "front-delts",
+     "chest",
+     "lower-traps",
+     "rhomboids"
+    ]
+   },
+   "setup": [
+    "Put a second bench of the same height in front of you, a leg length away.",
+    "Put your hands on the edge, fingers forward, and your heels on the far bench.",
+    "Press up to straight arms, hips just off the edge.",
+    "Lay the weight on your thighs, close to your hips. A partner can put it there."
+   ],
+   "steps": [
+    {
+     "phase": "Top",
+     "text": "Start on straight arms, hips just in front of the edge."
+    },
+    {
+     "phase": "Bottom",
+     "text": "Bend your elbows straight back until they are at about 90 degrees, then push up."
+    }
+   ],
+   "cues": [
+    {
+     "joint": "depth",
+     "cue": "Stop when your upper arms are level with the floor.",
+     "why": "At this depth the shoulder is already at about its full range of extension.",
+     "refs": [
+      "mckenzie2022a",
+      "healthline-bench-dip"
+     ]
+    },
+    {
+     "joint": "safety",
+     "cue": "Sore shoulders? Use the parallel bars or the dip machine.",
+     "why": "A bench dip takes the shoulder to about its full range. The study that measured this advises against bench dips in regular training.",
+     "refs": [
+      "mckenzie2022a"
+     ]
+    },
+    {
+     "joint": "elbows",
+     "cue": "Elbows go straight back.",
+     "why": "They stay in line with your hands, so the triceps do the work.",
+     "refs": [
+      "nasm-bench-dip"
+     ]
+    },
+    {
+     "joint": "hips",
+     "cue": "Keep your hips just in front of the edge.",
+     "why": "They pass the bench freely and your arms carry the weight.",
+     "refs": [
+      "peloton-dips"
+     ]
+    },
+    {
+     "joint": "shoulders",
+     "cue": "Shoulders down, neck long.",
+     "why": "Shrugged shoulders put more stress on the shoulder joint.",
+     "refs": [
+      "nasm-bench-dip",
+      "healthline-chair-dip"
+     ]
+    },
+    {
+     "joint": "weight",
+     "cue": "Keep the weight still on your lap.",
+     "why": "Use a plate or a dumbbell, and add it only when the dip without weight is easy.",
+     "refs": [
+      "healthline-bench-dip",
+      "catalyst-bench-dip"
+     ]
+    }
+   ],
+   "mistakes": [
+    {
+     "id": "flare",
+     "name": "Elbows flare out",
+     "looks": "The elbows point to the sides, not back.",
+     "fix": "Point your elbows straight back.",
+     "why": "It puts more stress on the shoulder and less work on the triceps.",
+     "phase": "Bottom",
+     "pose": {
+      "shoulderAbd": 40
+     },
+     "detect": {
+      "metric": "elbowFlare",
+      "bad": "> 45"
+     },
+     "refs": [
+      "nasm-bench-dip"
+     ]
+    },
+    {
+     "id": "shrug",
+     "name": "Shoulders shrug up",
+     "looks": "The shoulders ride up to the ears and the neck looks short.",
+     "fix": "Push the bench down and make your neck long.",
+     "why": "It puts more stress on the shoulder and less work on the triceps.",
+     "phase": "Top",
+     "pose": {
+      "scapula": {
+       "elevation": 1.6
+      }
+     },
+     "detect": {
+      "metric": "scapElevation",
+      "bad": "> 0.3"
+     },
+     "refs": [
+      "nasm-bench-dip"
+     ]
+    },
+    {
+     "id": "lean",
+     "name": "Trunk folds forward",
+     "looks": "The chest drops toward the thighs.",
+     "fix": "Stay upright; let your elbows do the movement.",
+     "why": "The lean moves work from the triceps to the chest and shoulders.",
+     "phase": "Bottom",
+     "pose": {
+      "trunk": 20
+     },
+     "detect": {
+      "metric": "trunk",
+      "bad": "> 25"
+     },
+     "refs": [
+      "nasm-bench-dip"
+     ]
+    }
+   ],
+   "breathing": "Breathe in on the way down, out as you push up.",
+   "tempo": {
+    "down": 2,
+    "pause": 0,
+    "up": 1,
+    "note": "Slow down, press up in about 1 s."
+   }
+  },
+  {
+   "id": "three-bench-weighted",
+   "name": "Weighted three bench dip",
+   "match": "weighted three bench",
+   "change": "One bench under each hand, one under your heels, and a weight on your lap.",
+   "keyframes": [
+    {
+     "t": 0.0,
+     "phase": "Top",
+     "note": "One hand on each bench, arms straight, heels on the third bench. The knees are almost straight.",
+     "refs": [
+      "jefit-three-bench-dip"
+     ],
+     "trunk": 0,
+     "hipFlex": 82,
+     "kneeFlex": 10,
+     "shoulderFlex": -30,
+     "shoulderAbd": 15,
+     "shoulderRot": 0,
+     "elbowFlex": 4,
+     "wristExt": 85,
+     "scapula": {
+      "protraction": -0.3,
+      "elevation": -0.4,
+      "upRot": 0
+     }
+    },
+    {
+     "t": 0.5,
+     "phase": "Bottom",
+     "note": "Elbows about 90 degrees and straight back, upper arms level. The heels stay on the third bench.",
+     "refs": [
+      "jefit-three-bench-dip",
+      "mckenzie2022a"
+     ],
+     "trunk": 8,
+     "hipFlex": 100,
+     "kneeFlex": 10,
+     "shoulderFlex": -80,
+     "shoulderAbd": 18,
+     "shoulderRot": 5,
+     "elbowFlex": 92,
+     "wristExt": 85,
+     "scapula": {
+      "protraction": -0.1,
+      "elevation": -0.1,
+      "upRot": -5
+     }
+    },
+    {
+     "t": 1.0,
+     "trunk": 0,
+     "hipFlex": 82,
+     "kneeFlex": 10,
+     "shoulderFlex": -30,
+     "shoulderAbd": 15,
+     "shoulderRot": 0,
+     "elbowFlex": 4,
+     "wristExt": 85,
+     "scapula": {
+      "protraction": -0.3,
+      "elevation": -0.4,
+      "upRot": 0
+     }
+    }
+   ],
+   "variations": [],
+   "muscles": {
+    "primary": [
+     "triceps"
+    ],
+    "secondary": [
+     "front-delts",
+     "chest",
+     "lower-traps",
+     "rhomboids"
+    ]
+   },
+   "setup": [
+    "Put two benches side by side, with room for your hips between them, and a third a leg length away.",
+    "Put one hand on the end of each bench, fingers forward, and your heels on the third bench.",
+    "Press up to straight arms, hips between the two benches.",
+    "Lay the weight on your thighs, close to your hips. A partner can put it there."
+   ],
+   "steps": [
+    {
+     "phase": "Top",
+     "text": "Start on straight arms, hips between the two benches."
+    },
+    {
+     "phase": "Bottom",
+     "text": "Bend your elbows straight back until they are at about 90 degrees, then push up."
+    }
+   ],
+   "cues": [
+    {
+     "joint": "depth",
+     "cue": "Stop when your upper arms are level with the floor.",
+     "why": "At this depth the shoulder is already at about its full range of extension.",
+     "refs": [
+      "mckenzie2022a",
+      "healthline-bench-dip"
+     ]
+    },
+    {
+     "joint": "safety",
+     "cue": "Sore shoulders? Use the parallel bars or the dip machine.",
+     "why": "A bench dip takes the shoulder to about its full range. The study that measured this advises against bench dips in regular training.",
+     "refs": [
+      "mckenzie2022a"
+     ]
+    },
+    {
+     "joint": "elbows",
+     "cue": "Elbows go straight back.",
+     "why": "They stay in line with your hands, so the triceps do the work.",
+     "refs": [
+      "nasm-bench-dip"
+     ]
+    },
+    {
+     "joint": "hips",
+     "cue": "Lower your hips between the benches.",
+     "why": "They pass freely and your arms carry the weight.",
+     "refs": [
+      "jefit-three-bench-dip"
+     ]
+    },
+    {
+     "joint": "shoulders",
+     "cue": "Shoulders down, neck long.",
+     "why": "Shrugged shoulders put more stress on the shoulder joint.",
+     "refs": [
+      "nasm-bench-dip",
+      "healthline-chair-dip"
+     ]
+    },
+    {
+     "joint": "weight",
+     "cue": "Keep the weight still on your lap.",
+     "why": "Add it only when the dip without weight is easy.",
+     "refs": [
+      "healthline-bench-dip",
+      "catalyst-bench-dip"
+     ]
+    }
+   ],
+   "mistakes": [
+    {
+     "id": "flare",
+     "name": "Elbows flare out",
+     "looks": "The elbows point to the sides, not back.",
+     "fix": "Point your elbows straight back.",
+     "why": "It puts more stress on the shoulder and less work on the triceps.",
+     "phase": "Bottom",
+     "pose": {
+      "shoulderAbd": 40
+     },
+     "detect": {
+      "metric": "elbowFlare",
+      "bad": "> 45"
+     },
+     "refs": [
+      "nasm-bench-dip"
+     ]
+    },
+    {
+     "id": "shrug",
+     "name": "Shoulders shrug up",
+     "looks": "The shoulders ride up to the ears and the neck looks short.",
+     "fix": "Push the bench down and make your neck long.",
+     "why": "It puts more stress on the shoulder and less work on the triceps.",
+     "phase": "Top",
+     "pose": {
+      "scapula": {
+       "elevation": 1.6
+      }
+     },
+     "detect": {
+      "metric": "scapElevation",
+      "bad": "> 0.3"
+     },
+     "refs": [
+      "nasm-bench-dip"
+     ]
+    },
+    {
+     "id": "lean",
+     "name": "Trunk folds forward",
+     "looks": "The chest drops toward the thighs.",
+     "fix": "Stay upright; let your elbows do the movement.",
+     "why": "The lean moves work from the triceps to the chest and shoulders.",
+     "phase": "Bottom",
+     "pose": {
+      "trunk": 20
+     },
+     "detect": {
+      "metric": "trunk",
+      "bad": "> 25"
+     },
+     "refs": [
+      "nasm-bench-dip"
+     ]
+    }
+   ],
+   "breathing": "Breathe in on the way down, out as you push up.",
+   "tempo": {
+    "down": 2,
+    "pause": 0,
+    "up": 1,
+    "note": "Slow down, press up in about 1 s."
+   }
+  },
+  {
+   "id": "three-bench",
+   "name": "Three bench dip",
+   "match": "^three bench",
+   "change": "One bench under each hand and one under your heels. The hips go down between the two benches.",
+   "keyframes": [
+    {
+     "t": 0.0,
+     "phase": "Top",
+     "note": "One hand on each bench, arms straight, heels on the third bench. The knees are almost straight.",
+     "refs": [
+      "jefit-three-bench-dip"
+     ],
+     "trunk": 0,
+     "hipFlex": 82,
+     "kneeFlex": 10,
+     "shoulderFlex": -30,
+     "shoulderAbd": 15,
+     "shoulderRot": 0,
+     "elbowFlex": 4,
+     "wristExt": 85,
+     "scapula": {
+      "protraction": -0.3,
+      "elevation": -0.4,
+      "upRot": 0
+     }
+    },
+    {
+     "t": 0.5,
+     "phase": "Bottom",
+     "note": "Elbows about 90 degrees and straight back, upper arms level. The heels stay on the third bench.",
+     "refs": [
+      "jefit-three-bench-dip",
+      "mckenzie2022a"
+     ],
+     "trunk": 8,
+     "hipFlex": 100,
+     "kneeFlex": 10,
+     "shoulderFlex": -80,
+     "shoulderAbd": 18,
+     "shoulderRot": 5,
+     "elbowFlex": 92,
+     "wristExt": 85,
+     "scapula": {
+      "protraction": -0.1,
+      "elevation": -0.1,
+      "upRot": -5
+     }
+    },
+    {
+     "t": 1.0,
+     "trunk": 0,
+     "hipFlex": 82,
+     "kneeFlex": 10,
+     "shoulderFlex": -30,
+     "shoulderAbd": 15,
+     "shoulderRot": 0,
+     "elbowFlex": 4,
+     "wristExt": 85,
+     "scapula": {
+      "protraction": -0.3,
+      "elevation": -0.4,
+      "upRot": 0
+     }
+    }
+   ],
+   "variations": [],
+   "muscles": {
+    "primary": [
+     "triceps"
+    ],
+    "secondary": [
+     "front-delts",
+     "chest",
+     "lower-traps",
+     "rhomboids"
+    ]
+   },
+   "setup": [
+    "Put two benches side by side, with room for your hips between them, and a third a leg length away.",
+    "Put one hand on the end of each bench, fingers forward, and your heels on the third bench.",
+    "Press up to straight arms, hips between the two benches."
+   ],
+   "steps": [
+    {
+     "phase": "Top",
+     "text": "Start on straight arms, hips between the two benches."
+    },
+    {
+     "phase": "Bottom",
+     "text": "Bend your elbows straight back until they are at about 90 degrees, then push up."
+    }
+   ],
+   "cues": [
+    {
+     "joint": "depth",
+     "cue": "Stop when your upper arms are level with the floor.",
+     "why": "At this depth the shoulder is already at about its full range of extension.",
+     "refs": [
+      "mckenzie2022a",
+      "healthline-bench-dip"
+     ]
+    },
+    {
+     "joint": "safety",
+     "cue": "Sore shoulders? Use the parallel bars or the dip machine.",
+     "why": "A bench dip takes the shoulder to about its full range. The study that measured this advises against bench dips in regular training.",
+     "refs": [
+      "mckenzie2022a"
+     ]
+    },
+    {
+     "joint": "elbows",
+     "cue": "Elbows go straight back.",
+     "why": "They stay in line with your hands, so the triceps do the work.",
+     "refs": [
+      "nasm-bench-dip"
+     ]
+    },
+    {
+     "joint": "hips",
+     "cue": "Lower your hips between the benches.",
+     "why": "They pass freely and your arms carry the weight.",
+     "refs": [
+      "jefit-three-bench-dip"
+     ]
+    },
+    {
+     "joint": "shoulders",
+     "cue": "Shoulders down, neck long.",
+     "why": "Shrugged shoulders put more stress on the shoulder joint.",
+     "refs": [
+      "nasm-bench-dip",
+      "healthline-chair-dip"
+     ]
+    }
+   ],
+   "mistakes": [
+    {
+     "id": "flare",
+     "name": "Elbows flare out",
+     "looks": "The elbows point to the sides, not back.",
+     "fix": "Point your elbows straight back.",
+     "why": "It puts more stress on the shoulder and less work on the triceps.",
+     "phase": "Bottom",
+     "pose": {
+      "shoulderAbd": 40
+     },
+     "detect": {
+      "metric": "elbowFlare",
+      "bad": "> 45"
+     },
+     "refs": [
+      "nasm-bench-dip"
+     ]
+    },
+    {
+     "id": "shrug",
+     "name": "Shoulders shrug up",
+     "looks": "The shoulders ride up to the ears and the neck looks short.",
+     "fix": "Push the bench down and make your neck long.",
+     "why": "It puts more stress on the shoulder and less work on the triceps.",
+     "phase": "Top",
+     "pose": {
+      "scapula": {
+       "elevation": 1.6
+      }
+     },
+     "detect": {
+      "metric": "scapElevation",
+      "bad": "> 0.3"
+     },
+     "refs": [
+      "nasm-bench-dip"
+     ]
+    },
+    {
+     "id": "lean",
+     "name": "Trunk folds forward",
+     "looks": "The chest drops toward the thighs.",
+     "fix": "Stay upright; let your elbows do the movement.",
+     "why": "The lean moves work from the triceps to the chest and shoulders.",
+     "phase": "Bottom",
+     "pose": {
+      "trunk": 20
+     },
+     "detect": {
+      "metric": "trunk",
+      "bad": "> 25"
+     },
+     "refs": [
+      "nasm-bench-dip"
+     ]
+    }
+   ],
+   "breathing": "Breathe in on the way down, out as you push up.",
+   "tempo": {
+    "down": 2,
+    "pause": 0,
+    "up": 1,
+    "note": "Slow down, press up in about 1 s."
+   }
+  },
+  {
+   "id": "bench-raised",
+   "name": "Bench dip, legs raised",
+   "match": "bench leg|between benches|three bench|legs on bench|legs elevated",
+   "change": "The heels rest on a second bench, so your arms carry more of your weight.",
+   "keyframes": [
+    {
+     "t": 0.0,
+     "phase": "Top",
+     "note": "Hands on the edge behind you, arms straight, heels on a second bench. The knees are almost straight.",
+     "refs": [
+      "nasm-bench-dip",
+      "catalyst-bench-dip"
+     ],
+     "trunk": 0,
+     "hipFlex": 82,
+     "kneeFlex": 10,
+     "shoulderFlex": -30,
+     "shoulderAbd": 15,
+     "shoulderRot": 0,
+     "elbowFlex": 4,
+     "wristExt": 85,
+     "scapula": {
+      "protraction": -0.3,
+      "elevation": -0.4,
+      "upRot": 0
+     }
+    },
+    {
+     "t": 0.5,
+     "phase": "Bottom",
+     "note": "Elbows about 90 degrees and straight back, upper arms level. The heels stay on the far bench.",
+     "refs": [
+      "mckenzie2022a",
+      "nasm-bench-dip"
+     ],
+     "trunk": 8,
+     "hipFlex": 100,
+     "kneeFlex": 10,
+     "shoulderFlex": -80,
+     "shoulderAbd": 18,
+     "shoulderRot": 5,
+     "elbowFlex": 92,
+     "wristExt": 85,
+     "scapula": {
+      "protraction": -0.1,
+      "elevation": -0.1,
+      "upRot": -5
+     }
+    },
+    {
+     "t": 1.0,
+     "trunk": 0,
+     "hipFlex": 82,
+     "kneeFlex": 10,
+     "shoulderFlex": -30,
+     "shoulderAbd": 15,
+     "shoulderRot": 0,
+     "elbowFlex": 4,
+     "wristExt": 85,
+     "scapula": {
+      "protraction": -0.3,
+      "elevation": -0.4,
+      "upRot": 0
+     }
+    }
+   ],
+   "variations": [],
+   "muscles": {
+    "primary": [
+     "triceps"
+    ],
+    "secondary": [
+     "front-delts",
+     "chest",
+     "lower-traps",
+     "rhomboids"
+    ]
+   },
+   "setup": [
+    "Put a second bench of the same height in front of you, a leg length away.",
+    "Put your hands on the edge, fingers forward, and your heels on the far bench.",
+    "Press up to straight arms, hips just off the edge."
+   ],
+   "steps": [
+    {
+     "phase": "Top",
+     "text": "Start on straight arms, hips just in front of the edge."
+    },
+    {
+     "phase": "Bottom",
+     "text": "Bend your elbows straight back until they are at about 90 degrees, then push up."
+    }
+   ],
+   "cues": [
+    {
+     "joint": "depth",
+     "cue": "Stop when your upper arms are level with the floor.",
+     "why": "At this depth the shoulder is already at about its full range of extension.",
+     "refs": [
+      "mckenzie2022a",
+      "healthline-bench-dip"
+     ]
+    },
+    {
+     "joint": "safety",
+     "cue": "Sore shoulders? Use the parallel bars or the dip machine.",
+     "why": "A bench dip takes the shoulder to about its full range. The study that measured this advises against bench dips in regular training.",
+     "refs": [
+      "mckenzie2022a"
+     ]
+    },
+    {
+     "joint": "elbows",
+     "cue": "Elbows go straight back.",
+     "why": "They stay in line with your hands, so the triceps do the work.",
+     "refs": [
+      "nasm-bench-dip"
+     ]
+    },
+    {
+     "joint": "hips",
+     "cue": "Keep your hips just in front of the edge.",
+     "why": "They pass the bench freely and your arms carry the weight.",
+     "refs": [
+      "peloton-dips"
+     ]
+    },
+    {
+     "joint": "shoulders",
+     "cue": "Shoulders down, neck long.",
+     "why": "Shrugged shoulders put more stress on the shoulder joint.",
+     "refs": [
+      "nasm-bench-dip",
+      "healthline-chair-dip"
+     ]
+    }
+   ],
+   "mistakes": [
+    {
+     "id": "flare",
+     "name": "Elbows flare out",
+     "looks": "The elbows point to the sides, not back.",
+     "fix": "Point your elbows straight back.",
+     "why": "It puts more stress on the shoulder and less work on the triceps.",
+     "phase": "Bottom",
+     "pose": {
+      "shoulderAbd": 40
+     },
+     "detect": {
+      "metric": "elbowFlare",
+      "bad": "> 45"
+     },
+     "refs": [
+      "nasm-bench-dip"
+     ]
+    },
+    {
+     "id": "shrug",
+     "name": "Shoulders shrug up",
+     "looks": "The shoulders ride up to the ears and the neck looks short.",
+     "fix": "Push the bench down and make your neck long.",
+     "why": "It puts more stress on the shoulder and less work on the triceps.",
+     "phase": "Top",
+     "pose": {
+      "scapula": {
+       "elevation": 1.6
+      }
+     },
+     "detect": {
+      "metric": "scapElevation",
+      "bad": "> 0.3"
+     },
+     "refs": [
+      "nasm-bench-dip"
+     ]
+    },
+    {
+     "id": "lean",
+     "name": "Trunk folds forward",
+     "looks": "The chest drops toward the thighs.",
+     "fix": "Stay upright; let your elbows do the movement.",
+     "why": "The lean moves work from the triceps to the chest and shoulders.",
+     "phase": "Bottom",
+     "pose": {
+      "trunk": 20
      },
      "detect": {
       "metric": "trunk",
@@ -4562,10 +5627,18 @@
     {
      "joint": "depth",
      "cue": "Stop when your upper arms are level with the floor.",
-     "why": "A bench dip takes the shoulder close to its end range, about 88 degrees of extension.",
+     "why": "At this depth the shoulder is already at about its full range of extension.",
      "refs": [
       "mckenzie2022a",
       "healthline-bench-dip"
+     ]
+    },
+    {
+     "joint": "safety",
+     "cue": "Sore shoulders? Use the parallel bars or the dip machine.",
+     "why": "A bench dip takes the shoulder to about its full range. The study that measured this advises against bench dips in regular training.",
+     "refs": [
+      "mckenzie2022a"
      ]
     },
     {
@@ -4586,10 +5659,11 @@
     },
     {
      "joint": "shoulders",
-     "cue": "Chest up, shoulders down.",
-     "why": "It keeps the shoulders from rolling forward.",
+     "cue": "Shoulders down, neck long.",
+     "why": "Shrugged shoulders put more stress on the shoulder joint.",
      "refs": [
-      "e3rehab-dips"
+      "nasm-bench-dip",
+      "healthline-chair-dip"
      ]
     }
    ],
@@ -4598,8 +5672,8 @@
      "id": "flare",
      "name": "Elbows flare out",
      "looks": "The elbows point to the sides, not back.",
-     "fix": "Point your elbows straight back, in line with your hands.",
-     "why": "Wide elbows move the load from the triceps to the shoulder.",
+     "fix": "Point your elbows straight back.",
+     "why": "It puts more stress on the shoulder and less work on the triceps.",
      "phase": "Bottom",
      "pose": {
       "shoulderAbd": 40
@@ -4609,7 +5683,6 @@
       "bad": "> 45"
      },
      "refs": [
-      "healthline-bench-dip",
       "nasm-bench-dip"
      ]
     },
@@ -4618,7 +5691,7 @@
      "name": "Shoulders shrug up",
      "looks": "The shoulders ride up to the ears and the neck looks short.",
      "fix": "Push the bench down and make your neck long.",
-     "why": "The shoulder blades lose their firm, low position.",
+     "why": "It puts more stress on the shoulder and less work on the triceps.",
      "phase": "Top",
      "pose": {
       "scapula": {
@@ -4630,7 +5703,7 @@
       "bad": "> 0.3"
      },
      "refs": [
-      "e3rehab-dips"
+      "nasm-bench-dip"
      ]
     },
     {
@@ -4638,10 +5711,214 @@
      "name": "Trunk folds forward",
      "looks": "The chest drops toward the thighs.",
      "fix": "Stay upright; let your elbows do the movement.",
-     "why": "The trunk moves, so the arms do less of the work.",
+     "why": "The lean moves work from the triceps to the chest and shoulders.",
      "phase": "Bottom",
      "pose": {
-      "trunk": 28
+      "trunk": 20
+     },
+     "detect": {
+      "metric": "trunk",
+      "bad": "> 25"
+     },
+     "refs": [
+      "nasm-bench-dip"
+     ]
+    }
+   ],
+   "breathing": "Breathe in on the way down, out as you push up.",
+   "tempo": {
+    "down": 2,
+    "pause": 0,
+    "up": 1,
+    "note": "Slow down, press up in about 1 s."
+   }
+  },
+  {
+   "id": "chairs",
+   "name": "Dip between chairs",
+   "match": "between chairs",
+   "change": "One hand on each of two chairs, legs long in front. The hips go down and up between the chairs.",
+   "keyframes": [
+    {
+     "t": 0.0,
+     "phase": "Top",
+     "note": "One hand on each seat, fingers forward, arms straight. Legs long, heels down, trunk upright.",
+     "refs": [
+      "healthline-chair-dip",
+      "topend-dips-home"
+     ],
+     "trunk": 0,
+     "hipFlex": 82,
+     "kneeFlex": 10,
+     "shoulderFlex": -30,
+     "shoulderAbd": 15,
+     "shoulderRot": 0,
+     "elbowFlex": 4,
+     "wristExt": 85,
+     "scapula": {
+      "protraction": -0.3,
+      "elevation": -0.4,
+      "upRot": 0
+     }
+    },
+    {
+     "t": 0.5,
+     "phase": "Bottom",
+     "note": "Elbows about 90 degrees and straight back, upper arms level. The knees bend a little; the heels stay.",
+     "refs": [
+      "healthline-chair-dip",
+      "mckenzie2022a"
+     ],
+     "trunk": 8,
+     "hipFlex": 100,
+     "kneeFlex": 10,
+     "shoulderFlex": -80,
+     "shoulderAbd": 18,
+     "shoulderRot": 5,
+     "elbowFlex": 92,
+     "wristExt": 85,
+     "scapula": {
+      "protraction": -0.1,
+      "elevation": -0.1,
+      "upRot": -5
+     }
+    },
+    {
+     "t": 1.0,
+     "trunk": 0,
+     "hipFlex": 82,
+     "kneeFlex": 10,
+     "shoulderFlex": -30,
+     "shoulderAbd": 15,
+     "shoulderRot": 0,
+     "elbowFlex": 4,
+     "wristExt": 85,
+     "scapula": {
+      "protraction": -0.3,
+      "elevation": -0.4,
+      "upRot": 0
+     }
+    }
+   ],
+   "variations": [],
+   "muscles": {
+    "primary": [
+     "triceps"
+    ],
+    "secondary": [
+     "front-delts",
+     "chest",
+     "lower-traps",
+     "rhomboids"
+    ]
+   },
+   "setup": [
+    "Use two stable chairs that cannot slide or tip, with room for your hips between them.",
+    "Put one hand on the front of each seat, fingers forward, and your legs long in front, heels down.",
+    "Press up to straight arms, hips between the chairs."
+   ],
+   "steps": [
+    {
+     "phase": "Top",
+     "text": "Start on straight arms, hips between the chairs."
+    },
+    {
+     "phase": "Bottom",
+     "text": "Bend your elbows straight back until they are at about 90 degrees, then push up."
+    }
+   ],
+   "cues": [
+    {
+     "joint": "depth",
+     "cue": "Stop when your upper arms are level with the floor.",
+     "why": "At this depth the shoulder is already at about its full range of extension.",
+     "refs": [
+      "mckenzie2022a",
+      "healthline-bench-dip"
+     ]
+    },
+    {
+     "joint": "safety",
+     "cue": "Sore shoulders? Use the parallel bars or the dip machine.",
+     "why": "A bench dip takes the shoulder to about its full range. The study that measured this advises against bench dips in regular training.",
+     "refs": [
+      "mckenzie2022a"
+     ]
+    },
+    {
+     "joint": "elbows",
+     "cue": "Elbows go straight back.",
+     "why": "They stay in line with your hands, so the triceps do the work.",
+     "refs": [
+      "nasm-bench-dip"
+     ]
+    },
+    {
+     "joint": "hips",
+     "cue": "Lower your hips between the chairs.",
+     "why": "They pass freely and your arms carry the weight.",
+     "refs": [
+      "topend-dips-home"
+     ]
+    },
+    {
+     "joint": "shoulders",
+     "cue": "Shoulders down, neck long.",
+     "why": "Shrugged shoulders put more stress on the shoulder joint.",
+     "refs": [
+      "nasm-bench-dip",
+      "healthline-chair-dip"
+     ]
+    }
+   ],
+   "mistakes": [
+    {
+     "id": "flare",
+     "name": "Elbows flare out",
+     "looks": "The elbows point to the sides, not back.",
+     "fix": "Point your elbows straight back.",
+     "why": "It puts more stress on the shoulder and less work on the triceps.",
+     "phase": "Bottom",
+     "pose": {
+      "shoulderAbd": 40
+     },
+     "detect": {
+      "metric": "elbowFlare",
+      "bad": "> 45"
+     },
+     "refs": [
+      "nasm-bench-dip"
+     ]
+    },
+    {
+     "id": "shrug",
+     "name": "Shoulders shrug up",
+     "looks": "The shoulders ride up to the ears and the neck looks short.",
+     "fix": "Push the bench down and make your neck long.",
+     "why": "It puts more stress on the shoulder and less work on the triceps.",
+     "phase": "Top",
+     "pose": {
+      "scapula": {
+       "elevation": 1.6
+      }
+     },
+     "detect": {
+      "metric": "scapElevation",
+      "bad": "> 0.3"
+     },
+     "refs": [
+      "nasm-bench-dip"
+     ]
+    },
+    {
+     "id": "lean",
+     "name": "Trunk folds forward",
+     "looks": "The chest drops toward the thighs.",
+     "fix": "Stay upright; let your elbows do the movement.",
+     "why": "The lean moves work from the triceps to the chest and shoulders.",
+     "phase": "Bottom",
+     "pose": {
+      "trunk": 20
      },
      "detect": {
       "metric": "trunk",
@@ -4664,7 +5941,7 @@
    "id": "bench",
    "name": "Bench dip",
    "match": "bench dip|between chairs",
-   "change": "Your hands are on a bench or chairs behind you, legs long in front. The hips go down and up close to the edge.",
+   "change": "Your hands are on a bench behind you, legs long in front. The hips go down and up close to the edge.",
    "keyframes": [
     {
      "t": 0.0,
@@ -4673,8 +5950,7 @@
      "refs": [
       "nasm-bench-dip",
       "catalyst-bench-dip",
-      "healthline-bench-dip",
-      "healthline-chair-dip"
+      "healthline-bench-dip"
      ],
      "trunk": 0,
      "hipFlex": 82,
@@ -4693,12 +5969,11 @@
     {
      "t": 0.5,
      "phase": "Bottom",
-     "note": "Elbows about 90 degrees and straight back; upper arms level. The hips pass close to the edge.",
+     "note": "Elbows about 90 degrees and straight back, upper arms level. The knees bend a little; the heels stay.",
      "refs": [
       "mckenzie2022a",
       "healthline-bench-dip",
-      "nasm-bench-dip",
-      "topend-dips-home"
+      "nasm-bench-dip"
      ],
      "trunk": 8,
      "hipFlex": 100,
@@ -4819,7 +6094,7 @@
       {
        "t": 0.0,
        "phase": "Top",
-       "note": "Hands on the edge behind you, arms straight, heels on a second bench. Hips just in front of the hands.",
+       "note": "Hands on the edge behind you, arms straight, heels on a second bench. The knees are almost straight.",
        "refs": [
         "nasm-bench-dip",
         "catalyst-bench-dip"
@@ -4841,11 +6116,10 @@
       {
        "t": 0.5,
        "phase": "Bottom",
-       "note": "Elbows about 90 degrees and straight back; upper arms level. The heels stay on the raised support.",
+       "note": "Elbows about 90 degrees and straight back, upper arms level. The heels stay on the far bench.",
        "refs": [
         "mckenzie2022a",
-        "nasm-bench-dip",
-        "jefit-three-bench-dip"
+        "nasm-bench-dip"
        ],
        "trunk": 8,
        "hipFlex": 100,
@@ -4892,9 +6166,9 @@
     ]
    },
    "setup": [
-    "Use a stable bench, or two stable chairs with one hand on each seat.",
+    "Use a stable bench that cannot slide.",
     "Put your hands on the edge, fingers forward, and your legs long in front, heels down.",
-    "Press up to straight arms, hips just off the edge. If you use a weight, lay it on your lap."
+    "Press up to straight arms, hips just off the edge."
    ],
    "steps": [
     {
@@ -4910,10 +6184,18 @@
     {
      "joint": "depth",
      "cue": "Stop when your upper arms are level with the floor.",
-     "why": "A bench dip takes the shoulder close to its end range, about 88 degrees of extension.",
+     "why": "At this depth the shoulder is already at about its full range of extension.",
      "refs": [
       "mckenzie2022a",
       "healthline-bench-dip"
+     ]
+    },
+    {
+     "joint": "safety",
+     "cue": "Sore shoulders? Use the parallel bars or the dip machine.",
+     "why": "A bench dip takes the shoulder to about its full range. The study that measured this advises against bench dips in regular training.",
+     "refs": [
+      "mckenzie2022a"
      ]
     },
     {
@@ -4934,10 +6216,11 @@
     },
     {
      "joint": "shoulders",
-     "cue": "Chest up, shoulders down.",
-     "why": "It keeps the shoulders from rolling forward.",
+     "cue": "Shoulders down, neck long.",
+     "why": "Shrugged shoulders put more stress on the shoulder joint.",
      "refs": [
-      "e3rehab-dips"
+      "nasm-bench-dip",
+      "healthline-chair-dip"
      ]
     }
    ],
@@ -4946,8 +6229,8 @@
      "id": "flare",
      "name": "Elbows flare out",
      "looks": "The elbows point to the sides, not back.",
-     "fix": "Point your elbows straight back, in line with your hands.",
-     "why": "Wide elbows move the load from the triceps to the shoulder.",
+     "fix": "Point your elbows straight back.",
+     "why": "It puts more stress on the shoulder and less work on the triceps.",
      "phase": "Bottom",
      "pose": {
       "shoulderAbd": 40
@@ -4957,7 +6240,6 @@
       "bad": "> 45"
      },
      "refs": [
-      "healthline-bench-dip",
       "nasm-bench-dip"
      ]
     },
@@ -4966,7 +6248,7 @@
      "name": "Shoulders shrug up",
      "looks": "The shoulders ride up to the ears and the neck looks short.",
      "fix": "Push the bench down and make your neck long.",
-     "why": "The shoulder blades lose their firm, low position.",
+     "why": "It puts more stress on the shoulder and less work on the triceps.",
      "phase": "Top",
      "pose": {
       "scapula": {
@@ -4978,7 +6260,7 @@
       "bad": "> 0.3"
      },
      "refs": [
-      "e3rehab-dips"
+      "nasm-bench-dip"
      ]
     },
     {
@@ -4986,10 +6268,10 @@
      "name": "Trunk folds forward",
      "looks": "The chest drops toward the thighs.",
      "fix": "Stay upright; let your elbows do the movement.",
-     "why": "The trunk moves, so the arms do less of the work.",
+     "why": "The lean moves work from the triceps to the chest and shoulders.",
      "phase": "Bottom",
      "pose": {
-      "trunk": 28
+      "trunk": 20
      },
      "detect": {
       "metric": "trunk",
@@ -5009,10 +6291,277 @@
    }
   },
   {
+   "id": "triceps-weighted",
+   "name": "Weighted triceps dip",
+   "match": "weighted tric",
+   "change": "A triceps dip with a plate on a dip belt. The form is the same as without weight.",
+   "keyframes": [
+    {
+     "t": 0.0,
+     "phase": "Top",
+     "note": "Arms straight, trunk almost upright. Shoulders down, away from the ears.",
+     "refs": [
+      "stronglifts-dips",
+      "e3rehab-dips"
+     ],
+     "trunk": 4,
+     "hipFlex": 2,
+     "kneeFlex": 60,
+     "shoulderFlex": -3,
+     "shoulderAbd": 10,
+     "shoulderRot": 0,
+     "elbowFlex": 5,
+     "wristExt": 85,
+     "scapula": {
+      "protraction": 0,
+      "elevation": -0.5,
+      "upRot": 0
+     }
+    },
+    {
+     "t": 0.33,
+     "phase": "Lower",
+     "note": "Elbows bend straight back, close to the sides. The trunk leans only a little.",
+     "refs": [
+      "stronglifts-dips",
+      "ms-band-dip"
+     ],
+     "trunk": 13,
+     "hipFlex": 7,
+     "kneeFlex": 60,
+     "shoulderFlex": -35,
+     "shoulderAbd": 12,
+     "shoulderRot": 0,
+     "elbowFlex": 60,
+     "wristExt": 85,
+     "scapula": {
+      "protraction": 0.1,
+      "elevation": -0.35,
+      "upRot": -3
+     }
+    },
+    {
+     "t": 0.6,
+     "phase": "Bottom",
+     "note": "Upper arms about level with the floor, elbows close. The trunk leans about 20 degrees.",
+     "refs": [
+      "e3rehab-dips",
+      "ms-band-dip"
+     ],
+     "trunk": 22,
+     "hipFlex": 13,
+     "kneeFlex": 60,
+     "shoulderFlex": -65,
+     "shoulderAbd": 14,
+     "shoulderRot": 0,
+     "elbowFlex": 110,
+     "wristExt": 85,
+     "scapula": {
+      "protraction": 0.2,
+      "elevation": -0.2,
+      "upRot": -5
+     }
+    },
+    {
+     "t": 0.8,
+     "phase": "Press",
+     "note": "Push the bars down until the elbows are straight; the elbows stay close.",
+     "refs": [
+      "stronglifts-dips",
+      "e3rehab-dips"
+     ],
+     "trunk": 13,
+     "hipFlex": 7,
+     "kneeFlex": 60,
+     "shoulderFlex": -35,
+     "shoulderAbd": 12,
+     "shoulderRot": 0,
+     "elbowFlex": 60,
+     "wristExt": 85,
+     "scapula": {
+      "protraction": 0.1,
+      "elevation": -0.35,
+      "upRot": -3
+     }
+    },
+    {
+     "t": 1.0,
+     "trunk": 4,
+     "hipFlex": 2,
+     "kneeFlex": 60,
+     "shoulderFlex": -3,
+     "shoulderAbd": 10,
+     "shoulderRot": 0,
+     "elbowFlex": 5,
+     "wristExt": 85,
+     "scapula": {
+      "protraction": 0,
+      "elevation": -0.5,
+      "upRot": 0
+     }
+    }
+   ],
+   "variations": [],
+   "muscles": {
+    "primary": [
+     "triceps"
+    ],
+    "secondary": [
+     "chest",
+     "front-delts",
+     "serratus-anterior",
+     "lower-traps",
+     "abs"
+    ]
+   },
+   "setup": [
+    "Grip the bars about shoulder width and step up to straight arms.",
+    "Shoulders down, trunk almost upright, elbows close to your sides.",
+    "Hang the plate from a belt round your hips. Bend your knees, or keep your legs long if the bars are high."
+   ],
+   "steps": [
+    {
+     "phase": "Top",
+     "text": "Start on straight arms, trunk almost upright, shoulders down."
+    },
+    {
+     "phase": "Lower",
+     "text": "Bend your elbows straight back, close to your sides."
+    },
+    {
+     "phase": "Bottom",
+     "text": "Stop when your upper arms are about level with the floor."
+    },
+    {
+     "phase": "Press",
+     "text": "Push the bars down until your arms are straight."
+    }
+   ],
+   "cues": [
+    {
+     "joint": "depth",
+     "cue": "Go down until your upper arms are about level, not much deeper.",
+     "why": "A bar dip already takes the shoulder to about 68 degrees of extension.",
+     "refs": [
+      "mckenzie2022b",
+      "stronglifts-dips"
+     ]
+    },
+    {
+     "joint": "trunk",
+     "cue": "Stay almost upright; a small lean is normal.",
+     "why": "A bigger lean brings in more chest. A trunk that is fully upright puts the forearms out of line.",
+     "refs": [
+      "ms-band-dip",
+      "stronglifts-dips"
+     ]
+    },
+    {
+     "joint": "elbows",
+     "cue": "Keep your elbows close to your sides.",
+     "why": "It keeps the work on the triceps.",
+     "refs": [
+      "ms-band-dip"
+     ]
+    },
+    {
+     "joint": "shoulders",
+     "cue": "Keep your shoulders down, away from your ears.",
+     "why": "The shoulder blades give your arms a firm base.",
+     "refs": [
+      "stronglifts-dips",
+      "e3rehab-dips"
+     ]
+    },
+    {
+     "joint": "weight",
+     "cue": "Add weight in small steps.",
+     "why": "A dip belt is the best way to add weight over time. Start with 1 to 2 kg.",
+     "refs": [
+      "e3rehab-dips"
+     ]
+    }
+   ],
+   "mistakes": [
+    {
+     "id": "too-deep",
+     "name": "Going too deep",
+     "looks": "The shoulders sink far below the elbows and roll forward.",
+     "fix": "Stop when your upper arms are about level, then press up.",
+     "why": "A dip that is too low can hurt the shoulders. More shoulder extension can strain the front of the joint.",
+     "phase": "Bottom",
+     "pose": {
+      "shoulderFlex": -20,
+      "elbowFlex": 34,
+      "scapula": {
+       "protraction": 0.6,
+       "elevation": 0.6
+      }
+     },
+     "detect": {
+      "metric": "elbowFlex",
+      "bad": "> 130"
+     },
+     "refs": [
+      "stronglifts-dips",
+      "mckenzie2022a"
+     ]
+    },
+    {
+     "id": "shrug",
+     "name": "Shoulders shrug up",
+     "looks": "The shoulders ride up to the ears and the neck looks short.",
+     "fix": "Push the bars down and make your neck long.",
+     "why": "The shoulder blades lose their firm, low position.",
+     "phase": "Top",
+     "pose": {
+      "scapula": {
+       "elevation": 1.6
+      }
+     },
+     "detect": {
+      "metric": "scapElevation",
+      "bad": "> 0.3"
+     },
+     "refs": [
+      "stronglifts-dips",
+      "e3rehab-dips"
+     ]
+    },
+    {
+     "id": "flare",
+     "name": "Elbows flare out",
+     "looks": "The elbows point to the sides, not back.",
+     "fix": "Point your elbows back and keep them close to your sides.",
+     "why": "Wide elbows take work away from the triceps.",
+     "phase": "Bottom",
+     "pose": {
+      "shoulderAbd": 40,
+      "shoulderRot": -15
+     },
+     "detect": {
+      "metric": "elbowFlare",
+      "bad": "> 50"
+     },
+     "refs": [
+      "stronglifts-dips",
+      "ms-band-dip"
+     ]
+    }
+   ],
+   "breathing": "Breathe in on the way down, out as you push up.",
+   "tempo": {
+    "down": 2,
+    "pause": 0,
+    "up": 1,
+    "note": "Slow down, press up in about 1 s."
+   }
+  },
+  {
    "id": "triceps",
    "name": "Triceps dip",
    "match": "tricep",
-   "change": "The trunk stays almost upright and the elbows stay close, so the triceps do more of the work. With a weight, hang it from a dip belt.",
+   "change": "The trunk stays almost upright and the elbows stay close, so the triceps do more of the work.",
    "keyframes": [
     {
      "t": 0.0,
@@ -5234,7 +6783,20 @@
         "upRot": 0
        }
       }
-     ]
+     ],
+     "muscles": {
+      "primary": [
+       "chest",
+       "triceps",
+       "front-delts"
+      ],
+      "secondary": [
+       "serratus-anterior",
+       "lower-traps",
+       "pec-minor",
+       "abs"
+      ]
+     }
     }
    ],
    "muscles": {
@@ -5252,7 +6814,7 @@
    "setup": [
     "Grip the bars about shoulder width and step up to straight arms.",
     "Shoulders down, trunk almost upright, elbows close to your sides.",
-    "Bend your knees, or keep your legs long if the bars are high. A weight hangs from a belt round your hips."
+    "Bend your knees, or keep your legs long if the bars are high."
    ],
    "steps": [
     {
@@ -5285,10 +6847,10 @@
     {
      "joint": "trunk",
      "cue": "Stay almost upright; a small lean is normal.",
-     "why": "Your weight must stay over your hands. A bigger lean brings in more chest.",
+     "why": "A bigger lean brings in more chest. A trunk that is fully upright puts the forearms out of line.",
      "refs": [
       "ms-band-dip",
-      "e3rehab-dips"
+      "stronglifts-dips"
      ]
     },
     {
@@ -5296,8 +6858,7 @@
      "cue": "Keep your elbows close to your sides.",
      "why": "It keeps the work on the triceps.",
      "refs": [
-      "ms-band-dip",
-      "stronglifts-dips"
+      "ms-band-dip"
      ]
     },
     {
@@ -5316,11 +6877,11 @@
      "name": "Going too deep",
      "looks": "The shoulders sink far below the elbows and roll forward.",
      "fix": "Stop when your upper arms are about level, then press up.",
-     "why": "Deeper takes the shoulder past the range that a dip needs and loads the front of it.",
+     "why": "A dip that is too low can hurt the shoulders. More shoulder extension can strain the front of the joint.",
      "phase": "Bottom",
      "pose": {
       "shoulderFlex": -20,
-      "elbowFlex": 26,
+      "elbowFlex": 34,
       "scapula": {
        "protraction": 0.6,
        "elevation": 0.6
@@ -5332,7 +6893,7 @@
      },
      "refs": [
       "stronglifts-dips",
-      "mckenzie2022b"
+      "mckenzie2022a"
      ]
     },
     {
@@ -5360,8 +6921,8 @@
      "id": "flare",
      "name": "Elbows flare out",
      "looks": "The elbows point to the sides, not back.",
-     "fix": "Point your elbows back, forearms upright over your hands.",
-     "why": "A bar dip has only about 30 degrees of upper arm angle from the sides; wide elbows turn the shoulder in.",
+     "fix": "Point your elbows back and keep them close to your sides.",
+     "why": "Wide elbows take work away from the triceps.",
      "phase": "Bottom",
      "pose": {
       "shoulderAbd": 40,
@@ -5439,19 +7000,19 @@
     {
      "t": 0.6,
      "phase": "Bottom",
-     "note": "Trunk leans about 37 degrees. Shoulders just below the elbows.",
+     "note": "Trunk leans about 37 degrees. Shoulders just below the elbows, not lower.",
      "refs": [
       "mckenzie2022b",
-      "wtg-machine-dip",
-      "ms-band-dip"
+      "stronglifts-dips",
+      "wtg-machine-dip"
      ],
      "trunk": 40,
      "hipFlex": 24,
      "kneeFlex": 60,
-     "shoulderFlex": -68,
+     "shoulderFlex": -54,
      "shoulderAbd": 32,
      "shoulderRot": 9,
-     "elbowFlex": 112,
+     "elbowFlex": 100,
      "wristExt": 85,
      "scapula": {
       "protraction": 0.2,
@@ -5566,9 +7127,10 @@
     },
     {
      "joint": "control",
-     "cue": "Lower in about 2 seconds, with no drop and bounce.",
-     "why": "The shoulder is stretched most at the bottom, so stay in control there.",
+     "cue": "Lower slowly, with no drop and bounce.",
+     "why": "Only go as low as you can control and as is comfortable.",
      "refs": [
+      "stronglifts-dips",
       "e3rehab-dips"
      ]
     }
@@ -5578,12 +7140,12 @@
      "id": "too-deep",
      "name": "Going too deep",
      "looks": "The shoulders sink far below the elbows and roll forward.",
-     "fix": "Stop when your upper arms are about level, then press up.",
-     "why": "Deeper takes the shoulder past the range that a dip needs and loads the front of it.",
+     "fix": "Stop when your shoulders are just below your elbows, then press up.",
+     "why": "A dip that is too low can hurt the shoulders. More shoulder extension can strain the front of the joint.",
      "phase": "Bottom",
      "pose": {
       "shoulderFlex": -20,
-      "elbowFlex": 26,
+      "elbowFlex": 34,
       "scapula": {
        "protraction": 0.6,
        "elevation": 0.6
@@ -5595,7 +7157,7 @@
      },
      "refs": [
       "stronglifts-dips",
-      "mckenzie2022b"
+      "mckenzie2022a"
      ]
     },
     {
@@ -5809,10 +7371,9 @@
     "id": "upright",
     "name": "Upright trunk for the triceps",
     "note": "Keep the trunk almost upright, about 20 degrees at the bottom, and the elbows close.",
-    "why": "Less lean and close elbows move work from the chest to the triceps.",
+    "why": "An upright trunk and close elbows put more of the work on the triceps, less on the chest.",
     "refs": [
-     "ms-band-dip",
-     "e3rehab-dips"
+     "ms-band-dip"
     ],
     "keyframes": [
      {
@@ -5919,13 +7480,25 @@
        "upRot": 0
       }
      }
-    ]
+    ],
+    "muscles": {
+     "primary": [
+      "triceps"
+     ],
+     "secondary": [
+      "chest",
+      "front-delts",
+      "serratus-anterior",
+      "lower-traps",
+      "abs"
+     ]
+    }
    },
    {
     "id": "straight-legs",
     "name": "Legs long on high bars",
     "note": "On high bars, keep the legs straight and together. They trail a little behind the hips.",
-    "why": "A long, tight body does not swing. Bend the knees when the bars are low.",
+    "why": "Straight or bent legs are both correct. Bend the knees when the bars are low.",
     "refs": [
      "e3rehab-dips",
      "gornation-dip-hold"

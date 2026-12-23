@@ -16,13 +16,14 @@ struct DipRingStaging: BodyStaging {
     enum Feet: Sendable { case free, under, legsOut }
 
     /// Half the distance between the hands, and between the straps on the beam.
-    static let halfHands = 0.27, halfBeam = 0.5
+    static let halfHands = 0.27, halfBeam = 0.42
     static let beam = 2.45, ringRadius = 0.104, gripRadius = 0.014
-    /// How high the handles hang: free of the floor, or low enough for the feet to help.
-    static let high = 1.15, low = 0.74, near = 0.45
-    static let lowest = 0.15
+    /// How high the handles hang: free of the floor, low enough for the feet to help, or as high
+    /// as the shoulders of a body that sits on the floor.
+    static let high = 1.15, low = 0.74, near = 0.58
+    static let lowest = 0.1
     /// How far a ring or a handle's webbing leans off the arm, outward from the strap's line, in degrees.
-    static let lean = 5.0
+    static let lean = 9.0
     /// Feet flat on the floor: they carry weight too, so the shoulders come further over the
     /// hands as the elbows bend. How far the ankles are in front of the hands.
     static let feetAhead = 0.02

@@ -11,6 +11,9 @@ struct DipOverBarStaging: BodyStaging {
 
     static let barRadius = 0.016, barHeight = 1.3
     static let lowest = 0.12
+    /// A weight hangs from the belt between the thighs, on the body's side of the bar: the room for
+    /// belt and chain between the skin and the bar, and how far each thigh opens (degrees).
+    static let chainRoom = 0.024, thighsOpen = 5.0
 
     let body: Body3D
     /// The bar is behind the body.
@@ -41,6 +44,8 @@ struct DipOverBarStaging: BodyStaging {
     func hold(_ s: String) -> V { V(s == "r" ? -half : half, 0, Self.barHeight) }
 
     func frame(_ pose: JointPose) -> (body: BodyFrame, props: [PropPiece]) {
+        var pose = pose
+        if loaded { pose.angles["hipAbd"] = Self.thighsOpen }
         var g = body.rotations(pose)
         let at = ["r": hold("r"), "l": hold("l")]
         // Away from the bar until the skin of the trunk and the legs only touches it.
@@ -53,7 +58,7 @@ struct DipOverBarStaging: BodyStaging {
             h = body.place(g, root: root)
             let into = body.bulk(g, h, walls: false).contains { rod in
                 let (s, t) = Body3D.nearest(a, b, rod.a, rod.b)
-                return (mix(a, b, s) - mix(rod.a, rod.b, t)).length < rod.ra + (rod.rb - rod.ra) * t + Self.barRadius + 0.002
+                return (mix(a, b, s) - mix(rod.a, rod.b, t)).length < rod.ra + (rod.rb - rod.ra) * t + Self.barRadius + (loaded ? Self.chainRoom : 0.002)
             }
             if !into { break }
             shift += step
@@ -64,7 +69,7 @@ struct DipOverBarStaging: BodyStaging {
             body.hold(s, grip, at: hold(s), across: V(-m, 0, 0), pole: pole, &g, h)
         }
         h = body.place(g, root: root)
-        let props = loaded ? DipKit.beltPlate(body, g, h) : []
+        let props = loaded ? DipKit.thighPlate(g, h) : []
         return (body.made(g, h, floor: 0), props)
     }
 }

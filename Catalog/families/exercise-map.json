@@ -5296,7 +5296,7 @@
  "0830": {
   "family": "dip",
   "name": "weighted bench dip",
-  "subtype": "bench",
+  "subtype": "bench-weighted",
   "equipment": "weighted"
  },
  "0831": {
@@ -14378,19 +14378,19 @@
  "1753": {
   "family": "dip",
   "name": "three bench dip",
-  "subtype": "bench-raised"
+  "subtype": "three-bench"
  },
  "1754": {
   "family": "dip",
   "name": "weighted three bench dips",
-  "subtype": "bench-raised",
+  "subtype": "three-bench-weighted",
   "equipment": "weighted"
  },
  "1755": {
   "family": "dip",
   "name": "weighted tricep dips",
   "equipment": "weighted",
-  "subtype": "triceps"
+  "subtype": "triceps-weighted"
  },
  "1756": {
   "family": "single-leg-rdl",
@@ -14468,7 +14468,7 @@
   "family": "dip",
   "name": "weighted triceps dip on high parallel bars",
   "equipment": "weighted",
-  "subtype": "triceps"
+  "subtype": "triceps-weighted"
  },
  "1769": {
   "family": "biceps-curl",
@@ -20382,7 +20382,7 @@
   "family": "dip",
   "name": "weighted straight bar dip",
   "equipment": "weighted",
-  "subtype": "straight-bar"
+  "subtype": "straight-bar-weighted"
  },
  "3314": {
   "family": "lever-hold",
@@ -20869,7 +20869,7 @@
  "3387": {
   "family": "dip",
   "name": "dips between chairs",
-  "subtype": "bench"
+  "subtype": "chairs"
  },
  "3388": {
   "family": "row",
@@ -28294,13 +28294,13 @@
  "4728": {
   "family": "dip",
   "name": "dumbbell bench dip",
-  "subtype": "bench",
+  "subtype": "bench-weighted",
   "equipment": "dumbbell"
  },
  "4729": {
   "family": "dip",
   "name": "dumbbell bench dip with legs elevated",
-  "subtype": "bench-raised",
+  "subtype": "bench-raised-weighted",
   "equipment": "dumbbell"
  },
  "4730": {
