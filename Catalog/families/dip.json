@@ -513,14 +513,15 @@
     {
      "t": 0.0,
      "phase": "Top",
-     "note": "The bar is behind the hips, palms back. Arms straight, body almost upright, shoulders down.",
+     "note": "The bar is behind the hips, palms back. Arms straight, chest up, feet behind you, shoulders down.",
      "refs": [
       "gb-korean-dip",
-      "cw-korean-dip"
+      "cw-korean-dip",
+      "caliverse-korean-dip"
      ],
-     "trunk": 0,
-     "hipFlex": -10,
-     "kneeFlex": 70,
+     "trunk": -12,
+     "hipFlex": -25,
+     "kneeFlex": 90,
      "shoulderFlex": -15,
      "shoulderAbd": 12,
      "shoulderRot": 0,
@@ -538,7 +539,8 @@
      "note": "Upper arms level: this is the safe depth. The bar is behind the lower ribs, chest up.",
      "refs": [
       "gb-korean-dip",
-      "cw-korean-dip"
+      "cw-korean-dip",
+      "caliverse-korean-dip"
      ],
      "trunk": 12,
      "hipFlex": -12,
@@ -555,9 +557,9 @@
      }
     },
     {
-     "trunk": 0,
-     "hipFlex": -10,
-     "kneeFlex": 70,
+     "trunk": -12,
+     "hipFlex": -25,
+     "kneeFlex": 90,
      "shoulderFlex": -15,
      "shoulderAbd": 12,
      "shoulderRot": 0,
@@ -623,6 +625,14 @@
      "why": "Some athletes go down until the bar touches the bottom of the shoulder blades. That needs prepared, mobile shoulders.",
      "refs": [
       "gb-korean-dip"
+     ]
+    },
+    {
+     "joint": "legs",
+     "cue": "Keep your feet behind you.",
+     "why": "The body stays in one long curve and goes round the bar.",
+     "refs": [
+      "caliverse-korean-dip"
      ]
     }
    ],
@@ -1642,7 +1652,7 @@
      "cue": "Put your feet on the floor if you cannot finish the rep.",
      "why": "Your feet take some of the weight, so you need no other help.",
      "refs": [
-      "motra-suspension-dip"
+      "dieringe-assisted-dip"
      ]
     }
    ],
@@ -1898,7 +1908,7 @@
      "cue": "Put your feet on the floor if you cannot finish the rep.",
      "why": "Your feet take some of the weight, so you need no other help.",
      "refs": [
-      "motra-suspension-dip"
+      "dieringe-assisted-dip"
      ]
     }
    ],
@@ -2788,7 +2798,7 @@
      },
      "refs": [
       "strengthlog-assisted-dip",
-      "fitbod-assisted-dip"
+      "ms-band-dip"
      ]
     }
    ],
@@ -3047,7 +3057,7 @@
      },
      "refs": [
       "strengthlog-assisted-dip",
-      "fitbod-assisted-dip"
+      "ms-band-dip"
      ]
     }
    ],
@@ -4635,7 +4645,7 @@
       {
        "t": 0.0,
        "phase": "Top",
-       "note": "Hands on the edge behind you, arms straight, heels on a second bench. The knees are almost straight.",
+       "note": "Hands on the edge behind you, arms straight, heels on a second bench. The knees bend a little.",
        "refs": [
         "nasm-bench-dip",
         "catalyst-bench-dip"
@@ -4820,7 +4830,7 @@
      "looks": "The chest drops toward the thighs.",
      "fix": "Stay upright; let your elbows do the movement.",
      "why": "The lean moves work from the triceps to the chest and shoulders.",
-     "phase": "Bottom",
+     "phase": "Top",
      "pose": {
       "trunk": 20
      },
@@ -4850,7 +4860,7 @@
     {
      "t": 0.0,
      "phase": "Top",
-     "note": "Hands on the edge behind you, arms straight, heels on a second bench. The knees are almost straight.",
+     "note": "Hands on the edge behind you, arms straight, heels on a second bench. The knees bend a little.",
      "refs": [
       "nasm-bench-dip",
       "catalyst-bench-dip"
@@ -5034,7 +5044,7 @@
      "looks": "The chest drops toward the thighs.",
      "fix": "Stay upright; let your elbows do the movement.",
      "why": "The lean moves work from the triceps to the chest and shoulders.",
-     "phase": "Bottom",
+     "phase": "Top",
      "pose": {
       "trunk": 20
      },
@@ -5064,7 +5074,7 @@
     {
      "t": 0.0,
      "phase": "Top",
-     "note": "One hand on each bench, arms straight, heels on the third bench. The knees are almost straight.",
+     "note": "One hand on each bench, arms straight, heels on the third bench. The knees bend a little.",
      "refs": [
       "jefit-three-bench-dip"
      ],
@@ -5247,7 +5257,7 @@
      "looks": "The chest drops toward the thighs.",
      "fix": "Stay upright; let your elbows do the movement.",
      "why": "The lean moves work from the triceps to the chest and shoulders.",
-     "phase": "Bottom",
+     "phase": "Top",
      "pose": {
       "trunk": 20
      },
@@ -5277,7 +5287,7 @@
     {
      "t": 0.0,
      "phase": "Top",
-     "note": "One hand on each bench, arms straight, heels on the third bench. The knees are almost straight.",
+     "note": "One hand on each bench, arms straight, heels on the third bench. The knees bend a little.",
      "refs": [
       "jefit-three-bench-dip"
      ],
@@ -5450,7 +5460,7 @@
      "looks": "The chest drops toward the thighs.",
      "fix": "Stay upright; let your elbows do the movement.",
      "why": "The lean moves work from the triceps to the chest and shoulders.",
-     "phase": "Bottom",
+     "phase": "Top",
      "pose": {
       "trunk": 20
      },
@@ -5480,7 +5490,7 @@
     {
      "t": 0.0,
      "phase": "Top",
-     "note": "Hands on the edge behind you, arms straight, heels on a second bench. The knees are almost straight.",
+     "note": "Hands on the edge behind you, arms straight, heels on a second bench. The knees bend a little.",
      "refs": [
       "nasm-bench-dip",
       "catalyst-bench-dip"
@@ -5654,7 +5664,7 @@
      "looks": "The chest drops toward the thighs.",
      "fix": "Stay upright; let your elbows do the movement.",
      "why": "The lean moves work from the triceps to the chest and shoulders.",
-     "phase": "Bottom",
+     "phase": "Top",
      "pose": {
       "trunk": 20
      },
@@ -5859,7 +5869,7 @@
      "looks": "The chest drops toward the thighs.",
      "fix": "Stay upright; let your elbows do the movement.",
      "why": "The lean moves work from the triceps to the chest and shoulders.",
-     "phase": "Bottom",
+     "phase": "Top",
      "pose": {
       "trunk": 20
      },
@@ -6137,7 +6147,7 @@
      "looks": "The chest drops toward the thighs.",
      "fix": "Stay upright; let your elbows do the movement.",
      "why": "The lean moves work from the triceps to the chest and shoulders.",
-     "phase": "Bottom",
+     "phase": "Top",
      "pose": {
       "trunk": 20
      },
@@ -6315,7 +6325,7 @@
       {
        "t": 0.0,
        "phase": "Top",
-       "note": "Hands on the edge behind you, arms straight, heels on a second bench. The knees are almost straight.",
+       "note": "Hands on the edge behind you, arms straight, heels on a second bench. The knees bend a little.",
        "refs": [
         "nasm-bench-dip",
         "catalyst-bench-dip"
@@ -6490,7 +6500,7 @@
      "looks": "The chest drops toward the thighs.",
      "fix": "Stay upright; let your elbows do the movement.",
      "why": "The lean moves work from the triceps to the chest and shoulders.",
-     "phase": "Bottom",
+     "phase": "Top",
      "pose": {
       "trunk": 20
      },

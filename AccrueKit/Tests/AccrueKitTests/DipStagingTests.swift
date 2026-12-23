@@ -186,12 +186,86 @@ struct DipStagingTests {
                 #expect(knee < most, "\(id) knee \(knee)")
             }
             #expect(try sweep(frames, "foot.r", 1) < 0.005 && sweep(frames, "foot.r", 2) < 0.005, "\(id)")
+            // The legs bend a little more in the middle of the move than in the held postures.
+            let plan = try staged(id)
+            for key in try guide(id).keyframes where key.phase != nil {
+                let knee = try bend(plan.frame(at: key.t).body, "femur.r", "shin.r", "foot.r")
+                #expect(knee < 35, "\(id) \(key.phase ?? "") knee \(knee)")
+            }
+        }
+    }
+
+    /// How deep a round weight is inside the hips, the waist, the ribs or the chest, metres.
+    private func depthInTrunk(_ p: PropPiece, _ f: BodyFrame) -> Double {
+        let bones = Set(["pelvis", "lumbar", "thorax"])
+        let rods = body.bulk(f.rotations.mapValues { Body3D.M($0) },
+                             f.heads.filter { bones.contains($0.key) }.mapValues { Body3D.V($0) }, walls: false)
+        let turn = Body3D.M(p.rotation), c = Body3D.V(p.center)
+        var deepest = -1.0
+        for end in [-0.5, 0, 0.5] {
+            for k in 0..<36 {
+                let a = Double(k) * .pi / 18
+                let q = c + turn * Body3D.V(cos(a) * p.size[0] / 2, sin(a) * p.size[0] / 2, end * p.size[2])
+                for rod in rods {
+                    let line = rod.b - rod.a, u = min(1, max(0, (q - rod.a).dot(line) / max(1e-9, line.dot(line))))
+                    let d = q - (rod.a + line * u)
+                    deepest = max(deepest, rod.ra - d.dot(d).squareRoot())
+                }
+            }
+        }
+        return deepest
+    }
+
+    @Test func weightOnTheLapStaysOutOfTheBelly() throws {
+        for id in ["0830", "1754", "4728", "4729"] {
+            let base = try guide(id)
+            for variation in [nil] + base.variations.map(\.id) {
+                let g = base.with(variation: variation), plan = PropPlan(guide: g, body: body)
+                var frames = (0...24).map { plan.frame(at: Double($0) / 24) }
+                for m in g.steps.flatMap(\.mistakes) {
+                    guard let pose = m.pose, let hold = g.hold(of: m.phase) else { continue }
+                    frames.append(plan.frame(at: hold.lowerBound, fault: pose))
+                }
+                for (i, f) in frames.enumerated() {
+                    let weights = f.props.filter { $0.shape == .cylinder && ($0.finish == .plate || $0.finish == .dark) }
+                    #expect(!weights.isEmpty)
+                    for w in weights {
+                        let depth = depthInTrunk(w, f.body)
+                        #expect(depth < 0.025, "\(id) \(variation ?? "") frame \(i) \(depth)")
+                    }
+                }
+            }
+        }
+    }
+
+    @Test func leanPictureChangesOnlyTheTrunk() throws {
+        for id in ["0129", "0812", "0830", "1753", "1754", "2346", "3387", "4728", "4729"] {
+            let g = try guide(id), plan = PropPlan(guide: g, body: body)
+            let m = try #require(g.steps.flatMap(\.mistakes).first { $0.id == "lean" }, "\(id)")
+            let t = try #require(g.hold(of: m.phase)).lowerBound
+            let right = plan.frame(at: t).body, wrong = plan.frame(at: t, fault: try #require(m.pose)).body
+            let a = try bend(right, "humerus.r", "ulna.r", "hand.r"), b = try bend(wrong, "humerus.r", "ulna.r", "hand.r")
+            #expect(abs(a - b) < 3, "\(id) elbow \(a) \(b)")
+            #expect(try at(right, "neck")[1] - at(wrong, "neck")[1] > 0.1, "\(id)")
+        }
+    }
+
+    @Test func shruggedShouldersStayUnderTheParallelHandles() throws {
+        for id in ["0015", "0253"] {
+            let g = try guide(id), plan = PropPlan(guide: g, body: body)
+            for m in g.steps.flatMap(\.mistakes) where m.id == "shrug" {
+                let hold = try #require(g.hold(of: m.phase))
+                let f = plan.frame(at: hold.lowerBound, fault: try #require(m.pose)).body
+                for s in ["r", "l"] {
+                    #expect(try at(f, "humerus.\(s)")[2] < at(f, "f3a.\(s)")[2], "\(id)")
+                }
+            }
         }
     }
 
     @Test func overBarDipsAreBalancedOverTheBar() throws {
         // The Korean dip has the bar behind the body: the legs cannot bring all the weight back over it.
-        for (id, top, low) in [("2462", 0.035, 0.06), ("3313", 0.035, 0.06), ("3288", 0.09, 0.09)] {
+        for (id, top, low) in [("2462", 0.035, 0.06), ("3313", 0.035, 0.06), ("3288", 0.075, 0.075)] {
             let plan = try staged(id)
             for key in try guide(id).keyframes where key.phase != nil {
                 let d = try overBar(plan.frame(at: key.t).body)
