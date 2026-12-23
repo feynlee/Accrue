@@ -112,7 +112,7 @@ struct BodyweightStagingTests {
             var high = -Double.infinity, low = Double.infinity
             let all = try frames(plan, id)
             let start = try point(all[0], "f3a.r")
-            for f in all {
+            for (i, f) in all.enumerated() {
                 for (s, x) in [("r", -half), ("l", half)] {
                     // Each hand stays closed on its own bar and does not slide along it.
                     let k = try point(f, "f3a.\(s)")
@@ -120,7 +120,8 @@ struct BodyweightStagingTests {
                     #expect(abs(k[1] - start[1]) < 0.01)
                     // The arm stays above the bar: elbow and shoulder over the hand.
                     #expect(try point(f, "ulna.\(s)")[2] > bar + 0.1)
-                    #expect(try point(f, "humerus.\(s)")[2] > bar + 0.12)
+                    // The picture of a dip that is too deep brings the shoulder close to the bar's height.
+                    #expect(try point(f, "humerus.\(s)")[2] > bar + (i <= 24 ? 0.12 : 0.03), "\(id) frame \(i)")
                     // The legs hang between the bars, clear of the floor.
                     for bone in ["femur", "shin", "foot", "toes"] {
                         let p = try point(f, "\(bone).\(s)")

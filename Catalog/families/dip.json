@@ -4547,7 +4547,154 @@
      }
     }
    ],
-   "variations": [],
+   "variations": [
+    {
+     "id": "weighted-bench-knees-bent",
+     "name": "Knees bent",
+     "note": "The feet are flat and closer to the bench. The arm path is the same.",
+     "why": "The legs carry more weight, so it is easier. Start here if you are new to dips.",
+     "refs": [
+      "catalyst-bench-dip",
+      "healthline-bench-dip"
+     ],
+     "stage": "knees bent",
+     "keyframes": [
+      {
+       "t": 0.0,
+       "phase": "Top",
+       "note": "Hands on the edge behind you, arms straight, knees bent, feet flat. Hips just in front of the edge.",
+       "refs": [
+        "catalyst-bench-dip",
+        "healthline-bench-dip"
+       ],
+       "trunk": 0,
+       "hipFlex": 82,
+       "kneeFlex": 75,
+       "shoulderFlex": -30,
+       "shoulderAbd": 15,
+       "shoulderRot": 0,
+       "elbowFlex": 4,
+       "wristExt": 85,
+       "scapula": {
+        "protraction": -0.3,
+        "elevation": -0.4,
+        "upRot": 0
+       }
+      },
+      {
+       "t": 0.5,
+       "phase": "Bottom",
+       "note": "Elbows about 90 degrees and straight back; upper arms level. The hips pass close to the edge.",
+       "refs": [
+        "mckenzie2022a",
+        "catalyst-bench-dip"
+       ],
+       "trunk": 8,
+       "hipFlex": 100,
+       "kneeFlex": 95,
+       "shoulderFlex": -80,
+       "shoulderAbd": 18,
+       "shoulderRot": 5,
+       "elbowFlex": 92,
+       "wristExt": 85,
+       "scapula": {
+        "protraction": -0.1,
+        "elevation": -0.1,
+        "upRot": -5
+       }
+      },
+      {
+       "t": 1.0,
+       "trunk": 0,
+       "hipFlex": 82,
+       "kneeFlex": 75,
+       "shoulderFlex": -30,
+       "shoulderAbd": 15,
+       "shoulderRot": 0,
+       "elbowFlex": 4,
+       "wristExt": 85,
+       "scapula": {
+        "protraction": -0.3,
+        "elevation": -0.4,
+        "upRot": 0
+       }
+      }
+     ]
+    },
+    {
+     "id": "weighted-bench-feet-raised",
+     "name": "Feet on a second bench",
+     "note": "The heels rest on a second bench of the same height.",
+     "why": "The arms carry more weight, so it is harder.",
+     "refs": [
+      "nasm-bench-dip",
+      "catalyst-bench-dip"
+     ],
+     "stage": "legs elevated",
+     "keyframes": [
+      {
+       "t": 0.0,
+       "phase": "Top",
+       "note": "Hands on the edge behind you, arms straight, heels on a second bench. The knees are almost straight.",
+       "refs": [
+        "nasm-bench-dip",
+        "catalyst-bench-dip"
+       ],
+       "trunk": 0,
+       "hipFlex": 82,
+       "kneeFlex": 10,
+       "shoulderFlex": -30,
+       "shoulderAbd": 15,
+       "shoulderRot": 0,
+       "elbowFlex": 4,
+       "wristExt": 85,
+       "scapula": {
+        "protraction": -0.3,
+        "elevation": -0.4,
+        "upRot": 0
+       }
+      },
+      {
+       "t": 0.5,
+       "phase": "Bottom",
+       "note": "Elbows about 90 degrees and straight back, upper arms level. The heels stay on the far bench.",
+       "refs": [
+        "mckenzie2022a",
+        "nasm-bench-dip"
+       ],
+       "trunk": 8,
+       "hipFlex": 100,
+       "kneeFlex": 10,
+       "shoulderFlex": -80,
+       "shoulderAbd": 18,
+       "shoulderRot": 5,
+       "elbowFlex": 92,
+       "wristExt": 85,
+       "scapula": {
+        "protraction": -0.1,
+        "elevation": -0.1,
+        "upRot": -5
+       }
+      },
+      {
+       "t": 1.0,
+       "trunk": 0,
+       "hipFlex": 82,
+       "kneeFlex": 10,
+       "shoulderFlex": -30,
+       "shoulderAbd": 15,
+       "shoulderRot": 0,
+       "elbowFlex": 4,
+       "wristExt": 85,
+       "scapula": {
+        "protraction": -0.3,
+        "elevation": -0.4,
+        "upRot": 0
+       }
+      }
+     ]
+    }
+   ],
    "muscles": {
     "primary": [
      "triceps"
@@ -5800,7 +5947,81 @@
      }
     }
    ],
-   "variations": [],
+   "variations": [
+    {
+     "id": "chairs-knees-bent",
+     "name": "Knees bent",
+     "note": "The feet are flat and closer to the chairs. The arm path is the same.",
+     "why": "The legs carry more weight, so it is easier. Start here if you are new to dips.",
+     "refs": [
+      "catalyst-bench-dip",
+      "healthline-bench-dip"
+     ],
+     "stage": "knees bent",
+     "keyframes": [
+      {
+       "t": 0.0,
+       "phase": "Top",
+       "note": "One hand on each seat, fingers forward, arms straight. Knees bent, feet flat.",
+       "refs": [
+        "catalyst-bench-dip",
+        "healthline-bench-dip"
+       ],
+       "trunk": 0,
+       "hipFlex": 82,
+       "kneeFlex": 75,
+       "shoulderFlex": -30,
+       "shoulderAbd": 15,
+       "shoulderRot": 0,
+       "elbowFlex": 4,
+       "wristExt": 85,
+       "scapula": {
+        "protraction": -0.3,
+        "elevation": -0.4,
+        "upRot": 0
+       }
+      },
+      {
+       "t": 0.5,
+       "phase": "Bottom",
+       "note": "Elbows about 90 degrees and straight back; upper arms level. The hips go down between the chairs.",
+       "refs": [
+        "mckenzie2022a",
+        "catalyst-bench-dip"
+       ],
+       "trunk": 8,
+       "hipFlex": 100,
+       "kneeFlex": 95,
+       "shoulderFlex": -80,
+       "shoulderAbd": 18,
+       "shoulderRot": 5,
+       "elbowFlex": 92,
+       "wristExt": 85,
+       "scapula": {
+        "protraction": -0.1,
+        "elevation": -0.1,
+        "upRot": -5
+       }
+      },
+      {
+       "t": 1.0,
+       "trunk": 0,
+       "hipFlex": 82,
+       "kneeFlex": 75,
+       "shoulderFlex": -30,
+       "shoulderAbd": 15,
+       "shoulderRot": 0,
+       "elbowFlex": 4,
+       "wristExt": 85,
+       "scapula": {
+        "protraction": -0.3,
+        "elevation": -0.4,
+        "upRot": 0
+       }
+      }
+     ]
+    }
+   ],
    "muscles": {
     "primary": [
      "triceps"
@@ -6401,7 +6622,137 @@
      }
     }
    ],
-   "variations": [],
+   "variations": [
+    {
+     "id": "weighted-lean-forward",
+     "name": "Lean forward for the chest",
+     "note": "Lean the trunk about 37 degrees at the bottom and let the elbows open to about 30 degrees.",
+     "why": "The lean brings in more chest. Use it when the chest is your goal.",
+     "refs": [
+      "ms-band-dip",
+      "mckenzie2022b"
+     ],
+     "keyframes": [
+      {
+       "t": 0.0,
+       "phase": "Top",
+       "note": "Arms straight, hands just outside the hips. Shoulders down, away from the ears.",
+       "refs": [
+        "stronglifts-dips",
+        "e3rehab-dips"
+       ],
+       "trunk": 12,
+       "hipFlex": 10,
+       "kneeFlex": 60,
+       "shoulderFlex": -5,
+       "shoulderAbd": 15,
+       "shoulderRot": 0,
+       "elbowFlex": 5,
+       "wristExt": 85,
+       "scapula": {
+        "protraction": 0,
+        "elevation": -0.5,
+        "upRot": 0
+       }
+      },
+      {
+       "t": 0.33,
+       "phase": "Lower",
+       "note": "Elbows bend back and the trunk leans forward. The forearms stay upright over the hands.",
+       "refs": [
+        "stronglifts-dips",
+        "mckenzie2022b"
+       ],
+       "trunk": 26,
+       "hipFlex": 16,
+       "kneeFlex": 60,
+       "shoulderFlex": -40,
+       "shoulderAbd": 26,
+       "shoulderRot": 5,
+       "elbowFlex": 60,
+       "wristExt": 85,
+       "scapula": {
+        "protraction": 0.1,
+        "elevation": -0.35,
+        "upRot": -3
+       }
+      },
+      {
+       "t": 0.6,
+       "phase": "Bottom",
+       "note": "Trunk leans about 37 degrees. Shoulders just below the elbows, upper arms about 30 degrees from the sides.",
+       "refs": [
+        "mckenzie2022b",
+        "stronglifts-dips"
+       ],
+       "trunk": 40,
+       "hipFlex": 24,
+       "kneeFlex": 60,
+       "shoulderFlex": -68,
+       "shoulderAbd": 32,
+       "shoulderRot": 9,
+       "elbowFlex": 112,
+       "wristExt": 85,
+       "scapula": {
+        "protraction": 0.2,
+        "elevation": -0.2,
+        "upRot": -5
+       }
+      },
+      {
+       "t": 0.8,
+       "phase": "Press",
+       "note": "Push the bars down. The body comes up on the same path, elbows still back.",
+       "refs": [
+        "stronglifts-dips",
+        "e3rehab-dips"
+       ],
+       "trunk": 26,
+       "hipFlex": 16,
+       "kneeFlex": 60,
+       "shoulderFlex": -40,
+       "shoulderAbd": 26,
+       "shoulderRot": 5,
+       "elbowFlex": 60,
+       "wristExt": 85,
+       "scapula": {
+        "protraction": 0.1,
+        "elevation": -0.35,
+        "upRot": -3
+       }
+      },
+      {
+       "t": 1.0,
+       "trunk": 12,
+       "hipFlex": 10,
+       "kneeFlex": 60,
+       "shoulderFlex": -5,
+       "shoulderAbd": 15,
+       "shoulderRot": 0,
+       "elbowFlex": 5,
+       "wristExt": 85,
+       "scapula": {
+        "protraction": 0,
+        "elevation": -0.5,
+        "upRot": 0
+       }
+      }
+     ],
+     "muscles": {
+      "primary": [
+       "chest",
+       "triceps",
+       "front-delts"
+      ],
+      "secondary": [
+       "serratus-anterior",
+       "lower-traps",
+       "pec-minor",
+       "abs"
+      ]
+     }
+    }
+   ],
    "muscles": {
     "primary": [
      "triceps"
