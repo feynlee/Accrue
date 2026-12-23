@@ -1,0 +1,265 @@
+import Foundation
+import Testing
+@testable import AccrueKit
+
+/// The triceps extensions: the elbow has the angle that the text gives, only the forearm moves, the
+/// hands hold the equipment, and cables, bands and weights stay out of the body.
+struct TricepsStagingTests {
+    typealias V = Body3D.V
+
+    let body = Body3D(rig: try! BodyRig.bundled())
+    let catalog = try! Catalog.bundled()
+
+    /// The exercises of the family whose demo the app shows.
+    private var shown: [Exercise] {
+        catalog.exercises.filter { $0.familyID == "triceps-extension" && !$0.hidden && !$0.demoPending }
+    }
+
+    private func guide(_ id: String) throws -> HowToGuide {
+        let ex = try #require(catalog.exercises.first { $0.id == id }, "\(id)")
+        return try #require(catalog.howTo(for: ex))
+    }
+
+    private func arms(_ id: String) throws -> (HowToGuide, TricepsStaging) {
+        let g = try guide(id)
+        return (g, try #require(Stagings.make(g, body) as? TricepsStaging, "\(id)"))
+    }
+
+    private func at(_ f: BodyFrame, _ bone: String) throws -> V { V(try #require(f.heads[bone], "\(bone)")) }
+
+    private func bend(_ f: BodyFrame, _ s: String) throws -> Double {
+        let e = try at(f, "ulna.\(s)"), a = (e - (try at(f, "humerus.\(s)"))).unit, b = (try at(f, "hand.\(s)") - e).unit
+        return acos(max(-1, min(1, a.dot(b)))) * 180 / .pi
+    }
+
+    private func loop(_ g: HowToGuide, _ n: Int = 24) -> [JointPose] {
+        (0...n).map { Figure.smooth(g.keyframes, at: Double($0) / Double(n)) }
+    }
+
+    /// The postures and the mistakes.
+    private func held(_ g: HowToGuide) -> [JointPose] {
+        g.keyframes.map(\.pose) + g.steps.flatMap(\.mistakes).compactMap { m in
+            m.pose.map { Figure.applying($0, to: Figure.smooth(g.keyframes, at: g.faultT)) }
+        }
+    }
+
+    @Test func eachShownExerciseHasAStagingOfThisFamily() throws {
+        #expect(shown.count > 110)
+        for ex in shown {
+            let g = try #require(catalog.howTo(for: ex))
+            let made = Stagings.make(g, body)
+            #expect(made is TricepsStaging || made is TricepsBodyweightStaging, "\(ex.id) \(ex.name)")
+            #expect(g.subtypeID != nil && g.keyframes.allSatisfy { $0.phase == nil || $0.note != nil }, "\(ex.id)")
+        }
+    }
+
+    /// The picture has the elbow angle of the keyframe, and the wrist is straight.
+    @Test func theElbowHasTheAngleOfTheKeyframe() throws {
+        for ex in shown {
+            let g = try #require(catalog.howTo(for: ex))
+            guard let staging = Stagings.make(g, body) as? TricepsStaging else { continue }
+            for key in g.keyframes {
+                let f = staging.frame(key.pose).body
+                for s in staging.setup.sides {
+                    let want = TricepsStaging.angle(key.pose, "elbowFlex", s), is_ = try bend(f, s)
+                    #expect(abs(want - is_) < 5, "\(ex.id) \(key.phase ?? "") \(s): \(is_) for \(want)")
+                    let fore = (try at(f, "hand.\(s)") - (try at(f, "ulna.\(s)"))).unit
+                    let hand = (try at(f, "f3a.\(s)") - (try at(f, "hand.\(s)"))).unit
+                    #expect(acos(max(-1, min(1, fore.dot(hand)))) * 180 / .pi < 40, "\(ex.id) \(key.phase ?? "") \(s) wrist")
+                }
+            }
+        }
+    }
+
+    /// Where the keyframes keep the upper arm still, the elbow does not travel.
+    @Test func onlyTheForearmMoves() throws {
+        for ex in shown {
+            let g = try #require(catalog.howTo(for: ex))
+            guard let staging = Stagings.make(g, body) as? TricepsStaging else { continue }
+            let still = Set(g.keyframes.map { [$0.pose.angles["shoulderFlex"] ?? 0, $0.pose.angles["shoulderAbd"] ?? 0] }).count == 1
+            guard still else { continue }
+            let first = staging.frame(g.keyframes[0].pose).body
+            for pose in loop(g, 12) {
+                let f = staging.frame(pose).body
+                for s in staging.setup.sides {
+                    #expect((try at(f, "ulna.\(s)") - (try at(first, "ulna.\(s)"))).length < 0.012, "\(ex.id) \(s)")
+                }
+                for foot in ["foot.r", "foot.l"] {
+                    #expect((try at(f, foot) - (try at(first, foot))).length < 0.005, "\(ex.id) \(foot)")
+                }
+            }
+        }
+    }
+
+    /// Each working hand is closed on what it holds.
+    @Test func theHandsHoldTheEquipment() throws {
+        for ex in shown {
+            let g = try #require(catalog.howTo(for: ex))
+            guard let staging = Stagings.make(g, body) as? TricepsStaging else { continue }
+            switch staging.setup.load {
+            case .none, .oneDumbbell, .oneBottle, .oneKettlebell, .plate: continue
+            default: break
+            }
+            for pose in loop(g, 8) + held(g) {
+                let p = staging.pose(pose)
+                for s in staging.setup.sides {
+                    let k = try #require(p.h["f3a.\(s)"]), fist = try #require(p.fists[s]), line = try #require(p.across[s]).unit
+                    let d = k - fist
+                    #expect((d - line * d.dot(line)).length < 0.07, "\(ex.id) \(s)")
+                }
+            }
+        }
+    }
+
+    /// No cable and no band goes through the trunk, the neck or the head in a posture or between two.
+    @Test func cablesAndBandsStayOutOfTheBody() throws {
+        for ex in shown {
+            let g = try #require(catalog.howTo(for: ex))
+            guard let staging = Stagings.make(g, body) as? TricepsStaging else { continue }
+            let band: Bool
+            switch staging.setup.load {
+            case .cable: band = false
+            case .band: band = true
+            default: continue
+            }
+            for (i, pose) in loop(g, 12).enumerated() {
+                let p = staging.pose(pose), rods = body.bulk(p.g, p.h, walls: false)
+                for piece in staging.frame(pose).props where piece.shape == .cylinder && (band ? piece.finish == .accent : piece.finish == .cable) {
+                    let axis = V.axis(of: piece), c = V(piece.center)
+                    let way = Body3D.wayOut(c, axis: axis, half: piece.size[2] / 2, radius: 0, of: rods, front: Body3D.forward)
+                    #expect((way?.length ?? 0) < 0.02, "\(ex.id) at \(i): \(way?.length ?? 0)")
+                }
+            }
+        }
+    }
+
+    /// The stack goes up as the arms straighten, and never below its rest.
+    @Test func theStackRisesWithThePush() throws {
+        for id in ["0201", "0200", "1723", "0194", "3040", "0187", "4545"] {
+            let (g, staging) = try arms(id)
+            let ends = g.keyframes.map { key -> Double in
+                let p = staging.pose(key.pose), e = staging.eyes(p)
+                return e.map { ($0.value - (staging.stations[$0.key]?.wheel ?? V(0, 0, 0))).length }.max() ?? 0
+            }
+            let bends = g.keyframes.map { $0.pose.angles["elbowFlex"] ?? 0 }
+            let low = try #require(zip(bends, ends).max { $0.0 < $1.0 }).1, high = try #require(zip(bends, ends).min { $0.0 < $1.0 }).1
+            #expect(high > low + 0.1, "\(id): \(low) to \(high)")
+        }
+    }
+
+    /// The long head: the arm is at the side, level or overhead as the exercise says.
+    @Test func theUpperArmPointsWhereTheExerciseSaysItDoes() throws {
+        // Degrees from straight down, forward.
+        for (id, low, high) in [("0201", -5.0, 25.0), ("0389", 160, 185), ("0109", 160, 185), ("0060", 172, 188), ("1720", 195, 218),
+                                ("0449", 180, 200), ("2186", 172, 188), ("3040", 80, 105), ("0354", -95, -80), ("0333", -95, -80)] {
+            let (g, staging) = try arms(id)
+            for key in g.keyframes {
+                let f = staging.frame(key.pose).body
+                let d = (try at(f, "ulna.r") - (try at(f, "humerus.r"))).unit
+                var a = atan2(-d.y, -d.z) * 180 / .pi
+                if low > 150, a < 0 { a += 360 }
+                #expect(a > low && a < high, "\(id) \(key.phase ?? ""): \(a)")
+            }
+        }
+    }
+
+    /// A bar, a dumbbell or a bottle never touches the head.
+    @Test func theWeightStaysClearOfTheHead() throws {
+        for ex in shown {
+            let g = try #require(catalog.howTo(for: ex))
+            guard let staging = Stagings.make(g, body) as? TricepsStaging else { continue }
+            switch staging.setup.load {
+            case .bar, .ezBar, .dumbbells, .lever: break
+            default: continue
+            }
+            for (i, pose) in loop(g).enumerated() {
+                let (f, props) = staging.frame(pose)
+                let head = try at(f, "head"), up = (head - (try at(f, "neck"))).unit
+                let centre = head + up * 0.09
+                for piece in props where piece.shape == .cylinder && !staging.fixed.contains(piece) {
+                    let axis = V.axis(of: piece), d = centre - V(piece.center), t = max(-piece.size[2] / 2, min(piece.size[2] / 2, d.dot(axis)))
+                    let gap = (d - axis * t).length - piece.size[0] / 2
+                    #expect(gap > 0.085, "\(ex.id) at \(i): \(gap)")
+                }
+            }
+        }
+    }
+
+    /// Two arms that take turns: one full rep on the right, then one on the left.
+    @Test func alternatingArmsTakeTurns() throws {
+        for id in ["1729", "1739", "1730", "6148"] {
+            let (g, staging) = try arms(id)
+            let work = g.keyframes.dropLast().map { ($0.pose.angles["elbowFlex"] ?? 0, TricepsStaging.angle($0.pose, "elbowFlex", "l")) }
+            #expect(work.count == 4)
+            #expect(work[0] == work[2] && work[0].0 == work[0].1, "\(id)")
+            #expect(work[1].0 != work[0].0 && work[1].1 == work[0].1, "\(id) right")
+            #expect(work[3].1 != work[0].1 && work[3].0 == work[0].0, "\(id) left")
+            let rest = staging.frame(g.keyframes[0].pose).body, right = staging.frame(g.keyframes[1].pose).body
+            #expect((try at(rest, "hand.l") - (try at(right, "hand.l"))).length < 0.01, "\(id)")
+        }
+    }
+
+    /// The bar of a lever machine turns about its axle, and its plates go up with the push.
+    @Test func theLeverTurnsOnItsAxle() throws {
+        for id in ["0607", "7864"] {
+            let (g, staging) = try arms(id)
+            let axle = try #require(staging.axle)
+            var reach: [Double] = [], plate: [Double] = []
+            for pose in loop(g) {
+                let p = staging.pose(pose), r = try #require(p.fists["r"])
+                reach.append(V(0, r.y - axle.y, r.z - axle.z).length)
+                plate.append(try #require(staging.frame(pose).props.last { $0.finish == .plate }).center[2])
+            }
+            #expect((reach.max() ?? 1) - (reach.min() ?? 0) < 0.004, "\(id)")
+            let bent = g.keyframes.max { ($0.pose.angles["elbowFlex"] ?? 0) < ($1.pose.angles["elbowFlex"] ?? 0) }
+            let start = try #require(bent)
+            let low = try #require(staging.frame(start.pose).props.last { $0.finish == .plate }).center[2]
+            #expect(abs(low - (plate.min() ?? 0)) < 0.01 && (plate.max() ?? 0) > low + 0.1, "\(id)")
+        }
+    }
+
+    /// The hands and the feet (or the knees) stay where they are, and the body is one line.
+    @Test func theBodyMovesAsOneLine() throws {
+        for id in ["0137", "4893", "1771", "1191", "0816", "4803", "4804", "5876"] {
+            let g = try guide(id), staging = try #require(Stagings.make(g, body) as? TricepsBodyweightStaging, "\(id)")
+            let first = staging.frame(g.keyframes[0].pose).body, straps = staging.setup.hands == .straps
+            for (i, pose) in loop(g).enumerated() {
+                let f = staging.frame(pose).body
+                for s in ["r", "l"] {
+                    if straps {
+                        var grip = try at(f, "hand.\(s)") - TricepsBodyweightStaging.anchor
+                        grip.x = 0
+                        #expect(abs(grip.length - staging.strap) < 0.12, "\(id) \(i)")
+                    } else {
+                        #expect((try at(f, "hand.\(s)") - (try at(first, "hand.\(s)"))).length < (staging.setup.knees || id == "0137" || id == "1191" ? 0.006 : 0.12), "\(id) \(i) \(s)")
+                    }
+                    let foot = staging.setup.knees ? "shin.\(s)" : "toes.\(s)"
+                    #expect((try at(f, foot) - (try at(first, foot))).length < 0.02, "\(id) \(i) \(foot)")
+                    #expect(try at(f, "ulna.\(s)").z > 0.03, "\(id) \(i) elbow")
+                }
+                let knee = try at(f, "shin.r"), hip = try at(f, "femur.r"), shoulder = try at(f, "humerus.r")
+                var a = hip - knee, b = shoulder - hip
+                a.x = 0
+                b.x = 0
+                #expect(acos(min(1, a.unit.dot(b.unit))) * 180 / .pi < 8, "\(id) \(i) line")
+            }
+            #expect(staging.frame(g.keyframes[1].pose).body.heads["head"]![2] < first.heads["head"]![2] - 0.08, "\(id)")
+        }
+    }
+
+    /// In a forearm plank the forearm lies on the floor, the elbow below the shoulder.
+    @Test func thePlankRestsOnTheForearms() throws {
+        for id in ["0137", "4893"] {
+            let g = try guide(id), staging = try #require(Stagings.make(g, body) as? TricepsBodyweightStaging)
+            let f = staging.frame(g.keyframes[1].pose).body
+            let elbow = try at(f, "ulna.r"), shoulder = try at(f, "humerus.r"), wrist = try at(f, "hand.r")
+            #expect(elbow.z < 0.075 && abs(elbow.y - shoulder.y) < 0.06, "\(id) \(elbow) \(shoulder)")
+            #expect(abs(elbow.z - wrist.z) < 0.05, "\(id)")
+        }
+    }
+}
+
+private extension Body3D.V {
+    /// The long axis of a cylinder.
+    static func axis(of piece: PropPiece) -> Body3D.V { (Body3D.M(piece.rotation) * Body3D.V(0, 0, 1)).unit }
+}
