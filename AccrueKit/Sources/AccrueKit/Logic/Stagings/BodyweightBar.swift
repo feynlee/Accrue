@@ -250,7 +250,8 @@ struct BarHangStaging: BodyStaging {
             case .under: (across, pole) = (V(m, 0, 0), thorax * V(-m * 0.12, -0.7, -1))
             case .neutral: (across, pole) = (V(0, -1, 0), thorax * V(-m * 0.2, -0.5, -1))
             }
-            body.hold(s, hand, at: hold(s), across: across, pole: pole, &g, h)
+            let clear = body.clearPole(s, at: hold(s), pole: pole, g, h) { body.hold(s, hand, at: hold(s), across: across, pole: $0, &$1, h) }
+            body.hold(s, hand, at: hold(s), across: across, pole: clear, &g, h)
         }
         h = body.place(g, root: root)
         var props = loaded ? BarHoldKit.beltPlate(body, g, h) : []

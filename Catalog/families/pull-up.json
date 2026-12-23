@@ -14685,6 +14685,7 @@
           "fix": "Pull the shoulder blade down a little and keep it there.",
           "why": "A fully relaxed one-arm hang loads the shoulder joint, not the muscles.",
           "pose": {
+            "shoulderAbdL": 18,
             "scapula": {
               "elevation": 2.2
             }
@@ -14770,6 +14771,10 @@
           "shoulderFlex": 165,
           "shoulderAbd": 25,
           "elbowFlex": 3,
+          "shoulderFlexL": 165,
+          "shoulderAbdL": 25,
+          "elbowFlexL": 3,
+          "forearmL": 80,
           "scapula": {
             "protraction": 0.1,
             "elevation": 0.2,
@@ -14824,6 +14829,10 @@
           "shoulderFlex": 165,
           "shoulderAbd": 25,
           "elbowFlex": 3,
+          "shoulderFlexL": 165,
+          "shoulderAbdL": 25,
+          "elbowFlexL": 3,
+          "forearmL": 80,
           "scapula": {
             "protraction": 0.1,
             "elevation": 0.2,
@@ -14871,6 +14880,10 @@
           "shoulderFlex": 165,
           "shoulderAbd": 25,
           "elbowFlex": 3,
+          "shoulderFlexL": 165,
+          "shoulderAbdL": 25,
+          "elbowFlexL": 3,
+          "forearmL": 80,
           "scapula": {
             "protraction": 0.1,
             "elevation": 0.2,

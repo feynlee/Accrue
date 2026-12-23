@@ -61,6 +61,8 @@ struct HangHoldStaging: BodyStaging {
     static let towelOut = 0.42
     /// A raised arm holds: keyframe shoulder flexion at least this, degrees.
     static let raised = 110.0
+    /// In a hang that changes hands, an arm raised less than this (degrees) is on its way down.
+    static let hanging = 160.0
     /// An arm bent less than this (degrees) while the other bends far more only helps.
     static let helpBend = 25.0
     /// A neck bent forward this far (degrees) takes the head in front of the bar.
@@ -356,6 +358,16 @@ struct HangHoldStaging: BodyStaging {
             centre = V((r > l ? -1 : 1) * Self.sideShift * min(1, abs(r - l) / Self.sideBend), 0, z)
             ways = [V(1, 0, 0), V(0, 1, 0)]
         }
+        if case .either = hands, holds.count == 2 {
+            // On the way to one hand the weight goes over to the hand that stays while the other arm comes down.
+            let flex = pose.angles["shoulderFlex"] ?? 0
+            let up = ["r": flex, "l": pose.angles["shoulderFlexL"] ?? flex]
+            if let free = up.min(by: { $0.value < $1.value }), free.value < Self.hanging, let stay = holds.first(where: { $0.side != free.key }) {
+                loose = [free.key]
+                centre = V(stay.at.x * min(1, (Self.hanging - free.value) / (Self.hanging - Self.raised)), 0, z)
+                ways = [V(1, 0, 0), V(0, 1, 0)]
+            }
+        }
         // The chin comes over the bar (or up to the hands on rings) at the top of the pull;
         // the face stays behind the bar and clear of the working fist. Not for a pull behind
         // the neck, a hang from a board, or a rope.
@@ -412,7 +424,11 @@ struct HangHoldStaging: BodyStaging {
             default: fallback = grip == .under ? thorax * V(-m * 0.12, -0.7, -1) : thorax * V(-m * 0.5, -0.15, -1)
             }
             let pole = HoldFit.pole(hold.side, h, hold: hold.at, fallback: fallback)
-            body.hold(hold.side, hand, at: hold.at, across: hold.across, pole: pole, &g, h)
+            // (On a bar from front to back the head and the arms pass it on opposite sides: the keyframe says where.)
+            let clear = gear == .lengthwise ? pole : body.clearPole(hold.side, at: hold.at, pole: pole, g, h) {
+                body.hold(hold.side, hand, at: hold.at, across: hold.across, pole: $0, &$1, h)
+            }
+            body.hold(hold.side, hand, at: hold.at, across: hold.across, pole: clear, &g, h)
         }
         h = body.place(g, root: root)
         if hands == .wrist, let soft, let wrist = h["hand.r"], let elbow = h["ulna.r"] {
