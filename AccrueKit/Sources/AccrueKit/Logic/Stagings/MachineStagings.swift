@@ -23,7 +23,7 @@ enum MachineStagings {
         case "bench-press", "overhead-press", "lat-pulldown": return MachinePressStaging(guide, body)
         case "dip": return DipStagings.make(guide, body)
         case "pull-up": return MachineAssistStaging(guide, body)
-        case "biceps-curl", "triceps-extension": return MachineArmLeverStaging(guide, body)
+        case "biceps-curl": return MachineArmLeverStaging(guide, body)
         case "hip-abduction", "hip-adduction": return MachineHipSwingStaging(guide, body)
         case "row": return MachinePressStaging(guide, body) ?? MachineForkLeverStaging(guide, body)
         case "deadlift", "hip-thrust-bridge": return MachineForkLeverStaging(guide, body)

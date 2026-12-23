@@ -45,12 +45,14 @@
       "cue": "Move only your forearms.",
       "why": "If the shoulder moves, other muscles help and the triceps work less.",
       "refs": [
+        "setforset-pushdown",
+        "strengthlog-pushdown",
         "ace-pressdown"
       ]
     },
     {
       "joint": "long head",
-      "cue": "Keep your upper arms at your sides.",
+      "cue": "Keep your upper arm at your sides.",
       "why": "With the arm down, the long head gives the most force of the three heads.",
       "refs": [
         "kholinne2018"
@@ -61,6 +63,8 @@
       "cue": "Keep your wrists straight.",
       "why": "The load then goes through the forearm and not through a bent wrist.",
       "refs": [
+        "setforset-pushdown",
+        "strengthlog-pushdown",
         "ace-pressdown"
       ]
     }
@@ -88,6 +92,8 @@
         "bad": "> 15"
       },
       "refs": [
+        "setforset-pushdown",
+        "strengthlog-pushdown",
         "ace-pressdown"
       ]
     },
@@ -99,7 +105,8 @@
       "why": "Your body weight moves the load and not the triceps.",
       "pose": {
         "trunk": 28,
-        "hipFlex": 22
+        "hipFlex": 22,
+        "shoulderFlex": 12
       },
       "phase": "Straight",
       "detect": {
@@ -107,6 +114,8 @@
         "bad": "> 10"
       },
       "refs": [
+        "setforset-pushdown",
+        "strengthlog-pushdown",
         "ace-pressdown"
       ]
     },
@@ -125,6 +134,8 @@
         "bad": "> 15"
       },
       "refs": [
+        "setforset-pushdown",
+        "strengthlog-pushdown",
         "ace-pressdown"
       ]
     }
@@ -183,12 +194,14 @@
           "cue": "Move only your forearms.",
           "why": "If the shoulder moves, other muscles help and the triceps work less.",
           "refs": [
+            "setforset-pushdown",
+            "strengthlog-pushdown",
             "ace-pressdown"
           ]
         },
         {
           "joint": "long head",
-          "cue": "Keep your upper arms at your sides.",
+          "cue": "Keep your upper arm at your sides.",
           "why": "With the arm down, the long head gives the most force of the three heads.",
           "refs": [
             "kholinne2018"
@@ -199,6 +212,8 @@
           "cue": "Keep your wrists straight.",
           "why": "The load then goes through the forearm and not through a bent wrist.",
           "refs": [
+            "setforset-pushdown",
+            "strengthlog-pushdown",
             "ace-pressdown"
           ]
         }
@@ -219,6 +234,8 @@
             "bad": "> 15"
           },
           "refs": [
+            "setforset-pushdown",
+            "strengthlog-pushdown",
             "ace-pressdown"
           ]
         },
@@ -230,7 +247,8 @@
           "why": "Your body weight moves the load and not the triceps.",
           "pose": {
             "trunk": 28,
-            "hipFlex": 22
+            "hipFlex": 22,
+            "shoulderFlex": 12
           },
           "phase": "Straight",
           "detect": {
@@ -238,6 +256,8 @@
             "bad": "> 10"
           },
           "refs": [
+            "setforset-pushdown",
+            "strengthlog-pushdown",
             "ace-pressdown"
           ]
         },
@@ -256,6 +276,8 @@
             "bad": "> 15"
           },
           "refs": [
+            "setforset-pushdown",
+            "strengthlog-pushdown",
             "ace-pressdown"
           ]
         }
@@ -283,6 +305,8 @@
           },
           "note": "Elbows bent about 100°, upper arms beside the body. The forearms are a little above level.",
           "refs": [
+            "setforset-pushdown",
+            "strengthlog-pushdown",
             "ace-pressdown"
           ]
         },
@@ -308,6 +332,8 @@
           },
           "note": "Arms straight, the bar in front of the thighs. The upper arms did not move.",
           "refs": [
+            "setforset-pushdown",
+            "strengthlog-pushdown",
             "ace-pressdown"
           ]
         },
@@ -359,12 +385,14 @@
           "cue": "Move only your forearms.",
           "why": "If the shoulder moves, other muscles help and the triceps work less.",
           "refs": [
+            "setforset-pushdown",
+            "strengthlog-pushdown",
             "ace-pressdown"
           ]
         },
         {
           "joint": "long head",
-          "cue": "Keep your upper arms at your sides.",
+          "cue": "Keep your upper arm at your sides.",
           "why": "With the arm down, the long head gives the most force of the three heads.",
           "refs": [
             "kholinne2018"
@@ -375,6 +403,8 @@
           "cue": "Keep your wrists straight.",
           "why": "The load then goes through the forearm and not through a bent wrist.",
           "refs": [
+            "setforset-pushdown",
+            "strengthlog-pushdown",
             "ace-pressdown"
           ]
         }
@@ -395,6 +425,8 @@
             "bad": "> 15"
           },
           "refs": [
+            "setforset-pushdown",
+            "strengthlog-pushdown",
             "ace-pressdown"
           ]
         },
@@ -406,7 +438,8 @@
           "why": "Your body weight moves the load and not the triceps.",
           "pose": {
             "trunk": 28,
-            "hipFlex": 22
+            "hipFlex": 22,
+            "shoulderFlex": 12
           },
           "phase": "Straight",
           "detect": {
@@ -414,6 +447,8 @@
             "bad": "> 10"
           },
           "refs": [
+            "setforset-pushdown",
+            "strengthlog-pushdown",
             "ace-pressdown"
           ]
         },
@@ -432,6 +467,8 @@
             "bad": "> 15"
           },
           "refs": [
+            "setforset-pushdown",
+            "strengthlog-pushdown",
             "ace-pressdown"
           ]
         }
@@ -459,6 +496,8 @@
           },
           "note": "Elbows bent about 100°, upper arms beside the body. The forearms are a little above level.",
           "refs": [
+            "setforset-pushdown",
+            "strengthlog-pushdown",
             "ace-pressdown"
           ]
         },
@@ -484,6 +523,8 @@
           },
           "note": "Arms straight. The rope ends are apart, beside the front of the thighs.",
           "refs": [
+            "setforset-pushdown",
+            "strengthlog-pushdown",
             "ace-pressdown"
           ]
         },
@@ -535,12 +576,14 @@
           "cue": "Move only your forearms.",
           "why": "If the shoulder moves, other muscles help and the triceps work less.",
           "refs": [
+            "setforset-pushdown",
+            "strengthlog-pushdown",
             "ace-pressdown"
           ]
         },
         {
           "joint": "long head",
-          "cue": "Keep your upper arms at your sides.",
+          "cue": "Keep your upper arm at your sides.",
           "why": "With the arm down, the long head gives the most force of the three heads.",
           "refs": [
             "kholinne2018"
@@ -551,6 +594,8 @@
           "cue": "Keep your wrists straight.",
           "why": "The load then goes through the forearm and not through a bent wrist.",
           "refs": [
+            "setforset-pushdown",
+            "strengthlog-pushdown",
             "ace-pressdown"
           ]
         }
@@ -571,6 +616,8 @@
             "bad": "> 15"
           },
           "refs": [
+            "setforset-pushdown",
+            "strengthlog-pushdown",
             "ace-pressdown"
           ]
         },
@@ -582,7 +629,8 @@
           "why": "Your body weight moves the load and not the triceps.",
           "pose": {
             "trunk": 28,
-            "hipFlex": 22
+            "hipFlex": 22,
+            "shoulderFlex": 12
           },
           "phase": "Straight",
           "detect": {
@@ -590,6 +638,8 @@
             "bad": "> 10"
           },
           "refs": [
+            "setforset-pushdown",
+            "strengthlog-pushdown",
             "ace-pressdown"
           ]
         },
@@ -608,6 +658,8 @@
             "bad": "> 15"
           },
           "refs": [
+            "setforset-pushdown",
+            "strengthlog-pushdown",
             "ace-pressdown"
           ]
         }
@@ -635,6 +687,8 @@
           },
           "note": "Elbows bent about 100°, upper arms beside the body. The forearms are a little above level.",
           "refs": [
+            "setforset-pushdown",
+            "strengthlog-pushdown",
             "ace-pressdown"
           ]
         },
@@ -660,6 +714,8 @@
           },
           "note": "Arms straight, the bar in front of the thighs. The upper arms did not move.",
           "refs": [
+            "setforset-pushdown",
+            "strengthlog-pushdown",
             "ace-pressdown"
           ]
         },
@@ -711,12 +767,14 @@
           "cue": "Move only your forearms.",
           "why": "If the shoulder moves, other muscles help and the triceps work less.",
           "refs": [
+            "setforset-pushdown",
+            "strengthlog-pushdown",
             "ace-pressdown"
           ]
         },
         {
           "joint": "long head",
-          "cue": "Keep your upper arms at your sides.",
+          "cue": "Keep your upper arm at your sides.",
           "why": "With the arm down, the long head gives the most force of the three heads.",
           "refs": [
             "kholinne2018"
@@ -727,6 +785,8 @@
           "cue": "Keep your wrists straight.",
           "why": "The load then goes through the forearm and not through a bent wrist.",
           "refs": [
+            "setforset-pushdown",
+            "strengthlog-pushdown",
             "ace-pressdown"
           ]
         }
@@ -747,6 +807,8 @@
             "bad": "> 15"
           },
           "refs": [
+            "setforset-pushdown",
+            "strengthlog-pushdown",
             "ace-pressdown"
           ]
         },
@@ -758,7 +820,8 @@
           "why": "Your body weight moves the load and not the triceps.",
           "pose": {
             "trunk": 28,
-            "hipFlex": 22
+            "hipFlex": 22,
+            "shoulderFlex": 12
           },
           "phase": "Straight",
           "detect": {
@@ -766,6 +829,8 @@
             "bad": "> 10"
           },
           "refs": [
+            "setforset-pushdown",
+            "strengthlog-pushdown",
             "ace-pressdown"
           ]
         },
@@ -784,6 +849,8 @@
             "bad": "> 15"
           },
           "refs": [
+            "setforset-pushdown",
+            "strengthlog-pushdown",
             "ace-pressdown"
           ]
         }
@@ -811,6 +878,8 @@
           },
           "note": "Elbows bent about 100°, upper arms beside the body. The forearms are a little above level.",
           "refs": [
+            "setforset-pushdown",
+            "strengthlog-pushdown",
             "ace-pressdown"
           ]
         },
@@ -836,6 +905,8 @@
           },
           "note": "Arms straight, the V bar in front of the thighs. The upper arms did not move.",
           "refs": [
+            "setforset-pushdown",
+            "strengthlog-pushdown",
             "ace-pressdown"
           ]
         },
@@ -887,12 +958,14 @@
           "cue": "Move only your forearms.",
           "why": "If the shoulder moves, other muscles help and the triceps work less.",
           "refs": [
+            "setforset-pushdown",
+            "strengthlog-pushdown",
             "ace-pressdown"
           ]
         },
         {
           "joint": "long head",
-          "cue": "Keep your upper arms at your sides.",
+          "cue": "Keep your upper arm at your sides.",
           "why": "With the arm down, the long head gives the most force of the three heads.",
           "refs": [
             "kholinne2018"
@@ -903,6 +976,8 @@
           "cue": "Keep your wrists straight.",
           "why": "The load then goes through the forearm and not through a bent wrist.",
           "refs": [
+            "setforset-pushdown",
+            "strengthlog-pushdown",
             "ace-pressdown"
           ]
         }
@@ -923,6 +998,8 @@
             "bad": "> 15"
           },
           "refs": [
+            "setforset-pushdown",
+            "strengthlog-pushdown",
             "ace-pressdown"
           ]
         },
@@ -934,7 +1011,8 @@
           "why": "Your body weight moves the load and not the triceps.",
           "pose": {
             "trunk": 28,
-            "hipFlex": 22
+            "hipFlex": 22,
+            "shoulderFlex": 12
           },
           "phase": "Straight",
           "detect": {
@@ -942,6 +1020,8 @@
             "bad": "> 10"
           },
           "refs": [
+            "setforset-pushdown",
+            "strengthlog-pushdown",
             "ace-pressdown"
           ]
         },
@@ -960,6 +1040,8 @@
             "bad": "> 15"
           },
           "refs": [
+            "setforset-pushdown",
+            "strengthlog-pushdown",
             "ace-pressdown"
           ]
         }
@@ -987,6 +1069,8 @@
           },
           "note": "Elbows bent about 100°, palms up. The upper arms are beside the body.",
           "refs": [
+            "setforset-pushdown",
+            "strengthlog-pushdown",
             "ace-pressdown"
           ]
         },
@@ -1012,6 +1096,8 @@
           },
           "note": "Arms straight, palms forward, the bar in front of the thighs.",
           "refs": [
+            "setforset-pushdown",
+            "strengthlog-pushdown",
             "ace-pressdown"
           ]
         },
@@ -1063,12 +1149,14 @@
           "cue": "Move only your forearms.",
           "why": "If the shoulder moves, other muscles help and the triceps work less.",
           "refs": [
+            "setforset-pushdown",
+            "strengthlog-pushdown",
             "ace-pressdown"
           ]
         },
         {
           "joint": "long head",
-          "cue": "Keep your upper arms at your sides.",
+          "cue": "Keep your upper arm at your sides.",
           "why": "With the arm down, the long head gives the most force of the three heads.",
           "refs": [
             "kholinne2018"
@@ -1079,6 +1167,8 @@
           "cue": "Keep your wrists straight.",
           "why": "The load then goes through the forearm and not through a bent wrist.",
           "refs": [
+            "setforset-pushdown",
+            "strengthlog-pushdown",
             "ace-pressdown"
           ]
         }
@@ -1099,6 +1189,8 @@
             "bad": "> 15"
           },
           "refs": [
+            "setforset-pushdown",
+            "strengthlog-pushdown",
             "ace-pressdown"
           ]
         },
@@ -1110,7 +1202,8 @@
           "why": "Your body weight moves the load and not the triceps.",
           "pose": {
             "trunk": 28,
-            "hipFlex": 22
+            "hipFlex": 22,
+            "shoulderFlex": 12
           },
           "phase": "Straight",
           "detect": {
@@ -1118,6 +1211,8 @@
             "bad": "> 10"
           },
           "refs": [
+            "setforset-pushdown",
+            "strengthlog-pushdown",
             "ace-pressdown"
           ]
         },
@@ -1136,6 +1231,8 @@
             "bad": "> 15"
           },
           "refs": [
+            "setforset-pushdown",
+            "strengthlog-pushdown",
             "ace-pressdown"
           ]
         }
@@ -1163,6 +1260,8 @@
           },
           "note": "Elbows bent about 100°, palms up. The upper arms are beside the body.",
           "refs": [
+            "setforset-pushdown",
+            "strengthlog-pushdown",
             "ace-pressdown"
           ]
         },
@@ -1188,6 +1287,8 @@
           },
           "note": "Arms straight, palms forward, the bar in front of the thighs.",
           "refs": [
+            "setforset-pushdown",
+            "strengthlog-pushdown",
             "ace-pressdown"
           ]
         },
@@ -1248,12 +1349,12 @@
           "why": "If the shoulder moves, other muscles help and the triceps work less.",
           "refs": [
             "ptech-armblaster",
-            "ace-pressdown"
+            "setforset-pushdown"
           ]
         },
         {
           "joint": "long head",
-          "cue": "Keep your upper arms at your sides.",
+          "cue": "Keep your upper arm at your sides.",
           "why": "With the arm down, the long head gives the most force of the three heads.",
           "refs": [
             "kholinne2018"
@@ -1287,7 +1388,8 @@
           "why": "Your body weight moves the load and not the triceps.",
           "pose": {
             "trunk": 28,
-            "hipFlex": 22
+            "hipFlex": 22,
+            "shoulderFlex": 12
           },
           "phase": "Straight",
           "detect": {
@@ -1296,7 +1398,7 @@
           },
           "refs": [
             "ptech-armblaster",
-            "ace-pressdown"
+            "setforset-pushdown"
           ]
         },
         {
@@ -1315,7 +1417,7 @@
           },
           "refs": [
             "ptech-armblaster",
-            "ace-pressdown"
+            "setforset-pushdown"
           ]
         }
       ],
@@ -1343,7 +1445,7 @@
           "note": "Upper arms rest on the plate just above the elbows. Elbows bent about 100°.",
           "refs": [
             "ptech-armblaster",
-            "ace-pressdown"
+            "setforset-pushdown"
           ]
         },
         {
@@ -1369,7 +1471,7 @@
           "note": "Arms straight. The upper arms still press back on the plate.",
           "refs": [
             "ptech-armblaster",
-            "ace-pressdown"
+            "setforset-pushdown"
           ]
         },
         {
@@ -1429,12 +1531,12 @@
           "why": "If the shoulder moves, other muscles help and the triceps work less.",
           "refs": [
             "ptech-armblaster",
-            "ace-pressdown"
+            "setforset-pushdown"
           ]
         },
         {
           "joint": "long head",
-          "cue": "Keep your upper arms at your sides.",
+          "cue": "Keep your upper arm at your sides.",
           "why": "With the arm down, the long head gives the most force of the three heads.",
           "refs": [
             "kholinne2018"
@@ -1468,7 +1570,8 @@
           "why": "Your body weight moves the load and not the triceps.",
           "pose": {
             "trunk": 28,
-            "hipFlex": 22
+            "hipFlex": 22,
+            "shoulderFlex": 12
           },
           "phase": "Straight",
           "detect": {
@@ -1477,7 +1580,7 @@
           },
           "refs": [
             "ptech-armblaster",
-            "ace-pressdown"
+            "setforset-pushdown"
           ]
         },
         {
@@ -1496,7 +1599,7 @@
           },
           "refs": [
             "ptech-armblaster",
-            "ace-pressdown"
+            "setforset-pushdown"
           ]
         }
       ],
@@ -1524,7 +1627,7 @@
           "note": "Upper arms rest on the plate just above the elbows. Elbows bent about 100°, palms up.",
           "refs": [
             "ptech-armblaster",
-            "ace-pressdown"
+            "setforset-pushdown"
           ]
         },
         {
@@ -1550,7 +1653,7 @@
           "note": "Arms straight, palms forward. The upper arms still press back on the plate.",
           "refs": [
             "ptech-armblaster",
-            "ace-pressdown"
+            "setforset-pushdown"
           ]
         },
         {
@@ -1583,30 +1686,32 @@
       "setup": [
         "Put one handle on the high pulley. Hold it with your palm down. Put your other hand on your hip.",
         "Stand with your feet hip width apart, your knees soft and your back straight. Lean forward a little.",
-        "Hold your upper arms beside your body. Your forearms point forward and up a little."
+        "Hold your upper arm beside your body. Your forearm points forward and up a little."
       ],
       "steps": [
         {
           "phase": "Start",
-          "text": "Bend your elbows to about 100° and hold the handle in front of your chest."
+          "text": "Bend your elbow to about 100° and hold the handle in front of your chest."
         },
         {
           "phase": "Straight",
-          "text": "Straighten your elbows and push the handle down. Keep your upper arms still."
+          "text": "Straighten your elbow and push the handle down. Keep your upper arm still."
         }
       ],
       "cues": [
         {
           "joint": "upper arm",
-          "cue": "Move only your forearms.",
+          "cue": "Move only your forearm.",
           "why": "If the shoulder moves, other muscles help and the triceps work less.",
           "refs": [
+            "setforset-pushdown",
+            "strengthlog-pushdown",
             "ace-pressdown"
           ]
         },
         {
           "joint": "long head",
-          "cue": "Keep your upper arms at your sides.",
+          "cue": "Keep your upper arm at your sides.",
           "why": "With the arm down, the long head gives the most force of the three heads.",
           "refs": [
             "kholinne2018"
@@ -1617,6 +1722,8 @@
           "cue": "Keep your wrists straight.",
           "why": "The load then goes through the forearm and not through a bent wrist.",
           "refs": [
+            "setforset-pushdown",
+            "strengthlog-pushdown",
             "ace-pressdown"
           ]
         }
@@ -1624,9 +1731,9 @@
       "mistakes": [
         {
           "id": "elbows-drift",
-          "name": "Elbows move forward",
-          "looks": "The elbows come forward and up at the start of each rep.",
-          "fix": "Hold your elbows beside your ribs. Use less weight.",
+          "name": "Elbow moves forward",
+          "looks": "The elbow comes forward and up at the start of each rep.",
+          "fix": "Hold your elbow beside your ribs. Use less weight.",
           "why": "The shoulders then move the weight and the triceps work less.",
           "pose": {
             "shoulderFlex": 38
@@ -1637,6 +1744,8 @@
             "bad": "> 15"
           },
           "refs": [
+            "setforset-pushdown",
+            "strengthlog-pushdown",
             "ace-pressdown"
           ]
         },
@@ -1648,7 +1757,8 @@
           "why": "Your body weight moves the load and not the triceps.",
           "pose": {
             "trunk": 28,
-            "hipFlex": 22
+            "hipFlex": 22,
+            "shoulderFlex": 12
           },
           "phase": "Straight",
           "detect": {
@@ -1656,14 +1766,16 @@
             "bad": "> 10"
           },
           "refs": [
+            "setforset-pushdown",
+            "strengthlog-pushdown",
             "ace-pressdown"
           ]
         },
         {
           "id": "partial",
-          "name": "Elbows stay bent",
-          "looks": "You stop before your arms are straight.",
-          "fix": "Push until your arms are straight. Do not snap the elbows.",
+          "name": "Elbow stays bent",
+          "looks": "You stop before your arm is straight.",
+          "fix": "Push until your arm is straight. Do not snap the elbow.",
           "why": "You leave out the last part of the movement.",
           "pose": {
             "elbowFlex": 42
@@ -1674,6 +1786,8 @@
             "bad": "> 15"
           },
           "refs": [
+            "setforset-pushdown",
+            "strengthlog-pushdown",
             "ace-pressdown"
           ]
         }
@@ -1701,6 +1815,8 @@
           },
           "note": "Elbow bent about 100°, palm down, upper arm beside the body.",
           "refs": [
+            "setforset-pushdown",
+            "strengthlog-pushdown",
             "ace-pressdown"
           ]
         },
@@ -1726,6 +1842,8 @@
           },
           "note": "Arm straight beside the thigh. The upper arm and the trunk did not move.",
           "refs": [
+            "setforset-pushdown",
+            "strengthlog-pushdown",
             "ace-pressdown"
           ]
         },
@@ -1759,30 +1877,32 @@
       "setup": [
         "Put the rope on the high pulley. Hold one end with your thumb up. Put your other hand on your hip.",
         "Stand with your feet hip width apart, your knees soft and your back straight. Lean forward a little.",
-        "Hold your upper arms beside your body. Your forearms point forward and up a little."
+        "Hold your upper arm beside your body. Your forearm points forward and up a little."
       ],
       "steps": [
         {
           "phase": "Start",
-          "text": "Bend your elbows to about 100° and hold the rope in front of your chest."
+          "text": "Bend your elbow to about 100° and hold the rope in front of your chest."
         },
         {
           "phase": "Straight",
-          "text": "Straighten your elbows and push the rope down. Keep your upper arms still."
+          "text": "Straighten your elbow and push the rope down. Keep your upper arm still."
         }
       ],
       "cues": [
         {
           "joint": "upper arm",
-          "cue": "Move only your forearms.",
+          "cue": "Move only your forearm.",
           "why": "If the shoulder moves, other muscles help and the triceps work less.",
           "refs": [
+            "setforset-pushdown",
+            "strengthlog-pushdown",
             "ace-pressdown"
           ]
         },
         {
           "joint": "long head",
-          "cue": "Keep your upper arms at your sides.",
+          "cue": "Keep your upper arm at your sides.",
           "why": "With the arm down, the long head gives the most force of the three heads.",
           "refs": [
             "kholinne2018"
@@ -1793,6 +1913,8 @@
           "cue": "Keep your wrists straight.",
           "why": "The load then goes through the forearm and not through a bent wrist.",
           "refs": [
+            "setforset-pushdown",
+            "strengthlog-pushdown",
             "ace-pressdown"
           ]
         }
@@ -1800,9 +1922,9 @@
       "mistakes": [
         {
           "id": "elbows-drift",
-          "name": "Elbows move forward",
-          "looks": "The elbows come forward and up at the start of each rep.",
-          "fix": "Hold your elbows beside your ribs. Use less weight.",
+          "name": "Elbow moves forward",
+          "looks": "The elbow comes forward and up at the start of each rep.",
+          "fix": "Hold your elbow beside your ribs. Use less weight.",
           "why": "The shoulders then move the weight and the triceps work less.",
           "pose": {
             "shoulderFlex": 38
@@ -1813,6 +1935,8 @@
             "bad": "> 15"
           },
           "refs": [
+            "setforset-pushdown",
+            "strengthlog-pushdown",
             "ace-pressdown"
           ]
         },
@@ -1824,7 +1948,8 @@
           "why": "Your body weight moves the load and not the triceps.",
           "pose": {
             "trunk": 28,
-            "hipFlex": 22
+            "hipFlex": 22,
+            "shoulderFlex": 12
           },
           "phase": "Straight",
           "detect": {
@@ -1832,14 +1957,16 @@
             "bad": "> 10"
           },
           "refs": [
+            "setforset-pushdown",
+            "strengthlog-pushdown",
             "ace-pressdown"
           ]
         },
         {
           "id": "partial",
-          "name": "Elbows stay bent",
-          "looks": "You stop before your arms are straight.",
-          "fix": "Push until your arms are straight. Do not snap the elbows.",
+          "name": "Elbow stays bent",
+          "looks": "You stop before your arm is straight.",
+          "fix": "Push until your arm is straight. Do not snap the elbow.",
           "why": "You leave out the last part of the movement.",
           "pose": {
             "elbowFlex": 42
@@ -1850,6 +1977,8 @@
             "bad": "> 15"
           },
           "refs": [
+            "setforset-pushdown",
+            "strengthlog-pushdown",
             "ace-pressdown"
           ]
         }
@@ -1877,6 +2006,8 @@
           },
           "note": "Elbow bent about 100°, thumb up, upper arm beside the body.",
           "refs": [
+            "setforset-pushdown",
+            "strengthlog-pushdown",
             "ace-pressdown"
           ]
         },
@@ -1902,6 +2033,8 @@
           },
           "note": "Arm straight beside the thigh. The upper arm and the trunk did not move.",
           "refs": [
+            "setforset-pushdown",
+            "strengthlog-pushdown",
             "ace-pressdown"
           ]
         },
@@ -1953,12 +2086,14 @@
           "cue": "Move only your forearms.",
           "why": "If the shoulder moves, other muscles help and the triceps work less.",
           "refs": [
+            "setforset-pushdown",
+            "strengthlog-pushdown",
             "ace-pressdown"
           ]
         },
         {
           "joint": "long head",
-          "cue": "Keep your upper arms at your sides.",
+          "cue": "Keep your upper arm at your sides.",
           "why": "With the arm down, the long head gives the most force of the three heads.",
           "refs": [
             "kholinne2018"
@@ -1969,6 +2104,8 @@
           "cue": "Keep your wrists straight.",
           "why": "The load then goes through the forearm and not through a bent wrist.",
           "refs": [
+            "setforset-pushdown",
+            "strengthlog-pushdown",
             "ace-pressdown"
           ]
         }
@@ -1989,6 +2126,8 @@
             "bad": "> 15"
           },
           "refs": [
+            "setforset-pushdown",
+            "strengthlog-pushdown",
             "ace-pressdown"
           ]
         },
@@ -2000,7 +2139,8 @@
           "why": "Your body weight moves the load and not the triceps.",
           "pose": {
             "trunk": 28,
-            "hipFlex": 22
+            "hipFlex": 22,
+            "shoulderFlex": 12
           },
           "phase": "Straight",
           "detect": {
@@ -2008,6 +2148,8 @@
             "bad": "> 10"
           },
           "refs": [
+            "setforset-pushdown",
+            "strengthlog-pushdown",
             "ace-pressdown"
           ]
         },
@@ -2026,6 +2168,8 @@
             "bad": "> 15"
           },
           "refs": [
+            "setforset-pushdown",
+            "strengthlog-pushdown",
             "ace-pressdown"
           ]
         }
@@ -2053,6 +2197,8 @@
           },
           "note": "Elbows bent about 100°, upper arms beside the body, the band tight.",
           "refs": [
+            "setforset-pushdown",
+            "strengthlog-pushdown",
             "ace-pressdown"
           ]
         },
@@ -2078,6 +2224,8 @@
           },
           "note": "Arms straight, the hands beside the front of the thighs. The band is longest here.",
           "refs": [
+            "setforset-pushdown",
+            "strengthlog-pushdown",
             "ace-pressdown"
           ]
         },
@@ -2135,7 +2283,7 @@
         },
         {
           "joint": "long head",
-          "cue": "Keep your upper arms overhead.",
+          "cue": "Keep your upper arm overhead.",
           "why": "In a 12-week study the triceps grew more with the arm overhead (about 20%) than with the arm at the side (about 14%).",
           "refs": [
             "maeo2023"
@@ -2179,7 +2327,7 @@
           "why": "The shoulders then move the weight and the long head is not stretched.",
           "pose": {
             "shoulderFlex": -42,
-            "elbowFlex": -25
+            "elbowFlex": -54
           },
           "phase": "Bottom",
           "detect": {
@@ -2333,7 +2481,7 @@
         },
         {
           "joint": "long head",
-          "cue": "Keep your upper arms overhead.",
+          "cue": "Keep your upper arm overhead.",
           "why": "In a 12-week study the triceps grew more with the arm overhead (about 20%) than with the arm at the side (about 14%).",
           "refs": [
             "maeo2023"
@@ -2379,7 +2527,7 @@
           "why": "The shoulders then move the weight and the long head is not stretched.",
           "pose": {
             "shoulderFlex": -42,
-            "elbowFlex": -25
+            "elbowFlex": -54
           },
           "phase": "Bottom",
           "detect": {
@@ -2438,13 +2586,13 @@
         {
           "t": 0.0,
           "phase": "Top",
-          "trunk": 5.7,
+          "trunk": 2,
           "lumbar": -2,
-          "hipFlex": 11.5,
-          "kneeFlex": 14,
+          "hipFlex": 8,
+          "kneeFlex": 12,
           "ankleDorsi": 6,
           "hipAbd": 4,
-          "shoulderFlex": 174,
+          "shoulderFlex": 177,
           "shoulderAbd": 0,
           "shoulderRot": 0,
           "elbowFlex": 4,
@@ -2465,13 +2613,13 @@
         {
           "t": 0.5,
           "phase": "Bottom",
-          "trunk": 5.7,
+          "trunk": 2,
           "lumbar": -2,
-          "hipFlex": 11.5,
-          "kneeFlex": 14,
+          "hipFlex": 8,
+          "kneeFlex": 12,
           "ankleDorsi": 6,
           "hipAbd": 4,
-          "shoulderFlex": 174,
+          "shoulderFlex": 177,
           "shoulderAbd": 0,
           "shoulderRot": 0,
           "elbowFlex": 130,
@@ -2491,13 +2639,13 @@
         },
         {
           "t": 1.0,
-          "trunk": 5.7,
+          "trunk": 2,
           "lumbar": -2,
-          "hipFlex": 11.5,
-          "kneeFlex": 14,
+          "hipFlex": 8,
+          "kneeFlex": 12,
           "ankleDorsi": 6,
           "hipAbd": 4,
-          "shoulderFlex": 174,
+          "shoulderFlex": 177,
           "shoulderAbd": 0,
           "shoulderRot": 0,
           "elbowFlex": 4,
@@ -2543,7 +2691,7 @@
         },
         {
           "joint": "long head",
-          "cue": "Keep your upper arms overhead.",
+          "cue": "Keep your upper arm overhead.",
           "why": "In a 12-week study the triceps grew more with the arm overhead (about 20%) than with the arm at the side (about 14%).",
           "refs": [
             "maeo2023"
@@ -2731,8 +2879,8 @@
       "cues": [
         {
           "joint": "elbows",
-          "cue": "Keep your elbows close to your head.",
-          "why": "If they open, the triceps do less of the work.",
+          "cue": "Keep your elbow close to your head.",
+          "why": "If it opens, the triceps do less of the work.",
           "refs": [
             "bb-standingonearm",
             "wtguide-seatedoverhead"
@@ -2740,7 +2888,7 @@
         },
         {
           "joint": "long head",
-          "cue": "Keep your upper arms overhead.",
+          "cue": "Keep your upper arm overhead.",
           "why": "In a 12-week study the triceps grew more with the arm overhead (about 20%) than with the arm at the side (about 14%).",
           "refs": [
             "maeo2023"
@@ -2759,10 +2907,10 @@
       "mistakes": [
         {
           "id": "elbows-out",
-          "name": "Elbows point out",
-          "looks": "The elbows open wide to the sides as you lower the dumbbell.",
-          "fix": "Keep your elbows near your head. Use less weight.",
-          "why": "When the elbows open, the triceps do less of the work.",
+          "name": "Elbow points out",
+          "looks": "The elbow opens wide to the side as you lower the dumbbell.",
+          "fix": "Keep your elbow near your head. Use less weight.",
+          "why": "When the elbow opens, the triceps do less of the work.",
           "pose": {
             "shoulderAbd": 32
           },
@@ -2778,9 +2926,9 @@
         },
         {
           "id": "elbows-drop",
-          "name": "Elbows drop forward",
-          "looks": "The upper arms come down in front of your face.",
-          "fix": "Keep your upper arms beside your head.",
+          "name": "Elbow drops forward",
+          "looks": "The upper arm comes down in front of your face.",
+          "fix": "Keep your upper arm beside your head.",
           "why": "The shoulders then move the weight and the long head is not stretched.",
           "pose": {
             "shoulderFlex": -42,
@@ -2819,8 +2967,8 @@
         {
           "id": "short",
           "name": "Short range",
-          "looks": "You stop when your elbows are bent only a little.",
-          "fix": "Lower until your forearms are at least level with the floor.",
+          "looks": "You stop when your elbow is bent only a little.",
+          "fix": "Lower until your forearm is at least level with the floor.",
           "why": "You leave out the stretched part of the movement.",
           "pose": {
             "elbowFlex": -55
@@ -2840,13 +2988,13 @@
         {
           "t": 0.0,
           "phase": "Top",
-          "trunk": 5.7,
+          "trunk": 2,
           "lumbar": -2,
-          "hipFlex": 11.5,
-          "kneeFlex": 14,
+          "hipFlex": 8,
+          "kneeFlex": 12,
           "ankleDorsi": 6,
           "hipAbd": 4,
-          "shoulderFlex": 174,
+          "shoulderFlex": 177,
           "shoulderAbd": 0,
           "shoulderRot": -12,
           "elbowFlex": 4,
@@ -2866,13 +3014,13 @@
         {
           "t": 0.5,
           "phase": "Bottom",
-          "trunk": 5.7,
+          "trunk": 2,
           "lumbar": -2,
-          "hipFlex": 11.5,
-          "kneeFlex": 14,
+          "hipFlex": 8,
+          "kneeFlex": 12,
           "ankleDorsi": 6,
           "hipAbd": 4,
-          "shoulderFlex": 174,
+          "shoulderFlex": 177,
           "shoulderAbd": 0,
           "shoulderRot": -12,
           "elbowFlex": 130,
@@ -2891,13 +3039,13 @@
         },
         {
           "t": 1.0,
-          "trunk": 5.7,
+          "trunk": 2,
           "lumbar": -2,
-          "hipFlex": 11.5,
-          "kneeFlex": 14,
+          "hipFlex": 8,
+          "kneeFlex": 12,
           "ankleDorsi": 6,
           "hipAbd": 4,
-          "shoulderFlex": 174,
+          "shoulderFlex": 177,
           "shoulderAbd": 0,
           "shoulderRot": -12,
           "elbowFlex": 4,
@@ -2934,8 +3082,8 @@
       "cues": [
         {
           "joint": "elbows",
-          "cue": "Keep your elbows close to your head.",
-          "why": "If they open, the triceps do less of the work.",
+          "cue": "Keep your elbow close to your head.",
+          "why": "If it opens, the triceps do less of the work.",
           "refs": [
             "bb-standingonearm",
             "wtguide-seatedoverhead"
@@ -2943,7 +3091,7 @@
         },
         {
           "joint": "long head",
-          "cue": "Keep your upper arms overhead.",
+          "cue": "Keep your upper arm overhead.",
           "why": "In a 12-week study the triceps grew more with the arm overhead (about 20%) than with the arm at the side (about 14%).",
           "refs": [
             "maeo2023"
@@ -2962,10 +3110,10 @@
       "mistakes": [
         {
           "id": "elbows-out",
-          "name": "Elbows point out",
-          "looks": "The elbows open wide to the sides as you lower the dumbbell.",
-          "fix": "Keep your elbows near your head. Use less weight.",
-          "why": "When the elbows open, the triceps do less of the work.",
+          "name": "Elbow points out",
+          "looks": "The elbow opens wide to the side as you lower the dumbbell.",
+          "fix": "Keep your elbow near your head. Use less weight.",
+          "why": "When the elbow opens, the triceps do less of the work.",
           "pose": {
             "shoulderAbd": 32
           },
@@ -2981,9 +3129,9 @@
         },
         {
           "id": "elbows-drop",
-          "name": "Elbows drop forward",
-          "looks": "The upper arms come down in front of your face.",
-          "fix": "Keep your upper arms beside your head.",
+          "name": "Elbow drops forward",
+          "looks": "The upper arm comes down in front of your face.",
+          "fix": "Keep your upper arm beside your head.",
           "why": "The shoulders then move the weight and the long head is not stretched.",
           "pose": {
             "shoulderFlex": -42,
@@ -3022,8 +3170,8 @@
         {
           "id": "short",
           "name": "Short range",
-          "looks": "You stop when your elbows are bent only a little.",
-          "fix": "Lower until your forearms are at least level with the floor.",
+          "looks": "You stop when your elbow is bent only a little.",
+          "fix": "Lower until your forearm is at least level with the floor.",
           "why": "You leave out the stretched part of the movement.",
           "pose": {
             "elbowFlex": -55
@@ -3131,8 +3279,8 @@
       "cues": [
         {
           "joint": "elbows",
-          "cue": "Keep your elbows close to your head.",
-          "why": "If they open, the triceps do less of the work.",
+          "cue": "Keep your elbow close to your head.",
+          "why": "If it opens, the triceps do less of the work.",
           "refs": [
             "bb-standingonearm",
             "wtguide-seatedoverhead"
@@ -3140,7 +3288,7 @@
         },
         {
           "joint": "long head",
-          "cue": "Keep your upper arms overhead.",
+          "cue": "Keep your upper arm overhead.",
           "why": "In a 12-week study the triceps grew more with the arm overhead (about 20%) than with the arm at the side (about 14%).",
           "refs": [
             "maeo2023"
@@ -3159,10 +3307,10 @@
       "mistakes": [
         {
           "id": "elbows-out",
-          "name": "Elbows point out",
-          "looks": "The elbows open wide to the sides as you lower the dumbbell.",
-          "fix": "Keep your elbows near your head. Use less weight.",
-          "why": "When the elbows open, the triceps do less of the work.",
+          "name": "Elbow points out",
+          "looks": "The elbow opens wide to the side as you lower the dumbbell.",
+          "fix": "Keep your elbow near your head. Use less weight.",
+          "why": "When the elbow opens, the triceps do less of the work.",
           "pose": {
             "shoulderAbd": 32
           },
@@ -3178,9 +3326,9 @@
         },
         {
           "id": "elbows-drop",
-          "name": "Elbows drop forward",
-          "looks": "The upper arms come down in front of your face.",
-          "fix": "Keep your upper arms beside your head.",
+          "name": "Elbow drops forward",
+          "looks": "The upper arm comes down in front of your face.",
+          "fix": "Keep your upper arm beside your head.",
           "why": "The shoulders then move the weight and the long head is not stretched.",
           "pose": {
             "shoulderFlex": -42,
@@ -3219,8 +3367,8 @@
         {
           "id": "short",
           "name": "Short range",
-          "looks": "You stop when your elbows are bent only a little.",
-          "fix": "Lower until your forearms are at least level with the floor.",
+          "looks": "You stop when your elbow is bent only a little.",
+          "fix": "Lower until your forearm is at least level with the floor.",
           "why": "You leave out the stretched part of the movement.",
           "pose": {
             "elbowFlex": -55
@@ -3328,8 +3476,8 @@
       "cues": [
         {
           "joint": "elbows",
-          "cue": "Keep your elbows close to your head.",
-          "why": "If they open, the triceps do less of the work.",
+          "cue": "Keep your elbow close to your head.",
+          "why": "If it opens, the triceps do less of the work.",
           "refs": [
             "bb-standingonearm",
             "wtguide-seatedoverhead"
@@ -3337,7 +3485,7 @@
         },
         {
           "joint": "long head",
-          "cue": "Keep your upper arms overhead.",
+          "cue": "Keep your upper arm overhead.",
           "why": "In a 12-week study the triceps grew more with the arm overhead (about 20%) than with the arm at the side (about 14%).",
           "refs": [
             "maeo2023"
@@ -3356,10 +3504,10 @@
       "mistakes": [
         {
           "id": "elbows-out",
-          "name": "Elbows point out",
-          "looks": "The elbows open wide to the sides as you lower the dumbbell.",
-          "fix": "Keep your elbows near your head. Use less weight.",
-          "why": "When the elbows open, the triceps do less of the work.",
+          "name": "Elbow points out",
+          "looks": "The elbow opens wide to the side as you lower the dumbbell.",
+          "fix": "Keep your elbow near your head. Use less weight.",
+          "why": "When the elbow opens, the triceps do less of the work.",
           "pose": {
             "shoulderAbd": 32
           },
@@ -3375,9 +3523,9 @@
         },
         {
           "id": "elbows-drop",
-          "name": "Elbows drop forward",
-          "looks": "The upper arms come down in front of your face.",
-          "fix": "Keep your upper arms beside your head.",
+          "name": "Elbow drops forward",
+          "looks": "The upper arm comes down in front of your face.",
+          "fix": "Keep your upper arm beside your head.",
           "why": "The shoulders then move the weight and the long head is not stretched.",
           "pose": {
             "shoulderFlex": -42,
@@ -3416,8 +3564,8 @@
         {
           "id": "short",
           "name": "Short range",
-          "looks": "You stop when your elbows are bent only a little.",
-          "fix": "Lower until your forearms are at least level with the floor.",
+          "looks": "You stop when your elbow is bent only a little.",
+          "fix": "Lower until your forearm is at least level with the floor.",
           "why": "You leave out the stretched part of the movement.",
           "pose": {
             "elbowFlex": -55
@@ -3525,8 +3673,8 @@
       "cues": [
         {
           "joint": "elbows",
-          "cue": "Keep your elbows close to your head.",
-          "why": "If they open, the triceps do less of the work.",
+          "cue": "Keep your elbow close to your head.",
+          "why": "If it opens, the triceps do less of the work.",
           "refs": [
             "bb-standingonearm",
             "wtguide-seatedoverhead"
@@ -3534,7 +3682,7 @@
         },
         {
           "joint": "long head",
-          "cue": "Keep your upper arms overhead.",
+          "cue": "Keep your upper arm overhead.",
           "why": "In a 12-week study the triceps grew more with the arm overhead (about 20%) than with the arm at the side (about 14%).",
           "refs": [
             "maeo2023"
@@ -3553,10 +3701,10 @@
       "mistakes": [
         {
           "id": "elbows-out",
-          "name": "Elbows point out",
-          "looks": "The elbows open wide to the sides as you lower the dumbbell.",
-          "fix": "Keep your elbows near your head. Use less weight.",
-          "why": "When the elbows open, the triceps do less of the work.",
+          "name": "Elbow points out",
+          "looks": "The elbow opens wide to the side as you lower the dumbbell.",
+          "fix": "Keep your elbow near your head. Use less weight.",
+          "why": "When the elbow opens, the triceps do less of the work.",
           "pose": {
             "shoulderAbd": 32
           },
@@ -3572,9 +3720,9 @@
         },
         {
           "id": "elbows-drop",
-          "name": "Elbows drop forward",
-          "looks": "The upper arms come down in front of your face.",
-          "fix": "Keep your upper arms beside your head.",
+          "name": "Elbow drops forward",
+          "looks": "The upper arm comes down in front of your face.",
+          "fix": "Keep your upper arm beside your head.",
           "why": "The shoulders then move the weight and the long head is not stretched.",
           "pose": {
             "shoulderFlex": -42,
@@ -3613,8 +3761,8 @@
         {
           "id": "short",
           "name": "Short range",
-          "looks": "You stop when your elbows are bent only a little.",
-          "fix": "Lower until your forearms are at least level with the floor.",
+          "looks": "You stop when your elbow is bent only a little.",
+          "fix": "Lower until your forearm is at least level with the floor.",
           "why": "You leave out the stretched part of the movement.",
           "pose": {
             "elbowFlex": -55
@@ -3722,8 +3870,8 @@
       "cues": [
         {
           "joint": "elbows",
-          "cue": "Keep your elbows close to your head.",
-          "why": "If they open, the triceps do less of the work.",
+          "cue": "Keep your elbow close to your head.",
+          "why": "If it opens, the triceps do less of the work.",
           "refs": [
             "bb-standingonearm",
             "wtguide-seatedoverhead"
@@ -3731,7 +3879,7 @@
         },
         {
           "joint": "long head",
-          "cue": "Keep your upper arms overhead.",
+          "cue": "Keep your upper arm overhead.",
           "why": "In a 12-week study the triceps grew more with the arm overhead (about 20%) than with the arm at the side (about 14%).",
           "refs": [
             "maeo2023"
@@ -3750,10 +3898,10 @@
       "mistakes": [
         {
           "id": "elbows-out",
-          "name": "Elbows point out",
-          "looks": "The elbows open wide to the sides as you lower the dumbbell.",
-          "fix": "Keep your elbows near your head. Use less weight.",
-          "why": "When the elbows open, the triceps do less of the work.",
+          "name": "Elbow points out",
+          "looks": "The elbow opens wide to the side as you lower the dumbbell.",
+          "fix": "Keep your elbow near your head. Use less weight.",
+          "why": "When the elbow opens, the triceps do less of the work.",
           "pose": {
             "shoulderAbd": 32
           },
@@ -3769,9 +3917,9 @@
         },
         {
           "id": "elbows-drop",
-          "name": "Elbows drop forward",
-          "looks": "The upper arms come down in front of your face.",
-          "fix": "Keep your upper arms beside your head.",
+          "name": "Elbow drops forward",
+          "looks": "The upper arm comes down in front of your face.",
+          "fix": "Keep your upper arm beside your head.",
           "why": "The shoulders then move the weight and the long head is not stretched.",
           "pose": {
             "shoulderFlex": -42,
@@ -3810,8 +3958,8 @@
         {
           "id": "short",
           "name": "Short range",
-          "looks": "You stop when your elbows are bent only a little.",
-          "fix": "Lower until your forearms are at least level with the floor.",
+          "looks": "You stop when your elbow is bent only a little.",
+          "fix": "Lower until your forearm is at least level with the floor.",
           "why": "You leave out the stretched part of the movement.",
           "pose": {
             "elbowFlex": -55
@@ -3919,8 +4067,8 @@
       "cues": [
         {
           "joint": "elbows",
-          "cue": "Keep your elbows close to your head.",
-          "why": "If they open, the triceps do less of the work.",
+          "cue": "Keep your elbow close to your head.",
+          "why": "If it opens, the triceps do less of the work.",
           "refs": [
             "setforset-kbtriceps",
             "bb-standingonearm"
@@ -3928,7 +4076,7 @@
         },
         {
           "joint": "long head",
-          "cue": "Keep your upper arms overhead.",
+          "cue": "Keep your upper arm overhead.",
           "why": "In a 12-week study the triceps grew more with the arm overhead (about 20%) than with the arm at the side (about 14%).",
           "refs": [
             "maeo2023"
@@ -3947,10 +4095,10 @@
       "mistakes": [
         {
           "id": "elbows-out",
-          "name": "Elbows point out",
-          "looks": "The elbows open wide to the sides as you lower the kettlebell.",
-          "fix": "Keep your elbows near your head. Use less weight.",
-          "why": "When the elbows open, the triceps do less of the work.",
+          "name": "Elbow points out",
+          "looks": "The elbow opens wide to the side as you lower the kettlebell.",
+          "fix": "Keep your elbow near your head. Use less weight.",
+          "why": "When the elbow opens, the triceps do less of the work.",
           "pose": {
             "shoulderAbd": 32
           },
@@ -3966,9 +4114,9 @@
         },
         {
           "id": "elbows-drop",
-          "name": "Elbows drop forward",
-          "looks": "The upper arms come down in front of your face.",
-          "fix": "Keep your upper arms beside your head.",
+          "name": "Elbow drops forward",
+          "looks": "The upper arm comes down in front of your face.",
+          "fix": "Keep your upper arm beside your head.",
           "why": "The shoulders then move the weight and the long head is not stretched.",
           "pose": {
             "shoulderFlex": -42,
@@ -4007,8 +4155,8 @@
         {
           "id": "short",
           "name": "Short range",
-          "looks": "You stop when your elbows are bent only a little.",
-          "fix": "Lower until your forearms are at least level with the floor.",
+          "looks": "You stop when your elbow is bent only a little.",
+          "fix": "Lower until your forearm is at least level with the floor.",
           "why": "You leave out the stretched part of the movement.",
           "pose": {
             "elbowFlex": -55
@@ -4028,13 +4176,13 @@
         {
           "t": 0.0,
           "phase": "Top",
-          "trunk": 5.7,
+          "trunk": 2,
           "lumbar": -2,
-          "hipFlex": 11.5,
-          "kneeFlex": 14,
+          "hipFlex": 8,
+          "kneeFlex": 12,
           "ankleDorsi": 6,
           "hipAbd": 4,
-          "shoulderFlex": 174,
+          "shoulderFlex": 177,
           "shoulderAbd": 0,
           "shoulderRot": -12,
           "elbowFlex": 4,
@@ -4054,13 +4202,13 @@
         {
           "t": 0.5,
           "phase": "Bottom",
-          "trunk": 5.7,
+          "trunk": 2,
           "lumbar": -2,
-          "hipFlex": 11.5,
-          "kneeFlex": 14,
+          "hipFlex": 8,
+          "kneeFlex": 12,
           "ankleDorsi": 6,
           "hipAbd": 4,
-          "shoulderFlex": 174,
+          "shoulderFlex": 177,
           "shoulderAbd": 0,
           "shoulderRot": -12,
           "elbowFlex": 130,
@@ -4079,13 +4227,13 @@
         },
         {
           "t": 1.0,
-          "trunk": 5.7,
+          "trunk": 2,
           "lumbar": -2,
-          "hipFlex": 11.5,
-          "kneeFlex": 14,
+          "hipFlex": 8,
+          "kneeFlex": 12,
           "ankleDorsi": 6,
           "hipAbd": 4,
-          "shoulderFlex": 174,
+          "shoulderFlex": 177,
           "shoulderAbd": 0,
           "shoulderRot": -12,
           "elbowFlex": 4,
@@ -4132,7 +4280,7 @@
         },
         {
           "joint": "long head",
-          "cue": "Keep your upper arms overhead.",
+          "cue": "Keep your upper arm overhead.",
           "why": "In a 12-week study the triceps grew more with the arm overhead (about 20%) than with the arm at the side (about 14%).",
           "refs": [
             "maeo2023"
@@ -4337,7 +4485,7 @@
         },
         {
           "joint": "long head",
-          "cue": "Keep your upper arms overhead.",
+          "cue": "Keep your upper arm overhead.",
           "why": "In a 12-week study the triceps grew more with the arm overhead (about 20%) than with the arm at the side (about 14%).",
           "refs": [
             "maeo2023"
@@ -4541,7 +4689,7 @@
         },
         {
           "joint": "long head",
-          "cue": "Keep your upper arms overhead.",
+          "cue": "Keep your upper arm overhead.",
           "why": "In a 12-week study the triceps grew more with the arm overhead (about 20%) than with the arm at the side (about 14%).",
           "refs": [
             "maeo2023"
@@ -4641,13 +4789,13 @@
         {
           "t": 0.0,
           "phase": "Top",
-          "trunk": 5.7,
+          "trunk": 2,
           "lumbar": -2,
-          "hipFlex": 11.5,
-          "kneeFlex": 14,
+          "hipFlex": 8,
+          "kneeFlex": 12,
           "ankleDorsi": 6,
           "hipAbd": 4,
-          "shoulderFlex": 174,
+          "shoulderFlex": 177,
           "shoulderAbd": 0,
           "shoulderRot": 0,
           "elbowFlex": 4,
@@ -4667,13 +4815,13 @@
         {
           "t": 0.5,
           "phase": "Bottom",
-          "trunk": 5.7,
+          "trunk": 2,
           "lumbar": -2,
-          "hipFlex": 11.5,
-          "kneeFlex": 14,
+          "hipFlex": 8,
+          "kneeFlex": 12,
           "ankleDorsi": 6,
           "hipAbd": 4,
-          "shoulderFlex": 174,
+          "shoulderFlex": 177,
           "shoulderAbd": 0,
           "shoulderRot": 0,
           "elbowFlex": 130,
@@ -4692,13 +4840,13 @@
         },
         {
           "t": 1.0,
-          "trunk": 5.7,
+          "trunk": 2,
           "lumbar": -2,
-          "hipFlex": 11.5,
-          "kneeFlex": 14,
+          "hipFlex": 8,
+          "kneeFlex": 12,
           "ankleDorsi": 6,
           "hipAbd": 4,
-          "shoulderFlex": 174,
+          "shoulderFlex": 177,
           "shoulderAbd": 0,
           "shoulderRot": 0,
           "elbowFlex": 4,
@@ -4744,7 +4892,7 @@
         },
         {
           "joint": "long head",
-          "cue": "Keep your upper arms overhead.",
+          "cue": "Keep your upper arm overhead.",
           "why": "In a 12-week study the triceps grew more with the arm overhead (about 20%) than with the arm at the side (about 14%).",
           "refs": [
             "maeo2023"
@@ -4844,13 +4992,13 @@
         {
           "t": 0.0,
           "phase": "Top",
-          "trunk": 5.7,
+          "trunk": 2,
           "lumbar": -2,
-          "hipFlex": 11.5,
-          "kneeFlex": 14,
+          "hipFlex": 8,
+          "kneeFlex": 12,
           "ankleDorsi": 6,
           "hipAbd": 4,
-          "shoulderFlex": 174,
+          "shoulderFlex": 177,
           "shoulderAbd": 0,
           "shoulderRot": 0,
           "elbowFlex": 4,
@@ -4870,13 +5018,13 @@
         {
           "t": 0.5,
           "phase": "Bottom",
-          "trunk": 5.7,
+          "trunk": 2,
           "lumbar": -2,
-          "hipFlex": 11.5,
-          "kneeFlex": 14,
+          "hipFlex": 8,
+          "kneeFlex": 12,
           "ankleDorsi": 6,
           "hipAbd": 4,
-          "shoulderFlex": 174,
+          "shoulderFlex": 177,
           "shoulderAbd": 0,
           "shoulderRot": 0,
           "elbowFlex": 130,
@@ -4895,13 +5043,13 @@
         },
         {
           "t": 1.0,
-          "trunk": 5.7,
+          "trunk": 2,
           "lumbar": -2,
-          "hipFlex": 11.5,
-          "kneeFlex": 14,
+          "hipFlex": 8,
+          "kneeFlex": 12,
           "ankleDorsi": 6,
           "hipAbd": 4,
-          "shoulderFlex": 174,
+          "shoulderFlex": 177,
           "shoulderAbd": 0,
           "shoulderRot": 0,
           "elbowFlex": 4,
@@ -4947,7 +5095,7 @@
         },
         {
           "joint": "long head",
-          "cue": "Keep your upper arms overhead.",
+          "cue": "Keep your upper arm overhead.",
           "why": "In a 12-week study the triceps grew more with the arm overhead (about 20%) than with the arm at the side (about 14%).",
           "refs": [
             "maeo2023"
@@ -5144,7 +5292,7 @@
         },
         {
           "joint": "long head",
-          "cue": "Keep your upper arms overhead.",
+          "cue": "Keep your upper arm overhead.",
           "why": "In a 12-week study the triceps grew more with the arm overhead (about 20%) than with the arm at the side (about 14%).",
           "refs": [
             "maeo2023"
@@ -5317,7 +5465,7 @@
       "setup": [
         "Stand with your feet hip width apart and your knees soft.",
         "Hold the kettlebell by its ball with both hands.",
-        "Lift it over your head. Point your elbows forward and up, not out."
+        "Lift it over your head. Point your elbows up, not out."
       ],
       "steps": [
         {
@@ -5341,7 +5489,7 @@
         },
         {
           "joint": "long head",
-          "cue": "Keep your upper arms overhead.",
+          "cue": "Keep your upper arm overhead.",
           "why": "In a 12-week study the triceps grew more with the arm overhead (about 20%) than with the arm at the side (about 14%).",
           "refs": [
             "maeo2023"
@@ -5441,13 +5589,13 @@
         {
           "t": 0.0,
           "phase": "Top",
-          "trunk": 5.7,
+          "trunk": 2,
           "lumbar": -2,
-          "hipFlex": 11.5,
-          "kneeFlex": 14,
+          "hipFlex": 8,
+          "kneeFlex": 12,
           "ankleDorsi": 6,
           "hipAbd": 4,
-          "shoulderFlex": 174,
+          "shoulderFlex": 177,
           "shoulderAbd": 0,
           "shoulderRot": 0,
           "elbowFlex": 4,
@@ -5467,13 +5615,13 @@
         {
           "t": 0.5,
           "phase": "Bottom",
-          "trunk": 5.7,
+          "trunk": 2,
           "lumbar": -2,
-          "hipFlex": 11.5,
-          "kneeFlex": 14,
+          "hipFlex": 8,
+          "kneeFlex": 12,
           "ankleDorsi": 6,
           "hipAbd": 4,
-          "shoulderFlex": 174,
+          "shoulderFlex": 177,
           "shoulderAbd": 0,
           "shoulderRot": 0,
           "elbowFlex": 130,
@@ -5492,13 +5640,13 @@
         },
         {
           "t": 1.0,
-          "trunk": 5.7,
+          "trunk": 2,
           "lumbar": -2,
-          "hipFlex": 11.5,
-          "kneeFlex": 14,
+          "hipFlex": 8,
+          "kneeFlex": 12,
           "ankleDorsi": 6,
           "hipAbd": 4,
-          "shoulderFlex": 174,
+          "shoulderFlex": 177,
           "shoulderAbd": 0,
           "shoulderRot": 0,
           "elbowFlex": 4,
@@ -5544,7 +5692,7 @@
         },
         {
           "joint": "long head",
-          "cue": "Keep your upper arms overhead.",
+          "cue": "Keep your upper arm overhead.",
           "why": "In a 12-week study the triceps grew more with the arm overhead (about 20%) than with the arm at the side (about 14%).",
           "refs": [
             "maeo2023"
@@ -5644,13 +5792,13 @@
         {
           "t": 0.0,
           "phase": "Top",
-          "trunk": 5.7,
+          "trunk": 2,
           "lumbar": -2,
-          "hipFlex": 11.5,
-          "kneeFlex": 14,
+          "hipFlex": 8,
+          "kneeFlex": 12,
           "ankleDorsi": 6,
           "hipAbd": 4,
-          "shoulderFlex": 174,
+          "shoulderFlex": 177,
           "shoulderAbd": 0,
           "shoulderRot": 0,
           "elbowFlex": 4,
@@ -5670,13 +5818,13 @@
         {
           "t": 0.5,
           "phase": "Bottom",
-          "trunk": 5.7,
+          "trunk": 2,
           "lumbar": -2,
-          "hipFlex": 11.5,
-          "kneeFlex": 14,
+          "hipFlex": 8,
+          "kneeFlex": 12,
           "ankleDorsi": 6,
           "hipAbd": 4,
-          "shoulderFlex": 174,
+          "shoulderFlex": 177,
           "shoulderAbd": 0,
           "shoulderRot": 0,
           "elbowFlex": 130,
@@ -5695,13 +5843,13 @@
         },
         {
           "t": 1.0,
-          "trunk": 5.7,
+          "trunk": 2,
           "lumbar": -2,
-          "hipFlex": 11.5,
-          "kneeFlex": 14,
+          "hipFlex": 8,
+          "kneeFlex": 12,
           "ankleDorsi": 6,
           "hipAbd": 4,
-          "shoulderFlex": 174,
+          "shoulderFlex": 177,
           "shoulderAbd": 0,
           "shoulderRot": 0,
           "elbowFlex": 4,
@@ -5747,7 +5895,7 @@
         },
         {
           "joint": "long head",
-          "cue": "Keep your upper arms overhead.",
+          "cue": "Keep your upper arm overhead.",
           "why": "In a 12-week study the triceps grew more with the arm overhead (about 20%) than with the arm at the side (about 14%).",
           "refs": [
             "maeo2023"
@@ -5925,11 +6073,11 @@
       "steps": [
         {
           "phase": "Top",
-          "text": "Hold the hands over your head with straight arms."
+          "text": "Hold your hands over your head with straight arms."
         },
         {
           "phase": "Bottom",
-          "text": "Bend your elbows and lower the hands behind your head. Keep your upper arms still."
+          "text": "Bend your elbows and lower your hands behind your head. Keep your upper arms still."
         }
       ],
       "cues": [
@@ -5944,7 +6092,7 @@
         },
         {
           "joint": "long head",
-          "cue": "Keep your upper arms overhead.",
+          "cue": "Keep your upper arm overhead.",
           "why": "In a 12-week study the triceps grew more with the arm overhead (about 20%) than with the arm at the side (about 14%).",
           "refs": [
             "maeo2023"
@@ -6044,13 +6192,13 @@
         {
           "t": 0.0,
           "phase": "Top",
-          "trunk": 5.7,
+          "trunk": 2,
           "lumbar": -2,
-          "hipFlex": 11.5,
-          "kneeFlex": 14,
+          "hipFlex": 8,
+          "kneeFlex": 12,
           "ankleDorsi": 6,
           "hipAbd": 4,
-          "shoulderFlex": 174,
+          "shoulderFlex": 177,
           "shoulderAbd": 0,
           "shoulderRot": 0,
           "elbowFlex": 4,
@@ -6070,13 +6218,13 @@
         {
           "t": 0.5,
           "phase": "Bottom",
-          "trunk": 5.7,
+          "trunk": 2,
           "lumbar": -2,
-          "hipFlex": 11.5,
-          "kneeFlex": 14,
+          "hipFlex": 8,
+          "kneeFlex": 12,
           "ankleDorsi": 6,
           "hipAbd": 4,
-          "shoulderFlex": 174,
+          "shoulderFlex": 177,
           "shoulderAbd": 0,
           "shoulderRot": 0,
           "elbowFlex": 130,
@@ -6095,13 +6243,13 @@
         },
         {
           "t": 1.0,
-          "trunk": 5.7,
+          "trunk": 2,
           "lumbar": -2,
-          "hipFlex": 11.5,
-          "kneeFlex": 14,
+          "hipFlex": 8,
+          "kneeFlex": 12,
           "ankleDorsi": 6,
           "hipAbd": 4,
-          "shoulderFlex": 174,
+          "shoulderFlex": 177,
           "shoulderAbd": 0,
           "shoulderRot": 0,
           "elbowFlex": 4,
@@ -6147,7 +6295,7 @@
         },
         {
           "joint": "long head",
-          "cue": "Keep your upper arms overhead.",
+          "cue": "Keep your upper arm overhead.",
           "why": "In a 12-week study the triceps grew more with the arm overhead (about 20%) than with the arm at the side (about 14%).",
           "refs": [
             "maeo2023"
@@ -6344,7 +6492,7 @@
         },
         {
           "joint": "long head",
-          "cue": "Keep your upper arms overhead.",
+          "cue": "Keep your upper arm overhead.",
           "why": "In a 12-week study the triceps grew more with the arm overhead (about 20%) than with the arm at the side (about 14%).",
           "refs": [
             "maeo2023"
@@ -6517,23 +6665,23 @@
       "setup": [
         "Put the rope on the low pulley. Hold one end with one hand.",
         "Turn your back to the pulley. Put one foot in front of the other and lean forward a little.",
-        "Bring your hands behind your head. Point your elbows up."
+        "Bring your hands behind your head. Point your elbow up."
       ],
       "steps": [
         {
           "phase": "Top",
-          "text": "Hold the rope over your head with straight arms."
+          "text": "Hold the rope over your head with a straight arm."
         },
         {
           "phase": "Bottom",
-          "text": "Bend your elbows and lower the rope behind your head. Keep your upper arms still."
+          "text": "Bend your elbow and lower the rope behind your head. Keep your upper arm still."
         }
       ],
       "cues": [
         {
           "joint": "elbows",
-          "cue": "Keep your elbows close to your head.",
-          "why": "If they open, the triceps do less of the work.",
+          "cue": "Keep your elbow close to your head.",
+          "why": "If it opens, the triceps do less of the work.",
           "refs": [
             "bb-ropeoverhead",
             "strengthlog-overheadcable"
@@ -6541,7 +6689,7 @@
         },
         {
           "joint": "long head",
-          "cue": "Keep your upper arms overhead.",
+          "cue": "Keep your upper arm overhead.",
           "why": "In a 12-week study the triceps grew more with the arm overhead (about 20%) than with the arm at the side (about 14%).",
           "refs": [
             "maeo2023"
@@ -6560,10 +6708,10 @@
       "mistakes": [
         {
           "id": "elbows-out",
-          "name": "Elbows point out",
-          "looks": "The elbows open wide to the sides as you lower the rope.",
-          "fix": "Keep your elbows near your head. Use less weight.",
-          "why": "When the elbows open, the triceps do less of the work.",
+          "name": "Elbow points out",
+          "looks": "The elbow opens wide to the side as you lower the rope.",
+          "fix": "Keep your elbow near your head. Use less weight.",
+          "why": "When the elbow opens, the triceps do less of the work.",
           "pose": {
             "shoulderAbd": 32
           },
@@ -6579,9 +6727,9 @@
         },
         {
           "id": "elbows-drop",
-          "name": "Elbows drop forward",
-          "looks": "The upper arms come down in front of your face.",
-          "fix": "Keep your upper arms beside your head.",
+          "name": "Elbow drops forward",
+          "looks": "The upper arm comes down in front of your face.",
+          "fix": "Keep your upper arm beside your head.",
           "why": "The shoulders then move the weight and the long head is not stretched.",
           "pose": {
             "shoulderFlex": -42,
@@ -6620,8 +6768,8 @@
         {
           "id": "short",
           "name": "Short range",
-          "looks": "You stop when your elbows are bent only a little.",
-          "fix": "Lower until your forearms are at least level with the floor.",
+          "looks": "You stop when your elbow is bent only a little.",
+          "fix": "Lower until your forearm is at least level with the floor.",
           "why": "You leave out the stretched part of the movement.",
           "pose": {
             "elbowFlex": -55
@@ -6714,23 +6862,23 @@
       "setup": [
         "Put one handle on the low pulley. Hold it with one hand, palm back at the top.",
         "Turn your back to the pulley. Put one foot in front of the other and lean forward a little.",
-        "Bring your hands behind your head. Point your elbows up."
+        "Bring your hands behind your head. Point your elbow up."
       ],
       "steps": [
         {
           "phase": "Top",
-          "text": "Hold the handle over your head with straight arms."
+          "text": "Hold the handle over your head with a straight arm."
         },
         {
           "phase": "Bottom",
-          "text": "Bend your elbows and lower the handle behind your head. Keep your upper arms still."
+          "text": "Bend your elbow and lower the handle behind your head. Keep your upper arm still."
         }
       ],
       "cues": [
         {
           "joint": "elbows",
-          "cue": "Keep your elbows close to your head.",
-          "why": "If they open, the triceps do less of the work.",
+          "cue": "Keep your elbow close to your head.",
+          "why": "If it opens, the triceps do less of the work.",
           "refs": [
             "bb-ropeoverhead",
             "strengthlog-overheadcable"
@@ -6738,7 +6886,7 @@
         },
         {
           "joint": "long head",
-          "cue": "Keep your upper arms overhead.",
+          "cue": "Keep your upper arm overhead.",
           "why": "In a 12-week study the triceps grew more with the arm overhead (about 20%) than with the arm at the side (about 14%).",
           "refs": [
             "maeo2023"
@@ -6757,10 +6905,10 @@
       "mistakes": [
         {
           "id": "elbows-out",
-          "name": "Elbows point out",
-          "looks": "The elbows open wide to the sides as you lower the handle.",
-          "fix": "Keep your elbows near your head. Use less weight.",
-          "why": "When the elbows open, the triceps do less of the work.",
+          "name": "Elbow points out",
+          "looks": "The elbow opens wide to the side as you lower the handle.",
+          "fix": "Keep your elbow near your head. Use less weight.",
+          "why": "When the elbow opens, the triceps do less of the work.",
           "pose": {
             "shoulderAbd": 32
           },
@@ -6776,9 +6924,9 @@
         },
         {
           "id": "elbows-drop",
-          "name": "Elbows drop forward",
-          "looks": "The upper arms come down in front of your face.",
-          "fix": "Keep your upper arms beside your head.",
+          "name": "Elbow drops forward",
+          "looks": "The upper arm comes down in front of your face.",
+          "fix": "Keep your upper arm beside your head.",
           "why": "The shoulders then move the weight and the long head is not stretched.",
           "pose": {
             "shoulderFlex": -42,
@@ -6817,8 +6965,8 @@
         {
           "id": "short",
           "name": "Short range",
-          "looks": "You stop when your elbows are bent only a little.",
-          "fix": "Lower until your forearms are at least level with the floor.",
+          "looks": "You stop when your elbow is bent only a little.",
+          "fix": "Lower until your forearm is at least level with the floor.",
           "why": "You leave out the stretched part of the movement.",
           "pose": {
             "elbowFlex": -55
@@ -6934,7 +7082,7 @@
         },
         {
           "joint": "long head",
-          "cue": "Keep your upper arms overhead.",
+          "cue": "Keep your upper arm overhead.",
           "why": "In a 12-week study the triceps grew more with the arm overhead (about 20%) than with the arm at the side (about 14%).",
           "refs": [
             "maeo2023"
@@ -7106,7 +7254,7 @@
         },
         {
           "joint": "long head",
-          "cue": "Keep your upper arms overhead.",
+          "cue": "Keep your upper arm overhead.",
           "why": "In a 12-week study the triceps grew more with the arm overhead (about 20%) than with the arm at the side (about 14%).",
           "refs": [
             "maeo2023"
@@ -7278,7 +7426,7 @@
         },
         {
           "joint": "long head",
-          "cue": "Keep your upper arms overhead.",
+          "cue": "Keep your upper arm overhead.",
           "why": "In a 12-week study the triceps grew more with the arm overhead (about 20%) than with the arm at the side (about 14%).",
           "refs": [
             "maeo2023"
@@ -7297,7 +7445,7 @@
         {
           "id": "elbows-out",
           "name": "Elbow point out",
-          "looks": "The elbow opens wide to the sides.",
+          "looks": "The elbow opens wide to the side.",
           "fix": "Keep your elbow near your head.",
           "why": "When the elbow opens, the triceps do less of the work.",
           "pose": {
@@ -7314,7 +7462,7 @@
         },
         {
           "id": "elbows-drop",
-          "name": "Upper arms drop",
+          "name": "Upper arm drops",
           "looks": "The upper arm goes down toward your chest as you push.",
           "fix": "Keep your upper arm level.",
           "why": "The shoulders and the lats then move the weight.",
@@ -7458,7 +7606,7 @@
         },
         {
           "joint": "long head",
-          "cue": "Keep your upper arms at your sides.",
+          "cue": "Keep your upper arm at your sides.",
           "why": "With the arm down, the long head gives the most force of the three heads.",
           "refs": [
             "kholinne2018"
@@ -7599,27 +7747,31 @@
       "id": "rear-drive",
       "name": "Cable rear drive",
       "match": "^(cable rear drive)$",
-      "change": "Side to the pulley: the upper arm is level and the forearm opens out.",
+      "change": "Side to the pulley: the elbow goes out to the side, then the forearm opens out.",
       "setup": [
         "Set the pulley at shoulder height. Stand with your side to it.",
         "Hold the rope with the hand that is farther from the pulley.",
-        "Lift your elbow to shoulder height."
+        "Let the cable pull your arm across your chest at shoulder height."
       ],
       "steps": [
         {
-          "phase": "Start",
-          "text": "Bend your elbow and hold the rope in front of your chest."
+          "phase": "Stretch",
+          "text": "Start with your arm across your chest."
+        },
+        {
+          "phase": "Elbow out",
+          "text": "Move your elbow out to the side at shoulder height. Keep your hand in front of your chest."
         },
         {
           "phase": "Straight",
-          "text": "Straighten your elbow out to the side. Keep your upper arm level."
+          "text": "Straighten your elbow out to the side. Then let your arm return across your chest."
         }
       ],
       "cues": [
         {
-          "joint": "upper arm",
-          "cue": "Move only your forearms.",
-          "why": "If the shoulder moves, other muscles help and the triceps work less.",
+          "joint": "order",
+          "cue": "Move your elbow out first. Then straighten your arm.",
+          "why": "The rear shoulder moves the elbow and the triceps then straightens the arm.",
           "refs": [
             "wtguide-reardrive"
           ]
@@ -7682,7 +7834,32 @@
       "keyframes": [
         {
           "t": 0.0,
-          "phase": "Start",
+          "phase": "Stretch",
+          "trunk": 2,
+          "lumbar": -2,
+          "hipFlex": 8,
+          "kneeFlex": 12,
+          "ankleDorsi": 6,
+          "hipAbd": 4,
+          "shoulderFlex": 90,
+          "shoulderAbd": -30,
+          "shoulderRot": -90,
+          "elbowFlex": 35,
+          "forearm": 0,
+          "wristExt": 0,
+          "scapula": {
+            "protraction": 0.3,
+            "elevation": 0.1,
+            "upRot": 28
+          },
+          "note": "The arm reaches across the chest at shoulder height. The elbow is bent a little.",
+          "refs": [
+            "wtguide-reardrive"
+          ]
+        },
+        {
+          "t": 0.333,
+          "phase": "Elbow out",
           "trunk": 2,
           "lumbar": -2,
           "hipFlex": 8,
@@ -7700,13 +7877,13 @@
             "elevation": 0.1,
             "upRot": 28
           },
-          "note": "Upper arm level, out to the side and a little forward. The hand is in front of the other shoulder.",
+          "note": "Upper arm level, out to the side and a little forward. The hand is in front of the chest.",
           "refs": [
             "wtguide-reardrive"
           ]
         },
         {
-          "t": 0.5,
+          "t": 0.667,
           "phase": "Straight",
           "trunk": 2,
           "lumbar": -2,
@@ -7739,9 +7916,9 @@
           "ankleDorsi": 6,
           "hipAbd": 4,
           "shoulderFlex": 90,
-          "shoulderAbd": 60,
+          "shoulderAbd": -30,
           "shoulderRot": -90,
-          "elbowFlex": 125,
+          "elbowFlex": 35,
           "forearm": 0,
           "wristExt": 0,
           "scapula": {
@@ -7750,7 +7927,8 @@
             "upRot": 28
           }
         }
-      ]
+      ],
+      "seconds": 5
     },
     {
       "id": "lying-bar",
@@ -7760,7 +7938,7 @@
       "setup": [
         "Lie on a flat bench with your feet flat on the floor.",
         "Hold the bar over your shoulders, palms toward your feet, hands about shoulder width apart.",
-        "Keep your upper arms vertical."
+        "Keep your upper arms almost vertical."
       ],
       "steps": [
         {
@@ -7783,7 +7961,7 @@
         },
         {
           "joint": "upper arm",
-          "cue": "Keep your upper arms up and still.",
+          "cue": "Keep your upper arm up and still.",
           "why": "With the arm raised 90° the medial head gives more force than the long and lateral heads.",
           "refs": [
             "kholinne2018"
@@ -7862,7 +8040,7 @@
           "lumbar": -6,
           "hipFlex": 20,
           "kneeFlex": 85,
-          "shoulderFlex": 90,
+          "shoulderFlex": 86,
           "shoulderAbd": 0,
           "shoulderRot": 0,
           "elbowFlex": 4,
@@ -7885,10 +8063,10 @@
           "lumbar": -6,
           "hipFlex": 20,
           "kneeFlex": 85,
-          "shoulderFlex": 90,
+          "shoulderFlex": 86,
           "shoulderAbd": 0,
           "shoulderRot": 0,
-          "elbowFlex": 105,
+          "elbowFlex": 116,
           "forearm": 90,
           "wristExt": 0,
           "scapula": {
@@ -7896,7 +8074,7 @@
             "elevation": 0,
             "upRot": 20
           },
-          "note": "Upper arms vertical. The bar stops just above the front of the head.",
+          "note": "Upper arms almost vertical. The bar stops just above the top of the forehead (hairline).",
           "refs": [
             "ace-lyingtriceps"
           ]
@@ -7907,7 +8085,7 @@
           "lumbar": -6,
           "hipFlex": 20,
           "kneeFlex": 85,
-          "shoulderFlex": 90,
+          "shoulderFlex": 86,
           "shoulderAbd": 0,
           "shoulderRot": 0,
           "elbowFlex": 4,
@@ -7937,7 +8115,7 @@
               "lumbar": -6,
               "hipFlex": 20,
               "kneeFlex": 85,
-              "shoulderFlex": 115,
+              "shoulderFlex": 111,
               "shoulderAbd": 0,
               "shoulderRot": 0,
               "elbowFlex": 4,
@@ -7961,10 +8139,10 @@
               "lumbar": -6,
               "hipFlex": 20,
               "kneeFlex": 85,
-              "shoulderFlex": 115,
+              "shoulderFlex": 111,
               "shoulderAbd": 0,
               "shoulderRot": 0,
-              "elbowFlex": 97,
+              "elbowFlex": 108,
               "forearm": 90,
               "wristExt": 0,
               "scapula": {
@@ -7984,7 +8162,7 @@
               "lumbar": -6,
               "hipFlex": 20,
               "kneeFlex": 85,
-              "shoulderFlex": 115,
+              "shoulderFlex": 111,
               "shoulderAbd": 0,
               "shoulderRot": 0,
               "elbowFlex": 4,
@@ -8008,7 +8186,7 @@
       "setup": [
         "Lie on a flat bench with your feet flat on the floor.",
         "Hold the bar over your shoulders, palms toward your feet, hands about 20 cm apart.",
-        "Keep your upper arms vertical."
+        "Keep your upper arms almost vertical."
       ],
       "steps": [
         {
@@ -8031,7 +8209,7 @@
         },
         {
           "joint": "upper arm",
-          "cue": "Keep your upper arms up and still.",
+          "cue": "Keep your upper arm up and still.",
           "why": "With the arm raised 90° the medial head gives more force than the long and lateral heads.",
           "refs": [
             "kholinne2018"
@@ -8072,7 +8250,8 @@
           "fix": "Keep your upper arms still. Use less weight.",
           "why": "The chest and the shoulders move the weight.",
           "pose": {
-            "shoulderFlex": -38
+            "shoulderFlex": -38,
+            "shoulderAbd": 14
           },
           "phase": "Bottom",
           "detect": {
@@ -8110,7 +8289,7 @@
           "lumbar": -6,
           "hipFlex": 20,
           "kneeFlex": 85,
-          "shoulderFlex": 90,
+          "shoulderFlex": 86,
           "shoulderAbd": 0,
           "shoulderRot": 0,
           "elbowFlex": 4,
@@ -8133,10 +8312,10 @@
           "lumbar": -6,
           "hipFlex": 20,
           "kneeFlex": 85,
-          "shoulderFlex": 90,
+          "shoulderFlex": 86,
           "shoulderAbd": 0,
           "shoulderRot": 0,
-          "elbowFlex": 105,
+          "elbowFlex": 116,
           "forearm": 90,
           "wristExt": 0,
           "scapula": {
@@ -8144,7 +8323,7 @@
             "elevation": 0,
             "upRot": 20
           },
-          "note": "Upper arms vertical. The bar stops just above the front of the head.",
+          "note": "Upper arms almost vertical. The bar stops just above the top of the forehead (hairline).",
           "refs": [
             "ace-lyingtriceps"
           ]
@@ -8155,7 +8334,7 @@
           "lumbar": -6,
           "hipFlex": 20,
           "kneeFlex": 85,
-          "shoulderFlex": 90,
+          "shoulderFlex": 86,
           "shoulderAbd": 0,
           "shoulderRot": 0,
           "elbowFlex": 4,
@@ -8177,7 +8356,7 @@
       "setup": [
         "Lie on a flat bench with your feet flat on the floor.",
         "Hold the bar over your shoulders with your palms toward your face.",
-        "Keep your upper arms vertical."
+        "Keep your upper arms almost vertical."
       ],
       "steps": [
         {
@@ -8200,7 +8379,7 @@
         },
         {
           "joint": "upper arm",
-          "cue": "Keep your upper arms up and still.",
+          "cue": "Keep your upper arm up and still.",
           "why": "With the arm raised 90° the medial head gives more force than the long and lateral heads.",
           "refs": [
             "kholinne2018"
@@ -8279,7 +8458,7 @@
           "lumbar": -6,
           "hipFlex": 20,
           "kneeFlex": 85,
-          "shoulderFlex": 90,
+          "shoulderFlex": 86,
           "shoulderAbd": 0,
           "shoulderRot": 0,
           "elbowFlex": 4,
@@ -8302,10 +8481,10 @@
           "lumbar": -6,
           "hipFlex": 20,
           "kneeFlex": 85,
-          "shoulderFlex": 90,
+          "shoulderFlex": 86,
           "shoulderAbd": 0,
           "shoulderRot": 0,
-          "elbowFlex": 105,
+          "elbowFlex": 113,
           "forearm": -90,
           "wristExt": 0,
           "scapula": {
@@ -8313,7 +8492,7 @@
             "elevation": 0,
             "upRot": 20
           },
-          "note": "Upper arms vertical. The bar stops just above the front of the head.",
+          "note": "Upper arms almost vertical. The bar stops just above the top of the forehead (hairline).",
           "refs": [
             "ace-lyingtriceps"
           ]
@@ -8324,7 +8503,7 @@
           "lumbar": -6,
           "hipFlex": 20,
           "kneeFlex": 85,
-          "shoulderFlex": 90,
+          "shoulderFlex": 86,
           "shoulderAbd": 0,
           "shoulderRot": 0,
           "elbowFlex": 4,
@@ -8370,7 +8549,7 @@
         },
         {
           "joint": "upper arm",
-          "cue": "Keep your upper arms up and still.",
+          "cue": "Keep your upper arm up and still.",
           "why": "With the arm raised 90° the medial head gives more force than the long and lateral heads.",
           "refs": [
             "kholinne2018"
@@ -8521,7 +8700,7 @@
       "setup": [
         "Lie on a flat bench with your feet flat on the floor.",
         "Hold the sloping parts of the EZ bar over your shoulders, palms toward your feet.",
-        "Keep your upper arms vertical."
+        "Keep your upper arms almost vertical."
       ],
       "steps": [
         {
@@ -8544,7 +8723,7 @@
         },
         {
           "joint": "upper arm",
-          "cue": "Keep your upper arms up and still.",
+          "cue": "Keep your upper arm up and still.",
           "why": "With the arm raised 90° the medial head gives more force than the long and lateral heads.",
           "refs": [
             "kholinne2018"
@@ -8623,7 +8802,7 @@
           "lumbar": -6,
           "hipFlex": 20,
           "kneeFlex": 85,
-          "shoulderFlex": 90,
+          "shoulderFlex": 86,
           "shoulderAbd": 0,
           "shoulderRot": 0,
           "elbowFlex": 4,
@@ -8646,10 +8825,10 @@
           "lumbar": -6,
           "hipFlex": 20,
           "kneeFlex": 85,
-          "shoulderFlex": 90,
+          "shoulderFlex": 86,
           "shoulderAbd": 0,
           "shoulderRot": 0,
-          "elbowFlex": 105,
+          "elbowFlex": 116,
           "forearm": 70,
           "wristExt": 0,
           "scapula": {
@@ -8657,7 +8836,7 @@
             "elevation": 0,
             "upRot": 20
           },
-          "note": "Upper arms vertical. The bar stops just above the front of the head.",
+          "note": "Upper arms almost vertical. The bar stops just above the top of the forehead (hairline).",
           "refs": [
             "ace-lyingtriceps"
           ]
@@ -8668,7 +8847,7 @@
           "lumbar": -6,
           "hipFlex": 20,
           "kneeFlex": 85,
-          "shoulderFlex": 90,
+          "shoulderFlex": 86,
           "shoulderAbd": 0,
           "shoulderRot": 0,
           "elbowFlex": 4,
@@ -8698,7 +8877,7 @@
               "lumbar": -6,
               "hipFlex": 20,
               "kneeFlex": 85,
-              "shoulderFlex": 115,
+              "shoulderFlex": 111,
               "shoulderAbd": 0,
               "shoulderRot": 0,
               "elbowFlex": 4,
@@ -8722,10 +8901,10 @@
               "lumbar": -6,
               "hipFlex": 20,
               "kneeFlex": 85,
-              "shoulderFlex": 115,
+              "shoulderFlex": 111,
               "shoulderAbd": 0,
               "shoulderRot": 0,
-              "elbowFlex": 97,
+              "elbowFlex": 108,
               "forearm": 70,
               "wristExt": 0,
               "scapula": {
@@ -8745,7 +8924,7 @@
               "lumbar": -6,
               "hipFlex": 20,
               "kneeFlex": 85,
-              "shoulderFlex": 115,
+              "shoulderFlex": 111,
               "shoulderAbd": 0,
               "shoulderRot": 0,
               "elbowFlex": 4,
@@ -8793,7 +8972,7 @@
         },
         {
           "joint": "upper arm",
-          "cue": "Keep your upper arms up and still.",
+          "cue": "Keep your upper arm up and still.",
           "why": "With the arm raised 90° the medial head gives more force than the long and lateral heads.",
           "refs": [
             "kholinne2018"
@@ -8968,7 +9147,7 @@
         },
         {
           "joint": "upper arm",
-          "cue": "Keep your upper arms up and still.",
+          "cue": "Keep your upper arm up and still.",
           "why": "With the arm raised 90° the medial head gives more force than the long and lateral heads.",
           "refs": [
             "kholinne2018"
@@ -9143,7 +9322,7 @@
         },
         {
           "joint": "upper arm",
-          "cue": "Keep your upper arms up and still.",
+          "cue": "Keep your upper arm up and still.",
           "why": "With the arm raised 90° the medial head gives more force than the long and lateral heads.",
           "refs": [
             "kholinne2018"
@@ -9294,7 +9473,7 @@
       "setup": [
         "Hook your legs under the rollers of a decline bench and lie back.",
         "Hold the sloping parts of the EZ bar over your shoulders.",
-        "Keep your upper arms vertical."
+        "Keep your upper arms almost vertical."
       ],
       "steps": [
         {
@@ -9318,7 +9497,7 @@
         },
         {
           "joint": "upper arm",
-          "cue": "Keep your upper arms up and still.",
+          "cue": "Keep your upper arm up and still.",
           "why": "With the arm raised 90° the medial head gives more force than the long and lateral heads.",
           "refs": [
             "kholinne2018"
@@ -9400,7 +9579,7 @@
           "lumbar": -6,
           "hipFlex": 60,
           "kneeFlex": 100,
-          "shoulderFlex": 75,
+          "shoulderFlex": 71,
           "shoulderAbd": 0,
           "shoulderRot": 0,
           "elbowFlex": 4,
@@ -9424,10 +9603,10 @@
           "lumbar": -6,
           "hipFlex": 60,
           "kneeFlex": 100,
-          "shoulderFlex": 75,
+          "shoulderFlex": 71,
           "shoulderAbd": 0,
           "shoulderRot": 0,
-          "elbowFlex": 105,
+          "elbowFlex": 116,
           "forearm": 70,
           "wristExt": 0,
           "scapula": {
@@ -9435,7 +9614,7 @@
             "elevation": 0,
             "upRot": 20
           },
-          "note": "Upper arms vertical. The bar stops just above the front of the head.",
+          "note": "Upper arms almost vertical. The bar stops just above the top of the forehead (hairline).",
           "refs": [
             "bb-declinepressskull",
             "ace-lyingtriceps"
@@ -9447,7 +9626,7 @@
           "lumbar": -6,
           "hipFlex": 60,
           "kneeFlex": 100,
-          "shoulderFlex": 75,
+          "shoulderFlex": 71,
           "shoulderAbd": 0,
           "shoulderRot": 0,
           "elbowFlex": 4,
@@ -9469,7 +9648,7 @@
       "setup": [
         "Hook your legs under the rollers of a decline bench and lie back.",
         "Hold the inner slopes of the EZ bar over your shoulders.",
-        "Keep your upper arms vertical."
+        "Keep your upper arms almost vertical."
       ],
       "steps": [
         {
@@ -9493,7 +9672,7 @@
         },
         {
           "joint": "upper arm",
-          "cue": "Keep your upper arms up and still.",
+          "cue": "Keep your upper arm up and still.",
           "why": "With the arm raised 90° the medial head gives more force than the long and lateral heads.",
           "refs": [
             "kholinne2018"
@@ -9535,7 +9714,8 @@
           "fix": "Keep your upper arms still. Use less weight.",
           "why": "The chest and the shoulders move the weight.",
           "pose": {
-            "shoulderFlex": -38
+            "shoulderFlex": -38,
+            "shoulderAbd": 14
           },
           "phase": "Bottom",
           "detect": {
@@ -9575,7 +9755,7 @@
           "lumbar": -6,
           "hipFlex": 60,
           "kneeFlex": 100,
-          "shoulderFlex": 75,
+          "shoulderFlex": 71,
           "shoulderAbd": 0,
           "shoulderRot": 0,
           "elbowFlex": 4,
@@ -9599,10 +9779,10 @@
           "lumbar": -6,
           "hipFlex": 60,
           "kneeFlex": 100,
-          "shoulderFlex": 75,
+          "shoulderFlex": 71,
           "shoulderAbd": 0,
           "shoulderRot": 0,
-          "elbowFlex": 105,
+          "elbowFlex": 116,
           "forearm": 70,
           "wristExt": 0,
           "scapula": {
@@ -9610,7 +9790,7 @@
             "elevation": 0,
             "upRot": 20
           },
-          "note": "Upper arms vertical. The bar stops just above the front of the head.",
+          "note": "Upper arms almost vertical. The bar stops just above the top of the forehead (hairline).",
           "refs": [
             "fitwill-0448",
             "bb-declinepressskull"
@@ -9622,7 +9802,7 @@
           "lumbar": -6,
           "hipFlex": 60,
           "kneeFlex": 100,
-          "shoulderFlex": 75,
+          "shoulderFlex": 71,
           "shoulderAbd": 0,
           "shoulderRot": 0,
           "elbowFlex": 4,
@@ -9644,7 +9824,7 @@
       "setup": [
         "Lie on a flat bench with your feet flat on the floor.",
         "Hold one dumbbell in each hand over your shoulders, palms facing each other.",
-        "Keep your upper arms vertical."
+        "Keep your upper arms almost vertical."
       ],
       "steps": [
         {
@@ -9668,7 +9848,7 @@
         },
         {
           "joint": "upper arm",
-          "cue": "Keep your upper arms up and still.",
+          "cue": "Keep your upper arm up and still.",
           "why": "With the arm raised 90° the medial head gives more force than the long and lateral heads.",
           "refs": [
             "kholinne2018"
@@ -9751,8 +9931,8 @@
           "hipFlex": 20,
           "kneeFlex": 85,
           "shoulderFlex": 90,
-          "shoulderAbd": 0,
-          "shoulderRot": 0,
+          "shoulderAbd": 3,
+          "shoulderRot": 6,
           "elbowFlex": 4,
           "forearm": 0,
           "wristExt": 0,
@@ -9775,8 +9955,8 @@
           "hipFlex": 20,
           "kneeFlex": 85,
           "shoulderFlex": 90,
-          "shoulderAbd": 0,
-          "shoulderRot": 0,
+          "shoulderAbd": 3,
+          "shoulderRot": 6,
           "elbowFlex": 112,
           "forearm": 0,
           "wristExt": 0,
@@ -9798,8 +9978,8 @@
           "hipFlex": 20,
           "kneeFlex": 85,
           "shoulderFlex": 90,
-          "shoulderAbd": 0,
-          "shoulderRot": 0,
+          "shoulderAbd": 3,
+          "shoulderRot": 6,
           "elbowFlex": 4,
           "forearm": 0,
           "wristExt": 0,
@@ -9819,7 +9999,7 @@
       "setup": [
         "Lie on the floor with your knees bent and your feet flat.",
         "Hold one dumbbell in each hand over your shoulders, palms facing each other.",
-        "Keep your upper arms vertical."
+        "Keep your upper arms almost vertical."
       ],
       "steps": [
         {
@@ -9843,7 +10023,7 @@
         },
         {
           "joint": "upper arm",
-          "cue": "Keep your upper arms up and still.",
+          "cue": "Keep your upper arm up and still.",
           "why": "With the arm raised 90° the medial head gives more force than the long and lateral heads.",
           "refs": [
             "kholinne2018"
@@ -9926,8 +10106,8 @@
           "hipFlex": 50,
           "kneeFlex": 95,
           "shoulderFlex": 90,
-          "shoulderAbd": 0,
-          "shoulderRot": 0,
+          "shoulderAbd": 3,
+          "shoulderRot": 4,
           "elbowFlex": 4,
           "forearm": 0,
           "wristExt": 0,
@@ -9950,8 +10130,8 @@
           "hipFlex": 50,
           "kneeFlex": 95,
           "shoulderFlex": 90,
-          "shoulderAbd": 0,
-          "shoulderRot": 0,
+          "shoulderAbd": 3,
+          "shoulderRot": 4,
           "elbowFlex": 108,
           "forearm": 0,
           "wristExt": 0,
@@ -9973,8 +10153,8 @@
           "hipFlex": 50,
           "kneeFlex": 95,
           "shoulderFlex": 90,
-          "shoulderAbd": 0,
-          "shoulderRot": 0,
+          "shoulderAbd": 3,
+          "shoulderRot": 4,
           "elbowFlex": 4,
           "forearm": 0,
           "wristExt": 0,
@@ -10018,7 +10198,7 @@
         },
         {
           "joint": "upper arm",
-          "cue": "Keep your upper arms up and still.",
+          "cue": "Keep your upper arm up and still.",
           "why": "With the arm raised 90° the medial head gives more force than the long and lateral heads.",
           "refs": [
             "kholinne2018"
@@ -10100,8 +10280,8 @@
           "lumbar": -6,
           "hipFlex": 50,
           "kneeFlex": 85,
-          "shoulderFlex": 126,
-          "shoulderAbd": 14,
+          "shoulderFlex": 118,
+          "shoulderAbd": 6,
           "shoulderRot": 0,
           "elbowFlex": 4,
           "forearm": 0,
@@ -10124,10 +10304,10 @@
           "lumbar": -6,
           "hipFlex": 50,
           "kneeFlex": 85,
-          "shoulderFlex": 126,
-          "shoulderAbd": 14,
+          "shoulderFlex": 118,
+          "shoulderAbd": 6,
           "shoulderRot": 0,
-          "elbowFlex": 90,
+          "elbowFlex": 92,
           "forearm": 0,
           "wristExt": 0,
           "scapula": {
@@ -10147,8 +10327,8 @@
           "lumbar": -6,
           "hipFlex": 50,
           "kneeFlex": 85,
-          "shoulderFlex": 126,
-          "shoulderAbd": 14,
+          "shoulderFlex": 118,
+          "shoulderAbd": 6,
           "shoulderRot": 0,
           "elbowFlex": 4,
           "forearm": 0,
@@ -10169,7 +10349,7 @@
       "setup": [
         "Hook your legs under the rollers of a decline bench and lie back.",
         "Hold one dumbbell in each hand over your shoulders, palms facing each other.",
-        "Keep your upper arms vertical."
+        "Keep your upper arms almost vertical."
       ],
       "steps": [
         {
@@ -10193,7 +10373,7 @@
         },
         {
           "joint": "upper arm",
-          "cue": "Keep your upper arms up and still.",
+          "cue": "Keep your upper arm up and still.",
           "why": "With the arm raised 90° the medial head gives more force than the long and lateral heads.",
           "refs": [
             "kholinne2018"
@@ -10276,8 +10456,8 @@
           "hipFlex": 60,
           "kneeFlex": 100,
           "shoulderFlex": 75,
-          "shoulderAbd": 0,
-          "shoulderRot": 0,
+          "shoulderAbd": 3,
+          "shoulderRot": 3,
           "elbowFlex": 4,
           "forearm": 0,
           "wristExt": 0,
@@ -10300,8 +10480,8 @@
           "hipFlex": 60,
           "kneeFlex": 100,
           "shoulderFlex": 75,
-          "shoulderAbd": 0,
-          "shoulderRot": 0,
+          "shoulderAbd": 3,
+          "shoulderRot": 3,
           "elbowFlex": 112,
           "forearm": 0,
           "wristExt": 0,
@@ -10323,8 +10503,8 @@
           "hipFlex": 60,
           "kneeFlex": 100,
           "shoulderFlex": 75,
-          "shoulderAbd": 0,
-          "shoulderRot": 0,
+          "shoulderAbd": 3,
+          "shoulderRot": 3,
           "elbowFlex": 4,
           "forearm": 0,
           "wristExt": 0,
@@ -10344,7 +10524,7 @@
       "setup": [
         "Put your upper back and head on a stability ball. Lift your hips level.",
         "Hold one dumbbell in each hand over your shoulders, palms facing each other.",
-        "Keep your upper arms vertical."
+        "Keep your upper arms almost vertical."
       ],
       "steps": [
         {
@@ -10368,7 +10548,7 @@
         },
         {
           "joint": "upper arm",
-          "cue": "Keep your upper arms up and still.",
+          "cue": "Keep your upper arm up and still.",
           "why": "With the arm raised 90° the medial head gives more force than the long and lateral heads.",
           "refs": [
             "kholinne2018"
@@ -10451,8 +10631,8 @@
           "hipFlex": 5,
           "kneeFlex": 90,
           "shoulderFlex": 90,
-          "shoulderAbd": 0,
-          "shoulderRot": 0,
+          "shoulderAbd": 3,
+          "shoulderRot": 4,
           "elbowFlex": 4,
           "forearm": 0,
           "wristExt": 0,
@@ -10475,8 +10655,8 @@
           "hipFlex": 5,
           "kneeFlex": 90,
           "shoulderFlex": 90,
-          "shoulderAbd": 0,
-          "shoulderRot": 0,
+          "shoulderAbd": 3,
+          "shoulderRot": 4,
           "elbowFlex": 105,
           "forearm": 0,
           "wristExt": 0,
@@ -10498,8 +10678,8 @@
           "hipFlex": 5,
           "kneeFlex": 90,
           "shoulderFlex": 90,
-          "shoulderAbd": 0,
-          "shoulderRot": 0,
+          "shoulderAbd": 3,
+          "shoulderRot": 4,
           "elbowFlex": 4,
           "forearm": 0,
           "wristExt": 0,
@@ -10519,7 +10699,7 @@
       "setup": [
         "Lie on a flat bench with your feet flat on the floor.",
         "Hold one dumbbell in each hand over your shoulders, palms toward your feet.",
-        "Keep your upper arms vertical."
+        "Keep your upper arms almost vertical."
       ],
       "steps": [
         {
@@ -10543,7 +10723,7 @@
         },
         {
           "joint": "upper arm",
-          "cue": "Keep your upper arms up and still.",
+          "cue": "Keep your upper arm up and still.",
           "why": "With the arm raised 90° the medial head gives more force than the long and lateral heads.",
           "refs": [
             "kholinne2018"
@@ -10626,7 +10806,7 @@
           "hipFlex": 20,
           "kneeFlex": 85,
           "shoulderFlex": 90,
-          "shoulderAbd": 0,
+          "shoulderAbd": 5,
           "shoulderRot": 0,
           "elbowFlex": 4,
           "forearm": 90,
@@ -10650,9 +10830,9 @@
           "hipFlex": 20,
           "kneeFlex": 85,
           "shoulderFlex": 90,
-          "shoulderAbd": 0,
+          "shoulderAbd": 5,
           "shoulderRot": 0,
-          "elbowFlex": 98,
+          "elbowFlex": 106,
           "forearm": 90,
           "wristExt": 0,
           "scapula": {
@@ -10673,7 +10853,7 @@
           "hipFlex": 20,
           "kneeFlex": 85,
           "shoulderFlex": 90,
-          "shoulderAbd": 0,
+          "shoulderAbd": 5,
           "shoulderRot": 0,
           "elbowFlex": 4,
           "forearm": 90,
@@ -10699,7 +10879,7 @@
       "steps": [
         {
           "phase": "Top",
-          "text": "Hold the dumbbell over your shoulders with straight arm."
+          "text": "Hold the dumbbell over your shoulder with a straight arm."
         },
         {
           "phase": "Bottom",
@@ -10709,7 +10889,7 @@
       "cues": [
         {
           "joint": "upper arm",
-          "cue": "Move only your forearms.",
+          "cue": "Move only your forearm.",
           "why": "If the shoulder moves, other muscles help and the triceps work less.",
           "refs": [
             "ace-lyingtriceps",
@@ -10718,7 +10898,7 @@
         },
         {
           "joint": "upper arm",
-          "cue": "Keep your upper arms up and still.",
+          "cue": "Keep your upper arm up and still.",
           "why": "With the arm raised 90° the medial head gives more force than the long and lateral heads.",
           "refs": [
             "kholinne2018"
@@ -10736,9 +10916,9 @@
       "mistakes": [
         {
           "id": "elbows-out",
-          "name": "Elbows open wide",
-          "looks": "The elbows move out to the sides as you lower the dumbbell.",
-          "fix": "Keep your elbows about shoulder width apart.",
+          "name": "Elbow opens wide",
+          "looks": "The elbow moves out to the side as you lower the dumbbell.",
+          "fix": "Keep your elbow above your shoulder.",
           "why": "The chest and the shoulders then help and the triceps work less.",
           "pose": {
             "shoulderAbd": 34
@@ -10755,9 +10935,9 @@
         },
         {
           "id": "elbows-swing",
-          "name": "Upper arms swing",
-          "looks": "The elbows move toward your feet and the lift becomes a press.",
-          "fix": "Keep your upper arms still. Use less weight.",
+          "name": "Upper arm swings",
+          "looks": "The elbow moves toward your feet and the lift becomes a press.",
+          "fix": "Keep your upper arm still. Use less weight.",
           "why": "The chest and the shoulders move the weight.",
           "pose": {
             "shoulderFlex": -38
@@ -10774,9 +10954,9 @@
         },
         {
           "id": "partial",
-          "name": "Elbows stay bent",
-          "looks": "You stop before your arms are straight.",
-          "fix": "Straighten your arms at the top. Do not snap the elbows.",
+          "name": "Elbow stays bent",
+          "looks": "You stop before your arm is straight.",
+          "fix": "Straighten your arm at the top. Do not snap the elbow.",
           "why": "You leave out the last part of the movement.",
           "pose": {
             "elbowFlex": 42
@@ -10801,8 +10981,8 @@
           "hipFlex": 20,
           "kneeFlex": 85,
           "shoulderFlex": 90,
-          "shoulderAbd": 0,
-          "shoulderRot": 0,
+          "shoulderAbd": 3,
+          "shoulderRot": 6,
           "elbowFlex": 4,
           "forearm": 0,
           "wristExt": 0,
@@ -10825,8 +11005,8 @@
           "hipFlex": 20,
           "kneeFlex": 85,
           "shoulderFlex": 90,
-          "shoulderAbd": 0,
-          "shoulderRot": 0,
+          "shoulderAbd": 3,
+          "shoulderRot": 6,
           "elbowFlex": 112,
           "forearm": 0,
           "wristExt": 0,
@@ -10848,8 +11028,8 @@
           "hipFlex": 20,
           "kneeFlex": 85,
           "shoulderFlex": 90,
-          "shoulderAbd": 0,
-          "shoulderRot": 0,
+          "shoulderAbd": 3,
+          "shoulderRot": 6,
           "elbowFlex": 4,
           "forearm": 0,
           "wristExt": 0,
@@ -10874,7 +11054,7 @@
       "steps": [
         {
           "phase": "Top",
-          "text": "Hold the dumbbell over your shoulders with straight arm."
+          "text": "Hold the dumbbell over your shoulder with a straight arm."
         },
         {
           "phase": "Bottom",
@@ -10884,7 +11064,7 @@
       "cues": [
         {
           "joint": "upper arm",
-          "cue": "Move only your forearms.",
+          "cue": "Move only your forearm.",
           "why": "If the shoulder moves, other muscles help and the triceps work less.",
           "refs": [
             "bb-pronatedtriceps"
@@ -10892,7 +11072,7 @@
         },
         {
           "joint": "upper arm",
-          "cue": "Keep your upper arms up and still.",
+          "cue": "Keep your upper arm up and still.",
           "why": "With the arm raised 90° the medial head gives more force than the long and lateral heads.",
           "refs": [
             "kholinne2018"
@@ -10910,9 +11090,9 @@
       "mistakes": [
         {
           "id": "elbows-out",
-          "name": "Elbows open wide",
-          "looks": "The elbows move out to the sides as you lower the dumbbell.",
-          "fix": "Keep your elbows about shoulder width apart.",
+          "name": "Elbow opens wide",
+          "looks": "The elbow moves out to the side as you lower the dumbbell.",
+          "fix": "Keep your elbow above your shoulder.",
           "why": "The chest and the shoulders then help and the triceps work less.",
           "pose": {
             "shoulderAbd": 34
@@ -10928,9 +11108,9 @@
         },
         {
           "id": "elbows-swing",
-          "name": "Upper arms swing",
-          "looks": "The elbows move toward your feet and the lift becomes a press.",
-          "fix": "Keep your upper arms still. Use less weight.",
+          "name": "Upper arm swings",
+          "looks": "The elbow moves toward your feet and the lift becomes a press.",
+          "fix": "Keep your upper arm still. Use less weight.",
           "why": "The chest and the shoulders move the weight.",
           "pose": {
             "shoulderFlex": -38
@@ -10946,9 +11126,9 @@
         },
         {
           "id": "partial",
-          "name": "Elbows stay bent",
-          "looks": "You stop before your arms are straight.",
-          "fix": "Straighten your arms at the top. Do not snap the elbows.",
+          "name": "Elbow stays bent",
+          "looks": "You stop before your arm is straight.",
+          "fix": "Straighten your arm at the top. Do not snap the elbow.",
           "why": "You leave out the last part of the movement.",
           "pose": {
             "elbowFlex": 42
@@ -11005,7 +11185,7 @@
             "elevation": 0,
             "upRot": 20
           },
-          "note": "Upper arm vertical. The dumbbell is beside the head.",
+          "note": "Upper arm vertical. The dumbbell is above and just beyond the top of the head.",
           "refs": [
             "bb-pronatedtriceps"
           ]
@@ -11043,7 +11223,7 @@
       "steps": [
         {
           "phase": "Top",
-          "text": "Hold the dumbbell over your shoulders with straight arm."
+          "text": "Hold the dumbbell over your shoulder with a straight arm."
         },
         {
           "phase": "Bottom",
@@ -11053,7 +11233,7 @@
       "cues": [
         {
           "joint": "upper arm",
-          "cue": "Move only your forearms.",
+          "cue": "Move only your forearm.",
           "why": "If the shoulder moves, other muscles help and the triceps work less.",
           "refs": [
             "bb-supinatedtriceps"
@@ -11061,7 +11241,7 @@
         },
         {
           "joint": "upper arm",
-          "cue": "Keep your upper arms up and still.",
+          "cue": "Keep your upper arm up and still.",
           "why": "With the arm raised 90° the medial head gives more force than the long and lateral heads.",
           "refs": [
             "kholinne2018"
@@ -11079,9 +11259,9 @@
       "mistakes": [
         {
           "id": "elbows-out",
-          "name": "Elbows open wide",
-          "looks": "The elbows move out to the sides as you lower the dumbbell.",
-          "fix": "Keep your elbows about shoulder width apart.",
+          "name": "Elbow opens wide",
+          "looks": "The elbow moves out to the side as you lower the dumbbell.",
+          "fix": "Keep your elbow above your shoulder.",
           "why": "The chest and the shoulders then help and the triceps work less.",
           "pose": {
             "shoulderAbd": 34
@@ -11097,9 +11277,9 @@
         },
         {
           "id": "elbows-swing",
-          "name": "Upper arms swing",
-          "looks": "The elbows move toward your feet and the lift becomes a press.",
-          "fix": "Keep your upper arms still. Use less weight.",
+          "name": "Upper arm swings",
+          "looks": "The elbow moves toward your feet and the lift becomes a press.",
+          "fix": "Keep your upper arm still. Use less weight.",
           "why": "The chest and the shoulders move the weight.",
           "pose": {
             "shoulderFlex": -38
@@ -11115,9 +11295,9 @@
         },
         {
           "id": "partial",
-          "name": "Elbows stay bent",
-          "looks": "You stop before your arms are straight.",
-          "fix": "Straighten your arms at the top. Do not snap the elbows.",
+          "name": "Elbow stays bent",
+          "looks": "You stop before your arm is straight.",
+          "fix": "Straighten your arm at the top. Do not snap the elbow.",
           "why": "You leave out the last part of the movement.",
           "pose": {
             "elbowFlex": 42
@@ -11174,7 +11354,7 @@
             "elevation": 0,
             "upRot": 20
           },
-          "note": "Upper arm vertical. The dumbbell is beside the head.",
+          "note": "Upper arm vertical. The dumbbell is above and just beyond the top of the head.",
           "refs": [
             "bb-supinatedtriceps"
           ]
@@ -11235,7 +11415,7 @@
         },
         {
           "joint": "upper arm",
-          "cue": "Keep your upper arms up and still.",
+          "cue": "Keep your upper arm up and still.",
           "why": "With the arm raised 90° the medial head gives more force than the long and lateral heads.",
           "refs": [
             "kholinne2018"
@@ -11318,8 +11498,8 @@
           "hipFlex": 20,
           "kneeFlex": 85,
           "shoulderFlex": 90,
-          "shoulderAbd": 0,
-          "shoulderRot": 0,
+          "shoulderAbd": 3,
+          "shoulderRot": 6,
           "elbowFlex": 4,
           "forearm": 0,
           "wristExt": 0,
@@ -11330,7 +11510,7 @@
           },
           "elbowFlexL": 4,
           "shoulderFlexL": 90,
-          "shoulderAbdL": 0,
+          "shoulderAbdL": 3,
           "note": "Both arms straight, one dumbbell over each shoulder, palms facing.",
           "refs": [
             "ace-lyingtriceps",
@@ -11345,8 +11525,8 @@
           "hipFlex": 20,
           "kneeFlex": 85,
           "shoulderFlex": 90,
-          "shoulderAbd": 0,
-          "shoulderRot": 0,
+          "shoulderAbd": 3,
+          "shoulderRot": 6,
           "elbowFlex": 112,
           "forearm": 0,
           "wristExt": 0,
@@ -11357,7 +11537,7 @@
           },
           "elbowFlexL": 4,
           "shoulderFlexL": 90,
-          "shoulderAbdL": 0,
+          "shoulderAbdL": 3,
           "note": "The right dumbbell is beside the head. The left arm waits.",
           "refs": [
             "ace-lyingtriceps",
@@ -11372,8 +11552,8 @@
           "hipFlex": 20,
           "kneeFlex": 85,
           "shoulderFlex": 90,
-          "shoulderAbd": 0,
-          "shoulderRot": 0,
+          "shoulderAbd": 3,
+          "shoulderRot": 6,
           "elbowFlex": 4,
           "forearm": 0,
           "wristExt": 0,
@@ -11384,7 +11564,7 @@
           },
           "elbowFlexL": 4,
           "shoulderFlexL": 90,
-          "shoulderAbdL": 0,
+          "shoulderAbdL": 3,
           "note": "Both arms straight again before the change of side.",
           "refs": [
             "ace-lyingtriceps",
@@ -11399,8 +11579,8 @@
           "hipFlex": 20,
           "kneeFlex": 85,
           "shoulderFlex": 90,
-          "shoulderAbd": 0,
-          "shoulderRot": 0,
+          "shoulderAbd": 3,
+          "shoulderRot": 6,
           "elbowFlex": 4,
           "forearm": 0,
           "wristExt": 0,
@@ -11411,7 +11591,7 @@
           },
           "elbowFlexL": 112,
           "shoulderFlexL": 90,
-          "shoulderAbdL": 0,
+          "shoulderAbdL": 3,
           "note": "The left dumbbell is beside the head. The right arm waits.",
           "refs": [
             "ace-lyingtriceps",
@@ -11425,8 +11605,8 @@
           "hipFlex": 20,
           "kneeFlex": 85,
           "shoulderFlex": 90,
-          "shoulderAbd": 0,
-          "shoulderRot": 0,
+          "shoulderAbd": 3,
+          "shoulderRot": 6,
           "elbowFlex": 4,
           "forearm": 0,
           "wristExt": 0,
@@ -11437,7 +11617,7 @@
           },
           "elbowFlexL": 4,
           "shoulderFlexL": 90,
-          "shoulderAbdL": 0
+          "shoulderAbdL": 3
         }
       ],
       "seconds": 6
@@ -11450,7 +11630,7 @@
       "setup": [
         "Lie on a flat bench with your feet flat on the floor.",
         "Hold the kettlebell by its ball with both hands, over your shoulders.",
-        "Keep your upper arms vertical."
+        "Keep your upper arms almost vertical."
       ],
       "steps": [
         {
@@ -11474,7 +11654,7 @@
         },
         {
           "joint": "upper arm",
-          "cue": "Keep your upper arms up and still.",
+          "cue": "Keep your upper arm up and still.",
           "why": "With the arm raised 90° the medial head gives more force than the long and lateral heads.",
           "refs": [
             "kholinne2018"
@@ -11516,7 +11696,8 @@
           "fix": "Keep your upper arms still. Use less weight.",
           "why": "The chest and the shoulders move the weight.",
           "pose": {
-            "shoulderFlex": -38
+            "shoulderFlex": -38,
+            "shoulderAbd": 14
           },
           "phase": "Bottom",
           "detect": {
@@ -11556,7 +11737,7 @@
           "lumbar": -6,
           "hipFlex": 20,
           "kneeFlex": 85,
-          "shoulderFlex": 90,
+          "shoulderFlex": 86,
           "shoulderAbd": 0,
           "shoulderRot": 0,
           "elbowFlex": 4,
@@ -11580,10 +11761,10 @@
           "lumbar": -6,
           "hipFlex": 20,
           "kneeFlex": 85,
-          "shoulderFlex": 90,
+          "shoulderFlex": 86,
           "shoulderAbd": 0,
           "shoulderRot": 0,
-          "elbowFlex": 98,
+          "elbowFlex": 106,
           "forearm": 0,
           "wristExt": 0,
           "scapula": {
@@ -11591,7 +11772,7 @@
             "elevation": 0,
             "upRot": 20
           },
-          "note": "Upper arms vertical. The kettlebell is just above the top of the head.",
+          "note": "Upper arms almost vertical. The kettlebell is just above the top of the forehead (hairline).",
           "refs": [
             "setforset-kbtriceps",
             "ace-lyingtriceps"
@@ -11603,7 +11784,7 @@
           "lumbar": -6,
           "hipFlex": 20,
           "kneeFlex": 85,
-          "shoulderFlex": 90,
+          "shoulderFlex": 86,
           "shoulderAbd": 0,
           "shoulderRot": 0,
           "elbowFlex": 4,
@@ -11648,7 +11829,7 @@
         },
         {
           "joint": "upper arm",
-          "cue": "Keep your upper arms up and still.",
+          "cue": "Keep your upper arm up and still.",
           "why": "With the arm raised 90° the medial head gives more force than the long and lateral heads.",
           "refs": [
             "kholinne2018"
@@ -11818,7 +11999,7 @@
         },
         {
           "joint": "upper arm",
-          "cue": "Keep your upper arms up and still.",
+          "cue": "Keep your upper arm up and still.",
           "why": "With the arm raised 90° the medial head gives more force than the long and lateral heads.",
           "refs": [
             "kholinne2018"
@@ -11969,7 +12150,7 @@
       "setup": [
         "Put the bench with its head end toward a low pulley. Lie on it with your feet flat.",
         "Hold the bar over your shoulders, palms toward your feet, hands close.",
-        "Keep your upper arms vertical."
+        "Keep your upper arms almost vertical."
       ],
       "steps": [
         {
@@ -11993,7 +12174,7 @@
         },
         {
           "joint": "upper arm",
-          "cue": "Keep your upper arms up and still.",
+          "cue": "Keep your upper arm up and still.",
           "why": "With the arm raised 90° the medial head gives more force than the long and lateral heads.",
           "refs": [
             "kholinne2018"
@@ -12075,7 +12256,7 @@
           "lumbar": -6,
           "hipFlex": 20,
           "kneeFlex": 85,
-          "shoulderFlex": 90,
+          "shoulderFlex": 86,
           "shoulderAbd": 0,
           "shoulderRot": 0,
           "elbowFlex": 4,
@@ -12099,10 +12280,10 @@
           "lumbar": -6,
           "hipFlex": 20,
           "kneeFlex": 85,
-          "shoulderFlex": 90,
+          "shoulderFlex": 86,
           "shoulderAbd": 0,
           "shoulderRot": 0,
-          "elbowFlex": 105,
+          "elbowFlex": 116,
           "forearm": 90,
           "wristExt": 0,
           "scapula": {
@@ -12110,7 +12291,7 @@
             "elevation": 0,
             "upRot": 20
           },
-          "note": "Upper arms vertical. The bar stops just above the front of the head.",
+          "note": "Upper arms almost vertical. The bar stops just above the top of the forehead (hairline).",
           "refs": [
             "ace-lyingtriceps",
             "mns-inclinerope"
@@ -12122,7 +12303,7 @@
           "lumbar": -6,
           "hipFlex": 20,
           "kneeFlex": 85,
-          "shoulderFlex": 90,
+          "shoulderFlex": 86,
           "shoulderAbd": 0,
           "shoulderRot": 0,
           "elbowFlex": 4,
@@ -12144,7 +12325,7 @@
       "setup": [
         "Put the bench with its head end toward a low pulley. Lie on it with your feet flat.",
         "Hold the rope over your shoulders, palms facing each other.",
-        "Keep your upper arms vertical."
+        "Keep your upper arms almost vertical."
       ],
       "steps": [
         {
@@ -12168,7 +12349,7 @@
         },
         {
           "joint": "upper arm",
-          "cue": "Keep your upper arms up and still.",
+          "cue": "Keep your upper arm up and still.",
           "why": "With the arm raised 90° the medial head gives more force than the long and lateral heads.",
           "refs": [
             "kholinne2018"
@@ -12250,7 +12431,7 @@
           "lumbar": -6,
           "hipFlex": 20,
           "kneeFlex": 85,
-          "shoulderFlex": 90,
+          "shoulderFlex": 86,
           "shoulderAbd": 0,
           "shoulderRot": 0,
           "elbowFlex": 4,
@@ -12274,10 +12455,10 @@
           "lumbar": -6,
           "hipFlex": 20,
           "kneeFlex": 85,
-          "shoulderFlex": 90,
+          "shoulderFlex": 86,
           "shoulderAbd": 0,
           "shoulderRot": 0,
-          "elbowFlex": 105,
+          "elbowFlex": 116,
           "forearm": 0,
           "wristExt": 0,
           "scapula": {
@@ -12285,7 +12466,7 @@
             "elevation": 0,
             "upRot": 20
           },
-          "note": "Upper arms vertical. The hands are just above the front of the head.",
+          "note": "Upper arms almost vertical. The hands stop just above the top of the forehead (hairline).",
           "refs": [
             "ace-lyingtriceps",
             "mns-inclinerope"
@@ -12297,7 +12478,7 @@
           "lumbar": -6,
           "hipFlex": 20,
           "kneeFlex": 85,
-          "shoulderFlex": 90,
+          "shoulderFlex": 86,
           "shoulderAbd": 0,
           "shoulderRot": 0,
           "elbowFlex": 4,
@@ -12319,7 +12500,7 @@
       "setup": [
         "Lie on the floor with your head toward a low pulley. Bend your knees.",
         "Hold the rope over your shoulders, palms facing each other.",
-        "Keep your upper arms vertical."
+        "Keep your upper arms almost vertical."
       ],
       "steps": [
         {
@@ -12343,7 +12524,7 @@
         },
         {
           "joint": "upper arm",
-          "cue": "Keep your upper arms up and still.",
+          "cue": "Keep your upper arm up and still.",
           "why": "With the arm raised 90° the medial head gives more force than the long and lateral heads.",
           "refs": [
             "kholinne2018"
@@ -12425,7 +12606,7 @@
           "lumbar": -4,
           "hipFlex": 50,
           "kneeFlex": 95,
-          "shoulderFlex": 90,
+          "shoulderFlex": 86,
           "shoulderAbd": 0,
           "shoulderRot": 0,
           "elbowFlex": 4,
@@ -12449,10 +12630,10 @@
           "lumbar": -4,
           "hipFlex": 50,
           "kneeFlex": 95,
-          "shoulderFlex": 90,
+          "shoulderFlex": 86,
           "shoulderAbd": 0,
           "shoulderRot": 0,
-          "elbowFlex": 105,
+          "elbowFlex": 116,
           "forearm": 0,
           "wristExt": 0,
           "scapula": {
@@ -12460,7 +12641,7 @@
             "elevation": 0,
             "upRot": 20
           },
-          "note": "Upper arms vertical. The hands are just above the front of the head.",
+          "note": "Upper arms almost vertical. The hands stop just above the top of the forehead (hairline).",
           "refs": [
             "ace-lyingtriceps",
             "mns-inclinerope"
@@ -12472,7 +12653,7 @@
           "lumbar": -4,
           "hipFlex": 50,
           "kneeFlex": 95,
-          "shoulderFlex": 90,
+          "shoulderFlex": 86,
           "shoulderAbd": 0,
           "shoulderRot": 0,
           "elbowFlex": 4,
@@ -12612,7 +12793,7 @@
           "shoulderFlex": 80,
           "shoulderAbd": 55,
           "shoulderRot": -90,
-          "elbowFlex": 129,
+          "elbowFlex": 126,
           "forearm": 90,
           "wristExt": 0,
           "scapula": {
@@ -12669,7 +12850,7 @@
       "cues": [
         {
           "joint": "upper arm",
-          "cue": "Move only your forearms.",
+          "cue": "Move only your forearm.",
           "why": "If the shoulder moves, other muscles help and the triceps work less.",
           "refs": [
             "ace-kickback"
@@ -12685,7 +12866,7 @@
         },
         {
           "joint": "long head",
-          "cue": "Keep your upper arms at your sides.",
+          "cue": "Keep your upper arm at your sides.",
           "why": "With the arm down, the long head gives the most force of the three heads.",
           "refs": [
             "kholinne2018"
@@ -12758,8 +12939,8 @@
           "hipFlex": 80,
           "kneeFlex": 20,
           "shoulderFlex": -26,
-          "shoulderAbd": 9,
-          "shoulderRot": 0,
+          "shoulderAbd": 12,
+          "shoulderRot": 4,
           "elbowFlex": 90,
           "forearm": 0,
           "wristExt": 0,
@@ -12782,8 +12963,8 @@
           "hipFlex": 80,
           "kneeFlex": 20,
           "shoulderFlex": -26,
-          "shoulderAbd": 9,
-          "shoulderRot": 0,
+          "shoulderAbd": 12,
+          "shoulderRot": 4,
           "elbowFlex": 4,
           "forearm": 0,
           "wristExt": 0,
@@ -12805,8 +12986,8 @@
           "hipFlex": 80,
           "kneeFlex": 20,
           "shoulderFlex": -26,
-          "shoulderAbd": 9,
-          "shoulderRot": 0,
+          "shoulderAbd": 12,
+          "shoulderRot": 4,
           "elbowFlex": 90,
           "forearm": 0,
           "wristExt": 0,
@@ -12857,7 +13038,7 @@
         },
         {
           "joint": "long head",
-          "cue": "Keep your upper arms at your sides.",
+          "cue": "Keep your upper arm at your sides.",
           "why": "With the arm down, the long head gives the most force of the three heads.",
           "refs": [
             "kholinne2018"
@@ -13011,7 +13192,7 @@
         },
         {
           "joint": "long head",
-          "cue": "Keep your upper arms at your sides.",
+          "cue": "Keep your upper arm at your sides.",
           "why": "With the arm down, the long head gives the most force of the three heads.",
           "refs": [
             "kholinne2018"
@@ -13086,8 +13267,8 @@
           "ankleDorsi": 10,
           "hipAbd": 4,
           "shoulderFlex": -16,
-          "shoulderAbd": 14,
-          "shoulderRot": 0,
+          "shoulderAbd": 16,
+          "shoulderRot": 6,
           "elbowFlex": 90,
           "forearm": 0,
           "wristExt": 0,
@@ -13112,8 +13293,8 @@
           "ankleDorsi": 10,
           "hipAbd": 4,
           "shoulderFlex": -16,
-          "shoulderAbd": 14,
-          "shoulderRot": 0,
+          "shoulderAbd": 16,
+          "shoulderRot": 6,
           "elbowFlex": 4,
           "forearm": 0,
           "wristExt": 0,
@@ -13137,8 +13318,8 @@
           "ankleDorsi": 10,
           "hipAbd": 4,
           "shoulderFlex": -16,
-          "shoulderAbd": 14,
-          "shoulderRot": 0,
+          "shoulderAbd": 16,
+          "shoulderRot": 6,
           "elbowFlex": 90,
           "forearm": 0,
           "wristExt": 0,
@@ -13173,7 +13354,7 @@
       "cues": [
         {
           "joint": "upper arm",
-          "cue": "Move only your forearms.",
+          "cue": "Move only your forearm.",
           "why": "If the shoulder moves, other muscles help and the triceps work less.",
           "refs": [
             "ace-kickback"
@@ -13189,7 +13370,7 @@
         },
         {
           "joint": "long head",
-          "cue": "Keep your upper arms at your sides.",
+          "cue": "Keep your upper arm at your sides.",
           "why": "With the arm down, the long head gives the most force of the three heads.",
           "refs": [
             "kholinne2018"
@@ -13262,8 +13443,8 @@
           "hipFlex": 80,
           "kneeFlex": 20,
           "shoulderFlex": -26,
-          "shoulderAbd": 9,
-          "shoulderRot": 0,
+          "shoulderAbd": 12,
+          "shoulderRot": 4,
           "elbowFlex": 90,
           "forearm": 0,
           "wristExt": 0,
@@ -13286,8 +13467,8 @@
           "hipFlex": 80,
           "kneeFlex": 20,
           "shoulderFlex": -26,
-          "shoulderAbd": 9,
-          "shoulderRot": 0,
+          "shoulderAbd": 12,
+          "shoulderRot": 4,
           "elbowFlex": 4,
           "forearm": 0,
           "wristExt": 0,
@@ -13309,8 +13490,8 @@
           "hipFlex": 80,
           "kneeFlex": 20,
           "shoulderFlex": -26,
-          "shoulderAbd": 9,
-          "shoulderRot": 0,
+          "shoulderAbd": 12,
+          "shoulderRot": 4,
           "elbowFlex": 90,
           "forearm": 0,
           "wristExt": 0,
@@ -13361,7 +13542,7 @@
         },
         {
           "joint": "long head",
-          "cue": "Keep your upper arms at your sides.",
+          "cue": "Keep your upper arm at your sides.",
           "why": "With the arm down, the long head gives the most force of the three heads.",
           "refs": [
             "kholinne2018"
@@ -13436,8 +13617,8 @@
           "ankleDorsi": 10,
           "hipAbd": 4,
           "shoulderFlex": -16,
-          "shoulderAbd": 14,
-          "shoulderRot": 0,
+          "shoulderAbd": 16,
+          "shoulderRot": 6,
           "elbowFlex": 90,
           "forearm": 0,
           "wristExt": 0,
@@ -13462,8 +13643,8 @@
           "ankleDorsi": 10,
           "hipAbd": 4,
           "shoulderFlex": -16,
-          "shoulderAbd": 14,
-          "shoulderRot": 0,
+          "shoulderAbd": 16,
+          "shoulderRot": 6,
           "elbowFlex": 4,
           "forearm": 0,
           "wristExt": 0,
@@ -13487,8 +13668,8 @@
           "ankleDorsi": 10,
           "hipAbd": 4,
           "shoulderFlex": -16,
-          "shoulderAbd": 14,
-          "shoulderRot": 0,
+          "shoulderAbd": 16,
+          "shoulderRot": 6,
           "elbowFlex": 90,
           "forearm": 0,
           "wristExt": 0,
@@ -13541,7 +13722,7 @@
         },
         {
           "joint": "long head",
-          "cue": "Keep your upper arms at your sides.",
+          "cue": "Keep your upper arm at your sides.",
           "why": "With the arm down, the long head gives the most force of the three heads.",
           "refs": [
             "kholinne2018"
@@ -13592,14 +13773,14 @@
         {
           "t": 0.0,
           "phase": "Start",
-          "trunk": 60,
+          "trunk": 66,
           "lumbar": -4,
           "neck": -15,
-          "hipFlex": 130,
+          "hipFlex": 136,
           "kneeFlex": 90,
           "shoulderFlex": -28,
-          "shoulderAbd": 27,
-          "shoulderRot": 0,
+          "shoulderAbd": 20,
+          "shoulderRot": 16,
           "elbowFlex": 90,
           "forearm": 0,
           "wristExt": 0,
@@ -13617,14 +13798,14 @@
         {
           "t": 0.5,
           "phase": "Straight",
-          "trunk": 60,
+          "trunk": 66,
           "lumbar": -4,
           "neck": -15,
-          "hipFlex": 130,
+          "hipFlex": 136,
           "kneeFlex": 90,
           "shoulderFlex": -28,
-          "shoulderAbd": 27,
-          "shoulderRot": 0,
+          "shoulderAbd": 20,
+          "shoulderRot": 16,
           "elbowFlex": 4,
           "forearm": 0,
           "wristExt": 0,
@@ -13641,14 +13822,14 @@
         },
         {
           "t": 1.0,
-          "trunk": 60,
+          "trunk": 66,
           "lumbar": -4,
           "neck": -15,
-          "hipFlex": 130,
+          "hipFlex": 136,
           "kneeFlex": 90,
           "shoulderFlex": -28,
-          "shoulderAbd": 27,
-          "shoulderRot": 0,
+          "shoulderAbd": 20,
+          "shoulderRot": 16,
           "elbowFlex": 90,
           "forearm": 0,
           "wristExt": 0,
@@ -13667,7 +13848,7 @@
       "change": "Seated and bent forward, one arm works.",
       "setup": [
         "Sit on the end of a flat bench. Bend forward over your thighs with a straight back.",
-        "Hold one dumbbell, palm facing in. Rest your other hand on your thigh.",
+        "Hold one dumbbell, palm facing in. Rest your other hand on the side of your knee.",
         "Lift your upper arm level with your trunk."
       ],
       "steps": [
@@ -13683,7 +13864,7 @@
       "cues": [
         {
           "joint": "upper arm",
-          "cue": "Move only your forearms.",
+          "cue": "Move only your forearm.",
           "why": "If the shoulder moves, other muscles help and the triceps work less.",
           "refs": [
             "bb-seatedkickback",
@@ -13701,7 +13882,7 @@
         },
         {
           "joint": "long head",
-          "cue": "Keep your upper arms at your sides.",
+          "cue": "Keep your upper arm at your sides.",
           "why": "With the arm down, the long head gives the most force of the three heads.",
           "refs": [
             "kholinne2018"
@@ -13752,14 +13933,14 @@
         {
           "t": 0.0,
           "phase": "Start",
-          "trunk": 60,
+          "trunk": 66,
           "lumbar": -4,
           "neck": -15,
-          "hipFlex": 130,
+          "hipFlex": 136,
           "kneeFlex": 90,
           "shoulderFlex": -28,
-          "shoulderAbd": 27,
-          "shoulderRot": 0,
+          "shoulderAbd": 20,
+          "shoulderRot": 16,
           "elbowFlex": 90,
           "forearm": 0,
           "wristExt": 0,
@@ -13777,14 +13958,14 @@
         {
           "t": 0.5,
           "phase": "Straight",
-          "trunk": 60,
+          "trunk": 66,
           "lumbar": -4,
           "neck": -15,
-          "hipFlex": 130,
+          "hipFlex": 136,
           "kneeFlex": 90,
           "shoulderFlex": -28,
-          "shoulderAbd": 27,
-          "shoulderRot": 0,
+          "shoulderAbd": 20,
+          "shoulderRot": 16,
           "elbowFlex": 4,
           "forearm": 0,
           "wristExt": 0,
@@ -13801,14 +13982,14 @@
         },
         {
           "t": 1.0,
-          "trunk": 60,
+          "trunk": 66,
           "lumbar": -4,
           "neck": -15,
-          "hipFlex": 130,
+          "hipFlex": 136,
           "kneeFlex": 90,
           "shoulderFlex": -28,
-          "shoulderAbd": 27,
-          "shoulderRot": 0,
+          "shoulderAbd": 20,
+          "shoulderRot": 16,
           "elbowFlex": 90,
           "forearm": 0,
           "wristExt": 0,
@@ -13833,7 +14014,7 @@
       "steps": [
         {
           "phase": "Start",
-          "text": "Lift your upper arms in line with your trunk. Let your forearms hang down."
+          "text": "Lift your upper arms in line with your trunk. Bend your elbows to 90°."
         },
         {
           "phase": "Straight",
@@ -13861,7 +14042,7 @@
         },
         {
           "joint": "long head",
-          "cue": "Keep your upper arms at your sides.",
+          "cue": "Keep your upper arm at your sides.",
           "why": "With the arm down, the long head gives the most force of the three heads.",
           "refs": [
             "kholinne2018"
@@ -13917,10 +14098,10 @@
           "neck": -10,
           "hipFlex": 0,
           "kneeFlex": 15,
-          "shoulderFlex": 0,
+          "shoulderFlex": -15,
           "shoulderAbd": 14,
           "shoulderRot": 0,
-          "elbowFlex": 50,
+          "elbowFlex": 90,
           "forearm": 0,
           "wristExt": 0,
           "scapula": {
@@ -13928,7 +14109,7 @@
             "elevation": -0.1,
             "upRot": 0
           },
-          "note": "Upper arms in line with the trunk. The forearms hang down.",
+          "note": "Upper arms in line with the trunk, elbows bent about 90°.",
           "refs": [
             "gymgeek-kickback",
             "fitwill-7879"
@@ -13942,7 +14123,7 @@
           "neck": -10,
           "hipFlex": 0,
           "kneeFlex": 15,
-          "shoulderFlex": 0,
+          "shoulderFlex": -15,
           "shoulderAbd": 14,
           "shoulderRot": 0,
           "elbowFlex": 4,
@@ -13966,10 +14147,10 @@
           "neck": -10,
           "hipFlex": 0,
           "kneeFlex": 15,
-          "shoulderFlex": 0,
+          "shoulderFlex": -15,
           "shoulderAbd": 14,
           "shoulderRot": 0,
-          "elbowFlex": 50,
+          "elbowFlex": 90,
           "forearm": 0,
           "wristExt": 0,
           "scapula": {
@@ -14019,7 +14200,7 @@
         },
         {
           "joint": "long head",
-          "cue": "Keep your upper arms at your sides.",
+          "cue": "Keep your upper arm at your sides.",
           "why": "With the arm down, the long head gives the most force of the three heads.",
           "refs": [
             "kholinne2018"
@@ -14173,7 +14354,7 @@
         },
         {
           "joint": "long head",
-          "cue": "Keep your upper arms at your sides.",
+          "cue": "Keep your upper arm at your sides.",
           "why": "With the arm down, the long head gives the most force of the three heads.",
           "refs": [
             "kholinne2018"
@@ -14228,8 +14409,8 @@
           "hipFlex": 10,
           "kneeFlex": 14,
           "shoulderFlex": -13,
-          "shoulderAbd": 36,
-          "shoulderRot": 14,
+          "shoulderAbd": 26,
+          "shoulderRot": 18,
           "elbowFlex": 90,
           "forearm": 0,
           "wristExt": 0,
@@ -14252,8 +14433,8 @@
           "hipFlex": 10,
           "kneeFlex": 14,
           "shoulderFlex": -13,
-          "shoulderAbd": 36,
-          "shoulderRot": 14,
+          "shoulderAbd": 26,
+          "shoulderRot": 18,
           "elbowFlex": 4,
           "forearm": 0,
           "wristExt": 0,
@@ -14275,8 +14456,8 @@
           "hipFlex": 10,
           "kneeFlex": 14,
           "shoulderFlex": -13,
-          "shoulderAbd": 36,
-          "shoulderRot": 14,
+          "shoulderAbd": 26,
+          "shoulderRot": 18,
           "elbowFlex": 90,
           "forearm": 0,
           "wristExt": 0,
@@ -14327,7 +14508,7 @@
         },
         {
           "joint": "long head",
-          "cue": "Keep your upper arms at your sides.",
+          "cue": "Keep your upper arm at your sides.",
           "why": "With the arm down, the long head gives the most force of the three heads.",
           "refs": [
             "kholinne2018"
@@ -14403,8 +14584,8 @@
           "kneeFlexL": 6,
           "ankleDorsiL": -15,
           "shoulderFlex": -14,
-          "shoulderAbd": 9,
-          "shoulderRot": 0,
+          "shoulderAbd": 15,
+          "shoulderRot": 10,
           "elbowFlex": 90,
           "forearm": 0,
           "wristExt": 0,
@@ -14430,8 +14611,8 @@
           "kneeFlexL": 6,
           "ankleDorsiL": -15,
           "shoulderFlex": -14,
-          "shoulderAbd": 9,
-          "shoulderRot": 0,
+          "shoulderAbd": 15,
+          "shoulderRot": 10,
           "elbowFlex": 4,
           "forearm": 0,
           "wristExt": 0,
@@ -14456,8 +14637,8 @@
           "kneeFlexL": 6,
           "ankleDorsiL": -15,
           "shoulderFlex": -14,
-          "shoulderAbd": 9,
-          "shoulderRot": 0,
+          "shoulderAbd": 15,
+          "shoulderRot": 10,
           "elbowFlex": 90,
           "forearm": 0,
           "wristExt": 0,
@@ -14492,7 +14673,7 @@
       "cues": [
         {
           "joint": "upper arm",
-          "cue": "Move only your forearms.",
+          "cue": "Move only your forearm.",
           "why": "If the shoulder moves, other muscles help and the triceps work less.",
           "refs": [
             "ace-kickback"
@@ -14508,7 +14689,7 @@
         },
         {
           "joint": "long head",
-          "cue": "Keep your upper arms at your sides.",
+          "cue": "Keep your upper arm at your sides.",
           "why": "With the arm down, the long head gives the most force of the three heads.",
           "refs": [
             "kholinne2018"
@@ -14664,7 +14845,7 @@
       "cues": [
         {
           "joint": "upper arm",
-          "cue": "Move only your forearms.",
+          "cue": "Move only your forearm.",
           "why": "If the shoulder moves, other muscles help and the triceps work less.",
           "refs": [
             "ace-kickback"
@@ -14680,7 +14861,7 @@
         },
         {
           "joint": "long head",
-          "cue": "Keep your upper arms at your sides.",
+          "cue": "Keep your upper arm at your sides.",
           "why": "With the arm down, the long head gives the most force of the three heads.",
           "refs": [
             "kholinne2018"
@@ -14852,7 +15033,7 @@
         },
         {
           "joint": "long head",
-          "cue": "Keep your upper arms at your sides.",
+          "cue": "Keep your upper arm at your sides.",
           "why": "With the arm down, the long head gives the most force of the three heads.",
           "refs": [
             "kholinne2018"
@@ -14927,8 +15108,8 @@
           "ankleDorsi": 10,
           "hipAbd": 4,
           "shoulderFlex": -16,
-          "shoulderAbd": 9,
-          "shoulderRot": 0,
+          "shoulderAbd": 14,
+          "shoulderRot": 6,
           "elbowFlex": 90,
           "forearm": 90,
           "wristExt": 0,
@@ -14953,8 +15134,8 @@
           "ankleDorsi": 10,
           "hipAbd": 4,
           "shoulderFlex": -16,
-          "shoulderAbd": 9,
-          "shoulderRot": 0,
+          "shoulderAbd": 14,
+          "shoulderRot": 6,
           "elbowFlex": 4,
           "forearm": 90,
           "wristExt": 0,
@@ -14978,8 +15159,8 @@
           "ankleDorsi": 10,
           "hipAbd": 4,
           "shoulderFlex": -16,
-          "shoulderAbd": 9,
-          "shoulderRot": 0,
+          "shoulderAbd": 14,
+          "shoulderRot": 6,
           "elbowFlex": 90,
           "forearm": 90,
           "wristExt": 0,
@@ -15034,7 +15215,7 @@
         },
         {
           "joint": "long head",
-          "cue": "Keep your upper arms at your sides.",
+          "cue": "Keep your upper arm at your sides.",
           "why": "With the arm down, the long head gives the most force of the three heads.",
           "refs": [
             "kholinne2018"
@@ -15109,8 +15290,8 @@
           "ankleDorsi": 10,
           "hipAbd": 4,
           "shoulderFlex": -16,
-          "shoulderAbd": 14,
-          "shoulderRot": 0,
+          "shoulderAbd": 16,
+          "shoulderRot": 6,
           "elbowFlex": 90,
           "forearm": 0,
           "wristExt": 0,
@@ -15121,7 +15302,7 @@
           },
           "elbowFlexL": 90,
           "shoulderFlexL": -16,
-          "shoulderAbdL": 14,
+          "shoulderAbdL": 16,
           "note": "Both upper arms level beside the trunk, elbows bent about 90°.",
           "refs": [
             "ace-kickback"
@@ -15138,8 +15319,8 @@
           "ankleDorsi": 10,
           "hipAbd": 4,
           "shoulderFlex": -16,
-          "shoulderAbd": 14,
-          "shoulderRot": 0,
+          "shoulderAbd": 16,
+          "shoulderRot": 6,
           "elbowFlex": 4,
           "forearm": 0,
           "wristExt": 0,
@@ -15150,7 +15331,7 @@
           },
           "elbowFlexL": 90,
           "shoulderFlexL": -16,
-          "shoulderAbdL": 14,
+          "shoulderAbdL": 16,
           "note": "The right forearm is level behind you. The left arm waits.",
           "refs": [
             "ace-kickback"
@@ -15167,8 +15348,8 @@
           "ankleDorsi": 10,
           "hipAbd": 4,
           "shoulderFlex": -16,
-          "shoulderAbd": 14,
-          "shoulderRot": 0,
+          "shoulderAbd": 16,
+          "shoulderRot": 6,
           "elbowFlex": 90,
           "forearm": 0,
           "wristExt": 0,
@@ -15179,7 +15360,7 @@
           },
           "elbowFlexL": 90,
           "shoulderFlexL": -16,
-          "shoulderAbdL": 14,
+          "shoulderAbdL": 16,
           "note": "Both elbows bent again before the change of side.",
           "refs": [
             "ace-kickback"
@@ -15196,8 +15377,8 @@
           "ankleDorsi": 10,
           "hipAbd": 4,
           "shoulderFlex": -16,
-          "shoulderAbd": 14,
-          "shoulderRot": 0,
+          "shoulderAbd": 16,
+          "shoulderRot": 6,
           "elbowFlex": 90,
           "forearm": 0,
           "wristExt": 0,
@@ -15208,7 +15389,7 @@
           },
           "elbowFlexL": 4,
           "shoulderFlexL": -16,
-          "shoulderAbdL": 14,
+          "shoulderAbdL": 16,
           "note": "The left forearm is level behind you. The right arm waits.",
           "refs": [
             "ace-kickback"
@@ -15224,8 +15405,8 @@
           "ankleDorsi": 10,
           "hipAbd": 4,
           "shoulderFlex": -16,
-          "shoulderAbd": 14,
-          "shoulderRot": 0,
+          "shoulderAbd": 16,
+          "shoulderRot": 6,
           "elbowFlex": 90,
           "forearm": 0,
           "wristExt": 0,
@@ -15236,7 +15417,7 @@
           },
           "elbowFlexL": 90,
           "shoulderFlexL": -16,
-          "shoulderAbdL": 14
+          "shoulderAbdL": 16
         }
       ],
       "seconds": 6
@@ -15286,7 +15467,7 @@
         },
         {
           "joint": "long head",
-          "cue": "Keep your upper arms at your sides.",
+          "cue": "Keep your upper arm at your sides.",
           "why": "With the arm down, the long head gives the most force of the three heads.",
           "refs": [
             "kholinne2018"
@@ -15337,14 +15518,14 @@
         {
           "t": 0.0,
           "phase": "Start",
-          "trunk": 60,
+          "trunk": 66,
           "lumbar": -4,
           "neck": -15,
-          "hipFlex": 130,
+          "hipFlex": 136,
           "kneeFlex": 90,
           "shoulderFlex": -28,
-          "shoulderAbd": 27,
-          "shoulderRot": 0,
+          "shoulderAbd": 20,
+          "shoulderRot": 16,
           "elbowFlex": 90,
           "forearm": 0,
           "wristExt": 0,
@@ -15355,7 +15536,7 @@
           },
           "elbowFlexL": 90,
           "shoulderFlexL": -28,
-          "shoulderAbdL": 27,
+          "shoulderAbdL": 20,
           "note": "Both upper arms level beside the trunk, elbows bent about 90°.",
           "refs": [
             "bb-seatedkickback",
@@ -15365,14 +15546,14 @@
         {
           "t": 0.25,
           "phase": "Right arm",
-          "trunk": 60,
+          "trunk": 66,
           "lumbar": -4,
           "neck": -15,
-          "hipFlex": 130,
+          "hipFlex": 136,
           "kneeFlex": 90,
           "shoulderFlex": -28,
-          "shoulderAbd": 27,
-          "shoulderRot": 0,
+          "shoulderAbd": 20,
+          "shoulderRot": 16,
           "elbowFlex": 4,
           "forearm": 0,
           "wristExt": 0,
@@ -15383,7 +15564,7 @@
           },
           "elbowFlexL": 90,
           "shoulderFlexL": -28,
-          "shoulderAbdL": 27,
+          "shoulderAbdL": 20,
           "note": "The right forearm is level behind you. The left arm waits.",
           "refs": [
             "bb-seatedkickback",
@@ -15393,14 +15574,14 @@
         {
           "t": 0.5,
           "phase": "Start",
-          "trunk": 60,
+          "trunk": 66,
           "lumbar": -4,
           "neck": -15,
-          "hipFlex": 130,
+          "hipFlex": 136,
           "kneeFlex": 90,
           "shoulderFlex": -28,
-          "shoulderAbd": 27,
-          "shoulderRot": 0,
+          "shoulderAbd": 20,
+          "shoulderRot": 16,
           "elbowFlex": 90,
           "forearm": 0,
           "wristExt": 0,
@@ -15411,7 +15592,7 @@
           },
           "elbowFlexL": 90,
           "shoulderFlexL": -28,
-          "shoulderAbdL": 27,
+          "shoulderAbdL": 20,
           "note": "Both elbows bent again before the change of side.",
           "refs": [
             "bb-seatedkickback",
@@ -15421,14 +15602,14 @@
         {
           "t": 0.75,
           "phase": "Left arm",
-          "trunk": 60,
+          "trunk": 66,
           "lumbar": -4,
           "neck": -15,
-          "hipFlex": 130,
+          "hipFlex": 136,
           "kneeFlex": 90,
           "shoulderFlex": -28,
-          "shoulderAbd": 27,
-          "shoulderRot": 0,
+          "shoulderAbd": 20,
+          "shoulderRot": 16,
           "elbowFlex": 90,
           "forearm": 0,
           "wristExt": 0,
@@ -15439,7 +15620,7 @@
           },
           "elbowFlexL": 4,
           "shoulderFlexL": -28,
-          "shoulderAbdL": 27,
+          "shoulderAbdL": 20,
           "note": "The left forearm is level behind you. The right arm waits.",
           "refs": [
             "bb-seatedkickback",
@@ -15448,14 +15629,14 @@
         },
         {
           "t": 1.0,
-          "trunk": 60,
+          "trunk": 66,
           "lumbar": -4,
           "neck": -15,
-          "hipFlex": 130,
+          "hipFlex": 136,
           "kneeFlex": 90,
           "shoulderFlex": -28,
-          "shoulderAbd": 27,
-          "shoulderRot": 0,
+          "shoulderAbd": 20,
+          "shoulderRot": 16,
           "elbowFlex": 90,
           "forearm": 0,
           "wristExt": 0,
@@ -15466,7 +15647,7 @@
           },
           "elbowFlexL": 90,
           "shoulderFlexL": -28,
-          "shoulderAbdL": 27
+          "shoulderAbdL": 20
         }
       ],
       "seconds": 6
@@ -15507,7 +15688,7 @@
         },
         {
           "joint": "long head",
-          "cue": "Keep your upper arms overhead.",
+          "cue": "Keep your upper arm overhead.",
           "why": "In a 12-week study the triceps grew more with the arm overhead (about 20%) than with the arm at the side (about 14%).",
           "refs": [
             "maeo2023"
@@ -15771,7 +15952,7 @@
         },
         {
           "joint": "upper arm",
-          "cue": "Keep your upper arms up and still.",
+          "cue": "Keep your upper arm up and still.",
           "why": "With the arm raised 90° the medial head gives more force than the long and lateral heads.",
           "refs": [
             "kholinne2018"
@@ -15850,7 +16031,7 @@
           "lumbar": -6,
           "hipFlex": 60,
           "kneeFlex": 100,
-          "shoulderFlex": 75,
+          "shoulderFlex": 71,
           "shoulderAbd": 0,
           "shoulderRot": 0,
           "elbowFlex": 4,
@@ -15896,7 +16077,7 @@
           "lumbar": -6,
           "hipFlex": 60,
           "kneeFlex": 100,
-          "shoulderFlex": 75,
+          "shoulderFlex": 71,
           "shoulderAbd": 0,
           "shoulderRot": 0,
           "elbowFlex": 4,
@@ -15919,10 +16100,10 @@
           "lumbar": -6,
           "hipFlex": 60,
           "kneeFlex": 100,
-          "shoulderFlex": 75,
+          "shoulderFlex": 71,
           "shoulderAbd": 0,
           "shoulderRot": 0,
-          "elbowFlex": 105,
+          "elbowFlex": 116,
           "forearm": 90,
           "wristExt": 0,
           "scapula": {
@@ -15930,7 +16111,7 @@
             "elevation": 0,
             "upRot": 20
           },
-          "note": "Upper arms vertical. The bar stops just above the forehead.",
+          "note": "Upper arms almost vertical. The bar stops just above the top of the forehead (hairline).",
           "refs": [
             "bb-declinepressskull"
           ]
@@ -15941,7 +16122,7 @@
           "lumbar": -6,
           "hipFlex": 60,
           "kneeFlex": 100,
-          "shoulderFlex": 75,
+          "shoulderFlex": 71,
           "shoulderAbd": 0,
           "shoulderRot": 0,
           "elbowFlex": 4,
@@ -15986,8 +16167,7 @@
           "cue": "Keep the bar clear of your face.",
           "why": "The bar passes over the face on the way to the chest.",
           "refs": [
-            "boxrox-california",
-            "fitwill-4130"
+            "boxrox-california"
           ]
         },
         {
@@ -15995,8 +16175,7 @@
           "cue": "Keep your elbows in.",
           "why": "The triceps then do more of the press.",
           "refs": [
-            "boxrox-california",
-            "fitwill-4130"
+            "boxrox-california"
           ]
         },
         {
@@ -16117,8 +16296,7 @@
           },
           "note": "The elbows come down and the bar moves over the face to the lower chest.",
           "refs": [
-            "boxrox-california",
-            "fitwill-4130"
+            "boxrox-california"
           ]
         },
         {
@@ -16150,31 +16328,31 @@
       "setup": [
         "Put one handle on the high pulley. Hold it with your palm up. Put your other hand on your hip.",
         "Stand with your feet hip width apart, your knees soft and your back straight. Lean forward a little.",
-        "Hold your upper arms beside your body. Your forearms point forward and up a little."
+        "Hold your upper arm beside your body. Your forearm points forward and up a little."
       ],
       "steps": [
         {
           "phase": "Start",
-          "text": "Bend your elbows to about 100° and hold the handle in front of your chest."
+          "text": "Bend your elbow to about 100° and hold the handle in front of your chest."
         },
         {
           "phase": "Straight",
-          "text": "Straighten your elbows and push the handle down. Keep your upper arms still."
+          "text": "Straighten your elbow and push the handle down. Keep your upper arm still."
         }
       ],
       "cues": [
         {
           "joint": "upper arm",
-          "cue": "Move only your forearms.",
+          "cue": "Move only your forearm.",
           "why": "If the shoulder moves, other muscles help and the triceps work less.",
           "refs": [
             "bb-onearmcable",
-            "ace-pressdown"
+            "setforset-pushdown"
           ]
         },
         {
           "joint": "long head",
-          "cue": "Keep your upper arms at your sides.",
+          "cue": "Keep your upper arm at your sides.",
           "why": "With the arm down, the long head gives the most force of the three heads.",
           "refs": [
             "kholinne2018"
@@ -16186,16 +16364,16 @@
           "why": "The load then goes through the forearm and not through a bent wrist.",
           "refs": [
             "bb-onearmcable",
-            "ace-pressdown"
+            "setforset-pushdown"
           ]
         }
       ],
       "mistakes": [
         {
           "id": "elbows-drift",
-          "name": "Elbows move forward",
-          "looks": "The elbows come forward and up at the start of each rep.",
-          "fix": "Hold your elbows beside your ribs. Use less weight.",
+          "name": "Elbow moves forward",
+          "looks": "The elbow comes forward and up at the start of each rep.",
+          "fix": "Hold your elbow beside your ribs. Use less weight.",
           "why": "The shoulders then move the weight and the triceps work less.",
           "pose": {
             "shoulderFlex": 38
@@ -16207,7 +16385,7 @@
           },
           "refs": [
             "bb-onearmcable",
-            "ace-pressdown"
+            "setforset-pushdown"
           ]
         },
         {
@@ -16218,7 +16396,8 @@
           "why": "Your body weight moves the load and not the triceps.",
           "pose": {
             "trunk": 28,
-            "hipFlex": 22
+            "hipFlex": 22,
+            "shoulderFlex": 12
           },
           "phase": "Straight",
           "detect": {
@@ -16227,14 +16406,14 @@
           },
           "refs": [
             "bb-onearmcable",
-            "ace-pressdown"
+            "setforset-pushdown"
           ]
         },
         {
           "id": "partial",
-          "name": "Elbows stay bent",
-          "looks": "You stop before your arms are straight.",
-          "fix": "Push until your arms are straight. Do not snap the elbows.",
+          "name": "Elbow stays bent",
+          "looks": "You stop before your arm is straight.",
+          "fix": "Push until your arm is straight. Do not snap the elbow.",
           "why": "You leave out the last part of the movement.",
           "pose": {
             "elbowFlex": 42
@@ -16246,7 +16425,7 @@
           },
           "refs": [
             "bb-onearmcable",
-            "ace-pressdown"
+            "setforset-pushdown"
           ]
         }
       ],
@@ -16274,7 +16453,7 @@
           "note": "Elbow bent about 110°, palm up, upper arm beside the body.",
           "refs": [
             "bb-onearmcable",
-            "ace-pressdown"
+            "setforset-pushdown"
           ]
         },
         {
@@ -16300,7 +16479,7 @@
           "note": "Arm straight beside the thigh, palm forward. The upper arm did not move.",
           "refs": [
             "bb-onearmcable",
-            "ace-pressdown"
+            "setforset-pushdown"
           ]
         },
         {
@@ -16332,13 +16511,13 @@
       "change": "One knee is on the floor. The elbow of the working arm rests on the inner side of the front thigh.",
       "setup": [
         "Put one handle on the high pulley. Kneel on your right knee with your left foot in front.",
-        "Hold the handle with your left hand, palm down.",
-        "Lean forward and put the back of your left upper arm on your inner thigh."
+        "Hold the handle with your left hand, palm up. Put your right hand on your hip.",
+        "Lean forward with a straight back and put the back of your left upper arm on your inner thigh."
       ],
       "steps": [
         {
           "phase": "Start",
-          "text": "Rest your elbow on your inner thigh. Bend it to about 90°."
+          "text": "Rest your elbow on your inner thigh. Bend it until your forearm is level."
         },
         {
           "phase": "Straight",
@@ -16351,7 +16530,8 @@
           "cue": "Keep your elbow on your thigh.",
           "why": "The thigh holds the upper arm still, so only the elbow moves.",
           "refs": [
-            "setforset-bandtriceps",
+            "wtguide-concentration",
+            "fitnessvolt-concentration",
             "fitwill-0152"
           ]
         },
@@ -16360,6 +16540,8 @@
           "cue": "Keep your wrists straight.",
           "why": "The load then goes through the forearm and not through a bent wrist.",
           "refs": [
+            "setforset-pushdown",
+            "strengthlog-pushdown",
             "ace-pressdown"
           ]
         },
@@ -16368,6 +16550,8 @@
           "cue": "Do not push with your body.",
           "why": "Your body weight then moves the load and not the triceps.",
           "refs": [
+            "setforset-pushdown",
+            "strengthlog-pushdown",
             "ace-pressdown"
           ]
         }
@@ -16388,7 +16572,8 @@
             "bad": "> 15"
           },
           "refs": [
-            "setforset-bandtriceps",
+            "wtguide-concentration",
+            "fitnessvolt-concentration",
             "fitwill-0152"
           ]
         },
@@ -16407,7 +16592,8 @@
             "bad": "> 15"
           },
           "refs": [
-            "setforset-bandtriceps",
+            "wtguide-concentration",
+            "fitnessvolt-concentration",
             "fitwill-0152"
           ]
         }
@@ -16416,15 +16602,194 @@
         {
           "t": 0.0,
           "phase": "Start",
-          "trunk": 58,
-          "lumbar": -6,
+          "trunk": 57,
+          "lumbar": 4,
           "neck": -22,
           "hipFlex": 95,
           "kneeFlex": 95,
-          "shoulderFlex": 66,
-          "shoulderAbd": -28,
+          "shoulderFlex": 38,
+          "shoulderAbd": -3,
           "shoulderRot": 0,
-          "elbowFlex": 92,
+          "elbowFlex": 105,
+          "forearm": -90,
+          "wristExt": 0,
+          "scapula": {
+            "protraction": 0,
+            "elevation": -0.2,
+            "upRot": 2
+          },
+          "note": "The elbow rests on the inner thigh. It is bent about 105°, palm up, the forearm about level.",
+          "refs": [
+            "wtguide-concentration",
+            "fitnessvolt-concentration",
+            "fitwill-0152"
+          ]
+        },
+        {
+          "t": 0.5,
+          "phase": "Straight",
+          "trunk": 57,
+          "lumbar": 4,
+          "neck": -22,
+          "hipFlex": 95,
+          "kneeFlex": 95,
+          "shoulderFlex": 38,
+          "shoulderAbd": -3,
+          "shoulderRot": 0,
+          "elbowFlex": 4,
+          "forearm": -90,
+          "wristExt": 0,
+          "scapula": {
+            "protraction": 0,
+            "elevation": -0.2,
+            "upRot": 2
+          },
+          "note": "Arm straight, the hand low beside the shin. The elbow stays on the thigh.",
+          "refs": [
+            "wtguide-concentration",
+            "fitnessvolt-concentration",
+            "fitwill-0152"
+          ]
+        },
+        {
+          "t": 1.0,
+          "trunk": 57,
+          "lumbar": 4,
+          "neck": -22,
+          "hipFlex": 95,
+          "kneeFlex": 95,
+          "shoulderFlex": 38,
+          "shoulderAbd": -3,
+          "shoulderRot": 0,
+          "elbowFlex": 105,
+          "forearm": -90,
+          "wristExt": 0,
+          "scapula": {
+            "protraction": 0,
+            "elevation": -0.2,
+            "upRot": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "incline-high-bar",
+      "name": "Incline cable pushdown",
+      "match": "^(cable incline triceps extension)$",
+      "change": "Back on an incline bench, the pulley high behind you. The arms point toward the feet.",
+      "setup": [
+        "Put an incline bench in front of a high pulley, its back toward the pulley.",
+        "Hold a straight bar with your palms down, hands closer than your shoulders. Lie back on the bench.",
+        "Hold your elbows at your sides, your upper arms about 25° from level."
+      ],
+      "steps": [
+        {
+          "phase": "Start",
+          "text": "Bend your elbows and hold the bar over your chest."
+        },
+        {
+          "phase": "Straight",
+          "text": "Straighten your elbows and push the bar toward your thighs. Keep your upper arms still."
+        }
+      ],
+      "cues": [
+        {
+          "joint": "upper arm",
+          "cue": "Move only your forearms.",
+          "why": "If the shoulder moves, other muscles help and the triceps work less.",
+          "refs": [
+            "bb-inclinecabletriceps",
+            "setforset-pushdown"
+          ]
+        },
+        {
+          "joint": "long head",
+          "cue": "Keep your upper arm at your sides.",
+          "why": "With the arm down, the long head gives the most force of the three heads.",
+          "refs": [
+            "kholinne2018"
+          ]
+        },
+        {
+          "joint": "wrists",
+          "cue": "Keep your wrists straight.",
+          "why": "The load then goes through the forearm and not through a bent wrist.",
+          "refs": [
+            "setforset-pushdown"
+          ]
+        }
+      ],
+      "mistakes": [
+        {
+          "id": "elbows-lift",
+          "name": "Elbows lift",
+          "looks": "The elbows come up from your sides as the bar comes back.",
+          "fix": "Keep your upper arms at your sides. Use less weight.",
+          "why": "The shoulders and the lats then move the weight.",
+          "pose": {
+            "shoulderFlex": 45
+          },
+          "phase": "Start",
+          "detect": {
+            "metric": "upperArmMove",
+            "bad": "> 15"
+          },
+          "refs": [
+            "bb-inclinecabletriceps",
+            "setforset-pushdown"
+          ]
+        },
+        {
+          "id": "elbows-out",
+          "name": "Elbows point out",
+          "looks": "The elbows open wide to the sides.",
+          "fix": "Keep your elbows at your sides.",
+          "why": "When the elbows open, the triceps do less of the work.",
+          "pose": {
+            "shoulderAbd": 34
+          },
+          "phase": "Start",
+          "detect": {
+            "metric": "elbowOut",
+            "bad": "> 15"
+          },
+          "refs": [
+            "bb-inclinecabletriceps",
+            "setforset-pushdown"
+          ]
+        },
+        {
+          "id": "partial",
+          "name": "Elbows stay bent",
+          "looks": "You stop before your arms are straight.",
+          "fix": "Push until your arms are straight.",
+          "why": "You leave out the last part of the movement.",
+          "pose": {
+            "elbowFlex": 42
+          },
+          "phase": "Straight",
+          "detect": {
+            "metric": "elbowFlex",
+            "bad": "> 15"
+          },
+          "refs": [
+            "bb-inclinecabletriceps",
+            "setforset-pushdown"
+          ]
+        }
+      ],
+      "keyframes": [
+        {
+          "t": 0.0,
+          "phase": "Start",
+          "trunk": -45,
+          "lumbar": -6,
+          "hipFlex": 62,
+          "kneeFlex": 85,
+          "shoulderFlex": 20,
+          "shoulderAbd": 0,
+          "shoulderRot": 0,
+          "elbowFlex": 105,
           "forearm": 90,
           "wristExt": 0,
           "scapula": {
@@ -16432,22 +16797,21 @@
             "elevation": -0.2,
             "upRot": 2
           },
-          "note": "The elbow rests on the inner thigh. It is bent about 90°, the hand in front of the chest.",
+          "note": "Upper arms at your sides, about 25° from level. The bar is over the chest, the elbows bent about 105°.",
           "refs": [
-            "setforset-bandtriceps",
-            "fitwill-0152"
+            "bb-inclinecabletriceps",
+            "setforset-pushdown"
           ]
         },
         {
           "t": 0.5,
           "phase": "Straight",
-          "trunk": 58,
+          "trunk": -45,
           "lumbar": -6,
-          "neck": -22,
-          "hipFlex": 95,
-          "kneeFlex": 95,
-          "shoulderFlex": 66,
-          "shoulderAbd": -28,
+          "hipFlex": 62,
+          "kneeFlex": 85,
+          "shoulderFlex": 20,
+          "shoulderAbd": 0,
           "shoulderRot": 0,
           "elbowFlex": 4,
           "forearm": 90,
@@ -16457,23 +16821,22 @@
             "elevation": -0.2,
             "upRot": 2
           },
-          "note": "Arm straight, the hand low in front of the shin. The elbow stays on the thigh.",
+          "note": "Arms straight, the bar over the thighs. The upper arms did not move.",
           "refs": [
-            "setforset-bandtriceps",
-            "fitwill-0152"
+            "bb-inclinecabletriceps",
+            "setforset-pushdown"
           ]
         },
         {
           "t": 1.0,
-          "trunk": 58,
+          "trunk": -45,
           "lumbar": -6,
-          "neck": -22,
-          "hipFlex": 95,
-          "kneeFlex": 95,
-          "shoulderFlex": 66,
-          "shoulderAbd": -28,
+          "hipFlex": 62,
+          "kneeFlex": 85,
+          "shoulderFlex": 20,
+          "shoulderAbd": 0,
           "shoulderRot": 0,
-          "elbowFlex": 92,
+          "elbowFlex": 105,
           "forearm": 90,
           "wristExt": 0,
           "scapula": {
@@ -16485,13 +16848,191 @@
       ]
     },
     {
+      "id": "kneel-bench-bar",
+      "name": "Kneeling cable triceps extension",
+      "match": "^(cable kneeling triceps extension|cable kneeling triceps extension \\(version 2\\)|cable kneeling triceps extension v\\. 2)$",
+      "change": "You kneel at a bench with your upper arms on it. The pulley is high behind you.",
+      "setup": [
+        "Put a flat bench across the front of a high pulley. Hold a straight bar, palms down, hands close.",
+        "Turn your back to the pulley and kneel in front of the bench.",
+        "Bend forward with a straight back. Put your upper arms on the bench, your head between them."
+      ],
+      "steps": [
+        {
+          "phase": "Start",
+          "text": "Bend your elbows and hold the bar above your head."
+        },
+        {
+          "phase": "Straight",
+          "text": "Straighten your elbows and push the bar forward and down. Keep your upper arms on the bench."
+        }
+      ],
+      "cues": [
+        {
+          "joint": "upper arm",
+          "cue": "Keep your upper arms on the bench.",
+          "why": "The bench holds them still, so only the elbows move.",
+          "refs": [
+            "jefit-kneelingcable",
+            "bb-kneelingcable"
+          ]
+        },
+        {
+          "joint": "long head",
+          "cue": "Keep your upper arm overhead.",
+          "why": "In a 12-week study the triceps grew more with the arm overhead (about 20%) than with the arm at the side (about 14%).",
+          "refs": [
+            "maeo2023"
+          ]
+        },
+        {
+          "joint": "wrists",
+          "cue": "Keep your wrists straight.",
+          "why": "The load then goes through the forearm and not through a bent wrist.",
+          "refs": [
+            "setforset-pushdown"
+          ]
+        }
+      ],
+      "mistakes": [
+        {
+          "id": "elbows-lift",
+          "name": "Elbows leave the bench",
+          "looks": "The upper arms come up from the bench.",
+          "fix": "Press your upper arms on the bench. Use less weight.",
+          "why": "The shoulders then move the weight.",
+          "pose": {
+            "shoulderFlex": 30
+          },
+          "phase": "Start",
+          "detect": {
+            "metric": "upperArmMove",
+            "bad": "> 15"
+          },
+          "refs": [
+            "jefit-kneelingcable",
+            "bb-kneelingcable"
+          ]
+        },
+        {
+          "id": "elbows-out",
+          "name": "Elbows point out",
+          "looks": "The elbows open wide to the sides.",
+          "fix": "Keep your elbows near your head.",
+          "why": "When the elbows open, the triceps do less of the work.",
+          "pose": {
+            "shoulderAbd": 34
+          },
+          "phase": "Start",
+          "detect": {
+            "metric": "elbowOut",
+            "bad": "> 15"
+          },
+          "refs": [
+            "jefit-kneelingcable",
+            "bb-kneelingcable"
+          ]
+        },
+        {
+          "id": "partial",
+          "name": "Elbows stay bent",
+          "looks": "You stop before your arms are straight.",
+          "fix": "Push until your arms are straight.",
+          "why": "You leave out the last part of the movement.",
+          "pose": {
+            "elbowFlex": 42
+          },
+          "phase": "Straight",
+          "detect": {
+            "metric": "elbowFlex",
+            "bad": "> 15"
+          },
+          "refs": [
+            "jefit-kneelingcable",
+            "bb-kneelingcable"
+          ]
+        }
+      ],
+      "keyframes": [
+        {
+          "t": 0.0,
+          "phase": "Start",
+          "trunk": 80,
+          "lumbar": 0,
+          "neck": -18,
+          "hipFlex": 80,
+          "kneeFlex": 90,
+          "shoulderFlex": 172,
+          "shoulderAbd": 0,
+          "shoulderRot": 0,
+          "elbowFlex": 105,
+          "forearm": 90,
+          "wristExt": 0,
+          "scapula": {
+            "protraction": 0.1,
+            "elevation": 0.4,
+            "upRot": 50
+          },
+          "note": "Upper arms on the bench, elbows bent about 105°. The hands are above the head, the cable goes to the high pulley.",
+          "refs": [
+            "jefit-kneelingcable",
+            "bb-kneelingcable"
+          ]
+        },
+        {
+          "t": 0.5,
+          "phase": "Straight",
+          "trunk": 80,
+          "lumbar": 0,
+          "neck": -18,
+          "hipFlex": 80,
+          "kneeFlex": 90,
+          "shoulderFlex": 172,
+          "shoulderAbd": 0,
+          "shoulderRot": 0,
+          "elbowFlex": 4,
+          "forearm": 90,
+          "wristExt": 0,
+          "scapula": {
+            "protraction": 0.1,
+            "elevation": 0.4,
+            "upRot": 50
+          },
+          "note": "Arms straight in front of the bench, about level. The upper arms stay on the bench.",
+          "refs": [
+            "jefit-kneelingcable",
+            "bb-kneelingcable"
+          ]
+        },
+        {
+          "t": 1.0,
+          "trunk": 80,
+          "lumbar": 0,
+          "neck": -18,
+          "hipFlex": 80,
+          "kneeFlex": 90,
+          "shoulderFlex": 172,
+          "shoulderAbd": 0,
+          "shoulderRot": 0,
+          "elbowFlex": 105,
+          "forearm": 90,
+          "wristExt": 0,
+          "scapula": {
+            "protraction": 0.1,
+            "elevation": 0.4,
+            "upRot": 50
+          }
+        }
+      ]
+    },
+    {
       "id": "overhead-band",
       "name": "Band overhead extension",
       "match": "^(band overhead triceps extension|band overhead triceps extension v\\. [234]|band standing triceps extension)$",
       "change": "You stand on the band. It is hardest at the top.",
       "setup": [
         "Stand on the middle of the band with your feet hip width apart.",
-        "Hold one handle in each hand behind your head. The band goes up behind your back.",
+        "Hold one handle in each hand behind your head. The band goes up behind your arms.",
         "Point your elbows up."
       ],
       "steps": [
@@ -16516,7 +17057,7 @@
         },
         {
           "joint": "long head",
-          "cue": "Keep your upper arms overhead.",
+          "cue": "Keep your upper arm overhead.",
           "why": "In a 12-week study the triceps grew more with the arm overhead (about 20%) than with the arm at the side (about 14%).",
           "refs": [
             "maeo2023"
@@ -16622,7 +17163,7 @@
           "kneeFlex": 12,
           "ankleDorsi": 6,
           "hipAbd": 4,
-          "shoulderFlex": 168,
+          "shoulderFlex": 184,
           "shoulderAbd": 2,
           "shoulderRot": 0,
           "elbowFlex": 4,
@@ -16648,7 +17189,7 @@
           "kneeFlex": 12,
           "ankleDorsi": 6,
           "hipAbd": 4,
-          "shoulderFlex": 168,
+          "shoulderFlex": 184,
           "shoulderAbd": 2,
           "shoulderRot": 0,
           "elbowFlex": 122,
@@ -16673,7 +17214,7 @@
           "kneeFlex": 12,
           "ankleDorsi": 6,
           "hipAbd": 4,
-          "shoulderFlex": 168,
+          "shoulderFlex": 184,
           "shoulderAbd": 2,
           "shoulderRot": 0,
           "elbowFlex": 4,
@@ -16693,8 +17234,8 @@
       "match": "^(band overhead single arm triceps extension|band overhead single arm triceps extension v\\. 2)$",
       "change": "One foot is on the end of the band and the other hand holds the handle.",
       "setup": [
-        "Stand on one end of the band with your left foot.",
-        "Hold the other end with your right hand behind your head. The band goes up behind your back.",
+        "Stand on one end of the band with your right foot.",
+        "Hold the other end with your right hand behind your head. The band goes up behind your arm.",
         "Point your right elbow up. Put your left hand on your hip."
       ],
       "steps": [
@@ -16710,8 +17251,8 @@
       "cues": [
         {
           "joint": "elbows",
-          "cue": "Keep your elbows close to your head.",
-          "why": "If they open, the triceps do less of the work.",
+          "cue": "Keep your elbow close to your head.",
+          "why": "If it opens, the triceps do less of the work.",
           "refs": [
             "setforset-bandtriceps",
             "workoutlabs-bandoverhead"
@@ -16719,7 +17260,7 @@
         },
         {
           "joint": "long head",
-          "cue": "Keep your upper arms overhead.",
+          "cue": "Keep your upper arm overhead.",
           "why": "In a 12-week study the triceps grew more with the arm overhead (about 20%) than with the arm at the side (about 14%).",
           "refs": [
             "maeo2023"
@@ -16738,10 +17279,10 @@
       "mistakes": [
         {
           "id": "elbows-out",
-          "name": "Elbows point out",
-          "looks": "The elbows open wide to the sides as you lower the handle.",
-          "fix": "Keep your elbows near your head. Use less weight.",
-          "why": "When the elbows open, the triceps do less of the work.",
+          "name": "Elbow points out",
+          "looks": "The elbow opens wide to the side as you lower the handle.",
+          "fix": "Keep your elbow near your head. Use less weight.",
+          "why": "When the elbow opens, the triceps do less of the work.",
           "pose": {
             "shoulderAbd": 32
           },
@@ -16757,9 +17298,9 @@
         },
         {
           "id": "elbows-drop",
-          "name": "Elbows drop forward",
-          "looks": "The upper arms come down in front of your face.",
-          "fix": "Keep your upper arms beside your head.",
+          "name": "Elbow drops forward",
+          "looks": "The upper arm comes down in front of your face.",
+          "fix": "Keep your upper arm beside your head.",
           "why": "The shoulders then move the weight and the long head is not stretched.",
           "pose": {
             "shoulderFlex": -42,
@@ -16798,8 +17339,8 @@
         {
           "id": "short",
           "name": "Short range",
-          "looks": "You stop when your elbows are bent only a little.",
-          "fix": "Lower until your forearms are at least level with the floor.",
+          "looks": "You stop when your elbow is bent only a little.",
+          "fix": "Lower until your forearm is at least level with the floor.",
           "why": "You leave out the stretched part of the movement.",
           "pose": {
             "elbowFlex": -55
@@ -16825,7 +17366,7 @@
           "kneeFlex": 12,
           "ankleDorsi": 6,
           "hipAbd": 4,
-          "shoulderFlex": 168,
+          "shoulderFlex": 184,
           "shoulderAbd": 2,
           "shoulderRot": 0,
           "elbowFlex": 4,
@@ -16851,7 +17392,7 @@
           "kneeFlex": 12,
           "ankleDorsi": 6,
           "hipAbd": 4,
-          "shoulderFlex": 168,
+          "shoulderFlex": 184,
           "shoulderAbd": 2,
           "shoulderRot": 0,
           "elbowFlex": 122,
@@ -16876,7 +17417,7 @@
           "kneeFlex": 12,
           "ankleDorsi": 6,
           "hipAbd": 4,
-          "shoulderFlex": 168,
+          "shoulderFlex": 184,
           "shoulderAbd": 2,
           "shoulderRot": 0,
           "elbowFlex": 4,
@@ -16931,7 +17472,7 @@
         },
         {
           "joint": "long head",
-          "cue": "Keep your upper arms at your sides.",
+          "cue": "Keep your upper arm at your sides.",
           "why": "With the arm down, the long head gives the most force of the three heads.",
           "refs": [
             "kholinne2018"
@@ -17083,7 +17624,7 @@
       "setup": [
         "Tie the band low, behind the head end of a flat bench. Lie on the bench with your feet flat.",
         "Hold the handles over your shoulders, palms toward your feet, hands about shoulder width apart.",
-        "Keep your upper arms vertical."
+        "Keep your upper arms almost vertical."
       ],
       "steps": [
         {
@@ -17107,7 +17648,7 @@
         },
         {
           "joint": "upper arm",
-          "cue": "Keep your upper arms up and still.",
+          "cue": "Keep your upper arm up and still.",
           "why": "With the arm raised 90° the medial head gives more force than the long and lateral heads.",
           "refs": [
             "kholinne2018"
@@ -17189,7 +17730,7 @@
           "lumbar": -6,
           "hipFlex": 20,
           "kneeFlex": 85,
-          "shoulderFlex": 90,
+          "shoulderFlex": 86,
           "shoulderAbd": 0,
           "shoulderRot": 0,
           "elbowFlex": 4,
@@ -17213,10 +17754,10 @@
           "lumbar": -6,
           "hipFlex": 20,
           "kneeFlex": 85,
-          "shoulderFlex": 90,
+          "shoulderFlex": 86,
           "shoulderAbd": 0,
           "shoulderRot": 0,
-          "elbowFlex": 100,
+          "elbowFlex": 116,
           "forearm": 90,
           "wristExt": 0,
           "scapula": {
@@ -17224,7 +17765,7 @@
             "elevation": 0,
             "upRot": 20
           },
-          "note": "Upper arms vertical. The hands are just above and beside the front of the head.",
+          "note": "Upper arms almost vertical. The hands are just above the top of the forehead (hairline).",
           "refs": [
             "fitwill-11543",
             "ace-lyingtriceps"
@@ -17236,7 +17777,7 @@
           "lumbar": -6,
           "hipFlex": 20,
           "kneeFlex": 85,
-          "shoulderFlex": 90,
+          "shoulderFlex": 86,
           "shoulderAbd": 0,
           "shoulderRot": 0,
           "elbowFlex": 4,
@@ -17292,7 +17833,7 @@
         {
           "joint": "level",
           "cue": "Do it on your knees to make it easier.",
-          "why": "More of your weight is then on your feet.",
+          "why": "Your arms then lift less of your weight.",
           "refs": [
             "barbend-bwskull"
           ]
@@ -17482,7 +18023,7 @@
         {
           "joint": "level",
           "cue": "Do it on your toes to make it harder.",
-          "why": "More of your weight is then on your feet.",
+          "why": "Your arms then lift more of your weight.",
           "refs": [
             "barbend-bwskull"
           ]
@@ -17634,7 +18175,7 @@
       "id": "press-knees",
       "name": "Kneeling bodyweight extension",
       "match": "^(bodyweight kneeling triceps extension)$",
-      "change": "The hands are far in front of the shoulders. The head goes down toward the hands.",
+      "change": "On your knees, the hands a little in front of the shoulders. The head goes down toward the hands.",
       "setup": [
         "Kneel on a mat. Put your palms flat on the floor, about shoulder width apart.",
         "Walk your hands forward until they are in front of your shoulders.",
@@ -17672,7 +18213,7 @@
         {
           "joint": "level",
           "cue": "Walk your hands back toward your knees to make it easier.",
-          "why": "More of your weight is then on your feet.",
+          "why": "Your arms then lift less of your weight.",
           "refs": [
             "barbend-bwskull"
           ]
@@ -17826,7 +18367,7 @@
       "match": "^(triceps press \\(head below bench\\))$",
       "change": "The hands are on the bench edge and the head goes below it.",
       "setup": [
-        "Put your hands on the edge of a stable bench, about shoulder width apart.",
+        "Put your palms on the edge of a stable bench, about shoulder width apart. Put your fingers over the top.",
         "Walk your feet back until your body is one straight line.",
         "Tighten your abs and your glutes."
       ],
@@ -17862,7 +18403,7 @@
         {
           "joint": "level",
           "cue": "Put your hands higher to make it easier.",
-          "why": "More of your weight is then on your feet.",
+          "why": "Your arms then lift less of your weight.",
           "refs": [
             "barbend-bwskull"
           ]
@@ -17932,7 +18473,7 @@
         {
           "t": 0.0,
           "phase": "Straight",
-          "trunk": 62,
+          "trunk": 66,
           "lumbar": 0,
           "neck": -4,
           "hipFlex": 0,
@@ -17948,7 +18489,7 @@
             "elevation": 0,
             "upRot": 20
           },
-          "note": "Arms straight, the hands on the bench edge. You are on the balls of your feet, the body straight.",
+          "note": "Arms straight, the palms on the bench edge. You are on the balls of your feet, the body straight.",
           "refs": [
             "fitwill-1191",
             "barbend-bwskull"
@@ -17957,9 +18498,9 @@
         {
           "t": 0.5,
           "phase": "Bottom",
-          "trunk": 78,
+          "trunk": 81.5,
           "lumbar": 0,
-          "neck": -4,
+          "neck": 8,
           "hipFlex": 0,
           "kneeFlex": 0,
           "shoulderFlex": 90,
@@ -17973,7 +18514,7 @@
             "elevation": 0,
             "upRot": 20
           },
-          "note": "The head is low, just in front of the bench edge. You are on the balls of your feet.",
+          "note": "The head is below the bench edge, the fingers over the top. You are on the balls of your feet.",
           "refs": [
             "fitwill-1191",
             "barbend-bwskull"
@@ -17981,7 +18522,7 @@
         },
         {
           "t": 1.0,
-          "trunk": 62,
+          "trunk": 66,
           "lumbar": 0,
           "neck": -4,
           "hipFlex": 0,
@@ -18052,7 +18593,7 @@
         {
           "joint": "level",
           "cue": "Put your hands higher to make it easier.",
-          "why": "More of your weight is then on your feet.",
+          "why": "Your arms then lift less of your weight.",
           "refs": [
             "barbend-bwskull"
           ]
@@ -18242,7 +18783,7 @@
         {
           "joint": "level",
           "cue": "Put your hands higher to make it easier.",
-          "why": "More of your weight is then on your feet.",
+          "why": "Your arms then lift less of your weight.",
           "refs": [
             "barbend-bwskull"
           ]
@@ -18432,7 +18973,7 @@
         {
           "joint": "level",
           "cue": "Put your hands higher to make it easier.",
-          "why": "More of your weight is then on your feet.",
+          "why": "Your arms then lift less of your weight.",
           "refs": [
             "barbend-bwskull"
           ]
@@ -18622,7 +19163,7 @@
         {
           "joint": "level",
           "cue": "Stand more upright to make it easier.",
-          "why": "More of your weight is then on your feet.",
+          "why": "Your arms then lift less of your weight.",
           "refs": [
             "barbend-bwskull"
           ]
@@ -18960,7 +19501,7 @@
         },
         {
           "joint": "long head",
-          "cue": "Keep your upper arms overhead.",
+          "cue": "Keep your upper arm overhead.",
           "why": "In a 12-week study the triceps grew more with the arm overhead (about 20%) than with the arm at the side (about 14%).",
           "refs": [
             "maeo2023"
@@ -19146,6 +19687,8 @@
         },
         "note": "Elbows bent about 100°, upper arms beside the body. The forearms are a little above level.",
         "refs": [
+          "setforset-pushdown",
+          "strengthlog-pushdown",
           "ace-pressdown"
         ]
       },
@@ -19171,6 +19714,8 @@
         },
         "note": "Arms straight, the bar in front of the thighs. The upper arms did not move.",
         "refs": [
+          "setforset-pushdown",
+          "strengthlog-pushdown",
           "ace-pressdown"
         ]
       },
@@ -19255,6 +19800,16 @@
       "url": "https://www.bodybuilding.com/exercises/decline-close-grip-bench-to-skull-crusher"
     },
     {
+      "key": "bb-inclinecabletriceps",
+      "cite": "Bodybuilding.com. Incline cable straight-bar triceps extension.",
+      "url": "https://bodybuilding.com/exercises/cable-incline-triceps-extension"
+    },
+    {
+      "key": "bb-kneelingcable",
+      "cite": "Bodybuilding.com. Kneeling cable triceps extension.",
+      "url": "https://www.bodybuilding.com/exercises/kneeling-cable-triceps-extension"
+    },
+    {
       "key": "bb-onearmcable",
       "cite": "Bodybuilding.com. Single-arm cable triceps extension.",
       "url": "https://bodybuilding.com/exercises/cable-one-arm-tricep-extension"
@@ -19293,6 +19848,11 @@
       "key": "boxrox-california",
       "cite": "BOXROX. The California press.",
       "url": "https://www.boxrox.com/the-california-press-the-forgotten-hybrid-exercise-for-bigger-and-stronger-triceps/"
+    },
+    {
+      "key": "fitnessvolt-concentration",
+      "cite": "Fitness Volt. Cable concentration tricep extension.",
+      "url": "https://fitnessvolt.com/cable-concentration-tricep-extension"
     },
     {
       "key": "fitwill-0152",
@@ -19395,6 +19955,11 @@
       "url": "https://us.humankinetics.com/blogs/excerpt/strengthen-the-triceps"
     },
     {
+      "key": "jefit-kneelingcable",
+      "cite": "Jefit. Cable tricep extension, kneeling.",
+      "url": "https://www.jefit.com/my-jefit/exercises/150/cable-tricep-extension-kneeling"
+    },
+    {
       "key": "kholinne2018",
       "cite": "Kholinne E, Zulkarnain RF, Sun YC, Lim S, Chun JM, Jeon IH. The different role of each head of the triceps brachii muscle in elbow extension. Acta Orthop Traumatol Turc. 2018;52(3):201-205.",
       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6136322"
@@ -19440,6 +20005,11 @@
       "url": "https://www.setforset.com/blogs/news/kettlebell-tricep-exercises"
     },
     {
+      "key": "setforset-pushdown",
+      "cite": "SET FOR SET. Triceps pushdown.",
+      "url": "https://www.setforset.com/blogs/news/triceps-pushdown"
+    },
+    {
       "key": "strengthlog-crossbody",
       "cite": "StrengthLog. Crossbody cable triceps extension.",
       "url": "https://www.strengthlog.com/crossbody-cable-triceps-extension/"
@@ -19448,6 +20018,11 @@
       "key": "strengthlog-overheadcable",
       "cite": "StrengthLog. Overhead cable triceps extension (lower position).",
       "url": "https://www.strengthlog.com/overhead-cable-triceps-extension/"
+    },
+    {
+      "key": "strengthlog-pushdown",
+      "cite": "StrengthLog. Tricep pushdown with bar.",
+      "url": "https://www.strengthlog.com/tricep-pushdown-with-bar/"
     },
     {
       "key": "strengthlog-tatepress",
@@ -19463,6 +20038,11 @@
       "key": "wtguide-bodyweighttriceps",
       "cite": "Weight Training Guide. Bodyweight triceps extension.",
       "url": "https://weighttraining.guide/exercises/bodyweight-triceps-extension"
+    },
+    {
+      "key": "wtguide-concentration",
+      "cite": "Weight Training Guide. Cable concentration triceps extension.",
+      "url": "https://weighttraining.guide/exercises/cable-concentration-triceps-extension"
     },
     {
       "key": "wtguide-reardrive",

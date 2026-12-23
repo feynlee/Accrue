@@ -9,7 +9,7 @@ extension TricepsStaging {
     }
 
     /// Pulleys, from the shoulders: high in front, high behind, low behind, low in front.
-    static let highFront = Source(y: -0.52, z: 2.0), highBack = Source(y: 1.4, z: 2.05), lowBack = Source(y: 0.95, z: 0.3)
+    static let highFront = Source(y: -0.52, z: 2.0), highBack = Source(y: 1.5, z: 2.05), lowBack = Source(y: 0.95, z: 0.3)
     static let lowFront = Source(y: -0.75, z: 0.45)
     /// Behind the head of a body that lies on a bench or on the floor.
     static let behindBench = Source(y: 0.95, z: 0.4), behindFloor = Source(y: 0.95, z: 0.2)
@@ -42,6 +42,8 @@ extension TricepsStaging {
         // On a bench or the floor, from a cable.
         "incline-cable-rope": Setup(base: .supine(tilt: 30), load: .cable(.rope, behindBench)),
         "incline-cable-bar": Setup(base: .supine(tilt: 30), load: .cable(.bar, behindBench), half: 0.12),
+        "incline-high-bar": Setup(base: .supine(tilt: 45), load: .cable(.bar, Source(y: 0.95, z: 2.1)), half: 0.12),
+        "kneel-bench-bar": Setup(base: .kneelAtBench, load: .cable(.bar, Source(y: 1.1, z: 2.1)), half: 0.12),
         "lying-cable-bar": Setup(base: .supine(tilt: 0), load: .cable(.bar, behindBench), half: 0.12),
         "lying-cable-rope": Setup(base: .supine(tilt: 0), load: .cable(.rope, behindBench)),
         "floor-cable-rope": Setup(base: .floor, load: .cable(.rope, behindFloor)),

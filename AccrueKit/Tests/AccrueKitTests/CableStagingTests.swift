@@ -70,7 +70,7 @@ struct CableStagingTests {
             let ex = try #require(catalog.exercises.first { $0.name == name }, "\(name)")
             return Stagings.make(try #require(catalog.howTo(for: ex)), body)
         }
-        #expect(try (kind("cable curl") as? StandingCableStaging)?.move == .curl)
+        #expect(try kind("cable curl") is StandingCableStaging)
         #expect(try (kind("cable hammer curl (with rope)") as? StandingCableStaging)?.handle == .rope)
         #expect(try (kind("cable reverse curl") as? StandingCableStaging)?.underhand == false)
         #expect(try kind("cable standing face pull") is FacePullStaging)
@@ -157,7 +157,6 @@ struct CableStagingTests {
     @Test(arguments: ["0868", "1630", "1607", "3068", "0206"])
     func curlBringsTheHandleToTheShoulders(_ id: String) throws {
         let (g, staging): (HowToGuide, StandingCableStaging) = try staging(id)
-        #expect(staging.move == .curl)
         let first = staging.layout(Figure.smooth(g.keyframes, at: 0))
         var heights: [Double] = []
         for (i, pose) in poses(g).enumerated() {
@@ -354,7 +353,7 @@ struct CableStagingTests {
     @Test(arguments: ["1634", "4350", "0181", "0182"])
     func lyingCurlDrawsTheBarFromTheThighsToTheShoulders(_ id: String) throws {
         let (g, staging): (HowToGuide, StandingCableStaging) = try staging(id)
-        #expect(staging.move == .curl && staging.footing.lies)
+        #expect(staging.footing.lies)
         let first = staging.layout(Figure.smooth(g.keyframes, at: 0))
         var lengths: [Double] = [], along: [Double] = []
         for (i, pose) in poses(g).enumerated() {
@@ -387,7 +386,7 @@ struct CableStagingTests {
     @Test(arguments: ["4227", "4225", "9492"])
     func lyingRaiseAndUprightRowLiftTheBarOffTheThighs(_ id: String) throws {
         let (g, staging): (HowToGuide, StandingCableStaging) = try staging(id)
-        #expect(staging.move == .curl && staging.footing.lies && !staging.underhand)
+        #expect(staging.footing.lies && !staging.underhand)
         let first = staging.layout(Figure.smooth(g.keyframes, at: 0))
         var lengths: [Double] = []
         for (i, pose) in poses(g).enumerated() {

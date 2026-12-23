@@ -35,6 +35,8 @@ struct TricepsStaging: BodyStaging {
         case seat(back: Bool)
         case ballSeat
         case kneel(half: Bool)
+        /// On both knees, bent over a flat bench that stands across the body, the upper arms on it.
+        case kneelAtBench
         case supine(tilt: Double)
         case floor
         /// The upper back and the head on a stability ball.
@@ -111,10 +113,8 @@ struct TricepsStaging: BodyStaging {
               let setup = Self.setup(guide), let settled = Rest(setup.base, guide, body) else { return nil }
         self.body = body
         self.setup = setup
-        // With one arm, the band is under the foot on the other side.
         var rest = settled
-        if setup.load == .band(nil), setup.sides.count == 1 { rest.bandFoot = "l" }
-        if setup.base == .stand, (first.angles["shoulderFlex"] ?? 0) > 120, setup.load != .none, setup.load != .band(nil) { rest.ahead = 0.023 }
+        if setup.base == .stand, (first.angles["shoulderFlex"] ?? 0) > 120, setup.load != .none, setup.load != .band(nil) { rest.ahead = 0.04 }
         self.rest = rest
         firstAbd = first.angles["shoulderAbd"] ?? 0
         let bends = guide.keyframes.map { $0.pose.angles["elbowFlex"] ?? 0 }
@@ -128,9 +128,9 @@ struct TricepsStaging: BodyStaging {
         case .lever: (radius, square) = (0.015, 0.4)
         case .ezBar: (radius, square) = (0.014, 0.25)
         case .dumbbells: radius = BenchStagings.dumbbellHandle
-        case .bottles: radius = Gear.bottle.radius
+        case .bottles, .oneBottle: radius = Gear.bottle.radius
         case .kettlebell: radius = KettlebellHold.radius
-        case .oneDumbbell, .oneBottle, .oneKettlebell, .plate, .none, .band: break
+        case .oneDumbbell, .oneKettlebell, .plate, .none, .band: break
         }
         guard let r = body.grip("r", radius: radius, square: square), let l = body.grip("l", radius: radius, square: square) else { return nil }
         grips = ["r": r, "l": l]
@@ -155,7 +155,7 @@ struct TricepsStaging: BodyStaging {
                 let toward = source.each || source.x != 0 ? shoulders.flat - wheel.flat : V(0, shoulders.y - wheel.y, 0)
                 stations[s] = Station(wheel: s == "b" ? V(0, wheel.y, wheel.z) : wheel, toward: toward)
             }
-            for (key, station) in stations {
+            for (key, station) in stations.sorted(by: { $0.key < $1.key }) {
                 var low = Double.infinity
                 for i in 0...24 {
                     let p = pose(Figure.smooth(guide.keyframes, at: Double(i) / 24))
@@ -169,11 +169,10 @@ struct TricepsStaging: BodyStaging {
                 for s in setup.sides { ties[s] = at(source, s) }
                 fixed += Gear.post(ties, from: shoulders)
             } else {
-                // Under the middle of the foot on the working side, or of the foot that the setup names.
+                // Under the middle of the foot on the working side.
                 for s in setup.sides {
-                    let foot = rest.bandFoot ?? s
-                    if let ball = start.h["toes.\(foot)"], let ankle = start.h["foot.\(foot)"] {
-                        ties[s] = V(ball.x + (rest.bandFoot == nil ? 0 : (s == "r" ? -0.03 : 0.03)), mix(ankle, ball, 0.7).y, 0.004)
+                    if let ball = start.h["toes.\(s)"], let ankle = start.h["foot.\(s)"] {
+                        ties[s] = V(ball.x, mix(ankle, ball, 0.7).y, 0.004)
                     }
                 }
             }
@@ -203,7 +202,7 @@ struct TricepsStaging: BodyStaging {
         }
         switch setup.base {
         case .ballSeat, .backOnBall, .bellyOnBall: k.append(.stabilityBall)
-        case .seat, .supine, .prone, .kneeOnBench: if setup.load != .lever { k.append(.bench) }
+        case .seat, .supine, .prone, .kneeOnBench, .kneelAtBench: if setup.load != .lever { k.append(.bench) }
         default: break
         }
         return k
@@ -289,7 +288,7 @@ struct TricepsStaging: BodyStaging {
         Self.lay(body, s, grips[s], line, across: across, back: back, close: close, &g, &h)
     }
 
-    static func lay(_ body: Body3D, _ s: String, _ grip: HandGrip?, _ line: Line, across: V, back: Double = 0, close: Bool = true, flat: HandPress? = nil,
+    static func lay(_ body: Body3D, _ s: String, _ grip: HandGrip?, _ line: Line, across: V, back: Double = 0, close: Bool = true, flat: HandPress? = nil, facing: V? = nil,
                     _ g: inout [String: M], _ h: inout [String: V]) -> V {
         let m = s == "r" ? 1.0 : -1.0
         guard let grip, let shoulder = h["humerus.\(s)"], let rShoulder = body.head["humerus.\(s)"],
@@ -303,8 +302,8 @@ struct TricepsStaging: BodyStaging {
             let fingers = hand * grip.along, palm = hand * grip.palm
             hand = M.axis(fingers.cross(palm * -1), back) * hand
         }
-        // A palm on the side of a weight: it faces the other palm.
-        if let flat { hand = body.pressTurn(flat, fingers: line.fore, normal: V(-m, 0, 0)) }
+        // A palm on the side of a weight: it faces the other palm, or away from `facing`.
+        if let flat { hand = body.pressTurn(flat, fingers: line.fore, normal: facing ?? V(-m, 0, 0)) }
         var pronation = 90.0, ulna = M.identity, wrist = elbow
         for _ in 0..<6 {
             let v = toRadius + M.axis(axis, -m * pronation) * toWrist
@@ -357,15 +356,17 @@ struct TricepsStaging: BodyStaging {
         let back = pose.angles["wristExt"] ?? 0
 
         switch setup.load {
-        case .bar, .lever, .cable(.bar, _):
-            placeBar(pose, half: setup.half, slope: 0, back: back, &g, &h, &out)
+        case .bar, .lever, .cable(.bar, _), .oneBottle:
+            placeBar(pose, half: setup.load == .oneBottle ? Gear.bottleHalf : setup.half, slope: 0, back: back, &g, &h, &out)
         case .ezBar, .cable(.ezBar, _):
             placeBar(pose, half: setup.half, slope: Self.ezSlope, back: back, &g, &h, &out)
         case .cable(.vBar, _):
             placeBar(pose, half: setup.half, slope: 32, back: back, &g, &h, &out)
         case .cable(.rope, _):
             placeRope(pose, bent("r"), &g, &h, &out)
-        case .oneDumbbell, .oneBottle, .oneKettlebell, .plate:
+        case .plate:
+            placePlate(pose, &g, &h, &out)
+        case .oneDumbbell, .oneKettlebell:
             placeClasp(pose, &g, &h, &out)
         default:
             for s in setup.sides {
@@ -468,6 +469,27 @@ struct TricepsStaging: BodyStaging {
         }
     }
 
+    /// Both hands on the lower edge of one plate: the fingers lie on its back, the thumbs on its front.
+    private func placePlate(_ pose: JointPose, _ g: inout [String: M], _ h: inout [String: V], _ out: inout Posed) {
+        for s in ["r", "l"] {
+            guard let shoulder = h["humerus.\(s)"], let grip = grips[s], var flat = body.flatHand(s, curl: Gear.plateCurl),
+                  let thumb = body.grip(s, radius: Gear.plateThumb) else { continue }
+            for bone in ["a", "b", "c"].map({ "f1\($0).\(s)" }) { flat.turns[bone] = thumb.turns[bone] }
+            let line = self.line(pose, s, shoulder: shoulder, half: Gear.plateHalf)
+            let fold = V(0, line.fold.y, line.fold.z).unit
+            _ = Self.lay(body, s, grip, line, across: fold * -1, flat: flat, facing: fold, &g, &h)
+            // Where the middle of the palm meets the plate.
+            if let wrist = h["hand.\(s)"], let hand = g["hand.\(s)"] {
+                out.fists[s] = wrist + hand * (flat.along * 0.055 + flat.palm * 0.024)
+            }
+            (out.across[s], out.fore[s], out.fold[s]) = (fold * -1, line.fore, fold)
+        }
+        if let r = out.fists["r"], let l = out.fists["l"] {
+            let mid = V(0, (r.y + l.y) / 2, (r.z + l.z) / 2)
+            out.fists = ["r": V(r.x, mid.y, mid.z), "l": V(l.x, mid.y, mid.z)]
+        }
+    }
+
     // MARK: The arm that rests
 
     private func idle(_ s: String, _ pose: JointPose, _ g: inout [String: M], _ given: [String: V]) {
@@ -483,6 +505,13 @@ struct TricepsStaging: BodyStaging {
         case .lap:
             guard let press = body.flatHand(s, curl: [14, 18, 12]), let hip = h["femur.\(s)"], let knee = h["shin.\(s)"] else { return }
             let along = (knee - hip).unit, up = (V(0, 0, 1) - along * along.z).unit
+            if Self.angle(pose, "trunk", s) > 40 {
+                // A trunk that is bent over the thighs leaves room only on the outer side of the knee.
+                let out = V(-m, 0, 0), normal = (out * 0.85 + up * 0.55).unit
+                body.press(s, press, at: mix(hip, knee, 0.93) + normal * 0.075, fingers: along - up * 0.5, normal: normal,
+                           pole: V(-m, 0.3, 0.1), &g, h)
+                return
+            }
             body.press(s, press, at: mix(hip, knee, 0.72) + up * 0.084, fingers: along + V(m * 0.25, 0, 0), normal: up,
                        pole: V(-m * 0.8, 0.6, -0.3), &g, h)
         case .belly:

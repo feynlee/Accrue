@@ -36,15 +36,19 @@ extension TricepsStaging {
         /// A 0.5 litre bottle: its radius, and its height without the cap.
         static let bottle = (radius: 0.032, height: 0.2)
         /// The heavy dumbbell that both hands hold by one end.
-        static let heavy = (head: 0.078, thick: 0.075, apart: 0.105)
+        static let heavy = (head: 0.06, thick: 0.075, apart: 0.105)
         /// A 10 kg plate held by its rim.
         static let disc = (radius: 0.15, thick: 0.03)
+
+        /// Half the distance between two fists side by side on a bottle.
+        static let bottleHalf = 0.046
+        /// Half the distance between the hands on the lower edge of a plate, the bend of the fingers on its
+        /// back, and the size of the grip that puts the thumb on its front.
+        static let plateHalf = 0.075, plateCurl: [Double] = [3, 5, 4], plateThumb = 0.02
 
         /// Half the distance between the palms on a weight that both hands hold.
         static func claspHalf(_ load: Load) -> Double {
             switch load {
-            case .plate: return disc.radius
-            case .oneBottle: return bottle.radius
             case .oneKettlebell: return KettlebellHold.ball
             default: return 0.04
             }
@@ -53,7 +57,6 @@ extension TricepsStaging {
         /// How the fingers bend round it.
         static func claspCurl(_ load: Load) -> [Double] {
             switch load {
-            case .oneBottle: return [24, 22, 14]
             case .oneKettlebell: return [20, 22, 14]
             default: return [12, 18, 12]
             }
@@ -131,9 +134,12 @@ extension TricepsStaging {
                 return [Plan.rod(low, top, 0.017, .metal)]
                     + [top, low].map { Plan.disc($0, axis: up, radius: heavy.head, thickness: heavy.thick, .dark) }
             case .plate:
-                return [Plan.disc(mid, axis: fold, radius: disc.radius, thickness: disc.thick, .plate),
-                        Plan.disc(mid, axis: fold, radius: 0.026, thickness: disc.thick + 0.004, .metal)]
-            case .oneBottle: return bottle(mid + fore * 0.02, axis: fore)
+                // Its lower edge is between the fingers and the thumbs.
+                let deep = (disc.radius * disc.radius - plateHalf * plateHalf).squareRoot()
+                let centre = mid + fore * deep - fold * (disc.thick / 2 + 0.001)
+                return [Plan.disc(centre, axis: fold, radius: disc.radius, thickness: disc.thick, .plate),
+                        Plan.disc(centre, axis: fold, radius: 0.026, thickness: disc.thick + 0.004, .metal)]
+            case .oneBottle: return bottle(mid, axis: side)
             case .oneKettlebell:
                 // Held by the sides of its ball, the handle beyond the hands.
                 let a = mid - side * 0.055 + fore * 0.15, b = mid + side * 0.055 + fore * 0.15

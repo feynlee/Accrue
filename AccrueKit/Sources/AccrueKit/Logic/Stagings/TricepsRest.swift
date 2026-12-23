@@ -18,8 +18,6 @@ extension TricepsStaging {
         private var toes: [String: M] = [:]
         private var hip = V(0, 0, 0)
         private var benchTop = 0.0
-        /// The foot that a band is under when it is not the one on the working side.
-        var bandFoot: String?
         /// How far the hips go forward of their usual place (a weight behind the head).
         var ahead = 0.0
 
@@ -40,6 +38,9 @@ extension TricepsStaging {
             plain.familyEquipment = []
             plain.exerciseName = "body"
             plain.subtypeID = nil
+            // The support limits how far a seated trunk may lean from what the first posture says. Here
+            // the keyframes give the lean.
+            for i in plain.keyframes.indices { plain.keyframes[i].pose.angles["trunk"] = min(30, plain.keyframes[i].pose.angles["trunk"] ?? 0) }
             switch base {
             case .stand: stance = CableKit.Stance(body, first: first)
             case .split(let length): split = CableKit.SplitStance(body, front: "l", length: length)
@@ -62,6 +63,10 @@ extension TricepsStaging {
                 guard let made = PostureStaging(plain, body, .kneel(half: half)) else { return nil }
                 posture = made
                 pieces = made.fixed
+            case .kneelAtBench:
+                guard let made = PostureStaging(plain, body, .kneel(half: false)) else { return nil }
+                posture = made
+                pieces = Self.crossBench(body, made.settle(first).h, first)
             case .prone(let lean):
                 guard let made = PostureStaging(plain, body, .prone(lean: lean)) else { return nil }
                 posture = made
@@ -80,7 +85,7 @@ extension TricepsStaging {
                 guard let at = BenchPressStaging.ballRest(body, lie(0), first) else { return nil }
                 recline = lie(at.raise)
                 ball = at.centre
-                pieces = [Plan.ball(at.centre, BenchPressStaging.ballRadius, .rubber)]
+                pieces = [Plan.ball(at.centre, BenchPressStaging.ballRadius, .accent)]
             case .bellyOnBall: guard lieOnBall(body) else { return nil }
             }
         }
@@ -106,7 +111,17 @@ extension TricepsStaging {
                 let (root, h) = split.stand(body, &g)
                 return (g, h, root)
             }
-            if let posture { return posture.settle(pose) }
+            if let posture {
+                var (g, h, root) = posture.settle(pose)
+                if base == .kneel(half: true), let hip = h["femur.l"], let knee = body.head["shin.l"], let top = body.head["femur.l"] {
+                    // The front thigh points out, so that the elbow on its inner side is below the shoulder.
+                    let out = Self.kneeOut * .pi / 180, thigh = (knee - top).length
+                    let ankle = V(hip.x + thigh * sin(out), hip.y - thigh * cos(out) + 0.01, body.ankleHeight)
+                    body.plant("l", ankle: ankle, foot: M.z(Self.kneeOut), pole: V(sin(out) * 0.3, -cos(out) * 0.3, 1), &g, h)
+                    h = body.place(g, root: root)
+                }
+                return (g, h, root)
+            }
             if let chair {
                 let lean = (pose.angles["trunk"] ?? 0) - (first.angles["trunk"] ?? 0)
                 let sat = chair.sit(pose, forward: lean)
@@ -117,6 +132,13 @@ extension TricepsStaging {
                 var (g, h) = recline.settle(pose, lift: base == .backOnBall ? 0 : 6 * arch)
                 if let ball { Self.restHead(body, on: ball, &g, &h) }
                 recline.plant(&g, h)
+                if recline.kind == .flat || recline.kind == .incline {
+                    // The knees point where the feet do, so they are not inside the line of the feet.
+                    for (s, m) in [("r", 1.0), ("l", -1.0)] {
+                        guard let ankle = recline.ankles[s] else { continue }
+                        body.plant(s, ankle: ankle, foot: .identity, pole: V(-m * Self.kneeSide, -1, 0.5), &g, h)
+                    }
+                }
                 let root = h["pelvis"] ?? V(0, 0, 0)
                 return (g, body.place(g, root: root), root)
             }
@@ -160,6 +182,28 @@ extension TricepsStaging {
         }
 
         // MARK: Supports of its own
+
+        /// How far (degrees) the front thigh of a kneeling body points out, and how far to the side the
+        /// knees of a lying one point (1 is as far as forward).
+        static let kneeOut = 28.0, kneeSide = 0.55
+        /// From the middle line of an upper arm that lies on a pad to the top of the pad.
+        static let armPad = 0.05
+
+        /// A flat bench across the front of a kneeling body: the upper arms lie on it.
+        private static func crossBench(_ body: Body3D, _ h: [String: V], _ pose: JointPose) -> [PropPiece] {
+            guard let shoulder = h["humerus.r"], let upper = body.benchUpperArm("r") else { return [] }
+            let raised = M.x(-(pose.angles["shoulderFlex"] ?? 0))
+            let turn = TricepsStaging.trunk(pose) * raised
+            let way = turn * Body3D.down
+            let elbow = shoulder + way * upper
+            let top = min(shoulder.z, elbow.z) - armPad, mid = elbow.y + 0.09
+            var p = [Plan.box(V(0, mid, top - 0.035), (1.1, 0.3, 0.07), .pad), Plan.box(V(0, mid, top - 0.09), (1.0, 0.07, 0.04), .metal)]
+            for x in [-0.42, 0.42] {
+                p.append(Plan.box(V(x, mid, (top - 0.11) / 2), (0.06, 0.06, top - 0.11), .metal))
+                p.append(Plan.box(V(x, mid, 0.02), (0.06, 0.36, 0.04), .metal))
+            }
+            return p
+        }
 
         /// An upright seat with a low back.
         private mutating func sit(_ body: Body3D) {
@@ -215,7 +259,7 @@ extension TricepsStaging {
                 toes[s] = print.turn
             }
             ball = centre
-            pieces = [Plan.ball(centre, r, .rubber)]
+            pieces = [Plan.ball(centre, r, .accent)]
             return true
         }
 

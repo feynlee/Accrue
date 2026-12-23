@@ -14,7 +14,7 @@ struct TricepsBodyweightStaging: BodyStaging {
 
     enum Hands: Sendable, Equatable {
         case floor
-        /// The heels of the hands on the near edge of a bench of this height.
+        /// The hands round the near edge of a bench of this height, the fingers over its top.
         case bench(Double)
         case bar(height: Double)
         /// Straps from an anchor behind and above.
@@ -41,6 +41,8 @@ struct TricepsBodyweightStaging: BodyStaging {
         "suspension": Setup(hands: .straps, half: 0.17),
     ]
 
+    /// The round near edge of the bench's pad.
+    static let edge = 0.035
     static let barRadius = 0.015, anchor = V(0, 0.75, 2.5)
 
     let body: Body3D
@@ -49,7 +51,7 @@ struct TricepsBodyweightStaging: BodyStaging {
     let presses: [String: HandPress]
     let kinds: [PropKind]
     private(set) var fixed: [PropPiece] = []
-    /// Midway between the closed hands, or between the wrists of open ones.
+    /// Midway between the closed hands, between the wrists of open ones, or on the middle line of a bench's round edge.
     private(set) var hold = V(0, 0, 0)
     private(set) var strap = 0.0
     private let firstAbd: Double, firstLean: Double
@@ -81,7 +83,17 @@ struct TricepsBodyweightStaging: BodyStaging {
             let fist = shoulder + chord(first, lean: firstLean) * far
             hold = fist
             strap = (fist - Self.anchor).length
-        case .floor, .bench, .bar:
+        case .bench(let top):
+            // The wrists are where the straight arms reach, and the edge is under the palms.
+            var roll = 0.0, wrist = shoulder
+            for _ in 0..<6 {
+                let off = edgeWrist("r", roll)
+                let z = top - Self.edge + off.z
+                wrist = V(0, shoulder.y - max(0.01, far * far - (shoulder.z - z) * (shoulder.z - z)).squareRoot(), z)
+                roll = Self.roll(forearm: wrist - shoulder)
+                hold = V(0, wrist.y - off.y, top - Self.edge)
+            }
+        case .floor, .bar:
             let z = height
             hold = V(0, shoulder.y - max(0.01, far * far - (shoulder.z - z) * (shoulder.z - z)).squareRoot(), z)
         }
@@ -92,7 +104,7 @@ struct TricepsBodyweightStaging: BodyStaging {
     private var height: Double {
         switch setup.hands {
         case .floor: return 0.027
-        case .bench(let top): return top + 0.027
+        case .bench(let top): return top - Self.edge
         case .bar(let z): return z
         case .straps: return 0
         }
@@ -110,6 +122,50 @@ struct TricepsBodyweightStaging: BodyStaging {
         guard !flat, let grip = grips["r"] else { return body.armSpan("r", bend: bend) }
         let upper = body.benchUpperArm("r") ?? 0.27
         return Body3D.span(upper, body.reach("r", grip, bend: 0) - upper, bend: bend)
+    }
+
+    // MARK: Hands round the edge of a bench
+
+    /// How far (degrees) the palms are turned round the edge: 0 on its top, 90 on its front. The wrist is
+    /// bent back a little less than 30 degrees until the palm is flat on the top.
+    private static func roll(forearm: V) -> Double {
+        let up = atan2(forearm.z, -forearm.y) * 180 / .pi
+        return min(100, max(0, up + 25))
+    }
+
+    private static func edgeWay(_ roll: Double) -> (normal: V, fingers: V) {
+        let a = roll * .pi / 180
+        return (V(0, sin(a), cos(a)), V(0, -cos(a), sin(a)))
+    }
+
+    /// From the middle line of the round edge to the wrist.
+    private func edgeWrist(_ s: String, _ roll: Double) -> V {
+        guard let press = presses[s] else { return V(0, 0, 0) }
+        let way = Self.edgeWay(roll), ahead = 0.022 * cos(roll * .pi / 180)
+        return body.pressWrist(press, at: way.normal * Self.edge + way.fingers * ahead, fingers: way.fingers, normal: way.normal)
+    }
+
+    /// The bend of the three finger bones that lays them round the edge and on the top of the bench.
+    private func edgeCurl(_ s: String, _ roll: Double) -> [Double] {
+        guard let press = presses[s], let a = body.head["f3a.\(s)"], let b = body.head["f3b.\(s)"], let c = body.head["f3c.\(s)"],
+              let d = body.tail["f3c.\(s)"] else { return [0, 0, 0] }
+        let way = Self.edgeWay(roll), ahead = 0.022 * cos(roll * .pi / 180)
+        var at = way.normal * (Self.edge + press.knuckleLift) + way.fingers * ahead
+        /// How far a point is outside the pad.
+        func out(_ p: V) -> Double { p.y > 0 ? (p.y * p.y + p.z * p.z).squareRoot() - Self.edge : p.z - Self.edge }
+        var bent = 0.0, bends: [Double] = []
+        for (long, pad) in [((b - a).length, 0.011), ((c - b).length, 0.010), ((d - c).length, 0.008)] {
+            func end(_ turn: Double) -> V {
+                let t = turn * .pi / 180
+                return at + (way.fingers * cos(t) - way.normal * sin(t)) * long
+            }
+            var turn = bent
+            while turn < bent + 85, turn < 130, out(end(turn + 1)) > pad, out((at + end(turn + 1)) * 0.5) > pad - 0.002 { turn += 1 }
+            bends.append(turn - bent)
+            at = end(turn)
+            bent = turn
+        }
+        return bends
     }
 
     /// The angle between the upper arm and the line from the shoulder to the hand.
@@ -199,7 +255,21 @@ struct TricepsBodyweightStaging: BodyStaging {
         for (s, m) in [("r", 1.0), ("l", -1.0)] {
             let pole = (upper - (to - shoulder).unit * upper.dot((to - shoulder).unit) + V(-m * sin(flare * .pi / 180), 0, 0)).unit
             let at = V(-m * setup.half, to.y, to.z)
-            if flat, let press = presses[s] {
+            if case .bench = setup.hands, let press = presses[s] {
+                // The hand rolls round the edge as the forearm turns, and the fingers stay over the top.
+                var roll = Self.roll(forearm: to - shoulder)
+                for _ in 0..<12 {
+                    let wrist = hold + edgeWrist(s, roll) + V(-m * setup.half - edgeWrist(s, roll).x, 0, 0)
+                    let way = Self.edgeWay(roll)
+                    body.arm(s, wrist: wrist, hand: body.pressTurn(press, fingers: way.fingers, normal: way.normal), pole: pole, &g, h)
+                    let placed = body.place(g, root: h["pelvis"] ?? V(0, 0, 0))
+                    guard let elbow = placed["ulna.\(s)"], let hand = placed["hand.\(s)"] else { break }
+                    roll += (Self.roll(forearm: hand - elbow) - roll) * 0.6
+                }
+                if let curled = body.flatHand(s, curl: edgeCurl(s, roll)), let hand = g["hand.\(s)"] {
+                    for (bone, turn) in curled.turns { g[bone] = hand * turn }
+                }
+            } else if flat, let press = presses[s] {
                 let hand = body.pressTurn(press, fingers: V(m * 0.08, -1, 0), normal: V(0, 0, 1))
                 body.arm(s, wrist: at, hand: hand, pole: pole, &g, h)
                 for (bone, turn) in press.turns { g[bone] = hand * turn }
@@ -221,9 +291,10 @@ struct TricepsBodyweightStaging: BodyStaging {
         switch setup.hands {
         case .floor: return []
         case .bench(let top):
-            // Across the hands: its near long edge is under the heels of the hands.
-            let near = hold.y - 0.015, mid = near - 0.15
-            var p = [Plan.box(V(0, mid, top - 0.035), (1.1, 0.3, 0.07), .pad), Plan.box(V(0, mid, top - 0.09), (1.0, 0.07, 0.04), .metal)]
+            // Across the hands: its near long edge is round, and the hands hold it.
+            let mid = hold.y - 0.15
+            var p = [Plan.box(V(0, mid, top - Self.edge), (1.1, 0.3, 2 * Self.edge), .pad),
+                     Plan.rod(V(-0.55, hold.y, hold.z), V(0.55, hold.y, hold.z), Self.edge, .pad), Plan.box(V(0, mid, top - 0.09), (1.0, 0.07, 0.04), .metal)]
             for x in [-0.42, 0.42] {
                 p.append(Plan.box(V(x, mid, (top - 0.11) / 2), (0.06, 0.06, top - 0.11), .metal))
                 p.append(Plan.box(V(x, mid, 0.02), (0.06, 0.36, 0.04), .metal))

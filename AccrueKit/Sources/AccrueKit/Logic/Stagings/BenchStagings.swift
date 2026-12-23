@@ -17,7 +17,7 @@ enum BenchStagings {
             if let s = BenchPressStaging(guide, body) { return s }
             if let s = BenchUprightStaging(guide, body) { return s }
             return BenchSideStaging(guide, body)
-        case "triceps-extension": return TricepsStaging(guide, body) ?? TricepsBodyweightStaging(guide, body) ?? BenchLyingStaging(guide, body)
+        case "triceps-extension": return TricepsStaging(guide, body) ?? TricepsBodyweightStaging(guide, body)
         case "chest-fly", "pullover": return BenchLyingStaging(guide, body)
         case "hip-thrust-bridge": return BenchThrustStaging(guide, body)
         default: return nil

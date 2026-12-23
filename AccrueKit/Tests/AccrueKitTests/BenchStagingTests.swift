@@ -444,7 +444,7 @@ struct BenchStagingTests {
         let first = staging.shown(g.keyframes[0].pose).frame
         var narrow = Double.infinity, wide = 0.0, lowest = Double.infinity
         for pose in poses(g) {
-            let (f, holds, _, _) = staging.shown(pose)
+            let (f, holds, _) = staging.shown(pose)
             #expect(holds.count == 2)
             try handsHold(f, holds, "fly")
             try lies(f, like: first, on: staging.recline, "fly")
@@ -464,7 +464,7 @@ struct BenchStagingTests {
         let (g, staging) = try lying("4149")
         #expect(staging.recline.kind == .floor && staging.fixed.isEmpty && staging.kinds == [.dumbbell])
         for pose in poses(g, faults: true) {
-            let (f, holds, elbow, _) = staging.shown(pose)
+            let (f, holds, elbow) = staging.shown(pose)
             try handsHold(f, holds, "floor fly")
             #expect(elbow > BenchLyingStaging.elbowRoom - 0.003, "elbow \(elbow)")
             for hold in holds { #expect(hold.at.z > BenchStagings.dumbbellHead) }
@@ -478,7 +478,7 @@ struct BenchStagingTests {
         let first = staging.shown(g.keyframes[0].pose).frame
         var near = Double.infinity, far = -Double.infinity
         for pose in poses(g) {
-            let (f, holds, _, _) = staging.shown(pose)
+            let (f, holds, _) = staging.shown(pose)
             #expect(holds.count == 2)
             try handsHold(f, holds, "pullover")
             try lies(f, like: first, on: pad, "pullover")
@@ -505,7 +505,7 @@ struct BenchStagingTests {
         let first = staging.shown(g.keyframes[0].pose).frame
         var near = Double.infinity, far = -Double.infinity
         for pose in poses(g) {
-            let (f, holds, _, _) = staging.shown(pose)
+            let (f, holds, _) = staging.shown(pose)
             let top = try #require(holds.first).at
             #expect(holds.count == 1 && abs(top.x) < 1e-9)
             try lies(f, like: first, on: pad, "dumbbell pullover")
@@ -535,7 +535,7 @@ struct BenchStagingTests {
             guard let g = catalog.howTo(for: ex), let staging = BenchLyingStaging(g, body) else { continue }
             staged[staging.move, default: 0] += 1
             for pose in poses(g, steps: 8, faults: true) {
-                let (f, holds, elbow, _) = staging.shown(pose)
+                let (f, holds, elbow) = staging.shown(pose)
                 #expect(f.heads.values.allSatisfy { $0.allSatisfy(\.isFinite) }, "\(ex.name)")
                 #expect(holds.count == (staging.oneArm || staging.load == .single ? 1 : 2), "\(ex.name)")
                 if staging.load != .single { try handsHold(f, holds, ex.name) }

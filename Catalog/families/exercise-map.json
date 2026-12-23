@@ -1181,7 +1181,8 @@
   "equipment": "cable-stack",
   "mods": {
    "position": "incline"
-  }
+  },
+  "subtype": "incline-high-bar"
  },
  "0174": {
   "family": "woodchop-rotation",
@@ -1203,7 +1204,8 @@
   "equipment": "cable-stack",
   "mods": {
    "position": "kneeling"
-  }
+  },
+  "subtype": "kneel-bench-bar"
  },
  "0177": {
   "family": "lat-pulldown",
@@ -1258,7 +1260,7 @@
   }
  },
  "0184": {
-  "family": "triceps-extension",
+  "family": "pullover",
   "name": "cable lying extension pullover (with rope attachment)",
   "equipment": "cable-stack",
   "mods": {
@@ -15072,7 +15074,8 @@
   "equipment": "cable-stack",
   "mods": {
    "position": "kneeling"
-  }
+  },
+  "subtype": "kneel-bench-bar"
  },
  "1860": {
   "family": "back-extension",
