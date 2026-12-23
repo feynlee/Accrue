@@ -179,7 +179,7 @@ enum CableStagings {
             }
         case "overhead-press":
             // On both knees between two low pulleys, a handle pressed up in each hand.
-            guard guide.subtypeID == nil, said == ["cable", "kneeling", "shoulder", "press"] else { return nil }
+            guard guide.subtypeID == "cable", said == ["cable", "kneeling", "shoulder", "press"] else { return nil }
             return CableHandlesStaging(guide, body, on: .kneel(half: false), pulleys: .low)
         case "chest-fly" where guide.subtypeID != "cable-standing":
             // The fly done on a bench between the stacks: lying or on an incline with the wheels

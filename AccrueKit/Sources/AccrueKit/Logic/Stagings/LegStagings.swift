@@ -89,7 +89,11 @@ extension Body3D {
         let leg = Self.span((rKnee - rHip).length, (rAnkle - rKnee).length, bend: max(1, knee))
         let stood = feet.map { (print: $0, at: lifted($0, heel: heel)) }
         // The middle of the foot is a little in front of the ankle.
-        let middle = over ?? stood.map { $0.print.ankle.y - 0.055 * abs($0.print.toe.y) }.reduce(0, +) / Double(stood.count)
+        let middles: [Double] = stood.map { (f) -> Double in
+            let toe: Double = abs(f.print.toe.y)
+            return f.print.ankle.y - 0.055 * toe
+        }
+        let middle: Double = over ?? middles.reduce(0, +) / Double(stood.count)
 
         func root(_ y: Double) -> V {
             var z = 0.0
@@ -325,7 +329,8 @@ enum LegLoad: Sendable, Equatable {
         case .free:
             guard let reach else { break }
             pose.scapula = nil
-            pose.angles.merge(["shoulderFlex": 8 + 70 * reach + 0.9 * (pose.angles["trunk"] ?? 0), "shoulderAbd": 4,
+            let flex: Double = 8 + 70 * reach + 0.9 * (pose.angles["trunk"] ?? 0)
+            pose.angles.merge(["shoulderFlex": flex, "shoulderAbd": 4,
                                "shoulderRot": 0, "elbowFlex": 10 - 4 * reach, "forearm": 0]) { $1 }
         default: squatReady(&pose)
         }

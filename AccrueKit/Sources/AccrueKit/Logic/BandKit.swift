@@ -94,14 +94,20 @@ enum BandKit {
         let m = s == "r" ? 1.0 : -1.0
         let out = M(f.rotations["thorax"] ?? .identity) * V(-m, 0, 0)
         let rods = arm(s, h) + body.bulk(f.rotations.mapValues { M($0) }, h, walls: false)
-        var way = route(from: grip.point, to: tie, round: rods, out: out)
+        return handle(grip, along: route(from: grip.point, to: tie, round: rods, out: out))
+    }
+
+    /// A handle in the hand and its band along `way`, whose first point is the grip. `lift` moves
+    /// the point where the straps meet, to keep the straps off the wrist.
+    static func handle(_ grip: PropPlan.Grip, along way: [V], lift: V = V(0, 0, 0)) -> [PropPiece] {
+        var way = way
         // The handle's two straps meet a hand's length along the band.
         var left = 0.12
         while way.count > 2, (way[1] - way[0]).length <= left {
             left -= (way[1] - way[0]).length
             way.removeFirst()
         }
-        let eye = way[0] + (way[1] - way[0]).unit * left
+        let eye = way[0] + (way[1] - way[0]).unit * left + lift
         way[0] = eye
         let a = grip.point - grip.across * 0.065, b = grip.point + grip.across * 0.065
         return [Plan.rod(a, b, 0.016, .dark), Plan.rod(a, eye, 0.005, .accent), Plan.rod(b, eye, 0.005, .accent),

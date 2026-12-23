@@ -880,7 +880,9 @@ struct FreeWeightStagingTests {
             let plan = try staged(id)
             #expect(plan.staging is FreeWeightPressStaging)
             let frames = loop(plan)
-            try planted(frames)
+            // The elbows start in front of the bar in the rack and swing under it as the press
+            // starts, so the forearms move a little more than the 5.5 cm of other lifts.
+            try planted(frames, jump: 0.07)
             var top = V(0, 0, 0)
             for f in frames {
                 let bar = try #require(f.props.first)
@@ -888,27 +890,178 @@ struct FreeWeightStagingTests {
                 #expect(abs(c.x) < 1e-9 && abs((Body3D.M(bar.rotation) * V(0, 0, 1)).x) > 0.999999)
                 for d in try fingers(f.body, on: bar) { #expect(d < 0.05, "\(id) fingers \(d) at \(f.t)") }
                 // Never through the chest, the face or the head: below the top of the head it is in front of the face.
-                #expect(room(c, f.body) > 0.012, "\(id) bar \(room(c, f.body)) from the body at \(f.t)")
+                // At the rack it lies on the collarbones and the front of the shoulders. The rods there are
+                // fuller than the skin.
                 let head = try at(f.body, "head")
-                if c.z < head.z + 0.17 { #expect(c.y < head.y - 0.1, "\(id) behind the face at \(f.t)") }
+                let rests = c.z < head.z
+                #expect(room(c, f.body) > (rests ? -0.045 : 0.003), "\(id) bar \(room(c, f.body)) from the body at \(f.t)")
+                if c.z < head.z + 0.17 { #expect(c.y < head.y - 0.085, "\(id) behind the face at \(f.t)") }
                 if c.z > top.z { top = c }
             }
-            // It starts under the chin, in front of the collarbones, with the elbows under it.
+            // It starts under the chin, on the collarbones, with the elbows under it.
             let start = frames[0].body, low = V(try #require(frames[0].props.first).center)
             let neck = try at(start, "neck"), chin = try at(start, "head"), elbow = try at(start, "ulna.r")
-            #expect(low.z < chin.z - 0.02 && low.z > neck.z - 0.12 && low.y < neck.y - 0.1 && low.y > neck.y - 0.22, "\(id)")
+            #expect(low.z < chin.z - 0.02 && low.z > neck.z - 0.12 && low.y < neck.y - 0.06 && low.y > neck.y - 0.16, "\(id)")
             #expect(elbow.z < low.z - 0.15, "\(id)")
+            // In the rack the bar is already over the middle of the foot, and the elbows are
+            // under it.
+            let foot = try at(start, "foot.r")
+            #expect(abs(low.y - (foot.y - 0.055)) < 0.02, "\(id) rack bar over \(low.y - foot.y) from the ankle")
+            if id == "1162" { #expect(abs(elbow.y - low.y) < 0.035, "\(id) elbow \(low.y - elbow.y) in front of the bar") }
             // It ends on long arms over the shoulders and the middle of the feet.
-            let up = frames[36].body
+            let up = try #require(frames.max { $0.props[0].center[2] < $1.props[0].center[2] }).body
             let shoulder = try at(up, "humerus.r"), ankle = try at(up, "foot.r")
             #expect(top.z > shoulder.z + 0.5 && abs(top.y - shoulder.y) < 0.03, "\(id)")
             #expect(abs(top.y - (ankle.y - 0.055)) < 0.07, "\(id) bar over \(top.y)")
             let upper = try at(up, "ulna.r") - shoulder, lower = try at(up, "hand.r") - at(up, "ulna.r")
             #expect(upper.unit.dot(lower.unit) > 0.96)
         }
-        // Seated, behind the neck, kneeling and Bradford presses are not this staging's.
-        for id in ["0788", "9694", "0105", "4866", "0426"] {
+        // Seated, kneeling and Bradford presses are not this staging's.
+        for id in ["9694", "0105", "4866", "0426"] {
             #expect(FreeWeightStagings.make(try guide(id), body) == nil, "\(id)")
+        }
+    }
+
+    /// How far a forearm leans from vertical, seen from the front and from the side.
+    func lean(_ f: BodyFrame, _ s: String) throws -> (front: Double, side: Double) {
+        let up = try at(f, "hand.\(s)") - at(f, "ulna.\(s)")
+        return (abs(atan2(up.x, up.z)) * 180 / .pi, abs(atan2(up.y, up.z)) * 180 / .pi)
+    }
+
+    @Test func pressesStartWithUprightForearms() throws {
+        // Barbell, close and wide grip, EZ bar, Smith, half-kneeling, dumbbells, palms in, Arnold,
+        // band, cable, lever and the bodyweight pattern: the elbows are under the hands.
+        for id in ["1162", "1456", "1457", "1226", "0766", "0091", "9694", "0426", "0427", "3690", "2137", "0997", "4010",
+                   "0587", "4346"] {
+            let f = PropPlan(guide: try guide(id), body: body).frame(at: 0).body
+            for s in ["r", "l"] {
+                let (front, side) = try lean(f, s)
+                // Hands set wide are outside the elbows.
+                #expect(front < (id == "1457" ? 20 : 15) && side < 15, "\(id) forearm leans \(front) and \(side)")
+            }
+        }
+    }
+
+    @Test func palmsFaceTheWayTheNotesSay() throws {
+        // At lockout: forward for the dumbbell, Arnold and band presses, to each other for the
+        // neutral grip.
+        for (id, inward) in [("0426", false), ("2137", false), ("0997", false), ("4346", false), ("0427", true), ("0404", true), ("0424", true)] {
+            let g = try guide(id)
+            let f = PropPlan(guide: g, body: body).frame(at: try #require(g.hold(of: "Lockout")).lowerBound).body
+            // From the first knuckle to the little one: out to the side with the palm forward,
+            // forward with the palm in.
+            let line = (try at(f, "f5a.r") - at(f, "f2a.r")).unit
+            #expect(inward ? line.y < -0.8 : line.x < -0.8, "\(id) knuckles \(line)")
+        }
+    }
+
+    @Test func pressedDumbbellsDoNotTouch() throws {
+        for id in ["0426", "0290", "3690", "4577", "2137", "0427"] {
+            let plan = PropPlan(guide: try guide(id), body: body)
+            for shot in KeyPoses(try guide(id)).shots {
+                let (f, props) = plan.frame(shot.pose, at: shot.start)
+                let up = try at(f, "humerus.r").z
+                for p in props where p.shape == .cylinder && p.center[2] > up {
+                    // The end nearest the middle: along the piece's own axis, or its round side.
+                    let axis = Body3D.M(p.rotation) * V(0, 0, 1)
+                    let half = abs(axis.x) * p.size[2] / 2 + (1 - axis.x * axis.x).squareRoot() * p.size[0] / 2
+                    #expect(abs(p.center[0]) - half > 0.02, "\(id) \(shot.keyframe.phase ?? "")")
+                }
+            }
+        }
+    }
+
+    @Test func ezBarPressStaysOverTheMiddleOfTheFoot() throws {
+        let plan = try staged("1226")
+        #expect(plan.staging is FreeWeightPressStaging && plan.kinds == [.ezBar])
+        for shot in KeyPoses(try guide("1226")).shots {
+            let (f, props) = plan.frame(shot.pose, at: shot.start)
+            // The plates are on the bar's own ends.
+            let plate = try #require(props.last), ankle = try at(f, "foot.r")
+            #expect(abs(plate.center[1] - (ankle.y - 0.055)) < 0.04, "\(shot.keyframe.phase ?? "")")
+        }
+    }
+
+    @Test func ballPressSitsWithLevelThighs() throws {
+        let plan = try staged("3690")
+        #expect(plan.staging is FreeWeightBallPressStaging && plan.kinds.contains(.stabilityBall))
+        let f = plan.frame(at: 0).body
+        let hip = try at(f, "femur.r"), knee = try at(f, "shin.r"), ankle = try at(f, "foot.r")
+        #expect(hip.z - knee.z > 0 && hip.z - knee.z < 0.08)
+        #expect(abs((hip - knee).unit.dot((ankle - knee).unit)) < 0.2)
+    }
+
+    @Test func behindTheNeckPressPassesBehindTheHead() throws {
+        let plan = try staged("0788")
+        #expect(plan.staging is FreeWeightPressStaging)
+        let frames = loop(plan)
+        try planted(frames)
+        var top = V(0, 0, 0)
+        for f in frames {
+            let bar = try #require(f.props.first)
+            let c = V(bar.center)
+            for d in try fingers(f.body, on: bar) { #expect(d < 0.05, "fingers \(d) at \(f.t)") }
+            #expect(room(c, f.body) > 0.0, "bar \(room(c, f.body)) from the body at \(f.t)")
+            // Below the top of the head the bar is behind it.
+            let head = try at(f.body, "head")
+            if c.z < head.z + 0.17 { #expect(c.y > head.y + 0.05, "in front of the head at \(f.t)") }
+            if c.z > top.z { top = c }
+        }
+        // It starts on the upper back behind the neck, with the elbows out under it.
+        let start = frames[0].body, low = V(try #require(frames[0].props.first).center)
+        let neck = try at(start, "neck"), elbow = try at(start, "ulna.r"), shoulder = try at(start, "humerus.r")
+        #expect(low.y > neck.y + 0.04 && abs(low.z - neck.z) < 0.06)
+        #expect(elbow.z < low.z - 0.2 && abs(elbow.x) > abs(shoulder.x) + 0.06)
+        // It ends on long arms over the shoulders and the middle of the feet.
+        let up = try #require(frames.max { $0.props[0].center[2] < $1.props[0].center[2] }).body
+        let ankle = try at(up, "foot.r")
+        #expect(top.z > (try at(up, "humerus.r")).z + 0.5 && abs(top.y - (ankle.y - 0.055)) < 0.07, "bar over \(top.y)")
+        // On a Smith machine the same press runs up the rails.
+        for id in ["0747", "0772"] { #expect(try staged(id).staging is MachineSmithStaging, "\(id)") }
+    }
+
+    @Test func landminePressHoldsTheBarEndOnItsArc() throws {
+        for (id, kneeling) in [("9695", true), ("3525", true), ("5094", false)] {
+            let plan = try staged(id)
+            #expect(plan.staging is FreeWeightLandmineStaging)
+            // The pivot sits on the floor in front of the lifter and stays put.
+            let base = V(try #require(plan.fixed.first).center)
+            let frames = loop(plan, steps: 24)
+            var lengths: [Double] = []
+            for f in frames {
+                let shaft = try #require(f.props.first), sleeve = try #require(f.props.dropFirst(2).first)
+                let a = V(shaft.center) - (Body3D.M(shaft.rotation) * V(0, 0, 1)) * (shaft.size[2] / 2)
+                #expect((a - base).length < 0.12 && a.z < 0.12, "\(id) pivot at \(f.t)")
+                #expect(base.y < (try at(f.body, "toes.r")).y - 0.6, "\(id)")
+                // The end of the sleeve is in the pressing hand.
+                let axis = Body3D.M(sleeve.rotation) * V(0, 0, 1)
+                let end = V(sleeve.center) + axis * (sleeve.size[2] / 2)
+                let wrist = try at(f.body, "hand.r"), off = wrist - V(sleeve.center)
+                #expect((off - axis * off.dot(axis)).length < 0.1 && (wrist - end).length < 0.2, "\(id) hand off the bar at \(f.t)")
+                lengths.append((end - base).length)
+                // Kneeling, the down knee is on the floor; standing, both feet are.
+                let knee = try at(f.body, "shin.r")
+                #expect(kneeling ? knee.z < 0.1 : knee.z > 0.3, "\(id) knee at \(f.t)")
+            }
+            // The bar the hands hold rises up and forward from the chest.
+            let low = V(try #require(frames[0].props.dropFirst(2).first).center)
+            let high = frames.map { V(try! #require($0.props.dropFirst(2).first).center) }.max { $0.z < $1.z }!
+            #expect(high.z > low.z + 0.2 && high.y < low.y - 0.15, "\(id)")
+            #expect((lengths.max() ?? 0) - (lengths.min() ?? 0) < 0.5, "\(id)")
+        }
+        // A banded press: the band runs from the sleeve to under the ball of the right foot, which stays put;
+        // the bar is not taken for a free bar with bands on both sleeves.
+        let banded = try staged("10056")
+        #expect(banded.staging is FreeWeightLandmineStaging)
+        for f in loop(banded, steps: 8) {
+            let bands = f.props.filter { $0.finish == .accent && $0.shape == .cylinder }
+            #expect(bands.count == 2, "band pieces at \(f.t)")
+            let ball = try at(f.body, "toes.r")
+            for band in bands {
+                let axis = Body3D.M(band.rotation) * V(0, 0, 1), c = V(band.center)
+                let low = [c + axis * (band.size[2] / 2), c - axis * (band.size[2] / 2)].min { $0.z < $1.z }!
+                #expect(low.z < 0.02 && abs(low.y - ball.y) < 0.01, "band under the foot at \(f.t)")
+            }
         }
     }
 
@@ -932,6 +1085,26 @@ struct FreeWeightStagingTests {
         let over = head.y - (try at(good, "femur.r")).y, back = try at(leaned, "head").y - at(leaned, "femur.r").y
         #expect(back > over + 0.04)
         #expect((try at(leaned, "toes.r") - toes).length < 1e-6)
+        // At the rack, flared elbows go out to the sides and back behind the bar, and bent-back
+        // wrists turn the knuckles back; the bar stays in the hands.
+        let rack = try #require(g.hold(of: "Rack")).lowerBound
+        let (clean, cleanBar) = plan.frame(at: rack)
+        let flare = try #require(mistakes.first { $0.id == "elbows-back" }?.pose)
+        let (flared, flaredBar) = plan.frame(at: rack, fault: flare)
+        let rod = V(try #require(flaredBar.first).center)
+        let behind = try at(flared, "ulna.r").y - rod.y
+        #expect(behind > 0.14, "\(behind)")
+        #expect(abs(try at(flared, "ulna.r").x) > abs(try at(clean, "ulna.r").x) + 0.1)
+        for d in try fingers(flared, on: try #require(flaredBar.first)) { #expect(d < 0.05) }
+        func bend(_ f: BodyFrame) throws -> Double {
+            let forearm = try at(f, "hand.r") - at(f, "ulna.r"), hand = try at(f, "f3a.r") - at(f, "hand.r")
+            return acos(max(-1, min(1, forearm.unit.dot(hand.unit)))) * 180 / .pi
+        }
+        let wrist = try #require(mistakes.first { $0.id == "wrist" }?.pose)
+        let (bent, bentBar) = plan.frame(at: rack, fault: wrist)
+        #expect(try bend(bent) > bend(clean) + 15)
+        for d in try fingers(bent, on: try #require(bentBar.first)) { #expect(d < 0.05) }
+        _ = cleanBar
     }
 
     // MARK: Kettlebell swing
@@ -1097,8 +1270,8 @@ struct FreeWeightStagingTests {
     // MARK: EZ bar
 
     @Test func ezBarIsBentAndTheHandsHoldItsSlopes() throws {
-        // Underhand, overhand, overhead and an upright row.
-        for id in ["0447", "0451", "1226", "1749", "7114"] {
+        // Underhand, overhand and an upright row; the overhead press is FreeWeightPressStaging's.
+        for id in ["0447", "0451", "1749", "7114"] {
             let plan = try staged(id)
             let staging = try #require(plan.staging as? FreeWeightEZStaging, "\(id)")
             #expect(plan.kinds.contains(.ezBar))

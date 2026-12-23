@@ -44,9 +44,24 @@ struct PostureStagingTests {
         var miss = 0.0
         for (side, m) in Handhold.sides {
             let c = try #require(hands.centre(side, g, h))
-            miss = max(miss, (c - hands.target(side, m, mid: line.mid, axis: line.axis, bar)).length)
+            // A seated barbell press has its own grip width.
+            let aim = s.press?.hand(m, line.mid) ?? hands.target(side, m, mid: line.mid, axis: line.axis, bar)
+            miss = max(miss, (c - aim).length)
         }
         return (out?.length ?? 0, miss)
+    }
+
+    @Test func seatedBehindTheNeckPressRacksTheBarOnTheTraps() throws {
+        // Seated behind the neck: the bar starts just behind the base of the neck, on the
+        // upper trapezius, not up behind the head.
+        let (g, s) = try staged("0086")
+        #expect(g.subtypeID == "behind-neck-seated")
+        let rack = try #require(g.keyframes.first { $0.phase == "Rack" })
+        let (f, props) = s.frame(rack.pose)
+        let bar = try #require(props.first { $0.shape == .cylinder && $0.size[2] > 1 })
+        let neck = try at(f, "neck")
+        #expect(bar.center[1] - neck.y > 0.04 && bar.center[1] - neck.y < 0.1, "behind the neck")
+        #expect(bar.center[2] - neck.z < 0.06, "at the base of the neck")
     }
 
     @Test func seatedSitsOnTheBenchWithFeetFlat() throws {

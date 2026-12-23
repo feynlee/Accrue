@@ -35,7 +35,9 @@ enum FreeWeightStagings {
             ]
             for row in rows { if let staging = row(guide, body) { return staging } }
             return nil
-        case "overhead-press": return FreeWeightPressStaging(guide, body)
+        case "overhead-press":
+            return FreeWeightPressStaging(guide, body) ?? FreeWeightLandmineStaging(guide, body) ?? FreeWeightBallPressStaging(guide, body)
+                ?? BandPressStaging(guide, body)
         case "kettlebell-swing": return FreeWeightSwingStaging(guide, body)
         default: return nil
         }

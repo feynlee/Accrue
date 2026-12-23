@@ -671,7 +671,7 @@
  },
  "kolber2010": {
   "cite": "Kolber MJ, Beekhuizen KS, Cheng MS, Hellman MA. Shoulder injuries attributed to resistance training: a brief review. J Strength Cond Res. 2010;24(6):1696-1704.",
-  "url": "https://doi.org/10.1519/JSC.0b013e3181dc4330"
+  "url": "https://paulogentil.com/pdf/Shoulder%20Injuries%20Attributed%20to%20Resistance%20Training%20-%20A%20Brief%20Review.pdf"
  },
  "kossow2018": {
   "cite": "Kossow AJ, DeChiara TG, Neahous SM, Ebben WP. Kinetic analysis of horizontal plyometric exercise intensity. J Strength Cond Res. 2018;32(5):1222-1229.",
@@ -1142,7 +1142,7 @@
  },
  "saeterbakken2013": {
   "cite": "Saeterbakken AH, Fimland MS. Effects of body position and loading modality on muscle activity and strength in shoulder presses. J Strength Cond Res. 2013;27(7):1824-1831.",
-  "url": "https://doi.org/10.1519/JSC.0b013e318276b873"
+  "url": "https://www.bisp-surf.de/Record/PU201311007613"
  },
  "sakamoto2009": {
   "cite": "Sakamoto AC et al. Muscular activation patterns during active prone hip extension exercises. J Electromyogr Kinesiol. 2009;19(1):105-112.",
@@ -3019,5 +3019,185 @@
  "pullupdip-ringpullup": {
   "cite": "Pullup & Dip. Tips for ring pull-ups. Accessed 2026-12-22.",
   "url": "https://www.pullup-dip.com/blogs/training-camp/tips-for-ring-pull-ups"
+ },
+ "stronglifts-ohp": {
+  "cite": "Laurent M. How to overhead press with proper form: the definitive guide. StrongLifts. Accessed 2026-11-27.",
+  "url": "https://stronglifts.com/overhead-press/"
+ },
+ "lewis2022press": {
+  "cite": "Lewis A. Critical technique elements, part 2: the press. Starting Strength, December 21, 2022.",
+  "url": "https://startingstrength.com/article/critical-technique-elements-part-2-the-press"
+ },
+ "rippetoe2017press": {
+  "cite": "Rippetoe M. The standing overhead press. Starting Strength, June 9, 2017.",
+  "url": "https://startingstrength.com/article/the-standing-overhead-press"
+ },
+ "flagg-hk": {
+  "cite": "Flagg J. What is the overhead press? Excerpt from Foundational Strength. Human Kinetics.",
+  "url": "https://us.humankinetics.com/blogs/excerpt/what-is-the-overhead-press"
+ },
+ "nsca-proficiency": {
+  "cite": "National Strength and Conditioning Association. NSCA lifting proficiencies for various strength movements: seated shoulder press (hosted by Western Illinois University).",
+  "url": "https://wiu.edu/coehs/healthwellness/documents/exercise_science/lift.pdf"
+ },
+ "cscca-military": {
+  "cite": "Collegiate Strength and Conditioning Coaches association. Exercise technique: military press (hosted by James Madison University).",
+  "url": "https://educ.jmu.edu/~strength/CSCCA/CSCCa_ex_tech_Military_Press.htm"
+ },
+ "coratella2022ohp": {
+  "cite": "Coratella G, Tornatore G, Longo S, Esposito F, Cè E. Front vs back and barbell vs machine overhead press: an electromyographic analysis and implications for resistance training. Front Physiol. 2022;13:825880.",
+  "url": "https://doi.org/10.3389/fphys.2022.825880"
+ },
+ "gundersen2025ohp": {
+  "cite": "Gundersen AH, Krosshaug T, Mausehund L, van den Tillaar R, Larsen S. The impact of grip width on kinetics and kinematics in the shoulder press among resistance-trained men. Sports Biomech. 2025. PMID 41335596.",
+  "url": "https://doi.org/10.1080/14763141.2025.2590028"
+ },
+ "barbend-arnold": {
+  "cite": "Dewar M, Dickson J. How to do the Arnold press for bigger shoulders. BarBend, May 7, 2022 (updated Dec 15, 2023).",
+  "url": "https://barbend.com/arnold-press/"
+ },
+ "wellman-landmine": {
+  "cite": "Wellman A. Half-kneeling landmine one-arm press. Excerpt from Complete Conditioning for Football. Human Kinetics.",
+  "url": "https://us.humankinetics.com/blogs/excerpt/half-kneeling-landmine-one-arm-press"
+ },
+ "szelog2016": {
+  "cite": "Szelog MM. The landmine press: implementation and variation. NSCA Coach. 2016;4(2).",
+  "url": "https://www.nsca.com/education/articles/nsca-coach/the-landmine-pressimplementation-and-variation"
+ },
+ "nasm-pike": {
+  "cite": "National Academy of Sports Medicine. Exercise library: pike push-up. Accessed 2026-11-27.",
+  "url": "https://www.nasm.org/exercise-library/pike-push-up"
+ },
+ "ace-seated-press": {
+  "cite": "American Council on Exercise. Exercise library: seated overhead press (dumbbells). Accessed 2026-11-28.",
+  "url": "https://www.acefitness.org/resources/everyone/exercise-library/45/seated-overhead-press/"
+ },
+ "barbend-db-press": {
+  "cite": "BarBend. How to do the dumbbell shoulder press. Accessed 2026-11-28.",
+  "url": "https://barbend.com/dumbbell-shoulder-press/"
+ },
+ "garagegym-db-press": {
+  "cite": "Garage Gym Reviews. Dumbbell shoulder press: how to, muscles worked and benefits. Accessed 2026-11-28.",
+  "url": "https://www.garagegymreviews.com/dumbbell-shoulder-press"
+ },
+ "coachweb-neutral-press": {
+  "cite": "Coach. How to do the neutral-grip shoulder press. Accessed 2026-11-28.",
+  "url": "https://coachweb.com/exercises/shoulder-exercises/3190/1-neutral-grip-shoulder-press"
+ },
+ "physionetwork-ohp": {
+  "cite": "Bowman E. The best damn overhead press article for physios. Physio Network. Accessed 2026-11-28.",
+  "url": "https://www.physio-network.com/blog/best-damn-overhead-press-article-physios/"
+ },
+ "kbkings-press": {
+  "cite": "Kettlebell Kings. Kettlebell foundations: overhead press. Accessed 2026-11-28.",
+  "url": "https://kettlebellkings.com/blog/kettlebell-foundations-overhead-press/"
+ },
+ "breakingmuscle-kbpress": {
+  "cite": "Read A. How to do the perfect kettlebell press. Breaking Muscle, 2022.",
+  "url": "https://breakingmuscle.com/how-to-do-the-perfect-kettlebell-press/"
+ },
+ "gmb-handstand": {
+  "cite": "GMB Fitness. Freestanding handstand: chest-to-wall and back-to-wall drills. Accessed 2026-11-28.",
+  "url": "https://gmb.io/freestanding-handstand/"
+ },
+ "torokhtiy-wall-handstand": {
+  "cite": "Kononov O, Torokhtiy O. How to do a wall handstand. Torokhtiy. Accessed 2026-11-28.",
+  "url": "https://torokhtiy.com/blogs/guides/how-to-do-a-wall-handstand"
+ },
+ "athlean-arnold": {
+  "cite": "Cavaliere J. How to do the Arnold press. ATHLEAN-X, July 11, 2025.",
+  "url": "https://learn.athleanx.com/articles/shoulders-for-men/how-to-do-the-arnold-press"
+ },
+ "garagegym-arnold": {
+  "cite": "Covello C, Meier K. Arnold press: how to, benefits and muscles worked. Garage Gym Reviews. Accessed 2026-12-22.",
+  "url": "https://www.garagegymreviews.com/arnold-press"
+ },
+ "athlean-landmine": {
+  "cite": "Cavaliere J. How to do the landmine press. ATHLEAN-X, June 5, 2025.",
+  "url": "https://learn.athleanx.com/articles/shoulders-for-men/how-to-do-the-landmine-press"
+ },
+ "crossfit-wallwalk": {
+  "cite": "CrossFit. The wall walk. CrossFit Essentials. Accessed 2026-12-22.",
+  "url": "https://www.crossfit.com/essentials/the-wall-walk"
+ },
+ "crossfit-211": {
+  "cite": "Carroll N. Nicole Carroll's tips for Open Workout 21.1. CrossFit, 2021.",
+  "url": "https://www.crossfit.com/sport/nicole-carrolls-tips-for-open-workout-21-1"
+ },
+ "boxrox-211": {
+  "cite": "BOXROX. Movement standards for CrossFit Open workout 21.1: everything you need to know. 2021.",
+  "url": "https://www.boxrox.com/movements-standards-for-crossfit-open-workout-21-1-everything-you-need-to-know/"
+ },
+ "crossfit-c2w-hspu": {
+  "cite": "CrossFit. The chest-to-wall handstand push-up. CrossFit Essentials. Accessed 2026-12-22.",
+  "url": "https://www.crossfit.com/essentials/the-chest-to-wall-handstand-push-up"
+ },
+ "ace-machine-press": {
+  "cite": "American Council on Exercise. Exercise library: seated machine close-grip shoulder press. Accessed 2026-12-22.",
+  "url": "https://www.acefitness.org/resources/everyone/exercise-library/187/seated-machine-close-grip-shoulder-press/"
+ },
+ "western-shoulder-press": {
+  "cite": "Western University Campus Recreation. Equipment guide: shoulders (shoulder press machine). Accessed 2026-12-22.",
+  "url": "https://www.uwo.ca/campusrec/orientation/equipment_guides/shoulders.html"
+ },
+ "bodylastics-band-press": {
+  "cite": "Bodylastics. Standing shoulder press with bands. Accessed 2026-12-22.",
+  "url": "https://bodylastics.com/standing-shoulder-press-with-bands"
+ },
+ "prehab-band-press": {
+  "cite": "The Prehab Guys. Exercise library: overhead press, band. Accessed 2026-12-22.",
+  "url": "https://theprehabguys.com/vimeo-video/overhead-press-band/"
+ },
+ "boyle-kneeling": {
+  "cite": "Boyle M. Overhead pressing. Excerpt from New Functional Training for Sports, 2nd ed. Human Kinetics.",
+  "url": "https://us.humankinetics.com/blogs/excerpt/overhead-pressing"
+ },
+ "ruth-halfkneel": {
+  "cite": "Ruth W. Move of the month: the half-kneeling overhead press. Craftsbury Outdoor Center. Accessed 2026-12-22.",
+  "url": "https://www.craftsbury.com/blog/move-of-the-month-the-half-kneeling-overhead-press"
+ },
+ "sussex-cable-press": {
+  "cite": "University of Sussex Sport. Half kneeling cable press (exercise guide). Accessed 2026-12-22.",
+  "url": "https://www.sussex.ac.uk/sport/documents/half-kneeling-cable-press.pdf"
+ },
+ "barbend-cuban": {
+  "cite": "Lubinsky C. How to do the Cuban press. BarBend, updated June 17, 2024.",
+  "url": "https://barbend.com/cuban-press"
+ },
+ "coachweb-cuban": {
+  "cite": "Hutchings N. How to do the Cuban press. Coach, September 3, 2009.",
+  "url": "https://www.coachweb.com/exercises/shoulder-exercises/208/cuban-press"
+ },
+ "breakingmuscle-wallhs": {
+  "cite": "Breaking Muscle. How to work up to a handstand against the wall. Accessed 2026-12-22.",
+  "url": "https://breakingmuscle.com/learn/how-to-work-up-to-a-handstand-against-the-wall"
+ },
+ "saeterbakken2012": {
+  "cite": "Saeterbakken AH, Fimland MS. Muscle activity of the core during bilateral, unilateral, seated and standing resistance exercise. Eur J Appl Physiol. 2012;112(5):1671-1678.",
+  "url": "https://doi.org/10.1007/s00421-011-2141-7"
+ },
+ "sussex-machine-press": {
+  "cite": "University of Sussex Sport. Signature shoulder press machine (exercise guide). Accessed 2026-12-22.",
+  "url": "https://www.sussex.ac.uk/sport/documents/signature-shoulder-press.pdf"
+ },
+ "spinehealth-ball": {
+  "cite": "Spine-health. Choosing the right exercise ball. Accessed 2026-12-22.",
+  "url": "https://spine-health.com/wellness/exercise/choosing-right-exercise-ball"
+ },
+ "baechle-landmine": {
+  "cite": "Baechle TR, Earle RW. Landmine shoulder press. Excerpt from Weight Training, 5th ed. Human Kinetics.",
+  "url": "https://us.humankinetics.com/blogs/excerpt/landmine-shoulder-press"
+ },
+ "legion-landmine": {
+  "cite": "Matthews M. How to do the landmine press. Legion Athletics, May 15, 2023.",
+  "url": "https://legionathletics.com/landmine-press"
+ },
+ "rep-smith-press": {
+  "cite": "Dickson J. Smith machine shoulder press. REP Fitness, September 30, 2025 (updated August 3, 2026).",
+  "url": "https://repfitness.com/blogs/training/smith-machine-shoulder-press"
+ },
+ "onnit-landmine-press": {
+  "cite": "Hyson S. The expert's guide to the landmine press. Onnit Academy, July 10, 2025.",
+  "url": "https://www.onnit.com/academy/the-experts-guide-to-the-landmine-press"
  }
 }
