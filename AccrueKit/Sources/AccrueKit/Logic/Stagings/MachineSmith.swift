@@ -23,8 +23,8 @@ struct MachineSmithStaging: LoopStaging {
     /// Each rail's distance from the middle.
     let railX: Double
     let grips: [String: HandGrip]
-    /// A stiff-leg deadlift: moved to the rails, the hips may also ride up, so that the knees
-    /// keep the bend the free lift has instead of folding a little more.
+    /// A stiff-leg deadlift or a standing press: moved to the rails, the hips may also ride up, so
+    /// that the knees keep the bend the free lift has instead of folding a little more.
     let stiff: Bool
     let kinds: [PropKind] = [.smith]
     let fixed: [PropPiece]
@@ -38,7 +38,7 @@ struct MachineSmithStaging: LoopStaging {
         self.body = body
         self.inner = inner
         self.follow = follow
-        stiff = guide.familyID == "deadlift" && guide.subtypeID == "stiff-leg"
+        stiff = guide.familyID == "overhead-press" || guide.familyID == "deadlift" && guide.subtypeID == "stiff-leg"
 
         // Where the free bar goes through the loop.
         var path: [(y: Double, z: Double)] = []
@@ -101,6 +101,7 @@ struct MachineSmithStaging: LoopStaging {
     static let sameLift = [
         "smith chair squat": "barbell bench squat", "smith squat to bench": "barbell bench squat",
         "smith shoulder press": "barbell standing shoulder press",
+        "smith behind neck press": "barbell standing behind neck press",
         "smith narrow row v. 2": "barbell narrow row", "smith bent over narrow pronated grip row": "barbell narrow row",
         "smith calf raise (with block)": "barbell standing leg calf raise",
         "smith single leg split squat": "barbell split squat",
@@ -128,10 +129,14 @@ struct MachineSmithStaging: LoopStaging {
             return (inner, .feet)
 
         case "overhead-press":
-            // Seated, the free bar is staged too near the head for a straight line to clear it.
-            return guide.subtypeID == "seated" ? nil : (inner, .feet)
-        case "bench-press", "row":
+            // Seated, the body stays on the bench and the hands carry the bar up the rails,
+            // which stand where the bar rests at the top of the chest.
+            return (inner, guide.subtypeID == "seated-smith" ? .arms : .feet)
+        case "bench-press":
             return (inner, .arms)
+        case "row":
+            // A chest-supported Smith row has its own rails where the bar meets the pad.
+            return guide.subtypeID == "chest-supported" ? nil : (inner, .arms)
         case "hip-thrust-bridge":
             // Off a bench only: on the floor the plates would have to go through it.
             return guide.subtypeID == nil ? (inner, .arms) : nil
@@ -267,7 +272,8 @@ struct MachineSmithStandStaging: BodyStaging {
 
     init?(_ guide: HowToGuide, _ body: Body3D) {
         let words = MachineStagings.words(guide)
-        guard guide.equipment == "smith-machine", guide.subtypeID == nil else { return nil }
+        guard guide.equipment == "smith-machine",
+              guide.subtypeID == nil || (guide.familyID, guide.subtypeID) == ("overhead-press", "behind-neck") else { return nil }
         below = guide.familyID == "upright-row" ? 0.1 : guide.familyID == "biceps-curl" ? 0.08 : nil
         switch guide.familyID {
         case "shrug":

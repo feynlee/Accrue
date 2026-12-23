@@ -506,7 +506,11 @@ extension LegLoad {
     }
 
     func keyframedProps(_ what: LegHands, _ held: [V]) -> [PropPiece] {
-        let pairs = stride(from: 0, to: held.count - 1, by: 2).map { (held[$0], held[$0 + 1] - held[$0]) }
+        // The types are written out: the compiler needs too long to find them.
+        let pairs: [(V, V)] = stride(from: 0, to: held.count - 1, by: 2).map { (i: Int) -> (V, V) in
+            let at: V = held[i]
+            return (at, held[i + 1] - at)
+        }
         switch what {
         case .empty: return []
         case .dumbbells: return pairs.flatMap { LegWeights.dumbbell($0.0, along: $0.1) }

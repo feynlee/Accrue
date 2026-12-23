@@ -65,6 +65,7 @@ public struct HowToGuide: Hashable, Sendable {
             g.keyframes = keys.sorted { $0.t < $1.t }
             if !FreeWeightArmsStaging.together(g.keyframes) { g.takesTurns = false }
         }
+        if let muscles = v.muscles { g.muscles = muscles }
         if let stage = v.stage, !stage.isEmpty { g.exerciseName += " " + stage }
         return g.armsInTurn()
     }

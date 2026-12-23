@@ -99,7 +99,7 @@ struct OneArmLandmineRowStaging: BodyStaging {
     /// How far forward the left foot and back the right foot stand, and the back knee's bend.
     static let stance = (front: 0.22, back: 0.16, backKnee: 10.0)
     /// How far down the thigh the free hand rests, and the thigh's half thickness there.
-    static let onThigh = 0.75, thighSkin = 0.065
+    static let onThigh = 0.75, thighSkin = 0.085
     /// The hand's place beside the lower ribs, from the joint at the bottom of the rib cage in
     /// the rib cage's axes, and the most the upper arm goes behind the trunk's line.
     static let ribs = V(-0.2, -0.04, -0.08), behind = 58.0
@@ -155,7 +155,7 @@ struct OneArmLandmineRowStaging: BodyStaging {
             let trunk = LandmineArc.plateRoom(hand: t.at, along: along, bulk)
             if trunk < 0.005, trunk <= worst { continue }
             var (g, h) = (up.g, up.h)
-            body.hold("r", grip, at: t.at, across: along, pole: thorax * Self.pole, &g, h)
+            body.hold("r", grip, at: t.at, across: along * -1, pole: thorax * Self.pole, &g, h)
             h = body.place(g, root: up.root)
             let room = min(trunk, LandmineArc.plateRoom(hand: t.at, along: along, BandKit.arm("r", h)))
             let score = min(room - 0.005, (Self.behind - Self.extension(g, h)) / 200)
@@ -213,6 +213,9 @@ struct OneArmLandmineRowStaging: BodyStaging {
     }
 
     func frame(_ pose: JointPose) -> (body: BodyFrame, props: [PropPiece]) {
+        var pose = pose
+        // The shoulder of the arm that braces does not ride up with the working one: its hand is down.
+        if let up = pose.scapula?.elevation, up > OneArmBentRowStaging.braced { pose.angles["scapElevationL"] = OneArmBentRowStaging.braced }
         var (g, h, root) = Self.stand(pose, body: body, ankles: ankles)
         if let benchPalm {
             body.press("l", palm, at: benchPalm, fingers: Body3D.forward, pole: V(0.5, 1, 0), &g, h)
@@ -222,10 +225,11 @@ struct OneArmLandmineRowStaging: BodyStaging {
             body.press("l", palm, at: mix(hip, knee, Self.onThigh) + out * Self.thighSkin, fingers: axis, normal: out,
                        pole: V(1, 0.3, 0), &g, h)
         }
+        // The thumb points forward, toward the plate, and the palm faces the body.
         // The hand from the arm's straight reach, along the arc, to beside the lower ribs.
         let low = arc.bottom(shoulder: h["humerus.r"] ?? root, reach: body.reach("r", grip, bend: Self.long))
         let slope = low + (arc.top - low) * progress(pose)
-        body.hold("r", grip, at: arc.hand(slope), across: LandmineArc.along(slope),
+        body.hold("r", grip, at: arc.hand(slope), across: LandmineArc.along(slope) * -1,
                   pole: (g["thorax"] ?? .identity) * Self.pole, &g, h)
         h = body.place(g, root: root)
         return (body.made(g, h, floor: 0), arc.bar(slope))
