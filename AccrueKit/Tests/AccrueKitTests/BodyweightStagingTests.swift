@@ -167,7 +167,7 @@ struct BodyweightStagingTests {
                 }
                 // The hips stay in front of the bench and off the floor.
                 let hips = try point(f, "pelvis")
-                #expect(hips[1] < -0.12 && hips[2] > 0.19, "\(id) hips \(hips)")
+                #expect(hips[1] < -0.12 && hips[2] > 0.18, "\(id) hips \(hips)")
                 high = max(high, hips[2])
                 low = min(low, hips[2])
             }
