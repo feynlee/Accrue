@@ -1,0 +1,12 @@
+{
+  "_about": "Families whose 3D demos passed the independent review (Body/anatomy/KEY-POSES.md). The app shows no demo for an exercise of any other family. Add a family here when its branch is merged. Single exercises that are not verified yet stay in demo-pending.json.",
+  "families": [
+    "bench-press",
+    "deadlift",
+    "dip",
+    "overhead-press",
+    "pull-up",
+    "row",
+    "squat"
+  ]
+}
