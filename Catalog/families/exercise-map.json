@@ -9195,6 +9195,7 @@
  "1113": {
   "family": "face-pull",
   "name": "suspender face pull",
+  "subtype": "suspension",
   "equipment": "suspension"
  },
  "1115": {
@@ -25629,6 +25630,7 @@
  "4195": {
   "family": "face-pull",
   "name": "resistance band half kneeling face pull",
+  "subtype": "band-half-kneeling",
   "equipment": "band",
   "mods": {
    "position": "kneeling"
@@ -26995,6 +26997,7 @@
  "4445": {
   "family": "face-pull",
   "name": "resistance band seated face pull",
+  "subtype": "band-seated",
   "equipment": "band",
   "mods": {
    "position": "seated"
@@ -32046,6 +32049,7 @@
  "5524": {
   "family": "face-pull",
   "name": "cable standing one arm face pull",
+  "subtype": "one-arm",
   "equipment": "cable-stack",
   "mods": {
    "position": "standing",
@@ -32186,6 +32190,7 @@
  "5607": {
   "family": "face-pull",
   "name": "band face pull",
+  "subtype": "band",
   "equipment": "band"
  },
  "5608": {
@@ -32298,6 +32303,7 @@
  "5658": {
   "family": "face-pull",
   "name": "cable seated face pull (with rope)",
+  "subtype": "seated",
   "equipment": "cable-stack",
   "mods": {
    "position": "seated"
@@ -32349,6 +32355,7 @@
  "5665": {
   "family": "face-pull",
   "name": "dumbbell bent over face pull",
+  "subtype": "bent-over",
   "equipment": "dumbbell",
   "mods": {
    "position": "bent-over"
@@ -33938,6 +33945,7 @@
  "6252": {
   "family": "face-pull",
   "name": "ring face pull",
+  "subtype": "rings",
   "equipment": "suspension"
  },
  "6259": {
@@ -36182,6 +36190,7 @@
  "7591": {
   "family": "face-pull",
   "name": "cable lying face pull",
+  "subtype": "lying",
   "equipment": "cable-stack",
   "mods": {
    "position": "lying"
@@ -36291,6 +36300,7 @@
  "7743": {
   "family": "face-pull",
   "name": "cable half kneeling face pull",
+  "subtype": "half-kneeling",
   "equipment": "cable-stack",
   "mods": {
    "position": "kneeling"
@@ -36299,6 +36309,7 @@
  "7744": {
   "family": "face-pull",
   "name": "cable standing supinated face pull (with rope)",
+  "subtype": "supinated",
   "equipment": "cable-stack",
   "mods": {
    "position": "standing",
@@ -36308,6 +36319,7 @@
  "7745": {
   "family": "face-pull",
   "name": "standing supinated face pull (with towels)",
+  "subtype": "towels",
   "mods": {
    "position": "standing",
    "grip": "underhand"

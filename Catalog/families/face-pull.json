@@ -4,7 +4,7 @@
   "kind": "strength",
   "bodyModel": "anatomy",
   "tracking": "weight_reps",
-  "pattern": "High pull to the face with external rotation: elbows pull out and back at shoulder height, then the hands turn back beside the ears.",
+  "pattern": "High pull to the face with external rotation: the elbows go out at shoulder height, and the forearms turn up until the fists are beside the temples.",
   "muscles": {
     "primary": [
       "rear-delts",
@@ -25,69 +25,69 @@
     "dumbbell"
   ],
   "setup": [
-    "Set a rope at about eye height; hold the ends with thumbs pointing back toward you.",
+    "Set a rope on a cable pulley at about eye height. Hold one end in each fist, palms facing each other.",
     "Step back until the arms are straight and the weight is off the stack.",
-    "Stand tall, feet hip width or staggered, ribs down."
+    "Stand tall, feet hip width, knees soft, ribs down."
   ],
   "steps": [
     {
       "phase": "Reach",
-      "text": "Arms straight toward the pulley at eye height, palms facing each other, shoulder blades slightly spread."
+      "text": "Arms straight toward the pulley at eye height, palms facing each other, shoulder blades slightly forward."
     },
     {
       "phase": "Pull",
-      "text": "Pull the rope straight toward your forehead, elbows high and wide at shoulder height, shoulder blades squeezing back."
+      "text": "Pull the rope straight toward your forehead. The elbows go out to the sides at shoulder height."
     },
     {
       "phase": "Rotate",
-      "text": "Finish by turning your hands back so they end beside your ears, knuckles up, like a double biceps pose."
+      "text": "Part the ends and turn your forearms up, until the fists are beside your temples with the thumbs back. Hold one second."
     },
     {
       "phase": "Return",
-      "text": "Reverse the path slowly until your arms are straight."
+      "text": "Go back the same way, slowly, until your arms are straight."
     }
   ],
   "cues": [
     {
       "joint": "elbows",
       "cue": "Elbows at shoulder height, pointing out to the sides.",
-      "why": "Pulling with the arms out at the side and turning out is the position where the rear delt and middle trapezius are most active.",
+      "why": "When the elbows drop, the pull becomes a row and the lats take over.",
       "refs": [
-        "reinold2004",
-        "ekstrom2003"
+        "gravitus-facepull"
       ]
     },
     {
       "joint": "hands",
-      "cue": "Finish with your hands beside your ears, thumbs back.",
-      "why": "Adding external rotation at the end works the infraspinatus and lower trapezius; palms-up pulls raised both.",
+      "cue": "Finish with your fists beside your temples, thumbs back.",
+      "why": "If the hands stop in front of the face, the muscles that turn the arm out are left out.",
       "refs": [
-        "fukunaga2022",
-        "reinold2004"
+        "gravitus-facepull"
       ]
     },
     {
       "joint": "shoulder blades",
-      "cue": "Squeeze your shoulder blades back and down, not up.",
-      "why": "Exercises with low upper-trap to mid and lower trap ratios are preferred for scapular balance.",
+      "cue": "Squeeze your shoulder blades back; keep the shoulders away from your ears.",
+      "why": "When the shoulders rise, the upper traps take over the pull.",
       "refs": [
-        "cools2007"
+        "gravitus-facepull"
       ]
     },
     {
       "joint": "trunk",
-      "cue": "Stand tall; do not lean back to finish the rep.",
-      "why": "Leaning turns it into a row and uses the body weight instead of the rear shoulder.",
+      "cue": "Stand still and tall; do not lean back to finish the rep.",
+      "why": "A lean moves the weight with your body and not with the rear shoulder.",
       "refs": [
-        "nsca2016"
+        "gravitus-facepull",
+        "breakingmuscle-facepull"
       ]
     },
     {
       "joint": "load",
-      "cue": "Use a light weight you can hold at the end for one second.",
-      "why": "Face pulls give rear-delt force similar to a bent-over rear raise, so heavy loads are not needed.",
+      "cue": "Use a weight that you can hold at the end for one second.",
+      "why": "A weight that is too heavy stops the turn at the end, and larger muscles take over.",
       "refs": [
-        "zhu2025"
+        "gravitus-facepull",
+        "healthline-facepull"
       ]
     }
   ],
@@ -102,9 +102,10 @@
     {
       "id": "low",
       "name": "Elbows drop",
-      "looks": "The elbows fall to the ribs and the rope comes to the chest, like a row.",
-      "fix": "Raise the anchor and keep the elbows level with the shoulders.",
-      "why": "With the elbows low the lats and biceps take over and the rear shoulder works less.",
+      "phase": "Rotate",
+      "looks": "The elbows fall far below the shoulders and the rope comes to the chest, like a row.",
+      "fix": "Use less load and keep the elbows level with the shoulders.",
+      "why": "With the elbows low the pull becomes a row, and the lats take over.",
       "pose": {
         "shoulderAbd": -55,
         "shoulderFlex": -20
@@ -114,15 +115,16 @@
         "bad": "< 60"
       },
       "refs": [
-        "franke2015"
+        "gravitus-facepull"
       ]
     },
     {
       "id": "norotate",
       "name": "No turn-out at the end",
-      "looks": "The hands stop in front of the face, forearms pointing forward.",
-      "fix": "Pull the ends apart and turn your hands back beside your ears.",
-      "why": "Skipping the rotation misses most of the rotator cuff work.",
+      "phase": "Rotate",
+      "looks": "The hands stop in front of the face with the forearms level.",
+      "fix": "Part the hands and turn the forearms up until the fists are beside your temples.",
+      "why": "Without the turn, the muscles that turn the arm out do much less.",
       "pose": {
         "shoulderRot": -60
       },
@@ -131,19 +133,19 @@
         "bad": "< 40 at the end"
       },
       "refs": [
-        "reinold2004",
-        "fukunaga2022"
+        "gravitus-facepull"
       ]
     },
     {
       "id": "shrug",
       "name": "Shrugging",
-      "looks": "Shoulders rise toward the ears as the rope comes in.",
-      "fix": "Lighter load; shoulders down first, then pull.",
-      "why": "The upper trapezius takes over from the middle and lower trapezius.",
+      "phase": "Rotate",
+      "looks": "The shoulders rise toward the ears at the end of the pull.",
+      "fix": "Use less load. Set the shoulders down first, then pull.",
+      "why": "When the shoulders rise, the upper traps take over.",
       "pose": {
         "scapula": {
-          "elevation": 0.6
+          "elevation": 1.8
         }
       },
       "detect": {
@@ -151,39 +153,4652 @@
         "bad": "> 0.3"
       },
       "refs": [
-        "cools2007",
-        "fukunaga2022"
+        "gravitus-facepull",
+        "breakingmuscle-facepull"
+      ]
+    },
+    {
+      "id": "lean",
+      "name": "Leaning back",
+      "phase": "Rotate",
+      "looks": "The trunk tips back to bring the hands to the face.",
+      "fix": "Use less load and keep the trunk still.",
+      "why": "The body weight moves the load, and the rear shoulders do less.",
+      "pose": {
+        "trunk": -20
+      },
+      "detect": {
+        "metric": "trunk",
+        "bad": "< -8"
+      },
+      "refs": [
+        "gravitus-facepull",
+        "breakingmuscle-facepull"
       ]
     }
   ],
   "safety": [
-    "Shoulder pain at the end: stop the rotation short and keep the elbows slightly below shoulder height.",
-    "Use a rope or band so the hands can move apart freely."
+    "Pain in the shoulder: stop the set. Try a lighter load or a lower elbow.",
+    "Let the hands part freely at the end; a rope or a band allows it, a straight bar does not."
   ],
-  "variants": [
+  "variants": [],
+  "subtypes": [
     {
-      "when": "supinated|palms up",
-      "change": "Palms up grip: more infraspinatus and lower trapezius."
+      "id": "towels",
+      "name": "Face pull with towels",
+      "match": "towels?",
+      "change": "Standing, one end of a towel in each hand, palms up; the towels come toward the face.",
+      "keyframes": [
+        {
+          "t": 0,
+          "phase": "Reach",
+          "trunk": 0,
+          "hipFlex": 5,
+          "kneeFlex": 10,
+          "shoulderFlex": 95,
+          "shoulderAbd": 10,
+          "shoulderRot": 0,
+          "elbowFlex": 5,
+          "forearm": 0,
+          "scapula": {
+            "protraction": 0.5,
+            "elevation": 0.1,
+            "upRot": 15
+          },
+          "note": "Arms long toward the anchor at eye height, palms up, thumbs out; shoulder blades slightly forward.",
+          "refs": [
+            "fukunaga2022"
+          ]
+        },
+        {
+          "t": 0.15,
+          "phase": "Pull",
+          "trunk": 0,
+          "hipFlex": 5,
+          "kneeFlex": 10,
+          "shoulderFlex": 45,
+          "shoulderAbd": 80,
+          "shoulderRot": 30,
+          "elbowFlex": 70,
+          "forearm": 0,
+          "scapula": {
+            "protraction": -0.4,
+            "elevation": 0.0,
+            "upRot": 18
+          },
+          "note": "Towels come straight toward the forehead, palms toward the face; elbows out, level with the shoulders.",
+          "refs": [
+            "fukunaga2022",
+            "gravitus-facepull"
+          ]
+        },
+        {
+          "t": 0.35,
+          "phase": "Rotate",
+          "trunk": 0,
+          "hipFlex": 5,
+          "kneeFlex": 10,
+          "shoulderFlex": 0,
+          "shoulderAbd": 85,
+          "shoulderRot": 75,
+          "elbowFlex": 95,
+          "forearm": -10,
+          "scapula": {
+            "protraction": -0.9,
+            "elevation": -0.1,
+            "upRot": 20
+          },
+          "note": "Forearms turned up, palms facing back, thumbs out; fists beside the temples, elbows level with the shoulders.",
+          "refs": [
+            "fukunaga2022",
+            "gravitus-facepull"
+          ]
+        },
+        {
+          "t": 0.6,
+          "trunk": 0,
+          "hipFlex": 5,
+          "kneeFlex": 10,
+          "shoulderFlex": 0,
+          "shoulderAbd": 85,
+          "shoulderRot": 75,
+          "elbowFlex": 95,
+          "forearm": -10,
+          "scapula": {
+            "protraction": -0.9,
+            "elevation": -0.1,
+            "upRot": 20
+          }
+        },
+        {
+          "t": 0.8,
+          "phase": "Return",
+          "trunk": 0,
+          "hipFlex": 5,
+          "kneeFlex": 10,
+          "shoulderFlex": 45,
+          "shoulderAbd": 80,
+          "shoulderRot": 30,
+          "elbowFlex": 70,
+          "forearm": 0,
+          "scapula": {
+            "protraction": -0.4,
+            "elevation": 0.0,
+            "upRot": 18
+          },
+          "note": "On the way back, the same halfway position: elbows still high and wide.",
+          "refs": [
+            "fukunaga2022"
+          ]
+        },
+        {
+          "t": 1.0,
+          "trunk": 0,
+          "hipFlex": 5,
+          "kneeFlex": 10,
+          "shoulderFlex": 95,
+          "shoulderAbd": 10,
+          "shoulderRot": 0,
+          "elbowFlex": 5,
+          "forearm": 0,
+          "scapula": {
+            "protraction": 0.5,
+            "elevation": 0.1,
+            "upRot": 15
+          }
+        }
+      ],
+      "setup": [
+        "Fix the towels to a strong anchor in front of you. Hold one end in each hand, palms up.",
+        "Step back until the arms are straight and the towels are tight.",
+        "Stand tall, feet hip width, knees soft."
+      ],
+      "steps": [
+        {
+          "phase": "Reach",
+          "text": "Arms straight toward the anchor, palms up."
+        },
+        {
+          "phase": "Pull",
+          "text": "Pull the towels toward your face, elbows out at shoulder height."
+        },
+        {
+          "phase": "Rotate",
+          "text": "Turn the forearms up until the fists are beside your temples."
+        },
+        {
+          "phase": "Return",
+          "text": "Go back slowly until the arms are straight."
+        }
+      ],
+      "cues": [
+        {
+          "joint": "elbows",
+          "cue": "Elbows at shoulder height, pointing out to the sides.",
+          "why": "When the elbows drop, the pull becomes a row and the lats take over.",
+          "refs": [
+            "gravitus-facepull"
+          ]
+        },
+        {
+          "joint": "hands",
+          "cue": "Finish with your fists beside your temples, palms back.",
+          "why": "If the hands stop in front of the face, the muscles that turn the arm out are left out.",
+          "refs": [
+            "gravitus-facepull"
+          ]
+        },
+        {
+          "joint": "shoulder blades",
+          "cue": "Squeeze your shoulder blades back; keep the shoulders away from your ears.",
+          "why": "When the shoulders rise, the upper traps take over the pull.",
+          "refs": [
+            "gravitus-facepull"
+          ]
+        }
+      ],
+      "mistakes": [
+        {
+          "id": "low",
+          "name": "Elbows drop",
+          "phase": "Rotate",
+          "looks": "The elbows fall far below the shoulders and the towels comes to the chest, like a row.",
+          "fix": "Use less load and keep the elbows level with the shoulders.",
+          "why": "With the elbows low the pull becomes a row, and the lats take over.",
+          "pose": {
+            "shoulderAbd": -55,
+            "shoulderFlex": -20
+          },
+          "detect": {
+            "metric": "shoulderAbd",
+            "bad": "< 60"
+          },
+          "refs": [
+            "gravitus-facepull"
+          ]
+        },
+        {
+          "id": "norotate",
+          "name": "No turn-out at the end",
+          "phase": "Rotate",
+          "looks": "The hands stop in front of the face with the forearms level.",
+          "fix": "Part the hands and turn the forearms up until the fists are beside your temples.",
+          "why": "Without the turn, the muscles that turn the arm out do much less.",
+          "pose": {
+            "shoulderRot": -60
+          },
+          "detect": {
+            "metric": "shoulderRot",
+            "bad": "< 40 at the end"
+          },
+          "refs": [
+            "gravitus-facepull"
+          ]
+        },
+        {
+          "id": "shrug",
+          "name": "Shrugging",
+          "phase": "Rotate",
+          "looks": "The shoulders rise toward the ears at the end of the pull.",
+          "fix": "Use less load. Set the shoulders down first, then pull.",
+          "why": "When the shoulders rise, the upper traps take over.",
+          "pose": {
+            "scapula": {
+              "elevation": 1.8
+            }
+          },
+          "detect": {
+            "metric": "scapElevation",
+            "bad": "> 0.3"
+          },
+          "refs": [
+            "gravitus-facepull",
+            "breakingmuscle-facepull"
+          ]
+        },
+        {
+          "id": "lean",
+          "name": "Leaning back",
+          "phase": "Rotate",
+          "looks": "The trunk tips back to bring the hands to the face.",
+          "fix": "Use less load and keep the trunk still.",
+          "why": "The body weight moves the load, and the rear shoulders do less.",
+          "pose": {
+            "trunk": -20
+          },
+          "detect": {
+            "metric": "trunk",
+            "bad": "< -8"
+          },
+          "refs": [
+            "gravitus-facepull",
+            "breakingmuscle-facepull"
+          ]
+        }
+      ],
+      "variations": []
     },
     {
-      "when": "seated|half kneeling|kneeling",
-      "change": "Seated or kneeling: less trunk lean available, stricter."
+      "id": "lying",
+      "name": "Lying face pull",
+      "match": "lying",
+      "change": "Lying on the back with the head toward a low pulley; the floor or bench holds the trunk still.",
+      "keyframes": [
+        {
+          "t": 0,
+          "phase": "Reach",
+          "trunk": 0,
+          "hipFlex": 5,
+          "kneeFlex": 10,
+          "shoulderFlex": 95,
+          "shoulderAbd": 10,
+          "shoulderRot": 0,
+          "elbowFlex": 5,
+          "forearm": 0,
+          "scapula": {
+            "protraction": 0.5,
+            "elevation": 0.1,
+            "upRot": 15
+          },
+          "note": "Arms long above the face, palms facing, thumbs up; shoulder blades slightly forward.",
+          "refs": [
+            "gravitus-facepull",
+            "unmc-facepull"
+          ]
+        },
+        {
+          "t": 0.15,
+          "phase": "Pull",
+          "trunk": 0,
+          "hipFlex": 5,
+          "kneeFlex": 10,
+          "shoulderFlex": 45,
+          "shoulderAbd": 80,
+          "shoulderRot": 30,
+          "elbowFlex": 70,
+          "forearm": 0,
+          "scapula": {
+            "protraction": -0.4,
+            "elevation": 0.0,
+            "upRot": 18
+          },
+          "note": "Rope comes straight toward the forehead; elbows high and wide, level with the shoulders.",
+          "refs": [
+            "gravitus-facepull",
+            "breakingmuscle-facepull"
+          ]
+        },
+        {
+          "t": 0.35,
+          "phase": "Rotate",
+          "trunk": 0,
+          "hipFlex": 5,
+          "kneeFlex": 10,
+          "shoulderFlex": 0,
+          "shoulderAbd": 85,
+          "shoulderRot": 75,
+          "elbowFlex": 95,
+          "forearm": -10,
+          "scapula": {
+            "protraction": -0.9,
+            "elevation": -0.1,
+            "upRot": 20
+          },
+          "note": "Fists beside the temples, palms facing, thumbs back; knuckles above the elbows, elbows level with the shoulders.",
+          "refs": [
+            "gravitus-facepull",
+            "breakingmuscle-facepull",
+            "unmc-facepull"
+          ]
+        },
+        {
+          "t": 0.6,
+          "trunk": 0,
+          "hipFlex": 5,
+          "kneeFlex": 10,
+          "shoulderFlex": 0,
+          "shoulderAbd": 85,
+          "shoulderRot": 75,
+          "elbowFlex": 95,
+          "forearm": -10,
+          "scapula": {
+            "protraction": -0.9,
+            "elevation": -0.1,
+            "upRot": 20
+          }
+        },
+        {
+          "t": 0.8,
+          "phase": "Return",
+          "trunk": 0,
+          "hipFlex": 5,
+          "kneeFlex": 10,
+          "shoulderFlex": 45,
+          "shoulderAbd": 80,
+          "shoulderRot": 30,
+          "elbowFlex": 70,
+          "forearm": 0,
+          "scapula": {
+            "protraction": -0.4,
+            "elevation": 0.0,
+            "upRot": 18
+          },
+          "note": "On the way back, the same halfway position: elbows still high and wide.",
+          "refs": [
+            "gravitus-facepull"
+          ]
+        },
+        {
+          "t": 1.0,
+          "trunk": 0,
+          "hipFlex": 5,
+          "kneeFlex": 10,
+          "shoulderFlex": 95,
+          "shoulderAbd": 10,
+          "shoulderRot": 0,
+          "elbowFlex": 5,
+          "forearm": 0,
+          "scapula": {
+            "protraction": 0.5,
+            "elevation": 0.1,
+            "upRot": 15
+          }
+        }
+      ],
+      "setup": [
+        "Set a rope on a low pulley. Lie on your back, head toward the pulley.",
+        "Hold one end of the rope in each fist and straighten the arms.",
+        "Bend the knees and put the feet flat on the floor."
+      ],
+      "steps": [
+        {
+          "phase": "Reach",
+          "text": "Arms straight above the face, palms facing each other."
+        },
+        {
+          "phase": "Pull",
+          "text": "Pull the rope toward your face; the elbows go out to the sides at shoulder height."
+        },
+        {
+          "phase": "Rotate",
+          "text": "Part the ends until the fists are beside your temples."
+        },
+        {
+          "phase": "Return",
+          "text": "Go back slowly until the arms are straight."
+        }
+      ],
+      "cues": [
+        {
+          "joint": "elbows",
+          "cue": "Elbows at shoulder height, pointing out to the sides.",
+          "why": "When the elbows drop, the pull becomes a row and the lats take over.",
+          "refs": [
+            "gravitus-facepull"
+          ]
+        },
+        {
+          "joint": "hands",
+          "cue": "Finish with your fists beside your temples, thumbs back.",
+          "why": "If the hands stop in front of the face, the muscles that turn the arm out are left out.",
+          "refs": [
+            "gravitus-facepull"
+          ]
+        },
+        {
+          "joint": "shoulder blades",
+          "cue": "Squeeze your shoulder blades back; keep the shoulders away from your ears.",
+          "why": "When the shoulders rise, the upper traps take over the pull.",
+          "refs": [
+            "gravitus-facepull"
+          ]
+        }
+      ],
+      "mistakes": [
+        {
+          "id": "low",
+          "name": "Elbows drop",
+          "phase": "Rotate",
+          "looks": "The elbows fall far below the shoulders and the rope comes to the chest, like a row.",
+          "fix": "Use less load and keep the elbows level with the shoulders.",
+          "why": "With the elbows low the pull becomes a row, and the lats take over.",
+          "pose": {
+            "shoulderAbd": -55,
+            "shoulderFlex": -20
+          },
+          "detect": {
+            "metric": "shoulderAbd",
+            "bad": "< 60"
+          },
+          "refs": [
+            "gravitus-facepull"
+          ]
+        },
+        {
+          "id": "norotate",
+          "name": "No turn-out at the end",
+          "phase": "Rotate",
+          "looks": "The hands stop in front of the face with the forearms level.",
+          "fix": "Part the hands and turn the forearms up until the fists are beside your temples.",
+          "why": "Without the turn, the muscles that turn the arm out do much less.",
+          "pose": {
+            "shoulderRot": -60
+          },
+          "detect": {
+            "metric": "shoulderRot",
+            "bad": "< 40 at the end"
+          },
+          "refs": [
+            "gravitus-facepull"
+          ]
+        },
+        {
+          "id": "shrug",
+          "name": "Shrugging",
+          "phase": "Rotate",
+          "looks": "The shoulders rise toward the ears at the end of the pull.",
+          "fix": "Use less load. Set the shoulders down first, then pull.",
+          "why": "When the shoulders rise, the upper traps take over.",
+          "pose": {
+            "scapula": {
+              "elevation": 1.8
+            }
+          },
+          "detect": {
+            "metric": "scapElevation",
+            "bad": "> 0.3"
+          },
+          "refs": [
+            "gravitus-facepull",
+            "breakingmuscle-facepull"
+          ]
+        }
+      ],
+      "variations": []
     },
     {
-      "when": "one arm|single",
-      "change": "One arm: trunk resists twisting; same arm path."
+      "id": "bent-over",
+      "name": "Bent-over dumbbell face pull",
+      "match": "dumbbell",
+      "change": "Bent over with a light dumbbell in each hand: the elbows go up and out, then the forearms turn up.",
+      "keyframes": [
+        {
+          "t": 0,
+          "phase": "Reach",
+          "trunk": 76,
+          "hipFlex": 84,
+          "kneeFlex": 22,
+          "shoulderFlex": 95,
+          "shoulderAbd": 10,
+          "shoulderRot": 0,
+          "elbowFlex": 5,
+          "forearm": 0,
+          "scapula": {
+            "protraction": 0.5,
+            "elevation": 0.1,
+            "upRot": 15
+          },
+          "note": "Hips bent, trunk near level, back flat; arms hang straight, palms facing each other.",
+          "refs": [
+            "rep-dumbbell-facepull"
+          ]
+        },
+        {
+          "t": 0.15,
+          "phase": "Pull",
+          "trunk": 76,
+          "hipFlex": 84,
+          "kneeFlex": 22,
+          "shoulderFlex": 45,
+          "shoulderAbd": 80,
+          "shoulderRot": 30,
+          "elbowFlex": 70,
+          "forearm": 0,
+          "scapula": {
+            "protraction": -0.4,
+            "elevation": 0.0,
+            "upRot": 18
+          },
+          "note": "Elbows lead up and out to shoulder height; the forearms and dumbbells still hang.",
+          "refs": [
+            "rep-dumbbell-facepull",
+            "breakingmuscle-facepull"
+          ]
+        },
+        {
+          "t": 0.35,
+          "phase": "Rotate",
+          "trunk": 76,
+          "hipFlex": 84,
+          "kneeFlex": 22,
+          "shoulderFlex": 0,
+          "shoulderAbd": 85,
+          "shoulderRot": 75,
+          "elbowFlex": 95,
+          "forearm": -10,
+          "scapula": {
+            "protraction": -0.9,
+            "elevation": -0.1,
+            "upRot": 20
+          },
+          "note": "Forearms turned up beside the head: fists beside the temples, thumbs up, elbows level with the shoulders.",
+          "refs": [
+            "rep-dumbbell-facepull",
+            "breakingmuscle-facepull"
+          ]
+        },
+        {
+          "t": 0.6,
+          "trunk": 76,
+          "hipFlex": 84,
+          "kneeFlex": 22,
+          "shoulderFlex": 0,
+          "shoulderAbd": 85,
+          "shoulderRot": 75,
+          "elbowFlex": 95,
+          "forearm": -10,
+          "scapula": {
+            "protraction": -0.9,
+            "elevation": -0.1,
+            "upRot": 20
+          }
+        },
+        {
+          "t": 0.8,
+          "phase": "Return",
+          "trunk": 76,
+          "hipFlex": 84,
+          "kneeFlex": 22,
+          "shoulderFlex": 45,
+          "shoulderAbd": 80,
+          "shoulderRot": 30,
+          "elbowFlex": 70,
+          "forearm": 0,
+          "scapula": {
+            "protraction": -0.4,
+            "elevation": 0.0,
+            "upRot": 18
+          },
+          "note": "On the way back, the same halfway position: elbows high, forearms hanging.",
+          "refs": [
+            "rep-dumbbell-facepull"
+          ]
+        },
+        {
+          "t": 1.0,
+          "trunk": 76,
+          "hipFlex": 84,
+          "kneeFlex": 22,
+          "shoulderFlex": 95,
+          "shoulderAbd": 10,
+          "shoulderRot": 0,
+          "elbowFlex": 5,
+          "forearm": 0,
+          "scapula": {
+            "protraction": 0.5,
+            "elevation": 0.1,
+            "upRot": 15
+          }
+        }
+      ],
+      "setup": [
+        "Hold a light dumbbell in each hand, palms facing each other.",
+        "Stand with the feet hip width. Bend at the hips with soft knees until the trunk is near level.",
+        "Keep the back flat and let the arms hang."
+      ],
+      "steps": [
+        {
+          "phase": "Reach",
+          "text": "Trunk near level and still, arms straight down."
+        },
+        {
+          "phase": "Pull",
+          "text": "Lead with the elbows: up and out to the height of your shoulders. The forearms hang."
+        },
+        {
+          "phase": "Rotate",
+          "text": "Turn the forearms up until the dumbbells are beside your temples, thumbs up. Hold one second."
+        },
+        {
+          "phase": "Return",
+          "text": "Turn the forearms down, then lower the dumbbells in about two seconds."
+        }
+      ],
+      "cues": [
+        {
+          "joint": "elbows",
+          "cue": "Lead with the elbows, not with the hands.",
+          "why": "If the hands go toward the belly, the move becomes a row. Some coaches keep the elbows a little lower, 45 to 60 degrees from the trunk.",
+          "refs": [
+            "rep-dumbbell-facepull"
+          ]
+        },
+        {
+          "joint": "hands",
+          "cue": "At the top, turn the forearms so that the thumbs point back and up.",
+          "why": "The turn is the part that works the rotator cuff.",
+          "refs": [
+            "rep-dumbbell-facepull"
+          ]
+        },
+        {
+          "joint": "load",
+          "cue": "Use light dumbbells, lighter than on a bench.",
+          "why": "The trunk must hold the position, and a heavy weight moves the work away from the rotator cuff.",
+          "refs": [
+            "rep-dumbbell-facepull"
+          ]
+        }
+      ],
+      "mistakes": [
+        {
+          "id": "low",
+          "name": "Elbows drop",
+          "phase": "Rotate",
+          "looks": "The hands go toward the belly and the elbows stay near the ribs, like a row.",
+          "fix": "Lead with the elbows, out to the height of the shoulders.",
+          "why": "A pull toward the belly is a row, not a face pull.",
+          "pose": {
+            "shoulderAbd": -55,
+            "shoulderFlex": -20
+          },
+          "detect": {
+            "metric": "shoulderAbd",
+            "bad": "< 60"
+          },
+          "refs": [
+            "rep-dumbbell-facepull"
+          ]
+        },
+        {
+          "id": "norotate",
+          "name": "No turn-out at the end",
+          "phase": "Rotate",
+          "looks": "The forearms still hang at the top; the dumbbells stay below the elbows.",
+          "fix": "Use less weight and turn the forearms up beside your head.",
+          "why": "The turn is the part that works the rotator cuff.",
+          "pose": {
+            "shoulderRot": -60
+          },
+          "detect": {
+            "metric": "shoulderRot",
+            "bad": "< 40 at the end"
+          },
+          "refs": [
+            "rep-dumbbell-facepull"
+          ]
+        },
+        {
+          "id": "shrug",
+          "name": "Shrugging",
+          "phase": "Rotate",
+          "looks": "The shoulders rise toward the ears at the end of the pull.",
+          "fix": "Use less load. Set the shoulders down first, then pull.",
+          "why": "When the shoulders rise, the upper traps take over.",
+          "pose": {
+            "scapula": {
+              "elevation": 1.8
+            }
+          },
+          "detect": {
+            "metric": "scapElevation",
+            "bad": "> 0.3"
+          },
+          "refs": [
+            "rep-dumbbell-facepull"
+          ]
+        }
+      ],
+      "variations": [],
+      "tempo": {
+        "down": 2,
+        "pause": 1,
+        "up": 1,
+        "note": "Lift and turn in 1 second, hold 1 second, lower in 2."
+      }
     },
     {
-      "when": "lying",
-      "change": "Lying face up under the cable: the back is supported, same arm path."
+      "id": "suspension",
+      "name": "Suspension-strap face pull",
+      "match": "suspen",
+      "change": "Body-weight version on straps: lean back in one line, pull the handles to the head. Feet further forward make it harder.",
+      "keyframes": [
+        {
+          "t": 0,
+          "phase": "Reach",
+          "trunk": 0,
+          "hipFlex": 5,
+          "kneeFlex": 10,
+          "shoulderFlex": 95,
+          "shoulderAbd": 10,
+          "shoulderRot": 0,
+          "elbowFlex": 5,
+          "forearm": 0,
+          "scapula": {
+            "protraction": 0.5,
+            "elevation": 0.1,
+            "upRot": 15
+          },
+          "note": "Body straight and leaning back on the heels; arms long along the straps, palms down.",
+          "refs": [
+            "physitrack-strap-facepull",
+            "trainwell-strap-facepull",
+            "motra-strap-facepull"
+          ]
+        },
+        {
+          "t": 0.15,
+          "phase": "Pull",
+          "trunk": 0,
+          "hipFlex": 5,
+          "kneeFlex": 10,
+          "shoulderFlex": 45,
+          "shoulderAbd": 80,
+          "shoulderRot": 30,
+          "elbowFlex": 70,
+          "forearm": 0,
+          "scapula": {
+            "protraction": -0.4,
+            "elevation": 0.0,
+            "upRot": 18
+          },
+          "note": "Handles come toward the forehead, elbows out at shoulder height; the body comes up as one line.",
+          "refs": [
+            "physitrack-strap-facepull",
+            "motra-strap-facepull"
+          ]
+        },
+        {
+          "t": 0.35,
+          "phase": "Rotate",
+          "trunk": 0,
+          "hipFlex": 5,
+          "kneeFlex": 10,
+          "shoulderFlex": 0,
+          "shoulderAbd": 85,
+          "shoulderRot": 75,
+          "elbowFlex": 95,
+          "forearm": -10,
+          "scapula": {
+            "protraction": -0.9,
+            "elevation": -0.1,
+            "upRot": 20
+          },
+          "note": "Forearms turned up, palms forward, fists beside the head; elbows bent about 90 degrees, body still straight.",
+          "refs": [
+            "physitrack-strap-facepull",
+            "motra-strap-facepull"
+          ]
+        },
+        {
+          "t": 0.6,
+          "trunk": 0,
+          "hipFlex": 5,
+          "kneeFlex": 10,
+          "shoulderFlex": 0,
+          "shoulderAbd": 85,
+          "shoulderRot": 75,
+          "elbowFlex": 95,
+          "forearm": -10,
+          "scapula": {
+            "protraction": -0.9,
+            "elevation": -0.1,
+            "upRot": 20
+          }
+        },
+        {
+          "t": 0.8,
+          "phase": "Return",
+          "trunk": 0,
+          "hipFlex": 5,
+          "kneeFlex": 10,
+          "shoulderFlex": 45,
+          "shoulderAbd": 80,
+          "shoulderRot": 30,
+          "elbowFlex": 70,
+          "forearm": 0,
+          "scapula": {
+            "protraction": -0.4,
+            "elevation": 0.0,
+            "upRot": 18
+          },
+          "note": "On the way back, the same halfway position: elbows high, body straight, straps tight.",
+          "refs": [
+            "physitrack-strap-facepull"
+          ]
+        },
+        {
+          "t": 1.0,
+          "trunk": 0,
+          "hipFlex": 5,
+          "kneeFlex": 10,
+          "shoulderFlex": 95,
+          "shoulderAbd": 10,
+          "shoulderRot": 0,
+          "elbowFlex": 5,
+          "forearm": 0,
+          "scapula": {
+            "protraction": 0.5,
+            "elevation": 0.1,
+            "upRot": 15
+          }
+        }
+      ],
+      "setup": [
+        "Hang the straps from a strong point above head height. Take the handles with the palms down.",
+        "Straighten the arms and lean back on the heels until the straps are tight.",
+        "Make one line from the heels to the head."
+      ],
+      "steps": [
+        {
+          "phase": "Reach",
+          "text": "Lean back on straight arms. The body is one line from heels to head, and the straps are tight."
+        },
+        {
+          "phase": "Pull",
+          "text": "Pull the handles toward your forehead. The elbows go out to the sides at shoulder height, and the body comes up."
+        },
+        {
+          "phase": "Rotate",
+          "text": "Turn the forearms up until the fists are beside your head. Squeeze the shoulder blades and hold one second."
+        },
+        {
+          "phase": "Return",
+          "text": "Straighten the arms slowly. Keep the body in one line and the straps tight."
+        }
+      ],
+      "cues": [
+        {
+          "joint": "elbows",
+          "cue": "Elbows high and wide, at shoulder height.",
+          "why": "When the elbows drop, the pull becomes a row.",
+          "refs": [
+            "motra-strap-facepull",
+            "gravitus-facepull"
+          ]
+        },
+        {
+          "joint": "hands",
+          "cue": "Turn the hands up beside your head at the end.",
+          "why": "The turn brings the hands in line with the ears, elbows bent about 90 degrees.",
+          "refs": [
+            "physitrack-strap-facepull",
+            "motra-strap-facepull"
+          ]
+        },
+        {
+          "joint": "trunk",
+          "cue": "One straight line from the heels to the head.",
+          "why": "A line that breaks at the hips takes load off the pull.",
+          "refs": [
+            "physitrack-strap-facepull",
+            "trainwell-strap-facepull",
+            "motra-strap-facepull"
+          ]
+        },
+        {
+          "joint": "load",
+          "cue": "Step the feet forward to make it harder, back to make it easier.",
+          "why": "The more the body leans, the more of its weight you pull.",
+          "refs": [
+            "physitrack-strap-facepull"
+          ]
+        }
+      ],
+      "mistakes": [
+        {
+          "id": "low",
+          "name": "Elbows drop",
+          "phase": "Rotate",
+          "looks": "The elbows fall far below the shoulders and the handles comes to the chest, like a row.",
+          "fix": "Stand a little steeper and keep the elbows level with the shoulders.",
+          "why": "With the elbows low the pull becomes a row, and the lats take over.",
+          "pose": {
+            "shoulderAbd": -55,
+            "shoulderFlex": -20
+          },
+          "detect": {
+            "metric": "shoulderAbd",
+            "bad": "< 60"
+          },
+          "refs": [
+            "gravitus-facepull"
+          ]
+        },
+        {
+          "id": "norotate",
+          "name": "No turn-out at the end",
+          "phase": "Rotate",
+          "looks": "The hands stop in front of the face with the forearms level.",
+          "fix": "Stand a little steeper and turn the forearms up until the fists are beside your head.",
+          "why": "Without the turn, the muscles that turn the arm out do much less.",
+          "pose": {
+            "shoulderRot": -60
+          },
+          "detect": {
+            "metric": "shoulderRot",
+            "bad": "< 40 at the end"
+          },
+          "refs": [
+            "gravitus-facepull"
+          ]
+        },
+        {
+          "id": "shrug",
+          "name": "Shrugging",
+          "phase": "Rotate",
+          "looks": "The shoulders rise toward the ears at the end of the pull.",
+          "fix": "Stand a little steeper. Set the shoulders down first, then pull.",
+          "why": "When the shoulders rise, the upper traps take over.",
+          "pose": {
+            "scapula": {
+              "elevation": 1.8
+            }
+          },
+          "detect": {
+            "metric": "scapElevation",
+            "bad": "> 0.3"
+          },
+          "refs": [
+            "gravitus-facepull",
+            "breakingmuscle-facepull"
+          ]
+        },
+        {
+          "id": "sag",
+          "name": "Hips sag",
+          "phase": "Rotate",
+          "looks": "The hips fold and drop back, and the body is no longer one line.",
+          "fix": "Tighten the belly and the glutes; keep one line from the heels to the head.",
+          "why": "The body weight no longer hangs from the arms as one piece, and the lower back takes load.",
+          "pose": {
+            "hipFlex": 30
+          },
+          "detect": {
+            "metric": "hipFlex",
+            "bad": "> 20"
+          },
+          "refs": [
+            "physitrack-strap-facepull",
+            "motra-strap-facepull"
+          ]
+        }
+      ],
+      "variations": [
+        {
+          "id": "strap-neutral",
+          "name": "Palms facing",
+          "stage": "neutral grip",
+          "note": "Palms facing each other all the way. At the head the thumbs point back.",
+          "why": "The strap guides that we read start with palms down. Palms facing is the usual rope grip; in a rear-delt study it gave more rear delt work than palms down.",
+          "refs": [
+            "gravitus-facepull",
+            "schoenfeld2013",
+            "physitrack-strap-facepull",
+            "trainwell-strap-facepull"
+          ],
+          "keyframes": [
+            {
+              "t": 0,
+              "phase": "Reach",
+              "trunk": 0,
+              "hipFlex": 5,
+              "kneeFlex": 10,
+              "shoulderFlex": 95,
+              "shoulderAbd": 10,
+              "shoulderRot": 0,
+              "elbowFlex": 5,
+              "forearm": 0,
+              "scapula": {
+                "protraction": 0.5,
+                "elevation": 0.1,
+                "upRot": 15
+              },
+              "note": "Body straight and leaning back on the heels; arms long along the straps, palms facing.",
+              "refs": [
+                "gravitus-facepull",
+                "physitrack-strap-facepull"
+              ]
+            },
+            {
+              "t": 0.15,
+              "phase": "Pull",
+              "trunk": 0,
+              "hipFlex": 5,
+              "kneeFlex": 10,
+              "shoulderFlex": 45,
+              "shoulderAbd": 80,
+              "shoulderRot": 30,
+              "elbowFlex": 70,
+              "forearm": 0,
+              "scapula": {
+                "protraction": -0.4,
+                "elevation": 0.0,
+                "upRot": 18
+              },
+              "note": "Handles come toward the forehead, elbows out at shoulder height; the body comes up as one line.",
+              "refs": [
+                "gravitus-facepull",
+                "physitrack-strap-facepull"
+              ]
+            },
+            {
+              "t": 0.35,
+              "phase": "Rotate",
+              "trunk": 0,
+              "hipFlex": 5,
+              "kneeFlex": 10,
+              "shoulderFlex": 0,
+              "shoulderAbd": 85,
+              "shoulderRot": 75,
+              "elbowFlex": 95,
+              "forearm": -10,
+              "scapula": {
+                "protraction": -0.9,
+                "elevation": -0.1,
+                "upRot": 20
+              },
+              "note": "Forearms turned up, palms facing, thumbs back; fists beside the temples, body still straight.",
+              "refs": [
+                "gravitus-facepull",
+                "physitrack-strap-facepull"
+              ]
+            },
+            {
+              "t": 0.6,
+              "trunk": 0,
+              "hipFlex": 5,
+              "kneeFlex": 10,
+              "shoulderFlex": 0,
+              "shoulderAbd": 85,
+              "shoulderRot": 75,
+              "elbowFlex": 95,
+              "forearm": -10,
+              "scapula": {
+                "protraction": -0.9,
+                "elevation": -0.1,
+                "upRot": 20
+              }
+            },
+            {
+              "t": 0.8,
+              "phase": "Return",
+              "trunk": 0,
+              "hipFlex": 5,
+              "kneeFlex": 10,
+              "shoulderFlex": 45,
+              "shoulderAbd": 80,
+              "shoulderRot": 30,
+              "elbowFlex": 70,
+              "forearm": 0,
+              "scapula": {
+                "protraction": -0.4,
+                "elevation": 0.0,
+                "upRot": 18
+              },
+              "note": "On the way back, the same halfway position: elbows high, body straight, straps tight.",
+              "refs": [
+                "gravitus-facepull"
+              ]
+            },
+            {
+              "t": 1.0,
+              "trunk": 0,
+              "hipFlex": 5,
+              "kneeFlex": 10,
+              "shoulderFlex": 95,
+              "shoulderAbd": 10,
+              "shoulderRot": 0,
+              "elbowFlex": 5,
+              "forearm": 0,
+              "scapula": {
+                "protraction": 0.5,
+                "elevation": 0.1,
+                "upRot": 15
+              }
+            }
+          ]
+        }
+      ]
     },
     {
-      "when": "suspender|ring|suspension",
-      "change": "Body-weight version leaning back on straps: harder as the feet move forward."
+      "id": "rings",
+      "name": "Ring face pull",
+      "match": "\\brings?\\b",
+      "change": "Body-weight version on rings: lean back in one line, pull the rings to the temples. The rings turn freely with the hands.",
+      "keyframes": [
+        {
+          "t": 0,
+          "phase": "Reach",
+          "trunk": 0,
+          "hipFlex": 5,
+          "kneeFlex": 10,
+          "shoulderFlex": 95,
+          "shoulderAbd": 10,
+          "shoulderRot": 0,
+          "elbowFlex": 5,
+          "forearm": 0,
+          "scapula": {
+            "protraction": 0.5,
+            "elevation": 0.1,
+            "upRot": 15
+          },
+          "note": "Body straight and leaning back on the heels; arms long along the straps, palms facing.",
+          "refs": [
+            "calisthenics-ring-facepull",
+            "calisteniapp-ring-facepull"
+          ]
+        },
+        {
+          "t": 0.15,
+          "phase": "Pull",
+          "trunk": 0,
+          "hipFlex": 5,
+          "kneeFlex": 10,
+          "shoulderFlex": 45,
+          "shoulderAbd": 80,
+          "shoulderRot": 30,
+          "elbowFlex": 70,
+          "forearm": 0,
+          "scapula": {
+            "protraction": -0.4,
+            "elevation": 0.0,
+            "upRot": 18
+          },
+          "note": "Rings come toward the forehead, elbows out at shoulder height; the body comes up as one line.",
+          "refs": [
+            "calisthenics-ring-facepull",
+            "calixpert-ring-facepull"
+          ]
+        },
+        {
+          "t": 0.35,
+          "phase": "Rotate",
+          "trunk": 0,
+          "hipFlex": 5,
+          "kneeFlex": 10,
+          "shoulderFlex": 0,
+          "shoulderAbd": 85,
+          "shoulderRot": 75,
+          "elbowFlex": 95,
+          "forearm": -10,
+          "scapula": {
+            "protraction": -0.9,
+            "elevation": -0.1,
+            "upRot": 20
+          },
+          "note": "Forearms turned up, palms facing, thumbs back; fists beside the temples, body still straight.",
+          "refs": [
+            "calisthenics-ring-facepull",
+            "gravitus-facepull"
+          ]
+        },
+        {
+          "t": 0.6,
+          "trunk": 0,
+          "hipFlex": 5,
+          "kneeFlex": 10,
+          "shoulderFlex": 0,
+          "shoulderAbd": 85,
+          "shoulderRot": 75,
+          "elbowFlex": 95,
+          "forearm": -10,
+          "scapula": {
+            "protraction": -0.9,
+            "elevation": -0.1,
+            "upRot": 20
+          }
+        },
+        {
+          "t": 0.8,
+          "phase": "Return",
+          "trunk": 0,
+          "hipFlex": 5,
+          "kneeFlex": 10,
+          "shoulderFlex": 45,
+          "shoulderAbd": 80,
+          "shoulderRot": 30,
+          "elbowFlex": 70,
+          "forearm": 0,
+          "scapula": {
+            "protraction": -0.4,
+            "elevation": 0.0,
+            "upRot": 18
+          },
+          "note": "On the way back, the same halfway position: elbows high, body straight, straps tight.",
+          "refs": [
+            "calisthenics-ring-facepull"
+          ]
+        },
+        {
+          "t": 1.0,
+          "trunk": 0,
+          "hipFlex": 5,
+          "kneeFlex": 10,
+          "shoulderFlex": 95,
+          "shoulderAbd": 10,
+          "shoulderRot": 0,
+          "elbowFlex": 5,
+          "forearm": 0,
+          "scapula": {
+            "protraction": 0.5,
+            "elevation": 0.1,
+            "upRot": 15
+          }
+        }
+      ],
+      "setup": [
+        "Hang two rings from a strong point above head height. Hold them with the palms facing each other.",
+        "Straighten the arms and lean back until the straps are tight.",
+        "Make one line from the heels to the head."
+      ],
+      "steps": [
+        {
+          "phase": "Reach",
+          "text": "Lean back on straight arms. The body is one line from heels to head, and the straps are tight."
+        },
+        {
+          "phase": "Pull",
+          "text": "Pull the rings toward your forehead. The elbows go out to the sides at shoulder height, and the body comes up."
+        },
+        {
+          "phase": "Rotate",
+          "text": "Turn the forearms up until the fists are beside your head. Squeeze the shoulder blades and hold one second."
+        },
+        {
+          "phase": "Return",
+          "text": "Straighten the arms slowly. Keep the body in one line and the straps tight."
+        }
+      ],
+      "cues": [
+        {
+          "joint": "elbows",
+          "cue": "Lead with the elbows and keep them at shoulder height.",
+          "why": "When the elbows drop, the pull becomes a row.",
+          "refs": [
+            "calisthenics-ring-facepull",
+            "gravitus-facepull"
+          ]
+        },
+        {
+          "joint": "hands",
+          "cue": "Finish with the forearms up and the hands level with your face.",
+          "why": "The forearms end near vertical and the elbows near 90 degrees.",
+          "refs": [
+            "calisthenics-ring-facepull",
+            "calixpert-ring-facepull"
+          ]
+        },
+        {
+          "joint": "trunk",
+          "cue": "One straight line from the heels to the head.",
+          "why": "A line that breaks at the hips takes load off the pull.",
+          "refs": [
+            "calisthenics-ring-facepull",
+            "calisteniapp-ring-facepull"
+          ]
+        },
+        {
+          "joint": "head",
+          "cue": "Do not push the head forward to the rings.",
+          "why": "The hands come to the face, not the face to the hands.",
+          "refs": [
+            "bodbot-ring-facepull"
+          ]
+        }
+      ],
+      "mistakes": [
+        {
+          "id": "low",
+          "name": "Elbows drop",
+          "phase": "Rotate",
+          "looks": "The elbows fall far below the shoulders and the rings comes to the chest, like a row.",
+          "fix": "Stand a little steeper and keep the elbows level with the shoulders.",
+          "why": "With the elbows low the pull becomes a row, and the lats take over.",
+          "pose": {
+            "shoulderAbd": -55,
+            "shoulderFlex": -20
+          },
+          "detect": {
+            "metric": "shoulderAbd",
+            "bad": "< 60"
+          },
+          "refs": [
+            "gravitus-facepull"
+          ]
+        },
+        {
+          "id": "norotate",
+          "name": "No turn-out at the end",
+          "phase": "Rotate",
+          "looks": "The hands stop in front of the face with the forearms level.",
+          "fix": "Stand a little steeper and turn the forearms up until the fists are beside your head.",
+          "why": "Without the turn, the muscles that turn the arm out do much less.",
+          "pose": {
+            "shoulderRot": -60
+          },
+          "detect": {
+            "metric": "shoulderRot",
+            "bad": "< 40 at the end"
+          },
+          "refs": [
+            "gravitus-facepull"
+          ]
+        },
+        {
+          "id": "shrug",
+          "name": "Shrugging",
+          "phase": "Rotate",
+          "looks": "The shoulders rise toward the ears at the end of the pull.",
+          "fix": "Stand a little steeper. Set the shoulders down first, then pull.",
+          "why": "When the shoulders rise, the upper traps take over.",
+          "pose": {
+            "scapula": {
+              "elevation": 1.8
+            }
+          },
+          "detect": {
+            "metric": "scapElevation",
+            "bad": "> 0.3"
+          },
+          "refs": [
+            "gravitus-facepull",
+            "breakingmuscle-facepull"
+          ]
+        },
+        {
+          "id": "sag",
+          "name": "Hips sag",
+          "phase": "Rotate",
+          "looks": "The hips fold and drop back, and the body is no longer one line.",
+          "fix": "Tighten the belly and the glutes; keep one line from the heels to the head.",
+          "why": "The body weight no longer hangs from the arms as one piece, and the lower back takes load.",
+          "pose": {
+            "hipFlex": 30
+          },
+          "detect": {
+            "metric": "hipFlex",
+            "bad": "> 20"
+          },
+          "refs": [
+            "calisthenics-ring-facepull",
+            "calisteniapp-ring-facepull"
+          ]
+        }
+      ],
+      "variations": [
+        {
+          "id": "ring-overhand",
+          "name": "Overhand grip",
+          "stage": "overhand",
+          "note": "Palms down. At the head the palms point forward.",
+          "why": "One ring guide starts with palms down, one with palms facing. No study compares them on rings.",
+          "refs": [
+            "calisteniapp-ring-facepull",
+            "calisthenics-ring-facepull"
+          ],
+          "keyframes": [
+            {
+              "t": 0,
+              "phase": "Reach",
+              "trunk": 0,
+              "hipFlex": 5,
+              "kneeFlex": 10,
+              "shoulderFlex": 95,
+              "shoulderAbd": 10,
+              "shoulderRot": 0,
+              "elbowFlex": 5,
+              "forearm": 0,
+              "scapula": {
+                "protraction": 0.5,
+                "elevation": 0.1,
+                "upRot": 15
+              },
+              "note": "Body straight and leaning back on the heels; arms long along the straps, palms down.",
+              "refs": [
+                "calisteniapp-ring-facepull"
+              ]
+            },
+            {
+              "t": 0.15,
+              "phase": "Pull",
+              "trunk": 0,
+              "hipFlex": 5,
+              "kneeFlex": 10,
+              "shoulderFlex": 45,
+              "shoulderAbd": 80,
+              "shoulderRot": 30,
+              "elbowFlex": 70,
+              "forearm": 0,
+              "scapula": {
+                "protraction": -0.4,
+                "elevation": 0.0,
+                "upRot": 18
+              },
+              "note": "Rings come toward the forehead, elbows out at shoulder height; the body comes up as one line.",
+              "refs": [
+                "calisthenics-ring-facepull"
+              ]
+            },
+            {
+              "t": 0.35,
+              "phase": "Rotate",
+              "trunk": 0,
+              "hipFlex": 5,
+              "kneeFlex": 10,
+              "shoulderFlex": 0,
+              "shoulderAbd": 85,
+              "shoulderRot": 75,
+              "elbowFlex": 95,
+              "forearm": -10,
+              "scapula": {
+                "protraction": -0.9,
+                "elevation": -0.1,
+                "upRot": 20
+              },
+              "note": "Forearms turned up, palms forward, fists beside the head; elbows bent about 90 degrees, body still straight.",
+              "refs": [
+                "calisthenics-ring-facepull"
+              ]
+            },
+            {
+              "t": 0.6,
+              "trunk": 0,
+              "hipFlex": 5,
+              "kneeFlex": 10,
+              "shoulderFlex": 0,
+              "shoulderAbd": 85,
+              "shoulderRot": 75,
+              "elbowFlex": 95,
+              "forearm": -10,
+              "scapula": {
+                "protraction": -0.9,
+                "elevation": -0.1,
+                "upRot": 20
+              }
+            },
+            {
+              "t": 0.8,
+              "phase": "Return",
+              "trunk": 0,
+              "hipFlex": 5,
+              "kneeFlex": 10,
+              "shoulderFlex": 45,
+              "shoulderAbd": 80,
+              "shoulderRot": 30,
+              "elbowFlex": 70,
+              "forearm": 0,
+              "scapula": {
+                "protraction": -0.4,
+                "elevation": 0.0,
+                "upRot": 18
+              },
+              "note": "On the way back, the same halfway position: elbows high, body straight, straps tight.",
+              "refs": [
+                "calisthenics-ring-facepull"
+              ]
+            },
+            {
+              "t": 1.0,
+              "trunk": 0,
+              "hipFlex": 5,
+              "kneeFlex": 10,
+              "shoulderFlex": 95,
+              "shoulderAbd": 10,
+              "shoulderRot": 0,
+              "elbowFlex": 5,
+              "forearm": 0,
+              "scapula": {
+                "protraction": 0.5,
+                "elevation": 0.1,
+                "upRot": 15
+              }
+            }
+          ]
+        }
+      ]
     },
     {
-      "when": "bent over|dumbbell",
-      "change": "Bent over with dumbbells: trunk near horizontal, elbows pull out and up, then turn out."
+      "id": "one-arm",
+      "name": "One-arm cable face pull",
+      "match": "one arm|single arm",
+      "change": "One hand on one end of the rope: the trunk stays square. A full rep on the right, then on the left.",
+      "keyframes": [
+        {
+          "t": 0.0,
+          "phase": "Reach",
+          "trunk": 0,
+          "hipFlex": 5,
+          "kneeFlex": 10,
+          "shoulderFlex": 95,
+          "shoulderAbd": 10,
+          "shoulderRot": 0,
+          "elbowFlex": 5,
+          "forearm": 0,
+          "shoulderFlexL": 0,
+          "shoulderAbdL": 5,
+          "shoulderRotL": 0,
+          "elbowFlexL": 5,
+          "forearmL": 0,
+          "scapula": {
+            "protraction": 0.5,
+            "elevation": 0.1,
+            "upRot": 15
+          },
+          "scapProtractionL": 0,
+          "scapElevationL": 0,
+          "scapUpRotL": 0,
+          "note": "Right arm long toward the pulley, holding one end of the rope; hips and shoulders square, left arm at the side.",
+          "refs": [
+            "physitrack-onearm-facepull",
+            "musclewiki-onearm-facepull"
+          ]
+        },
+        {
+          "t": 0.0705,
+          "phase": "Pull",
+          "trunk": 0,
+          "hipFlex": 5,
+          "kneeFlex": 10,
+          "shoulderFlex": 45,
+          "shoulderAbd": 80,
+          "shoulderRot": 30,
+          "elbowFlex": 70,
+          "forearm": 0,
+          "shoulderFlexL": 0,
+          "shoulderAbdL": 5,
+          "shoulderRotL": 0,
+          "elbowFlexL": 5,
+          "forearmL": 0,
+          "scapula": {
+            "protraction": -0.4,
+            "elevation": 0.0,
+            "upRot": 18
+          },
+          "scapProtractionL": 0,
+          "scapElevationL": 0,
+          "scapUpRotL": 0,
+          "note": "Rope end comes toward the head; the elbow goes out, level with the shoulder.",
+          "refs": [
+            "physitrack-onearm-facepull",
+            "musclewiki-onearm-facepull"
+          ]
+        },
+        {
+          "t": 0.1645,
+          "phase": "Rotate",
+          "trunk": 0,
+          "hipFlex": 5,
+          "kneeFlex": 10,
+          "shoulderFlex": 0,
+          "shoulderAbd": 85,
+          "shoulderRot": 75,
+          "elbowFlex": 95,
+          "forearm": -10,
+          "shoulderFlexL": 0,
+          "shoulderAbdL": 5,
+          "shoulderRotL": 0,
+          "elbowFlexL": 5,
+          "forearmL": 0,
+          "scapula": {
+            "protraction": -0.9,
+            "elevation": -0.1,
+            "upRot": 20
+          },
+          "scapProtractionL": 0,
+          "scapElevationL": 0,
+          "scapUpRotL": 0,
+          "note": "Fist beside the temple, elbow level with the shoulder; the trunk does not turn.",
+          "refs": [
+            "physitrack-onearm-facepull",
+            "gravitus-facepull"
+          ]
+        },
+        {
+          "t": 0.282,
+          "trunk": 0,
+          "hipFlex": 5,
+          "kneeFlex": 10,
+          "shoulderFlex": 0,
+          "shoulderAbd": 85,
+          "shoulderRot": 75,
+          "elbowFlex": 95,
+          "forearm": -10,
+          "shoulderFlexL": 0,
+          "shoulderAbdL": 5,
+          "shoulderRotL": 0,
+          "elbowFlexL": 5,
+          "forearmL": 0,
+          "scapula": {
+            "protraction": -0.9,
+            "elevation": -0.1,
+            "upRot": 20
+          },
+          "scapProtractionL": 0,
+          "scapElevationL": 0,
+          "scapUpRotL": 0
+        },
+        {
+          "t": 0.376,
+          "phase": "Return",
+          "trunk": 0,
+          "hipFlex": 5,
+          "kneeFlex": 10,
+          "shoulderFlex": 45,
+          "shoulderAbd": 80,
+          "shoulderRot": 30,
+          "elbowFlex": 70,
+          "forearm": 0,
+          "shoulderFlexL": 0,
+          "shoulderAbdL": 5,
+          "shoulderRotL": 0,
+          "elbowFlexL": 5,
+          "forearmL": 0,
+          "scapula": {
+            "protraction": -0.4,
+            "elevation": 0.0,
+            "upRot": 18
+          },
+          "scapProtractionL": 0,
+          "scapElevationL": 0,
+          "scapUpRotL": 0,
+          "note": "On the way back, the same halfway position: elbow still high.",
+          "refs": [
+            "physitrack-onearm-facepull"
+          ]
+        },
+        {
+          "t": 0.47,
+          "trunk": 0,
+          "hipFlex": 5,
+          "kneeFlex": 10,
+          "shoulderFlex": 95,
+          "shoulderAbd": 10,
+          "shoulderRot": 0,
+          "elbowFlex": 5,
+          "forearm": 0,
+          "shoulderFlexL": 0,
+          "shoulderAbdL": 5,
+          "shoulderRotL": 0,
+          "elbowFlexL": 5,
+          "forearmL": 0,
+          "scapula": {
+            "protraction": 0.5,
+            "elevation": 0.1,
+            "upRot": 15
+          },
+          "scapProtractionL": 0,
+          "scapElevationL": 0,
+          "scapUpRotL": 0
+        },
+        {
+          "t": 0.5,
+          "phase": "Reach (left arm)",
+          "trunk": 0,
+          "hipFlex": 5,
+          "kneeFlex": 10,
+          "shoulderFlex": 0,
+          "shoulderAbd": 5,
+          "shoulderRot": 0,
+          "elbowFlex": 5,
+          "forearm": 0,
+          "shoulderFlexL": 95,
+          "shoulderAbdL": 10,
+          "shoulderRotL": 0,
+          "elbowFlexL": 5,
+          "forearmL": 0,
+          "scapula": {
+            "protraction": 0,
+            "elevation": 0,
+            "upRot": 0
+          },
+          "scapProtractionL": 0.5,
+          "scapElevationL": 0.1,
+          "scapUpRotL": 15,
+          "note": "Right arm long toward the pulley, holding one end of the rope; hips and shoulders square, left arm at the side.",
+          "refs": [
+            "physitrack-onearm-facepull",
+            "musclewiki-onearm-facepull"
+          ]
+        },
+        {
+          "t": 0.5705,
+          "phase": "Pull (left arm)",
+          "trunk": 0,
+          "hipFlex": 5,
+          "kneeFlex": 10,
+          "shoulderFlex": 0,
+          "shoulderAbd": 5,
+          "shoulderRot": 0,
+          "elbowFlex": 5,
+          "forearm": 0,
+          "shoulderFlexL": 45,
+          "shoulderAbdL": 80,
+          "shoulderRotL": 30,
+          "elbowFlexL": 70,
+          "forearmL": 0,
+          "scapula": {
+            "protraction": 0,
+            "elevation": 0,
+            "upRot": 0
+          },
+          "scapProtractionL": -0.4,
+          "scapElevationL": 0.0,
+          "scapUpRotL": 18,
+          "note": "Rope end comes toward the head; the elbow goes out, level with the shoulder.",
+          "refs": [
+            "physitrack-onearm-facepull",
+            "musclewiki-onearm-facepull"
+          ]
+        },
+        {
+          "t": 0.6645,
+          "phase": "Rotate (left arm)",
+          "trunk": 0,
+          "hipFlex": 5,
+          "kneeFlex": 10,
+          "shoulderFlex": 0,
+          "shoulderAbd": 5,
+          "shoulderRot": 0,
+          "elbowFlex": 5,
+          "forearm": 0,
+          "shoulderFlexL": 0,
+          "shoulderAbdL": 85,
+          "shoulderRotL": 75,
+          "elbowFlexL": 95,
+          "forearmL": -10,
+          "scapula": {
+            "protraction": 0,
+            "elevation": 0,
+            "upRot": 0
+          },
+          "scapProtractionL": -0.9,
+          "scapElevationL": -0.1,
+          "scapUpRotL": 20,
+          "note": "Fist beside the temple, elbow level with the shoulder; the trunk does not turn.",
+          "refs": [
+            "physitrack-onearm-facepull",
+            "gravitus-facepull"
+          ]
+        },
+        {
+          "t": 0.782,
+          "trunk": 0,
+          "hipFlex": 5,
+          "kneeFlex": 10,
+          "shoulderFlex": 0,
+          "shoulderAbd": 5,
+          "shoulderRot": 0,
+          "elbowFlex": 5,
+          "forearm": 0,
+          "shoulderFlexL": 0,
+          "shoulderAbdL": 85,
+          "shoulderRotL": 75,
+          "elbowFlexL": 95,
+          "forearmL": -10,
+          "scapula": {
+            "protraction": 0,
+            "elevation": 0,
+            "upRot": 0
+          },
+          "scapProtractionL": -0.9,
+          "scapElevationL": -0.1,
+          "scapUpRotL": 20
+        },
+        {
+          "t": 0.876,
+          "phase": "Return (left arm)",
+          "trunk": 0,
+          "hipFlex": 5,
+          "kneeFlex": 10,
+          "shoulderFlex": 0,
+          "shoulderAbd": 5,
+          "shoulderRot": 0,
+          "elbowFlex": 5,
+          "forearm": 0,
+          "shoulderFlexL": 45,
+          "shoulderAbdL": 80,
+          "shoulderRotL": 30,
+          "elbowFlexL": 70,
+          "forearmL": 0,
+          "scapula": {
+            "protraction": 0,
+            "elevation": 0,
+            "upRot": 0
+          },
+          "scapProtractionL": -0.4,
+          "scapElevationL": 0.0,
+          "scapUpRotL": 18,
+          "note": "On the way back, the same halfway position: elbow still high.",
+          "refs": [
+            "physitrack-onearm-facepull"
+          ]
+        },
+        {
+          "t": 0.97,
+          "trunk": 0,
+          "hipFlex": 5,
+          "kneeFlex": 10,
+          "shoulderFlex": 0,
+          "shoulderAbd": 5,
+          "shoulderRot": 0,
+          "elbowFlex": 5,
+          "forearm": 0,
+          "shoulderFlexL": 95,
+          "shoulderAbdL": 10,
+          "shoulderRotL": 0,
+          "elbowFlexL": 5,
+          "forearmL": 0,
+          "scapula": {
+            "protraction": 0,
+            "elevation": 0,
+            "upRot": 0
+          },
+          "scapProtractionL": 0.5,
+          "scapElevationL": 0.1,
+          "scapUpRotL": 15
+        },
+        {
+          "t": 1.0,
+          "trunk": 0,
+          "hipFlex": 5,
+          "kneeFlex": 10,
+          "shoulderFlex": 95,
+          "shoulderAbd": 10,
+          "shoulderRot": 0,
+          "elbowFlex": 5,
+          "forearm": 0,
+          "shoulderFlexL": 0,
+          "shoulderAbdL": 5,
+          "shoulderRotL": 0,
+          "elbowFlexL": 5,
+          "forearmL": 0,
+          "scapula": {
+            "protraction": 0.5,
+            "elevation": 0.1,
+            "upRot": 15
+          },
+          "scapProtractionL": 0,
+          "scapElevationL": 0,
+          "scapUpRotL": 0
+        }
+      ],
+      "setup": [
+        "Set a rope on a cable pulley at about eye height. Hold one end in one hand.",
+        "Step back until the arm is straight and the weight is off the stack.",
+        "Stand square to the pulley, feet hip width; the other arm hangs."
+      ],
+      "steps": [
+        {
+          "phase": "Reach",
+          "text": "One arm straight toward the pulley; shoulders and hips square."
+        },
+        {
+          "phase": "Pull",
+          "text": "Pull the rope end toward your head. The elbow goes out at shoulder height."
+        },
+        {
+          "phase": "Rotate",
+          "text": "Turn the forearm up until the fist is beside your temple. Hold one second."
+        },
+        {
+          "phase": "Return",
+          "text": "Go back slowly until the arm is straight. Do all reps, or change the arm after each rep."
+        }
+      ],
+      "cues": [
+        {
+          "joint": "elbow",
+          "cue": "Keep the elbow at shoulder height.",
+          "why": "When the elbow drops, the pull becomes a row.",
+          "refs": [
+            "physitrack-onearm-facepull",
+            "gravitus-facepull"
+          ]
+        },
+        {
+          "joint": "shoulders",
+          "cue": "Do not hunch the shoulder.",
+          "why": "When the shoulder rises, the upper traps take over.",
+          "refs": [
+            "physitrack-onearm-facepull",
+            "gravitus-facepull"
+          ]
+        },
+        {
+          "joint": "trunk",
+          "cue": "Stand still; the arm moves, not the body.",
+          "why": "A lean or a turn moves the weight with the body and not with the rear shoulder.",
+          "refs": [
+            "gravitus-facepull"
+          ]
+        }
+      ],
+      "mistakes": [
+        {
+          "id": "low",
+          "name": "Elbows drop",
+          "phase": "Rotate",
+          "looks": "The elbows fall far below the shoulders and the rope end comes to the chest, like a row.",
+          "fix": "Use less load and keep the elbows level with the shoulders.",
+          "why": "With the elbows low the pull becomes a row, and the lats take over.",
+          "pose": {
+            "shoulderAbd": -55,
+            "shoulderFlex": -20
+          },
+          "detect": {
+            "metric": "shoulderAbd",
+            "bad": "< 60"
+          },
+          "refs": [
+            "gravitus-facepull"
+          ]
+        },
+        {
+          "id": "norotate",
+          "name": "No turn-out at the end",
+          "phase": "Rotate",
+          "looks": "The hands stop in front of the face with the forearms level.",
+          "fix": "Part the hands and turn the forearms up until the fists are beside your temples.",
+          "why": "Without the turn, the muscles that turn the arm out do much less.",
+          "pose": {
+            "shoulderRot": -60
+          },
+          "detect": {
+            "metric": "shoulderRot",
+            "bad": "< 40 at the end"
+          },
+          "refs": [
+            "gravitus-facepull"
+          ]
+        },
+        {
+          "id": "shrug",
+          "name": "Shrugging",
+          "phase": "Rotate",
+          "looks": "The shoulders rise toward the ears at the end of the pull.",
+          "fix": "Use less load. Set the shoulders down first, then pull.",
+          "why": "When the shoulders rise, the upper traps take over.",
+          "pose": {
+            "scapula": {
+              "elevation": 1.8
+            }
+          },
+          "detect": {
+            "metric": "scapElevation",
+            "bad": "> 0.3"
+          },
+          "refs": [
+            "gravitus-facepull",
+            "breakingmuscle-facepull"
+          ]
+        },
+        {
+          "id": "lean",
+          "name": "Leaning back",
+          "phase": "Rotate",
+          "looks": "The trunk tips back to bring the hands to the face.",
+          "fix": "Use less load and keep the trunk still.",
+          "why": "The body weight moves the load, and the rear shoulders do less.",
+          "pose": {
+            "trunk": -20
+          },
+          "detect": {
+            "metric": "trunk",
+            "bad": "< -8"
+          },
+          "refs": [
+            "gravitus-facepull",
+            "breakingmuscle-facepull"
+          ]
+        }
+      ],
+      "seconds": 8.0,
+      "variations": []
+    },
+    {
+      "id": "supinated",
+      "name": "Underhand face pull",
+      "match": "supinated|underhand",
+      "change": "Palms up: more work for the infraspinatus and the lower traps than with palms down.",
+      "keyframes": [
+        {
+          "t": 0,
+          "phase": "Reach",
+          "trunk": 0,
+          "hipFlex": 5,
+          "kneeFlex": 10,
+          "shoulderFlex": 95,
+          "shoulderAbd": 10,
+          "shoulderRot": 0,
+          "elbowFlex": 5,
+          "forearm": 0,
+          "scapula": {
+            "protraction": 0.5,
+            "elevation": 0.1,
+            "upRot": 15
+          },
+          "note": "Arms long toward the pulley at eye height, palms up, thumbs out; shoulder blades slightly forward.",
+          "refs": [
+            "fukunaga2022"
+          ]
+        },
+        {
+          "t": 0.15,
+          "phase": "Pull",
+          "trunk": 0,
+          "hipFlex": 5,
+          "kneeFlex": 10,
+          "shoulderFlex": 45,
+          "shoulderAbd": 80,
+          "shoulderRot": 30,
+          "elbowFlex": 70,
+          "forearm": 0,
+          "scapula": {
+            "protraction": -0.4,
+            "elevation": 0.0,
+            "upRot": 18
+          },
+          "note": "Rope comes straight toward the forehead, palms toward the face; elbows out, level with the shoulders.",
+          "refs": [
+            "fukunaga2022",
+            "gravitus-facepull"
+          ]
+        },
+        {
+          "t": 0.35,
+          "phase": "Rotate",
+          "trunk": 0,
+          "hipFlex": 5,
+          "kneeFlex": 10,
+          "shoulderFlex": 0,
+          "shoulderAbd": 85,
+          "shoulderRot": 75,
+          "elbowFlex": 95,
+          "forearm": -10,
+          "scapula": {
+            "protraction": -0.9,
+            "elevation": -0.1,
+            "upRot": 20
+          },
+          "note": "Forearms turned up, palms facing back, thumbs out; fists beside the temples, elbows level with the shoulders.",
+          "refs": [
+            "fukunaga2022",
+            "gravitus-facepull"
+          ]
+        },
+        {
+          "t": 0.6,
+          "trunk": 0,
+          "hipFlex": 5,
+          "kneeFlex": 10,
+          "shoulderFlex": 0,
+          "shoulderAbd": 85,
+          "shoulderRot": 75,
+          "elbowFlex": 95,
+          "forearm": -10,
+          "scapula": {
+            "protraction": -0.9,
+            "elevation": -0.1,
+            "upRot": 20
+          }
+        },
+        {
+          "t": 0.8,
+          "phase": "Return",
+          "trunk": 0,
+          "hipFlex": 5,
+          "kneeFlex": 10,
+          "shoulderFlex": 45,
+          "shoulderAbd": 80,
+          "shoulderRot": 30,
+          "elbowFlex": 70,
+          "forearm": 0,
+          "scapula": {
+            "protraction": -0.4,
+            "elevation": 0.0,
+            "upRot": 18
+          },
+          "note": "On the way back, the same halfway position: elbows still high and wide.",
+          "refs": [
+            "fukunaga2022"
+          ]
+        },
+        {
+          "t": 1.0,
+          "trunk": 0,
+          "hipFlex": 5,
+          "kneeFlex": 10,
+          "shoulderFlex": 95,
+          "shoulderAbd": 10,
+          "shoulderRot": 0,
+          "elbowFlex": 5,
+          "forearm": 0,
+          "scapula": {
+            "protraction": 0.5,
+            "elevation": 0.1,
+            "upRot": 15
+          }
+        }
+      ],
+      "setup": [
+        "Set a rope on a cable pulley at about eye height. Hold the ends with the palms up and the thumbs out.",
+        "Step back until the arms are straight and the weight is off the stack.",
+        "Stand tall, feet hip width, knees soft, ribs down."
+      ],
+      "steps": [
+        {
+          "phase": "Reach",
+          "text": "Arms straight toward the pulley at eye height, palms up, shoulder blades slightly forward."
+        },
+        {
+          "phase": "Pull",
+          "text": "Pull the rope straight toward your forehead. The elbows go out to the sides at shoulder height."
+        },
+        {
+          "phase": "Rotate",
+          "text": "Part the ends and turn the forearms up, until the fists are beside your temples with the palms back. Hold one second."
+        },
+        {
+          "phase": "Return",
+          "text": "Go back the same way, slowly, until your arms are straight."
+        }
+      ],
+      "cues": [
+        {
+          "joint": "elbows",
+          "cue": "Elbows at shoulder height, pointing out to the sides.",
+          "why": "When the elbows drop, the pull becomes a row and the lats take over.",
+          "refs": [
+            "gravitus-facepull"
+          ]
+        },
+        {
+          "joint": "hands",
+          "cue": "Keep the palms turned up all the way.",
+          "why": "In a band pull-apart study, palms up gave more infraspinatus and lower trap work than palms down.",
+          "refs": [
+            "fukunaga2022"
+          ]
+        },
+        {
+          "joint": "shoulder blades",
+          "cue": "Squeeze your shoulder blades back; keep the shoulders away from your ears.",
+          "why": "When the shoulders rise, the upper traps take over the pull.",
+          "refs": [
+            "gravitus-facepull"
+          ]
+        },
+        {
+          "joint": "trunk",
+          "cue": "Stand still and tall; do not lean back to finish the rep.",
+          "why": "A lean moves the weight with your body and not with the rear shoulder.",
+          "refs": [
+            "gravitus-facepull",
+            "breakingmuscle-facepull"
+          ]
+        },
+        {
+          "joint": "load",
+          "cue": "Use a weight that you can hold at the end for one second.",
+          "why": "A weight that is too heavy stops the turn at the end, and larger muscles take over.",
+          "refs": [
+            "gravitus-facepull",
+            "healthline-facepull"
+          ]
+        }
+      ],
+      "mistakes": [
+        {
+          "id": "low",
+          "name": "Elbows drop",
+          "phase": "Rotate",
+          "looks": "The elbows fall far below the shoulders and the rope comes to the chest, like a row.",
+          "fix": "Use less load and keep the elbows level with the shoulders.",
+          "why": "With the elbows low the pull becomes a row, and the lats take over.",
+          "pose": {
+            "shoulderAbd": -55,
+            "shoulderFlex": -20
+          },
+          "detect": {
+            "metric": "shoulderAbd",
+            "bad": "< 60"
+          },
+          "refs": [
+            "gravitus-facepull"
+          ]
+        },
+        {
+          "id": "norotate",
+          "name": "No turn-out at the end",
+          "phase": "Rotate",
+          "looks": "The hands stop in front of the face with the forearms level.",
+          "fix": "Part the hands and turn the forearms up until the fists are beside your temples.",
+          "why": "Without the turn, the muscles that turn the arm out do much less.",
+          "pose": {
+            "shoulderRot": -60
+          },
+          "detect": {
+            "metric": "shoulderRot",
+            "bad": "< 40 at the end"
+          },
+          "refs": [
+            "gravitus-facepull"
+          ]
+        },
+        {
+          "id": "shrug",
+          "name": "Shrugging",
+          "phase": "Rotate",
+          "looks": "The shoulders rise toward the ears at the end of the pull.",
+          "fix": "Use less load. Set the shoulders down first, then pull.",
+          "why": "When the shoulders rise, the upper traps take over.",
+          "pose": {
+            "scapula": {
+              "elevation": 1.8
+            }
+          },
+          "detect": {
+            "metric": "scapElevation",
+            "bad": "> 0.3"
+          },
+          "refs": [
+            "gravitus-facepull",
+            "breakingmuscle-facepull"
+          ]
+        },
+        {
+          "id": "lean",
+          "name": "Leaning back",
+          "phase": "Rotate",
+          "looks": "The trunk tips back to bring the hands to the face.",
+          "fix": "Use less load and keep the trunk still.",
+          "why": "The body weight moves the load, and the rear shoulders do less.",
+          "pose": {
+            "trunk": -20
+          },
+          "detect": {
+            "metric": "trunk",
+            "bad": "< -8"
+          },
+          "refs": [
+            "gravitus-facepull",
+            "breakingmuscle-facepull"
+          ]
+        }
+      ],
+      "variations": []
+    },
+    {
+      "id": "band-seated",
+      "name": "Seated band face pull",
+      "match": "band seated",
+      "change": "Seated: the legs and hips cannot help, so the pull is stricter.",
+      "keyframes": [
+        {
+          "t": 0,
+          "phase": "Reach",
+          "trunk": 0,
+          "hipFlex": 5,
+          "kneeFlex": 10,
+          "shoulderFlex": 95,
+          "shoulderAbd": 10,
+          "shoulderRot": 0,
+          "elbowFlex": 5,
+          "forearm": 0,
+          "scapula": {
+            "protraction": 0.5,
+            "elevation": 0.1,
+            "upRot": 15
+          },
+          "note": "Sitting tall, feet flat; arms long toward the anchor at eye height, palms facing, thumbs up.",
+          "refs": [
+            "gravitus-facepull",
+            "aerobis-band-facepull"
+          ]
+        },
+        {
+          "t": 0.15,
+          "phase": "Pull",
+          "trunk": 0,
+          "hipFlex": 5,
+          "kneeFlex": 10,
+          "shoulderFlex": 45,
+          "shoulderAbd": 80,
+          "shoulderRot": 30,
+          "elbowFlex": 70,
+          "forearm": 0,
+          "scapula": {
+            "protraction": -0.4,
+            "elevation": 0.0,
+            "upRot": 18
+          },
+          "note": "Band comes straight toward the forehead; elbows high and wide, level with the shoulders.",
+          "refs": [
+            "gravitus-facepull",
+            "aerobis-band-facepull"
+          ]
+        },
+        {
+          "t": 0.35,
+          "phase": "Rotate",
+          "trunk": 0,
+          "hipFlex": 5,
+          "kneeFlex": 10,
+          "shoulderFlex": 0,
+          "shoulderAbd": 85,
+          "shoulderRot": 75,
+          "elbowFlex": 95,
+          "forearm": -10,
+          "scapula": {
+            "protraction": -0.9,
+            "elevation": -0.1,
+            "upRot": 20
+          },
+          "note": "Fists beside the temples, palms facing, thumbs back; knuckles above the elbows, elbows level with the shoulders.",
+          "refs": [
+            "gravitus-facepull",
+            "aerobis-band-facepull"
+          ]
+        },
+        {
+          "t": 0.6,
+          "trunk": 0,
+          "hipFlex": 5,
+          "kneeFlex": 10,
+          "shoulderFlex": 0,
+          "shoulderAbd": 85,
+          "shoulderRot": 75,
+          "elbowFlex": 95,
+          "forearm": -10,
+          "scapula": {
+            "protraction": -0.9,
+            "elevation": -0.1,
+            "upRot": 20
+          }
+        },
+        {
+          "t": 0.8,
+          "phase": "Return",
+          "trunk": 0,
+          "hipFlex": 5,
+          "kneeFlex": 10,
+          "shoulderFlex": 45,
+          "shoulderAbd": 80,
+          "shoulderRot": 30,
+          "elbowFlex": 70,
+          "forearm": 0,
+          "scapula": {
+            "protraction": -0.4,
+            "elevation": 0.0,
+            "upRot": 18
+          },
+          "note": "On the way back, the same halfway position: elbows still high and wide.",
+          "refs": [
+            "gravitus-facepull"
+          ]
+        },
+        {
+          "t": 1.0,
+          "trunk": 0,
+          "hipFlex": 5,
+          "kneeFlex": 10,
+          "shoulderFlex": 95,
+          "shoulderAbd": 10,
+          "shoulderRot": 0,
+          "elbowFlex": 5,
+          "forearm": 0,
+          "scapula": {
+            "protraction": 0.5,
+            "elevation": 0.1,
+            "upRot": 15
+          }
+        }
+      ],
+      "setup": [
+        "Tie a band to a strong post or a door anchor at eye height. Hold one end in each fist, palms facing each other.",
+        "Sit on a bench or a chair that faces the anchor, feet flat on the floor.",
+        "Sit far enough back that the band is just tight with the arms straight."
+      ],
+      "steps": [
+        {
+          "phase": "Reach",
+          "text": "Arms straight toward the anchor at eye height, palms facing each other; the band is just tight."
+        },
+        {
+          "phase": "Pull",
+          "text": "Pull the band straight toward your forehead. The elbows go out to the sides at shoulder height."
+        },
+        {
+          "phase": "Rotate",
+          "text": "Part the hands and turn the forearms up, until the fists are beside your temples with the thumbs back. Hold one second."
+        },
+        {
+          "phase": "Return",
+          "text": "Go back slowly. Do not let the band pull your arms."
+        }
+      ],
+      "cues": [
+        {
+          "joint": "elbows",
+          "cue": "Elbows at shoulder height, pointing out to the sides.",
+          "why": "When the elbows drop, the pull becomes a row and the lats take over.",
+          "refs": [
+            "gravitus-facepull"
+          ]
+        },
+        {
+          "joint": "hands",
+          "cue": "Finish with your fists beside your temples, thumbs back.",
+          "why": "If the hands stop in front of the face, the muscles that turn the arm out are left out.",
+          "refs": [
+            "gravitus-facepull"
+          ]
+        },
+        {
+          "joint": "shoulder blades",
+          "cue": "Squeeze your shoulder blades back; keep the shoulders away from your ears.",
+          "why": "When the shoulders rise, the upper traps take over the pull.",
+          "refs": [
+            "gravitus-facepull"
+          ]
+        },
+        {
+          "joint": "trunk",
+          "cue": "Sit tall and keep the trunk still.",
+          "why": "Seated, the legs and hips cannot help.",
+          "refs": [
+            "gravitus-facepull",
+            "prehab-seated-facepull"
+          ]
+        },
+        {
+          "joint": "load",
+          "cue": "Use a band that you can hold at the end for one second.",
+          "why": "A band pulls hardest at the end; too much tension stops the turn.",
+          "refs": [
+            "gravitus-facepull",
+            "aerobis-band-facepull"
+          ]
+        }
+      ],
+      "mistakes": [
+        {
+          "id": "low",
+          "name": "Elbows drop",
+          "phase": "Rotate",
+          "looks": "The elbows fall far below the shoulders and the band comes to the chest, like a row.",
+          "fix": "Use less load and keep the elbows level with the shoulders.",
+          "why": "With the elbows low the pull becomes a row, and the lats take over.",
+          "pose": {
+            "shoulderAbd": -55,
+            "shoulderFlex": -20
+          },
+          "detect": {
+            "metric": "shoulderAbd",
+            "bad": "< 60"
+          },
+          "refs": [
+            "gravitus-facepull"
+          ]
+        },
+        {
+          "id": "norotate",
+          "name": "No turn-out at the end",
+          "phase": "Rotate",
+          "looks": "The hands stop in front of the face with the forearms level.",
+          "fix": "Part the hands and turn the forearms up until the fists are beside your temples.",
+          "why": "Without the turn, the muscles that turn the arm out do much less.",
+          "pose": {
+            "shoulderRot": -60
+          },
+          "detect": {
+            "metric": "shoulderRot",
+            "bad": "< 40 at the end"
+          },
+          "refs": [
+            "gravitus-facepull"
+          ]
+        },
+        {
+          "id": "shrug",
+          "name": "Shrugging",
+          "phase": "Rotate",
+          "looks": "The shoulders rise toward the ears at the end of the pull.",
+          "fix": "Use less load. Set the shoulders down first, then pull.",
+          "why": "When the shoulders rise, the upper traps take over.",
+          "pose": {
+            "scapula": {
+              "elevation": 1.8
+            }
+          },
+          "detect": {
+            "metric": "scapElevation",
+            "bad": "> 0.3"
+          },
+          "refs": [
+            "gravitus-facepull",
+            "breakingmuscle-facepull"
+          ]
+        },
+        {
+          "id": "lean",
+          "name": "Leaning back",
+          "phase": "Rotate",
+          "looks": "The trunk tips back to bring the hands to the face.",
+          "fix": "Use less load and keep the trunk still.",
+          "why": "The body weight moves the load, and the rear shoulders do less.",
+          "pose": {
+            "trunk": -20
+          },
+          "detect": {
+            "metric": "trunk",
+            "bad": "< -8"
+          },
+          "refs": [
+            "gravitus-facepull",
+            "breakingmuscle-facepull"
+          ]
+        }
+      ],
+      "variations": [
+        {
+          "id": "band-seated-overhand",
+          "name": "Overhand grip",
+          "stage": "overhand",
+          "note": "Palms down, thumbs in. At the face the palms point forward.",
+          "why": "Two band guides teach palms down. Studies of similar moves disagree about which grip works the rear delts more.",
+          "refs": [
+            "fitnessvolt-band-facepull",
+            "physitrack-band-facepull",
+            "fukunaga2022",
+            "schoenfeld2013"
+          ],
+          "keyframes": [
+            {
+              "t": 0,
+              "phase": "Reach",
+              "trunk": 0,
+              "hipFlex": 5,
+              "kneeFlex": 10,
+              "shoulderFlex": 95,
+              "shoulderAbd": 10,
+              "shoulderRot": 0,
+              "elbowFlex": 5,
+              "forearm": 0,
+              "scapula": {
+                "protraction": 0.5,
+                "elevation": 0.1,
+                "upRot": 15
+              },
+              "note": "Sitting tall, feet flat; arms long toward the anchor at eye height, palms down, thumbs in.",
+              "refs": [
+                "fitnessvolt-band-facepull",
+                "physitrack-band-facepull"
+              ]
+            },
+            {
+              "t": 0.15,
+              "phase": "Pull",
+              "trunk": 0,
+              "hipFlex": 5,
+              "kneeFlex": 10,
+              "shoulderFlex": 45,
+              "shoulderAbd": 80,
+              "shoulderRot": 30,
+              "elbowFlex": 70,
+              "forearm": 0,
+              "scapula": {
+                "protraction": -0.4,
+                "elevation": 0.0,
+                "upRot": 18
+              },
+              "note": "Band comes straight toward the forehead, palms down; elbows out, level with the shoulders.",
+              "refs": [
+                "fitnessvolt-band-facepull",
+                "physitrack-band-facepull"
+              ]
+            },
+            {
+              "t": 0.35,
+              "phase": "Rotate",
+              "trunk": 0,
+              "hipFlex": 5,
+              "kneeFlex": 10,
+              "shoulderFlex": 0,
+              "shoulderAbd": 85,
+              "shoulderRot": 75,
+              "elbowFlex": 95,
+              "forearm": -10,
+              "scapula": {
+                "protraction": -0.9,
+                "elevation": -0.1,
+                "upRot": 20
+              },
+              "note": "Forearms turned up: palms forward, thumbs toward the head; fists beside the temples, elbows level with the shoulders.",
+              "refs": [
+                "physitrack-band-facepull",
+                "gymreapers-band-facepull"
+              ]
+            },
+            {
+              "t": 0.6,
+              "trunk": 0,
+              "hipFlex": 5,
+              "kneeFlex": 10,
+              "shoulderFlex": 0,
+              "shoulderAbd": 85,
+              "shoulderRot": 75,
+              "elbowFlex": 95,
+              "forearm": -10,
+              "scapula": {
+                "protraction": -0.9,
+                "elevation": -0.1,
+                "upRot": 20
+              }
+            },
+            {
+              "t": 0.8,
+              "phase": "Return",
+              "trunk": 0,
+              "hipFlex": 5,
+              "kneeFlex": 10,
+              "shoulderFlex": 45,
+              "shoulderAbd": 80,
+              "shoulderRot": 30,
+              "elbowFlex": 70,
+              "forearm": 0,
+              "scapula": {
+                "protraction": -0.4,
+                "elevation": 0.0,
+                "upRot": 18
+              },
+              "note": "On the way back, the same halfway position: elbows still high and wide.",
+              "refs": [
+                "fitnessvolt-band-facepull"
+              ]
+            },
+            {
+              "t": 1.0,
+              "trunk": 0,
+              "hipFlex": 5,
+              "kneeFlex": 10,
+              "shoulderFlex": 95,
+              "shoulderAbd": 10,
+              "shoulderRot": 0,
+              "elbowFlex": 5,
+              "forearm": 0,
+              "scapula": {
+                "protraction": 0.5,
+                "elevation": 0.1,
+                "upRot": 15
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "band-half-kneeling",
+      "name": "Half-kneeling band face pull",
+      "match": "band half kneeling",
+      "change": "One knee on the floor: the position stops the lean back.",
+      "keyframes": [
+        {
+          "t": 0,
+          "phase": "Reach",
+          "trunk": 0,
+          "hipFlex": 5,
+          "kneeFlex": 10,
+          "shoulderFlex": 95,
+          "shoulderAbd": 10,
+          "shoulderRot": 0,
+          "elbowFlex": 5,
+          "forearm": 0,
+          "scapula": {
+            "protraction": 0.5,
+            "elevation": 0.1,
+            "upRot": 15
+          },
+          "note": "One knee down, trunk upright; arms long toward the anchor at eye height, palms facing, thumbs up.",
+          "refs": [
+            "gravitus-facepull",
+            "aerobis-band-facepull",
+            "healthline-facepull"
+          ]
+        },
+        {
+          "t": 0.15,
+          "phase": "Pull",
+          "trunk": 0,
+          "hipFlex": 5,
+          "kneeFlex": 10,
+          "shoulderFlex": 45,
+          "shoulderAbd": 80,
+          "shoulderRot": 30,
+          "elbowFlex": 70,
+          "forearm": 0,
+          "scapula": {
+            "protraction": -0.4,
+            "elevation": 0.0,
+            "upRot": 18
+          },
+          "note": "Band comes straight toward the forehead; elbows high and wide, level with the shoulders.",
+          "refs": [
+            "gravitus-facepull",
+            "aerobis-band-facepull"
+          ]
+        },
+        {
+          "t": 0.35,
+          "phase": "Rotate",
+          "trunk": 0,
+          "hipFlex": 5,
+          "kneeFlex": 10,
+          "shoulderFlex": 0,
+          "shoulderAbd": 85,
+          "shoulderRot": 75,
+          "elbowFlex": 95,
+          "forearm": -10,
+          "scapula": {
+            "protraction": -0.9,
+            "elevation": -0.1,
+            "upRot": 20
+          },
+          "note": "Fists beside the temples, palms facing, thumbs back; knuckles above the elbows, elbows level with the shoulders.",
+          "refs": [
+            "gravitus-facepull",
+            "aerobis-band-facepull"
+          ]
+        },
+        {
+          "t": 0.6,
+          "trunk": 0,
+          "hipFlex": 5,
+          "kneeFlex": 10,
+          "shoulderFlex": 0,
+          "shoulderAbd": 85,
+          "shoulderRot": 75,
+          "elbowFlex": 95,
+          "forearm": -10,
+          "scapula": {
+            "protraction": -0.9,
+            "elevation": -0.1,
+            "upRot": 20
+          }
+        },
+        {
+          "t": 0.8,
+          "phase": "Return",
+          "trunk": 0,
+          "hipFlex": 5,
+          "kneeFlex": 10,
+          "shoulderFlex": 45,
+          "shoulderAbd": 80,
+          "shoulderRot": 30,
+          "elbowFlex": 70,
+          "forearm": 0,
+          "scapula": {
+            "protraction": -0.4,
+            "elevation": 0.0,
+            "upRot": 18
+          },
+          "note": "On the way back, the same halfway position: elbows still high and wide.",
+          "refs": [
+            "gravitus-facepull"
+          ]
+        },
+        {
+          "t": 1.0,
+          "trunk": 0,
+          "hipFlex": 5,
+          "kneeFlex": 10,
+          "shoulderFlex": 95,
+          "shoulderAbd": 10,
+          "shoulderRot": 0,
+          "elbowFlex": 5,
+          "forearm": 0,
+          "scapula": {
+            "protraction": 0.5,
+            "elevation": 0.1,
+            "upRot": 15
+          }
+        }
+      ],
+      "setup": [
+        "Tie a band to a strong post or a door anchor at the height of your eyes when you kneel. Hold one end in each fist, palms facing each other.",
+        "Kneel on one knee, the other foot flat in front.",
+        "Move back until the band is just tight with the arms straight. Keep the hips under the shoulders."
+      ],
+      "steps": [
+        {
+          "phase": "Reach",
+          "text": "Arms straight toward the anchor at eye height, palms facing each other; the band is just tight."
+        },
+        {
+          "phase": "Pull",
+          "text": "Pull the band straight toward your forehead. The elbows go out to the sides at shoulder height."
+        },
+        {
+          "phase": "Rotate",
+          "text": "Part the hands and turn the forearms up, until the fists are beside your temples with the thumbs back. Hold one second."
+        },
+        {
+          "phase": "Return",
+          "text": "Go back slowly. Do not let the band pull your arms."
+        }
+      ],
+      "cues": [
+        {
+          "joint": "elbows",
+          "cue": "Elbows at shoulder height, pointing out to the sides.",
+          "why": "When the elbows drop, the pull becomes a row and the lats take over.",
+          "refs": [
+            "gravitus-facepull"
+          ]
+        },
+        {
+          "joint": "hands",
+          "cue": "Finish with your fists beside your temples, thumbs back.",
+          "why": "If the hands stop in front of the face, the muscles that turn the arm out are left out.",
+          "refs": [
+            "gravitus-facepull"
+          ]
+        },
+        {
+          "joint": "shoulder blades",
+          "cue": "Squeeze your shoulder blades back; keep the shoulders away from your ears.",
+          "why": "When the shoulders rise, the upper traps take over the pull.",
+          "refs": [
+            "gravitus-facepull"
+          ]
+        },
+        {
+          "joint": "trunk",
+          "cue": "Keep the trunk upright over the knee on the floor.",
+          "why": "The half-kneeling position stops the lean back.",
+          "refs": [
+            "gravitus-facepull"
+          ]
+        },
+        {
+          "joint": "load",
+          "cue": "Use a band that you can hold at the end for one second.",
+          "why": "A band pulls hardest at the end; too much tension stops the turn.",
+          "refs": [
+            "gravitus-facepull",
+            "aerobis-band-facepull"
+          ]
+        }
+      ],
+      "mistakes": [
+        {
+          "id": "low",
+          "name": "Elbows drop",
+          "phase": "Rotate",
+          "looks": "The elbows fall far below the shoulders and the band comes to the chest, like a row.",
+          "fix": "Use less load and keep the elbows level with the shoulders.",
+          "why": "With the elbows low the pull becomes a row, and the lats take over.",
+          "pose": {
+            "shoulderAbd": -55,
+            "shoulderFlex": -20
+          },
+          "detect": {
+            "metric": "shoulderAbd",
+            "bad": "< 60"
+          },
+          "refs": [
+            "gravitus-facepull"
+          ]
+        },
+        {
+          "id": "norotate",
+          "name": "No turn-out at the end",
+          "phase": "Rotate",
+          "looks": "The hands stop in front of the face with the forearms level.",
+          "fix": "Part the hands and turn the forearms up until the fists are beside your temples.",
+          "why": "Without the turn, the muscles that turn the arm out do much less.",
+          "pose": {
+            "shoulderRot": -60
+          },
+          "detect": {
+            "metric": "shoulderRot",
+            "bad": "< 40 at the end"
+          },
+          "refs": [
+            "gravitus-facepull"
+          ]
+        },
+        {
+          "id": "shrug",
+          "name": "Shrugging",
+          "phase": "Rotate",
+          "looks": "The shoulders rise toward the ears at the end of the pull.",
+          "fix": "Use less load. Set the shoulders down first, then pull.",
+          "why": "When the shoulders rise, the upper traps take over.",
+          "pose": {
+            "scapula": {
+              "elevation": 1.8
+            }
+          },
+          "detect": {
+            "metric": "scapElevation",
+            "bad": "> 0.3"
+          },
+          "refs": [
+            "gravitus-facepull",
+            "breakingmuscle-facepull"
+          ]
+        },
+        {
+          "id": "lean",
+          "name": "Leaning back",
+          "phase": "Rotate",
+          "looks": "The trunk tips back to bring the hands to the face.",
+          "fix": "Use less load and keep the trunk still.",
+          "why": "The body weight moves the load, and the rear shoulders do less.",
+          "pose": {
+            "trunk": -20
+          },
+          "detect": {
+            "metric": "trunk",
+            "bad": "< -8"
+          },
+          "refs": [
+            "gravitus-facepull",
+            "breakingmuscle-facepull"
+          ]
+        }
+      ],
+      "variations": [
+        {
+          "id": "band-kneeling-overhand",
+          "name": "Overhand grip",
+          "stage": "overhand",
+          "note": "Palms down, thumbs in. At the face the palms point forward.",
+          "why": "Two band guides teach palms down. Studies of similar moves disagree about which grip works the rear delts more.",
+          "refs": [
+            "fitnessvolt-band-facepull",
+            "physitrack-band-facepull",
+            "fukunaga2022",
+            "schoenfeld2013"
+          ],
+          "keyframes": [
+            {
+              "t": 0,
+              "phase": "Reach",
+              "trunk": 0,
+              "hipFlex": 5,
+              "kneeFlex": 10,
+              "shoulderFlex": 95,
+              "shoulderAbd": 10,
+              "shoulderRot": 0,
+              "elbowFlex": 5,
+              "forearm": 0,
+              "scapula": {
+                "protraction": 0.5,
+                "elevation": 0.1,
+                "upRot": 15
+              },
+              "note": "One knee down, trunk upright; arms long toward the anchor at eye height, palms down, thumbs in.",
+              "refs": [
+                "fitnessvolt-band-facepull",
+                "physitrack-band-facepull"
+              ]
+            },
+            {
+              "t": 0.15,
+              "phase": "Pull",
+              "trunk": 0,
+              "hipFlex": 5,
+              "kneeFlex": 10,
+              "shoulderFlex": 45,
+              "shoulderAbd": 80,
+              "shoulderRot": 30,
+              "elbowFlex": 70,
+              "forearm": 0,
+              "scapula": {
+                "protraction": -0.4,
+                "elevation": 0.0,
+                "upRot": 18
+              },
+              "note": "Band comes straight toward the forehead, palms down; elbows out, level with the shoulders.",
+              "refs": [
+                "fitnessvolt-band-facepull",
+                "physitrack-band-facepull"
+              ]
+            },
+            {
+              "t": 0.35,
+              "phase": "Rotate",
+              "trunk": 0,
+              "hipFlex": 5,
+              "kneeFlex": 10,
+              "shoulderFlex": 0,
+              "shoulderAbd": 85,
+              "shoulderRot": 75,
+              "elbowFlex": 95,
+              "forearm": -10,
+              "scapula": {
+                "protraction": -0.9,
+                "elevation": -0.1,
+                "upRot": 20
+              },
+              "note": "Forearms turned up: palms forward, thumbs toward the head; fists beside the temples, elbows level with the shoulders.",
+              "refs": [
+                "physitrack-band-facepull",
+                "gymreapers-band-facepull"
+              ]
+            },
+            {
+              "t": 0.6,
+              "trunk": 0,
+              "hipFlex": 5,
+              "kneeFlex": 10,
+              "shoulderFlex": 0,
+              "shoulderAbd": 85,
+              "shoulderRot": 75,
+              "elbowFlex": 95,
+              "forearm": -10,
+              "scapula": {
+                "protraction": -0.9,
+                "elevation": -0.1,
+                "upRot": 20
+              }
+            },
+            {
+              "t": 0.8,
+              "phase": "Return",
+              "trunk": 0,
+              "hipFlex": 5,
+              "kneeFlex": 10,
+              "shoulderFlex": 45,
+              "shoulderAbd": 80,
+              "shoulderRot": 30,
+              "elbowFlex": 70,
+              "forearm": 0,
+              "scapula": {
+                "protraction": -0.4,
+                "elevation": 0.0,
+                "upRot": 18
+              },
+              "note": "On the way back, the same halfway position: elbows still high and wide.",
+              "refs": [
+                "fitnessvolt-band-facepull"
+              ]
+            },
+            {
+              "t": 1.0,
+              "trunk": 0,
+              "hipFlex": 5,
+              "kneeFlex": 10,
+              "shoulderFlex": 95,
+              "shoulderAbd": 10,
+              "shoulderRot": 0,
+              "elbowFlex": 5,
+              "forearm": 0,
+              "scapula": {
+                "protraction": 0.5,
+                "elevation": 0.1,
+                "upRot": 15
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "band",
+      "name": "Band face pull",
+      "match": "^band|resistance band",
+      "change": "A band in place of the cable: the pull is hardest at the end.",
+      "keyframes": [
+        {
+          "t": 0,
+          "phase": "Reach",
+          "trunk": 0,
+          "hipFlex": 5,
+          "kneeFlex": 10,
+          "shoulderFlex": 95,
+          "shoulderAbd": 10,
+          "shoulderRot": 0,
+          "elbowFlex": 5,
+          "forearm": 0,
+          "scapula": {
+            "protraction": 0.5,
+            "elevation": 0.1,
+            "upRot": 15
+          },
+          "note": "Arms long toward the anchor at eye height, palms facing, thumbs up; shoulder blades slightly forward.",
+          "refs": [
+            "gravitus-facepull",
+            "aerobis-band-facepull",
+            "healthline-facepull"
+          ]
+        },
+        {
+          "t": 0.15,
+          "phase": "Pull",
+          "trunk": 0,
+          "hipFlex": 5,
+          "kneeFlex": 10,
+          "shoulderFlex": 45,
+          "shoulderAbd": 80,
+          "shoulderRot": 30,
+          "elbowFlex": 70,
+          "forearm": 0,
+          "scapula": {
+            "protraction": -0.4,
+            "elevation": 0.0,
+            "upRot": 18
+          },
+          "note": "Band comes straight toward the forehead; elbows high and wide, level with the shoulders.",
+          "refs": [
+            "gravitus-facepull",
+            "aerobis-band-facepull"
+          ]
+        },
+        {
+          "t": 0.35,
+          "phase": "Rotate",
+          "trunk": 0,
+          "hipFlex": 5,
+          "kneeFlex": 10,
+          "shoulderFlex": 0,
+          "shoulderAbd": 85,
+          "shoulderRot": 75,
+          "elbowFlex": 95,
+          "forearm": -10,
+          "scapula": {
+            "protraction": -0.9,
+            "elevation": -0.1,
+            "upRot": 20
+          },
+          "note": "Fists beside the temples, palms facing, thumbs back; knuckles above the elbows, elbows level with the shoulders.",
+          "refs": [
+            "gravitus-facepull",
+            "aerobis-band-facepull"
+          ]
+        },
+        {
+          "t": 0.6,
+          "trunk": 0,
+          "hipFlex": 5,
+          "kneeFlex": 10,
+          "shoulderFlex": 0,
+          "shoulderAbd": 85,
+          "shoulderRot": 75,
+          "elbowFlex": 95,
+          "forearm": -10,
+          "scapula": {
+            "protraction": -0.9,
+            "elevation": -0.1,
+            "upRot": 20
+          }
+        },
+        {
+          "t": 0.8,
+          "phase": "Return",
+          "trunk": 0,
+          "hipFlex": 5,
+          "kneeFlex": 10,
+          "shoulderFlex": 45,
+          "shoulderAbd": 80,
+          "shoulderRot": 30,
+          "elbowFlex": 70,
+          "forearm": 0,
+          "scapula": {
+            "protraction": -0.4,
+            "elevation": 0.0,
+            "upRot": 18
+          },
+          "note": "On the way back, the same halfway position: elbows still high and wide.",
+          "refs": [
+            "gravitus-facepull"
+          ]
+        },
+        {
+          "t": 1.0,
+          "trunk": 0,
+          "hipFlex": 5,
+          "kneeFlex": 10,
+          "shoulderFlex": 95,
+          "shoulderAbd": 10,
+          "shoulderRot": 0,
+          "elbowFlex": 5,
+          "forearm": 0,
+          "scapula": {
+            "protraction": 0.5,
+            "elevation": 0.1,
+            "upRot": 15
+          }
+        }
+      ],
+      "setup": [
+        "Tie a band to a strong post or a door anchor at eye height. Hold one end in each fist, palms facing each other.",
+        "Step back until the band is just tight with the arms straight.",
+        "Stand tall, feet hip width, knees soft, ribs down."
+      ],
+      "steps": [
+        {
+          "phase": "Reach",
+          "text": "Arms straight toward the anchor at eye height, palms facing each other; the band is just tight."
+        },
+        {
+          "phase": "Pull",
+          "text": "Pull the band straight toward your forehead. The elbows go out to the sides at shoulder height."
+        },
+        {
+          "phase": "Rotate",
+          "text": "Part the hands and turn the forearms up, until the fists are beside your temples with the thumbs back. Hold one second."
+        },
+        {
+          "phase": "Return",
+          "text": "Go back slowly. Do not let the band pull your arms."
+        }
+      ],
+      "cues": [
+        {
+          "joint": "elbows",
+          "cue": "Elbows at shoulder height, pointing out to the sides.",
+          "why": "When the elbows drop, the pull becomes a row and the lats take over.",
+          "refs": [
+            "gravitus-facepull"
+          ]
+        },
+        {
+          "joint": "hands",
+          "cue": "Finish with your fists beside your temples, thumbs back.",
+          "why": "If the hands stop in front of the face, the muscles that turn the arm out are left out.",
+          "refs": [
+            "gravitus-facepull"
+          ]
+        },
+        {
+          "joint": "shoulder blades",
+          "cue": "Squeeze your shoulder blades back; keep the shoulders away from your ears.",
+          "why": "When the shoulders rise, the upper traps take over the pull.",
+          "refs": [
+            "gravitus-facepull"
+          ]
+        },
+        {
+          "joint": "trunk",
+          "cue": "Stand still and tall; do not lean back to finish the rep.",
+          "why": "A lean moves the weight with your body and not with the rear shoulder.",
+          "refs": [
+            "gravitus-facepull",
+            "breakingmuscle-facepull"
+          ]
+        },
+        {
+          "joint": "load",
+          "cue": "Use a band that you can hold at the end for one second.",
+          "why": "A band pulls hardest at the end; too much tension stops the turn.",
+          "refs": [
+            "gravitus-facepull",
+            "aerobis-band-facepull"
+          ]
+        }
+      ],
+      "mistakes": [
+        {
+          "id": "low",
+          "name": "Elbows drop",
+          "phase": "Rotate",
+          "looks": "The elbows fall far below the shoulders and the band comes to the chest, like a row.",
+          "fix": "Use less load and keep the elbows level with the shoulders.",
+          "why": "With the elbows low the pull becomes a row, and the lats take over.",
+          "pose": {
+            "shoulderAbd": -55,
+            "shoulderFlex": -20
+          },
+          "detect": {
+            "metric": "shoulderAbd",
+            "bad": "< 60"
+          },
+          "refs": [
+            "gravitus-facepull"
+          ]
+        },
+        {
+          "id": "norotate",
+          "name": "No turn-out at the end",
+          "phase": "Rotate",
+          "looks": "The hands stop in front of the face with the forearms level.",
+          "fix": "Part the hands and turn the forearms up until the fists are beside your temples.",
+          "why": "Without the turn, the muscles that turn the arm out do much less.",
+          "pose": {
+            "shoulderRot": -60
+          },
+          "detect": {
+            "metric": "shoulderRot",
+            "bad": "< 40 at the end"
+          },
+          "refs": [
+            "gravitus-facepull"
+          ]
+        },
+        {
+          "id": "shrug",
+          "name": "Shrugging",
+          "phase": "Rotate",
+          "looks": "The shoulders rise toward the ears at the end of the pull.",
+          "fix": "Use less load. Set the shoulders down first, then pull.",
+          "why": "When the shoulders rise, the upper traps take over.",
+          "pose": {
+            "scapula": {
+              "elevation": 1.8
+            }
+          },
+          "detect": {
+            "metric": "scapElevation",
+            "bad": "> 0.3"
+          },
+          "refs": [
+            "gravitus-facepull",
+            "breakingmuscle-facepull"
+          ]
+        },
+        {
+          "id": "lean",
+          "name": "Leaning back",
+          "phase": "Rotate",
+          "looks": "The trunk tips back to bring the hands to the face.",
+          "fix": "Use less load and keep the trunk still.",
+          "why": "The body weight moves the load, and the rear shoulders do less.",
+          "pose": {
+            "trunk": -20
+          },
+          "detect": {
+            "metric": "trunk",
+            "bad": "< -8"
+          },
+          "refs": [
+            "gravitus-facepull",
+            "breakingmuscle-facepull"
+          ]
+        }
+      ],
+      "variations": [
+        {
+          "id": "band-overhand",
+          "name": "Overhand grip",
+          "stage": "overhand",
+          "note": "Palms down, thumbs in. At the face the palms point forward.",
+          "why": "Two band guides teach palms down. Studies of similar moves disagree about which grip works the rear delts more.",
+          "refs": [
+            "fitnessvolt-band-facepull",
+            "physitrack-band-facepull",
+            "fukunaga2022",
+            "schoenfeld2013"
+          ],
+          "keyframes": [
+            {
+              "t": 0,
+              "phase": "Reach",
+              "trunk": 0,
+              "hipFlex": 5,
+              "kneeFlex": 10,
+              "shoulderFlex": 95,
+              "shoulderAbd": 10,
+              "shoulderRot": 0,
+              "elbowFlex": 5,
+              "forearm": 0,
+              "scapula": {
+                "protraction": 0.5,
+                "elevation": 0.1,
+                "upRot": 15
+              },
+              "note": "Arms long toward the anchor at eye height, palms down, thumbs in; shoulder blades slightly forward.",
+              "refs": [
+                "fitnessvolt-band-facepull",
+                "physitrack-band-facepull"
+              ]
+            },
+            {
+              "t": 0.15,
+              "phase": "Pull",
+              "trunk": 0,
+              "hipFlex": 5,
+              "kneeFlex": 10,
+              "shoulderFlex": 45,
+              "shoulderAbd": 80,
+              "shoulderRot": 30,
+              "elbowFlex": 70,
+              "forearm": 0,
+              "scapula": {
+                "protraction": -0.4,
+                "elevation": 0.0,
+                "upRot": 18
+              },
+              "note": "Band comes straight toward the forehead, palms down; elbows out, level with the shoulders.",
+              "refs": [
+                "fitnessvolt-band-facepull",
+                "physitrack-band-facepull"
+              ]
+            },
+            {
+              "t": 0.35,
+              "phase": "Rotate",
+              "trunk": 0,
+              "hipFlex": 5,
+              "kneeFlex": 10,
+              "shoulderFlex": 0,
+              "shoulderAbd": 85,
+              "shoulderRot": 75,
+              "elbowFlex": 95,
+              "forearm": -10,
+              "scapula": {
+                "protraction": -0.9,
+                "elevation": -0.1,
+                "upRot": 20
+              },
+              "note": "Forearms turned up: palms forward, thumbs toward the head; fists beside the temples, elbows level with the shoulders.",
+              "refs": [
+                "physitrack-band-facepull",
+                "gymreapers-band-facepull"
+              ]
+            },
+            {
+              "t": 0.6,
+              "trunk": 0,
+              "hipFlex": 5,
+              "kneeFlex": 10,
+              "shoulderFlex": 0,
+              "shoulderAbd": 85,
+              "shoulderRot": 75,
+              "elbowFlex": 95,
+              "forearm": -10,
+              "scapula": {
+                "protraction": -0.9,
+                "elevation": -0.1,
+                "upRot": 20
+              }
+            },
+            {
+              "t": 0.8,
+              "phase": "Return",
+              "trunk": 0,
+              "hipFlex": 5,
+              "kneeFlex": 10,
+              "shoulderFlex": 45,
+              "shoulderAbd": 80,
+              "shoulderRot": 30,
+              "elbowFlex": 70,
+              "forearm": 0,
+              "scapula": {
+                "protraction": -0.4,
+                "elevation": 0.0,
+                "upRot": 18
+              },
+              "note": "On the way back, the same halfway position: elbows still high and wide.",
+              "refs": [
+                "fitnessvolt-band-facepull"
+              ]
+            },
+            {
+              "t": 1.0,
+              "trunk": 0,
+              "hipFlex": 5,
+              "kneeFlex": 10,
+              "shoulderFlex": 95,
+              "shoulderAbd": 10,
+              "shoulderRot": 0,
+              "elbowFlex": 5,
+              "forearm": 0,
+              "scapula": {
+                "protraction": 0.5,
+                "elevation": 0.1,
+                "upRot": 15
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "seated",
+      "name": "Seated cable face pull",
+      "match": "seated",
+      "change": "Seated: the legs and hips cannot help, so the pull is stricter.",
+      "keyframes": [
+        {
+          "t": 0,
+          "phase": "Reach",
+          "trunk": 0,
+          "hipFlex": 5,
+          "kneeFlex": 10,
+          "shoulderFlex": 95,
+          "shoulderAbd": 10,
+          "shoulderRot": 0,
+          "elbowFlex": 5,
+          "forearm": 0,
+          "scapula": {
+            "protraction": 0.5,
+            "elevation": 0.1,
+            "upRot": 15
+          },
+          "note": "Sitting tall, feet flat; arms long toward the pulley at eye height, palms facing, thumbs up.",
+          "refs": [
+            "gravitus-facepull",
+            "unmc-facepull",
+            "gymshark-facepull"
+          ]
+        },
+        {
+          "t": 0.15,
+          "phase": "Pull",
+          "trunk": 0,
+          "hipFlex": 5,
+          "kneeFlex": 10,
+          "shoulderFlex": 45,
+          "shoulderAbd": 80,
+          "shoulderRot": 30,
+          "elbowFlex": 70,
+          "forearm": 0,
+          "scapula": {
+            "protraction": -0.4,
+            "elevation": 0.0,
+            "upRot": 18
+          },
+          "note": "Rope comes straight toward the forehead; elbows high and wide, level with the shoulders.",
+          "refs": [
+            "gravitus-facepull",
+            "breakingmuscle-facepull"
+          ]
+        },
+        {
+          "t": 0.35,
+          "phase": "Rotate",
+          "trunk": 0,
+          "hipFlex": 5,
+          "kneeFlex": 10,
+          "shoulderFlex": 0,
+          "shoulderAbd": 85,
+          "shoulderRot": 75,
+          "elbowFlex": 95,
+          "forearm": -10,
+          "scapula": {
+            "protraction": -0.9,
+            "elevation": -0.1,
+            "upRot": 20
+          },
+          "note": "Fists beside the temples, palms facing, thumbs back; knuckles above the elbows, elbows level with the shoulders.",
+          "refs": [
+            "gravitus-facepull",
+            "breakingmuscle-facepull",
+            "unmc-facepull"
+          ]
+        },
+        {
+          "t": 0.6,
+          "trunk": 0,
+          "hipFlex": 5,
+          "kneeFlex": 10,
+          "shoulderFlex": 0,
+          "shoulderAbd": 85,
+          "shoulderRot": 75,
+          "elbowFlex": 95,
+          "forearm": -10,
+          "scapula": {
+            "protraction": -0.9,
+            "elevation": -0.1,
+            "upRot": 20
+          }
+        },
+        {
+          "t": 0.8,
+          "phase": "Return",
+          "trunk": 0,
+          "hipFlex": 5,
+          "kneeFlex": 10,
+          "shoulderFlex": 45,
+          "shoulderAbd": 80,
+          "shoulderRot": 30,
+          "elbowFlex": 70,
+          "forearm": 0,
+          "scapula": {
+            "protraction": -0.4,
+            "elevation": 0.0,
+            "upRot": 18
+          },
+          "note": "On the way back, the same halfway position: elbows still high and wide.",
+          "refs": [
+            "gravitus-facepull"
+          ]
+        },
+        {
+          "t": 1.0,
+          "trunk": 0,
+          "hipFlex": 5,
+          "kneeFlex": 10,
+          "shoulderFlex": 95,
+          "shoulderAbd": 10,
+          "shoulderRot": 0,
+          "elbowFlex": 5,
+          "forearm": 0,
+          "scapula": {
+            "protraction": 0.5,
+            "elevation": 0.1,
+            "upRot": 15
+          }
+        }
+      ],
+      "setup": [
+        "Set a rope on a cable pulley at the height of your eyes when you sit. Put a flat bench in front of it.",
+        "Sit on the end of the bench, feet flat on the floor, and hold one end of the rope in each fist, palms facing each other.",
+        "Sit far enough back that the weight is off the stack with the arms straight."
+      ],
+      "steps": [
+        {
+          "phase": "Reach",
+          "text": "Arms straight toward the pulley at eye height, palms facing each other, shoulder blades slightly forward."
+        },
+        {
+          "phase": "Pull",
+          "text": "Pull the rope straight toward your forehead. The elbows go out to the sides at shoulder height."
+        },
+        {
+          "phase": "Rotate",
+          "text": "Part the ends and turn your forearms up, until the fists are beside your temples with the thumbs back. Hold one second."
+        },
+        {
+          "phase": "Return",
+          "text": "Go back the same way, slowly, until your arms are straight."
+        }
+      ],
+      "cues": [
+        {
+          "joint": "elbows",
+          "cue": "Elbows at shoulder height, pointing out to the sides.",
+          "why": "When the elbows drop, the pull becomes a row and the lats take over.",
+          "refs": [
+            "gravitus-facepull"
+          ]
+        },
+        {
+          "joint": "hands",
+          "cue": "Finish with your fists beside your temples, thumbs back.",
+          "why": "If the hands stop in front of the face, the muscles that turn the arm out are left out.",
+          "refs": [
+            "gravitus-facepull"
+          ]
+        },
+        {
+          "joint": "shoulder blades",
+          "cue": "Squeeze your shoulder blades back; keep the shoulders away from your ears.",
+          "why": "When the shoulders rise, the upper traps take over the pull.",
+          "refs": [
+            "gravitus-facepull"
+          ]
+        },
+        {
+          "joint": "trunk",
+          "cue": "Sit tall and keep the trunk still.",
+          "why": "Seated, the legs and hips cannot help, so a lean is easy to see.",
+          "refs": [
+            "gravitus-facepull",
+            "bodybuilding-seated-facepull"
+          ]
+        },
+        {
+          "joint": "load",
+          "cue": "Use a weight that you can hold at the end for one second.",
+          "why": "A weight that is too heavy stops the turn at the end, and larger muscles take over.",
+          "refs": [
+            "gravitus-facepull",
+            "healthline-facepull"
+          ]
+        }
+      ],
+      "mistakes": [
+        {
+          "id": "low",
+          "name": "Elbows drop",
+          "phase": "Rotate",
+          "looks": "The elbows fall far below the shoulders and the rope comes to the chest, like a row.",
+          "fix": "Use less load and keep the elbows level with the shoulders.",
+          "why": "With the elbows low the pull becomes a row, and the lats take over.",
+          "pose": {
+            "shoulderAbd": -55,
+            "shoulderFlex": -20
+          },
+          "detect": {
+            "metric": "shoulderAbd",
+            "bad": "< 60"
+          },
+          "refs": [
+            "gravitus-facepull"
+          ]
+        },
+        {
+          "id": "norotate",
+          "name": "No turn-out at the end",
+          "phase": "Rotate",
+          "looks": "The hands stop in front of the face with the forearms level.",
+          "fix": "Part the hands and turn the forearms up until the fists are beside your temples.",
+          "why": "Without the turn, the muscles that turn the arm out do much less.",
+          "pose": {
+            "shoulderRot": -60
+          },
+          "detect": {
+            "metric": "shoulderRot",
+            "bad": "< 40 at the end"
+          },
+          "refs": [
+            "gravitus-facepull"
+          ]
+        },
+        {
+          "id": "shrug",
+          "name": "Shrugging",
+          "phase": "Rotate",
+          "looks": "The shoulders rise toward the ears at the end of the pull.",
+          "fix": "Use less load. Set the shoulders down first, then pull.",
+          "why": "When the shoulders rise, the upper traps take over.",
+          "pose": {
+            "scapula": {
+              "elevation": 1.8
+            }
+          },
+          "detect": {
+            "metric": "scapElevation",
+            "bad": "> 0.3"
+          },
+          "refs": [
+            "gravitus-facepull",
+            "breakingmuscle-facepull"
+          ]
+        },
+        {
+          "id": "lean",
+          "name": "Leaning back",
+          "phase": "Rotate",
+          "looks": "The trunk tips back to bring the hands to the face.",
+          "fix": "Use less load and keep the trunk still.",
+          "why": "The body weight moves the load, and the rear shoulders do less.",
+          "pose": {
+            "trunk": -20
+          },
+          "detect": {
+            "metric": "trunk",
+            "bad": "< -8"
+          },
+          "refs": [
+            "gravitus-facepull",
+            "breakingmuscle-facepull"
+          ]
+        }
+      ],
+      "variations": [
+        {
+          "id": "seated-overhand",
+          "name": "Overhand grip",
+          "stage": "overhand",
+          "note": "Palms down, knuckles on top, thumbs in. At the face the palms point forward.",
+          "why": "The NSCA teaches the face pull with palms down, and Breaking Muscle does too. Studies of similar moves disagree: one found the most rear delt work with palms down, one with palms facing.",
+          "refs": [
+            "nsca-facepull",
+            "breakingmuscle-facepull",
+            "fukunaga2022",
+            "schoenfeld2013"
+          ],
+          "keyframes": [
+            {
+              "t": 0,
+              "phase": "Reach",
+              "trunk": 0,
+              "hipFlex": 5,
+              "kneeFlex": 10,
+              "shoulderFlex": 95,
+              "shoulderAbd": 10,
+              "shoulderRot": 0,
+              "elbowFlex": 5,
+              "forearm": 0,
+              "scapula": {
+                "protraction": 0.5,
+                "elevation": 0.1,
+                "upRot": 15
+              },
+              "note": "Sitting tall, feet flat; arms long toward the pulley at eye height, palms down, thumbs in.",
+              "refs": [
+                "nsca-facepull",
+                "breakingmuscle-facepull"
+              ]
+            },
+            {
+              "t": 0.15,
+              "phase": "Pull",
+              "trunk": 0,
+              "hipFlex": 5,
+              "kneeFlex": 10,
+              "shoulderFlex": 45,
+              "shoulderAbd": 80,
+              "shoulderRot": 30,
+              "elbowFlex": 70,
+              "forearm": 0,
+              "scapula": {
+                "protraction": -0.4,
+                "elevation": 0.0,
+                "upRot": 18
+              },
+              "note": "Rope comes straight toward the forehead, palms down; elbows out, level with the shoulders.",
+              "refs": [
+                "nsca-facepull",
+                "breakingmuscle-facepull"
+              ]
+            },
+            {
+              "t": 0.35,
+              "phase": "Rotate",
+              "trunk": 0,
+              "hipFlex": 5,
+              "kneeFlex": 10,
+              "shoulderFlex": 0,
+              "shoulderAbd": 85,
+              "shoulderRot": 75,
+              "elbowFlex": 95,
+              "forearm": -10,
+              "scapula": {
+                "protraction": -0.9,
+                "elevation": -0.1,
+                "upRot": 20
+              },
+              "note": "Forearms turned up: palms forward, thumbs toward the head; fists beside the temples, elbows level with the shoulders.",
+              "refs": [
+                "nsca-facepull",
+                "breakingmuscle-facepull",
+                "landers-facepull"
+              ]
+            },
+            {
+              "t": 0.6,
+              "trunk": 0,
+              "hipFlex": 5,
+              "kneeFlex": 10,
+              "shoulderFlex": 0,
+              "shoulderAbd": 85,
+              "shoulderRot": 75,
+              "elbowFlex": 95,
+              "forearm": -10,
+              "scapula": {
+                "protraction": -0.9,
+                "elevation": -0.1,
+                "upRot": 20
+              }
+            },
+            {
+              "t": 0.8,
+              "phase": "Return",
+              "trunk": 0,
+              "hipFlex": 5,
+              "kneeFlex": 10,
+              "shoulderFlex": 45,
+              "shoulderAbd": 80,
+              "shoulderRot": 30,
+              "elbowFlex": 70,
+              "forearm": 0,
+              "scapula": {
+                "protraction": -0.4,
+                "elevation": 0.0,
+                "upRot": 18
+              },
+              "note": "On the way back, the same halfway position: elbows still high and wide.",
+              "refs": [
+                "nsca-facepull"
+              ]
+            },
+            {
+              "t": 1.0,
+              "trunk": 0,
+              "hipFlex": 5,
+              "kneeFlex": 10,
+              "shoulderFlex": 95,
+              "shoulderAbd": 10,
+              "shoulderRot": 0,
+              "elbowFlex": 5,
+              "forearm": 0,
+              "scapula": {
+                "protraction": 0.5,
+                "elevation": 0.1,
+                "upRot": 15
+              }
+            }
+          ]
+        },
+        {
+          "id": "seated-underhand",
+          "name": "Underhand grip",
+          "stage": "underhand",
+          "note": "Palms up, thumbs out toward the knobs. At the face the palms point back.",
+          "why": "In a band pull-apart study, palms up gave the most work for the infraspinatus and the lower traps. Palms down gave the most for the rear delts.",
+          "refs": [
+            "fukunaga2022"
+          ],
+          "keyframes": [
+            {
+              "t": 0,
+              "phase": "Reach",
+              "trunk": 0,
+              "hipFlex": 5,
+              "kneeFlex": 10,
+              "shoulderFlex": 95,
+              "shoulderAbd": 10,
+              "shoulderRot": 0,
+              "elbowFlex": 5,
+              "forearm": 0,
+              "scapula": {
+                "protraction": 0.5,
+                "elevation": 0.1,
+                "upRot": 15
+              },
+              "note": "Sitting tall, feet flat; arms long toward the pulley at eye height, palms up, thumbs out.",
+              "refs": [
+                "fukunaga2022"
+              ]
+            },
+            {
+              "t": 0.15,
+              "phase": "Pull",
+              "trunk": 0,
+              "hipFlex": 5,
+              "kneeFlex": 10,
+              "shoulderFlex": 45,
+              "shoulderAbd": 80,
+              "shoulderRot": 30,
+              "elbowFlex": 70,
+              "forearm": 0,
+              "scapula": {
+                "protraction": -0.4,
+                "elevation": 0.0,
+                "upRot": 18
+              },
+              "note": "Rope comes straight toward the forehead, palms toward the face; elbows out, level with the shoulders.",
+              "refs": [
+                "fukunaga2022",
+                "gravitus-facepull"
+              ]
+            },
+            {
+              "t": 0.35,
+              "phase": "Rotate",
+              "trunk": 0,
+              "hipFlex": 5,
+              "kneeFlex": 10,
+              "shoulderFlex": 0,
+              "shoulderAbd": 85,
+              "shoulderRot": 75,
+              "elbowFlex": 95,
+              "forearm": -10,
+              "scapula": {
+                "protraction": -0.9,
+                "elevation": -0.1,
+                "upRot": 20
+              },
+              "note": "Forearms turned up, palms facing back, thumbs out; fists beside the temples, elbows level with the shoulders.",
+              "refs": [
+                "fukunaga2022",
+                "gravitus-facepull"
+              ]
+            },
+            {
+              "t": 0.6,
+              "trunk": 0,
+              "hipFlex": 5,
+              "kneeFlex": 10,
+              "shoulderFlex": 0,
+              "shoulderAbd": 85,
+              "shoulderRot": 75,
+              "elbowFlex": 95,
+              "forearm": -10,
+              "scapula": {
+                "protraction": -0.9,
+                "elevation": -0.1,
+                "upRot": 20
+              }
+            },
+            {
+              "t": 0.8,
+              "phase": "Return",
+              "trunk": 0,
+              "hipFlex": 5,
+              "kneeFlex": 10,
+              "shoulderFlex": 45,
+              "shoulderAbd": 80,
+              "shoulderRot": 30,
+              "elbowFlex": 70,
+              "forearm": 0,
+              "scapula": {
+                "protraction": -0.4,
+                "elevation": 0.0,
+                "upRot": 18
+              },
+              "note": "On the way back, the same halfway position: elbows still high and wide.",
+              "refs": [
+                "fukunaga2022"
+              ]
+            },
+            {
+              "t": 1.0,
+              "trunk": 0,
+              "hipFlex": 5,
+              "kneeFlex": 10,
+              "shoulderFlex": 95,
+              "shoulderAbd": 10,
+              "shoulderRot": 0,
+              "elbowFlex": 5,
+              "forearm": 0,
+              "scapula": {
+                "protraction": 0.5,
+                "elevation": 0.1,
+                "upRot": 15
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "half-kneeling",
+      "name": "Half-kneeling cable face pull",
+      "match": "kneeling",
+      "change": "One knee on the floor: the position stops the lean back.",
+      "keyframes": [
+        {
+          "t": 0,
+          "phase": "Reach",
+          "trunk": 0,
+          "hipFlex": 5,
+          "kneeFlex": 10,
+          "shoulderFlex": 95,
+          "shoulderAbd": 10,
+          "shoulderRot": 0,
+          "elbowFlex": 5,
+          "forearm": 0,
+          "scapula": {
+            "protraction": 0.5,
+            "elevation": 0.1,
+            "upRot": 15
+          },
+          "note": "One knee down, trunk upright; arms long toward the pulley at eye height, palms facing, thumbs up.",
+          "refs": [
+            "gravitus-facepull",
+            "unmc-facepull",
+            "gymshark-facepull"
+          ]
+        },
+        {
+          "t": 0.15,
+          "phase": "Pull",
+          "trunk": 0,
+          "hipFlex": 5,
+          "kneeFlex": 10,
+          "shoulderFlex": 45,
+          "shoulderAbd": 80,
+          "shoulderRot": 30,
+          "elbowFlex": 70,
+          "forearm": 0,
+          "scapula": {
+            "protraction": -0.4,
+            "elevation": 0.0,
+            "upRot": 18
+          },
+          "note": "Rope comes straight toward the forehead; elbows high and wide, level with the shoulders.",
+          "refs": [
+            "gravitus-facepull",
+            "breakingmuscle-facepull"
+          ]
+        },
+        {
+          "t": 0.35,
+          "phase": "Rotate",
+          "trunk": 0,
+          "hipFlex": 5,
+          "kneeFlex": 10,
+          "shoulderFlex": 0,
+          "shoulderAbd": 85,
+          "shoulderRot": 75,
+          "elbowFlex": 95,
+          "forearm": -10,
+          "scapula": {
+            "protraction": -0.9,
+            "elevation": -0.1,
+            "upRot": 20
+          },
+          "note": "Fists beside the temples, palms facing, thumbs back; knuckles above the elbows, elbows level with the shoulders.",
+          "refs": [
+            "gravitus-facepull",
+            "breakingmuscle-facepull",
+            "unmc-facepull"
+          ]
+        },
+        {
+          "t": 0.6,
+          "trunk": 0,
+          "hipFlex": 5,
+          "kneeFlex": 10,
+          "shoulderFlex": 0,
+          "shoulderAbd": 85,
+          "shoulderRot": 75,
+          "elbowFlex": 95,
+          "forearm": -10,
+          "scapula": {
+            "protraction": -0.9,
+            "elevation": -0.1,
+            "upRot": 20
+          }
+        },
+        {
+          "t": 0.8,
+          "phase": "Return",
+          "trunk": 0,
+          "hipFlex": 5,
+          "kneeFlex": 10,
+          "shoulderFlex": 45,
+          "shoulderAbd": 80,
+          "shoulderRot": 30,
+          "elbowFlex": 70,
+          "forearm": 0,
+          "scapula": {
+            "protraction": -0.4,
+            "elevation": 0.0,
+            "upRot": 18
+          },
+          "note": "On the way back, the same halfway position: elbows still high and wide.",
+          "refs": [
+            "gravitus-facepull"
+          ]
+        },
+        {
+          "t": 1.0,
+          "trunk": 0,
+          "hipFlex": 5,
+          "kneeFlex": 10,
+          "shoulderFlex": 95,
+          "shoulderAbd": 10,
+          "shoulderRot": 0,
+          "elbowFlex": 5,
+          "forearm": 0,
+          "scapula": {
+            "protraction": 0.5,
+            "elevation": 0.1,
+            "upRot": 15
+          }
+        }
+      ],
+      "setup": [
+        "Set a rope on a cable pulley at the height of your eyes when you kneel.",
+        "Kneel on one knee, the other foot flat in front. Hold one end of the rope in each fist, palms facing each other.",
+        "Move back until the weight is off the stack with the arms straight. Keep the hips under the shoulders."
+      ],
+      "steps": [
+        {
+          "phase": "Reach",
+          "text": "Arms straight toward the pulley at eye height, palms facing each other, shoulder blades slightly forward."
+        },
+        {
+          "phase": "Pull",
+          "text": "Pull the rope straight toward your forehead. The elbows go out to the sides at shoulder height."
+        },
+        {
+          "phase": "Rotate",
+          "text": "Part the ends and turn your forearms up, until the fists are beside your temples with the thumbs back. Hold one second."
+        },
+        {
+          "phase": "Return",
+          "text": "Go back the same way, slowly, until your arms are straight."
+        }
+      ],
+      "cues": [
+        {
+          "joint": "elbows",
+          "cue": "Elbows at shoulder height, pointing out to the sides.",
+          "why": "When the elbows drop, the pull becomes a row and the lats take over.",
+          "refs": [
+            "gravitus-facepull"
+          ]
+        },
+        {
+          "joint": "hands",
+          "cue": "Finish with your fists beside your temples, thumbs back.",
+          "why": "If the hands stop in front of the face, the muscles that turn the arm out are left out.",
+          "refs": [
+            "gravitus-facepull"
+          ]
+        },
+        {
+          "joint": "shoulder blades",
+          "cue": "Squeeze your shoulder blades back; keep the shoulders away from your ears.",
+          "why": "When the shoulders rise, the upper traps take over the pull.",
+          "refs": [
+            "gravitus-facepull"
+          ]
+        },
+        {
+          "joint": "trunk",
+          "cue": "Keep the trunk upright over the knee on the floor.",
+          "why": "The half-kneeling position stops the lean back.",
+          "refs": [
+            "gravitus-facepull"
+          ]
+        },
+        {
+          "joint": "load",
+          "cue": "Use a weight that you can hold at the end for one second.",
+          "why": "A weight that is too heavy stops the turn at the end, and larger muscles take over.",
+          "refs": [
+            "gravitus-facepull",
+            "healthline-facepull"
+          ]
+        }
+      ],
+      "mistakes": [
+        {
+          "id": "low",
+          "name": "Elbows drop",
+          "phase": "Rotate",
+          "looks": "The elbows fall far below the shoulders and the rope comes to the chest, like a row.",
+          "fix": "Use less load and keep the elbows level with the shoulders.",
+          "why": "With the elbows low the pull becomes a row, and the lats take over.",
+          "pose": {
+            "shoulderAbd": -55,
+            "shoulderFlex": -20
+          },
+          "detect": {
+            "metric": "shoulderAbd",
+            "bad": "< 60"
+          },
+          "refs": [
+            "gravitus-facepull"
+          ]
+        },
+        {
+          "id": "norotate",
+          "name": "No turn-out at the end",
+          "phase": "Rotate",
+          "looks": "The hands stop in front of the face with the forearms level.",
+          "fix": "Part the hands and turn the forearms up until the fists are beside your temples.",
+          "why": "Without the turn, the muscles that turn the arm out do much less.",
+          "pose": {
+            "shoulderRot": -60
+          },
+          "detect": {
+            "metric": "shoulderRot",
+            "bad": "< 40 at the end"
+          },
+          "refs": [
+            "gravitus-facepull"
+          ]
+        },
+        {
+          "id": "shrug",
+          "name": "Shrugging",
+          "phase": "Rotate",
+          "looks": "The shoulders rise toward the ears at the end of the pull.",
+          "fix": "Use less load. Set the shoulders down first, then pull.",
+          "why": "When the shoulders rise, the upper traps take over.",
+          "pose": {
+            "scapula": {
+              "elevation": 1.8
+            }
+          },
+          "detect": {
+            "metric": "scapElevation",
+            "bad": "> 0.3"
+          },
+          "refs": [
+            "gravitus-facepull",
+            "breakingmuscle-facepull"
+          ]
+        },
+        {
+          "id": "lean",
+          "name": "Leaning back",
+          "phase": "Rotate",
+          "looks": "The trunk tips back to bring the hands to the face.",
+          "fix": "Use less load and keep the trunk still.",
+          "why": "The body weight moves the load, and the rear shoulders do less.",
+          "pose": {
+            "trunk": -20
+          },
+          "detect": {
+            "metric": "trunk",
+            "bad": "< -8"
+          },
+          "refs": [
+            "gravitus-facepull",
+            "breakingmuscle-facepull"
+          ]
+        }
+      ],
+      "variations": [
+        {
+          "id": "kneeling-overhand",
+          "name": "Overhand grip",
+          "stage": "overhand",
+          "note": "Palms down, knuckles on top, thumbs in. At the face the palms point forward.",
+          "why": "The NSCA teaches the face pull with palms down, and Breaking Muscle does too. Studies of similar moves disagree: one found the most rear delt work with palms down, one with palms facing.",
+          "refs": [
+            "nsca-facepull",
+            "breakingmuscle-facepull",
+            "fukunaga2022",
+            "schoenfeld2013"
+          ],
+          "keyframes": [
+            {
+              "t": 0,
+              "phase": "Reach",
+              "trunk": 0,
+              "hipFlex": 5,
+              "kneeFlex": 10,
+              "shoulderFlex": 95,
+              "shoulderAbd": 10,
+              "shoulderRot": 0,
+              "elbowFlex": 5,
+              "forearm": 0,
+              "scapula": {
+                "protraction": 0.5,
+                "elevation": 0.1,
+                "upRot": 15
+              },
+              "note": "One knee down, trunk upright; arms long toward the pulley at eye height, palms down, thumbs in.",
+              "refs": [
+                "nsca-facepull",
+                "breakingmuscle-facepull"
+              ]
+            },
+            {
+              "t": 0.15,
+              "phase": "Pull",
+              "trunk": 0,
+              "hipFlex": 5,
+              "kneeFlex": 10,
+              "shoulderFlex": 45,
+              "shoulderAbd": 80,
+              "shoulderRot": 30,
+              "elbowFlex": 70,
+              "forearm": 0,
+              "scapula": {
+                "protraction": -0.4,
+                "elevation": 0.0,
+                "upRot": 18
+              },
+              "note": "Rope comes straight toward the forehead, palms down; elbows out, level with the shoulders.",
+              "refs": [
+                "nsca-facepull",
+                "breakingmuscle-facepull"
+              ]
+            },
+            {
+              "t": 0.35,
+              "phase": "Rotate",
+              "trunk": 0,
+              "hipFlex": 5,
+              "kneeFlex": 10,
+              "shoulderFlex": 0,
+              "shoulderAbd": 85,
+              "shoulderRot": 75,
+              "elbowFlex": 95,
+              "forearm": -10,
+              "scapula": {
+                "protraction": -0.9,
+                "elevation": -0.1,
+                "upRot": 20
+              },
+              "note": "Forearms turned up: palms forward, thumbs toward the head; fists beside the temples, elbows level with the shoulders.",
+              "refs": [
+                "nsca-facepull",
+                "breakingmuscle-facepull",
+                "landers-facepull"
+              ]
+            },
+            {
+              "t": 0.6,
+              "trunk": 0,
+              "hipFlex": 5,
+              "kneeFlex": 10,
+              "shoulderFlex": 0,
+              "shoulderAbd": 85,
+              "shoulderRot": 75,
+              "elbowFlex": 95,
+              "forearm": -10,
+              "scapula": {
+                "protraction": -0.9,
+                "elevation": -0.1,
+                "upRot": 20
+              }
+            },
+            {
+              "t": 0.8,
+              "phase": "Return",
+              "trunk": 0,
+              "hipFlex": 5,
+              "kneeFlex": 10,
+              "shoulderFlex": 45,
+              "shoulderAbd": 80,
+              "shoulderRot": 30,
+              "elbowFlex": 70,
+              "forearm": 0,
+              "scapula": {
+                "protraction": -0.4,
+                "elevation": 0.0,
+                "upRot": 18
+              },
+              "note": "On the way back, the same halfway position: elbows still high and wide.",
+              "refs": [
+                "nsca-facepull"
+              ]
+            },
+            {
+              "t": 1.0,
+              "trunk": 0,
+              "hipFlex": 5,
+              "kneeFlex": 10,
+              "shoulderFlex": 95,
+              "shoulderAbd": 10,
+              "shoulderRot": 0,
+              "elbowFlex": 5,
+              "forearm": 0,
+              "scapula": {
+                "protraction": 0.5,
+                "elevation": 0.1,
+                "upRot": 15
+              }
+            }
+          ]
+        },
+        {
+          "id": "kneeling-underhand",
+          "name": "Underhand grip",
+          "stage": "underhand",
+          "note": "Palms up, thumbs out toward the knobs. At the face the palms point back.",
+          "why": "In a band pull-apart study, palms up gave the most work for the infraspinatus and the lower traps. Palms down gave the most for the rear delts.",
+          "refs": [
+            "fukunaga2022"
+          ],
+          "keyframes": [
+            {
+              "t": 0,
+              "phase": "Reach",
+              "trunk": 0,
+              "hipFlex": 5,
+              "kneeFlex": 10,
+              "shoulderFlex": 95,
+              "shoulderAbd": 10,
+              "shoulderRot": 0,
+              "elbowFlex": 5,
+              "forearm": 0,
+              "scapula": {
+                "protraction": 0.5,
+                "elevation": 0.1,
+                "upRot": 15
+              },
+              "note": "One knee down, trunk upright; arms long toward the pulley at eye height, palms up, thumbs out.",
+              "refs": [
+                "fukunaga2022"
+              ]
+            },
+            {
+              "t": 0.15,
+              "phase": "Pull",
+              "trunk": 0,
+              "hipFlex": 5,
+              "kneeFlex": 10,
+              "shoulderFlex": 45,
+              "shoulderAbd": 80,
+              "shoulderRot": 30,
+              "elbowFlex": 70,
+              "forearm": 0,
+              "scapula": {
+                "protraction": -0.4,
+                "elevation": 0.0,
+                "upRot": 18
+              },
+              "note": "Rope comes straight toward the forehead, palms toward the face; elbows out, level with the shoulders.",
+              "refs": [
+                "fukunaga2022",
+                "gravitus-facepull"
+              ]
+            },
+            {
+              "t": 0.35,
+              "phase": "Rotate",
+              "trunk": 0,
+              "hipFlex": 5,
+              "kneeFlex": 10,
+              "shoulderFlex": 0,
+              "shoulderAbd": 85,
+              "shoulderRot": 75,
+              "elbowFlex": 95,
+              "forearm": -10,
+              "scapula": {
+                "protraction": -0.9,
+                "elevation": -0.1,
+                "upRot": 20
+              },
+              "note": "Forearms turned up, palms facing back, thumbs out; fists beside the temples, elbows level with the shoulders.",
+              "refs": [
+                "fukunaga2022",
+                "gravitus-facepull"
+              ]
+            },
+            {
+              "t": 0.6,
+              "trunk": 0,
+              "hipFlex": 5,
+              "kneeFlex": 10,
+              "shoulderFlex": 0,
+              "shoulderAbd": 85,
+              "shoulderRot": 75,
+              "elbowFlex": 95,
+              "forearm": -10,
+              "scapula": {
+                "protraction": -0.9,
+                "elevation": -0.1,
+                "upRot": 20
+              }
+            },
+            {
+              "t": 0.8,
+              "phase": "Return",
+              "trunk": 0,
+              "hipFlex": 5,
+              "kneeFlex": 10,
+              "shoulderFlex": 45,
+              "shoulderAbd": 80,
+              "shoulderRot": 30,
+              "elbowFlex": 70,
+              "forearm": 0,
+              "scapula": {
+                "protraction": -0.4,
+                "elevation": 0.0,
+                "upRot": 18
+              },
+              "note": "On the way back, the same halfway position: elbows still high and wide.",
+              "refs": [
+                "fukunaga2022"
+              ]
+            },
+            {
+              "t": 1.0,
+              "trunk": 0,
+              "hipFlex": 5,
+              "kneeFlex": 10,
+              "shoulderFlex": 95,
+              "shoulderAbd": 10,
+              "shoulderRot": 0,
+              "elbowFlex": 5,
+              "forearm": 0,
+              "scapula": {
+                "protraction": 0.5,
+                "elevation": 0.1,
+                "upRot": 15
+              }
+            }
+          ]
+        }
+      ]
     }
   ],
   "easier": [
@@ -204,7 +4819,7 @@
     ],
     "keyframes": [
       {
-        "t": 0.0,
+        "t": 0,
         "phase": "Reach",
         "trunk": 0,
         "hipFlex": 5,
@@ -219,10 +4834,10 @@
           "elevation": 0.1,
           "upRot": 15
         },
-        "note": "Arms long toward the pulley at eye height, palms facing, thumbs back; shoulder blades slightly forward.",
+        "note": "Arms long toward the pulley at eye height, palms facing, thumbs up; shoulder blades slightly forward.",
         "refs": [
           "gravitus-facepull",
-          "breakingmuscle-facepull"
+          "unmc-facepull"
         ]
       },
       {
@@ -263,11 +4878,11 @@
           "elevation": -0.1,
           "upRot": 20
         },
-        "note": "Ends pulled apart, fists beside the temples, knuckles above the elbows; elbows level with the shoulders, shoulder blades squeezed.",
+        "note": "Fists beside the temples, palms facing, thumbs back; knuckles above the elbows, elbows level with the shoulders.",
         "refs": [
           "gravitus-facepull",
           "breakingmuscle-facepull",
-          "reinold2004"
+          "unmc-facepull"
         ]
       },
       {
@@ -302,7 +4917,10 @@
           "elevation": 0.0,
           "upRot": 18
         },
-        "note": "On the way back, the same halfway position: elbows still high and wide."
+        "note": "On the way back, the same halfway position: elbows still high and wide.",
+        "refs": [
+          "gravitus-facepull"
+        ]
       },
       {
         "t": 1.0,
@@ -346,27 +4964,271 @@
         "good": "below 0.2"
       }
     ],
-    "basis": "End position matches the prone horizontal abduction with external rotation tested in reinold2004 and ekstrom2003; hand position effect from fukunaga2022 (band pull-apart). Scapular upward rotation near 20° at 85° abduction from ludewig2009 rhythm, estimated. Few studies test the face pull itself (zhu2025, model-based), so joint angles are mainly coaching convention.",
+    "basis": "Postures from coaching and university sources (Gravitus, UNMC, NSCA, Breaking Muscle). No source gives the distance between the fists; about 44 cm follows from fists beside the temples. The effect of the hand position is from fukunaga2022 and schoenfeld2013. Studies of the face pull itself are few (zhu2025, a model).",
     "variations": [
       {
         "id": "overhand",
         "name": "Overhand grip",
         "stage": "overhand",
-        "note": "Palms down, knuckles on top, thumbs in toward the rope's middle. The path and finish stay the same.",
-        "why": "Some coaches teach it and it feels natural to many lifters. A thumbs-up grip worked the rear delts and rotator cuff slightly more than palms down in a rear-delt study.",
+        "note": "Palms down, knuckles on top, thumbs in. At the face the palms point forward.",
+        "why": "The NSCA teaches the face pull with palms down, and Breaking Muscle does too. Studies of similar moves disagree: one found the most rear delt work with palms down, one with palms facing.",
         "refs": [
-          "gymshark-facepull",
+          "nsca-facepull",
+          "breakingmuscle-facepull",
+          "fukunaga2022",
           "schoenfeld2013"
+        ],
+        "keyframes": [
+          {
+            "t": 0,
+            "phase": "Reach",
+            "trunk": 0,
+            "hipFlex": 5,
+            "kneeFlex": 10,
+            "shoulderFlex": 95,
+            "shoulderAbd": 10,
+            "shoulderRot": 0,
+            "elbowFlex": 5,
+            "forearm": 0,
+            "scapula": {
+              "protraction": 0.5,
+              "elevation": 0.1,
+              "upRot": 15
+            },
+            "note": "Arms long toward the pulley at eye height, palms down, thumbs in; shoulder blades slightly forward.",
+            "refs": [
+              "nsca-facepull",
+              "breakingmuscle-facepull"
+            ]
+          },
+          {
+            "t": 0.15,
+            "phase": "Pull",
+            "trunk": 0,
+            "hipFlex": 5,
+            "kneeFlex": 10,
+            "shoulderFlex": 45,
+            "shoulderAbd": 80,
+            "shoulderRot": 30,
+            "elbowFlex": 70,
+            "forearm": 0,
+            "scapula": {
+              "protraction": -0.4,
+              "elevation": 0.0,
+              "upRot": 18
+            },
+            "note": "Rope comes straight toward the forehead, palms down; elbows out, level with the shoulders.",
+            "refs": [
+              "nsca-facepull",
+              "breakingmuscle-facepull"
+            ]
+          },
+          {
+            "t": 0.35,
+            "phase": "Rotate",
+            "trunk": 0,
+            "hipFlex": 5,
+            "kneeFlex": 10,
+            "shoulderFlex": 0,
+            "shoulderAbd": 85,
+            "shoulderRot": 75,
+            "elbowFlex": 95,
+            "forearm": -10,
+            "scapula": {
+              "protraction": -0.9,
+              "elevation": -0.1,
+              "upRot": 20
+            },
+            "note": "Forearms turned up: palms forward, thumbs toward the head; fists beside the temples, elbows level with the shoulders.",
+            "refs": [
+              "nsca-facepull",
+              "breakingmuscle-facepull",
+              "landers-facepull"
+            ]
+          },
+          {
+            "t": 0.6,
+            "trunk": 0,
+            "hipFlex": 5,
+            "kneeFlex": 10,
+            "shoulderFlex": 0,
+            "shoulderAbd": 85,
+            "shoulderRot": 75,
+            "elbowFlex": 95,
+            "forearm": -10,
+            "scapula": {
+              "protraction": -0.9,
+              "elevation": -0.1,
+              "upRot": 20
+            }
+          },
+          {
+            "t": 0.8,
+            "phase": "Return",
+            "trunk": 0,
+            "hipFlex": 5,
+            "kneeFlex": 10,
+            "shoulderFlex": 45,
+            "shoulderAbd": 80,
+            "shoulderRot": 30,
+            "elbowFlex": 70,
+            "forearm": 0,
+            "scapula": {
+              "protraction": -0.4,
+              "elevation": 0.0,
+              "upRot": 18
+            },
+            "note": "On the way back, the same halfway position: elbows still high and wide.",
+            "refs": [
+              "nsca-facepull"
+            ]
+          },
+          {
+            "t": 1.0,
+            "trunk": 0,
+            "hipFlex": 5,
+            "kneeFlex": 10,
+            "shoulderFlex": 95,
+            "shoulderAbd": 10,
+            "shoulderRot": 0,
+            "elbowFlex": 5,
+            "forearm": 0,
+            "scapula": {
+              "protraction": 0.5,
+              "elevation": 0.1,
+              "upRot": 15
+            }
+          }
         ]
       },
       {
         "id": "underhand",
         "name": "Underhand grip",
         "stage": "underhand",
-        "note": "Palms up, thumbs out toward the knobs. Finish with the hands turned back beside the head.",
-        "why": "Palms-up pulls raised infraspinatus and lower trapezius activity, so it suits shoulder-health work.",
+        "note": "Palms up, thumbs out toward the knobs. At the face the palms point back.",
+        "why": "In a band pull-apart study, palms up gave the most work for the infraspinatus and the lower traps. Palms down gave the most for the rear delts.",
         "refs": [
           "fukunaga2022"
+        ],
+        "keyframes": [
+          {
+            "t": 0,
+            "phase": "Reach",
+            "trunk": 0,
+            "hipFlex": 5,
+            "kneeFlex": 10,
+            "shoulderFlex": 95,
+            "shoulderAbd": 10,
+            "shoulderRot": 0,
+            "elbowFlex": 5,
+            "forearm": 0,
+            "scapula": {
+              "protraction": 0.5,
+              "elevation": 0.1,
+              "upRot": 15
+            },
+            "note": "Arms long toward the pulley at eye height, palms up, thumbs out; shoulder blades slightly forward.",
+            "refs": [
+              "fukunaga2022"
+            ]
+          },
+          {
+            "t": 0.15,
+            "phase": "Pull",
+            "trunk": 0,
+            "hipFlex": 5,
+            "kneeFlex": 10,
+            "shoulderFlex": 45,
+            "shoulderAbd": 80,
+            "shoulderRot": 30,
+            "elbowFlex": 70,
+            "forearm": 0,
+            "scapula": {
+              "protraction": -0.4,
+              "elevation": 0.0,
+              "upRot": 18
+            },
+            "note": "Rope comes straight toward the forehead, palms toward the face; elbows out, level with the shoulders.",
+            "refs": [
+              "fukunaga2022",
+              "gravitus-facepull"
+            ]
+          },
+          {
+            "t": 0.35,
+            "phase": "Rotate",
+            "trunk": 0,
+            "hipFlex": 5,
+            "kneeFlex": 10,
+            "shoulderFlex": 0,
+            "shoulderAbd": 85,
+            "shoulderRot": 75,
+            "elbowFlex": 95,
+            "forearm": -10,
+            "scapula": {
+              "protraction": -0.9,
+              "elevation": -0.1,
+              "upRot": 20
+            },
+            "note": "Forearms turned up, palms facing back, thumbs out; fists beside the temples, elbows level with the shoulders.",
+            "refs": [
+              "fukunaga2022",
+              "gravitus-facepull"
+            ]
+          },
+          {
+            "t": 0.6,
+            "trunk": 0,
+            "hipFlex": 5,
+            "kneeFlex": 10,
+            "shoulderFlex": 0,
+            "shoulderAbd": 85,
+            "shoulderRot": 75,
+            "elbowFlex": 95,
+            "forearm": -10,
+            "scapula": {
+              "protraction": -0.9,
+              "elevation": -0.1,
+              "upRot": 20
+            }
+          },
+          {
+            "t": 0.8,
+            "phase": "Return",
+            "trunk": 0,
+            "hipFlex": 5,
+            "kneeFlex": 10,
+            "shoulderFlex": 45,
+            "shoulderAbd": 80,
+            "shoulderRot": 30,
+            "elbowFlex": 70,
+            "forearm": 0,
+            "scapula": {
+              "protraction": -0.4,
+              "elevation": 0.0,
+              "upRot": 18
+            },
+            "note": "On the way back, the same halfway position: elbows still high and wide.",
+            "refs": [
+              "fukunaga2022"
+            ]
+          },
+          {
+            "t": 1.0,
+            "trunk": 0,
+            "hipFlex": 5,
+            "kneeFlex": 10,
+            "shoulderFlex": 95,
+            "shoulderAbd": 10,
+            "shoulderRot": 0,
+            "elbowFlex": 5,
+            "forearm": 0,
+            "scapula": {
+              "protraction": 0.5,
+              "elevation": 0.1,
+              "upRot": 15
+            }
+          }
         ]
       }
     ]
@@ -398,18 +5260,129 @@
       "url": "https://doi.org/10.37190/abb/217836"
     },
     {
-      "key": "franke2015",
-      "cite": "Franke RdA, Botton CE, Rodrigues R, Pinto RS, Lima CS. Analysis of anterior, middle and posterior deltoid activation during single and multijoint exercises. J Sports Med Phys Fitness. 2015;55(7-8):714-721.",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/24947920/"
-    },
-    {
       "key": "ludewig2009",
       "cite": "Ludewig PM, Phadke V, Braman JP, Hassett DR, Cieminski CJ, LaPrade RF. Motion of the shoulder complex during multiplanar humeral elevation. J Bone Joint Surg Am. 2009;91(2):378-389.",
       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2657311/"
     },
     {
-      "key": "nsca2016",
-      "cite": "Haff GG, Triplett NT, eds. Essentials of Strength Training and Conditioning. 4th ed. Champaign, IL: Human Kinetics; 2016. Chapter 15, exercise technique."
+      "key": "gravitus-facepull",
+      "cite": "Gravitus. Face pull: form, pulley height, grip and weight. Accessed 2026-11-27.",
+      "url": "https://gravitus.com/guides/exercises/face-pull/"
+    },
+    {
+      "key": "breakingmuscle-facepull",
+      "cite": "Breaking Muscle. How to do the face pull. Accessed 2026-11-27.",
+      "url": "https://breakingmuscle.com/face-pull/"
+    },
+    {
+      "key": "schoenfeld2013",
+      "cite": "Schoenfeld BJ, et al. Effect of hand position on EMG activity of the posterior shoulder musculature during a horizontal abduction exercise. J Strength Cond Res. 2013;27(10):2644-2649.",
+      "url": "https://journals.lww.com/nsca-jscr/fulltext/2013/10000/effect_of_hand_position_on_emg_activity_of_the.2.aspx"
+    },
+    {
+      "key": "gymshark-facepull",
+      "cite": "Gymshark. How to do face pulls. Accessed 2026-11-27.",
+      "url": "https://www.gymshark.com/blog/article/how-to-do-face-pulls"
+    },
+    {
+      "key": "unmc-facepull",
+      "cite": "University of Nebraska Medical Center, Center for Healthy Living. Cable face pulls (video transcript). Accessed 2026-12-23.",
+      "url": "https://www.unmc.edu/cfhl/_documents/cable_face_pulls_transcript.txt"
+    },
+    {
+      "key": "nsca-facepull",
+      "cite": "National Strength and Conditioning Association. Face pull (machine). Kinetic Select, from Exercise Technique Manual for Resistance Training, 3rd ed. Accessed 2026-12-23.",
+      "url": "https://www.nsca.com/education/articles/kinetic-select/face-pull-machine"
+    },
+    {
+      "key": "landers-facepull",
+      "cite": "Landers C. Cuban-style face pull. Excerpt from Building Strength and Muscle After 50. Human Kinetics. Accessed 2026-12-23.",
+      "url": "https://us.humankinetics.com/blogs/excerpt/cuban-style-face-pull"
+    },
+    {
+      "key": "healthline-facepull",
+      "cite": "Healthline. Face pulls: how to, muscles worked and form tips. Accessed 2026-12-23.",
+      "url": "https://www.healthline.com/health/face-pulls"
+    },
+    {
+      "key": "aerobis-band-facepull",
+      "cite": "Aerobis. Face pulls with resistance bands. Accessed 2026-12-23.",
+      "url": "https://aerobis.com/blogs/fitness/face-pulls-with-resistance-bands"
+    },
+    {
+      "key": "fitnessvolt-band-facepull",
+      "cite": "Fitness Volt. Resistance band face pulls. Accessed 2026-12-23.",
+      "url": "https://fitnessvolt.com/resistance-band-face-pulls/"
+    },
+    {
+      "key": "physitrack-band-facepull",
+      "cite": "Physitrack. Resisted face pull (exercise band). Accessed 2026-12-23.",
+      "url": "https://us.physitrack.com/home-exercise-video/resisted-face-pull-%2528exercise-band%2529"
+    },
+    {
+      "key": "prehab-seated-facepull",
+      "cite": "The Prehab Guys. Long sitting face pull, band. Accessed 2026-12-23.",
+      "url": "https://theprehabguys.com/vimeo-video/long-sitting-face-pull-band/"
+    },
+    {
+      "key": "bodybuilding-seated-facepull",
+      "cite": "Bodybuilding.com. Seated face pull. Accessed 2026-12-23.",
+      "url": "https://bodybuilding.com/exercises/low-pulley-row-to-neck"
+    },
+    {
+      "key": "physitrack-onearm-facepull",
+      "cite": "Physitrack. Cable machine single arm face pull. Accessed 2026-12-23.",
+      "url": "https://au.physitrack.com/home-exercise-video/cable-machine-single-arm-face-pull"
+    },
+    {
+      "key": "musclewiki-onearm-facepull",
+      "cite": "MuscleWiki. Cable single arm face pull. Accessed 2026-12-23.",
+      "url": "https://musclewiki.com/exercise/cable-single-arm-face-pull"
+    },
+    {
+      "key": "rep-dumbbell-facepull",
+      "cite": "REP Fitness. How to do dumbbell face pulls: proper form, muscles worked, and variations. Accessed 2026-12-23.",
+      "url": "https://repfitness.com/blogs/training/how-to-do-dumbbell-face-pulls"
+    },
+    {
+      "key": "physitrack-strap-facepull",
+      "cite": "Physitrack. TRX face pull. Accessed 2026-12-23.",
+      "url": "https://ca.physitrack.com/home-exercise-video/trx-%2522face-pull%2522"
+    },
+    {
+      "key": "motra-strap-facepull",
+      "cite": "Motra. Suspension trainer face pull. Accessed 2026-12-23.",
+      "url": "https://motra.com/exercises/trxFacePull"
+    },
+    {
+      "key": "trainwell-strap-facepull",
+      "cite": "Trainwell. TRX face pull. Accessed 2026-12-23.",
+      "url": "https://www.trainwell.net/exercises/trx-face-pull"
+    },
+    {
+      "key": "calisthenics-ring-facepull",
+      "cite": "Calisthenics.com. Ring face pull. Accessed 2026-12-23.",
+      "url": "https://calisthenics.com/exercise/ring-face-pull-2/"
+    },
+    {
+      "key": "calixpert-ring-facepull",
+      "cite": "Calixpert. How to do face pull in rings. Accessed 2026-12-23.",
+      "url": "https://www.calixpert.com/exercises/face-pull-in-rings"
+    },
+    {
+      "key": "calisteniapp-ring-facepull",
+      "cite": "Calisteniapp. Face pull on rings. Accessed 2026-12-23.",
+      "url": "https://calisteniapp.com/exercises/face_pull_on_rings/EX288"
+    },
+    {
+      "key": "bodbot-ring-facepull",
+      "cite": "BodBot. Face pulls on gymnastic rings. Accessed 2026-12-23.",
+      "url": "https://www.bodbot.com/Exercises/956/Face-Pulls-on-Gymnastic-Rings"
+    },
+    {
+      "key": "gymreapers-band-facepull",
+      "cite": "Gymreapers. Face pulls with bands. Accessed 2026-12-23.",
+      "url": "https://uk.gymreapers.com/blogs/news/face-pulls-with-bands"
     }
   ],
   "confidence": "medium"
