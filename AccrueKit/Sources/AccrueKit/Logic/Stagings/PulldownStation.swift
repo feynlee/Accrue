@@ -62,12 +62,11 @@ struct PulldownStationStaging: BodyStaging {
     /// How far a hanging handle can tip off the square line of its cable, in degrees.
     static let tip = 38.0
     /// How far the wrist can bend to the side on a handle that tips, and on the rope (degrees).
-    static let give = 12.0, ropeGive = 22.0
+    static let give = 16.0, ropeGive = 22.0
     /// The slope of the grips of a wide lever machine.
     static let leverSlope = 0.35
-    /// How far to the front and the back of the line to the wheel two crossed arms point, and how
-    /// far their middle is to the front, so that the arm at the back is free of the head.
-    static let passing = 0.3, leading = 0.12
+    /// How far to the front and the back of the line to the wheel two crossed arms point.
+    static let passing = 0.23
     /// The ring of a stirrup, from its grip.
     static let ring = 0.13
     /// A neck bent more than this lets the bar pass behind the head.
@@ -159,7 +158,7 @@ struct PulldownStationStaging: BodyStaging {
         // Where the pull comes from.
         var ends: [String: V] = [:]
         var column = -1.0
-        let ahead = setup.crossed ? 0.6 : setup.behind ? 0.3 : setup.base == .floor ? 0.4 : setup.base == .knees ? 0.48 : setup.handle == .stirrups ? 0.38 : [.vHandle, .rope].contains(setup.handle) ? 0.33 : 0.25
+        let ahead = setup.crossed ? 0.72 : setup.behind ? 0.3 : setup.base == .floor ? 0.4 : setup.base == .knees ? 0.48 : setup.handle == .stirrups ? 0.38 : [.vHandle, .rope].contains(setup.handle) ? 0.33 : 0.25
         let wheel = V(0, -ahead, Self.top - 0.2)
         switch setup.rig {
         case .wheel:
@@ -449,7 +448,10 @@ struct PulldownStationStaging: BodyStaging {
         // Shoulders that stay up at the chest push the elbows away from the ribs.
         // So does a trunk that turns toward the working arm.
         let shrugged = max(0, (pose.scapula?.elevation ?? 0) - 1), turned = max(0, pose.angles["trunkRot"] ?? 0)
-        let raised = shrugged * 0.6 + turned / 30 * 0.5
+        // Under a lever's fixed grip a smaller push keeps the wrist straight.
+        var leverUnder = false
+        if case .lever = setup.rig { leverUnder = setup.grip == .under }
+        let raised = shrugged * 0.6 + turned / 30 * (leverUnder ? 0.25 : 0.5)
         guard shoulders.count == 2 else { return at }
         var mid = (shoulders[0] + shoulders[1]) * 0.5
         mid.x = 0
@@ -477,7 +479,7 @@ struct PulldownStationStaging: BodyStaging {
                 if setup.rig == .band { target.x = shoulder.x / 2 }
                 // Crossed arms pass each other, the right one in front.
                 let level = shoulder + (target - shoulder).unit * body.reach(s, grip, bend: Self.long)
-                if setup.crossed { target.y -= Self.leading + m * Self.passing }
+                if setup.crossed { target.y -= m * Self.passing }
                 let far = shoulder + (target - shoulder).unit * body.reach(s, grip, bend: Self.long)
                 let end = near + thorax * V(-m * setup.half, 0, 0)
                 at.hands[s] = way(u, from: far, to: end, g, h, beside: setup.half > 0.14)
@@ -528,9 +530,12 @@ struct PulldownStationStaging: BodyStaging {
             }
         }
         if setup.arms == .right, let idle, setup.base != .knees, let hip = h["femur.l"], let knee = h["shin.l"] {
-            // The free hand lies on the thigh, behind the pad.
+            // The free hand lies on the thigh, between the pad and the belly. On a lever machine the
+            // trunk leans forward, so the hand lies farther out.
+            var out = 0.06, inward = 1.2
+            if case .lever = setup.rig { (out, inward) = (0.1, 1.0) }
             let along = (knee - hip).unit
-            body.press("l", idle, at: hip + (knee - hip) * 0.42 + V(0.04, 0, 0.083), fingers: (along + V(-0.7, 0, 0)).unit,
+            body.press("l", idle, at: hip + (knee - hip) * 0.31 + V(out, 0, 0.084), fingers: (along + V(-inward, 0, 0)).unit,
                        normal: V(0, 0, 1), pole: V(1, 0.4, -0.1), &g, h)
         }
         h = body.place(g, root: root)
