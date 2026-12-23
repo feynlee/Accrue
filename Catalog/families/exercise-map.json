@@ -151,7 +151,7 @@
  "0024": {
   "family": "squat",
   "name": "barbell bench front squat",
-  "subtype": "front",
+  "subtype": "front-box",
   "equipment": "barbell"
  },
  "0025": {
@@ -296,6 +296,7 @@
  "0046": {
   "family": "squat",
   "name": "barbell hack squat",
+  "subtype": "hack",
   "equipment": "barbell"
  },
  "0047": {
@@ -713,11 +714,13 @@
   "equipment": "barbell",
   "mods": {
    "tempo": "explosive"
-  }
+  },
+  "subtype": "speed"
  },
  "0102": {
   "family": "squat",
   "name": "barbell squat (on knees)",
+  "subtype": "kneel",
   "equipment": "barbell"
  },
  "0103": {
@@ -969,11 +972,13 @@
   "name": "biceps narrow pull-ups",
   "mods": {
    "grip": "close"
-  }
+  },
+  "subtype": "chin-up-close"
  },
  "0140": {
   "family": "pull-up",
-  "name": "biceps pull-up"
+  "name": "biceps pull-up",
+  "subtype": "chin-up"
  },
  "0142": {
   "family": "plank",
@@ -1731,7 +1736,8 @@
   "name": "chin-ups (narrow parallel grip)",
   "mods": {
    "grip": "close"
-  }
+  },
+  "subtype": "neutral-close"
  },
  "0255": {
   "family": "mobility-flow",
@@ -1918,7 +1924,7 @@
  "0291": {
   "family": "squat",
   "name": "dumbbell bench squat",
-  "subtype": "box",
+  "subtype": "chair",
   "equipment": "dumbbell"
  },
  "0292": {
@@ -2874,7 +2880,7 @@
  "0412": {
   "family": "squat",
   "name": "dumbbell squat (back on stability ball wall)",
-  "subtype": "wall-sit",
+  "subtype": "ball-wall",
   "equipment": "dumbbell"
  },
  "0413": {
@@ -3063,7 +3069,7 @@
  "0435": {
   "family": "squat",
   "name": "dumbbell sumo squat (back on stability ball wall)",
-  "subtype": "wall-sit",
+  "subtype": "ball-wall-sumo",
   "equipment": "dumbbell",
   "mods": {
    "stance": "sumo"
@@ -3204,7 +3210,8 @@
  },
  "0461": {
   "family": "squat",
-  "name": "frog squat"
+  "name": "frog squat",
+  "subtype": "frog"
  },
  "0462": {
   "family": "stretch-general",
@@ -3220,11 +3227,13 @@
  },
  "0466": {
   "family": "pull-up",
-  "name": "gironda sternum chin"
+  "name": "gironda sternum chin",
+  "subtype": "gironda"
  },
  "0467": {
   "family": "pull-up",
-  "name": "gorilla chin"
+  "name": "gorilla chin",
+  "subtype": "gorilla"
  },
  "0468": {
   "family": "push-up",
@@ -3747,7 +3756,7 @@
  "0558": {
   "family": "pull-up",
   "name": "kipping muscle up",
-  "subtype": "muscle-up"
+  "subtype": "kipping-muscle-up"
  },
  "0559": {
   "family": "stretch-glute-hip",
@@ -4195,7 +4204,7 @@
  "0624": {
   "family": "squat",
   "name": "march sit (wall)",
-  "subtype": "wall-sit"
+  "subtype": "wall-march"
  },
  "0625": {
   "family": "crunch-sit-up",
@@ -4208,7 +4217,8 @@
   "name": "mixed grip chin-up",
   "mods": {
    "grip": "underhand"
-  }
+  },
+  "subtype": "mixed"
  },
  "0628": {
   "family": "hip-abduction",
@@ -4275,6 +4285,7 @@
  "0638": {
   "family": "pull-up",
   "name": "one arm chin-up",
+  "subtype": "one-arm",
   "mods": {
    "side": "single",
    "grip": "underhand"
@@ -4337,7 +4348,8 @@
   "name": "pull up (neutral grip)",
   "mods": {
    "grip": "neutral"
-  }
+  },
+  "subtype": "neutral"
  },
  "0652": {
   "family": "pull-up",
@@ -4442,7 +4454,8 @@
  },
  "0670": {
   "family": "pull-up",
-  "name": "rear pull-up"
+  "name": "rear pull-up",
+  "subtype": "behind-neck"
  },
  "0672": {
   "family": "dip",
@@ -4463,7 +4476,8 @@
   "name": "reverse grip pull-up",
   "mods": {
    "grip": "underhand"
-  }
+  },
+  "subtype": "chin-up"
  },
  "0675": {
   "family": "back-extension",
@@ -4481,7 +4495,8 @@
  },
  "0678": {
   "family": "pull-up",
-  "name": "rocky pull-up pulldown"
+  "name": "rocky pull-up pulldown",
+  "subtype": "rocky"
  },
  "0679": {
   "family": "pilates-mat",
@@ -4527,7 +4542,8 @@
  },
  "0688": {
   "family": "pull-up",
-  "name": "scapular pull-up"
+  "name": "scapular pull-up",
+  "subtype": "scapular"
  },
  "0689": {
   "family": "lying-leg-raise",
@@ -4690,7 +4706,8 @@
  },
  "0720": {
   "family": "pull-up",
-  "name": "side-to-side chin"
+  "name": "side-to-side chin",
+  "subtype": "side-to-side"
  },
  "0721": {
   "family": "stretch-wrist-forearm",
@@ -4802,7 +4819,8 @@
   "equipment": "machine",
   "mods": {
    "grip": "close"
-  }
+  },
+  "subtype": "hack-machine-close"
  },
  "0742": {
   "family": "calf-raise",
@@ -4812,7 +4830,8 @@
  "0743": {
   "family": "squat",
   "name": "sled hack squat",
-  "equipment": "machine"
+  "equipment": "machine",
+  "subtype": "hack-machine"
  },
  "0744": {
   "family": "leg-press",
@@ -5065,7 +5084,8 @@
  "0784": {
   "family": "squat",
   "name": "squat (with band)",
-  "equipment": "band"
+  "equipment": "band",
+  "subtype": "band"
  },
  "0785": {
   "family": "jumping-jack",
@@ -5257,7 +5277,8 @@
  },
  "0822": {
   "family": "squat",
-  "name": "twist squat"
+  "name": "twist squat",
+  "subtype": "twist"
  },
  "0823": {
   "family": "crunch-sit-up",
@@ -5357,7 +5378,8 @@
  "0841": {
   "family": "pull-up",
   "name": "weighted pull-up",
-  "equipment": "weighted"
+  "equipment": "weighted",
+  "subtype": "weighted"
  },
  "0842": {
   "family": "pullover",
@@ -5995,7 +6017,7 @@
  "0970": {
   "family": "pull-up",
   "name": "band assisted pull-up",
-  "subtype": "assisted",
+  "subtype": "band-assisted",
   "equipment": "band"
  },
  "0971": {
@@ -6254,6 +6276,7 @@
  "1003": {
   "family": "squat",
   "name": "band squat row",
+  "subtype": "row",
   "equipment": "band"
  },
  "10031": {
@@ -6274,7 +6297,8 @@
  "1004": {
   "family": "squat",
   "name": "band squat",
-  "equipment": "band"
+  "equipment": "band",
+  "subtype": "band"
  },
  "10040": {
   "family": "front-raise",
@@ -6447,7 +6471,8 @@
  "10092": {
   "family": "squat",
   "name": "barbell core squat",
-  "equipment": "barbell"
+  "equipment": "barbell",
+  "subtype": "front-core"
  },
  "10093": {
   "family": "woodchop-rotation",
@@ -6485,7 +6510,8 @@
  "10097": {
   "family": "squat",
   "name": "weighted plate side up squat",
-  "equipment": "plate"
+  "equipment": "plate",
+  "subtype": "plate-side-up"
  },
  "1010": {
   "family": "deadlift",
@@ -6751,7 +6777,7 @@
  "10191": {
   "family": "squat",
   "name": "clock goblet squat",
-  "subtype": "front",
+  "subtype": "clock",
   "equipment": "dumbbell"
  },
  "10192": {
@@ -7006,6 +7032,7 @@
  "10384": {
   "family": "squat",
   "name": "weighted sandbag squat",
+  "subtype": "bear-hug",
   "equipment": "sandbag"
  },
  "10385": {
@@ -7102,7 +7129,7 @@
  "10438": {
   "family": "pull-up",
   "name": "alternating dead hang",
-  "subtype": "hang",
+  "subtype": "alternating-hang",
   "mods": {
    "side": "alternating"
   }
@@ -7110,7 +7137,7 @@
  "10439": {
   "family": "pull-up",
   "name": "two ropes climb",
-  "subtype": "rope-climb",
+  "subtype": "two-rope-climb",
   "equipment": "battle-rope"
  },
  "1044": {
@@ -7674,7 +7701,7 @@
  "10660": {
   "family": "pull-up",
   "name": "resistance band assisted single arm pull up",
-  "subtype": "assisted",
+  "subtype": "band-one-arm",
   "equipment": "band",
   "mods": {
    "side": "single"
@@ -7683,7 +7710,7 @@
  "10661": {
   "family": "pull-up",
   "name": "ring resistance band assisted single arm pull up",
-  "subtype": "assisted",
+  "subtype": "ring-band-one-arm",
   "equipment": "suspension",
   "mods": {
    "side": "single"
@@ -7692,6 +7719,7 @@
  "10662": {
   "family": "pull-up",
   "name": "ring rocky pull up pulldown",
+  "subtype": "rocky",
   "equipment": "suspension"
  },
  "10663": {
@@ -7861,7 +7889,7 @@
  "10731": {
   "family": "pull-up",
   "name": "l sit rope climb",
-  "subtype": "rope-climb",
+  "subtype": "l-sit-rope-climb",
   "equipment": "battle-rope"
  },
  "10732": {
@@ -8383,7 +8411,8 @@
  "10868": {
   "family": "squat",
   "name": "bosu ball squat",
-  "equipment": "bosu"
+  "equipment": "bosu",
+  "subtype": "bosu"
  },
  "10869": {
   "family": "single-leg-squat",
@@ -8432,6 +8461,7 @@
  "1088": {
   "family": "pull-up",
   "name": "suspension pull up",
+  "subtype": "suspension",
   "equipment": "suspension"
  },
  "10882": {
@@ -8474,7 +8504,7 @@
  "10902": {
   "family": "pull-up",
   "name": "eccentric single arm pull up",
-  "subtype": "negative",
+  "subtype": "one-arm-negative",
   "mods": {
    "side": "single",
    "tempo": "negative"
@@ -8483,7 +8513,7 @@
  "10903": {
   "family": "pull-up",
   "name": "resistance band assisted single arm pull up v. 2",
-  "subtype": "assisted",
+  "subtype": "band-one-arm",
   "equipment": "band",
   "mods": {
    "side": "single"
@@ -8574,7 +8604,8 @@
  },
  "10914": {
   "family": "squat",
-  "name": "bodyweight quarter squat"
+  "name": "bodyweight quarter squat",
+  "subtype": "quarter"
  },
  "10915": {
   "family": "single-leg-rdl",
@@ -8657,7 +8688,7 @@
  "10926": {
   "family": "squat",
   "name": "standing wall slide quarter squat hold",
-  "subtype": "wall-sit",
+  "subtype": "wall-slide",
   "mods": {
    "position": "standing",
    "tempo": "isometric"
@@ -8744,12 +8775,13 @@
  "1094": {
   "family": "pull-up",
   "name": "suspension self assisted pull up",
-  "subtype": "assisted",
+  "subtype": "suspension-assisted",
   "equipment": "suspension"
  },
  "10948": {
   "family": "pull-up",
-  "name": "scapular pull up swing"
+  "name": "scapular pull up swing",
+  "subtype": "scapular"
  },
  "10949": {
   "family": "biceps-curl",
@@ -8888,7 +8920,8 @@
  },
  "11015": {
   "family": "pull-up",
-  "name": "scapular pull up v. 2"
+  "name": "scapular pull up v. 2",
+  "subtype": "scapular"
  },
  "11016": {
   "family": "overhead-press",
@@ -9386,6 +9419,7 @@
  "1127": {
   "family": "pull-up",
   "name": "suspender pull up v. 2",
+  "subtype": "suspension",
   "equipment": "suspension"
  },
  "11270": {
@@ -9585,7 +9619,7 @@
  "11316": {
   "family": "squat",
   "name": "standing wall slide half squat",
-  "subtype": "wall-sit",
+  "subtype": "wall-slide",
   "mods": {
    "position": "standing"
   }
@@ -9679,7 +9713,8 @@
  "1143": {
   "family": "squat",
   "name": "suspender squat",
-  "equipment": "suspension"
+  "equipment": "suspension",
+  "subtype": "suspension"
  },
  "11436": {
   "family": "triceps-extension",
@@ -9712,7 +9747,7 @@
  "11451": {
   "family": "squat",
   "name": "standing wall slide half squat hold",
-  "subtype": "wall-sit",
+  "subtype": "wall-slide",
   "mods": {
    "position": "standing",
    "tempo": "isometric"
@@ -10036,6 +10071,7 @@
  "11714": {
   "family": "pull-up",
   "name": "bodyweight rope pull up",
+  "subtype": "rope-pull-up",
   "equipment": "battle-rope"
  },
  "11715": {
@@ -10176,6 +10212,7 @@
  "11784": {
   "family": "squat",
   "name": "explosive hang squat",
+  "subtype": "explosive",
   "mods": {
    "tempo": "explosive"
   }
@@ -10469,7 +10506,7 @@
  "1198": {
   "family": "pull-up",
   "name": "jumping pull up",
-  "subtype": "assisted",
+  "subtype": "jumping",
   "mods": {
    "tempo": "explosive"
   }
@@ -10719,7 +10756,8 @@
   "equipment": "machine",
   "mods": {
    "position": "seated"
-  }
+  },
+  "subtype": "lever-seated"
  },
  "1233": {
   "family": "biceps-curl",
@@ -11386,14 +11424,16 @@
   "name": "chin-up",
   "mods": {
    "grip": "underhand"
-  }
+  },
+  "subtype": "chin-up"
  },
  "1327": {
   "family": "pull-up",
   "name": "close grip chin-up",
   "mods": {
    "grip": "close"
-  }
+  },
+  "subtype": "chin-up-close"
  },
  "1328": {
   "family": "rear-delt-fly",
@@ -11610,7 +11650,7 @@
  "1357": {
   "family": "pull-up",
   "name": "one handed hang",
-  "subtype": "hang",
+  "subtype": "one-hand-hang",
   "mods": {
    "side": "single"
   }
@@ -11679,6 +11719,7 @@
  "1367": {
   "family": "pull-up",
   "name": "wide grip rear pull-up",
+  "subtype": "behind-neck",
   "mods": {
    "grip": "wide"
   }
@@ -12098,7 +12139,8 @@
   "name": "wide grip pull-up",
   "mods": {
    "grip": "wide"
-  }
+  },
+  "subtype": "wide"
  },
  "1430": {
   "family": "dip",
@@ -12132,12 +12174,14 @@
  "1434": {
   "family": "squat",
   "name": "smith low bar squat",
-  "equipment": "smith-machine"
+  "equipment": "smith-machine",
+  "subtype": "low-bar"
  },
  "1435": {
   "family": "squat",
   "name": "barbell low bar squat",
-  "equipment": "barbell"
+  "equipment": "barbell",
+  "subtype": "low-bar"
  },
  "1436": {
   "family": "squat",
@@ -12211,7 +12255,7 @@
  "1446": {
   "family": "squat",
   "name": "barbell zercher squat hold",
-  "subtype": "front",
+  "subtype": "zercher-hold",
   "equipment": "barbell",
   "mods": {
    "tempo": "isometric"
@@ -12601,7 +12645,8 @@
  "1514": {
   "family": "squat",
   "name": "barbell quarter squat",
-  "equipment": "barbell"
+  "equipment": "barbell",
+  "subtype": "quarter"
  },
  "1515": {
   "family": "deadlift",
@@ -12770,11 +12815,13 @@
  "1540": {
   "family": "squat",
   "name": "barbell squat to shoulder press",
+  "subtype": "press",
   "equipment": "barbell"
  },
  "1541": {
   "family": "squat",
   "name": "barbell squat to upright row (thighs)",
+  "subtype": "upright-row",
   "equipment": "barbell"
  },
  "1542": {
@@ -12916,7 +12963,7 @@
  "1562": {
   "family": "squat",
   "name": "exercise ball wall squat",
-  "subtype": "wall-sit",
+  "subtype": "ball-wall",
   "equipment": "stability-ball"
  },
  "1563": {
@@ -12985,7 +13032,7 @@
  "1572": {
   "family": "squat",
   "name": "lever seated one leg wide squat",
-  "subtype": "sumo",
+  "subtype": "lever-seated-single",
   "equipment": "machine",
   "mods": {
    "position": "seated",
@@ -13005,7 +13052,7 @@
  "1574": {
   "family": "squat",
   "name": "lever seated wide squat",
-  "subtype": "sumo",
+  "subtype": "lever-seated-wide",
   "equipment": "machine",
   "mods": {
    "position": "seated",
@@ -13047,7 +13094,8 @@
   "equipment": "machine",
   "mods": {
    "side": "single"
-  }
+  },
+  "subtype": "hack-machine-single"
  },
  "1580": {
   "family": "squat",
@@ -13123,11 +13171,12 @@
   }
  },
  "1591": {
-  "family": "squat",
+  "family": "box-jump",
   "name": "single leg push off",
   "mods": {
    "side": "single"
-  }
+  },
+  "subtype": "single-leg"
  },
  "1592": {
   "family": "jump-squat-tuck",
@@ -13140,7 +13189,8 @@
  },
  "1593": {
   "family": "squat",
-  "name": "sit squat"
+  "name": "sit squat",
+  "subtype": "box"
  },
  "1594": {
   "family": "squat",
@@ -13204,7 +13254,7 @@
  "1603": {
   "family": "squat",
   "name": "weighted exercise ball wall squat",
-  "subtype": "wall-sit",
+  "subtype": "ball-wall",
   "equipment": "weighted"
  },
  "1604": {
@@ -13602,6 +13652,7 @@
  "1655": {
   "family": "squat",
   "name": "dumbbell biceps curl squat",
+  "subtype": "curl",
   "equipment": "dumbbell"
  },
  "1656": {
@@ -13860,12 +13911,12 @@
  "1685": {
   "family": "squat",
   "name": "squat to overhead reach",
-  "subtype": "overhead"
+  "subtype": "reach"
  },
  "1686": {
   "family": "squat",
   "name": "squat to overhead reach with twist",
-  "subtype": "overhead"
+  "subtype": "reach-twist"
  },
  "1687": {
   "family": "mobility-flow",
@@ -13969,7 +14020,8 @@
  "1705": {
   "family": "squat",
   "name": "squat on bosu ball",
-  "equipment": "bosu"
+  "equipment": "bosu",
+  "subtype": "bosu"
  },
  "1706": {
   "family": "plank",
@@ -14062,6 +14114,7 @@
  "1717": {
   "family": "squat",
   "name": "cable squat row (with rope attachment)",
+  "subtype": "row",
   "equipment": "cable-stack"
  },
  "1718": {
@@ -14425,7 +14478,8 @@
  },
  "1763": {
   "family": "pull-up",
-  "name": "shoulder grip pull-up"
+  "name": "shoulder grip pull-up",
+  "subtype": "shoulder-width"
  },
  "1764": {
   "family": "hanging-leg-raise",
@@ -15004,14 +15058,16 @@
   "name": "hammer grip pull up on dip cage",
   "mods": {
    "grip": "neutral"
-  }
+  },
+  "subtype": "neutral"
  },
  "1866": {
   "family": "pull-up",
   "name": "wide grip pull up on dip cage",
   "mods": {
    "grip": "wide"
-  }
+  },
+  "subtype": "wide"
  },
  "1867": {
   "family": "hip-adduction",
@@ -15024,7 +15080,8 @@
  "1868": {
   "family": "squat",
   "name": "barbell low bar squat (with rack)",
-  "equipment": "barbell"
+  "equipment": "barbell",
+  "subtype": "low-bar"
  },
  "1869": {
   "family": "hip-abduction",
@@ -15877,7 +15934,8 @@
  "1992": {
   "family": "squat",
   "name": "sled full hack squat",
-  "equipment": "machine"
+  "equipment": "machine",
+  "subtype": "hack-machine-full"
  },
  "2071": {
   "family": "hip-thrust-bridge",
@@ -16260,7 +16318,8 @@
  "2153": {
   "family": "squat",
   "name": "resistance band full squat",
-  "equipment": "band"
+  "equipment": "band",
+  "subtype": "band"
  },
  "2154": {
   "family": "hip-thrust-bridge",
@@ -16918,7 +16977,8 @@
  "2345": {
   "family": "squat",
   "name": "sled hack squat legs (form check)",
-  "equipment": "machine"
+  "equipment": "machine",
+  "subtype": "hack-machine"
  },
  "2346": {
   "family": "dip",
@@ -17275,7 +17335,7 @@
  "2431": {
   "family": "squat",
   "name": "dumbbell sumo squat off benches",
-  "subtype": "sumo",
+  "subtype": "sumo-raised",
   "equipment": "dumbbell",
   "mods": {
    "stance": "sumo"
@@ -17799,7 +17859,8 @@
  "2720": {
   "family": "squat",
   "name": "strongman squats with platform",
-  "equipment": "plate"
+  "equipment": "plate",
+  "subtype": "deficit"
  },
  "2721": {
   "family": "strongman-event",
@@ -18000,7 +18061,7 @@
  "2751": {
   "family": "squat",
   "name": "kettlebell dumbbell sumo squat off stepbox",
-  "subtype": "sumo",
+  "subtype": "sumo-raised",
   "equipment": "kettlebell",
   "mods": {
    "stance": "sumo"
@@ -18016,7 +18077,8 @@
  "2753": {
   "family": "squat",
   "name": "kettlebell resistance band full squat from deficit",
-  "equipment": "kettlebell"
+  "equipment": "kettlebell",
+  "subtype": "deficit-band"
  },
  "2754": {
   "family": "hip-thrust-bridge",
@@ -18248,11 +18310,13 @@
  "2803": {
   "family": "squat",
   "name": "dumbbell supported squat",
+  "subtype": "supported",
   "equipment": "dumbbell"
  },
  "2804": {
   "family": "squat",
   "name": "dumbbell supported squat v. 2",
+  "subtype": "supported",
   "equipment": "dumbbell"
  },
  "2805": {
@@ -18361,7 +18425,7 @@
  "2835": {
   "family": "squat",
   "name": "cable narrow chair stand up",
-  "subtype": "box",
+  "subtype": "chair",
   "equipment": "cable-stack",
   "mods": {
    "grip": "close"
@@ -19099,6 +19163,7 @@
  "2976": {
   "family": "squat",
   "name": "landmine squat and press",
+  "subtype": "landmine-press",
   "equipment": "landmine"
  },
  "2978": {
@@ -19132,7 +19197,8 @@
   "equipment": "weighted",
   "mods": {
    "grip": "neutral"
-  }
+  },
+  "subtype": "weighted-neutral"
  },
  "2987": {
   "family": "pull-up",
@@ -19140,7 +19206,8 @@
   "equipment": "weighted",
   "mods": {
    "grip": "close"
-  }
+  },
+  "subtype": "weighted-chin-up-close"
  },
  "2988": {
   "family": "mobility-flow",
@@ -19196,7 +19263,7 @@
  "2997": {
   "family": "pull-up",
   "name": "band assisted pull up v. 3",
-  "subtype": "assisted",
+  "subtype": "band-assisted",
   "equipment": "assisted"
  },
  "2998": {
@@ -19507,7 +19574,8 @@
  },
  "3119": {
   "family": "squat",
-  "name": "potty squat"
+  "name": "potty squat",
+  "subtype": "hold"
  },
  "3120": {
   "family": "calf-raise",
@@ -19583,7 +19651,8 @@
  },
  "3132": {
   "family": "squat",
-  "name": "potty squat with support"
+  "name": "potty squat with support",
+  "subtype": "hold"
  },
  "3141": {
   "family": "dead-bug-bird-dog",
@@ -19687,11 +19756,13 @@
  },
  "3167": {
   "family": "squat",
-  "name": "bodyweight squatting row (with towel)"
+  "name": "bodyweight squatting row (with towel)",
+  "subtype": "row-towel"
  },
  "3168": {
   "family": "squat",
-  "name": "bodyweight squatting row"
+  "name": "bodyweight squatting row",
+  "subtype": "row-towel"
  },
  "3171": {
   "family": "punch",
@@ -19751,7 +19822,8 @@
   "equipment": "barbell",
   "mods": {
    "position": "hanging"
-  }
+  },
+  "subtype": "bar-bells"
  },
  "3185": {
   "family": "bench-press",
@@ -19904,6 +19976,7 @@
  "3221": {
   "family": "squat",
   "name": "half knee bends (male)",
+  "subtype": "half",
   "mods": {
    "position": "kneeling"
   }
@@ -20220,7 +20293,7 @@
  "3286": {
   "family": "pull-up",
   "name": "weighted muscle up",
-  "subtype": "muscle-up",
+  "subtype": "weighted-muscle-up",
   "equipment": "weighted"
  },
  "3287": {
@@ -20239,6 +20312,7 @@
  "3290": {
   "family": "pull-up",
   "name": "weighted one hand pull up",
+  "subtype": "weighted-one-arm",
   "equipment": "weighted",
   "mods": {
    "side": "single"
@@ -20255,7 +20329,8 @@
  },
  "3293": {
   "family": "pull-up",
-  "name": "archer pull up"
+  "name": "archer pull up",
+  "subtype": "archer"
  },
  "3294": {
   "family": "push-up",
@@ -20345,13 +20420,13 @@
  "3311": {
   "family": "squat",
   "name": "barbell front squat (from blocks)",
-  "subtype": "front",
+  "subtype": "pin-front",
   "equipment": "barbell"
  },
  "3312": {
   "family": "pull-up",
   "name": "weighted muscle up (on bar)",
-  "subtype": "muscle-up",
+  "subtype": "weighted-muscle-up",
   "equipment": "weighted"
  },
  "3313": {
@@ -20693,7 +20768,7 @@
   }
  },
  "3365": {
-  "family": "squat",
+  "family": "single-leg-squat",
   "name": "hawaiian squat"
  },
  "3366": {
@@ -20875,7 +20950,8 @@
   "name": "narrow squat from deficit",
   "mods": {
    "grip": "close"
-  }
+  },
+  "subtype": "deficit-narrow"
  },
  "3393": {
   "family": "lying-leg-raise",
@@ -21036,7 +21112,8 @@
  },
  "3418": {
   "family": "pull-up",
-  "name": "l-pull-up"
+  "name": "l-pull-up",
+  "subtype": "l-sit"
  },
  "3419": {
   "family": "lever-hold",
@@ -21342,7 +21419,7 @@
  "3487": {
   "family": "pull-up",
   "name": "pull up with bent knee between chairs",
-  "subtype": "assisted",
+  "subtype": "chairs-bent-knee",
   "mods": {
    "position": "kneeling"
   }
@@ -21596,7 +21673,8 @@
  "3530": {
   "family": "squat",
   "name": "barbell banded squat",
-  "equipment": "barbell"
+  "equipment": "barbell",
+  "subtype": "bar-bands"
  },
  "3531": {
   "family": "punch",
@@ -21623,7 +21701,8 @@
  },
  "3535": {
   "family": "squat",
-  "name": "bodyweight pulse squat"
+  "name": "bodyweight pulse squat",
+  "subtype": "pulse"
  },
  "3536": {
   "family": "row",
@@ -21736,7 +21815,7 @@
  "3550": {
   "family": "pull-up",
   "name": "seated pull up between chairs",
-  "subtype": "assisted",
+  "subtype": "chairs-seated",
   "mods": {
    "position": "seated"
   }
@@ -21919,6 +21998,7 @@
  "3579": {
   "family": "squat",
   "name": "kettlebell deck squat",
+  "subtype": "deck",
   "equipment": "kettlebell"
  },
  "3580": {
@@ -22465,7 +22545,7 @@
  "3692": {
   "family": "squat",
   "name": "dumbbell goblet box squat",
-  "subtype": "front",
+  "subtype": "goblet-box",
   "equipment": "dumbbell"
  },
  "3693": {
@@ -22567,6 +22647,7 @@
  "3707": {
   "family": "squat",
   "name": "dumbbell press squat (thighs)",
+  "subtype": "press",
   "equipment": "dumbbell"
  },
  "3708": {
@@ -22703,7 +22784,7 @@
  "3727": {
   "family": "squat",
   "name": "barbell front bench squat",
-  "subtype": "front",
+  "subtype": "front-box",
   "equipment": "barbell"
  },
  "3728": {
@@ -22946,6 +23027,7 @@
  "3770": {
   "family": "squat",
   "name": "band squat with single arm row",
+  "subtype": "row-single",
   "equipment": "band",
   "mods": {
    "side": "single"
@@ -23075,6 +23157,7 @@
  "3786": {
   "family": "squat",
   "name": "resistance band squat with single arm row",
+  "subtype": "row-single",
   "equipment": "band",
   "mods": {
    "side": "single"
@@ -23278,7 +23361,7 @@
  "3832": {
   "family": "pull-up",
   "name": "handboard slope hang",
-  "subtype": "hang"
+  "subtype": "board-hang"
  },
  "3833": {
   "family": "wrist-forearm",
@@ -23293,12 +23376,12 @@
  "3835": {
   "family": "pull-up",
   "name": "handboard hang with 90 degree elbow",
-  "subtype": "hang"
+  "subtype": "board-90"
  },
  "3836": {
   "family": "pull-up",
   "name": "handboard hang with 135 degree elbow",
-  "subtype": "hang"
+  "subtype": "board-135"
  },
  "3838": {
   "family": "crunch-sit-up",
@@ -23373,12 +23456,14 @@
  "3856": {
   "family": "squat",
   "name": "resistance band smith squat",
-  "equipment": "smith-machine"
+  "equipment": "smith-machine",
+  "subtype": "bar-bands"
  },
  "3857": {
   "family": "squat",
   "name": "resistance band cable squat",
-  "equipment": "band"
+  "equipment": "band",
+  "subtype": "band-low"
  },
  "3858": {
   "family": "row",
@@ -23443,7 +23528,8 @@
  },
  "3867": {
   "family": "squat",
-  "name": "duck walk"
+  "name": "duck walk",
+  "subtype": "duck-walk"
  },
  "3868": {
   "family": "chest-fly",
@@ -23792,7 +23878,8 @@
  },
  "3927": {
   "family": "squat",
-  "name": "squat tip toe"
+  "name": "squat tip toe",
+  "subtype": "tiptoe"
  },
  "3928": {
   "family": "single-leg-rdl",
@@ -24561,7 +24648,8 @@
  "4064": {
   "family": "squat",
   "name": "barbell squat with chains",
-  "equipment": "barbell"
+  "equipment": "barbell",
+  "subtype": "bar-chains"
  },
  "4065": {
   "family": "overhead-press",
@@ -24808,7 +24896,7 @@
  "4100": {
   "family": "squat",
   "name": "sled wide hack squat",
-  "subtype": "sumo",
+  "subtype": "hack-machine-wide",
   "equipment": "machine",
   "mods": {
    "grip": "wide"
@@ -24826,7 +24914,8 @@
   "equipment": "weighted",
   "mods": {
    "grip": "underhand"
-  }
+  },
+  "subtype": "weighted-chin-up"
  },
  "4103": {
   "family": "shrug",
@@ -25085,6 +25174,7 @@
  "4137": {
   "family": "squat",
   "name": "band squat twist",
+  "subtype": "band-twist",
   "equipment": "band"
  },
  "4138": {
@@ -25368,7 +25458,7 @@
  "4177": {
   "family": "pull-up",
   "name": "hanging scapular shrug",
-  "subtype": "hang",
+  "subtype": "scapular",
   "mods": {
    "position": "hanging"
   }
@@ -25376,12 +25466,14 @@
  "4178": {
   "family": "squat",
   "name": "barbell elevated heel squat",
-  "equipment": "barbell"
+  "equipment": "barbell",
+  "subtype": "heels"
  },
  "4179": {
   "family": "squat",
   "name": "smith banded full squat",
-  "equipment": "smith-machine"
+  "equipment": "smith-machine",
+  "subtype": "bar-bands"
  },
  "4180": {
   "family": "pullover",
@@ -25398,7 +25490,8 @@
   "equipment": "weighted",
   "mods": {
    "grip": "underhand"
-  }
+  },
+  "subtype": "weighted-chin-up"
  },
  "4182": {
   "family": "rear-delt-fly",
@@ -25559,7 +25652,7 @@
  "4206": {
   "family": "pull-up",
   "name": "band assisted chin up (from knee)",
-  "subtype": "assisted",
+  "subtype": "band-knee",
   "equipment": "band",
   "mods": {
    "position": "kneeling",
@@ -25632,7 +25725,7 @@
  "4216": {
   "family": "pull-up",
   "name": "climbing monkey bars",
-  "subtype": "rope-climb"
+  "subtype": "monkey-bars"
  },
  "4217": {
   "family": "lat-pulldown",
@@ -25646,14 +25739,13 @@
  "4218": {
   "family": "squat",
   "name": "safety bar front squat",
-  "subtype": "front",
   "equipment": "barbell"
  },
  "4219": {
   "family": "squat",
   "name": "safety bar elevated heel squat",
-  "subtype": "front",
-  "equipment": "barbell"
+  "equipment": "barbell",
+  "subtype": "safety-bar-heels"
  },
  "4220": {
   "family": "foam-roll",
@@ -25914,8 +26006,9 @@
   "subtype": "hamstring-bridge"
  },
  "4256": {
-  "family": "squat",
-  "name": "stepdown squat"
+  "family": "step-up",
+  "name": "stepdown squat",
+  "subtype": "step-down"
  },
  "4257": {
   "family": "agility-drill",
@@ -26324,7 +26417,8 @@
   "equipment": "barbell",
   "mods": {
    "tempo": "isometric"
-  }
+  },
+  "subtype": "pause"
  },
  "4363": {
   "family": "single-leg-squat",
@@ -26548,7 +26642,8 @@
  "4398": {
   "family": "squat",
   "name": "resistance band squat",
-  "equipment": "band"
+  "equipment": "band",
+  "subtype": "band"
  },
  "4399": {
   "family": "yoga-pose",
@@ -26646,6 +26741,7 @@
  "4415": {
   "family": "pull-up",
   "name": "band resisted chin up",
+  "subtype": "band-resisted",
   "equipment": "band",
   "mods": {
    "grip": "underhand"
@@ -26659,7 +26755,7 @@
  "4417": {
   "family": "squat",
   "name": "sumo squat floor touch",
-  "subtype": "sumo",
+  "subtype": "floor-touch",
   "mods": {
    "stance": "sumo"
   }
@@ -27176,7 +27272,7 @@
  "4499": {
   "family": "squat",
   "name": "bodyweight full squat with overhead press",
-  "subtype": "overhead"
+  "subtype": "press"
  },
  "4500": {
   "family": "mobility-flow",
@@ -27439,11 +27535,13 @@
  },
  "4560": {
   "family": "squat",
-  "name": "body extension"
+  "name": "body extension",
+  "subtype": "extension"
  },
  "4561": {
   "family": "squat",
-  "name": "bodyweight elevated heel squat"
+  "name": "bodyweight elevated heel squat",
+  "subtype": "heels"
  },
  "4562": {
   "family": "lunge-split-squat",
@@ -27860,9 +27958,10 @@
   }
  },
  "4629": {
-  "family": "squat",
+  "family": "row",
   "name": "dumbbell renegade row to squat",
-  "equipment": "dumbbell"
+  "equipment": "dumbbell",
+  "subtype": "renegade"
  },
  "4630": {
   "family": "mobility-flow",
@@ -28146,7 +28245,7 @@
  "4703": {
   "family": "squat",
   "name": "bodyweight full squat with overhead press (version 2)",
-  "subtype": "overhead"
+  "subtype": "press"
  },
  "4706": {
   "family": "box-jump",
@@ -28181,7 +28280,7 @@
  "4716": {
   "family": "pull-up",
   "name": "assisted chin up (low bar position)",
-  "subtype": "assisted",
+  "subtype": "squat-supported",
   "equipment": "assisted",
   "mods": {
    "grip": "underhand"
@@ -28190,13 +28289,13 @@
  "4717": {
   "family": "pull-up",
   "name": "assisted commando pull up",
-  "subtype": "assisted",
+  "subtype": "commando",
   "equipment": "assisted"
  },
  "4718": {
   "family": "pull-up",
   "name": "band assisted chin up",
-  "subtype": "assisted",
+  "subtype": "band-chin-up",
   "equipment": "assisted",
   "mods": {
    "grip": "underhand"
@@ -28240,6 +28339,7 @@
  "4724": {
   "family": "pull-up",
   "name": "chin up (in squatting position)",
+  "subtype": "squat-supported",
   "mods": {
    "grip": "underhand"
   }
@@ -28247,7 +28347,7 @@
  "4725": {
   "family": "pull-up",
   "name": "chin up (isometric and negative)",
-  "subtype": "negative",
+  "subtype": "negative-hold",
   "mods": {
    "grip": "underhand",
    "tempo": "negative"
@@ -28255,7 +28355,8 @@
  },
  "4726": {
   "family": "pull-up",
-  "name": "commando pull up"
+  "name": "commando pull up",
+  "subtype": "commando"
  },
  "4727": {
   "family": "crunch-sit-up",
@@ -28334,7 +28435,7 @@
  "4738": {
   "family": "squat",
   "name": "dumbbell goblet squat and biceps curl",
-  "subtype": "front",
+  "subtype": "goblet-curl",
   "equipment": "dumbbell"
  },
  "4739": {
@@ -28437,7 +28538,7 @@
  "4752": {
   "family": "squat",
   "name": "dumbbell side bench squat",
-  "subtype": "box",
+  "subtype": "side-bench",
   "equipment": "dumbbell"
  },
  "4753": {
@@ -28579,7 +28680,7 @@
  "4773": {
   "family": "pull-up",
   "name": "narrow seated chin up",
-  "subtype": "assisted",
+  "subtype": "seated",
   "mods": {
    "position": "seated",
    "grip": "close"
@@ -28615,7 +28716,7 @@
  "4780": {
   "family": "pull-up",
   "name": "seated chin up (low bar position)",
-  "subtype": "assisted",
+  "subtype": "seated",
   "mods": {
    "position": "seated",
    "grip": "underhand"
@@ -28624,7 +28725,7 @@
  "4781": {
   "family": "pull-up",
   "name": "seated chin up",
-  "subtype": "assisted",
+  "subtype": "seated",
   "mods": {
    "position": "seated",
    "grip": "underhand"
@@ -28633,7 +28734,7 @@
  "4782": {
   "family": "pull-up",
   "name": "seated commando pull up",
-  "subtype": "assisted",
+  "subtype": "seated-commando",
   "mods": {
    "position": "seated"
   }
@@ -28641,7 +28742,7 @@
  "4783": {
   "family": "pull-up",
   "name": "seated pull up (legs elevated)",
-  "subtype": "assisted",
+  "subtype": "seated-raised",
   "mods": {
    "position": "seated"
   }
@@ -28649,7 +28750,7 @@
  "4784": {
   "family": "pull-up",
   "name": "seated pull up (low bar position)",
-  "subtype": "assisted",
+  "subtype": "seated",
   "mods": {
    "position": "seated"
   }
@@ -28657,7 +28758,7 @@
  "4785": {
   "family": "pull-up",
   "name": "seated pull up",
-  "subtype": "assisted",
+  "subtype": "seated",
   "mods": {
    "position": "seated"
   }
@@ -28665,7 +28766,7 @@
  "4786": {
   "family": "squat",
   "name": "side bench squat",
-  "subtype": "box"
+  "subtype": "side-bench"
  },
  "4787": {
   "family": "side-bend",
@@ -28743,7 +28844,8 @@
  },
  "4797": {
   "family": "squat",
-  "name": "supported squat"
+  "name": "supported squat",
+  "subtype": "supported"
  },
  "4798": {
   "family": "back-extension",
@@ -28792,7 +28894,7 @@
  "4806": {
   "family": "pull-up",
   "name": "wide seated pull up",
-  "subtype": "assisted",
+  "subtype": "seated",
   "mods": {
    "position": "seated",
    "grip": "wide"
@@ -28831,7 +28933,7 @@
  "4816": {
   "family": "squat",
   "name": "dumbbell goblet 2 sec hold squat",
-  "subtype": "front",
+  "subtype": "goblet-pause",
   "equipment": "dumbbell",
   "mods": {
    "tempo": "isometric"
@@ -29040,7 +29142,7 @@
  "4848": {
   "family": "squat",
   "name": "barbell pin front squat",
-  "subtype": "front",
+  "subtype": "pin-front",
   "equipment": "barbell"
  },
  "4849": {
@@ -29405,7 +29507,7 @@
  "4909": {
   "family": "squat",
   "name": "side to wide squat",
-  "subtype": "sumo",
+  "subtype": "side-to-wide",
   "mods": {
    "grip": "wide"
   }
@@ -29436,7 +29538,7 @@
  "4913": {
   "family": "pull-up",
   "name": "narrow top half pull up",
-  "subtype": "negative",
+  "subtype": "top-half",
   "mods": {
    "grip": "close"
   }
@@ -29479,7 +29581,7 @@
  "4920": {
   "family": "pull-up",
   "name": "leg assisted ring pull up",
-  "subtype": "assisted",
+  "subtype": "ring-leg-assisted",
   "equipment": "suspension"
  },
  "4921": {
@@ -29705,7 +29807,7 @@
  "4970": {
   "family": "pull-up",
   "name": "assisted chin up (squat position)",
-  "subtype": "assisted",
+  "subtype": "squat-supported",
   "equipment": "assisted",
   "mods": {
    "grip": "underhand"
@@ -29800,7 +29902,7 @@
  "4983": {
   "family": "pull-up",
   "name": "top pull up hold",
-  "subtype": "negative",
+  "subtype": "top-hold",
   "mods": {
    "tempo": "isometric"
   }
@@ -29892,7 +29994,7 @@
  "5004": {
   "family": "squat",
   "name": "suspension sumo squat",
-  "subtype": "sumo",
+  "subtype": "suspension-sumo",
   "equipment": "suspension",
   "mods": {
    "stance": "sumo"
@@ -29929,6 +30031,7 @@
  "5008": {
   "family": "pull-up",
   "name": "suspension chin up",
+  "subtype": "suspension",
   "equipment": "suspension",
   "mods": {
    "grip": "underhand"
@@ -29985,7 +30088,8 @@
   "equipment": "barbell",
   "mods": {
    "tempo": "pause"
-  }
+  },
+  "subtype": "pause"
  },
  "5023": {
   "family": "lying-leg-raise",
@@ -30257,7 +30361,7 @@
  "5066": {
   "family": "squat",
   "name": "dumbbell squat to overhead press",
-  "subtype": "overhead",
+  "subtype": "press",
   "equipment": "dumbbell"
  },
  "5067": {
@@ -30996,6 +31100,7 @@
  "5236": {
   "family": "pull-up",
   "name": "bent arms chin up",
+  "subtype": "top-hold",
   "mods": {
    "grip": "underhand"
   }
@@ -31153,7 +31258,8 @@
  "5301": {
   "family": "squat",
   "name": "kettlebell full squat from deficit",
-  "equipment": "kettlebell"
+  "equipment": "kettlebell",
+  "subtype": "deficit-hang"
  },
  "5302": {
   "family": "balance",
@@ -31281,7 +31387,7 @@
  "5335": {
   "family": "squat",
   "name": "kettlebell swing clean grip front squat overhead press",
-  "subtype": "front",
+  "subtype": "swing-clean-press",
   "equipment": "kettlebell"
  },
  "5336": {
@@ -31721,14 +31827,16 @@
   "name": "shoulder width neutral grip pull up",
   "mods": {
    "grip": "neutral"
-  }
+  },
+  "subtype": "neutral"
  },
  "5474": {
   "family": "pull-up",
   "name": "supinated narrow grip pull up",
   "mods": {
    "grip": "close"
-  }
+  },
+  "subtype": "chin-up-close"
  },
  "5476": {
   "family": "hip-thrust-bridge",
@@ -31756,7 +31864,8 @@
   "name": "close grip pull up",
   "mods": {
    "grip": "close"
-  }
+  },
+  "subtype": "close"
  },
  "5480": {
   "family": "stretch-calf",
@@ -31805,7 +31914,7 @@
  "5496": {
   "family": "squat",
   "name": "kettlebell elevated goblet squat",
-  "subtype": "front",
+  "subtype": "front-heels",
   "equipment": "kettlebell"
  },
  "5497": {
@@ -31866,7 +31975,8 @@
  "5522": {
   "family": "pull-up",
   "name": "ring pull up",
-  "equipment": "suspension"
+  "equipment": "suspension",
+  "subtype": "rings"
  },
  "5524": {
   "family": "face-pull",
@@ -31902,7 +32012,7 @@
  "5529": {
   "family": "squat",
   "name": "weighted full squat with overhead press",
-  "subtype": "overhead",
+  "subtype": "press",
   "equipment": "weighted"
  },
  "5537": {
@@ -32131,6 +32241,7 @@
  "5659": {
   "family": "squat",
   "name": "barbell anderson squat",
+  "subtype": "pin",
   "equipment": "barbell"
  },
  "5660": {
@@ -32264,6 +32375,7 @@
  "5701": {
   "family": "squat",
   "name": "barbell pin squat",
+  "subtype": "pin",
   "equipment": "barbell"
  },
  "5702": {
@@ -32355,7 +32467,7 @@
  "5801": {
   "family": "pull-up",
   "name": "band assisted muscle up",
-  "subtype": "assisted",
+  "subtype": "band-muscle-up",
   "equipment": "band"
  },
  "5803": {
@@ -33038,7 +33150,8 @@
  },
  "6006": {
   "family": "squat",
-  "name": "half squat side reach"
+  "name": "half squat side reach",
+  "subtype": "side-reach"
  },
  "6007": {
   "family": "stretch-quad-hip-flexor",
@@ -33218,6 +33331,7 @@
  "6051": {
   "family": "squat",
   "name": "bottle weighted kneeling squat",
+  "subtype": "kneel",
   "equipment": "weighted",
   "mods": {
    "position": "kneeling"
@@ -33247,6 +33361,7 @@
  "6056": {
   "family": "squat",
   "name": "bottle weighted squatting alternate waves",
+  "subtype": "waves",
   "equipment": "weighted",
   "mods": {
    "side": "alternating"
@@ -33987,7 +34102,8 @@
   "name": "bodyweight slow to explosive squats",
   "mods": {
    "tempo": "explosive"
-  }
+  },
+  "subtype": "slow-explosive"
  },
  "6341": {
   "family": "yoga-pose",
@@ -33996,7 +34112,8 @@
  },
  "6344": {
   "family": "squat",
-  "name": "holding squat"
+  "name": "holding squat",
+  "subtype": "hold"
  },
  "6350": {
   "family": "rear-delt-fly",
@@ -34468,7 +34585,7 @@
  "6558": {
   "family": "squat",
   "name": "dumbbell banded wall sit",
-  "subtype": "wall-sit",
+  "subtype": "wall-sit-band",
   "equipment": "dumbbell"
  },
  "6559": {
@@ -34503,7 +34620,8 @@
  },
  "6600": {
   "family": "squat",
-  "name": "bodyweight supported squat"
+  "name": "bodyweight supported squat",
+  "subtype": "supported"
  },
  "6601": {
   "family": "glute-kickback",
@@ -34620,9 +34738,10 @@
   "equipment": "cable-stack"
  },
  "6744": {
-  "family": "squat",
+  "family": "hip-abduction",
   "name": "resistance band side walk squat",
-  "equipment": "band"
+  "equipment": "band",
+  "subtype": "band-walk"
  },
  "6745": {
   "family": "ankle-foot",
@@ -34931,7 +35050,7 @@
  "6796": {
   "family": "squat",
   "name": "smith sumo chair squat",
-  "subtype": "sumo",
+  "subtype": "sumo-bench",
   "equipment": "smith-machine",
   "mods": {
    "stance": "sumo"
@@ -35151,7 +35270,8 @@
  },
  "6961": {
   "family": "pull-up",
-  "name": "uneven pull up"
+  "name": "uneven pull up",
+  "subtype": "uneven"
  },
  "6964": {
   "family": "overhead-press",
@@ -35329,6 +35449,7 @@
  "7203": {
   "family": "squat",
   "name": "resistance band squat step out",
+  "subtype": "step-out",
   "equipment": "band"
  },
  "7204": {
@@ -35351,6 +35472,7 @@
  "7206": {
   "family": "squat",
   "name": "resistance band lateral step and squat",
+  "subtype": "lateral-step",
   "equipment": "band"
  },
  "7207": {
@@ -35418,7 +35540,8 @@
   "equipment": "suspension",
   "mods": {
    "grip": "wide"
-  }
+  },
+  "subtype": "rings-wide"
  },
  "7229": {
   "family": "plank",
@@ -35540,6 +35663,7 @@
  "7279": {
   "family": "squat",
   "name": "suspension trainer squat power pull",
+  "subtype": "power-pull",
   "equipment": "suspension",
   "mods": {
    "tempo": "explosive"
@@ -35648,7 +35772,8 @@
  "7411": {
   "family": "squat",
   "name": "weighted full squat from deficit",
-  "equipment": "weighted"
+  "equipment": "weighted",
+  "subtype": "deficit"
  },
  "7412": {
   "family": "lunge-split-squat",
@@ -35731,11 +35856,13 @@
  "7512": {
   "family": "pull-up",
   "name": "ring archer pull up",
+  "subtype": "ring-archer",
   "equipment": "suspension"
  },
  "7517": {
   "family": "pull-up",
   "name": "ring one arm pull up",
+  "subtype": "ring-one-arm",
   "equipment": "suspension",
   "mods": {
    "side": "single"
@@ -35757,7 +35884,7 @@
  "7547": {
   "family": "squat",
   "name": "dumbbell goblet sumo squat",
-  "subtype": "front",
+  "subtype": "sumo",
   "equipment": "dumbbell",
   "mods": {
    "stance": "sumo"
@@ -35840,7 +35967,7 @@
  "7558": {
   "family": "squat",
   "name": "wall sit from deficit",
-  "subtype": "wall-sit"
+  "subtype": "wall-sit-raised"
  },
  "7559": {
   "family": "squat",
@@ -35873,7 +36000,7 @@
  "7563": {
   "family": "squat",
   "name": "kettlebell swing clean grip front squat",
-  "subtype": "front",
+  "subtype": "swing-clean",
   "equipment": "kettlebell"
  },
  "7564": {
@@ -35894,11 +36021,13 @@
  "7566": {
   "family": "squat",
   "name": "dumbbell hack squat",
+  "subtype": "hack",
   "equipment": "dumbbell"
  },
  "7577": {
   "family": "squat",
-  "name": "bodyweight heel elevated squat"
+  "name": "bodyweight heel elevated squat",
+  "subtype": "heels"
  },
  "7578": {
   "family": "squat",
@@ -36130,7 +36259,7 @@
  "7751": {
   "family": "squat",
   "name": "kettlebell swing clean grip front squat v. 2",
-  "subtype": "front",
+  "subtype": "swing-clean",
   "equipment": "kettlebell"
  },
  "7839": {
@@ -36355,7 +36484,8 @@
   "name": "wide chin up",
   "mods": {
    "grip": "wide"
-  }
+  },
+  "subtype": "wide-chin-up"
  },
  "8191": {
   "family": "hip-flexion",
@@ -36617,7 +36747,8 @@
  },
  "8374": {
   "family": "squat",
-  "name": "step out from squat"
+  "name": "step out from squat",
+  "subtype": "step-from-squat"
  },
  "8375": {
   "family": "leg-press",
@@ -36694,6 +36825,7 @@
  "8533": {
   "family": "squat",
   "name": "kneeling to standing squat",
+  "subtype": "kneel-stand",
   "mods": {
    "position": "kneeling"
   }
@@ -36728,7 +36860,7 @@
  "8608": {
   "family": "squat",
   "name": "resistance band sumo squat",
-  "subtype": "sumo",
+  "subtype": "band-sumo",
   "equipment": "band",
   "mods": {
    "stance": "sumo"
@@ -37158,7 +37290,8 @@
  },
  "8956": {
   "family": "squat",
-  "name": "heels squat slide wall"
+  "name": "heels squat slide wall",
+  "subtype": "wall-slide"
  },
  "8971": {
   "family": "stretch-glute-hip",
@@ -37441,7 +37574,7 @@
  "9317": {
   "family": "pull-up",
   "name": "seated isometric hold pull up",
-  "subtype": "assisted",
+  "subtype": "seated-hold",
   "mods": {
    "position": "seated",
    "tempo": "isometric"
@@ -37468,7 +37601,7 @@
  "9320": {
   "family": "pull-up",
   "name": "isometric hold close grip chin up",
-  "subtype": "negative",
+  "subtype": "top-hold",
   "mods": {
    "grip": "close",
    "tempo": "isometric"
@@ -37495,7 +37628,7 @@
  "9323": {
   "family": "squat",
   "name": "wide bench air squat",
-  "subtype": "sumo",
+  "subtype": "sumo-bench",
   "mods": {
    "grip": "wide"
   }
@@ -37679,18 +37812,18 @@
  "9510": {
   "family": "pull-up",
   "name": "partner assisted pull up",
-  "subtype": "assisted",
+  "subtype": "partner",
   "equipment": "assisted"
  },
  "9511": {
   "family": "pull-up",
   "name": "box assisted pull up",
-  "subtype": "assisted"
+  "subtype": "box-assisted"
  },
  "9512": {
   "family": "pull-up",
   "name": "box single leg assisted pull up",
-  "subtype": "assisted",
+  "subtype": "box-single",
   "mods": {
    "side": "single"
   }
@@ -37721,6 +37854,7 @@
  "9516": {
   "family": "squat",
   "name": "barbell elevated heel clean grip squat",
+  "subtype": "front-heels",
   "equipment": "barbell"
  },
  "9517": {
@@ -37835,13 +37969,13 @@
  "9690": {
   "family": "squat",
   "name": "dumbbell elevated heel front squat",
-  "subtype": "front",
+  "subtype": "front-heels",
   "equipment": "dumbbell"
  },
  "9691": {
   "family": "squat",
   "name": "bodyweight elevated heel front squat",
-  "subtype": "front"
+  "subtype": "front-heels-body"
  },
  "9692": {
   "family": "jerk-push-press",
@@ -37919,7 +38053,7 @@
  "9702": {
   "family": "squat",
   "name": "bodyweight pulse goblet squat",
-  "subtype": "front"
+  "subtype": "pulse"
  },
  "9703": {
   "family": "overhead-press",

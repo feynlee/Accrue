@@ -6,6 +6,7 @@ import Foundation
 enum LegStagings {
     static func make(_ guide: HowToGuide, _ body: Body3D) -> (any BodyStaging)? {
         switch guide.familyID {
+        case "squat" where WallSitStaging.subtypes.contains(SquatSetup.base(guide.subtypeID) ?? ""): return WallSitStaging(guide, body)
         case "squat", "back-extension": return SquatStaging(guide, body)
         case "calf-raise": return guide.subtypeID == "seated" ? SeatedCalfRaiseStaging(guide, body) : CalfRaiseStaging(guide, body)
         case "lunge-split-squat": return LungeStaging(guide, body)
@@ -179,19 +180,23 @@ enum LegWeights {
         return p
     }
 
-    /// A pair of squat stands behind the lifter: two uprights at `y` with hooks for the bar at
-    /// `height`, each on its own foot that runs back from under the hooks and ends in a cross
-    /// piece. The uprights are inside the plates and outside the hands. Every piece is out at
-    /// the sides, so a lift that has no use for the stands can leave them out by where they are.
-    static func rack(y: Double, height: Double) -> [PropPiece] {
+    /// A half rack in front of the lifter, who has stepped back out of it: two uprights at `y`
+    /// with hooks for the bar at `height` on the side that faces the lifter, spotter arms from the
+    /// uprights to `back` at height `spot`, just under the bar at the bottom of the lift, and a
+    /// floor runner under each arm. The uprights are inside the plates and outside the hands.
+    /// Every piece is out at the sides, so a lift that has no use for the rack can leave it out by
+    /// where its pieces are.
+    static func rack(y: Double, height: Double, spot: Double, back: Double) -> [PropPiece] {
         var p: [PropPiece] = []
         for x in [-0.56, 0.56] {
             p.append(Plan.box(V(x, y, (height + 0.25) / 2), (0.05, 0.05, height + 0.25), .metal))
-            p.append(Plan.box(V(x, y + 0.2, 0.02), (0.07, 0.7, 0.04), .metal))
-            p.append(Plan.box(V(x, y + 0.52, 0.02), (0.4, 0.07, 0.04), .metal))
-            // The hook: a ledge the bar sits on, with a lip in front.
-            p.append(Plan.box(V(x, y - 0.06, height - 0.012), (0.05, 0.07, 0.016), .metal))
-            p.append(Plan.box(V(x, y - 0.09, height + 0.008), (0.05, 0.012, 0.04), .metal))
+            p.append(Plan.box(V(x, (y - 0.48 + back) / 2, 0.02), (0.07, back - y + 0.48, 0.04), .metal))
+            p.append(Plan.box(V(x, y - 0.48, 0.02), (0.4, 0.07, 0.04), .metal))
+            // The hook: a ledge the bar sits on, with a lip on the lifter's side.
+            p.append(Plan.box(V(x, y + 0.06, height - 0.012), (0.05, 0.07, 0.016), .metal))
+            p.append(Plan.box(V(x, y + 0.09, height + 0.008), (0.05, 0.012, 0.04), .metal))
+            // The spotter arm that catches the bar if the lift fails.
+            p.append(Plan.box(V(x, (y + back) / 2, spot), (0.05, back - y, 0.03), .metal))
         }
         return p
     }
@@ -227,6 +232,8 @@ enum LegWeights {
 /// What a lifter holds up over the head on straight arms.
 enum LegOverhead: Sendable, Equatable {
     case bar, dumbbells, hands
+    /// One dumbbell or kettlebell in the right hand; the left arm is held out to the side.
+    case one(kettlebell: Bool)
 }
 
 /// What a standing lifter carries and where: a bar on the upper back or on the front of the
@@ -234,6 +241,25 @@ enum LegOverhead: Sendable, Equatable {
 /// dumbbells (or just the hands) held up overhead, or nothing.
 enum LegLoad: Sendable, Equatable {
     case back, front, goblet(kettlebell: Bool), sides, overhead(LegOverhead), free
+    /// The squat's other holds (LegSquatHolds.swift): a bar in the crooks of the elbows, a
+    /// dumbbell or kettlebell racked on the front of each shoulder (or the right one only), one
+    /// weight hanging between the legs, a plate at the chest or held out in front, the ends of a
+    /// band at the shoulders, hands behind the head, the end of a landmine bar at the chest, a
+    /// bar on the front of the shoulders with the arms held out straight, a trap bar, and a
+    /// safety squat bar on the upper back held by its handles in front.
+    case zercher, racked(kettlebell: Bool, single: Bool), hang(kettlebell: Bool), plate(reach: Bool), band, prisoner,
+         landmine, frankenstein, trapBar, safetyBar
+    /// Holds that fit the arms as another hold does (`proxy`) but draw their own weight: a
+    /// water bottle (at the chest or hanging), a sandbag hugged to the chest, and a
+    /// handle (or a bar in the elbows) on a low cable in front.
+    case bottle(hang: Bool), sandbag, cable(zercher: Bool)
+    /// Arms that move as the keyframes say, for a squat combined with an arm movement (a press,
+    /// a curl, a reach), with a dumbbell closed in each hand or empty hands; and both hands on
+    /// a fixed support in front (the two sides of a door frame) for balance.
+    case keyframed(LegHands), support
+    /// A weight carried along a set way by the hands (LegSquatPaths.swift), and suspension
+    /// straps or a towel round a post.
+    case path(LegPath), straps(LegStrap)
 
     typealias V = Body3D.V
     typealias M = Body3D.M
@@ -255,8 +281,10 @@ enum LegLoad: Sendable, Equatable {
         case .back, .front: return [.barbell]
         case .goblet(let kettlebell): return [kettlebell ? .kettlebell : .dumbbell]
         case .sides, .overhead(.dumbbells): return [.dumbbell]
+        case .overhead(.one(let kettlebell)): return [kettlebell ? .kettlebell : .dumbbell]
         case .overhead(.bar): return [.barbell]
         case .free, .overhead(.hands): return []
+        default: return squatKinds
         }
     }
 
@@ -267,6 +295,7 @@ enum LegLoad: Sendable, Equatable {
         case .back, .front, .overhead(.bar): (radius, square) = (LegWeights.barRadius, 0.6)
         case .goblet(let kettlebell): (radius, square) = (kettlebell ? Self.hornRadius : Self.headRadius, 0)
         case .sides, .free, .overhead: (radius, square) = (LegWeights.dumbbellGrip, 0)
+        default: (radius, square) = squatGrip
         }
         guard let r = body.grip("r", radius: radius, square: square), let l = body.grip("l", radius: radius, square: square)
         else { return nil }
@@ -282,14 +311,23 @@ enum LegLoad: Sendable, Equatable {
         case .goblet, .sides: pose.scapula = nil
         // Shoulder blades turned up under arms that reach overhead.
         case .overhead(.bar), .overhead(.dumbbells): pose.scapula = Scapula(protraction: 0, elevation: 0.5, upRot: 30)
+        case .overhead(.one):
+            // The right arm is fitted overhead by `take`; the left is held out to the side.
+            pose.scapula = Scapula(protraction: 0, elevation: 0.3, upRot: 20)
+            pose.angles.merge(["shoulderAbdL": 70, "shoulderFlexL": 10 + 0.9 * (pose.angles["trunk"] ?? 0),
+                               "shoulderRotL": 0, "elbowFlexL": 10, "forearmL": 0]) { $1 }
         case .overhead(.hands):
-            // Empty arms stay straight up as the trunk leans under them.
+            // Empty arms stay straight up as the trunk leans under them, the shoulder blades
+            // turned up under them as for a bar overhead.
+            pose.scapula = Scapula(protraction: 0, elevation: 0.5, upRot: 30)
             pose.angles["shoulderFlex"] = 172 + 0.9 * (pose.angles["trunk"] ?? 0)
+            pose.angles["elbowFlex"] = 0
         case .free:
             guard let reach else { break }
             pose.scapula = nil
             pose.angles.merge(["shoulderFlex": 8 + 70 * reach + 0.9 * (pose.angles["trunk"] ?? 0), "shoulderAbd": 4,
                                "shoulderRot": 0, "elbowFlex": 10 - 4 * reach, "forearm": 0]) { $1 }
+        default: squatReady(&pose)
         }
     }
 
@@ -308,8 +346,10 @@ enum LegLoad: Sendable, Equatable {
         case .overhead(let what):
             guard what != .hands else { return nil }
             let shoulders = ((rel["humerus.r"] ?? neck) + (rel["humerus.l"] ?? neck)) * 0.5
+            if case .one = what { return (shoulders + V(-0.12, 0.02, 0.5), 0.15) }
             return (shoulders + V(0, 0.02, 0.5), what == .bar ? 0.5 : 0.3)
         case .free: return nil
+        default: return squatLoad(g, rel)
         }
     }
 
@@ -317,6 +357,8 @@ enum LegLoad: Sendable, Equatable {
     /// returns where its pieces are: the middle of the bar, the point between the hands of a
     /// goblet hold, or the right and left dumbbell.
     func take(_ body: Body3D, _ grips: [String: HandGrip], at: V?, _ g: inout [String: M], _ h: [String: V]) -> [V] {
+        // The squat's own holds; a hold with no weight (a band, hands behind the head) has no `at`.
+        if let held = squatTake(body, grips, at: at ?? h["pelvis"] ?? V(0, 0, 0), &g, h) { return held }
         guard let at else { return [] }
         let thorax = g["thorax"] ?? .identity
         var held: [V] = []
@@ -326,6 +368,7 @@ enum LegLoad: Sendable, Equatable {
         if case .overhead = self {
             for (s, m) in [("r", 1.0), ("l", -1.0)] {
                 guard let grip = grips[s], let shoulder = h["humerus.\(s)"] else { continue }
+                if case .overhead(.one) = self, s == "l" { continue }
                 let reach = body.reach(s, grip, bend: 4), out = self == .overhead(.bar) ? at.x - m * Self.overheadGrip - shoulder.x : -m * 0.04
                 top = min(top, shoulder.z + max(0.04, reach * reach - out * out).squareRoot())
             }
@@ -361,12 +404,14 @@ enum LegLoad: Sendable, Equatable {
             case .overhead(.bar):
                 body.hold(s, grip, at: V(at.x - m * Self.overheadGrip, at.y, top), across: V(-m, 0, 0), pole: V(-m, 0.5, -0.3), &g, h)
                 held = [V(at.x, at.y, top)]
-            case .overhead(.dumbbells):
+            case .overhead(.dumbbells), .overhead(.one):
                 guard let shoulder = h["humerus.\(s)"] else { continue }
+                if case .overhead(.one) = self, s == "l" { continue }
                 let point = V(shoulder.x - m * 0.04, at.y, top)
                 body.hold(s, grip, at: point, across: V(-m, 0, 0), pole: V(-m, 0.5, -0.3), &g, h)
                 held.append(point)
             case .free, .overhead(.hands): break
+            default: break
             }
         }
         return held
@@ -377,12 +422,18 @@ enum LegLoad: Sendable, Equatable {
         switch self {
         case .back, .front, .overhead(.bar): return held.first.map { LegWeights.barbell($0) } ?? []
         case .overhead(.dumbbells): return held.flatMap { LegWeights.dumbbell($0, along: V(1, 0, 0)) }
+        case .overhead(.one(let kettlebell)):
+            guard let at = held.first else { return [] }
+            // A kettlebell overhead lies on the back of the forearm.
+            return kettlebell ? PropPlan.kettlebell(handle: at, across: V(1, 0, 0), half: 0.06, toward: V(0, 0.8, -0.6).unit)
+                : LegWeights.dumbbell(at, along: V(1, 0, 0))
         case .goblet(let kettlebell):
             guard let at = held.first else { return [] }
             return kettlebell ? LegWeights.kettlebell(handle: at, halfHorns: Self.halfHorns, radius: Self.hornRadius)
                 : LegWeights.dumbbell(at - V(0, 0, 0.1), along: V(0, 0, 1))
         case .sides: return held.flatMap { LegWeights.dumbbell($0, along: V(0, 1, 0)) }
         case .free, .overhead(.hands): return []
+        default: return squatProps(held)
         }
     }
 
@@ -415,123 +466,546 @@ struct SquatStaging: BodyStaging {
         let grips: [String: HandGrip]
         /// How far behind the middle of the feet the hips may go.
         var sitBack = 0.35
+        /// Whether the knees are pushed out over the toes as they bend (a squat), or only
+        /// point the way the feet do (a good morning, whose knees hardly bend).
+        var overToes = false
+        /// The bar's mass as a share of the body's, for a squat under a loaded bar.
+        var barMass: Double?
+        /// How far the heels stand raised on small plates, in degrees of the foot's tilt.
+        var raise = 0.0
+        /// The floor end of a landmine bar and the bar's length from it to the hands: the hands
+        /// keep to that arc, and the hips sit back or come forward as far as it takes them.
+        var pivot: (at: V, length: Double)?
+        /// The share of the keyframes' trunk lean the lifter keeps.
+        var upright = 1.0
+        /// How low the weight may go: a trap bar's plates stop on the floor.
+        var lowest: Double?
+        /// How low the hips may go: on a bench behind, they stop where they touch it.
+        var seated: Double?
+        /// How far behind the middle of the feet the weight is balanced, for a lifter who leans
+        /// back against a cable that pulls forward.
+        var leanBack = 0.0
+        /// The lean back grows with the depth of the squat, from an eighth of it standing tall: a
+        /// lifter hanging back from a towel stands close to it at the top of the row.
+        var leanWithDepth = false
+        /// How far behind the middle of the feet the weight is balanced once the hips are on a box
+        /// or bench, which then carries part of it: the lifter sits back (Swinton et al. 2012).
+        var seatLean = 0.0
+        /// Hands that hold the end of a band overhead are closed on it.
+        var closed = false
+        /// The low pulley (or band anchor) in front that a cable runs from to the hands.
+        var pulley: V?
+        /// Degrees of knee and hip bend added at the bottom, for a squat that goes deeper than
+        /// its keyframes (fading in with the depth).
+        var deeper = 0.0
+        /// The middle between the hands on a fixed support in front, which they keep to.
+        var support: V?
+        /// A landmine bar end pressed up and forward along its arc as the keyframes' `path` goes to 1.
+        var landminePress = false
+        /// How far a shin tilts forward over a flat foot, in degrees: strong lifters bend the ankle
+        /// 37 (standard deviation 4) degrees at the bottom of a free squat (Swinton et al. 2012).
+        /// A pose that needs more leans the trunk a little more, then goes less deep.
+        var shinLimit: Double? = 40
+        /// The most lean that is added to keep the shins within `shinLimit`, in degrees.
+        static let extraLean = 15.0
+        /// The least space between the middles of two knees that cave in: a knee is about 10 cm wide.
+        static let kneeRoom = 0.12
+        /// A low-bar back squat: the bar lower on the back, on the rear deltoids, with a wider grip.
+        var lowBar = false
+        /// A low bar sits this much lower and further back than a high bar, from the neck in the
+        /// rib cage's axes (Glassbrook et al. 2017: on the rear deltoids, about 5 cm under the high bar).
+        static let lowBack = V(0, 0.087, -0.055)
+        /// Half the distance between the hands on a low bar: wider than a high bar's grip.
+        static let lowGrip = 0.43
+
+        /// How far outside the line of its foot (from the ankle through the ball) each knee is,
+        /// in metres, on average.
+        func kneesOutside(_ h: [String: V], _ feet: [LegFootprint]) -> Double {
+            var sum = 0.0
+            for f in feet {
+                guard let knee = h["shin.\(f.side)"] else { continue }
+                let m = f.side == "r" ? 1.0 : -1.0
+                let d = (knee - f.ankle).flat
+                let across = d - f.toe * d.dot(f.toe)
+                sum += -m * across.x
+            }
+            return sum / Double(max(1, feet.count))
+        }
+
+        /// The larger tilt from the vertical of the shins that stand on the floor, in degrees.
+        func shinTilt(_ frame: BodyFrame, _ pose: JointPose) -> Double {
+            // The long leg of a side shift slopes out to its foot: only the bent one counts.
+            let shift = LegMoves.value(pose, "shift")
+            return feet.compactMap { f -> Double? in
+                if shift > 0 && f.side == "l" || shift < 0 && f.side == "r" { return nil }
+                guard LegMoves.value(pose, f.side == "r" ? "liftR" : "liftL") <= 0, let k = frame.heads["shin.\(f.side)"], let a = frame.heads["foot.\(f.side)"] else { return nil }
+                let d = V(k[0] - a[0], k[1] - a[1], k[2] - a[2])
+                return acos(min(1, max(-1, d.z / max(1e-6, d.length)))) * 180 / .pi
+            }.max() ?? 0
+        }
+
+        /// How far the heels are raised off the floor in a pose, in degrees of the foot's tilt.
+        func heelRise(_ pose: JointPose) -> Double {
+            raise + min(30, max(0, -depth.off("ankleDorsi", pose) - 3) * 1.5)
+        }
 
         /// The body for one pose, and where its weights are (see `LegLoad.take`).
         func solve(_ pose: JointPose) -> (frame: BodyFrame, held: [V]) {
             var pose = pose
-            carry.ready(&pose, reach: depth(pose))
-            var g = body.rotations(pose)
-            let carried = carry.load(g, body.place(g, root: V(0, 0, 0)))
+            // Raised heels add their tilt to what the ankles allow.
+            // Knees that cave in tilt the shins inward as well as forward: only the forward part is
+            // the ankle's, so a deep squat that caves in stays about as deep.
+            let caved = max(0, -(depth.off("hipAbd", pose) + depth.off("hipRot", pose)))
+            let limit = LegMoves.lowered(pose) ? nil : shinLimit.map { $0 + heelRise(pose) + min(15, 0.5 * caved) }
+            // Too deep for the weight, the seat or the ankles: the squat stops where the weight
+            // reaches its lowest, where the hips sit on a bench, or where the ankles bend no more.
+            func fits(_ made: (frame: BodyFrame, held: [V])) -> Bool {
+                if let lowest, let z = made.held.first?.z, z < lowest { return false }
+                if let seated, let z = made.frame.heads["pelvis"]?[2], z < seated { return false }
+                if let limit, shinTilt(made.frame, pose) > limit + 0.05 { return false }
+                return true
+            }
+            var made = posed(pose)
+            if let limit, shinTilt(made.frame, pose) > limit {
+                // More lean takes the hips back and the shins up.
+                let trunk = pose.angles["trunk"] ?? 0
+                var lo = 0.0, hi = 1.0
+                for _ in 0..<7 {
+                    let mid = (lo + hi) / 2
+                    pose.angles["trunk"] = trunk + mid * Self.extraLean
+                    if shinTilt(posed(pose).frame, pose) > limit { lo = mid } else { hi = mid }
+                }
+                pose.angles["trunk"] = trunk + hi * Self.extraLean
+                made = posed(pose)
+            }
+            guard !fits(made) else { return made }
+            var lo = 0.0, hi = 1.0
+            var best = posed(Self.shallower(pose, 0))
+            for _ in 0..<8 {
+                let mid = (lo + hi) / 2, tried = posed(Self.shallower(pose, mid))
+                if fits(tried) { (lo, best) = (mid, tried) } else { hi = mid }
+            }
+            return best
+        }
 
+        /// How far behind the middle of the feet the weight may go in a squat that two straps steady.
+        static let steadyBack = 0.08
+
+        /// The lifter standing tall with the load, for a hold whose keyframes never stand: the rack
+        /// it is taken from is as high as it is carried standing.
+        func standing(_ guide: HowToGuide) -> (frame: BodyFrame, held: [V])? {
+            guard let key = guide.keyframes.first else { return nil }
+            return posed(Self.shallower(key.pose, 0.02))
+        }
+
+        /// The pose with its knee bend, trunk lean and ankle bend cut to a `share` of themselves.
+        static func shallower(_ pose: JointPose, _ share: Double) -> JointPose {
+            var pose = pose
+            for key in ["kneeFlex", "trunk", "ankleDorsi", "hipFlex"] { pose.angles[key] = (pose.angles[key] ?? 0) * share }
+            return pose
+        }
+
+        func posed(_ pose: JointPose) -> (frame: BodyFrame, held: [V]) {
+            if LegMoves.lowered(pose) { return kneeling(pose) }
+            // Feet the keyframes move: the body is stood over the middle between them, then
+            // moved across with them.
+            let (stepped, lift) = LegMoves.moved(self.feet, pose)
+            let across = stepped.map(\.ankle.x).reduce(0, +) / Double(max(1, stepped.count))
+            let feet = stepped.map { $0.moved(by: V(-across, 0, 0)) }
+            // Toes the keyframes turn further out take the knees with them.
+            let turnout = self.turnout + (LegMoves.value(pose, "turnR") + LegMoves.value(pose, "turnL")) / 2
+            var pose = pose
+            if upright != 1 { pose.angles["trunk"] = (pose.angles["trunk"] ?? 0) * upright }
+            if deeper != 0 {
+                let u = depth(pose)
+                for (key, share) in [("kneeFlex", 1.0), ("hipFlex", 1.0), ("ankleDorsi", 0.3)] {
+                    pose.angles[key] = (pose.angles[key] ?? 0) + deeper * share * u
+                }
+            }
+            carry.ready(&pose, reach: depth(pose))
+            // Free arms reach forward past level as the squat goes down. Near 90 degrees of
+            // shoulder flexion the arm's turn is badly defined with the arms almost parallel, and
+            // the hands flick in during a quick move; arms a little apart pass it smoothly.
+            if carry == .free { pose.angles["shoulderAbd"] = 10 }
+            var g = body.rotations(pose)
+            let rel0 = body.place(g, root: V(0, 0, 0))
+            var carried = carry.load(g, rel0)
+            // A weight on its way: where the keyframes' `path` value puts it.
+            let u = pose.angles["path"] ?? 0
+            if case .path(let path) = carry { carried = (path.point(u, body, grips, g, rel0), path.mass) }
+            // A loaded bar outweighs the share LegLoad gives it for lighter work, which keeps the
+            // bar over the middle of the feet, as a balanced barbell squat has it.
+            if let bar = barMass, let c = carried { carried = (c.at, max(c.mass, bar)) }
+            if lowBar, carry == .back, let c = carried, let thorax = g["thorax"] {
+                carried = (c.at + thorax * (Self.lowBack - LegLoad.onBack), c.mass)
+            }
+            let knee = pose.angles["kneeFlex"] ?? 0
+            let heel = heelRise(pose)
+            // Where along the feet the weight is: their middle, unless the hands must keep to a
+            // landmine's arc. Higher up the arc the bar end is further from the body, and the
+            // lifter leans into the bar from the ankles to keep the hands on it; the bar takes
+            // the part of the weight that is then ahead of the feet.
+            let down = min(1, max(0, (depth(pose) - 0.55) / 0.45))
+            let lean = (leanWithDepth ? leanBack * (0.13 + 0.87 * depth(pose)) : leanBack) + seatLean * down * down * (3 - 2 * down)
+            var over: Double? = lean != 0
+                ? feet.map { $0.ankle.y - 0.055 * abs($0.toe.y) }.reduce(0, +) / Double(max(1, feet.count)) + lean : nil
+            if let pivot, let c = carried {
+                let middle = feet.map { $0.ankle.y - 0.055 * abs($0.toe.y) }.reduce(0, +) / Double(max(1, feet.count))
+                var shift = 0.0
+                for _ in 0..<6 {
+                    var t = g
+                    let r = body.stand(&t, on: feet, knee: knee, kneeTurn: turnout, heel: heel, load: c,
+                                       over: middle + shift, sitBack: sitBack)["pelvis"] ?? V(0, 0, 0)
+                    let d = r + c.at - pivot.at
+                    let along = max(0.3, abs(d.y) / max(0.01, d.length))
+                    shift = min(0.02, max(-SquatGear.landmineLean, shift - (d.length - pivot.length) / along))
+                }
+                over = middle + shift
+            }
+
+            // Hanging from a strap or a towel on long arms: the body sits as far back as the strap and
+            // the straight arm let it, so shoulder, hand and anchor are on one line.
+            // Two straps only steady a squat: its weight stays over the feet, and the hips go back only
+            // the few centimetres that make the arms long.
+            let both = carry == .straps(.both)
+            let hang = min(1, max(0, LegMoves.value(pose, "taut")))
+            func hung(_ turn: Double) -> Double? {
+                guard hang > 0, case .straps(let strap) = carry, let grip = grips["r"] else { return nil }
+                let middle = feet.map { $0.ankle.y - 0.055 * abs($0.toe.y) }.reduce(0, +) / Double(max(1, feet.count))
+                let reach = body.reach("r", grip, bend: 5)
+                let (from, far) = strap == .towel ? (SquatGear.towelGrip, reach) : (strap.anchor.at, strap.anchor.length + reach)
+                var (shift, most) = (0.0, both ? Self.steadyBack : sitBack)
+                for _ in 0..<12 {
+                    var t = g
+                    let mid = (shift + most) / 2
+                    let h = body.stand(&t, on: feet, knee: knee, kneeTurn: turn, heel: heel, over: middle + mid, sitBack: sitBack)
+                    guard let rs = h["humerus.r"], let ls = h["humerus.l"] else { break }
+                    let d = (strap == .towel || strap == .both ? (rs + ls) * 0.5 : rs) - from
+                    if d.length < far { shift = mid } else { most = mid }
+                }
+                return middle + lean + (shift - lean) * hang
+            }
+            over = hung(turnout) ?? over
+
+            // Weights on straight arms stay close to the legs, wherever the legs have come to.
+            if case .path(let path) = carry, path.followsLegs, u < 1 {
+                // On its way up from the legs it goes from there to the end of its way.
+                let end = path.point(1, body, grips, g, rel0), share = max(0, u) * max(0, u) * (3 - 2 * max(0, u))
+                // (From the body without the weight, so a deep squat finds the place close to the calves.)
+                for i in 0..<5 {
+                    var t = g
+                    let h = body.stand(&t, on: feet, knee: knee, kneeTurn: turnout, heel: heel, load: i == 0 ? nil : carried, over: over, sitBack: sitBack)
+                    guard let root = h["pelvis"], let at = path.besideLegs(body, grips, h) else { break }
+                    let low = at - root
+                    carried = (path == .uprightRow ? low + (end - low) * share : low, max(path.mass, barMass ?? 0))
+                }
+            }
+
+            // Good form keeps each bent knee over its foot, in line with the second toe. With the
+            // feet wider than the hips, a knee that only points the way the foot does ends up
+            // inside it, so the knee is turned out until it is over the foot line (found from two
+            // tries, as the turn moves the knee almost in proportion). Nearly straight legs need
+            // none, so the turn fades in over the first degrees of knee bend.
+            var good = turnout
+            if overToes, knee > 10 {
+                func outside(_ turn: Double) -> Double {
+                    var t = g
+                    return kneesOutside(body.stand(&t, on: feet, knee: knee, kneeTurn: turn, heel: heel,
+                                                   load: carried, over: over, sitBack: sitBack), feet)
+                }
+                let a = outside(turnout), b = outside(turnout + 15)
+                if abs(b - a) > 1e-4 {
+                    let over = min(turnout + 30, max(turnout, turnout - 15 * a / (b - a)))
+                    good = turnout + (over - turnout) * min(1, (knee - 10) / 30)
+                }
+            }
+            // Knees turned out bring the shoulders closer to the anchor: the arms are fitted again.
+            if both { over = hung(good) ?? over }
             // Knees that cave in point inside the toes; heels that lift leave the floor.
-            let turn = min(60, max(-25, turnout + depth.off("hipAbd", pose) + depth.off("hipRot", pose)))
-            let heel = min(30, max(0, -depth.off("ankleDorsi", pose) - 3) * 1.5)
-            var h = body.stand(&g, on: feet, knee: pose.angles["kneeFlex"] ?? 0, kneeTurn: turn, heel: heel,
-                               load: carried, sitBack: sitBack)
-            let root = h["pelvis"] ?? V(0, 0, 0)
-            let held = carry.take(body, grips, at: carried.map { root + $0.at }, &g, h)
+            let inward = depth.off("hipAbd", pose) + depth.off("hipRot", pose)
+            var turn = min(80, max(-25, good + inward))
+            if overToes, inward < -1, good > turn {
+                // The knees come toward each other, but the legs never go into each other.
+                func apart(_ turn: Double) -> Double {
+                    var t = g
+                    let h = body.stand(&t, on: feet, knee: knee, kneeTurn: turn, heel: heel, load: carried, over: over, sitBack: sitBack)
+                    guard let r = h["shin.r"], let l = h["shin.l"] else { return .infinity }
+                    return l.x - r.x
+                }
+                if apart(turn) < Self.kneeRoom {
+                    var (low, high) = (turn, good)
+                    for _ in 0..<12 {
+                        let mid = (low + high) / 2
+                        if apart(mid) < Self.kneeRoom { low = mid } else { high = mid }
+                    }
+                    turn = high
+                }
+            }
+            let shift = LegMoves.value(pose, "shift")
+            var h = shift != 0 ? shifted(pose, shift, on: feet, turnout: turnout, load: carried, over: over, heel: heel, &g) : body.stand(&g, on: feet, knee: knee, kneeTurn: turn, heel: heel,
+                               load: carried, over: over, sitBack: sitBack)
+            if lift.values.contains(where: { $0 > 0 }) {
+                lifting(feet, lift, &g, h)
+                h = body.place(g, root: h["pelvis"] ?? V(0, 0, 0))
+            }
+            let root = (h["pelvis"] ?? V(0, 0, 0)) + V(across, 0, 0)
+            // Long arms point along the band or cable they hold.
+            let taut = min(1, max(0, LegMoves.value(pose, "taut")))
+            if across != 0 { h = body.place(g, root: root) }
+            var at = carried.map { root + $0.at }
+            // A landmine bar is rigid: its end stays on the arc round the pivot. The hands keep to
+            // it, a few centimetres along the bar from where they would hold it at the chest.
+            // Pressed, the bar end goes up and forward along the arc to where the arms are straight:
+            // the point on the arc as far from the shoulders as the arms reach (elbows 5 degrees).
+            if landminePress, let a = at, let pivot, let rs = h["humerus.r"], let ls = h["humerus.l"], let grip = grips["r"] {
+                let share = min(1, max(0, u))
+                if share > 0 {
+                    let mid = (rs + ls) * 0.5
+                    let reach = (body.reach("r", grip, bend: 5) * body.reach("r", grip, bend: 5) - 0.03 * 0.03).squareRoot()
+                    // The bar turns in the plane through the pivot along the body's forward line.
+                    let c = V(a.x, pivot.at.y, pivot.at.z), s = V(a.x, mid.y, mid.z)
+                    let r2 = max(0.01, reach * reach - (mid.x - a.x) * (mid.x - a.x)).squareRoot()
+                    let d = (s - c).length
+                    if d > 1e-6, d < pivot.length + r2, d > abs(pivot.length - r2) {
+                        let along = (pivot.length * pivot.length - r2 * r2 + d * d) / (2 * d)
+                        let off = max(0, pivot.length * pivot.length - along * along).squareRoot()
+                        let e = (s - c) * (1 / d), n = V(0, -e.z, e.y)
+                        // Of the two crossings, the one above the line from the pivot to the shoulders.
+                        let p1 = c + e * along + n * off, p2 = c + e * along - n * off
+                        let top = p1.z > p2.z ? p1 : p2
+                        at = a + (top - a) * share
+                    }
+                }
+            }
+            if let pivot, let a = at { at = pivot.at + (a - pivot.at).unit * pivot.length }
+            if let support { at = support }
+            // Straps keep their length: the hands are on them where the arms point.
+            // The towel's ends stay where the hands hold them, pulled taut from the post; straps
+            // held overhead go where the arms take them (taken in as the lifter goes down).
+            if case .straps(let strap) = carry, let r = h["hand.r"], let l = h["hand.l"] {
+                let anchor = strap.anchor, fk = strap == .single || strap == .pull ? r : (r + l) * 0.5
+                if strap == .both, taut > 0, let rs = h["humerus.r"], let ls = h["humerus.l"] {
+                    at = anchor.at + (fk + ((rs + ls) * 0.5 - fk) * taut - anchor.at).unit * anchor.length
+                } else if strap == .pull, taut > 0, let shoulder = h["humerus.r"] {
+                    at = anchor.at + (fk + (shoulder - fk) * taut - anchor.at).unit * anchor.length
+                } else { at = strap == .towel ? SquatGear.towelGrip : strap == .overhead ? fk : anchor.at + (fk - anchor.at).unit * anchor.length }
+            }
+            if taut > 0, let pulley, case .keyframed(let hands) = carry, hands.line {
+                LegLoad.alongLine(body, grips, to: pulley, taut: taut, apart: hands == .rope ? 0.05 : 0.12,
+                                  sides: hands == .handles(single: true) ? ["r"] : ["r", "l"], &g, h)
+                h = body.place(g, root: root)
+            }
+            let held: [V]
+            if case .path(let path) = carry {
+                held = path.take(body, grips, at: at ?? root, u: u, &g, h)
+            } else if lowBar, carry == .back, let at {
+                // Hands wider than for a high bar, wrists straight, elbows back and up behind the bar.
+                let thorax = g["thorax"] ?? .identity
+                for (s, m) in [("r", 1.0), ("l", -1.0)] {
+                    guard let grip = grips[s] else { continue }
+                    body.hold(s, grip, at: at + V(-m * Self.lowGrip, 0, 0), across: V(-m, 0, 0),
+                              pole: thorax * V(-m * 0.3, 0.6, -1), &g, h)
+                }
+                held = [at]
+            } else {
+                held = carry.take(body, grips, at: at, &g, h)
+            }
+            if closed {
+                for s in ["r", "l"] {
+                    guard let grip = grips[s], let hand = g["hand.\(s)"] else { continue }
+                    for (bone, turn) in grip.turns { g[bone] = hand * turn }
+                }
+            }
             h = body.place(g, root: root)
             return (body.made(g, h, floor: 0), held)
         }
     }
 
     let lifter: Lifter
+    let setup: SquatSetup
     let kinds: [PropKind]
     let fixed: [PropPiece]
 
     init?(_ guide: HowToGuide, _ body: Body3D) {
         let hinge = guide.familyID == "back-extension"
-        guard let carry = hinge ? Self.hinge(for: guide) : Self.carry(for: guide), let grips = carry.grips(body),
-              let hip = body.head["femur.l"] else { return nil }
+        // Subtypes that differ in text, timing or footing are staged as the squat they are.
+        let subtype = hinge ? guide.subtypeID : SquatSetup.base(guide.subtypeID)
+        guard let setup = hinge ? Self.hinge(for: guide).map({ SquatSetup(carry: $0) }) : SquatSetup(guide),
+              let grips = setup.carry.grips(body), let hip = body.head["femur.l"] else { return nil }
+        let carry = setup.carry
+        self.setup = setup
 
         // The stance the keyframes spread the hips to: heels under the shoulders for a plain
         // squat, wider with the toes further out for a sumo squat. Dumbbells at the sides need
         // the knees inside them, and a good morning stands with the feet under the hips.
         let name = guide.exerciseName
-        let top = guide.keyframes.first?.pose.angles ?? [:]
+        let top = (guide.keyframes.first { $0.phase == "Top" } ?? guide.keyframes.first)?.pose.angles ?? [:]
         var half = hip.x + 0.47 * sin((top["hipAbd"] ?? 15) * .pi / 180)
         var out = top["hipRot"] ?? 20
-        if name.contains("sumo"), guide.subtypeID != "sumo" { (half, out) = (hip.x + 0.235, 40) }
+        if name.contains("sumo"), subtype != "sumo" { (half, out) = (hip.x + 0.235, 40) }
         if carry == .sides { (half, out) = (hip.x + 0.05, 12) }
         if hinge { (half, out) = (hip.x + 0.07, 12) }
+        // Both feet on the top of the dome, about hip width.
+        if setup.deficit?.support == .bosu { (half, out) = (hip.x + 0.04, 14) }
         if name.contains("narrow") { (half, out) = (hip.x + 0.03, 8) }
-        let feet = [("r", -1.0), ("l", 1.0)].compactMap { body.footprint($0.0, x: $0.1 * half, y: 0, turnout: out) }
+        // A side shift needs a stance so wide that the other leg is straight when one knee bends to a
+        // level thigh; both feet turn out a little.
+        if guide.subtypeID == "clock" { (half, out) = (SquatGear.clockHalf, 20) }
+        // A bell that hangs between two supports needs room between them.
+        if setup.deficit?.support == .steps, carry == .hang(kettlebell: true) { half = max(half, 0.25) }
+        let feet = [("r", -1.0), ("l", 1.0)].compactMap {
+            body.footprint($0.0, x: $0.1 * half, y: 0, turnout: out, floor: setup.deficit?.height ?? 0)
+        }
         guard feet.count == 2 else { return nil }
-        lifter = Lifter(body: body, carry: carry, depth: LegDepth(guide.keyframes), feet: feet, turnout: out,
-                        grips: grips, sitBack: hinge ? 0.24 : 0.35)
+        var lifter = Lifter(body: body, carry: carry, depth: LegDepth(subtype == "lateral-step" && guide.subtypeID != subtype
+                                ? guide.keyframes + guide.keyframes.prefix(1).map { Keyframe(t: 1, pose: Lifter.shallower($0.pose, 0)) }  // never stands
+                                : guide.keyframes), feet: feet, turnout: out,
+                            grips: grips, sitBack: hinge ? 0.24 : 0.35, overToes: !hinge,
+                            barMass: !hinge && carry.barbell ? 1.5 : nil)
+        if setup.heels { lifter.raise = SquatGear.heelTilt(body) }
+        // A plain or box squat's keyframes lean the trunk as a back squat does; a weight in
+        // front keeps it as upright as a front squat.
+        if subtype == nil || (subtype == "box" && carry != .goblet(kettlebell: true) && carry != .cable(zercher: false)), carry.inFront { lifter.upright = LegLoad.uprightTrunk }
+        // A weight held out in front or upright before the chest balances hips that sit back under
+        // an upright trunk.
+        if carry == .plate(reach: true) || carry == .path(.mace) { lifter.upright = LegLoad.uprightTrunk }
+        // The hips rest on the box, which takes part of the weight.
+        if subtype == "box" { lifter.seatLean = guide.subtypeID == "chair" && carry == .sides ? 0.13 : 0.09 }
+        if setup.bandUnder { lifter.closed = true }
+        // A bar held behind the legs stops with its plates just off the floor.
+        if carry == .path(.behind(bar: true)) { (lifter.lowest, lifter.barMass) = (LegWeights.plateRadius + 0.005, 0.8) }
+        if carry == .trapBar { lifter.lowest = LegWeights.plateRadius + 0.005 }
+        // The bar held on long arms in front stops with its plates clear of the floor.
+        if subtype == "upright-row" { (lifter.lowest, lifter.barMass) = (LegWeights.plateRadius + 0.03, 1.0) }
+        // A bottle held by its neck between the legs stops just off the floor.
+        if carry == .bottle(hang: true) { lifter.lowest = 0.29 }
+        // Raised heels let the knees travel further forward and the trunk stand more upright
+        // (Monteiro et al. 2022: less trunk inclination on a 25 mm wedge than barefoot).
+        if setup.heels { lifter.upright *= 0.85 }
+        // A safety squat bar's weight hangs in front of its pad: the same knee bend as a back
+        // squat with less trunk lean (Hecker et al. 2018).
+        if carry == .safetyBar { lifter.upright *= 0.85 }
+        // Feet raised on two supports let a weight that hangs between them go below the feet:
+        // the hips go further down than in a sumo squat on the floor.
+        // It stops where the weight would touch the floor between low supports.
+        if case .hang(let kettlebell) = carry, setup.deficit != nil {
+            lifter.deeper = 15
+            lifter.lowest = kettlebell ? 0.31 : 0.245
+        }
+        // On the floor, a weight that hangs between the legs stops just as it would touch the
+        // floor (a rounded back or a deep sumo squat would otherwise put it through).
+        if case .hang(let kettlebell) = carry, setup.deficit == nil { lifter.lowest = kettlebell ? 0.31 : 0.245 }
+        // A front squat to a bench sits down onto a bench of the usual height.
+        if subtype == "front-box", setup.seat == .bench { lifter.seated = SquatGear.benchTop + 0.105 }
+        // A low cable in front pulls the weight forward: the lifter sits back against it.
+        if setup.cable { lifter.leanBack = 0.04 }
+        // Hands on a support in front at about chest height let the hips sit further back.
+        if carry == .support {
+            var grip = SquatGear.supportGrip
+            if subtype == "hold" { grip.z = SquatGear.lowGrip }
+            lifter.support = grip
+            lifter.leanBack = 0.15
+            lifter.leanWithDepth = true
+        }
+        // On tiptoe: the heels high off the floor all the way down and up.
+        if setup.tiptoe { lifter.raise = SquatGear.tiptoe }
+        let deepest = guide.keyframes.max { ($0.pose.angles["kneeFlex"] ?? 0) < ($1.pose.angles["kneeFlex"] ?? 0) }
+        // A landmine's pivot is on the floor in front, where the hands at the top and at the
+        // bottom are both as near the bar's length from it as one point can be.
+        if carry == .landmine {
+            if let deepest, let low = lifter.solve(deepest.pose).held.first { lifter.pivot = SquatGear.pivot(low) }
+        }
+        if setup.cable, let first = guide.keyframes.first, let top = lifter.solve(first.pose).held.first {
+            lifter.pulley = SquatGear.pulley(in: top)
+        }
+        // Handles or a rope on a line from an anchor in front at waist height, or at the side.
+        if case .keyframed(let hands) = carry, hands.line, let first = guide.keyframes.first,
+           let top = lifter.solve(first.pose).held.first {
+            lifter.pulley = SquatGear.line(subtype, top: top)
+            if subtype != "band-twist" { lifter.leanBack = 0.04 }
+        }
+        // Straps take a little of the weight: the hips sit further back.
+        if case .straps(let strap) = carry, strap != .towel { lifter.leanBack = 0.1 }
+        // Both straps only steady the lifter: the weight stays over the feet, as in a free squat.
+        if carry == .straps(.both) { lifter.leanBack = 0 }
+        // One strap for a pull: the lifter hangs back from it on a long arm at the bottom.
+        if carry == .straps(.pull) {
+            (lifter.leanBack, lifter.leanWithDepth, lifter.sitBack) = (0.23, true, 0.65)
+        }
+        // A towel round a post: the lifter hangs back from it on long arms at the bottom, the
+        // body leaning back from the ankles at the top, the trunk kept upright.
+        if carry == .straps(.towel) {
+            lifter.leanBack = 0.22
+            lifter.leanWithDepth = true
+            lifter.sitBack = 0.65
+        }
+        if subtype == "landmine-press" { lifter.landminePress = true }
+        if subtype == "low-bar", carry == .back { lifter.lowBar = true }
+        self.lifter = lifter
 
         var kinds = carry.kinds
-        // A box squat goes down until the hips touch the box or bench behind.
         var pieces: [PropPiece] = []
-        if guide.subtypeID == "box", let deepest = guide.keyframes.max(by: {
-            ($0.pose.angles["kneeFlex"] ?? 0) < ($1.pose.angles["kneeFlex"] ?? 0)
-        }), let seat = lifter.solve(deepest.pose).frame.heads["pelvis"] {
-            let top = seat[2] - 0.105
-            if name.contains("bench") {
+        // A box squat goes down until the hips touch the box or bench behind.
+        if let seat = setup.seat, let deepest, var at = lifter.solve(deepest.pose).frame.heads["pelvis"] {
+            if lifter.seated != nil { at[1] += 0.02 }
+            let top = at[2] - 0.105
+            // Its front edge is behind the heels.
+            let heel = (feet.map(\.ankle.y).max() ?? 0) + 0.09
+            if seat == .bench {
                 kinds.append(.bench)
-                let front = seat[1] - 0.09, back = seat[1] + 1.0
+                let front = max(at[1] - 0.09, heel), back = at[1] + 1.0
                 pieces.append(Plan.box(V(0, (front + back) / 2, top - 0.04), (0.3, back - front, 0.08), .pad))
                 for y in [front + 0.12, back - 0.12] {
                     pieces.append(Plan.box(V(0, y, (top - 0.08) / 2), (0.24, 0.05, top - 0.08), .metal))
                 }
             } else {
                 kinds.append(.box)
-                pieces.append(Plan.box(V(0, seat[1] + 0.15, top / 2), (0.5, 0.45, top), .wood))
+                pieces.append(Plan.box(V(0, max(at[1] - 0.075, heel) + 0.225, top / 2), (0.5, 0.45, top), .wood))
             }
         }
-        // A bar squatted with comes off a stand: behind the lifter, who has stepped out of it,
-        // far enough back for the hips to sit down in front of its uprights' line and for
-        // the bar and its plates to pass clear of the hooks. The hooks are a little under
-        // the bar as it rides when the lifter stands tall.
-        if !hinge, guide.subtypeID != "box", carry == .back || carry == .front,
-           let first = guide.keyframes.first, let top = lifter.solve(first.pose).held.first {
-            var back = top.y + 0.42
-            for key in guide.keyframes {
-                let (frame, held) = lifter.solve(key.pose)
-                back = max(back, (held.first?.y ?? top.y) + 0.42, (frame.heads["pelvis"]?[1] ?? 0) + 0.2)
-            }
-            pieces += LegWeights.rack(y: back, height: top.z - 0.07)
+        // Heels on small plates, feet on a platform or on two supports with a gap between.
+        if setup.heels { pieces += SquatGear.heelPlates(body, feet) }
+        if let deficit = setup.deficit {
+            let (p, k) = SquatGear.platform(feet, deficit)
+            pieces += p
+            kinds += k
         }
+        let frames = guide.keyframes.map { lifter.solve($0.pose) }
+        if setup.pins, let bottom = frames.compactMap({ $0.held.first }).min(by: { $0.z < $1.z }) {
+            // A power rack with its safety pins just under the bar at the bottom.
+            let ys = frames.compactMap { $0.held.first?.y } + frames.compactMap { $0.frame.heads["pelvis"]?[1] }
+            pieces += SquatGear.powerRack(front: (ys.min() ?? 0) - 0.3, back: (ys.max() ?? 0) + 0.3,
+                                          pins: bottom.z - LegWeights.barRadius - SquatGear.pinRadius)
+        } else if !hinge, carry.offRack, let top = subtype == "zercher-hold" ? lifter.standing(guide)?.held.first : frames.first?.held.first {
+            // A bar squatted with comes off a rack in front: the lifter has stepped back out of it,
+            // two or three short steps, so the bar, its plates and the knees pass clear of the
+            // hooks (and the near upright does not hide the lifter from the camera). The
+            // hooks are a little under the bar as it rides when the lifter stands tall, and the
+            // spotter arms a hand's width under it at the bottom.
+            let bars = frames.compactMap { $0.held.first }
+            let front = (bars.map(\.y).min() ?? top.y) - 0.8, low = bars.map(\.z).min() ?? top.z
+            pieces += LegWeights.rack(y: front, height: top.z - 0.07, spot: low - LegWeights.barRadius - 0.08,
+                                      back: (bars.map(\.y).max() ?? top.y) + 0.2)
+        }
+        if carry == .landmine, let pivot = lifter.pivot { pieces += SquatGear.landmineBase(pivot.at) }
+        // A cable tower in front with its pulley low, or the post a band is tied to.
+        if let pulley = lifter.pulley { pieces += SquatGear.tower(pulley, band: guide.equipment == "band") }
+        if carry == .support { pieces += SquatGear.uprights() }
+        if case .straps(let strap) = carry { pieces += SquatGear.strapFrame(strap) }
+        if setup.kneeBand || setup.bellBand { kinds.append(.band) }
+        // A bench beside the lifter under the foot that stands up on it.
+        if subtype == "side-bench", let first = guide.keyframes.first,
+           let up = LegMoves.moved(feet, first.pose).prints.first(where: { $0.side == "l" }) {
+            kinds.append(.bench)
+            let top = SquatGear.benchTop
+            pieces.append(Plan.box(V(up.ankle.x + 0.06, up.ankle.y + 0.1, top - 0.04), (0.3, 1.2, 0.08), .pad))
+            for y in [up.ankle.y - 0.35, up.ankle.y + 0.55] {
+                pieces.append(Plan.box(V(up.ankle.x + 0.06, y, (top - 0.08) / 2), (0.24, 0.05, top - 0.08), .metal))
+            }
+        }
+        if let extra = setup.bar { kinds += extra.kinds }
         self.kinds = kinds
         fixed = pieces
-    }
-
-    /// Which squat this is, or nil for one this staging does not show honestly. Every word of
-    /// the name must be one this staging knows the meaning of.
-    static func carry(for guide: HowToGuide) -> LegLoad? {
-        let words = LegLoad.words(guide)
-        guard [nil, "sumo", "box", "front", "overhead"].contains(guide.subtypeID) else { return nil }
-        if guide.subtypeID == "overhead" {
-            // Arms locked overhead the whole way down and up, with or without a weight in the hands.
-            switch guide.equipment {
-            case "barbell": return words == ["barbell", "overhead", "squat"] ? .overhead(.bar) : nil
-            case "dumbbell": return words == ["dumbbell", "overhead", "squat"] ? .overhead(.dumbbells) : nil
-            case nil: return words.isSubset(of: ["bodyweight", "overhead", "squat", "arms"]) ? .overhead(.hands) : nil
-            default: return nil
-            }
-        }
-        // A box or bench is only drawn for the box squat's own, shallower movement.
-        if guide.subtypeID != "box", !words.isDisjoint(with: ["box", "bench"]) { return nil }
-        let front = guide.subtypeID == "front"
-        let plain: Set<String> = ["squat", "squats", "full", "narrow", "stance", "wide", "sumo", "box", "bench", "quarter",
-                                  "pulse", "pause", "v", "version", "2", "sec", "hold"]
-        func only(_ more: String...) -> Bool { words.isSubset(of: plain.union(more)) }
-        switch guide.equipment {
-        case "barbell":
-            if front {
-                return words.contains("front") && only("barbell", "front", "clean", "grip", "chest", "weighted") ? .front : nil
-            }
-            return only("barbell", "speed", "olympic", "high", "low", "bar", "with", "rack", "back", "side", "pov", "form",
-                        "check", "knees", "hips", "end", "middle", "position") ? .back : nil
-        case "dumbbell":
-            if words.contains("goblet") { return only("dumbbell", "goblet") ? .goblet(kettlebell: false) : nil }
-            return !front && guide.subtypeID != "sumo" && only("dumbbell", "dumbbells") ? .sides : nil
-        case "kettlebell":
-            return words.contains("goblet") && only("kettlebell", "goblet") ? .goblet(kettlebell: true) : nil
-        case nil:
-            return !front && only("air", "bodyweight", "deep", "knee", "bend") ? .free : nil
-        default: return nil
-        }
     }
 
     /// A standing good morning with the bar on the upper back.
@@ -542,7 +1016,217 @@ struct SquatStaging: BodyStaging {
 
     func frame(_ pose: JointPose) -> (body: BodyFrame, props: [PropPiece]) {
         let (frame, held) = lifter.solve(pose)
-        return (frame, lifter.carry.props(held))
+        return (frame, lifter.carry.props(held) + SquatGear.moving(setup, lifter, frame, held))
+    }
+}
+
+// MARK: - Wall sit
+
+/// A wall sit: the back flat on a wall, the feet flat on the floor in front of it, held still.
+/// The body takes the keyframes' angles as they are (thighs level, shins upright); its feet are
+/// put on the floor and the wall is drawn just behind the back. Arms hang, or hold a dumbbell
+/// at each side.
+struct WallSitStaging: BodyStaging {
+    typealias V = Body3D.V
+    typealias M = Body3D.M
+
+    /// A wall sit held still, or with one foot at a time lifted; a slide up and down the wall,
+    /// or with a stability ball between the back and the wall.
+    static let subtypes: Set<String> = ["wall-sit", "wall-march", "wall-slide", "ball-wall"]
+
+    let body: Body3D
+    let carry: LegLoad
+    let grips: [String: HandGrip]
+    let kinds: [PropKind]
+    let fixed: [PropPiece]
+
+    /// Where the wall's face is, along the body's forward axis.
+    let face: Double
+    /// The feet together, the knees pointing straight ahead.
+    let narrow: Bool
+    /// Feet wide and turned out, for a sumo squat.
+    let sumo: Bool
+    /// The share of the keyframes' knee and hip bend kept: a quarter squat goes less deep.
+    let share: Double
+    /// Where the ankles stay, for a squat that slides up and down the wall: the feet stand
+    /// where the deepest pose has them. Nil for a hold, whose feet are where the pose puts them.
+    let ankles: [String: V]?
+    /// How the feet are turned out, when they are.
+    let footTurn: [String: M]
+    /// How much further out than its hip each foot of a sumo squat stands, and its toe-out.
+    static let sumoHalf = 0.235, sumoTurnout = 40.0
+    /// The radius of a stability ball between the lower back and the wall.
+    let ball: Double?
+    /// How high the feet stand on a platform.
+    let raised: Double
+    /// A loop band round the thighs above the knees.
+    let band: Bool
+
+    /// How far the skin of the back is behind the bone heads it is measured from.
+    static let backDepth = 0.11
+    static let ballRadius = 0.3, deficit = 0.1
+
+    init?(_ guide: HowToGuide, _ body: Body3D) {
+        guard let subtype = SquatSetup.base(guide.subtypeID), Self.subtypes.contains(subtype), let carry = Self.carry(for: guide),
+              let grips = carry.grips(body), let deepest = guide.keyframes.max(by: {
+                  ($0.pose.angles["kneeFlex"] ?? 0) < ($1.pose.angles["kneeFlex"] ?? 0) }) else { return nil }
+        let words = LegLoad.words(guide)
+        narrow = words.contains("narrow")
+        sumo = words.contains("sumo")
+        share = words.contains("quarter") ? 0.6 : 1
+        raised = words.contains("deficit") ? Self.deficit : 0
+        band = words.contains("banded")
+        ball = subtype == "ball-wall" ? Self.ballRadius : nil
+        self.body = body
+        self.carry = carry
+        self.grips = grips
+        // The wall's face touches the back of the pelvis and the shoulder blades (or the ball,
+        // which touches both).
+        var h = Self.placed(body, Self.stance(deepest.pose, narrow: narrow, sumo: sumo, share: share), floor: raised).h
+        let back = ["pelvis", "thorax", "scapula.r", "scapula.l"].compactMap { h[$0]?.y }.max() ?? 0
+        // The ball presses into the small of the back a little.
+        face = back + Self.backDepth + 2 * (ball ?? 0) - (ball == nil ? 0 : 0.025)
+        var turns: [String: M] = [:]
+        if sumo, subtype != "wall-sit", let hip = h["femur.l"], let knee = h["shin.l"], let rest = body.head["femur.l"] {
+            // Wide feet turned out, each ankle under its knee when the thighs are level.
+            let half = rest.x + Self.sumoHalf, thigh = (knee - hip).length
+            let ahead = hip.y - max(0.01, thigh * thigh - Self.sumoHalf * Self.sumoHalf).squareRoot()
+            for (s, m) in [("r", -1.0), ("l", 1.0)] {
+                guard let f = body.footprint(s, x: m * half, y: ahead, turnout: Self.sumoTurnout, floor: raised) else { continue }
+                h["foot.\(s)"] = f.ankle
+                turns[s] = f.turn
+            }
+        }
+        footTurn = turns
+        ankles = ["wall-slide", "ball-wall"].contains(subtype)
+            ? ["r": h["foot.r"], "l": h["foot.l"]].compactMapValues { $0 } : nil
+        var pieces = [PropPlan.box(V(0, face + 0.05, 1.0), (1.6, 0.1, 2.0), .wood)]
+        var kinds = carry.kinds
+        if raised > 0 { kinds.append(.step) }
+        if ball != nil { kinds.append(.stabilityBall) }
+        if band { kinds.append(.band) }
+        self.kinds = kinds
+        fixed = pieces
+    }
+
+    static func carry(for guide: HowToGuide) -> LegLoad? {
+        let words = LegLoad.words(guide)
+        let plain: Set<String> = ["sit", "wall", "squat", "hold", "narrow", "stance", "standing", "slide", "quarter", "half",
+                                  "exercise", "ball", "stability", "back", "on", "from", "deficit", "banded", "march", "heels"]
+        switch guide.equipment {
+        case nil, "stability-ball": return words.isSubset(of: plain.union(["bodyweight"])) ? .free : nil
+        case "dumbbell":
+            if words.contains("goblet") { return words.isSubset(of: plain.union(["dumbbell", "goblet"])) ? .goblet(kettlebell: false) : nil }
+            // A sumo squat holds one dumbbell hanging between the legs.
+            if words.contains("sumo") { return words.isSubset(of: plain.union(["dumbbell", "sumo"])) ? .hang(kettlebell: false) : nil }
+            return words.isSubset(of: plain.union(["dumbbell"])) ? .sides : nil
+        // The weight is not named: a plate held to the chest.
+        case "weighted": return words.isSubset(of: plain.union(["weighted"])) ? .plate(reach: false) : nil
+        default: return nil
+        }
+    }
+
+    /// The posed body with its feet on the floor (or on a platform `floor` high).
+    static func placed(_ body: Body3D, _ pose: JointPose, floor: Double = 0) -> (g: [String: Body3D.M], h: [String: V]) {
+        let g = body.rotations(pose)
+        let rel = body.place(g, root: V(0, 0, 0))
+        // The lowest of the ankles (over the heels) and the balls of the feet stands on the floor.
+        let ballHeight = body.head["toes.r"]?.z ?? 0
+        let ankle = min(rel["foot.r"]?.z ?? 0, rel["foot.l"]?.z ?? 0)
+        let ball = min(rel["toes.r"]?.z ?? 0, rel["toes.l"]?.z ?? 0)
+        let root = V(0, 0, floor + max(body.ankleHeight - ankle, ballHeight - ball))
+        return (g, body.place(g, root: root))
+    }
+
+    /// The pose with the feet together when the stance is narrow, wide and turned out for a
+    /// sumo squat, and bent less for a quarter squat.
+    static func stance(_ pose: JointPose, narrow: Bool, sumo: Bool = false, share: Double = 1) -> JointPose {
+        var pose = pose
+        if narrow { pose.angles["hipAbd"] = (pose.angles["hipAbd"] ?? 0) - 8 }
+        if sumo {
+            pose.angles["hipAbd"] = (pose.angles["hipAbd"] ?? 0) + 15
+            pose.angles["hipRot"] = (pose.angles["hipRot"] ?? 0) + 30
+        }
+        if share != 1 {
+            for key in ["hipFlex", "kneeFlex"] { pose.angles[key] = (pose.angles[key] ?? 0) * share }
+        }
+        return pose
+    }
+
+    /// The body with its feet staying where `ankles` has them and its hips against the wall:
+    /// as high as the keyframes' knee bend lets the legs reach down to the ankles.
+    func slid(_ pose: JointPose, _ ankles: [String: V]) -> (g: [String: M], h: [String: V]) {
+        var g = body.rotations(pose)
+        let rel = body.place(g, root: V(0, 0, 0))
+        guard let rHip = body.head["femur.r"], let rKnee = body.head["shin.r"], let rAnkle = body.head["foot.r"] else {
+            return (g, rel)
+        }
+        let leg = Body3D.span((rKnee - rHip).length, (rAnkle - rKnee).length, bend: max(1, pose.angles["kneeFlex"] ?? 0))
+        var z = 0.0, n = 0.0
+        for (s, a) in ankles {
+            guard let hip = rel["femur.\(s)"] else { continue }
+            let dx = hip.x - a.x, dy = hip.y - a.y
+            z += a.z + max(0, leg * leg - dx * dx - dy * dy).squareRoot() - hip.z
+            n += 1
+        }
+        let root = V(0, 0, z / max(1, n))
+        let h = body.place(g, root: root)
+        for (s, a) in ankles {
+            let m = s == "r" ? 1.0 : -1.0
+            body.plant(s, ankle: a, foot: footTurn[s] ?? .identity, pole: V(-m * (sumo ? 0.84 : 0.15), -1, 0), &g, h)
+        }
+        return (g, body.place(g, root: root))
+    }
+
+    func frame(_ pose: JointPose) -> (body: BodyFrame, props: [PropPiece]) {
+        var pose = Self.stance(pose, narrow: narrow, sumo: sumo, share: share)
+        carry.ready(&pose)
+        var (g, h) = ankles.map { slid(pose, $0) } ?? Self.placed(body, pose, floor: raised)
+        let root = h["pelvis"] ?? V(0, 0, 0)
+        var held: [V] = []
+        if carry == .sides {
+            // Each dumbbell hangs beside the hip on a straight arm, its handle pointing forward,
+            // far enough in front of the wall (or the ball) for its back end to clear it.
+            let clear = face - 2 * (ball ?? 0)
+            for (s, m) in [("r", 1.0), ("l", -1.0)] {
+                guard let grip = grips[s], let shoulder = h["humerus.\(s)"], let hip = h["femur.\(s)"] else { continue }
+                let x = root.x - m * max(abs(shoulder.x - root.x) + 0.12, abs(hip.x - root.x) + 0.12)
+                let y = min(shoulder.y, clear - 0.13 - 0.06 - 0.02)
+                let reach = body.reach(s, grip, bend: 10)
+                let dx = x - shoulder.x, dy = y - shoulder.y
+                let point = V(x, y, shoulder.z - max(0.04, reach * reach - dx * dx - dy * dy).squareRoot())
+                body.hold(s, grip, at: point, across: V(0, 1, 0), pole: V(-m * 0.3, 1, 0), &g, h)
+                held.append(point)
+            }
+        } else if carry != .free {
+            // A dumbbell at the chest or hanging between the legs, or a plate at the chest.
+            let at = carry.load(g, body.place(g, root: V(0, 0, 0))).map { root + $0.at }
+            held = carry.take(body, grips, at: at, &g, h)
+        }
+        h = body.place(g, root: root)
+        var props = carry.props(held)
+        if band {
+            // The band is round the thighs. The shared equipment ties a band from every dumbbell of
+            // the usual 26 cm to the floor when the name says "banded"; this handle is a little longer.
+            for i in props.indices where props[i].shape == .cylinder && abs(props[i].size[2] - 0.26) < 0.01 { props[i].size[2] = 0.28 }
+        }
+        if raised > 0, let r = h["foot.r"], let l = h["foot.l"] {
+            // A low platform under both feet, wherever they stand: too close to the wall in a mistake.
+            props.append(PropPlan.box(V(0, (r.y + l.y) / 2 - 0.04, raised / 2), (abs(r.x - l.x) + 0.45, 0.4, raised), .wood))
+        }
+        if let ball, let chest = h["thorax"], let pelvis = h["pelvis"] {
+            // The ball against the wall, at the height of the small of the back (between the
+            // pelvis and the lower ribs), rolling with it.
+            props.append(PropPlan.ball(V(0, face - ball, pelvis.z + 0.45 * (chest.z - pelvis.z)), ball, .accent))
+        }
+        if band, let r = h["shin.r"], let l = h["shin.l"], let fr = h["femur.r"], let fl = h["femur.l"] {
+            // A loop pulled tight round both thighs: over the top, down the outsides and under.
+            let a = r + (fr - r).unit * 0.1, b = l + (fl - l).unit * 0.1, out = (a - b).unit * 0.095
+            let along = (fr - r).unit, top = (V(0, 0, 1) - along * along.z).unit * 0.083
+            let ring = [a + out * 0.7 + top, b - out * 0.7 + top, b - out, b - out * 0.7 - top, a + out * 0.7 - top, a + out]
+            for i in ring.indices { props.append(PropPlan.rod(ring[i], ring[(i + 1) % ring.count], 0.009, .accent)) }
+        }
+        return (body.made(g, h, floor: 0), props)
     }
 }
 

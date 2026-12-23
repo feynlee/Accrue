@@ -161,7 +161,7 @@ struct PullUpStaging: BodyStaging {
         // At the top the chin is over the bar, as far as the arms can fold.
         let headTurn = g["head"] ?? thorax
         let chin = neck + headTurn * V(0, -0.114, 0.03)
-        let want = z0 + Self.barRadius + 0.014 - chin.z
+        let want = z0 + Self.barRadius + 0.030 - chin.z
         let hang = hips(bend: 6, y: y)
         var z = hang + (min(want, hips(bend: Self.deepest, y: y)) - hang) * u
 
