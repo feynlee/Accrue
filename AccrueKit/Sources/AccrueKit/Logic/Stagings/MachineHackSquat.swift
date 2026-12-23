@@ -31,7 +31,8 @@ struct MachineHackSquatStaging: BodyStaging {
         let words = MachineStagings.words(guide)
         let lying = words.contains("lying")
         switch (guide.familyID, guide.subtypeID) {
-        case ("leg-press", "hack"), ("squat", nil), ("squat", "sumo"):
+        case ("leg-press", "hack"), ("squat", nil), ("squat", "hack-machine"), ("squat", "hack-machine-full"), ("squat", "hack-machine-close"), ("squat", "hack-machine-wide"),
+             ("squat", "hack-machine-single"):
             guard words.contains("squat"), !words.isDisjoint(with: ["hack", "pendulum"]) else { return nil }
         case ("leg-press", nil):
             guard words.isSuperset(of: ["sled", "lying", "squat"]) else { return nil }
@@ -56,7 +57,7 @@ struct MachineHackSquatStaging: BodyStaging {
         (setup.rise, setup.recline, setup.hipHeight, setup.high) = (-(90 - lean), lean, 1.0, lying ? 0.1 : 0.27)
         // One leg works; the other is held in front, just off the plate.
         setup.single = !words.isDisjoint(with: ["one", "single"])
-        setup.free = (0.3, 0.3)
+        setup.free = (0.14, 0.34)
         if calves { (setup.calves, setup.apart, setup.turnout) = (true, 0.02, 8) }
         if words.contains("closer") { (setup.apart, setup.turnout) = (-0.015, 6) }
         if words.contains("wide") { (setup.apart, setup.turnout) = (0.15, 25) }
