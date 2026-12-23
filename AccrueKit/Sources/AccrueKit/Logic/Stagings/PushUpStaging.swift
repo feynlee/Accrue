@@ -52,7 +52,7 @@ struct PushUpStaging: BodyStaging {
         case handBench, footBench, handBox, chair, wall, heelWall, bar, smithBar
         case ball(Double), footBall(Double), rollingBall(Double), dome
         case handles, dumbbells, kettlebells, lowBars, sideBenches
-        case straps, rings, band, plate, vest
+        case straps, rings, band, plate
     }
 
     struct Setup: Sendable {
@@ -161,7 +161,7 @@ struct PushUpStaging: BodyStaging {
         }
         kinds = setup.kinds
         fixed = []
-        fixed = gearFixed(first)
+        fixed = gearFixed(first).map { Self.turned($0, scene) }
     }
 
     /// The body's own shape before it is turned: rotations and heads with the trunk upright.
@@ -185,7 +185,7 @@ struct PushUpStaging: BodyStaging {
                     let leg = trunk - (pose.angles["hipFlex" + side] ?? pose.angles["hipFlex"] ?? 0)
                     let bent = pose.angles["kneeFlex" + side] ?? pose.angles["kneeFlex"] ?? 0
                     let shin = leg + bent
-                    let ankle = max(-50, min(20, -ProneLine.ankleOut + (shin - 76) + max(0, 62 - shin) * 1.2))
+                    let ankle = max(-50, min(20, -ProneLine.ankleOut + (shin - 76) + max(0, 62 - shin) * 0.7))
                     pose.angles["ankleDorsi" + side] = ankle * (1 - up(side)) + free * up(side)
                 case .knees:
                     // Lower legs up behind, or long on the floor for a knee that stays bent.
@@ -204,14 +204,14 @@ struct PushUpStaging: BodyStaging {
         }
     }
 
-    /// The zero of `f` nearest to `start`, in degrees; where it is smallest when there is none.
+    /// The zero of `f` nearest to `start`, at most 30 degrees from it; where `f` is smallest when there is none.
     static func root(near start: Double, _ f: (Double) -> Double) -> Double {
         let step = 1.5
         var best = start, least = abs(f(start))
         var found: Double?
         for way in [1.0, -1.0] {
             var a = start, fa = f(start)
-            for _ in 0..<40 {
+            for _ in 0..<20 {
                 let b = a + way * step, fb = f(b)
                 if fa * fb <= 0 {
                     var lo = a, hi = b, flo = fa
@@ -313,7 +313,22 @@ struct PushUpStaging: BodyStaging {
             placed = place(pose)
             tries += 1
         }
-        return (body.made(placed.g, placed.h, floor: 0), moving(pose, placed.g, placed.h))
+        let turn = scene
+        let props = moving(pose, placed.g, placed.h).map { Self.turned($0, turn) }
+        return (body.made(placed.g.mapValues { turn * $0 }, placed.h.mapValues { turn * $0 }, floor: 0), props)
+    }
+
+    /// A wall in front of the hands would hide the body, because the app looks from the front.
+    /// The whole picture then turns, so the wall is behind the body.
+    var scene: M {
+        setup.gear.contains { [.wall, .heelWall, .chair].contains($0) } ? M.z(60) : .identity
+    }
+
+    static func turned(_ piece: PropPiece, _ turn: M) -> PropPiece {
+        var piece = piece
+        piece.center = (turn * V(piece.center)).array
+        piece.rotation = (turn * M(piece.rotation)).quat
+        return piece
     }
 
     /// The front of the body is in the floor.
@@ -362,6 +377,8 @@ struct PushUpStaging: BodyStaging {
             var out = 0.0
             for s in sides where weight[s]! > 0 {
                 let p = root + turn * (shape.shoulder(s) - shape.pivot)
+                // The body is above its hands. A shoulder below them never counts as far enough.
+                if setup.hand != .wall, p.z < spots[s]!.target.z { out -= weight[s]! * (length[s]! + spots[s]!.target.z - p.z); continue }
                 out += weight[s]! * ((p - spots[s]!.target).length - length[s]!)
             }
             return out
@@ -485,7 +502,7 @@ struct PushUpStaging: BodyStaging {
         var loose = before
         if value(pose, "touch", s, 0) > 0.5 {
             let other = h["humerus.\(s == "r" ? "l" : "r")"] ?? shoulder
-            let at = other + thorax * V(m * 0.015, -0.105, -0.03)
+            let at = other + thorax * V(-m * 0.05, -0.115, -0.03)
             body.press(s, press, at: at, fingers: thorax * V(m, 0, 0.35), normal: thorax * V(0, -1, 0),
                        pole: thorax * V(-m * 0.6, -1.4, -0.9), &loose, h)
         } else {

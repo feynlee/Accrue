@@ -24,7 +24,7 @@ extension PushUpStaging {
             case .footBench:
                 p += BenchDipStaging.bench(front: -0.12)
             case .chair:
-                p += Self.chair(seatEdge: palmY + 0.12)
+                p += Self.chair(seatEdge: palmY + 0.05)
             case .wall:
                 p.append(Plan.box(V(0, wallY - 0.05, 1.1), (1.9, 0.1, 2.2), .pad))
             case .heelWall:
@@ -65,7 +65,7 @@ extension PushUpStaging {
                 }
             case .straps, .rings:
                 p += straps([r, l], rings: gear == .rings)
-            case .dumbbells, .band, .plate, .vest, .rollingBall:
+            case .dumbbells, .band, .plate, .rollingBall:
                 break
             }
         }
@@ -167,17 +167,7 @@ extension PushUpStaging {
             switch gear {
             case .plate:
                 // On the upper back, between the shoulder blades.
-                p.append(Plan.disc(chest + turn * V(0, 0.112, 0.13), axis: turn * V(0, 1, 0), radius: 0.19, thickness: 0.035, .plate))
-            case .vest:
-                let side = turn * V(1, 0, 0), out = turn * V(0, 1, 0)
-                p.append(Plan.box(chest + turn * V(0, 0.115, 0.1), (0.3, 0.34, 0.045), x: side, z: out, .dark))
-                p.append(Plan.box(chest + turn * V(0, -0.118, 0.06), (0.28, 0.3, 0.045), x: side, z: turn * V(0, -1, 0.12), .dark))
-                for m in [-1.0, 1.0] {
-                    let over = chest + turn * V(m * 0.1, 0.03, 0.322)
-                    p.append(Plan.rod(chest + turn * V(m * 0.1, 0.115, 0.26), over, 0.018, .dark))
-                    p.append(Plan.rod(over, chest + turn * V(m * 0.1, -0.12, 0.2), 0.018, .dark))
-                    p.append(Plan.rod(chest + turn * V(m * 0.14, 0.11, 0.0), chest + turn * V(m * 0.13, -0.11, 0.0), 0.02, .dark))
-                }
+                p.append(Plan.disc(chest + turn * V(0, 0.11, 0.12), axis: turn * V(0, 1, 0.1), radius: 0.19, thickness: 0.035, .plate))
             case .dumbbells:
                 for s in ["r", "l"] {
                     let one = spot(s, pose)
@@ -189,7 +179,7 @@ extension PushUpStaging {
                 }
             case .rollingBall(let radius):
                 let y = (spot("r", pose).at.y + spot("l", pose).at.y) / 2
-                p.append(Plan.ball(V((pose.angles["ballX"] ?? 0) / 100, y + 0.02, radius), radius, .rubber))
+                p.append(Plan.ball(V((pose.angles["ballX"] ?? 0) / 100, y + 0.045, radius), radius, .rubber))
             case .band:
                 p += band(g, h, chest, turn)
             default:
@@ -205,17 +195,17 @@ extension PushUpStaging {
         func half(_ s: String) -> [V] {
             let m = s == "r" ? 1.0 : -1.0
             guard let shoulder = h["humerus.\(s)"], let elbow = h["ulna.\(s)"], let wrist = h["hand.\(s)"], let knuckle = h["f3a.\(s)"] else { return [] }
-            let palm = mix(wrist, knuckle, 0.55) + V(-m * 0.045, 0, 0)
+            let palm = mix(wrist, knuckle, 0.55) + V(-m * 0.035, 0, 0)
             let start = V(palm.x, palm.y, max(0.008, palm.z - 0.02))
             let behind = turn * V(0, 1, 0), aside = turn * V(-m, 0, 0)
-            let end = shoulder + behind * 0.075 + aside * -0.02 + turn * V(0, 0, -0.045)
+            let end = shoulder + behind * 0.068 + aside * -0.02 + turn * V(0, 0, -0.045)
             let rods = [BulkRod(a: wrist, b: elbow, ra: 0.03, rb: 0.047), BulkRod(a: elbow, b: shoulder, ra: 0.05, rb: 0.06)]
             return BandKit.route(from: start, to: end, round: rods, out: aside + behind)
         }
         let r = half("r"), l = half("l")
         guard !r.isEmpty, !l.isEmpty else { return [] }
         way += r
-        for x in [-0.09, 0.0, 0.09] { way.append(chest + turn * V(x, x == 0 ? 0.118 : 0.122, 0.17)) }
+        for x in [-0.09, 0.0, 0.09] { way.append(chest + turn * V(x, x == 0 ? 0.108 : 0.112, 0.17)) }
         way += l.reversed()
         return BandKit.pieces(way) + [r[0], l[0]].map { Plan.ball($0, BandKit.radius, .accent) }
     }

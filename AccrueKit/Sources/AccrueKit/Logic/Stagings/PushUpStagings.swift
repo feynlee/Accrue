@@ -34,9 +34,8 @@ enum PushUpStagings {
             return (s, ["on", "knees", "incline", "decline", "wide", "close", "hand"])
         case "weighted":
             guard plain else { return nil }
-            s.gear = [said.contains("vest") ? .vest : .plate]
-            s.kinds = said.contains("vest") ? [] : [.plate]
-            return (s, ["weighted", "plate", "with", "vest"])
+            (s.gear, s.kinds) = ([.plate], [.plate])
+            return (s, ["weighted", "plate"])
         case "plus", "negative", "close", "wide", "diamond", "start", "wide-narrow":
             guard plain else { return nil }
             return (s, ["plus", "negative", "close", "grip", "wide", "hand", "diamond", "start", "position", "form", "check",
@@ -149,12 +148,12 @@ enum PushUpStagings {
             guard gear == "band" else { return nil }
             (s.gear, s.kinds) = ([.band], [.band])
             return (s, ["band", "resistance", "close", "grip", "explosive"])
-        case "suspension", "suspension-incline", "suspension-spiderman":
+        case "suspension", "suspension-incline":
             guard plain || gear == "suspension" else { return nil }
             s.hand = .across
             s.handHeight = guide.subtypeID == "suspension-incline" ? 0.7 : PushUpStaging.strapHeight
             (s.gear, s.kinds) = ([.straps], [.suspension])
-            return (s, ["suspended", "suspender", "incline", "spiderman"])
+            return (s, ["suspended", "suspender", "incline"])
         default:
             return nil
         }

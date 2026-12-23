@@ -198,13 +198,13 @@
           ],
           "trunk": 75,
           "hipFlex": 2,
-          "neck": -6,
+          "neck": 3,
           "shoulderFlex": 72,
           "shoulderAbd": 45,
           "elbowFlex": 0,
           "wristExt": 90,
           "handX": 27,
-          "handAhead": -1,
+          "handAhead": -6,
           "scapula": {
             "protraction": 0.3,
             "upRot": 14
@@ -214,13 +214,13 @@
           "t": 1.0,
           "trunk": 75,
           "hipFlex": 2,
-          "neck": -6,
+          "neck": 3,
           "shoulderFlex": 72,
           "shoulderAbd": 45,
           "elbowFlex": 0,
           "wristExt": 90,
           "handX": 27,
-          "handAhead": -1,
+          "handAhead": -6,
           "scapula": {
             "protraction": 0.3,
             "upRot": 14
@@ -353,13 +353,13 @@
           ],
           "trunk": 83,
           "hipFlex": 2,
-          "neck": -6,
+          "neck": 3,
           "shoulderFlex": -20,
           "shoulderAbd": 45,
           "elbowFlex": 90,
           "wristExt": 88,
           "handX": 27,
-          "handAhead": -1,
+          "handAhead": -6,
           "scapula": {
             "protraction": -0.6,
             "upRot": 20
@@ -369,13 +369,13 @@
           "t": 1.0,
           "trunk": 83,
           "hipFlex": 2,
-          "neck": -6,
+          "neck": 3,
           "shoulderFlex": -20,
           "shoulderAbd": 45,
           "elbowFlex": 90,
           "wristExt": 88,
           "handX": 27,
-          "handAhead": -1,
+          "handAhead": -6,
           "scapula": {
             "protraction": -0.6,
             "upRot": 20
@@ -508,13 +508,13 @@
           ],
           "trunk": 83,
           "hipFlex": 2,
-          "neck": -6,
+          "neck": 3,
           "shoulderFlex": -20,
           "shoulderAbd": 55,
           "elbowFlex": 90,
           "wristExt": 88,
           "handX": 40,
-          "handAhead": -1,
+          "handAhead": -6,
           "scapula": {
             "protraction": -0.6,
             "upRot": 20
@@ -524,13 +524,13 @@
           "t": 1.0,
           "trunk": 83,
           "hipFlex": 2,
-          "neck": -6,
+          "neck": 3,
           "shoulderFlex": -20,
           "shoulderAbd": 55,
           "elbowFlex": 90,
           "wristExt": 88,
           "handX": 40,
-          "handAhead": -1,
+          "handAhead": -6,
           "scapula": {
             "protraction": -0.6,
             "upRot": 20
@@ -663,13 +663,13 @@
           ],
           "trunk": 75,
           "hipFlex": 2,
-          "neck": -6,
+          "neck": 3,
           "shoulderFlex": 72,
           "shoulderAbd": 45,
           "elbowFlex": 0,
           "wristExt": 90,
           "handX": 27,
-          "handAhead": -1,
+          "handAhead": -6,
           "scapula": {
             "protraction": 0.3,
             "upRot": 14
@@ -684,13 +684,13 @@
           ],
           "trunk": 81,
           "hipFlex": 2,
-          "neck": -6,
+          "neck": 3,
           "shoulderFlex": 35,
           "shoulderAbd": 45,
           "elbowFlex": 50,
           "wristExt": 90,
           "handX": 27,
-          "handAhead": -1,
+          "handAhead": -6,
           "scapula": {
             "protraction": -0.2,
             "upRot": 17.5
@@ -706,13 +706,13 @@
           ],
           "trunk": 86,
           "hipFlex": 2,
-          "neck": -6,
+          "neck": 3,
           "shoulderFlex": -20,
           "shoulderAbd": 45,
           "elbowFlex": 105,
           "wristExt": 88,
           "handX": 27,
-          "handAhead": -1,
+          "handAhead": -6,
           "scapula": {
             "protraction": -0.6,
             "upRot": 20
@@ -722,13 +722,13 @@
           "t": 1.0,
           "trunk": 75,
           "hipFlex": 2,
-          "neck": -6,
+          "neck": 3,
           "shoulderFlex": 72,
           "shoulderAbd": 45,
           "elbowFlex": 0,
           "wristExt": 90,
           "handX": 27,
-          "handAhead": -1,
+          "handAhead": -6,
           "scapula": {
             "protraction": 0.3,
             "upRot": 14
@@ -878,13 +878,13 @@
           ],
           "trunk": 75,
           "hipFlex": 2,
-          "neck": -6,
+          "neck": 3,
           "shoulderFlex": 72,
           "shoulderAbd": 45,
           "elbowFlex": 0,
           "wristExt": 90,
           "handX": 27,
-          "handAhead": -1,
+          "handAhead": -6,
           "scapula": {
             "protraction": 0.1,
             "upRot": 16
@@ -900,13 +900,13 @@
           ],
           "trunk": 86,
           "hipFlex": 2,
-          "neck": -6,
+          "neck": 3,
           "shoulderFlex": -20,
           "shoulderAbd": 45,
           "elbowFlex": 105,
           "wristExt": 88,
           "handX": 27,
-          "handAhead": -1,
+          "handAhead": -6,
           "scapula": {
             "protraction": -0.6,
             "upRot": 20
@@ -922,13 +922,13 @@
           ],
           "trunk": 74,
           "hipFlex": 2,
-          "neck": -6,
+          "neck": 3,
           "shoulderFlex": 72,
           "shoulderAbd": 45,
           "elbowFlex": 0,
           "wristExt": 90,
           "handX": 27,
-          "handAhead": -1,
+          "handAhead": -6,
           "scapula": {
             "protraction": 1.0,
             "upRot": 9
@@ -938,13 +938,13 @@
           "t": 1.0,
           "trunk": 75,
           "hipFlex": 2,
-          "neck": -6,
+          "neck": 3,
           "shoulderFlex": 72,
           "shoulderAbd": 45,
           "elbowFlex": 0,
           "wristExt": 90,
           "handX": 27,
-          "handAhead": -1,
+          "handAhead": -6,
           "scapula": {
             "protraction": 0.1,
             "upRot": 16
@@ -1032,23 +1032,22 @@
           ]
         },
         {
-          "id": "no-plus",
-          "name": "No extra push",
-          "looks": "The chest hangs between the shoulders at the top.",
-          "fix": "Push the floor away until your upper back is wide.",
-          "why": "Without the extra push it is a normal push-up.",
+          "id": "hips-up",
+          "name": "Hips go up",
+          "looks": "The hips rise above the line and the body makes a roof.",
+          "fix": "Lower your hips until shoulders, hips and heels are in one line.",
+          "why": "High hips take load off the chest and arms.",
           "phase": "Plus",
           "pose": {
-            "scapula": {
-              "protraction": -1.7
-            }
+            "hipFlex": 30,
+            "trunk": 8
           },
           "detect": {
-            "metric": "protraction",
-            "bad": "< 0.5"
+            "metric": "hipLine",
+            "bad": "> 8"
           },
           "refs": [
-            "ludewig2004"
+            "ace-pushup"
           ]
         },
         {
@@ -1095,13 +1094,13 @@
           ],
           "trunk": 75,
           "hipFlex": 2,
-          "neck": -6,
+          "neck": 3,
           "shoulderFlex": 72,
           "shoulderAbd": 55,
           "elbowFlex": 0,
           "wristExt": 90,
           "handX": 40,
-          "handAhead": -1,
+          "handAhead": -6,
           "scapula": {
             "protraction": 0.3,
             "upRot": 14
@@ -1117,13 +1116,13 @@
           ],
           "trunk": 86,
           "hipFlex": 2,
-          "neck": -6,
+          "neck": 3,
           "shoulderFlex": -20,
           "shoulderAbd": 55,
           "elbowFlex": 95,
           "wristExt": 88,
           "handX": 40,
-          "handAhead": -1,
+          "handAhead": -6,
           "scapula": {
             "protraction": -0.6,
             "upRot": 20
@@ -1133,13 +1132,13 @@
           "t": 1.0,
           "trunk": 75,
           "hipFlex": 2,
-          "neck": -6,
+          "neck": 3,
           "shoulderFlex": 72,
           "shoulderAbd": 55,
           "elbowFlex": 0,
           "wristExt": 90,
           "handX": 40,
-          "handAhead": -1,
+          "handAhead": -6,
           "scapula": {
             "protraction": 0.3,
             "upRot": 14
@@ -1277,7 +1276,7 @@
           ],
           "trunk": 75,
           "hipFlex": 2,
-          "neck": -6,
+          "neck": 3,
           "shoulderFlex": 72,
           "shoulderAbd": 18,
           "elbowFlex": 0,
@@ -1299,7 +1298,7 @@
           ],
           "trunk": 86,
           "hipFlex": 2,
-          "neck": -6,
+          "neck": 3,
           "shoulderFlex": -20,
           "shoulderAbd": 18,
           "elbowFlex": 112,
@@ -1315,7 +1314,7 @@
           "t": 1.0,
           "trunk": 75,
           "hipFlex": 2,
-          "neck": -6,
+          "neck": 3,
           "shoulderFlex": 72,
           "shoulderAbd": 18,
           "elbowFlex": 0,
@@ -1457,7 +1456,7 @@
           ],
           "trunk": 75,
           "hipFlex": 2,
-          "neck": -6,
+          "neck": 3,
           "shoulderFlex": 72,
           "shoulderAbd": 35,
           "elbowFlex": 0,
@@ -1480,7 +1479,7 @@
           ],
           "trunk": 86,
           "hipFlex": 2,
-          "neck": -6,
+          "neck": 3,
           "shoulderFlex": -20,
           "shoulderAbd": 35,
           "elbowFlex": 110,
@@ -1497,7 +1496,7 @@
           "t": 1.0,
           "trunk": 75,
           "hipFlex": 2,
-          "neck": -6,
+          "neck": 3,
           "shoulderFlex": 72,
           "shoulderAbd": 35,
           "elbowFlex": 0,
@@ -1641,13 +1640,13 @@
           ],
           "trunk": 92,
           "hipFlex": 2,
-          "neck": -6,
+          "neck": 3,
           "shoulderFlex": 72,
           "shoulderAbd": 45,
           "elbowFlex": 0,
           "wristExt": 90,
           "handX": 27,
-          "handAhead": -6,
+          "handAhead": -10,
           "scapula": {
             "protraction": 0.3,
             "upRot": 14
@@ -1661,15 +1660,15 @@
             "nasm-decline-pushup",
             "masterclass-pushups"
           ],
-          "trunk": 103,
+          "trunk": 105,
           "hipFlex": 2,
-          "neck": -6,
+          "neck": 3,
           "shoulderFlex": -20,
           "shoulderAbd": 45,
-          "elbowFlex": 105,
+          "elbowFlex": 112,
           "wristExt": 88,
           "handX": 27,
-          "handAhead": -6,
+          "handAhead": -10,
           "scapula": {
             "protraction": -0.6,
             "upRot": 20
@@ -1679,13 +1678,13 @@
           "t": 1.0,
           "trunk": 92,
           "hipFlex": 2,
-          "neck": -6,
+          "neck": 3,
           "shoulderFlex": 72,
           "shoulderAbd": 45,
           "elbowFlex": 0,
           "wristExt": 90,
           "handX": 27,
-          "handAhead": -6,
+          "handAhead": -10,
           "scapula": {
             "protraction": 0.3,
             "upRot": 14
@@ -1821,7 +1820,7 @@
           ],
           "trunk": 92,
           "hipFlex": 2,
-          "neck": -6,
+          "neck": 3,
           "shoulderFlex": 72,
           "shoulderAbd": 35,
           "elbowFlex": 0,
@@ -1842,12 +1841,12 @@
             "nasm-decline-pushup",
             "masterclass-pushups"
           ],
-          "trunk": 103,
+          "trunk": 105,
           "hipFlex": 2,
-          "neck": -6,
+          "neck": 3,
           "shoulderFlex": -20,
           "shoulderAbd": 35,
-          "elbowFlex": 108,
+          "elbowFlex": 112,
           "wristExt": 88,
           "handX": 7.5,
           "handAhead": -9,
@@ -1861,7 +1860,7 @@
           "t": 1.0,
           "trunk": 92,
           "hipFlex": 2,
-          "neck": -6,
+          "neck": 3,
           "shoulderFlex": 72,
           "shoulderAbd": 35,
           "elbowFlex": 0,
@@ -2004,7 +2003,7 @@
           ],
           "trunk": 70,
           "hipFlex": 2,
-          "neck": -6,
+          "neck": 3,
           "shoulderFlex": 72,
           "shoulderAbd": 55,
           "elbowFlex": 0,
@@ -2025,12 +2024,12 @@
             "nasm-knee-pushup",
             "peloton-pushups"
           ],
-          "trunk": 84,
+          "trunk": 82,
           "hipFlex": 2,
-          "neck": -6,
+          "neck": 3,
           "shoulderFlex": -20,
           "shoulderAbd": 55,
-          "elbowFlex": 95,
+          "elbowFlex": 90,
           "wristExt": 88,
           "handX": 40,
           "handAhead": -3,
@@ -2044,7 +2043,7 @@
           "t": 1.0,
           "trunk": 70,
           "hipFlex": 2,
-          "neck": -6,
+          "neck": 3,
           "shoulderFlex": 72,
           "shoulderAbd": 55,
           "elbowFlex": 0,
@@ -2190,7 +2189,7 @@
           ],
           "trunk": 70,
           "hipFlex": 2,
-          "neck": -6,
+          "neck": 3,
           "shoulderFlex": 72,
           "shoulderAbd": 18,
           "elbowFlex": 0,
@@ -2211,12 +2210,12 @@
             "nasm-knee-pushup",
             "peloton-pushups"
           ],
-          "trunk": 84,
+          "trunk": 82,
           "hipFlex": 2,
-          "neck": -6,
+          "neck": 3,
           "shoulderFlex": -20,
           "shoulderAbd": 18,
-          "elbowFlex": 112,
+          "elbowFlex": 103,
           "wristExt": 88,
           "handX": 15,
           "handAhead": -9,
@@ -2230,7 +2229,7 @@
           "t": 1.0,
           "trunk": 70,
           "hipFlex": 2,
-          "neck": -6,
+          "neck": 3,
           "shoulderFlex": 72,
           "shoulderAbd": 18,
           "elbowFlex": 0,
@@ -2375,7 +2374,7 @@
           ],
           "trunk": 70,
           "hipFlex": 2,
-          "neck": -6,
+          "neck": 3,
           "shoulderFlex": 72,
           "shoulderAbd": 35,
           "elbowFlex": 0,
@@ -2397,12 +2396,12 @@
             "nasm-knee-pushup",
             "masterclass-pushups"
           ],
-          "trunk": 84,
+          "trunk": 82,
           "hipFlex": 2,
-          "neck": -6,
+          "neck": 3,
           "shoulderFlex": -20,
           "shoulderAbd": 35,
-          "elbowFlex": 110,
+          "elbowFlex": 100,
           "wristExt": 88,
           "handX": 7.5,
           "handAhead": -9,
@@ -2417,7 +2416,7 @@
           "t": 1.0,
           "trunk": 70,
           "hipFlex": 2,
-          "neck": -6,
+          "neck": 3,
           "shoulderFlex": 72,
           "shoulderAbd": 35,
           "elbowFlex": 0,
@@ -2563,7 +2562,7 @@
           ],
           "trunk": 70,
           "hipFlex": 2,
-          "neck": -6,
+          "neck": 3,
           "shoulderFlex": 72,
           "shoulderAbd": 45,
           "elbowFlex": 0,
@@ -2587,7 +2586,7 @@
           ],
           "trunk": 70,
           "hipFlex": 2,
-          "neck": -6,
+          "neck": 3,
           "shoulderFlex": 72,
           "shoulderAbd": 45,
           "elbowFlex": 0,
@@ -2604,7 +2603,7 @@
           "t": 1.0,
           "trunk": 70,
           "hipFlex": 2,
-          "neck": -6,
+          "neck": 3,
           "shoulderFlex": 72,
           "shoulderAbd": 45,
           "elbowFlex": 0,
@@ -2757,13 +2756,13 @@
           ],
           "trunk": 55,
           "hipFlex": 2,
-          "neck": -6,
+          "neck": 3,
           "shoulderFlex": 72,
           "shoulderAbd": 45,
           "elbowFlex": 0,
           "wristExt": 90,
           "handX": 27,
-          "handAhead": 14,
+          "handAhead": 7,
           "scapula": {
             "protraction": -1.0,
             "upRot": 16
@@ -2780,13 +2779,13 @@
           ],
           "trunk": 55,
           "hipFlex": 2,
-          "neck": -6,
+          "neck": 3,
           "shoulderFlex": 72,
           "shoulderAbd": 45,
           "elbowFlex": 0,
           "wristExt": 90,
           "handX": 27,
-          "handAhead": 14,
+          "handAhead": 7,
           "scapula": {
             "protraction": 1.0,
             "upRot": 9
@@ -2796,13 +2795,13 @@
           "t": 1.0,
           "trunk": 55,
           "hipFlex": 2,
-          "neck": -6,
+          "neck": 3,
           "shoulderFlex": 72,
           "shoulderAbd": 45,
           "elbowFlex": 0,
           "wristExt": 90,
           "handX": 27,
-          "handAhead": 14,
+          "handAhead": 7,
           "scapula": {
             "protraction": -1.0,
             "upRot": 16
@@ -2947,13 +2946,13 @@
           ],
           "trunk": 75,
           "hipFlex": 2,
-          "neck": -6,
+          "neck": 3,
           "shoulderFlex": 72,
           "shoulderAbd": 45,
           "elbowFlex": 0,
           "wristExt": 90,
           "handX": 27,
-          "handAhead": -1,
+          "handAhead": -6,
           "scapula": {
             "protraction": -1.0,
             "upRot": 16
@@ -2970,13 +2969,13 @@
           ],
           "trunk": 75,
           "hipFlex": 2,
-          "neck": -6,
+          "neck": 3,
           "shoulderFlex": 72,
           "shoulderAbd": 45,
           "elbowFlex": 0,
           "wristExt": 90,
           "handX": 27,
-          "handAhead": -1,
+          "handAhead": -6,
           "scapula": {
             "protraction": 1.0,
             "upRot": 9
@@ -2986,13 +2985,13 @@
           "t": 1.0,
           "trunk": 75,
           "hipFlex": 2,
-          "neck": -6,
+          "neck": 3,
           "shoulderFlex": 72,
           "shoulderAbd": 45,
           "elbowFlex": 0,
           "wristExt": 90,
           "handX": 27,
-          "handAhead": -1,
+          "handAhead": -6,
           "scapula": {
             "protraction": -1.0,
             "upRot": 16
@@ -3137,13 +3136,13 @@
           ],
           "trunk": 55,
           "hipFlex": 2,
-          "neck": -6,
+          "neck": 3,
           "shoulderFlex": 72,
           "shoulderAbd": 18,
           "elbowFlex": 0,
           "wristExt": 90,
           "handX": 15,
-          "handAhead": 10,
+          "handAhead": 8,
           "scapula": {
             "protraction": 0.3,
             "upRot": 14
@@ -3157,15 +3156,15 @@
             "nasm-incline-pushup",
             "sfs-pushups"
           ],
-          "trunk": 68,
+          "trunk": 62,
           "hipFlex": 2,
-          "neck": -6,
+          "neck": 3,
           "shoulderFlex": -20,
           "shoulderAbd": 18,
-          "elbowFlex": 108,
+          "elbowFlex": 96,
           "wristExt": 88,
           "handX": 15,
-          "handAhead": 10,
+          "handAhead": 8,
           "scapula": {
             "protraction": -0.6,
             "upRot": 20
@@ -3175,13 +3174,13 @@
           "t": 1.0,
           "trunk": 55,
           "hipFlex": 2,
-          "neck": -6,
+          "neck": 3,
           "shoulderFlex": 72,
           "shoulderAbd": 18,
           "elbowFlex": 0,
           "wristExt": 90,
           "handX": 15,
-          "handAhead": 10,
+          "handAhead": 8,
           "scapula": {
             "protraction": 0.3,
             "upRot": 14
@@ -3326,13 +3325,13 @@
           ],
           "trunk": 40,
           "hipFlex": 2,
-          "neck": -6,
+          "neck": 3,
           "shoulderFlex": 72,
           "shoulderAbd": 45,
           "elbowFlex": 3,
           "wristExt": 90,
           "handX": 28,
-          "handAhead": 42,
+          "handAhead": 36,
           "scapula": {
             "protraction": 0.3,
             "upRot": 14
@@ -3348,13 +3347,13 @@
           ],
           "trunk": 52,
           "hipFlex": 2,
-          "neck": -6,
+          "neck": 3,
           "shoulderFlex": -20,
           "shoulderAbd": 45,
-          "elbowFlex": 96,
+          "elbowFlex": 114,
           "wristExt": 88,
           "handX": 28,
-          "handAhead": 42,
+          "handAhead": 36,
           "scapula": {
             "protraction": -0.6,
             "upRot": 20
@@ -3364,13 +3363,13 @@
           "t": 1.0,
           "trunk": 40,
           "hipFlex": 2,
-          "neck": -6,
+          "neck": 3,
           "shoulderFlex": 72,
           "shoulderAbd": 45,
           "elbowFlex": 3,
           "wristExt": 90,
           "handX": 28,
-          "handAhead": 42,
+          "handAhead": 36,
           "scapula": {
             "protraction": 0.3,
             "upRot": 14
@@ -3515,13 +3514,13 @@
           ],
           "trunk": 55,
           "hipFlex": 2,
-          "neck": -6,
+          "neck": 3,
           "shoulderFlex": 72,
           "shoulderAbd": 18,
           "elbowFlex": 0,
           "wristExt": 90,
           "handX": 15,
-          "handAhead": 10,
+          "handAhead": 2,
           "scapula": {
             "protraction": 0.3,
             "upRot": 14
@@ -3537,13 +3536,13 @@
           ],
           "trunk": 68,
           "hipFlex": 2,
-          "neck": -6,
+          "neck": 3,
           "shoulderFlex": -20,
           "shoulderAbd": 18,
           "elbowFlex": 108,
           "wristExt": 88,
           "handX": 15,
-          "handAhead": 10,
+          "handAhead": 2,
           "scapula": {
             "protraction": -0.6,
             "upRot": 20
@@ -3553,13 +3552,13 @@
           "t": 1.0,
           "trunk": 55,
           "hipFlex": 2,
-          "neck": -6,
+          "neck": 3,
           "shoulderFlex": 72,
           "shoulderAbd": 18,
           "elbowFlex": 0,
           "wristExt": 90,
           "handX": 15,
-          "handAhead": 10,
+          "handAhead": 2,
           "scapula": {
             "protraction": 0.3,
             "upRot": 14
@@ -3704,13 +3703,13 @@
           ],
           "trunk": 55,
           "hipFlex": 2,
-          "neck": -6,
+          "neck": 3,
           "shoulderFlex": 72,
           "shoulderAbd": 45,
           "elbowFlex": 0,
           "wristExt": 90,
           "handX": 27,
-          "handAhead": 14,
+          "handAhead": 7,
           "scapula": {
             "protraction": 0.3,
             "upRot": 14
@@ -3726,13 +3725,13 @@
           ],
           "trunk": 68,
           "hipFlex": 2,
-          "neck": -6,
+          "neck": 3,
           "shoulderFlex": -20,
           "shoulderAbd": 45,
           "elbowFlex": 105,
           "wristExt": 88,
           "handX": 27,
-          "handAhead": 14,
+          "handAhead": 7,
           "scapula": {
             "protraction": -0.6,
             "upRot": 20
@@ -3742,13 +3741,13 @@
           "t": 1.0,
           "trunk": 55,
           "hipFlex": 2,
-          "neck": -6,
+          "neck": 3,
           "shoulderFlex": 72,
           "shoulderAbd": 45,
           "elbowFlex": 0,
           "wristExt": 90,
           "handX": 27,
-          "handAhead": 14,
+          "handAhead": 7,
           "scapula": {
             "protraction": 0.3,
             "upRot": 14
@@ -3893,13 +3892,13 @@
           ],
           "trunk": 17,
           "hipFlex": 0,
-          "neck": -3,
+          "neck": 3,
           "shoulderFlex": 75,
           "shoulderAbd": 55,
           "elbowFlex": 2,
           "wristExt": 90,
           "handX": 38,
-          "handAhead": 0,
+          "handAhead": -6,
           "footX": 10,
           "scapula": {
             "protraction": 0.3,
@@ -3916,13 +3915,13 @@
           ],
           "trunk": 30,
           "hipFlex": 0,
-          "neck": -3,
+          "neck": 3,
           "shoulderFlex": 0,
           "shoulderAbd": 60,
           "elbowFlex": 92,
           "wristExt": 90,
           "handX": 38,
-          "handAhead": 0,
+          "handAhead": -6,
           "footX": 10,
           "scapula": {
             "protraction": -0.5,
@@ -3933,13 +3932,13 @@
           "t": 1.0,
           "trunk": 17,
           "hipFlex": 0,
-          "neck": -3,
+          "neck": 3,
           "shoulderFlex": 75,
           "shoulderAbd": 55,
           "elbowFlex": 2,
           "wristExt": 90,
           "handX": 38,
-          "handAhead": 0,
+          "handAhead": -6,
           "footX": 10,
           "scapula": {
             "protraction": 0.3,
@@ -4002,7 +4001,7 @@
           "looks": "The lower back arches and the hips come first.",
           "fix": "Squeeze your glutes and move as one plank.",
           "why": "The chest and arms then do less work.",
-          "phase": "Bottom",
+          "phase": "Top",
           "pose": {
             "hipFlex": -16,
             "lumbar": -18
@@ -4060,13 +4059,13 @@
           ],
           "trunk": 17,
           "hipFlex": 0,
-          "neck": -3,
+          "neck": 3,
           "shoulderFlex": 75,
           "shoulderAbd": 45,
           "elbowFlex": 2,
           "wristExt": 90,
           "handX": 24,
-          "handAhead": 0,
+          "handAhead": -6,
           "footX": 10,
           "scapula": {
             "protraction": 0.3,
@@ -4083,13 +4082,13 @@
           ],
           "trunk": 30,
           "hipFlex": 0,
-          "neck": -3,
+          "neck": 3,
           "shoulderFlex": 0,
-          "shoulderAbd": 45,
+          "shoulderAbd": 35,
           "elbowFlex": 100,
           "wristExt": 90,
           "handX": 24,
-          "handAhead": 0,
+          "handAhead": -6,
           "footX": 10,
           "scapula": {
             "protraction": -0.5,
@@ -4100,13 +4099,13 @@
           "t": 1.0,
           "trunk": 17,
           "hipFlex": 0,
-          "neck": -3,
+          "neck": 3,
           "shoulderFlex": 75,
           "shoulderAbd": 45,
           "elbowFlex": 2,
           "wristExt": 90,
           "handX": 24,
-          "handAhead": 0,
+          "handAhead": -6,
           "footX": 10,
           "scapula": {
             "protraction": 0.3,
@@ -4169,7 +4168,7 @@
           "looks": "The lower back arches and the hips come first.",
           "fix": "Squeeze your glutes and move as one plank.",
           "why": "The chest and arms then do less work.",
-          "phase": "Bottom",
+          "phase": "Top",
           "pose": {
             "hipFlex": -16,
             "lumbar": -18
@@ -4227,7 +4226,7 @@
           ],
           "trunk": 75,
           "hipFlex": 2,
-          "neck": -6,
+          "neck": 3,
           "shoulderFlex": 72,
           "shoulderAbd": 60,
           "elbowFlex": 2,
@@ -4255,7 +4254,7 @@
           ],
           "trunk": 86,
           "hipFlex": 2,
-          "neck": -6,
+          "neck": 3,
           "shoulderFlex": -20,
           "shoulderAbd": 50,
           "elbowFlex": 100,
@@ -4277,7 +4276,7 @@
           "t": 1.0,
           "trunk": 75,
           "hipFlex": 2,
-          "neck": -6,
+          "neck": 3,
           "shoulderFlex": 72,
           "shoulderAbd": 60,
           "elbowFlex": 2,
@@ -4411,7 +4410,7 @@
           ],
           "trunk": 75,
           "hipFlex": 2,
-          "neck": -6,
+          "neck": 3,
           "shoulderFlex": 72,
           "shoulderAbd": 60,
           "elbowFlex": 2,
@@ -4439,7 +4438,7 @@
           ],
           "trunk": 86,
           "hipFlex": 2,
-          "neck": -6,
+          "neck": 3,
           "shoulderFlex": -20,
           "shoulderAbd": 50,
           "elbowFlex": 100,
@@ -4467,7 +4466,7 @@
           ],
           "trunk": 75,
           "hipFlex": 2,
-          "neck": -6,
+          "neck": 3,
           "shoulderFlex": 72,
           "shoulderAbd": 60,
           "elbowFlex": 2,
@@ -4495,7 +4494,7 @@
           ],
           "trunk": 86,
           "hipFlex": 2,
-          "neck": -6,
+          "neck": 3,
           "shoulderFlex": -20,
           "shoulderAbd": 80,
           "elbowFlex": 8,
@@ -4517,7 +4516,7 @@
           "t": 1.0,
           "trunk": 75,
           "hipFlex": 2,
-          "neck": -6,
+          "neck": 3,
           "shoulderFlex": 72,
           "shoulderAbd": 60,
           "elbowFlex": 2,
@@ -4660,13 +4659,13 @@
           ],
           "trunk": 70,
           "hipFlex": 2,
-          "neck": -6,
+          "neck": 3,
           "shoulderFlex": 72,
           "shoulderAbd": 25,
           "elbowFlex": 0,
           "wristExt": 90,
           "handX": 10,
-          "handAhead": -3,
+          "handAhead": -7,
           "scapula": {
             "protraction": 0.3,
             "upRot": 14
@@ -4691,15 +4690,15 @@
             "masterclass-onearm-pushup",
             "sfs-pushups"
           ],
-          "trunk": 84,
+          "trunk": 82,
           "hipFlex": 2,
-          "neck": -6,
+          "neck": 3,
           "shoulderFlex": 72,
           "shoulderAbd": 25,
           "elbowFlex": 100,
           "wristExt": 90,
           "handX": 10,
-          "handAhead": -3,
+          "handAhead": -7,
           "scapula": {
             "protraction": -0.4,
             "upRot": 18
@@ -4726,13 +4725,13 @@
           ],
           "trunk": 70,
           "hipFlex": 2,
-          "neck": -6,
+          "neck": 3,
           "shoulderFlex": -8,
           "shoulderAbd": 14,
           "elbowFlex": -10,
           "wristExt": 0,
           "handX": 10,
-          "handAhead": -3,
+          "handAhead": -7,
           "scapula": {
             "protraction": 0.3,
             "upRot": 14
@@ -4757,15 +4756,15 @@
             "masterclass-onearm-pushup",
             "sfs-pushups"
           ],
-          "trunk": 84,
+          "trunk": 82,
           "hipFlex": 2,
-          "neck": -6,
+          "neck": 3,
           "shoulderFlex": -8,
           "shoulderAbd": 14,
           "elbowFlex": -10,
           "wristExt": 0,
           "handX": 10,
-          "handAhead": -3,
+          "handAhead": -7,
           "scapula": {
             "protraction": -0.4,
             "upRot": 18
@@ -4786,13 +4785,13 @@
           "t": 1.0,
           "trunk": 70,
           "hipFlex": 2,
-          "neck": -6,
+          "neck": 3,
           "shoulderFlex": 72,
           "shoulderAbd": 25,
           "elbowFlex": 0,
           "wristExt": 90,
           "handX": 10,
-          "handAhead": -3,
+          "handAhead": -7,
           "scapula": {
             "protraction": 0.3,
             "upRot": 14
@@ -4960,13 +4959,13 @@
           ],
           "trunk": 75,
           "hipFlex": 2,
-          "neck": -6,
+          "neck": 3,
           "shoulderFlex": 72,
           "shoulderAbd": 25,
           "elbowFlex": 0,
           "wristExt": 90,
           "handX": 10,
-          "handAhead": -3,
+          "handAhead": -7,
           "scapula": {
             "protraction": 0.3,
             "upRot": 14
@@ -4993,13 +4992,13 @@
           ],
           "trunk": 86,
           "hipFlex": 2,
-          "neck": -6,
+          "neck": 3,
           "shoulderFlex": 72,
           "shoulderAbd": 25,
           "elbowFlex": 100,
           "wristExt": 90,
           "handX": 10,
-          "handAhead": -3,
+          "handAhead": -7,
           "scapula": {
             "protraction": -0.4,
             "upRot": 18
@@ -5026,13 +5025,13 @@
           ],
           "trunk": 75,
           "hipFlex": 2,
-          "neck": -6,
+          "neck": 3,
           "shoulderFlex": -8,
           "shoulderAbd": 14,
           "elbowFlex": -10,
           "wristExt": 0,
           "handX": 10,
-          "handAhead": -3,
+          "handAhead": -7,
           "scapula": {
             "protraction": 0.3,
             "upRot": 14
@@ -5059,13 +5058,13 @@
           ],
           "trunk": 86,
           "hipFlex": 2,
-          "neck": -6,
+          "neck": 3,
           "shoulderFlex": -8,
           "shoulderAbd": 14,
           "elbowFlex": -10,
           "wristExt": 0,
           "handX": 10,
-          "handAhead": -3,
+          "handAhead": -7,
           "scapula": {
             "protraction": -0.4,
             "upRot": 18
@@ -5086,13 +5085,13 @@
           "t": 1.0,
           "trunk": 75,
           "hipFlex": 2,
-          "neck": -6,
+          "neck": 3,
           "shoulderFlex": 72,
           "shoulderAbd": 25,
           "elbowFlex": 0,
           "wristExt": 90,
           "handX": 10,
-          "handAhead": -3,
+          "handAhead": -7,
           "scapula": {
             "protraction": 0.3,
             "upRot": 14
@@ -5260,7 +5259,7 @@
           ],
           "trunk": 70,
           "hipFlex": 2,
-          "neck": -6,
+          "neck": 3,
           "shoulderFlex": 72,
           "shoulderAbd": 45,
           "elbowFlex": 6,
@@ -5285,9 +5284,9 @@
             "yahoo-82",
             "nasm-knee-pushup"
           ],
-          "trunk": 84,
+          "trunk": 82,
           "hipFlex": 2,
-          "neck": -6,
+          "neck": 3,
           "shoulderFlex": -20,
           "shoulderAbd": 45,
           "elbowFlex": 100,
@@ -5314,7 +5313,7 @@
           ],
           "trunk": 70,
           "hipFlex": 2,
-          "neck": -6,
+          "neck": 3,
           "shoulderFlex": 72,
           "shoulderAbd": 45,
           "elbowFlex": 6,
@@ -5339,9 +5338,9 @@
             "yahoo-82",
             "nasm-knee-pushup"
           ],
-          "trunk": 84,
+          "trunk": 82,
           "hipFlex": 2,
-          "neck": -6,
+          "neck": 3,
           "shoulderFlex": -20,
           "shoulderAbd": 45,
           "elbowFlex": 100,
@@ -5361,7 +5360,7 @@
           "t": 1.0,
           "trunk": 70,
           "hipFlex": 2,
-          "neck": -6,
+          "neck": 3,
           "shoulderFlex": 72,
           "shoulderAbd": 45,
           "elbowFlex": 6,
@@ -5501,7 +5500,7 @@
           ],
           "trunk": 70,
           "hipFlex": 2,
-          "neck": -6,
+          "neck": 3,
           "shoulderFlex": 72,
           "shoulderAbd": 45,
           "elbowFlex": 0,
@@ -5527,12 +5526,12 @@
             "peloton-pushups",
             "nasm-knee-pushup"
           ],
-          "trunk": 84,
+          "trunk": 82,
           "hipFlex": 2,
-          "neck": -6,
+          "neck": 3,
           "shoulderFlex": -20,
           "shoulderAbd": 45,
-          "elbowFlex": 105,
+          "elbowFlex": 102,
           "wristExt": 88,
           "handX": 27,
           "handAhead": -3,
@@ -5557,7 +5556,7 @@
           ],
           "trunk": 70,
           "hipFlex": 2,
-          "neck": -6,
+          "neck": 3,
           "shoulderFlex": 72,
           "shoulderAbd": 45,
           "elbowFlex": 0,
@@ -5585,7 +5584,7 @@
           ],
           "trunk": 70,
           "hipFlex": 2,
-          "neck": -6,
+          "neck": 3,
           "shoulderFlex": 72,
           "shoulderAbd": 45,
           "elbowFlex": 0,
@@ -5613,7 +5612,7 @@
           ],
           "trunk": 70,
           "hipFlex": 2,
-          "neck": -6,
+          "neck": 3,
           "shoulderFlex": 72,
           "shoulderAbd": 45,
           "elbowFlex": 0,
@@ -5639,12 +5638,12 @@
             "peloton-pushups",
             "nasm-knee-pushup"
           ],
-          "trunk": 84,
+          "trunk": 82,
           "hipFlex": 2,
-          "neck": -6,
+          "neck": 3,
           "shoulderFlex": -20,
           "shoulderAbd": 45,
-          "elbowFlex": 105,
+          "elbowFlex": 102,
           "wristExt": 88,
           "handX": 27,
           "handAhead": -3,
@@ -5669,7 +5668,7 @@
           ],
           "trunk": 70,
           "hipFlex": 2,
-          "neck": -6,
+          "neck": 3,
           "shoulderFlex": 72,
           "shoulderAbd": 45,
           "elbowFlex": 0,
@@ -5697,7 +5696,7 @@
           ],
           "trunk": 70,
           "hipFlex": 2,
-          "neck": -6,
+          "neck": 3,
           "shoulderFlex": 72,
           "shoulderAbd": 45,
           "elbowFlex": 0,
@@ -5719,7 +5718,7 @@
           "t": 1.0,
           "trunk": 70,
           "hipFlex": 2,
-          "neck": -6,
+          "neck": 3,
           "shoulderFlex": 72,
           "shoulderAbd": 45,
           "elbowFlex": 0,
@@ -5847,7 +5846,7 @@
           "why": "The trunk must stay still while one hand carries you.",
           "phase": "Right tap",
           "pose": {
-            "trunkRot": -28
+            "trunkRot": -20
           },
           "detect": {
             "metric": "trunkRot",
@@ -5883,13 +5882,13 @@
           ],
           "trunk": 75,
           "hipFlex": 2,
-          "neck": -6,
+          "neck": 3,
           "shoulderFlex": 72,
           "shoulderAbd": 45,
           "elbowFlex": 0,
           "wristExt": 90,
           "handX": 27,
-          "handAhead": -1,
+          "handAhead": -6,
           "scapula": {
             "protraction": 0.3,
             "upRot": 14
@@ -5910,13 +5909,13 @@
           ],
           "trunk": 86,
           "hipFlex": 2,
-          "neck": -6,
+          "neck": 3,
           "shoulderFlex": -20,
           "shoulderAbd": 45,
           "elbowFlex": 105,
           "wristExt": 88,
           "handX": 27,
-          "handAhead": -1,
+          "handAhead": -6,
           "scapula": {
             "protraction": -0.6,
             "upRot": 20
@@ -5937,13 +5936,13 @@
           ],
           "trunk": 75,
           "hipFlex": 2,
-          "neck": -6,
+          "neck": 3,
           "shoulderFlex": 72,
           "shoulderAbd": 45,
           "elbowFlex": 0,
           "wristExt": 90,
           "handX": 27,
-          "handAhead": -1,
+          "handAhead": -6,
           "scapula": {
             "protraction": 0.3,
             "upRot": 14
@@ -5964,13 +5963,13 @@
           ],
           "trunk": 75,
           "hipFlex": 2,
-          "neck": -6,
+          "neck": 3,
           "shoulderFlex": 72,
           "shoulderAbd": 45,
           "elbowFlex": 0,
           "wristExt": 90,
           "handX": 27,
-          "handAhead": -1,
+          "handAhead": -6,
           "scapula": {
             "protraction": 0.3,
             "upRot": 14
@@ -5991,13 +5990,13 @@
           ],
           "trunk": 75,
           "hipFlex": 2,
-          "neck": -6,
+          "neck": 3,
           "shoulderFlex": 72,
           "shoulderAbd": 45,
           "elbowFlex": 0,
           "wristExt": 90,
           "handX": 27,
-          "handAhead": -1,
+          "handAhead": -6,
           "scapula": {
             "protraction": 0.3,
             "upRot": 14
@@ -6018,13 +6017,13 @@
           ],
           "trunk": 86,
           "hipFlex": 2,
-          "neck": -6,
+          "neck": 3,
           "shoulderFlex": -20,
           "shoulderAbd": 45,
           "elbowFlex": 105,
           "wristExt": 88,
           "handX": 27,
-          "handAhead": -1,
+          "handAhead": -6,
           "scapula": {
             "protraction": -0.6,
             "upRot": 20
@@ -6045,13 +6044,13 @@
           ],
           "trunk": 75,
           "hipFlex": 2,
-          "neck": -6,
+          "neck": 3,
           "shoulderFlex": 72,
           "shoulderAbd": 45,
           "elbowFlex": 0,
           "wristExt": 90,
           "handX": 27,
-          "handAhead": -1,
+          "handAhead": -6,
           "scapula": {
             "protraction": 0.3,
             "upRot": 14
@@ -6072,13 +6071,13 @@
           ],
           "trunk": 75,
           "hipFlex": 2,
-          "neck": -6,
+          "neck": 3,
           "shoulderFlex": 72,
           "shoulderAbd": 45,
           "elbowFlex": 0,
           "wristExt": 90,
           "handX": 27,
-          "handAhead": -1,
+          "handAhead": -6,
           "scapula": {
             "protraction": 0.3,
             "upRot": 14
@@ -6093,13 +6092,13 @@
           "t": 1.0,
           "trunk": 75,
           "hipFlex": 2,
-          "neck": -6,
+          "neck": 3,
           "shoulderFlex": 72,
           "shoulderAbd": 45,
           "elbowFlex": 0,
           "wristExt": 90,
           "handX": 27,
-          "handAhead": -1,
+          "handAhead": -6,
           "scapula": {
             "protraction": 0.3,
             "upRot": 14
@@ -6219,7 +6218,7 @@
           "why": "The trunk must stay still while one hand carries you.",
           "phase": "Right tap",
           "pose": {
-            "trunkRot": -28
+            "trunkRot": -20
           },
           "detect": {
             "metric": "trunkRot",
@@ -6256,7 +6255,7 @@
           ],
           "trunk": 70,
           "hipFlex": 2,
-          "neck": -6,
+          "neck": 3,
           "shoulderFlex": 72,
           "shoulderAbd": 45,
           "elbowFlex": 0,
@@ -6280,12 +6279,12 @@
             "peloton-pushups",
             "nasm-knee-pushup"
           ],
-          "trunk": 84,
+          "trunk": 82,
           "hipFlex": 2,
-          "neck": -6,
+          "neck": 3,
           "shoulderFlex": -20,
           "shoulderAbd": 45,
-          "elbowFlex": 105,
+          "elbowFlex": 102,
           "wristExt": 88,
           "handX": 27,
           "handAhead": -3,
@@ -6308,7 +6307,7 @@
           ],
           "trunk": 66,
           "hipFlex": 2,
-          "neck": -6,
+          "neck": 3,
           "shoulderFlex": 72,
           "shoulderAbd": 45,
           "elbowFlex": 14,
@@ -6332,9 +6331,9 @@
             "peloton-pushups",
             "nasm-knee-pushup"
           ],
-          "trunk": 77.0,
+          "trunk": 76.0,
           "hipFlex": 2,
-          "neck": -6,
+          "neck": 3,
           "shoulderFlex": -20,
           "shoulderAbd": 45,
           "elbowFlex": 40,
@@ -6353,7 +6352,7 @@
           "t": 1.0,
           "trunk": 70,
           "hipFlex": 2,
-          "neck": -6,
+          "neck": 3,
           "shoulderFlex": 72,
           "shoulderAbd": 45,
           "elbowFlex": 0,
@@ -6519,13 +6518,13 @@
           ],
           "trunk": 75,
           "hipFlex": 2,
-          "neck": -6,
+          "neck": 3,
           "shoulderFlex": 72,
           "shoulderAbd": 45,
           "elbowFlex": 0,
           "wristExt": 90,
           "handX": 27,
-          "handAhead": -1,
+          "handAhead": -6,
           "scapula": {
             "protraction": 0.3,
             "upRot": 14
@@ -6544,13 +6543,13 @@
           ],
           "trunk": 86,
           "hipFlex": 2,
-          "neck": -6,
+          "neck": 3,
           "shoulderFlex": -20,
           "shoulderAbd": 45,
           "elbowFlex": 105,
           "wristExt": 88,
           "handX": 27,
-          "handAhead": -1,
+          "handAhead": -6,
           "scapula": {
             "protraction": -0.6,
             "upRot": 20
@@ -6569,13 +6568,13 @@
           ],
           "trunk": 71,
           "hipFlex": 2,
-          "neck": -6,
+          "neck": 3,
           "shoulderFlex": 72,
           "shoulderAbd": 45,
           "elbowFlex": 14,
           "wristExt": 90,
           "handX": 2,
-          "handAhead": -1,
+          "handAhead": -6,
           "scapula": {
             "protraction": 0.3,
             "upRot": 14
@@ -6594,13 +6593,13 @@
           ],
           "trunk": 80.5,
           "hipFlex": 2,
-          "neck": -6,
+          "neck": 3,
           "shoulderFlex": -20,
           "shoulderAbd": 45,
           "elbowFlex": 40,
           "wristExt": 88,
           "handX": 27,
-          "handAhead": -1,
+          "handAhead": -6,
           "scapula": {
             "protraction": -0.1,
             "upRot": 17
@@ -6613,13 +6612,13 @@
           "t": 1.0,
           "trunk": 75,
           "hipFlex": 2,
-          "neck": -6,
+          "neck": 3,
           "shoulderFlex": 72,
           "shoulderAbd": 45,
           "elbowFlex": 0,
           "wristExt": 90,
           "handX": 27,
-          "handAhead": -1,
+          "handAhead": -6,
           "scapula": {
             "protraction": 0.3,
             "upRot": 14
@@ -6778,13 +6777,13 @@
           ],
           "trunk": 75,
           "hipFlex": 2,
-          "neck": -6,
+          "neck": 3,
           "shoulderFlex": 72,
           "shoulderAbd": 45,
           "elbowFlex": 0,
           "wristExt": 90,
           "handX": 27,
-          "handAhead": -1,
+          "handAhead": -6,
           "scapula": {
             "protraction": 0.3,
             "upRot": 14
@@ -6802,13 +6801,13 @@
           ],
           "trunk": 86,
           "hipFlex": 2,
-          "neck": -6,
+          "neck": 3,
           "shoulderFlex": -20,
           "shoulderAbd": 45,
           "elbowFlex": 105,
           "wristExt": 88,
           "handX": 27,
-          "handAhead": -1,
+          "handAhead": -6,
           "scapula": {
             "protraction": -0.6,
             "upRot": 20
@@ -6826,18 +6825,18 @@
           ],
           "trunk": 71,
           "hipFlex": 2,
-          "neck": -6,
+          "neck": 3,
           "shoulderFlex": 72,
           "shoulderAbd": 45,
           "elbowFlex": 14,
           "wristExt": 90,
           "handX": 27,
-          "handAhead": -1,
+          "handAhead": -6,
           "scapula": {
             "protraction": 0.3,
             "upRot": 14
           },
-          "handUp": 9,
+          "handUp": 12,
           "clap": 0
         },
         {
@@ -6850,13 +6849,13 @@
           ],
           "trunk": 80.5,
           "hipFlex": 2,
-          "neck": -6,
+          "neck": 3,
           "shoulderFlex": -20,
           "shoulderAbd": 45,
           "elbowFlex": 40,
           "wristExt": 88,
           "handX": 27,
-          "handAhead": -1,
+          "handAhead": -6,
           "scapula": {
             "protraction": -0.1,
             "upRot": 17
@@ -6868,13 +6867,13 @@
           "t": 1.0,
           "trunk": 75,
           "hipFlex": 2,
-          "neck": -6,
+          "neck": 3,
           "shoulderFlex": 72,
           "shoulderAbd": 45,
           "elbowFlex": 0,
           "wristExt": 90,
           "handX": 27,
-          "handAhead": -1,
+          "handAhead": -6,
           "scapula": {
             "protraction": 0.3,
             "upRot": 14
@@ -7029,17 +7028,17 @@
           "refs": [
             "nasm-plyo-pushup",
             "peloton-pushups",
-            "sfs-pushups"
+            "sfs-band-pushup"
           ],
           "trunk": 75,
           "hipFlex": 2,
-          "neck": -6,
+          "neck": 3,
           "shoulderFlex": 72,
           "shoulderAbd": 45,
           "elbowFlex": 0,
           "wristExt": 90,
           "handX": 27,
-          "handAhead": -1,
+          "handAhead": -6,
           "scapula": {
             "protraction": 0.3,
             "upRot": 14
@@ -7054,17 +7053,17 @@
           "refs": [
             "nasm-plyo-pushup",
             "peloton-pushups",
-            "sfs-pushups"
+            "sfs-band-pushup"
           ],
           "trunk": 86,
           "hipFlex": 2,
-          "neck": -6,
+          "neck": 3,
           "shoulderFlex": -20,
           "shoulderAbd": 45,
           "elbowFlex": 105,
           "wristExt": 88,
           "handX": 27,
-          "handAhead": -1,
+          "handAhead": -6,
           "scapula": {
             "protraction": -0.6,
             "upRot": 20
@@ -7079,22 +7078,22 @@
           "refs": [
             "nasm-plyo-pushup",
             "peloton-pushups",
-            "sfs-pushups"
+            "sfs-band-pushup"
           ],
           "trunk": 71,
           "hipFlex": 2,
-          "neck": -6,
+          "neck": 3,
           "shoulderFlex": 72,
           "shoulderAbd": 45,
           "elbowFlex": 14,
           "wristExt": 90,
           "handX": 27,
-          "handAhead": -1,
+          "handAhead": -6,
           "scapula": {
             "protraction": 0.3,
             "upRot": 14
           },
-          "handUp": 9,
+          "handUp": 12,
           "clap": 0
         },
         {
@@ -7104,17 +7103,17 @@
           "refs": [
             "nasm-plyo-pushup",
             "peloton-pushups",
-            "sfs-pushups"
+            "sfs-band-pushup"
           ],
           "trunk": 80.5,
           "hipFlex": 2,
-          "neck": -6,
+          "neck": 3,
           "shoulderFlex": -20,
           "shoulderAbd": 45,
           "elbowFlex": 40,
           "wristExt": 88,
           "handX": 27,
-          "handAhead": -1,
+          "handAhead": -6,
           "scapula": {
             "protraction": -0.1,
             "upRot": 17
@@ -7126,13 +7125,13 @@
           "t": 1.0,
           "trunk": 75,
           "hipFlex": 2,
-          "neck": -6,
+          "neck": 3,
           "shoulderFlex": 72,
           "shoulderAbd": 45,
           "elbowFlex": 0,
           "wristExt": 90,
           "handX": 27,
-          "handAhead": -1,
+          "handAhead": -6,
           "scapula": {
             "protraction": 0.3,
             "upRot": 14
@@ -7290,7 +7289,7 @@
           ],
           "trunk": 70,
           "hipFlex": 2,
-          "neck": -6,
+          "neck": 3,
           "shoulderFlex": 72,
           "shoulderAbd": 45,
           "elbowFlex": 0,
@@ -7311,12 +7310,12 @@
             "nasm-knee-pushup",
             "peloton-pushups"
           ],
-          "trunk": 84,
+          "trunk": 82,
           "hipFlex": 2,
-          "neck": -6,
+          "neck": 3,
           "shoulderFlex": -20,
           "shoulderAbd": 45,
-          "elbowFlex": 105,
+          "elbowFlex": 102,
           "wristExt": 88,
           "handX": 27,
           "handAhead": -3,
@@ -7330,7 +7329,7 @@
           "t": 1.0,
           "trunk": 70,
           "hipFlex": 2,
-          "neck": -6,
+          "neck": 3,
           "shoulderFlex": 72,
           "shoulderAbd": 45,
           "elbowFlex": 0,
@@ -7475,13 +7474,13 @@
           ],
           "trunk": 75,
           "hipFlex": 2,
-          "neck": -6,
+          "neck": 3,
           "shoulderFlex": 72,
           "shoulderAbd": 45,
           "elbowFlex": 0,
           "wristExt": 90,
           "handX": 27,
-          "handAhead": -1,
+          "handAhead": -6,
           "scapula": {
             "protraction": 0.3,
             "upRot": 14
@@ -7512,13 +7511,13 @@
           ],
           "trunk": 86,
           "hipFlex": 2,
-          "neck": -6,
+          "neck": 3,
           "shoulderFlex": -20,
           "shoulderAbd": 45,
           "elbowFlex": 105,
           "wristExt": 88,
           "handX": 27,
-          "handAhead": -1,
+          "handAhead": -6,
           "scapula": {
             "protraction": -0.6,
             "upRot": 20
@@ -7549,13 +7548,13 @@
           ],
           "trunk": 75,
           "hipFlex": 2,
-          "neck": -6,
+          "neck": 3,
           "shoulderFlex": 72,
           "shoulderAbd": 45,
           "elbowFlex": 0,
           "wristExt": 90,
           "handX": 27,
-          "handAhead": -1,
+          "handAhead": -6,
           "scapula": {
             "protraction": 0.3,
             "upRot": 14
@@ -7588,11 +7587,11 @@
           "hipFlex": 0,
           "neck": 0,
           "shoulderFlex": 0,
-          "shoulderAbd": 90,
+          "shoulderAbd": 112,
           "elbowFlex": -14,
           "wristExt": 0,
           "handX": 27,
-          "handAhead": -1,
+          "handAhead": -6,
           "scapula": {
             "protraction": 0.3,
             "upRot": 14
@@ -7623,13 +7622,13 @@
           ],
           "trunk": 75,
           "hipFlex": 2,
-          "neck": -6,
+          "neck": 3,
           "shoulderFlex": 72,
           "shoulderAbd": 45,
           "elbowFlex": 0,
           "wristExt": 90,
           "handX": 27,
-          "handAhead": -1,
+          "handAhead": -6,
           "scapula": {
             "protraction": 0.3,
             "upRot": 14
@@ -7660,13 +7659,13 @@
           ],
           "trunk": 86,
           "hipFlex": 2,
-          "neck": -6,
+          "neck": 3,
           "shoulderFlex": -20,
           "shoulderAbd": 45,
           "elbowFlex": 105,
           "wristExt": 88,
           "handX": 27,
-          "handAhead": -1,
+          "handAhead": -6,
           "scapula": {
             "protraction": -0.6,
             "upRot": 20
@@ -7697,13 +7696,13 @@
           ],
           "trunk": 75,
           "hipFlex": 2,
-          "neck": -6,
+          "neck": 3,
           "shoulderFlex": 72,
           "shoulderAbd": 45,
           "elbowFlex": 0,
           "wristExt": 90,
           "handX": 27,
-          "handAhead": -1,
+          "handAhead": -6,
           "scapula": {
             "protraction": 0.3,
             "upRot": 14
@@ -7740,7 +7739,7 @@
           "elbowFlex": 0,
           "wristExt": 90,
           "handX": 27,
-          "handAhead": -1,
+          "handAhead": -6,
           "scapula": {
             "protraction": 0.3,
             "upRot": 14
@@ -7756,7 +7755,7 @@
           "ankleDorsi": -25,
           "ankleDorsiL": 0,
           "shoulderFlexL": 0,
-          "shoulderAbdL": 90,
+          "shoulderAbdL": 112,
           "elbowFlexL": -14,
           "wristExtL": 0,
           "sway": 24
@@ -7765,13 +7764,13 @@
           "t": 1.0,
           "trunk": 75,
           "hipFlex": 2,
-          "neck": -6,
+          "neck": 3,
           "shoulderFlex": 72,
           "shoulderAbd": 45,
           "elbowFlex": 0,
           "wristExt": 90,
           "handX": 27,
-          "handAhead": -1,
+          "handAhead": -6,
           "scapula": {
             "protraction": 0.3,
             "upRot": 14
@@ -7920,13 +7919,13 @@
           ],
           "trunk": 75,
           "hipFlex": -14,
-          "neck": -6,
+          "neck": 3,
           "shoulderFlex": 72,
           "shoulderAbd": 45,
           "elbowFlex": 0,
           "wristExt": 90,
           "handX": 27,
-          "handAhead": -1,
+          "handAhead": -6,
           "scapula": {
             "protraction": 0.3,
             "upRot": 14
@@ -7949,13 +7948,13 @@
           ],
           "trunk": 86,
           "hipFlex": -14,
-          "neck": -6,
+          "neck": 3,
           "shoulderFlex": -20,
           "shoulderAbd": 45,
           "elbowFlex": 105,
           "wristExt": 88,
           "handX": 27,
-          "handAhead": -1,
+          "handAhead": -6,
           "scapula": {
             "protraction": -0.6,
             "upRot": 20
@@ -7978,13 +7977,13 @@
           ],
           "trunk": 75,
           "hipFlexL": -14,
-          "neck": -6,
+          "neck": 3,
           "shoulderFlex": 72,
           "shoulderAbd": 45,
           "elbowFlex": 0,
           "wristExt": 90,
           "handX": 27,
-          "handAhead": -1,
+          "handAhead": -6,
           "scapula": {
             "protraction": 0.3,
             "upRot": 14
@@ -8007,13 +8006,13 @@
           ],
           "trunk": 86,
           "hipFlexL": -14,
-          "neck": -6,
+          "neck": 3,
           "shoulderFlex": -20,
           "shoulderAbd": 45,
           "elbowFlex": 105,
           "wristExt": 88,
           "handX": 27,
-          "handAhead": -1,
+          "handAhead": -6,
           "scapula": {
             "protraction": -0.6,
             "upRot": 20
@@ -8030,13 +8029,13 @@
           "t": 1.0,
           "trunk": 75,
           "hipFlex": -14,
-          "neck": -6,
+          "neck": 3,
           "shoulderFlex": 72,
           "shoulderAbd": 45,
           "elbowFlex": 0,
           "wristExt": 90,
           "handX": 27,
-          "handAhead": -1,
+          "handAhead": -6,
           "scapula": {
             "protraction": 0.3,
             "upRot": 14
@@ -8113,10 +8112,11 @@
           "name": "Hips sag",
           "looks": "The lower back arches and the hips drop below the line.",
           "fix": "Squeeze your glutes and brace, body like a plank.",
-          "why": "The trunk no longer holds the spine straight. Choose an easier version until you can hold the line.",
+          "why": "With one foot less the trunk works more. Choose the normal push-up until you can hold the line.",
           "phase": "Right leg up",
           "pose": {
-            "hipFlex": -16,
+            "hipFlexL": -16,
+            "hipFlex": 8,
             "lumbar": -18
           },
           "detect": {
@@ -8124,8 +8124,8 @@
             "bad": "< -8"
           },
           "refs": [
-            "nasm-pushup",
-            "ace-pushup"
+            "sfs-pushups",
+            "howarth2008"
           ]
         },
         {
@@ -8173,13 +8173,13 @@
           ],
           "trunk": 75,
           "hipFlex": 2,
-          "neck": -6,
+          "neck": 3,
           "shoulderFlex": 72,
           "shoulderAbd": 45,
           "elbowFlex": 0,
           "wristExt": 90,
           "handX": 27,
-          "handAhead": -1,
+          "handAhead": -6,
           "scapula": {
             "protraction": 0.3,
             "upRot": 14
@@ -8205,13 +8205,13 @@
           ],
           "trunk": 86,
           "hipFlex": 2,
-          "neck": -6,
+          "neck": 3,
           "shoulderFlex": -20,
           "shoulderAbd": 45,
           "elbowFlex": 105,
           "wristExt": 88,
           "handX": 27,
-          "handAhead": -1,
+          "handAhead": -6,
           "scapula": {
             "protraction": -0.6,
             "upRot": 20
@@ -8237,13 +8237,13 @@
           ],
           "trunk": 75,
           "hipFlex": 2,
-          "neck": -6,
+          "neck": 3,
           "shoulderFlex": 72,
           "shoulderAbd": 45,
           "elbowFlex": 0,
           "wristExt": 90,
           "handX": 27,
-          "handAhead": -1,
+          "handAhead": -6,
           "scapula": {
             "protraction": 0.3,
             "upRot": 14
@@ -8269,13 +8269,13 @@
           ],
           "trunk": 75,
           "hipFlex": 2,
-          "neck": -6,
+          "neck": 3,
           "shoulderFlex": 172,
           "shoulderAbd": 12,
           "elbowFlex": -14,
           "wristExt": 0,
           "handX": 27,
-          "handAhead": -1,
+          "handAhead": -6,
           "scapula": {
             "protraction": 0.3,
             "upRot": 14
@@ -8301,13 +8301,13 @@
           ],
           "trunk": 75,
           "hipFlex": 2,
-          "neck": -6,
+          "neck": 3,
           "shoulderFlex": 72,
           "shoulderAbd": 45,
           "elbowFlex": 0,
           "wristExt": 90,
           "handX": 27,
-          "handAhead": -1,
+          "handAhead": -6,
           "scapula": {
             "protraction": 0.3,
             "upRot": 14
@@ -8333,13 +8333,13 @@
           ],
           "trunk": 86,
           "hipFlex": 2,
-          "neck": -6,
+          "neck": 3,
           "shoulderFlex": -20,
           "shoulderAbd": 45,
           "elbowFlex": 105,
           "wristExt": 88,
           "handX": 27,
-          "handAhead": -1,
+          "handAhead": -6,
           "scapula": {
             "protraction": -0.6,
             "upRot": 20
@@ -8365,13 +8365,13 @@
           ],
           "trunk": 75,
           "hipFlex": 2,
-          "neck": -6,
+          "neck": 3,
           "shoulderFlex": 72,
           "shoulderAbd": 45,
           "elbowFlex": 0,
           "wristExt": 90,
           "handX": 27,
-          "handAhead": -1,
+          "handAhead": -6,
           "scapula": {
             "protraction": 0.3,
             "upRot": 14
@@ -8397,13 +8397,13 @@
           ],
           "trunk": 75,
           "hipFlex": 2,
-          "neck": -6,
+          "neck": 3,
           "shoulderFlexL": 172,
           "shoulderAbdL": 12,
           "elbowFlexL": -14,
           "wristExtL": 0,
           "handX": 27,
-          "handAhead": -1,
+          "handAhead": -6,
           "scapula": {
             "protraction": 0.3,
             "upRot": 14
@@ -8423,13 +8423,13 @@
           "t": 1.0,
           "trunk": 75,
           "hipFlex": 2,
-          "neck": -6,
+          "neck": 3,
           "shoulderFlex": 72,
           "shoulderAbd": 45,
           "elbowFlex": 0,
           "wristExt": 90,
           "handX": 27,
-          "handAhead": -1,
+          "handAhead": -6,
           "scapula": {
             "protraction": 0.3,
             "upRot": 14
@@ -8571,13 +8571,13 @@
           ],
           "trunk": 75,
           "hipFlex": 2,
-          "neck": -6,
+          "neck": 3,
           "shoulderFlex": 72,
           "shoulderAbd": 45,
           "elbowFlex": 0,
           "wristExt": 90,
           "handX": 27,
-          "handAhead": -1,
+          "handAhead": -6,
           "scapula": {
             "protraction": 0.3,
             "upRot": 14
@@ -8610,13 +8610,13 @@
           ],
           "trunk": 86,
           "hipFlex": 2,
-          "neck": -6,
+          "neck": 3,
           "shoulderFlex": -20,
           "shoulderAbd": 45,
           "elbowFlex": 105,
           "wristExt": 88,
           "handX": 27,
-          "handAhead": -1,
+          "handAhead": -6,
           "scapula": {
             "protraction": -0.6,
             "upRot": 20
@@ -8649,13 +8649,13 @@
           ],
           "trunk": 75,
           "hipFlex": 2,
-          "neck": -6,
+          "neck": 3,
           "shoulderFlex": 72,
           "shoulderAbd": 45,
           "elbowFlex": 0,
           "wristExt": 90,
           "handX": 27,
-          "handAhead": -1,
+          "handAhead": -6,
           "scapula": {
             "protraction": 0.3,
             "upRot": 14
@@ -8688,13 +8688,13 @@
           ],
           "trunk": 75,
           "hipFlex": 2,
-          "neck": -6,
+          "neck": 3,
           "shoulderFlex": 172,
           "shoulderAbd": 12,
           "elbowFlex": -14,
           "wristExt": 0,
           "handX": 27,
-          "handAhead": -1,
+          "handAhead": -6,
           "scapula": {
             "protraction": 0.3,
             "upRot": 14
@@ -8727,13 +8727,13 @@
           ],
           "trunk": 75,
           "hipFlex": 2,
-          "neck": -6,
+          "neck": 3,
           "shoulderFlex": 72,
           "shoulderAbd": 45,
           "elbowFlex": 0,
           "wristExt": 90,
           "handX": 27,
-          "handAhead": -1,
+          "handAhead": -6,
           "scapula": {
             "protraction": 0.3,
             "upRot": 14
@@ -8766,13 +8766,13 @@
           ],
           "trunk": 86,
           "hipFlex": 2,
-          "neck": -6,
+          "neck": 3,
           "shoulderFlex": -20,
           "shoulderAbd": 45,
           "elbowFlex": 105,
           "wristExt": 88,
           "handX": 27,
-          "handAhead": -1,
+          "handAhead": -6,
           "scapula": {
             "protraction": -0.6,
             "upRot": 20
@@ -8805,13 +8805,13 @@
           ],
           "trunk": 75,
           "hipFlex": 2,
-          "neck": -6,
+          "neck": 3,
           "shoulderFlex": 72,
           "shoulderAbd": 45,
           "elbowFlex": 0,
           "wristExt": 90,
           "handX": 27,
-          "handAhead": -1,
+          "handAhead": -6,
           "scapula": {
             "protraction": 0.3,
             "upRot": 14
@@ -8844,13 +8844,13 @@
           ],
           "trunk": 75,
           "hipFlexL": 2,
-          "neck": -6,
+          "neck": 3,
           "shoulderFlexL": 172,
           "shoulderAbdL": 12,
           "elbowFlexL": -14,
           "wristExtL": 0,
           "handX": 27,
-          "handAhead": -1,
+          "handAhead": -6,
           "scapula": {
             "protraction": 0.3,
             "upRot": 14
@@ -8877,13 +8877,13 @@
           "t": 1.0,
           "trunk": 75,
           "hipFlex": 2,
-          "neck": -6,
+          "neck": 3,
           "shoulderFlex": 72,
           "shoulderAbd": 45,
           "elbowFlex": 0,
           "wristExt": 90,
           "handX": 27,
-          "handAhead": -1,
+          "handAhead": -6,
           "scapula": {
             "protraction": 0.3,
             "upRot": 14
@@ -8977,7 +8977,8 @@
           "phase": "Top",
           "pose": {
             "hipFlex": -16,
-            "lumbar": -18
+            "lumbar": -18,
+            "hipFlexL": -16
           },
           "detect": {
             "metric": "hipLine",
@@ -9033,13 +9034,13 @@
           ],
           "trunk": 75,
           "hipFlex": 2,
-          "neck": -6,
+          "neck": 3,
           "shoulderFlex": 72,
           "shoulderAbd": 45,
           "elbowFlex": 0,
           "wristExt": 90,
           "handX": 27,
-          "handAhead": -1,
+          "handAhead": -6,
           "scapula": {
             "protraction": 0.3,
             "upRot": 14
@@ -9067,13 +9068,13 @@
           ],
           "trunk": 86,
           "hipFlex": 140,
-          "neck": -6,
+          "neck": 3,
           "shoulderFlex": -20,
           "shoulderAbd": 45,
           "elbowFlex": 105,
           "wristExt": 88,
           "handX": 27,
-          "handAhead": -1,
+          "handAhead": -6,
           "scapula": {
             "protraction": -0.6,
             "upRot": 20
@@ -9101,13 +9102,13 @@
           ],
           "trunk": 75,
           "hipFlex": 2,
-          "neck": -6,
+          "neck": 3,
           "shoulderFlex": 72,
           "shoulderAbd": 45,
           "elbowFlex": 0,
           "wristExt": 90,
           "handX": 27,
-          "handAhead": -1,
+          "handAhead": -6,
           "scapula": {
             "protraction": 0.3,
             "upRot": 14
@@ -9135,13 +9136,13 @@
           ],
           "trunk": 86,
           "hipFlexL": 140,
-          "neck": -6,
+          "neck": 3,
           "shoulderFlex": -20,
           "shoulderAbd": 45,
           "elbowFlex": 105,
           "wristExt": 88,
           "handX": 27,
-          "handAhead": -1,
+          "handAhead": -6,
           "scapula": {
             "protraction": -0.6,
             "upRot": 20
@@ -9162,13 +9163,13 @@
           "t": 1.0,
           "trunk": 75,
           "hipFlex": 2,
-          "neck": -6,
+          "neck": 3,
           "shoulderFlex": 72,
           "shoulderAbd": 45,
           "elbowFlex": 0,
           "wristExt": 90,
           "handX": 27,
-          "handAhead": -1,
+          "handAhead": -6,
           "scapula": {
             "protraction": 0.3,
             "upRot": 14
@@ -9253,7 +9254,8 @@
           "phase": "Top",
           "pose": {
             "hipFlex": -16,
-            "lumbar": -18
+            "lumbar": -18,
+            "hipFlexL": -16
           },
           "detect": {
             "metric": "hipLine",
@@ -9265,22 +9267,22 @@
           ]
         },
         {
-          "id": "hips-high",
-          "name": "Hips go up",
-          "looks": "The hips rise to make room for the knee.",
-          "fix": "Lift the knee to the side and keep your hips in line.",
-          "why": "High hips take load off the arms and the trunk.",
+          "id": "half",
+          "name": "Half reps",
+          "looks": "The chest stays far from the floor and the elbows stay open.",
+          "fix": "Lower until your elbows bend to about 90° or more.",
+          "why": "A short range leaves out the hardest part of the rep.",
           "phase": "Right knee",
           "pose": {
-            "hipFlexL": 28,
-            "trunk": 6
+            "elbowFlex": -55
           },
           "detect": {
-            "metric": "hipLine",
-            "bad": "> 8"
+            "metric": "elbowFlex",
+            "bad": "< 70"
           },
           "refs": [
-            "masterclass-pushups"
+            "masterclass-pushups",
+            "nasm-pushup"
           ]
         }
       ],
@@ -9309,13 +9311,13 @@
           ],
           "trunk": 75,
           "hipFlex": 2,
-          "neck": -6,
+          "neck": 3,
           "shoulderFlex": 72,
           "shoulderAbd": 45,
           "elbowFlex": 0,
           "wristExt": 90,
           "handX": 27,
-          "handAhead": -1,
+          "handAhead": -6,
           "scapula": {
             "protraction": 0.3,
             "upRot": 14
@@ -9323,6 +9325,7 @@
           "forearm": 0,
           "footX": 16,
           "hipAbd": 0,
+          "sway": 0,
           "lumbar": 0,
           "ankleDorsi": -25,
           "ankleDorsiL": -25,
@@ -9342,13 +9345,13 @@
           ],
           "trunk": 86,
           "hipFlex": 2,
-          "neck": -6,
+          "neck": 3,
           "shoulderFlex": -20,
           "shoulderAbd": 45,
           "elbowFlex": 105,
           "wristExt": 88,
           "handX": 27,
-          "handAhead": -1,
+          "handAhead": -6,
           "scapula": {
             "protraction": -0.6,
             "upRot": 20
@@ -9357,6 +9360,7 @@
           "footX": 16,
           "hipAbd": 0,
           "lumbar": 0,
+          "sway": 0,
           "ankleDorsi": -25,
           "ankleDorsiL": -25,
           "footUp": 0,
@@ -9375,13 +9379,13 @@
           ],
           "trunk": 75,
           "hipFlex": 2,
-          "neck": -6,
+          "neck": 3,
           "shoulderFlex": 72,
           "shoulderAbd": 45,
           "elbowFlex": 0,
           "wristExt": 90,
           "handX": 27,
-          "handAhead": -1,
+          "handAhead": -6,
           "scapula": {
             "protraction": 0.3,
             "upRot": 14
@@ -9389,6 +9393,7 @@
           "forearm": 0,
           "footX": 16,
           "hipAbd": 0,
+          "sway": 0,
           "lumbar": 0,
           "ankleDorsi": -25,
           "ankleDorsiL": -25,
@@ -9401,20 +9406,20 @@
         {
           "t": 0.32,
           "phase": "Right knee in",
-          "note": "The right knee comes under the body to the chest; the arms stay straight.",
+          "note": "The right knee comes under the body to the chest; the arms stay long.",
           "refs": [
             "sfs-pushups",
             "yahoo-82"
           ],
           "trunk": 75,
           "hipFlex": 118,
-          "neck": -6,
+          "neck": 3,
           "shoulderFlex": 72,
           "shoulderAbd": 45,
           "elbowFlex": 0,
           "wristExt": 90,
           "handX": 27,
-          "handAhead": -1,
+          "handAhead": -6,
           "scapula": {
             "protraction": 0.3,
             "upRot": 14
@@ -9422,9 +9427,10 @@
           "forearm": 0,
           "footX": 16,
           "hipAbd": 0,
+          "sway": 5,
           "footUp": 1,
-          "hipFlexL": 16,
-          "kneeFlex": 138,
+          "hipFlexL": 10,
+          "kneeFlex": 146,
           "kneeFlexL": 0,
           "ankleDorsi": 0,
           "ankleDorsiL": -25,
@@ -9441,13 +9447,13 @@
           ],
           "trunk": 75,
           "hipFlex": 2,
-          "neck": -6,
+          "neck": 3,
           "shoulderFlex": 72,
           "shoulderAbd": 45,
           "elbowFlex": 0,
           "wristExt": 90,
           "handX": 27,
-          "handAhead": -1,
+          "handAhead": -6,
           "scapula": {
             "protraction": 0.3,
             "upRot": 14
@@ -9455,6 +9461,7 @@
           "forearm": 0,
           "footX": 16,
           "hipAbd": 0,
+          "sway": 0,
           "lumbar": 0,
           "ankleDorsi": -25,
           "ankleDorsiL": -25,
@@ -9474,13 +9481,13 @@
           ],
           "trunk": 86,
           "hipFlex": 2,
-          "neck": -6,
+          "neck": 3,
           "shoulderFlex": -20,
           "shoulderAbd": 45,
           "elbowFlex": 105,
           "wristExt": 88,
           "handX": 27,
-          "handAhead": -1,
+          "handAhead": -6,
           "scapula": {
             "protraction": -0.6,
             "upRot": 20
@@ -9489,6 +9496,7 @@
           "footX": 16,
           "hipAbd": 0,
           "lumbar": 0,
+          "sway": 0,
           "ankleDorsi": -25,
           "ankleDorsiL": -25,
           "footUp": 0,
@@ -9507,13 +9515,13 @@
           ],
           "trunk": 75,
           "hipFlex": 2,
-          "neck": -6,
+          "neck": 3,
           "shoulderFlex": 72,
           "shoulderAbd": 45,
           "elbowFlex": 0,
           "wristExt": 90,
           "handX": 27,
-          "handAhead": -1,
+          "handAhead": -6,
           "scapula": {
             "protraction": 0.3,
             "upRot": 14
@@ -9521,6 +9529,7 @@
           "forearm": 0,
           "footX": 16,
           "hipAbd": 0,
+          "sway": 0,
           "lumbar": 0,
           "ankleDorsi": -25,
           "ankleDorsiL": -25,
@@ -9533,20 +9542,20 @@
         {
           "t": 0.82,
           "phase": "Left knee in",
-          "note": "The left knee comes under the body to the chest; the arms stay straight.",
+          "note": "The left knee comes under the body to the chest; the arms stay long.",
           "refs": [
             "sfs-pushups",
             "yahoo-82"
           ],
           "trunk": 75,
           "hipFlexL": 118,
-          "neck": -6,
+          "neck": 3,
           "shoulderFlex": 72,
           "shoulderAbd": 45,
           "elbowFlex": 0,
           "wristExt": 90,
           "handX": 27,
-          "handAhead": -1,
+          "handAhead": -6,
           "scapula": {
             "protraction": 0.3,
             "upRot": 14
@@ -9554,9 +9563,10 @@
           "forearm": 0,
           "footX": 16,
           "hipAbd": 0,
+          "sway": -5,
           "footUpL": 1,
-          "hipFlex": 16,
-          "kneeFlexL": 138,
+          "hipFlex": 10,
+          "kneeFlexL": 146,
           "kneeFlex": 0,
           "ankleDorsiL": 0,
           "ankleDorsi": -25,
@@ -9567,13 +9577,13 @@
           "t": 1.0,
           "trunk": 75,
           "hipFlex": 2,
-          "neck": -6,
+          "neck": 3,
           "shoulderFlex": 72,
           "shoulderAbd": 45,
           "elbowFlex": 0,
           "wristExt": 90,
           "handX": 27,
-          "handAhead": -1,
+          "handAhead": -6,
           "scapula": {
             "protraction": 0.3,
             "upRot": 14
@@ -9581,6 +9591,7 @@
           "forearm": 0,
           "footX": 16,
           "hipAbd": 0,
+          "sway": 0,
           "lumbar": 0,
           "ankleDorsi": -25,
           "ankleDorsiL": -25,
@@ -9662,7 +9673,8 @@
           "phase": "Top",
           "pose": {
             "hipFlex": -16,
-            "lumbar": -18
+            "lumbar": -18,
+            "hipFlexL": -16
           },
           "detect": {
             "metric": "hipLine",
@@ -9705,8 +9717,8 @@
     {
       "id": "weighted",
       "name": "Weighted push-up",
-      "match": "^(weighted plate push up|weighted push up with vest)$",
-      "change": "A plate on the upper back or a weighted vest. The movement is the normal push-up.",
+      "match": "^(weighted plate push up)$",
+      "change": "A plate on the upper back. The movement is the normal push-up.",
       "keyframes": [
         {
           "t": 0,
@@ -9718,13 +9730,13 @@
           ],
           "trunk": 75,
           "hipFlex": 2,
-          "neck": -6,
+          "neck": 3,
           "shoulderFlex": 72,
           "shoulderAbd": 45,
           "elbowFlex": 0,
           "wristExt": 90,
           "handX": 27,
-          "handAhead": -1,
+          "handAhead": -6,
           "scapula": {
             "protraction": 0.3,
             "upRot": 14
@@ -9740,13 +9752,13 @@
           ],
           "trunk": 81,
           "hipFlex": 2,
-          "neck": -6,
+          "neck": 3,
           "shoulderFlex": 35,
           "shoulderAbd": 45,
           "elbowFlex": 50,
           "wristExt": 90,
           "handX": 27,
-          "handAhead": -1,
+          "handAhead": -6,
           "scapula": {
             "protraction": -0.2,
             "upRot": 17.5
@@ -9762,13 +9774,13 @@
           ],
           "trunk": 86,
           "hipFlex": 2,
-          "neck": -6,
+          "neck": 3,
           "shoulderFlex": -20,
           "shoulderAbd": 45,
           "elbowFlex": 105,
           "wristExt": 88,
           "handX": 27,
-          "handAhead": -1,
+          "handAhead": -6,
           "scapula": {
             "protraction": -0.6,
             "upRot": 20
@@ -9784,13 +9796,13 @@
           ],
           "trunk": 81,
           "hipFlex": 2,
-          "neck": -6,
+          "neck": 3,
           "shoulderFlex": 35,
           "shoulderAbd": 45,
           "elbowFlex": 50,
           "wristExt": 90,
           "handX": 27,
-          "handAhead": -1,
+          "handAhead": -6,
           "scapula": {
             "protraction": -0.2,
             "upRot": 17.5
@@ -9800,13 +9812,13 @@
           "t": 1.0,
           "trunk": 75,
           "hipFlex": 2,
-          "neck": -6,
+          "neck": 3,
           "shoulderFlex": 72,
           "shoulderAbd": 45,
           "elbowFlex": 0,
           "wristExt": 90,
           "handX": 27,
-          "handAhead": -1,
+          "handAhead": -6,
           "scapula": {
             "protraction": 0.3,
             "upRot": 14
@@ -9828,7 +9840,7 @@
         ]
       },
       "setup": [
-        "Put on the vest, or ask a partner to put the plate on your upper back.",
+        "Ask a partner to put the plate on your upper back.",
         "Hands under your shoulders, a little wider, fingers forward.",
         "Legs straight, on your toes; brace: head, hips and heels in one line."
       ],
@@ -9955,13 +9967,13 @@
           ],
           "trunk": 62,
           "hipFlex": 2,
-          "neck": -6,
+          "neck": 3,
           "shoulderFlex": 72,
           "shoulderAbd": 28,
           "elbowFlex": 0,
           "wristExt": 90,
           "handX": 27,
-          "handAhead": 6,
+          "handAhead": 0,
           "scapula": {
             "protraction": 0.3,
             "upRot": 14
@@ -9978,13 +9990,13 @@
           ],
           "trunk": 74,
           "hipFlex": 2,
-          "neck": -6,
+          "neck": 3,
           "shoulderFlex": -20,
           "shoulderAbd": 28,
           "elbowFlex": 102,
           "wristExt": 88,
           "handX": 27,
-          "handAhead": 6,
+          "handAhead": 0,
           "scapula": {
             "protraction": -0.6,
             "upRot": 20
@@ -9995,13 +10007,13 @@
           "t": 1.0,
           "trunk": 62,
           "hipFlex": 2,
-          "neck": -6,
+          "neck": 3,
           "shoulderFlex": 72,
           "shoulderAbd": 28,
           "elbowFlex": 0,
           "wristExt": 90,
           "handX": 27,
-          "handAhead": 6,
+          "handAhead": 0,
           "scapula": {
             "protraction": 0.3,
             "upRot": 14
@@ -10146,7 +10158,7 @@
           ],
           "trunk": 54,
           "hipFlex": 2,
-          "neck": -6,
+          "neck": 3,
           "shoulderFlex": 72,
           "shoulderAbd": 25,
           "elbowFlex": 0,
@@ -10167,12 +10179,12 @@
             "sfs-pushups",
             "masterclass-closegrip"
           ],
-          "trunk": 62,
+          "trunk": 66,
           "hipFlex": 2,
-          "neck": -6,
+          "neck": 3,
           "shoulderFlex": -20,
           "shoulderAbd": 25,
-          "elbowFlex": 80,
+          "elbowFlex": 108,
           "wristExt": 88,
           "handX": 27,
           "handAhead": 14,
@@ -10186,7 +10198,7 @@
           "t": 1.0,
           "trunk": 54,
           "hipFlex": 2,
-          "neck": -6,
+          "neck": 3,
           "shoulderFlex": 72,
           "shoulderAbd": 25,
           "elbowFlex": 0,
@@ -10328,7 +10340,7 @@
           ],
           "trunk": 54,
           "hipFlex": 2,
-          "neck": -6,
+          "neck": 3,
           "shoulderFlex": 72,
           "shoulderAbd": 40,
           "elbowFlex": 0,
@@ -10348,12 +10360,12 @@
             "sfs-pushups",
             "ace-ball-pushup"
           ],
-          "trunk": 64,
+          "trunk": 66,
           "hipFlex": 2,
-          "neck": -6,
+          "neck": 3,
           "shoulderFlex": -20,
           "shoulderAbd": 40,
-          "elbowFlex": 88,
+          "elbowFlex": 112,
           "wristExt": 88,
           "handX": 27,
           "handAhead": 14,
@@ -10366,7 +10378,7 @@
           "t": 1.0,
           "trunk": 54,
           "hipFlex": 2,
-          "neck": -6,
+          "neck": 3,
           "shoulderFlex": 72,
           "shoulderAbd": 40,
           "elbowFlex": 0,
@@ -10508,7 +10520,7 @@
           ],
           "trunk": 95,
           "hipFlex": 2,
-          "neck": -6,
+          "neck": 3,
           "shoulderFlex": 72,
           "shoulderAbd": 45,
           "elbowFlex": 0,
@@ -10531,7 +10543,7 @@
           ],
           "trunk": 106,
           "hipFlex": 2,
-          "neck": -6,
+          "neck": 3,
           "shoulderFlex": -20,
           "shoulderAbd": 45,
           "elbowFlex": 105,
@@ -10548,7 +10560,7 @@
           "t": 1.0,
           "trunk": 95,
           "hipFlex": 2,
-          "neck": -6,
+          "neck": 3,
           "shoulderFlex": 72,
           "shoulderAbd": 45,
           "elbowFlex": 0,
@@ -10691,7 +10703,7 @@
           ],
           "trunk": 75,
           "hipFlex": 2,
-          "neck": -6,
+          "neck": 3,
           "shoulderFlex": 72,
           "shoulderAbd": 45,
           "elbowFlex": 0,
@@ -10713,7 +10725,7 @@
           ],
           "trunk": 86,
           "hipFlex": 2,
-          "neck": -6,
+          "neck": 3,
           "shoulderFlex": -20,
           "shoulderAbd": 45,
           "elbowFlex": 105,
@@ -10729,7 +10741,7 @@
           "t": 1.0,
           "trunk": 75,
           "hipFlex": 2,
-          "neck": -6,
+          "neck": 3,
           "shoulderFlex": 72,
           "shoulderAbd": 45,
           "elbowFlex": 0,
@@ -10881,7 +10893,7 @@
           ],
           "trunk": 75,
           "hipFlex": 2,
-          "neck": -6,
+          "neck": 3,
           "shoulderFlex": 72,
           "shoulderAbd": 45,
           "elbowFlex": 60,
@@ -10910,7 +10922,7 @@
           ],
           "trunk": 84,
           "hipFlex": 2,
-          "neck": -6,
+          "neck": 3,
           "shoulderFlex": 72,
           "shoulderAbd": 50,
           "elbowFlex": 125,
@@ -10939,7 +10951,7 @@
           ],
           "trunk": 75,
           "hipFlex": 2,
-          "neck": -6,
+          "neck": 3,
           "shoulderFlex": 72,
           "shoulderAbdL": 45,
           "elbowFlexL": 60,
@@ -10968,7 +10980,7 @@
           ],
           "trunk": 84,
           "hipFlex": 2,
-          "neck": -6,
+          "neck": 3,
           "shoulderFlex": 72,
           "shoulderAbdL": 50,
           "elbowFlexL": 125,
@@ -10991,7 +11003,7 @@
           "t": 1.0,
           "trunk": 75,
           "hipFlex": 2,
-          "neck": -6,
+          "neck": 3,
           "shoulderFlex": 72,
           "shoulderAbd": 45,
           "elbowFlex": 60,
@@ -11131,7 +11143,7 @@
           ],
           "trunk": 75,
           "hipFlex": 2,
-          "neck": -6,
+          "neck": 3,
           "shoulderFlex": 72,
           "shoulderAbd": 45,
           "elbowFlex": 0,
@@ -11154,7 +11166,7 @@
           ],
           "trunk": 79,
           "hipFlex": 2,
-          "neck": -6,
+          "neck": 3,
           "shoulderFlex": -20,
           "shoulderAbd": 45,
           "elbowFlex": 120,
@@ -11171,7 +11183,7 @@
           "t": 1.0,
           "trunk": 75,
           "hipFlex": 2,
-          "neck": -6,
+          "neck": 3,
           "shoulderFlex": 72,
           "shoulderAbd": 45,
           "elbowFlex": 0,
@@ -11320,11 +11332,11 @@
           "note": "Hands on the dumbbells, palms to each other, wrists straight, arms straight; body in one line.",
           "refs": [
             "peloton-pushups",
-            "sfs-pushups"
+            "fitnessvolt-deficit"
           ],
           "trunk": 75,
           "hipFlex": 2,
-          "neck": -6,
+          "neck": 3,
           "shoulderFlex": 72,
           "shoulderAbd": 45,
           "elbowFlex": 0,
@@ -11343,11 +11355,11 @@
           "note": "The chest is down at the height of the hands; elbows about 45° from the sides.",
           "refs": [
             "peloton-pushups",
-            "sfs-pushups"
+            "fitnessvolt-deficit"
           ],
           "trunk": 82,
           "hipFlex": 2,
-          "neck": -6,
+          "neck": 3,
           "shoulderFlex": -20,
           "shoulderAbd": 45,
           "elbowFlex": 120,
@@ -11364,7 +11376,7 @@
           "t": 1.0,
           "trunk": 75,
           "hipFlex": 2,
-          "neck": -6,
+          "neck": 3,
           "shoulderFlex": 72,
           "shoulderAbd": 45,
           "elbowFlex": 0,
@@ -11513,11 +11525,11 @@
           "note": "Hands on the kettlebells, palms to each other, wrists straight, arms straight; body in one line.",
           "refs": [
             "peloton-pushups",
-            "sfs-pushups"
+            "fitnessvolt-deficit"
           ],
           "trunk": 75,
           "hipFlex": 2,
-          "neck": -6,
+          "neck": 3,
           "shoulderFlex": 72,
           "shoulderAbd": 45,
           "elbowFlex": 0,
@@ -11536,11 +11548,11 @@
           "note": "The chest is down at the height of the hands; elbows about 45° from the sides.",
           "refs": [
             "peloton-pushups",
-            "sfs-pushups"
+            "fitnessvolt-deficit"
           ],
           "trunk": 73,
           "hipFlex": 2,
-          "neck": -6,
+          "neck": 3,
           "shoulderFlex": -20,
           "shoulderAbd": 45,
           "elbowFlex": 122,
@@ -11557,7 +11569,7 @@
           "t": 1.0,
           "trunk": 75,
           "hipFlex": 2,
-          "neck": -6,
+          "neck": 3,
           "shoulderFlex": 72,
           "shoulderAbd": 45,
           "elbowFlex": 0,
@@ -11706,11 +11718,11 @@
           "note": "Hands on the bars, palms to each other, wrists straight, arms straight; body in one line.",
           "refs": [
             "peloton-pushups",
-            "sfs-pushups"
+            "fitnessvolt-deficit"
           ],
           "trunk": 75,
           "hipFlex": 2,
-          "neck": -6,
+          "neck": 3,
           "shoulderFlex": 72,
           "shoulderAbd": 45,
           "elbowFlex": 0,
@@ -11729,11 +11741,11 @@
           "note": "The chest is down at the height of the hands; elbows about 45° from the sides.",
           "refs": [
             "peloton-pushups",
-            "sfs-pushups"
+            "fitnessvolt-deficit"
           ],
           "trunk": 71,
           "hipFlex": 2,
-          "neck": -6,
+          "neck": 3,
           "shoulderFlex": -20,
           "shoulderAbd": 45,
           "elbowFlex": 122,
@@ -11750,7 +11762,7 @@
           "t": 1.0,
           "trunk": 75,
           "hipFlex": 2,
-          "neck": -6,
+          "neck": 3,
           "shoulderFlex": 72,
           "shoulderAbd": 45,
           "elbowFlex": 0,
@@ -11903,13 +11915,13 @@
           ],
           "trunk": 75,
           "hipFlex": 2,
-          "neck": -6,
+          "neck": 3,
           "shoulderFlex": 72,
           "shoulderAbd": 45,
           "elbowFlex": 0,
           "wristExt": 0,
           "handX": 22,
-          "handAhead": -1,
+          "handAhead": -6,
           "scapula": {
             "protraction": 0.3,
             "upRot": 14
@@ -11933,13 +11945,13 @@
           ],
           "trunk": 86,
           "hipFlex": 2,
-          "neck": -6,
+          "neck": 3,
           "shoulderFlex": -20,
           "shoulderAbd": 45,
           "elbowFlex": 110,
           "wristExt": 0,
           "handX": 22,
-          "handAhead": -1,
+          "handAhead": -6,
           "scapula": {
             "protraction": -0.6,
             "upRot": 20
@@ -11963,13 +11975,13 @@
           ],
           "trunk": 75,
           "hipFlex": 2,
-          "neck": -6,
+          "neck": 3,
           "shoulderFlex": 72,
           "shoulderAbd": 45,
           "elbowFlex": 0,
           "wristExt": 0,
           "handX": 22,
-          "handAhead": -1,
+          "handAhead": -6,
           "scapula": {
             "protraction": 0.3,
             "upRot": 14
@@ -11993,13 +12005,13 @@
           ],
           "trunk": 75,
           "hipFlex": 2,
-          "neck": -6,
+          "neck": 3,
           "shoulderFlex": -32,
           "shoulderAbd": 14,
           "elbowFlex": 78,
           "wristExt": 0,
           "handX": 22,
-          "handAhead": -1,
+          "handAhead": -6,
           "scapula": {
             "protraction": 0.3,
             "upRot": 14
@@ -12023,13 +12035,13 @@
           ],
           "trunk": 75,
           "hipFlex": 2,
-          "neck": -6,
+          "neck": 3,
           "shoulderFlex": 72,
           "shoulderAbd": 45,
           "elbowFlex": 0,
           "wristExt": 0,
           "handX": 22,
-          "handAhead": -1,
+          "handAhead": -6,
           "scapula": {
             "protraction": 0.3,
             "upRot": 14
@@ -12053,13 +12065,13 @@
           ],
           "trunk": 86,
           "hipFlex": 2,
-          "neck": -6,
+          "neck": 3,
           "shoulderFlex": -20,
           "shoulderAbd": 45,
           "elbowFlex": 110,
           "wristExt": 0,
           "handX": 22,
-          "handAhead": -1,
+          "handAhead": -6,
           "scapula": {
             "protraction": -0.6,
             "upRot": 20
@@ -12083,13 +12095,13 @@
           ],
           "trunk": 75,
           "hipFlex": 2,
-          "neck": -6,
+          "neck": 3,
           "shoulderFlex": 72,
           "shoulderAbd": 45,
           "elbowFlex": 0,
           "wristExt": 0,
           "handX": 22,
-          "handAhead": -1,
+          "handAhead": -6,
           "scapula": {
             "protraction": 0.3,
             "upRot": 14
@@ -12113,13 +12125,13 @@
           ],
           "trunk": 75,
           "hipFlex": 2,
-          "neck": -6,
+          "neck": 3,
           "shoulderFlexL": -32,
           "shoulderAbdL": 14,
           "elbowFlexL": 78,
           "wristExt": 0,
           "handX": 22,
-          "handAhead": -1,
+          "handAhead": -6,
           "scapula": {
             "protraction": 0.3,
             "upRot": 14
@@ -12137,13 +12149,13 @@
           "t": 1.0,
           "trunk": 75,
           "hipFlex": 2,
-          "neck": -6,
+          "neck": 3,
           "shoulderFlex": 72,
           "shoulderAbd": 45,
           "elbowFlex": 0,
           "wristExt": 0,
           "handX": 22,
-          "handAhead": -1,
+          "handAhead": -6,
           "scapula": {
             "protraction": 0.3,
             "upRot": 14
@@ -12288,17 +12300,17 @@
           "note": "Feet on the bench, hips high over the shoulders, arms straight, head between the arms.",
           "refs": [
             "sfs-pushups",
-            "nasm-pike-pushup"
+            "garagegym-pike"
           ],
-          "trunk": 152,
-          "hipFlex": 88,
-          "neck": 5,
+          "trunk": 158,
+          "hipFlex": 98,
+          "neck": 0,
           "shoulderFlex": 165,
           "shoulderAbd": 45,
           "elbowFlex": 0,
           "wristExt": 90,
           "handX": 26,
-          "handAhead": 20,
+          "handAhead": 6,
           "scapula": {
             "protraction": 0.1,
             "upRot": 50,
@@ -12312,17 +12324,17 @@
           "note": "The head nearly touches the floor in front of the hands; hips stay high.",
           "refs": [
             "sfs-pushups",
-            "nasm-pike-pushup"
+            "garagegym-pike"
           ],
-          "trunk": 162,
-          "hipFlex": 92,
-          "neck": -12,
+          "trunk": 160,
+          "hipFlex": 84,
+          "neck": -14,
           "shoulderFlex": 165,
           "shoulderAbd": 45,
-          "elbowFlex": 84,
+          "elbowFlex": 106,
           "wristExt": 90,
           "handX": 26,
-          "handAhead": 20,
+          "handAhead": 6,
           "scapula": {
             "protraction": 0,
             "upRot": 40,
@@ -12332,15 +12344,15 @@
         },
         {
           "t": 1.0,
-          "trunk": 152,
-          "hipFlex": 88,
-          "neck": 5,
+          "trunk": 158,
+          "hipFlex": 98,
+          "neck": 0,
           "shoulderFlex": 165,
           "shoulderAbd": 45,
           "elbowFlex": 0,
           "wristExt": 90,
           "handX": 26,
-          "handAhead": 20,
+          "handAhead": 6,
           "scapula": {
             "protraction": 0.1,
             "upRot": 50,
@@ -12460,20 +12472,20 @@
         {
           "t": 0,
           "phase": "Top",
-          "note": "Hips high, arms and back in one line, legs straight, head between the arms.",
+          "note": "Hips high over straight legs, arms straight, head between the arms.",
           "refs": [
             "nasm-pike-pushup",
             "sfs-pushups"
           ],
-          "trunk": 132,
-          "hipFlex": 98,
-          "neck": 5,
+          "trunk": 136,
+          "hipFlex": 106,
+          "neck": 0,
           "shoulderFlex": 165,
           "shoulderAbd": 45,
           "elbowFlex": 0,
           "wristExt": 90,
           "handX": 26,
-          "handAhead": 30,
+          "handAhead": 13,
           "scapula": {
             "protraction": 0.1,
             "upRot": 50,
@@ -12489,15 +12501,15 @@
             "nasm-pike-pushup",
             "sfs-pushups"
           ],
-          "trunk": 146,
-          "hipFlex": 104,
-          "neck": -12,
+          "trunk": 142,
+          "hipFlex": 92,
+          "neck": -14,
           "shoulderFlex": 165,
           "shoulderAbd": 45,
-          "elbowFlex": 88,
+          "elbowFlex": 112,
           "wristExt": 90,
           "handX": 26,
-          "handAhead": 30,
+          "handAhead": 13,
           "scapula": {
             "protraction": 0,
             "upRot": 40,
@@ -12507,15 +12519,15 @@
         },
         {
           "t": 1.0,
-          "trunk": 132,
-          "hipFlex": 98,
-          "neck": 5,
+          "trunk": 136,
+          "hipFlex": 106,
+          "neck": 0,
           "shoulderFlex": 165,
           "shoulderAbd": 45,
           "elbowFlex": 0,
           "wristExt": 90,
           "handX": 26,
-          "handAhead": 30,
+          "handAhead": 13,
           "scapula": {
             "protraction": 0.1,
             "upRot": 50,
@@ -12828,24 +12840,22 @@
           ]
         },
         {
-          "id": "shrug",
-          "name": "Shoulders by the ears",
-          "looks": "The chest hangs between raised shoulders in the cobra.",
-          "fix": "Push the floor away and lift your chest.",
-          "why": "The load then hangs on the lower back and the shoulder joints.",
+          "id": "no-cobra",
+          "name": "Hips stay up",
+          "looks": "The hips do not come down and the chest looks to the floor.",
+          "fix": "Let your hips sink and lift your chest between your arms.",
+          "why": "Then the last part of the movement is missing.",
           "phase": "Cobra",
           "pose": {
-            "scapula": {
-              "elevation": 1.3,
-              "protraction": 0
-            },
-            "neck": -14
+            "hipFlex": 26,
+            "lumbar": 24
           },
           "detect": {
-            "metric": "elevation",
-            "bad": "> 0.6"
+            "metric": "hipFlex",
+            "bad": "> 0"
           },
           "refs": [
+            "masterclass-pushups",
             "t3-hindu"
           ]
         }
@@ -12879,7 +12889,7 @@
           "neck": -8,
           "ankleDorsi": -10,
           "shoulderFlex": 180,
-          "shoulderAbd": 40,
+          "shoulderAbd": 30,
           "elbowFlex": 0,
           "wristExt": 90,
           "handX": 26,
@@ -12908,7 +12918,7 @@
           "neck": -18,
           "ankleDorsi": -10,
           "shoulderFlex": 180,
-          "shoulderAbd": 40,
+          "shoulderAbd": 30,
           "elbowFlex": 112,
           "wristExt": 90,
           "handX": 26,
@@ -12931,7 +12941,7 @@
           "neck": -8,
           "ankleDorsi": -10,
           "shoulderFlex": 180,
-          "shoulderAbd": 40,
+          "shoulderAbd": 30,
           "elbowFlex": 0,
           "wristExt": 90,
           "handX": 26,
@@ -13059,7 +13069,7 @@
           ],
           "trunk": 78,
           "hipFlex": 2,
-          "neck": -6,
+          "neck": 3,
           "shoulderFlex": 72,
           "shoulderAbd": 18,
           "elbowFlex": 0,
@@ -13082,7 +13092,7 @@
           ],
           "trunk": 86,
           "hipFlex": 2,
-          "neck": -6,
+          "neck": 3,
           "shoulderFlex": -20,
           "shoulderAbd": 18,
           "elbowFlex": 95,
@@ -13099,7 +13109,7 @@
           "t": 1.0,
           "trunk": 78,
           "hipFlex": 2,
-          "neck": -6,
+          "neck": 3,
           "shoulderFlex": 72,
           "shoulderAbd": 18,
           "elbowFlex": 0,
@@ -13233,13 +13243,13 @@
           ],
           "trunk": 75,
           "hipFlex": 2,
-          "neck": -6,
+          "neck": 3,
           "shoulderFlex": 72,
           "shoulderAbd": 45,
           "elbowFlex": 0,
           "wristExt": 90,
           "handX": 27,
-          "handAhead": -1,
+          "handAhead": -6,
           "scapula": {
             "protraction": 0.3,
             "upRot": 14
@@ -13263,7 +13273,7 @@
           "elbowFlex": 112,
           "wristExt": 88,
           "handX": 27,
-          "handAhead": -1,
+          "handAhead": -6,
           "scapula": {
             "protraction": -0.6,
             "upRot": 20
@@ -13287,13 +13297,13 @@
           "elbowFlex": 112,
           "wristExt": 88,
           "handX": 27,
-          "handAhead": -1,
+          "handAhead": -6,
           "scapula": {
             "protraction": -0.6,
             "upRot": 20
           },
           "lie": 1,
-          "handUp": 7
+          "handUp": 9
         },
         {
           "t": 0.6,
@@ -13311,7 +13321,7 @@
           "elbowFlex": 112,
           "wristExt": 88,
           "handX": 27,
-          "handAhead": -1,
+          "handAhead": -6,
           "scapula": {
             "protraction": -0.6,
             "upRot": 20
@@ -13323,13 +13333,13 @@
           "t": 1.0,
           "trunk": 75,
           "hipFlex": 2,
-          "neck": -6,
+          "neck": 3,
           "shoulderFlex": 72,
           "shoulderAbd": 45,
           "elbowFlex": 0,
           "wristExt": 90,
           "handX": 27,
-          "handAhead": -1,
+          "handAhead": -6,
           "scapula": {
             "protraction": 0.3,
             "upRot": 14
@@ -13422,7 +13432,7 @@
           "why": "The rep does not start from a full stop.",
           "phase": "Release",
           "pose": {
-            "handUp": -7
+            "handUp": -9
           },
           "detect": {
             "metric": "handUp",
@@ -13457,10 +13467,10 @@
           ],
           "trunk": 82,
           "hipFlex": 2,
-          "neck": -6,
+          "neck": 3,
           "shoulderFlex": 90,
           "shoulderAbd": 6,
-          "elbowFlex": 88,
+          "elbowFlex": 85,
           "wristExt": 88,
           "handX": 19,
           "handAhead": 26,
@@ -13481,7 +13491,7 @@
           ],
           "trunk": 75,
           "hipFlex": 2,
-          "neck": -6,
+          "neck": 3,
           "shoulderFlex": 120,
           "shoulderAbd": 8,
           "elbowFlex": 2,
@@ -13499,10 +13509,10 @@
           "t": 1.0,
           "trunk": 82,
           "hipFlex": 2,
-          "neck": -6,
+          "neck": 3,
           "shoulderFlex": 90,
           "shoulderAbd": 6,
-          "elbowFlex": 88,
+          "elbowFlex": 85,
           "wristExt": 88,
           "handX": 19,
           "handAhead": 26,
@@ -13626,13 +13636,13 @@
           ],
           "trunk": 75,
           "hipFlex": 2,
-          "neck": -6,
+          "neck": 3,
           "shoulderFlex": 72,
           "shoulderAbd": 45,
           "elbowFlex": 0,
           "wristExt": 0,
           "handX": 26,
-          "handAhead": -1,
+          "handAhead": -6,
           "scapula": {
             "protraction": 0.3,
             "upRot": 14
@@ -13648,13 +13658,13 @@
           ],
           "trunk": 86,
           "hipFlex": 2,
-          "neck": -6,
+          "neck": 3,
           "shoulderFlex": -20,
           "shoulderAbd": 45,
           "elbowFlex": 105,
           "wristExt": 0,
           "handX": 26,
-          "handAhead": -1,
+          "handAhead": -6,
           "scapula": {
             "protraction": -0.6,
             "upRot": 20
@@ -13664,13 +13674,13 @@
           "t": 1.0,
           "trunk": 75,
           "hipFlex": 2,
-          "neck": -6,
+          "neck": 3,
           "shoulderFlex": 72,
           "shoulderAbd": 45,
           "elbowFlex": 0,
           "wristExt": 0,
           "handX": 26,
-          "handAhead": -1,
+          "handAhead": -6,
           "scapula": {
             "protraction": 0.3,
             "upRot": 14
@@ -13815,13 +13825,13 @@
           ],
           "trunk": 75,
           "hipFlex": 2,
-          "neck": -6,
+          "neck": 3,
           "shoulderFlex": 72,
           "shoulderAbd": 45,
           "elbowFlex": 0,
           "wristExt": 70,
           "handX": 27,
-          "handAhead": -1,
+          "handAhead": -6,
           "scapula": {
             "protraction": 0.3,
             "upRot": 14
@@ -13837,13 +13847,13 @@
           ],
           "trunk": 86,
           "hipFlex": 2,
-          "neck": -6,
+          "neck": 3,
           "shoulderFlex": -20,
           "shoulderAbd": 45,
           "elbowFlex": 105,
           "wristExt": 65,
           "handX": 27,
-          "handAhead": -1,
+          "handAhead": -6,
           "scapula": {
             "protraction": -0.6,
             "upRot": 20
@@ -13853,13 +13863,13 @@
           "t": 1.0,
           "trunk": 75,
           "hipFlex": 2,
-          "neck": -6,
+          "neck": 3,
           "shoulderFlex": 72,
           "shoulderAbd": 45,
           "elbowFlex": 0,
           "wristExt": 70,
           "handX": 27,
-          "handAhead": -1,
+          "handAhead": -6,
           "scapula": {
             "protraction": 0.3,
             "upRot": 14
@@ -13992,12 +14002,12 @@
           "phase": "Top",
           "note": "The band goes over the upper back to both hands; arms straight; body in one line.",
           "refs": [
-            "sfs-pushups",
-            "hk-ballistic"
+            "sfs-band-pushup",
+            "liftosaur-band-pushup"
           ],
           "trunk": 75,
           "hipFlex": 2,
-          "neck": -6,
+          "neck": 3,
           "shoulderFlex": 72,
           "shoulderAbd": 18,
           "elbowFlex": 0,
@@ -14014,12 +14024,12 @@
           "phase": "Bottom",
           "note": "Elbows point back and stay close to the ribs; chest just above the hands.",
           "refs": [
-            "sfs-pushups",
-            "hk-ballistic"
+            "sfs-band-pushup",
+            "liftosaur-band-pushup"
           ],
           "trunk": 86,
           "hipFlex": 2,
-          "neck": -6,
+          "neck": 3,
           "shoulderFlex": -20,
           "shoulderAbd": 18,
           "elbowFlex": 112,
@@ -14035,7 +14045,7 @@
           "t": 1.0,
           "trunk": 75,
           "hipFlex": 2,
-          "neck": -6,
+          "neck": 3,
           "shoulderFlex": 72,
           "shoulderAbd": 18,
           "elbowFlex": 0,
@@ -14082,8 +14092,7 @@
           "cue": "The band pulls most at the top: finish each press with straight arms.",
           "why": "A band gives more load when it is longer.",
           "refs": [
-            "sfs-pushups",
-            "hk-ballistic"
+            "sfs-band-pushup"
           ]
         },
         {
@@ -14163,18 +14172,18 @@
           "phase": "Top",
           "note": "The band goes over the upper back to both hands; arms straight; body in one line.",
           "refs": [
-            "sfs-pushups",
-            "hk-ballistic"
+            "sfs-band-pushup",
+            "liftosaur-band-pushup"
           ],
           "trunk": 75,
           "hipFlex": 2,
-          "neck": -6,
+          "neck": 3,
           "shoulderFlex": 72,
           "shoulderAbd": 45,
           "elbowFlex": 0,
           "wristExt": 90,
           "handX": 27,
-          "handAhead": -1,
+          "handAhead": -6,
           "scapula": {
             "protraction": 0.3,
             "upRot": 14
@@ -14185,18 +14194,18 @@
           "phase": "Bottom",
           "note": "Elbows bent about 105°, chest about a fist's height from the floor.",
           "refs": [
-            "sfs-pushups",
-            "hk-ballistic"
+            "sfs-band-pushup",
+            "liftosaur-band-pushup"
           ],
           "trunk": 86,
           "hipFlex": 2,
-          "neck": -6,
+          "neck": 3,
           "shoulderFlex": -20,
           "shoulderAbd": 45,
           "elbowFlex": 105,
           "wristExt": 88,
           "handX": 27,
-          "handAhead": -1,
+          "handAhead": -6,
           "scapula": {
             "protraction": -0.6,
             "upRot": 20
@@ -14206,13 +14215,13 @@
           "t": 1.0,
           "trunk": 75,
           "hipFlex": 2,
-          "neck": -6,
+          "neck": 3,
           "shoulderFlex": 72,
           "shoulderAbd": 45,
           "elbowFlex": 0,
           "wristExt": 90,
           "handX": 27,
-          "handAhead": -1,
+          "handAhead": -6,
           "scapula": {
             "protraction": 0.3,
             "upRot": 14
@@ -14254,8 +14263,7 @@
           "cue": "The band pulls most at the top: finish each press with straight arms.",
           "why": "A band gives more load when it is longer.",
           "refs": [
-            "sfs-pushups",
-            "hk-ballistic"
+            "sfs-band-pushup"
           ]
         },
         {
@@ -14358,13 +14366,13 @@
           ],
           "trunk": 50,
           "hipFlex": 2,
-          "neck": -6,
+          "neck": 3,
           "shoulderFlex": 72,
           "shoulderAbd": 45,
           "elbowFlex": 0,
           "wristExt": 0,
           "handX": 27,
-          "handAhead": 36,
+          "handAhead": 30,
           "scapula": {
             "protraction": 0.3,
             "upRot": 14
@@ -14373,20 +14381,20 @@
         {
           "t": 0.45,
           "phase": "Bottom",
-          "note": "Elbows bent about 90°, chest between the handles, body straight.",
+          "note": "Elbows bent a little more than 90°, chest between the handles, body straight.",
           "refs": [
             "trx-pushup",
             "calatayud2014"
           ],
           "trunk": 62,
           "hipFlex": 2,
-          "neck": -6,
+          "neck": 3,
           "shoulderFlex": -20,
           "shoulderAbd": 45,
-          "elbowFlex": 92,
+          "elbowFlex": 108,
           "wristExt": 0,
           "handX": 27,
-          "handAhead": 36,
+          "handAhead": 30,
           "scapula": {
             "protraction": -0.6,
             "upRot": 20
@@ -14396,13 +14404,13 @@
           "t": 1.0,
           "trunk": 50,
           "hipFlex": 2,
-          "neck": -6,
+          "neck": 3,
           "shoulderFlex": 72,
           "shoulderAbd": 45,
           "elbowFlex": 0,
           "wristExt": 0,
           "handX": 27,
-          "handAhead": 36,
+          "handAhead": 30,
           "scapula": {
             "protraction": 0.3,
             "upRot": 14
@@ -14532,279 +14540,6 @@
       }
     },
     {
-      "id": "suspension-spiderman",
-      "name": "Suspension spiderman push-up",
-      "match": "^(suspender spiderman push up)$",
-      "change": "Hands in the straps. While you go down, bring one knee to the elbow on the same side.",
-      "keyframes": [
-        {
-          "t": 0,
-          "phase": "Top",
-          "note": "Straight arms, both feet down, body in one line.",
-          "refs": [
-            "military-trx-spiderman",
-            "peloton-pushups"
-          ],
-          "trunk": 75,
-          "hipFlex": 2,
-          "neck": -6,
-          "shoulderFlex": 72,
-          "shoulderAbd": 45,
-          "elbowFlex": 0,
-          "wristExt": 0,
-          "handX": 27,
-          "handAhead": 0,
-          "scapula": {
-            "protraction": 0.3,
-            "upRot": 14
-          },
-          "hipAbd": 0,
-          "hipRot": 0,
-          "ankleDorsi": -25,
-          "ankleDorsiL": -25,
-          "footUp": 0,
-          "footUpL": 0,
-          "hipAbdL": 0,
-          "hipFlexL": 2,
-          "hipRotL": 0,
-          "kneeFlex": 0,
-          "kneeFlexL": 0
-        },
-        {
-          "t": 0.2,
-          "phase": "Right knee",
-          "note": "Chest low; the right knee comes out to the side, near the right elbow.",
-          "refs": [
-            "military-trx-spiderman",
-            "peloton-pushups"
-          ],
-          "trunk": 86,
-          "hipFlex": 140,
-          "neck": -6,
-          "shoulderFlex": -20,
-          "shoulderAbd": 45,
-          "elbowFlex": 88,
-          "wristExt": 0,
-          "handX": 27,
-          "handAhead": 0,
-          "scapula": {
-            "protraction": -0.6,
-            "upRot": 20
-          },
-          "footUp": 1,
-          "hipAbd": 60,
-          "hipRot": -60,
-          "kneeFlex": 100,
-          "ankleDorsi": 0,
-          "footUpL": 0,
-          "hipFlexL": 2,
-          "hipAbdL": 0,
-          "hipRotL": 0,
-          "kneeFlexL": 0,
-          "ankleDorsiL": -25
-        },
-        {
-          "t": 0.5,
-          "phase": "Middle",
-          "note": "Press up and put the foot back.",
-          "refs": [
-            "military-trx-spiderman",
-            "peloton-pushups"
-          ],
-          "trunk": 75,
-          "hipFlex": 2,
-          "neck": -6,
-          "shoulderFlex": 72,
-          "shoulderAbd": 45,
-          "elbowFlex": 0,
-          "wristExt": 0,
-          "handX": 27,
-          "handAhead": 0,
-          "scapula": {
-            "protraction": 0.3,
-            "upRot": 14
-          },
-          "hipAbd": 0,
-          "hipRot": 0,
-          "ankleDorsi": -25,
-          "ankleDorsiL": -25,
-          "footUp": 0,
-          "footUpL": 0,
-          "hipAbdL": 0,
-          "hipFlexL": 2,
-          "hipRotL": 0,
-          "kneeFlex": 0,
-          "kneeFlexL": 0
-        },
-        {
-          "t": 0.7,
-          "phase": "Left knee",
-          "note": "Chest low; the left knee comes near the left elbow.",
-          "refs": [
-            "military-trx-spiderman",
-            "peloton-pushups"
-          ],
-          "trunk": 86,
-          "hipFlexL": 140,
-          "neck": -6,
-          "shoulderFlex": -20,
-          "shoulderAbd": 45,
-          "elbowFlex": 88,
-          "wristExt": 0,
-          "handX": 27,
-          "handAhead": 0,
-          "scapula": {
-            "protraction": -0.6,
-            "upRot": 20
-          },
-          "footUpL": 1,
-          "hipAbdL": 60,
-          "hipRotL": -60,
-          "kneeFlexL": 100,
-          "ankleDorsiL": 0,
-          "footUp": 0,
-          "hipFlex": 2,
-          "hipAbd": 0,
-          "hipRot": 0,
-          "kneeFlex": 0,
-          "ankleDorsi": -25
-        },
-        {
-          "t": 1.0,
-          "trunk": 75,
-          "hipFlex": 2,
-          "neck": -6,
-          "shoulderFlex": 72,
-          "shoulderAbd": 45,
-          "elbowFlex": 0,
-          "wristExt": 0,
-          "handX": 27,
-          "handAhead": 0,
-          "scapula": {
-            "protraction": 0.3,
-            "upRot": 14
-          },
-          "hipAbd": 0,
-          "hipRot": 0,
-          "ankleDorsi": -25,
-          "ankleDorsiL": -25,
-          "footUp": 0,
-          "footUpL": 0,
-          "hipAbdL": 0,
-          "hipFlexL": 2,
-          "hipRotL": 0,
-          "kneeFlex": 0,
-          "kneeFlexL": 0
-        }
-      ],
-      "variations": [],
-      "muscles": {
-        "primary": [
-          "chest",
-          "triceps"
-        ],
-        "secondary": [
-          "front-delts",
-          "serratus-anterior",
-          "abs",
-          "obliques",
-          "deep-core",
-          "glutes"
-        ]
-      },
-      "setup": [
-        "Handles about 10 cm above the floor.",
-        "Hold the handles a little wider than your shoulders, knuckles forward.",
-        "Feet on the floor, legs straight; brace: one line from head to heels."
-      ],
-      "steps": [
-        {
-          "phase": "Top",
-          "text": "Start on straight arms."
-        },
-        {
-          "phase": "Right knee",
-          "text": "Lower your chest and bring your right knee to your right elbow."
-        },
-        {
-          "phase": "Middle",
-          "text": "Press up and put your foot back."
-        },
-        {
-          "phase": "Left knee",
-          "text": "Lower again and bring your left knee to your left elbow."
-        }
-      ],
-      "cues": [
-        {
-          "joint": "knee",
-          "cue": "Knee out to the side, foot off the floor.",
-          "why": "The knee comes to the elbow, not under the body.",
-          "refs": [
-            "peloton-pushups",
-            "masterclass-pushups"
-          ]
-        },
-        {
-          "joint": "hips",
-          "cue": "Keep your hips low and level.",
-          "why": "The trunk then stops the turn while one foot carries you.",
-          "refs": [
-            "masterclass-pushups"
-          ]
-        }
-      ],
-      "mistakes": [
-        {
-          "id": "sag",
-          "name": "Hips sag",
-          "looks": "The lower back arches and the hips drop below the line.",
-          "fix": "Squeeze your glutes and brace, body like a plank.",
-          "why": "The trunk no longer holds the spine straight. Choose an easier version until you can hold the line.",
-          "phase": "Top",
-          "pose": {
-            "hipFlex": -16,
-            "lumbar": -18
-          },
-          "detect": {
-            "metric": "hipLine",
-            "bad": "< -8"
-          },
-          "refs": [
-            "nasm-pushup",
-            "ace-pushup"
-          ]
-        },
-        {
-          "id": "hips-high",
-          "name": "Hips go up",
-          "looks": "The hips rise to make room for the knee.",
-          "fix": "Lift the knee to the side and keep your hips in line.",
-          "why": "High hips take load off the arms and the trunk.",
-          "phase": "Right knee",
-          "pose": {
-            "hipFlexL": 28,
-            "trunk": 6
-          },
-          "detect": {
-            "metric": "hipLine",
-            "bad": "> 8"
-          },
-          "refs": [
-            "masterclass-pushups"
-          ]
-        }
-      ],
-      "breathing": "Breathe in on the way down, out as you push up.",
-      "tempo": {
-        "down": 2,
-        "pause": 0,
-        "up": 1,
-        "note": "Lower for about 2 seconds, press in 1 to 2."
-      },
-      "seconds": 6.0
-    },
-    {
       "id": "suspension",
       "name": "Suspension push-up",
       "match": "^(suspended push-up|suspender push up)$",
@@ -14820,7 +14555,7 @@
           ],
           "trunk": 75,
           "hipFlex": 2,
-          "neck": -6,
+          "neck": 3,
           "shoulderFlex": 72,
           "shoulderAbd": 45,
           "elbowFlex": 0,
@@ -14842,7 +14577,7 @@
           ],
           "trunk": 86,
           "hipFlex": 2,
-          "neck": -6,
+          "neck": 3,
           "shoulderFlex": -20,
           "shoulderAbd": 45,
           "elbowFlex": 92,
@@ -14858,7 +14593,7 @@
           "t": 1.0,
           "trunk": 75,
           "hipFlex": 2,
-          "neck": -6,
+          "neck": 3,
           "shoulderFlex": 72,
           "shoulderAbd": 45,
           "elbowFlex": 0,
@@ -15023,13 +14758,13 @@
         ],
         "trunk": 75,
         "hipFlex": 2,
-        "neck": -6,
+        "neck": 3,
         "shoulderFlex": 72,
         "shoulderAbd": 45,
         "elbowFlex": 0,
         "wristExt": 90,
         "handX": 27,
-        "handAhead": -1,
+        "handAhead": -6,
         "scapula": {
           "protraction": 0.3,
           "upRot": 14
@@ -15045,13 +14780,13 @@
         ],
         "trunk": 81,
         "hipFlex": 2,
-        "neck": -6,
+        "neck": 3,
         "shoulderFlex": 35,
         "shoulderAbd": 45,
         "elbowFlex": 50,
         "wristExt": 90,
         "handX": 27,
-        "handAhead": -1,
+        "handAhead": -6,
         "scapula": {
           "protraction": -0.2,
           "upRot": 17.5
@@ -15068,13 +14803,13 @@
         ],
         "trunk": 86,
         "hipFlex": 2,
-        "neck": -6,
+        "neck": 3,
         "shoulderFlex": -20,
         "shoulderAbd": 45,
         "elbowFlex": 105,
         "wristExt": 88,
         "handX": 27,
-        "handAhead": -1,
+        "handAhead": -6,
         "scapula": {
           "protraction": -0.6,
           "upRot": 20
@@ -15090,13 +14825,13 @@
         ],
         "trunk": 81,
         "hipFlex": 2,
-        "neck": -6,
+        "neck": 3,
         "shoulderFlex": 35,
         "shoulderAbd": 45,
         "elbowFlex": 50,
         "wristExt": 90,
         "handX": 27,
-        "handAhead": -1,
+        "handAhead": -6,
         "scapula": {
           "protraction": -0.2,
           "upRot": 17.5
@@ -15106,13 +14841,13 @@
         "t": 1.0,
         "trunk": 75,
         "hipFlex": 2,
-        "neck": -6,
+        "neck": 3,
         "shoulderFlex": 72,
         "shoulderAbd": 45,
         "elbowFlex": 0,
         "wristExt": 90,
         "handX": 27,
-        "handAhead": -1,
+        "handAhead": -6,
         "scapula": {
           "protraction": 0.3,
           "upRot": 14
@@ -15167,13 +14902,13 @@
             ],
             "trunk": 75,
             "hipFlex": 2,
-            "neck": -6,
+            "neck": 3,
             "shoulderFlex": 72,
             "shoulderAbd": 55,
             "elbowFlex": 0,
             "wristExt": 90,
             "handX": 40,
-            "handAhead": -1,
+            "handAhead": -6,
             "scapula": {
               "protraction": 0.3,
               "upRot": 14
@@ -15189,13 +14924,13 @@
             ],
             "trunk": 86,
             "hipFlex": 2,
-            "neck": -6,
+            "neck": 3,
             "shoulderFlex": -20,
             "shoulderAbd": 55,
             "elbowFlex": 95,
             "wristExt": 88,
             "handX": 40,
-            "handAhead": -1,
+            "handAhead": -6,
             "scapula": {
               "protraction": -0.6,
               "upRot": 20
@@ -15205,13 +14940,13 @@
             "t": 1.0,
             "trunk": 75,
             "hipFlex": 2,
-            "neck": -6,
+            "neck": 3,
             "shoulderFlex": 72,
             "shoulderAbd": 55,
             "elbowFlex": 0,
             "wristExt": 90,
             "handX": 40,
-            "handAhead": -1,
+            "handAhead": -6,
             "scapula": {
               "protraction": 0.3,
               "upRot": 14
@@ -15240,7 +14975,7 @@
             ],
             "trunk": 75,
             "hipFlex": 2,
-            "neck": -6,
+            "neck": 3,
             "shoulderFlex": 72,
             "shoulderAbd": 18,
             "elbowFlex": 0,
@@ -15262,7 +14997,7 @@
             ],
             "trunk": 86,
             "hipFlex": 2,
-            "neck": -6,
+            "neck": 3,
             "shoulderFlex": -20,
             "shoulderAbd": 18,
             "elbowFlex": 112,
@@ -15278,7 +15013,7 @@
             "t": 1.0,
             "trunk": 75,
             "hipFlex": 2,
-            "neck": -6,
+            "neck": 3,
             "shoulderFlex": 72,
             "shoulderAbd": 18,
             "elbowFlex": 0,
@@ -15325,7 +15060,7 @@
             ],
             "trunk": 70,
             "hipFlex": 2,
-            "neck": -6,
+            "neck": 3,
             "shoulderFlex": 72,
             "shoulderAbd": 45,
             "elbowFlex": 0,
@@ -15346,12 +15081,12 @@
               "nasm-knee-pushup",
               "peloton-pushups"
             ],
-            "trunk": 84,
+            "trunk": 82,
             "hipFlex": 2,
-            "neck": -6,
+            "neck": 3,
             "shoulderFlex": -20,
             "shoulderAbd": 45,
-            "elbowFlex": 105,
+            "elbowFlex": 102,
             "wristExt": 88,
             "handX": 27,
             "handAhead": -3,
@@ -15365,7 +15100,7 @@
             "t": 1.0,
             "trunk": 70,
             "hipFlex": 2,
-            "neck": -6,
+            "neck": 3,
             "shoulderFlex": 72,
             "shoulderAbd": 45,
             "elbowFlex": 0,
@@ -15401,13 +15136,13 @@
             ],
             "trunk": 55,
             "hipFlex": 2,
-            "neck": -6,
+            "neck": 3,
             "shoulderFlex": 72,
             "shoulderAbd": 45,
             "elbowFlex": 0,
             "wristExt": 90,
             "handX": 27,
-            "handAhead": 14,
+            "handAhead": 7,
             "scapula": {
               "protraction": 0.3,
               "upRot": 14
@@ -15423,13 +15158,13 @@
             ],
             "trunk": 68,
             "hipFlex": 2,
-            "neck": -6,
+            "neck": 3,
             "shoulderFlex": -20,
             "shoulderAbd": 45,
             "elbowFlex": 105,
             "wristExt": 88,
             "handX": 27,
-            "handAhead": 14,
+            "handAhead": 7,
             "scapula": {
               "protraction": -0.6,
               "upRot": 20
@@ -15439,13 +15174,13 @@
             "t": 1.0,
             "trunk": 55,
             "hipFlex": 2,
-            "neck": -6,
+            "neck": 3,
             "shoulderFlex": 72,
             "shoulderAbd": 45,
             "elbowFlex": 0,
             "wristExt": 90,
             "handX": 27,
-            "handAhead": 14,
+            "handAhead": 7,
             "scapula": {
               "protraction": 0.3,
               "upRot": 14
@@ -15474,13 +15209,13 @@
             ],
             "trunk": 92,
             "hipFlex": 2,
-            "neck": -6,
+            "neck": 3,
             "shoulderFlex": 72,
             "shoulderAbd": 45,
             "elbowFlex": 0,
             "wristExt": 90,
             "handX": 27,
-            "handAhead": -6,
+            "handAhead": -10,
             "scapula": {
               "protraction": 0.3,
               "upRot": 14
@@ -15494,15 +15229,15 @@
               "nasm-decline-pushup",
               "masterclass-pushups"
             ],
-            "trunk": 103,
+            "trunk": 105,
             "hipFlex": 2,
-            "neck": -6,
+            "neck": 3,
             "shoulderFlex": -20,
             "shoulderAbd": 45,
-            "elbowFlex": 105,
+            "elbowFlex": 112,
             "wristExt": 88,
             "handX": 27,
-            "handAhead": -6,
+            "handAhead": -10,
             "scapula": {
               "protraction": -0.6,
               "upRot": 20
@@ -15512,13 +15247,13 @@
             "t": 1.0,
             "trunk": 92,
             "hipFlex": 2,
-            "neck": -6,
+            "neck": 3,
             "shoulderFlex": 72,
             "shoulderAbd": 45,
             "elbowFlex": 0,
             "wristExt": 90,
             "handX": 27,
-            "handAhead": -6,
+            "handAhead": -10,
             "scapula": {
               "protraction": 0.3,
               "upRot": 14
@@ -15808,6 +15543,26 @@
       "key": "trx-pushup",
       "cite": "TRX Training. TRX push-up. Accessed 2026-12-23.",
       "url": "https://www.trxtraining.com/blogs/news/trx-push-up"
+    },
+    {
+      "key": "fitnessvolt-deficit",
+      "cite": "Fitness Volt. Deficit push-ups. Accessed 2026-12-23.",
+      "url": "https://fitnessvolt.com/deficit-push-ups/"
+    },
+    {
+      "key": "garagegym-pike",
+      "cite": "Garage Gym Reviews. How to do pike push-ups. Accessed 2026-12-23.",
+      "url": "https://www.garagegymreviews.com/how-to-do-pike-push-ups"
+    },
+    {
+      "key": "liftosaur-band-pushup",
+      "cite": "Liftosaur. Band push-up. Accessed 2026-12-23.",
+      "url": "https://www.liftosaur.com/exercises/band-push-up"
+    },
+    {
+      "key": "sfs-band-pushup",
+      "cite": "SET FOR SET. Resistance band push-ups. Accessed 2026-12-23.",
+      "url": "https://www.setforset.com/blogs/news/resistance-band-push-ups"
     }
   ],
   "confidence": "high"

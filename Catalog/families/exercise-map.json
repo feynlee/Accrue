@@ -9716,8 +9716,7 @@
  "1138": {
   "family": "push-up",
   "name": "suspender spiderman push up",
-  "equipment": "suspension",
-  "subtype": "suspension-spiderman"
+  "equipment": "suspension"
  },
  "11383": {
   "family": "stretch-wrist-forearm",
@@ -23825,8 +23824,7 @@
  "3910": {
   "family": "push-up",
   "name": "weighted push up with vest",
-  "equipment": "weighted",
-  "subtype": "weighted"
+  "equipment": "weighted"
  },
  "3911": {
   "family": "chest-fly",
