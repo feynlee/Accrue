@@ -90,6 +90,21 @@ import Testing
         #expect(Self.catalog.howTo(for: verified)?.demoPending == false)
     }
 
+    /// A family that has not passed the review shows no demo at all, also in cardio sessions
+    /// (Catalog/families/checked-families.json). Add a family here and there when it passes.
+    @Test func onlyCheckedFamiliesShowDemos() {
+        let shown = Set(Self.catalog.exercises.filter { !$0.demoPending }.compactMap(\.familyID))
+        #expect(shown == [
+            "bench-press",
+            "deadlift",
+            "dip",
+            "overhead-press",
+            "pull-up",
+            "row",
+            "squat",
+        ])
+    }
+
     /// A subtype's own breathing replaces the family's in each step; without one the family's stays.
     @Test func aSubtypeCanBreatheDifferently() throws {
         let family = try #require(Self.catalog.families["squat"])

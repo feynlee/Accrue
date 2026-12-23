@@ -648,6 +648,62 @@ struct FreeWeightStagingTests {
 
     // MARK: Bent-over row
 
+    /// The trunk's skin at rest, from the body model: height, front, back and half its width.
+    static let trunkSkin: [(z: Double, front: Double, back: Double, half: Double)] = [
+        (0.916, -0.109, 0.144, 0.162), (0.976, -0.124, 0.107, 0.154), (1.036, -0.122, 0.102, 0.153),
+        (1.096, -0.127, 0.113, 0.150), (1.156, -0.135, 0.128, 0.162), (1.216, -0.133, 0.133, 0.169),
+        (1.276, -0.139, 0.140, 0.179), (1.336, -0.124, 0.139, 0.190),
+    ]
+
+    /// How deep the middle line of a forearm lies inside the trunk, hips to armpits (below zero: outside).
+    /// The trunk is a rounded box round each slice of `trunkSkin`, carried by the bone it belongs to; it
+    /// agrees with the posed skin (Body/anatomy/scan_poses.py) to about 1 cm.
+    private func inTrunk(_ side: String, _ frame: BodyFrame) throws -> Double {
+        let skin = Self.trunkSkin, elbow = try at(frame, "ulna.\(side)"), hand = try at(frame, "hand.\(side)")
+        var worst = -1.0
+        for bone in ["pelvis", "lumbar", "thorax"] {
+            let from = bone == "pelvis" ? skin[0].z : try #require(body.head[bone]).z
+            let to = bone == "pelvis" ? try #require(body.head["lumbar"]).z
+                : bone == "lumbar" ? try #require(body.head["thorax"]).z : skin[skin.count - 1].z
+            let turn = Body3D.M(try #require(frame.rotations[bone])).t, base = try at(frame, bone)
+            for k in 0...20 {
+                let p = turn * (elbow + (hand - elbow) * (Double(k) / 20) - base) + (try #require(body.head[bone]))
+                guard p.z >= from, p.z < to, let i = skin.indices.dropLast().last(where: { skin[$0].z <= p.z }) else { continue }
+                let (a, b) = (skin[i], skin[i + 1]), u = (p.z - a.z) / (b.z - a.z)
+                let front = a.front + (b.front - a.front) * u, back = a.back + (b.back - a.back) * u
+                let wide = a.half + (b.half - a.half) * u, deep = (back - front) / 2
+                let r = pow(pow(abs(p.x) / wide, 2.5) + pow(abs(p.y - (front + back) / 2) / deep, 2.5), 0.4)
+                worst = max(worst, (1 - r) * min(wide, deep))
+            }
+        }
+        return worst
+    }
+
+    /// No arm goes through the body in any row that the app shows: held postures and mistake pictures.
+    @Test func rowForearmsStayOutsideTheTrunk() throws {
+        var checked = 0
+        for ex in catalog.exercises where ex.familyID == "row" && !ex.demoPending {
+            guard let g = catalog.howTo(for: ex) else { continue }
+            let plan = PropPlan(guide: g, body: body), all = KeyPoses(g)
+            guard plan.staging != nil else { continue }
+            var shots = all.shots.map { (t: $0.start, pose: $0.pose, name: $0.keyframe.phase ?? "") }
+            for m in g.steps.flatMap(\.mistakes) {
+                guard let change = m.pose else { continue }
+                let t = g.hold(of: m.phase)?.lowerBound ?? g.middleHold
+                shots.append((t, Figure.applying(change, to: all.pose(at: t)), "mistake \(m.name)"))
+            }
+            for shot in shots {
+                let frame = plan.frame(shot.pose, at: shot.t).body
+                for s in ["r", "l"] {
+                    let deep = try inTrunk(s, frame)
+                    #expect(deep < 0.01, "\(ex.id) \(shot.name): \(s) forearm \(deep) m in the trunk")
+                }
+            }
+            checked += 1
+        }
+        #expect(checked > 200, "\(checked)")
+    }
+
     @Test func bentOverRowPullsTheBarToTheRibs() throws {
         // Overhand, wide and underhand.
         for id in ["0027", "3721", "0118"] {
@@ -673,9 +729,13 @@ struct FreeWeightStagingTests {
                 #expect(room(c, f.body) > -0.003, "\(id) in the body at \(f.t)")
                 #expect(c.z - LegWeights.plateRadius > 0.05, "\(id) \(f.t)")
             }
-            // It hangs under the shoulders and comes up to touch the trunk below the chest.
+            // The straight arms slant back a little to it, over the feet, and it comes up to touch
+            // the trunk below the chest.
             let shoulder = try at(first, "humerus.r")
-            #expect(abs(from.y - shoulder.y) < 0.03 && from.z < shoulder.z - 0.5, "\(id)")
+            let slant = atan2(from.y - shoulder.y, shoulder.z - from.z) * 180 / .pi
+            #expect(slant > 8 && slant < 20 && from.z < shoulder.z - 0.5, "\(id) \(slant)")
+            let ankle = try at(first, "foot.r"), toe = try at(first, "toes.r")
+            #expect(from.y < ankle.y && from.y > toe.y - 0.09, "\(id) not over the feet")
             let squeeze = frames[40].body
             #expect(to.z > from.z + 0.25 && room(to, squeeze) < 0.02, "\(id)")
             let ribs = try at(squeeze, "thorax"), chest = try at(squeeze, "neck")
@@ -690,9 +750,104 @@ struct FreeWeightStagingTests {
         let thumbUnder = try at(under, "f1a.r").x, littleUnder = try at(under, "f5a.r").x
         let thumbOver = try at(over, "f1a.r").x, littleOver = try at(over, "f5a.r").x
         #expect(thumbUnder < littleUnder && thumbOver > littleOver)
-        // Rows on a bench, a machine or a cable, and other bars, are not this staging's.
+        // Rows on a bench, a machine or a cable, and other bars, are not this staging's: the
+        // other bars and loads have their own (BentRowStaging, RowProxyStaging), and the seated
+        // cable row is the cable group's.
         for id in ["3017", "0064", "4126", "1344", "0293", "0861"] {
-            #expect(FreeWeightStagings.make(try guide(id), body) == nil, "\(id)")
+            #expect(!(FreeWeightStagings.make(try guide(id), body) is FreeWeightRowStaging), "\(id)")
+        }
+        #expect(FreeWeightStagings.make(try guide("0861"), body) == nil)
+    }
+
+    /// The postures of a row that the app shows, by name.
+    private func postures(_ id: String) throws -> [String: BodyFrame] {
+        let g = try guide(id).armsInTurn(), plan = PropPlan(guide: g, body: body)
+        var out: [String: BodyFrame] = [:]
+        for shot in KeyPoses(g).shots {
+            if let phase = shot.keyframe.phase, out[phase] == nil { out[phase] = plan.frame(shot.pose, at: shot.start).0 }
+        }
+        return out
+    }
+
+    @Test func twistingRowsTurnTheChestTowardTheWorkingArm() throws {
+        /// How far the right shoulder is in front of the left one; the body looks toward -y.
+        func ahead(_ f: BodyFrame) throws -> Double { try at(f, "humerus.l").y - at(f, "humerus.r").y }
+        // A right-arm row: the working shoulder reaches forward, then goes back past the other one.
+        for (id, reach, squeeze) in [("1210", "Reach", "Squeeze"), ("1212", "Reach", "Squeeze"), ("4146", "Reach", "Squeeze"),
+                                     ("1205", "Reach", "Squeeze"), ("9875", "Reach", "Squeeze"), ("0990", "Reach", "Squeeze"),
+                                     ("1086", "Open", "Top")] {
+            let p = try postures(id)
+            let far = try ahead(#require(p[reach])), near = try ahead(#require(p[squeeze]))
+            #expect(far > 0.08 && near < -0.05, "\(id) reach \(far) squeeze \(near)")
+        }
+        // Square at the start, then toward the pulling side.
+        for (id, right, left) in [("0236", "Squeeze", nil), ("2464", "Right", "Left"), ("3325", "Squeeze", "Other side")] as [(String, String, String?)] {
+            let p = try postures(id)
+            #expect(abs(try ahead(#require(p["Reach"]))) < 0.02, "\(id)")
+            #expect(try ahead(#require(p[right])) < -0.08, "\(id)")
+            if let left { #expect(try ahead(#require(p[left])) > 0.08, "\(id)") }
+        }
+        // Bent over, the working shoulder comes up.
+        let p = try postures("5867")
+        for (phase, up, down) in [("Squeeze", "r", "l"), ("Other side", "l", "r")] {
+            let f = try #require(p[phase])
+            #expect(try at(f, "humerus.\(up)").z > at(f, "humerus.\(down)").z + 0.08, "\(phase)")
+        }
+    }
+
+    @Test func cableRowElbowsStayCloseHalfway() throws {
+        for (id, wide) in [("0189", 0.1), ("1319", 0.1), ("3859", 0.2), ("4011", 0.2), ("4367", 0.1), ("4368", 0.1), ("4147", 0.1),
+                           ("1210", 0.1), ("1212", 0.1)] {
+            let p = try postures(id)
+            for phase in ["Pull", "Lower"] {
+                let f = try #require(p[phase])
+                let up = (try at(f, "neck") - at(f, "thorax")).unit, arm = try at(f, "ulna.r") - at(f, "humerus.r")
+                #expect(-arm.dot(up) > 0.145, "\(id) \(phase) elbow toward the hip \(-arm.dot(up))")
+                #expect(-arm.x < wide, "\(id) \(phase) elbow out \(-arm.x)")
+            }
+        }
+    }
+
+    @Test func rowHandsGoStraightBetweenPostures() throws {
+        // The hand's way from one posture to the next has no detour.
+        for id in ["1210", "1212", "0236", "1205", "4147", "0189", "3859", "4368", "6776"] {
+            let g = try guide(id).armsInTurn(), plan = PropPlan(guide: g, body: body), keys = KeyPoses(g)
+            func hand(_ t: Double) throws -> V { try at(plan.frame(keys.pose(at: t), at: t).0, "hand.r") }
+            for (a, b) in zip(keys.shots, keys.shots.dropFirst()) {
+                let start = b.start, end = b.start + min(keys.blend, (b.start - a.start) * 0.5)
+                let way = try (0...12).map { try hand(start + (end - start) * Double($0) / 12) }
+                let path = zip(way, way.dropFirst()).map { ($1 - $0).length }.reduce(0, +)
+                #expect(path < max(0.05, (way[12] - way[0]).length * 1.2 + 0.01), "\(id) at \(b.start): \(path)")
+            }
+        }
+    }
+
+    @Test func palmsFacingOnUprightRowHandlesHaveTheThumbUp() throws {
+        for id in ["0214", "0234", "0930", "0988", "10668", "1212", "1318", "3325", "4147", "6511", "6776", "7564", "7587", "7597", "0861"] {
+            let f = try #require(try postures(id).first { $0.key == "Reach" || $0.key == "Spread" }).value
+            #expect(try at(f, "f2a.r").z > at(f, "f5a.r").z + 0.02, "\(id)")
+        }
+        // A landmine's bar runs forward out of the fist: the thumb points to the plate.
+        let f = try #require(try postures("4038")["Reach"])
+        #expect(try at(f, "f2a.r").y < at(f, "f5a.r").y - 0.03)
+    }
+
+    @Test func rigidRowLeversKeepTheirLength() throws {
+        // The incline bar, Smith and lever rows lie on the pad; the T-bar's lever turns on its
+        // axle. Every rigid rod long enough to be a lever or a bar keeps its length.
+        for (id, inclined) in [("0049", true), ("11762", true), ("10646", true), ("4062", true), ("0606", false),
+                               ("4899", false), ("4038", false), ("4039", false), ("10866", false), ("6515", false)] {
+            let plan = try staged(id)
+            if inclined { #expect(plan.staging is InclineRowStaging, "\(id)") }
+            let frames = loop(plan, steps: 24)
+            let first = frames[0].props
+            for f in frames {
+                #expect(f.props.count == first.count, "\(id)")
+                for (a, b) in zip(first, f.props) where a.shape == .cylinder && a.finish != .cable && a.finish != .accent
+                    && a.size[2] > 0.15 {
+                    #expect(abs(a.size[2] - b.size[2]) < 0.01, "\(id) rod length at \(f.t)")
+                }
+            }
         }
     }
 

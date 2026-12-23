@@ -22,7 +22,7 @@ enum MachineStagings {
                 ?? MachineStandingCalfStaging(guide, body) ?? MachineHackSquatStaging(guide, body)
                 ?? MachineDonkeyCalfStaging(guide, body)
         case "bench-press", "overhead-press", "lat-pulldown": return MachinePressStaging(guide, body)
-        case "dip": return MachinePressStaging(guide, body) ?? MachineAssistStaging(guide, body)
+        case "dip": return DipStagings.make(guide, body)
         case "pull-up": return MachineAssistStaging(guide, body)
         case "biceps-curl", "triceps-extension": return MachineArmLeverStaging(guide, body)
         case "hip-abduction", "hip-adduction": return MachineHipSwingStaging(guide, body)

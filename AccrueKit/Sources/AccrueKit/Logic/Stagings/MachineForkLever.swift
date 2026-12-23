@@ -130,15 +130,10 @@ struct MachineForkLeverStaging: BodyStaging {
         // One hand on its own lever is a different machine.
         guard words.isDisjoint(with: ["single", "one", "banded", "sled"]) else { return nil }
         switch (guide.familyID, guide.subtypeID) {
-        case ("row", "chest-supported"):
-            guard words.isSubset(of: ["lever", "incline", "prone", "row", "neutral", "grip", "lying", "t", "bar", "bent", "over",
-                                      "with", "chest", "support", "wide"]) else { return nil }
-            return "barbell bent over row (chest supported)"
-        case ("row", nil):
-            guard words.contains("row"), !words.isDisjoint(with: ["t", "bent"]),
-                  words.isSubset(of: ["lever", "t", "bar", "row", "close", "grip", "plate", "loaded", "reverse", "bent", "over",
-                                      "with", "v", "wide"]) else { return nil }
-            return "barbell bent over row"
+        case ("row", _):
+            // The row levers turn on an axle low behind the lifter and keep their length:
+            // InclineRowStaging and BentRowStaging stage them.
+            return nil
         case ("deadlift", nil):
             // On a belt squat machine the lever is under the bar, which hangs from it by a strap.
             if words.contains("belt") {

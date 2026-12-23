@@ -11,21 +11,7 @@ enum BodyweightStagings {
 
         switch guide.familyID {
         case "dip":
-            guard plain || guide.equipment == "dumbbell" && guide.subtypeID == "bench" else { return nil }
-            switch guide.subtypeID {
-            case nil, "hold", "scapula":
-                // Two hands on two parallel bars, the right way up.
-                if has("one arm", "straight bar", "ring", "elbow", "impossible", "korean", "planche", "push up",
-                       "inverted", "assisted", "ball") { return nil }
-                return DipStaging(guide, body)
-            case "bench":
-                // Hands on one bench behind the hips; off the floor or between chairs is another picture.
-                if !has("bench") || has("floor", "chair", "ball") { return nil }
-                let raised = has("between", "legs on bench", "bench leg", "legs elevated", "three bench")
-                return BenchDipStaging(guide, body, feet: raised ? .raised : has("knees bent") ? .flat : .heels)
-            default:
-                return nil
-            }
+            return DipStagings.make(guide, body)
         case "push-up":
             // Only the names that say nothing more than how the hands and feet are set: every
             // other word (a ball, a clap, one arm, a twist) is a different picture.
@@ -130,6 +116,10 @@ enum BodyweightStagings {
             }
             return BarHangStaging(guide, body, grip: neutral ? .neutral : under ? .under : .over, halfGrip: half,
                                   band: band && !resisted ? (said.contains("knee") ? .knee : .feet) : nil, resisted: resisted)
+        case "row":
+            // Face up under a bar in a rack, heels on the floor; or sitting on a bench to squeeze
+            // the shoulder blades with empty hands.
+            return InvertedRowStaging(guide, body) ?? ScapularSqueezeStaging(guide, body) ?? SupineFloorRowStaging(guide, body)
         case "hanging-leg-raise":
             // Hanging from the bar by both hands and lifting both legs together.
             guard guide.equipment == nil, guide.subtypeID == nil,

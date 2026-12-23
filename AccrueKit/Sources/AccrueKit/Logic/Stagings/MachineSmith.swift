@@ -132,8 +132,11 @@ struct MachineSmithStaging: LoopStaging {
             // Seated, the body stays on the bench and the hands carry the bar up the rails,
             // which stand where the bar rests at the top of the chest.
             return (inner, guide.subtypeID == "seated-smith" ? .arms : .feet)
-        case "bench-press", "row":
+        case "bench-press":
             return (inner, .arms)
+        case "row":
+            // A chest-supported Smith row has its own rails where the bar meets the pad.
+            return guide.subtypeID == "chest-supported" ? nil : (inner, .arms)
         case "hip-thrust-bridge":
             // Off a bench only: on the floor the plates would have to go through it.
             return guide.subtypeID == nil ? (inner, .arms) : nil

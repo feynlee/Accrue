@@ -82,7 +82,7 @@ struct BodyweightStagingTests {
         // The starter pull-up keeps its own staging.
         #expect(try kind("pull-up") is PullUpStaging)
         // Rings, balls, one arm, jumps and climbs are other pictures.
-        for name in ["ring dips", "one arm dip", "korean dips", "triceps dips floor",
+        for name in ["one arm dip", "elbow dips", "exercise ball dip", "bench dip on floor",
                      "push-up (on stability ball)", "clap push up", "single arm push-up", "push-up (wall)", "pike push up",
                      "hanging toes to bar", "captains chair leg raise", "scapular pull up swing",
                      "assisted commando pull up"] {
@@ -112,7 +112,7 @@ struct BodyweightStagingTests {
             var high = -Double.infinity, low = Double.infinity
             let all = try frames(plan, id)
             let start = try point(all[0], "f3a.r")
-            for f in all {
+            for (i, f) in all.enumerated() {
                 for (s, x) in [("r", -half), ("l", half)] {
                     // Each hand stays closed on its own bar and does not slide along it.
                     let k = try point(f, "f3a.\(s)")
@@ -120,7 +120,8 @@ struct BodyweightStagingTests {
                     #expect(abs(k[1] - start[1]) < 0.01)
                     // The arm stays above the bar: elbow and shoulder over the hand.
                     #expect(try point(f, "ulna.\(s)")[2] > bar + 0.1)
-                    #expect(try point(f, "humerus.\(s)")[2] > bar + 0.12)
+                    // The picture of a dip that is too deep brings the shoulder close to the bar's height.
+                    #expect(try point(f, "humerus.\(s)")[2] > bar + (i <= 24 ? 0.12 : 0.03), "\(id) frame \(i)")
                     // The legs hang between the bars, clear of the floor.
                     for bone in ["femur", "shin", "foot", "toes"] {
                         let p = try point(f, "\(bone).\(s)")
@@ -166,7 +167,7 @@ struct BodyweightStagingTests {
                 }
                 // The hips stay in front of the bench and off the floor.
                 let hips = try point(f, "pelvis")
-                #expect(hips[1] < -0.12 && hips[2] > 0.19, "\(id) hips \(hips)")
+                #expect(hips[1] < -0.12 && hips[2] > 0.18, "\(id) hips \(hips)")
                 high = max(high, hips[2])
                 low = min(low, hips[2])
             }

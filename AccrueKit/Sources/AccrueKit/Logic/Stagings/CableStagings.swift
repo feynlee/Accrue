@@ -89,7 +89,7 @@ enum CableStagings {
             // Seated on the row bench with the feet on the plates and both hands on one handle
             // from the low pulley. High pulleys, the floor, one arm, twists, standing and
             // kneeling are other pictures.
-            guard guide.subtypeID == "seated" else { return nil }
+            guard ["seated", "rope-crossover", "seated-one-arm", "high-row", "high-row-one-arm"].contains(guide.subtypeID) else { return nil }
             // The other seats and pulleys, each by its own name: a high wheel pulled down to
             // the chest, the floor with the legs out, and the knees.
             switch name {
@@ -105,6 +105,8 @@ enum CableStagings {
                 return SeatedRowGripStaging(guide, body, handle: .barOver, halfGrip: 0.36, seat: .floor)
             case "cable seated on floor row with rope":
                 return SeatedRowGripStaging(guide, body, handle: .rope, seat: .floor)
+            case "cable rope crossover seated row":
+                return SeatedRowGripStaging(guide, body, handle: .rope, crossed: true)
             case "cable seated row (bent bar)":
                 return SeatedRowGripStaging(guide, body, handle: .barOver, halfGrip: 0.27, bent: true)
             // One arm alone on a stirrup: on the bench, or on the knees.
@@ -114,6 +116,10 @@ enum CableStagings {
                 return SeatedRowGripStaging(guide, body, handle: .single, seat: .knees)
             case "cable one arm straight back high row (kneeling)":
                 return SeatedRowGripStaging(guide, body, handle: .single, seat: .knees, from: .high)
+            case "cable single arm low row (with rope)":
+                return SeatedRowGripStaging(guide, body, handle: .single)
+            case "cable single arm high row":
+                return SeatedRowGripStaging(guide, body, handle: .single, from: .high)
             default:
                 break
             }
