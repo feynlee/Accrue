@@ -13,33 +13,7 @@ enum BodyweightStagings {
         case "dip":
             return DipStagings.make(guide, body)
         case "push-up":
-            // Only the names that say nothing more than how the hands and feet are set: every
-            // other word (a ball, a clap, one arm, a twist) is a different picture.
-            guard plain else { return nil }
-            let said = words(name)
-            var setup = PushUpStaging.Setup()
-            var known: Set<String> = ["push", "up", "close", "grip", "narrow", "diamond", "wide", "hand", "male"]
-            switch guide.subtypeID {
-            case nil:
-                known.formUnion(["decline", "start", "end", "position", "form", "check", "plus", "negative", "isometric",
-                                 "hold", "weighted", "with", "vest", "plate"])
-            case "knee":
-                known.formUnion(["on", "knees", "kneeling"])
-                setup.onKnees = true
-            case "incline":
-                known.formUnion(["incline", "on", "box", "bench"])
-                setup.handsOnBench = true
-                setup.handsOnBox = said.contains("box")
-            default:
-                return nil
-            }
-            guard said.isSubset(of: known) else { return nil }
-            setup.feetOnBench = said.contains("decline")
-            setup.plate = said.contains("plate")
-            if said.contains("close") || said.contains("narrow") { (setup.halfHands, setup.flare) = (0.13, 0.35) }
-            if said.contains("wide") { (setup.halfHands, setup.flare) = (0.4, 1.3) }
-            if said.contains("diamond") { (setup.halfHands, setup.turnedIn, setup.flare) = (0.075, 40, 0.9) }
-            return PushUpStaging(guide, body, setup)
+            return PushUpStagings.make(guide, body)
         case "plank":
             // The forearm plank held still; the moving and one-limb planks are other pictures.
             guard plain, guide.subtypeID == nil else { return nil }

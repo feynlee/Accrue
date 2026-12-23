@@ -83,7 +83,7 @@ struct BodyweightStagingTests {
         #expect(try kind("pull-up") is PullUpStaging)
         // Rings, balls, one arm, jumps and climbs are other pictures.
         for name in ["one arm dip", "elbow dips", "exercise ball dip", "bench dip on floor",
-                     "push-up (on stability ball)", "clap push up", "single arm push-up", "push-up (wall)", "pike push up",
+                     "cross arms push up", "corkscrew push up", "lunge push up",
                      "hanging toes to bar", "captains chair leg raise", "scapular pull up swing",
                      "assisted commando pull up"] {
             #expect(try kind(name) == nil, "\(name)")
@@ -183,8 +183,8 @@ struct BodyweightStagingTests {
             let plan = try staged(id)
             let staging = try #require(plan.staging as? PushUpStaging)
             let setup = staging.setup
-            let handsUp = setup.handsOnBench ? PushUpStaging.benchTop : 0
-            let rest = setup.onKnees ? "shin" : "toes"
+            let handsUp = setup.handHeight
+            let rest = setup.base == .knees ? "shin" : "toes"
             let all = try frames(plan, id)
             let first = all[0]
             var high = -Double.infinity, low = Double.infinity
@@ -218,7 +218,7 @@ struct BodyweightStagingTests {
             // The chest comes down by most of an arm's length, to just above the floor.
             #expect(high - low > 0.25, "\(id) travels \(high - low)")
             let lowest = "\(id) lowest neck \(low)"
-            if !setup.handsOnBench { #expect(lowest.isEmpty || low < 0.3, "\(lowest)") }
+            if setup.handHeight == 0 { #expect(lowest.isEmpty || low < 0.3, "\(lowest)") }
         }
     }
 

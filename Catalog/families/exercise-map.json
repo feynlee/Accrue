@@ -328,9 +328,8 @@
   }
  },
  "0050": {
-  "family": "push-up",
+  "family": "bench-press",
   "name": "barbell incline shoulder raise",
-  "subtype": "incline",
   "equipment": "barbell",
   "mods": {
    "position": "incline"
@@ -949,7 +948,6 @@
  "0134": {
   "family": "push-up",
   "name": "bent side knee push up",
-  "subtype": "knee",
   "mods": {
    "position": "kneeling"
   }
@@ -1766,7 +1764,8 @@
   "name": "close-grip push-up",
   "mods": {
    "grip": "close"
-  }
+  },
+  "subtype": "close"
  },
  "0260": {
   "family": "lying-leg-raise",
@@ -1842,14 +1841,16 @@
   "equipment": "stability-ball",
   "mods": {
    "position": "decline"
-  }
+  },
+  "subtype": "ball-feet"
  },
  "0279": {
   "family": "push-up",
   "name": "decline push-up",
   "mods": {
    "position": "decline"
-  }
+  },
+  "subtype": "decline"
  },
  "0281": {
   "family": "crunch-sit-up",
@@ -1872,7 +1873,8 @@
   "name": "diamond push-up",
   "mods": {
    "grip": "close"
-  }
+  },
+  "subtype": "diamond"
  },
  "0284": {
   "family": "calf-raise",
@@ -2219,9 +2221,8 @@
   }
  },
  "0328": {
-  "family": "push-up",
+  "family": "bench-press",
   "name": "dumbbell incline shoulder raise",
-  "subtype": "incline",
   "equipment": "dumbbell",
   "mods": {
    "position": "incline"
@@ -3255,7 +3256,8 @@
  },
  "0471": {
   "family": "push-up",
-  "name": "handstand push-up"
+  "name": "handstand push-up",
+  "subtype": "handstand"
  },
  "0472": {
   "family": "hanging-leg-raise",
@@ -3352,11 +3354,11 @@
  "0490": {
   "family": "push-up",
   "name": "incline close-grip push-up",
-  "subtype": "incline",
   "mods": {
    "position": "incline",
    "grip": "close"
-  }
+  },
+  "subtype": "incline-close"
  },
  "0491": {
   "family": "lying-leg-raise",
@@ -3369,7 +3371,6 @@
  "0492": {
   "family": "push-up",
   "name": "incline push up depth jump",
-  "subtype": "incline",
   "mods": {
    "position": "incline",
    "tempo": "explosive"
@@ -3378,15 +3379,14 @@
  "0493": {
   "family": "push-up",
   "name": "incline push-up",
-  "subtype": "incline",
   "mods": {
    "position": "incline"
-  }
+  },
+  "subtype": "incline"
  },
  "0494": {
   "family": "push-up",
   "name": "incline reverse grip push-up",
-  "subtype": "incline",
   "mods": {
    "position": "incline",
    "grip": "underhand"
@@ -4366,12 +4366,12 @@
  "0653": {
   "family": "push-up",
   "name": "push-up (bosu ball)",
-  "equipment": "bosu"
+  "equipment": "bosu",
+  "subtype": "bosu"
  },
  "0654": {
   "family": "push-up",
   "name": "push up (knee chest)",
-  "subtype": "knee",
   "mods": {
    "position": "kneeling"
   }
@@ -4379,7 +4379,8 @@
  "0655": {
   "family": "push-up",
   "name": "push-up (on stability ball)",
-  "equipment": "stability-ball"
+  "equipment": "stability-ball",
+  "subtype": "ball-hands"
  },
  "0656": {
   "family": "push-up",
@@ -4397,12 +4398,12 @@
  "0658": {
   "family": "push-up",
   "name": "push-up (wall) v. 2",
-  "subtype": "incline"
+  "subtype": "wall"
  },
  "0659": {
   "family": "push-up",
   "name": "push-up (wall)",
-  "subtype": "incline"
+  "subtype": "wall"
  },
  "0660": {
   "family": "push-up",
@@ -4423,7 +4424,8 @@
  "0663": {
   "family": "push-up",
   "name": "push-up medicine ball",
-  "equipment": "medicine-ball"
+  "equipment": "medicine-ball",
+  "subtype": "medicine-ball"
  },
  "0664": {
   "family": "side-plank",
@@ -4438,14 +4440,16 @@
   "name": "raise single arm push-up",
   "mods": {
    "side": "single"
-  }
+  },
+  "subtype": "arm-raise"
  },
  "0667": {
   "family": "push-up",
   "name": "raise single leg push up",
   "mods": {
    "side": "single"
-  }
+  },
+  "subtype": "one-leg"
  },
  "0668": {
   "family": "hip-thrust-bridge",
@@ -4519,8 +4523,7 @@
  },
  "0681": {
   "family": "push-up",
-  "name": "rotate push up (on knees)",
-  "subtype": "knee"
+  "name": "rotate push up (on knees)"
  },
  "0683": {
   "family": "jumping-jack",
@@ -4618,7 +4621,8 @@
  },
  "0699": {
   "family": "push-up",
-  "name": "shoulder tap push-up"
+  "name": "shoulder tap push-up",
+  "subtype": "shoulder-tap"
  },
  "0700": {
   "family": "side-bend",
@@ -4740,7 +4744,8 @@
   "name": "single arm push-up",
   "mods": {
    "side": "single"
-  }
+  },
+  "subtype": "one-arm"
  },
  "0726": {
   "family": "hip-thrust-bridge",
@@ -4945,9 +4950,8 @@
   }
  },
  "0759": {
-  "family": "push-up",
+  "family": "bench-press",
   "name": "smith incline shoulder raises",
-  "subtype": "incline",
   "equipment": "smith-machine",
   "mods": {
    "position": "incline"
@@ -5073,7 +5077,8 @@
  },
  "0778": {
   "family": "push-up",
-  "name": "spider crawl push up"
+  "name": "spider crawl push up",
+  "subtype": "spiderman"
  },
  "0781": {
   "family": "lunge-split-squat",
@@ -5214,7 +5219,8 @@
  },
  "0806": {
   "family": "push-up",
-  "name": "suspended push-up"
+  "name": "suspended push-up",
+  "subtype": "suspension"
  },
  "0807": {
   "family": "lying-leg-raise",
@@ -5780,7 +5786,8 @@
  "0915": {
   "family": "push-up",
   "name": "band push up",
-  "equipment": "band"
+  "equipment": "band",
+  "subtype": "band"
  },
  "0917": {
   "family": "biceps-curl",
@@ -6064,7 +6071,8 @@
   "equipment": "band",
   "mods": {
    "grip": "close"
-  }
+  },
+  "subtype": "band-close"
  },
  "0976": {
   "family": "biceps-curl",
@@ -7664,7 +7672,8 @@
   "equipment": "band",
   "mods": {
    "tempo": "explosive"
-  }
+  },
+  "subtype": "plyo-band"
  },
  "10651": {
   "family": "hip-abduction",
@@ -7745,7 +7754,7 @@
   "equipment": "suspension"
  },
  "10664": {
-  "family": "push-up",
+  "family": "lever-hold",
   "name": "planche press"
  },
  "10665": {
@@ -8486,10 +8495,10 @@
  "10882": {
   "family": "push-up",
   "name": "kneeling plyo push up",
-  "subtype": "knee",
   "mods": {
    "position": "kneeling"
-  }
+  },
+  "subtype": "plyo-knee"
  },
  "10890": {
   "family": "jump-squat-tuck",
@@ -8721,9 +8730,8 @@
   }
  },
  "10928": {
-  "family": "push-up",
+  "family": "mobility-flow",
   "name": "standing wall serratus slide with towel",
-  "subtype": "incline",
   "mods": {
    "position": "standing"
   }
@@ -9205,11 +9213,11 @@
  "1116": {
   "family": "push-up",
   "name": "suspender incline push up",
-  "subtype": "incline",
   "equipment": "suspension",
   "mods": {
    "position": "incline"
-  }
+  },
+  "subtype": "suspension-incline"
  },
  "1117": {
   "family": "jump-squat-tuck",
@@ -9535,7 +9543,8 @@
  "1128": {
   "family": "push-up",
   "name": "suspender push up",
-  "equipment": "suspension"
+  "equipment": "suspension",
+  "subtype": "suspension"
  },
  "11282": {
   "family": "crunch-sit-up",
@@ -9634,11 +9643,11 @@
  "11315": {
   "family": "push-up",
   "name": "incline close grip push up with chair against wall",
-  "subtype": "incline",
   "mods": {
    "position": "incline",
    "grip": "close"
-  }
+  },
+  "subtype": "incline-chair"
  },
  "11316": {
   "family": "squat",
@@ -9707,7 +9716,8 @@
  "1138": {
   "family": "push-up",
   "name": "suspender spiderman push up",
-  "equipment": "suspension"
+  "equipment": "suspension",
+  "subtype": "suspension-spiderman"
  },
  "11383": {
   "family": "stretch-wrist-forearm",
@@ -9804,7 +9814,7 @@
   }
  },
  "1149": {
-  "family": "push-up",
+  "family": "triceps-extension",
   "name": "suspender triceps extension push up",
   "equipment": "suspension"
  },
@@ -10116,7 +10126,8 @@
  },
  "11717": {
   "family": "push-up",
-  "name": "plyo push up v. 2"
+  "name": "plyo push up v. 2",
+  "subtype": "plyo"
  },
  "11718": {
   "family": "rear-delt-fly",
@@ -10145,10 +10156,10 @@
  "1174": {
   "family": "push-up",
   "name": "diamond push up (on knees)",
-  "subtype": "knee",
   "mods": {
    "grip": "close"
-  }
+  },
+  "subtype": "knee-diamond"
  },
  "1175": {
   "family": "lunge-split-squat",
@@ -11054,12 +11065,14 @@
  },
  "1273": {
   "family": "push-up",
-  "name": "clap push up"
+  "name": "clap push up",
+  "subtype": "clap"
  },
  "1274": {
   "family": "push-up",
   "name": "deep push up",
-  "equipment": "dumbbell"
+  "equipment": "dumbbell",
+  "subtype": "deep-dumbbells"
  },
  "1275": {
   "family": "push-up",
@@ -11230,7 +11243,6 @@
  "1296": {
   "family": "push-up",
   "name": "exercise ball pike push up",
-  "subtype": "pike",
   "equipment": "stability-ball"
  },
  "1297": {
@@ -11303,12 +11315,14 @@
  },
  "1306": {
   "family": "push-up",
-  "name": "plyo push up"
+  "name": "plyo push up",
+  "subtype": "plyo"
  },
  "1307": {
   "family": "push-up",
   "name": "push up on bosu ball",
-  "equipment": "bosu"
+  "equipment": "bosu",
+  "subtype": "bosu"
  },
  "1308": {
   "family": "bench-press",
@@ -11339,7 +11353,8 @@
   "name": "wide hand push up",
   "mods": {
    "grip": "wide"
-  }
+  },
+  "subtype": "wide"
  },
  "1312": {
   "family": "med-ball-throw",
@@ -12433,7 +12448,8 @@
  },
  "1467": {
   "family": "push-up",
-  "name": "push-up on lower arms"
+  "name": "push-up on lower arms",
+  "subtype": "forearm"
  },
  "1468": {
   "family": "mobility-flow",
@@ -12520,7 +12536,8 @@
  },
  "1486": {
   "family": "push-up",
-  "name": "push up (with push up handles)"
+  "name": "push up (with push up handles)",
+  "subtype": "handles"
  },
  "1487": {
   "family": "yoga-pose",
@@ -14025,7 +14042,8 @@
   "equipment": "medicine-ball",
   "mods": {
    "grip": "close"
-  }
+  },
+  "subtype": "medicine-ball"
  },
  "1702": {
   "family": "single-leg-rdl",
@@ -14559,7 +14577,7 @@
   }
  },
  "1772": {
-  "family": "push-up",
+  "family": "row",
   "name": "elbow lift - reverse push-up"
  },
  "1773": {
@@ -16921,7 +16939,8 @@
   "equipment": "stability-ball",
   "mods": {
    "grip": "close"
-  }
+  },
+  "subtype": "ball-hands-close"
  },
  "2329": {
   "family": "stretch-spine",
@@ -17036,7 +17055,8 @@
  },
  "2350": {
   "family": "push-up",
-  "name": "push up start position (form check)"
+  "name": "push up start position (form check)",
+  "subtype": "start"
  },
  "2351": {
   "family": "push-up",
@@ -17188,10 +17208,10 @@
  "2398": {
   "family": "push-up",
   "name": "close-grip push-up (on knees)",
-  "subtype": "knee",
   "mods": {
    "grip": "close"
-  }
+  },
+  "subtype": "knee-close"
  },
  "2399": {
   "family": "woodchop-rotation",
@@ -18021,10 +18041,10 @@
  "2740": {
   "family": "push-up",
   "name": "wide push up (wall)",
-  "subtype": "incline",
   "mods": {
    "grip": "wide"
-  }
+  },
+  "subtype": "wall-wide"
  },
  "2741": {
   "family": "biceps-curl",
@@ -18449,7 +18469,7 @@
  "2831": {
   "family": "push-up",
   "name": "pike push up (on bench)",
-  "subtype": "pike"
+  "subtype": "pike-bench"
  },
  "2834": {
   "family": "row",
@@ -19339,10 +19359,10 @@
  "3002": {
   "family": "push-up",
   "name": "single arm push up (on knees)",
-  "subtype": "knee",
   "mods": {
    "side": "single"
-  }
+  },
+  "subtype": "one-arm-knee"
  },
  "3004": {
   "family": "walk",
@@ -19378,10 +19398,10 @@
  "3011": {
   "family": "push-up",
   "name": "incline scapula push up",
-  "subtype": "incline",
   "mods": {
    "position": "incline"
-  }
+  },
+  "subtype": "scapular-incline"
  },
  "3012": {
   "family": "dip",
@@ -19416,7 +19436,8 @@
  },
  "3021": {
   "family": "push-up",
-  "name": "scapula push-up"
+  "name": "scapula push-up",
+  "subtype": "scapular"
  },
  "3023": {
   "family": "hip-abduction",
@@ -19716,7 +19737,8 @@
  },
  "3145": {
   "family": "push-up",
-  "name": "push-up plus"
+  "name": "push-up plus",
+  "subtype": "plus"
  },
  "3147": {
   "family": "mobility-flow",
@@ -19964,10 +19986,10 @@
  "3211": {
   "family": "push-up",
   "name": "kneeling push-up (male)",
-  "subtype": "knee",
   "mods": {
    "position": "kneeling"
-  }
+  },
+  "subtype": "knee"
  },
  "3212": {
   "family": "mobility-flow",
@@ -20261,14 +20283,14 @@
  "3265": {
   "family": "push-up",
   "name": "kneeling push up to child pose",
-  "subtype": "knee",
   "mods": {
    "position": "kneeling"
   }
  },
  "3266": {
   "family": "push-up",
-  "name": "elbow push up"
+  "name": "elbow push up",
+  "subtype": "forearm"
  },
  "3268": {
   "family": "lying-leg-raise",
@@ -20373,7 +20395,8 @@
  },
  "3294": {
   "family": "push-up",
-  "name": "archer push up"
+  "name": "archer push up",
+  "subtype": "archer"
  },
  "3295": {
   "family": "lever-hold",
@@ -20929,7 +20952,7 @@
  "3383": {
   "family": "push-up",
   "name": "pike push up (on bench) v. 2",
-  "subtype": "pike"
+  "subtype": "pike-bench"
  },
  "3384": {
   "family": "battle-ropes",
@@ -21038,13 +21061,11 @@
  },
  "3401": {
   "family": "push-up",
-  "name": "pike push up (between benches)",
-  "subtype": "pike"
+  "name": "pike push up (between benches)"
  },
  "3402": {
   "family": "push-up",
-  "name": "pike push up (between chairs)",
-  "subtype": "pike"
+  "name": "pike push up (between chairs)"
  },
  "3403": {
   "family": "lateral-raise",
@@ -21470,7 +21491,6 @@
  "3489": {
   "family": "push-up",
   "name": "kneeling cobra push up",
-  "subtype": "knee",
   "mods": {
    "position": "kneeling"
   }
@@ -21478,7 +21498,6 @@
  "3490": {
   "family": "push-up",
   "name": "decline kneeling push up on box",
-  "subtype": "knee",
   "mods": {
    "position": "decline"
   }
@@ -21486,7 +21505,6 @@
  "3491": {
   "family": "push-up",
   "name": "decline push up against wall",
-  "subtype": "incline",
   "mods": {
    "position": "decline"
   }
@@ -21494,7 +21512,6 @@
  "3492": {
   "family": "push-up",
   "name": "kneeling rotational push up",
-  "subtype": "knee",
   "mods": {
    "position": "kneeling"
   }
@@ -21869,7 +21886,8 @@
  },
  "3553": {
   "family": "push-up",
-  "name": "rotational push up"
+  "name": "rotational push up",
+  "subtype": "rotation"
  },
  "3554": {
   "family": "biceps-curl",
@@ -21899,11 +21917,11 @@
  "3557": {
   "family": "push-up",
   "name": "kneeling wide hand push up",
-  "subtype": "knee",
   "mods": {
    "position": "kneeling",
    "grip": "wide"
-  }
+  },
+  "subtype": "knee-wide"
  },
  "3558": {
   "family": "biceps-curl",
@@ -22043,7 +22061,8 @@
  "3580": {
   "family": "push-up",
   "name": "kettlebell deep push up",
-  "equipment": "kettlebell"
+  "equipment": "kettlebell",
+  "subtype": "deep-kettlebells"
  },
  "3581": {
   "family": "lunge-split-squat",
@@ -22362,7 +22381,7 @@
  "3662": {
   "family": "push-up",
   "name": "pike-to-cobra push-up",
-  "subtype": "pike"
+  "subtype": "dive-bomber"
  },
  "3663": {
   "family": "plank",
@@ -23188,10 +23207,10 @@
  "3785": {
   "family": "push-up",
   "name": "incline push-up (on box)",
-  "subtype": "incline",
   "mods": {
    "position": "incline"
-  }
+  },
+  "subtype": "incline"
  },
  "3786": {
   "family": "squat",
@@ -23342,7 +23361,8 @@
  },
  "3824": {
   "family": "push-up",
-  "name": "pseudo planche push up"
+  "name": "pseudo planche push up",
+  "subtype": "pseudo-planche"
  },
  "3825": {
   "family": "lateral-raise",
@@ -23793,7 +23813,6 @@
  "3906": {
   "family": "push-up",
   "name": "bodyweight kneeling push up row",
-  "subtype": "knee",
   "mods": {
    "position": "kneeling"
   }
@@ -23806,7 +23825,8 @@
  "3910": {
   "family": "push-up",
   "name": "weighted push up with vest",
-  "equipment": "weighted"
+  "equipment": "weighted",
+  "subtype": "weighted"
  },
  "3911": {
   "family": "chest-fly",
@@ -23949,7 +23969,6 @@
  "3935": {
   "family": "push-up",
   "name": "decline push up (kneeling)",
-  "subtype": "knee",
   "mods": {
    "position": "decline"
   }
@@ -24004,7 +24023,8 @@
  },
  "3947": {
   "family": "push-up",
-  "name": "hands release push up"
+  "name": "hands release push up",
+  "subtype": "hand-release"
  },
  "3948": {
   "family": "squat",
@@ -24154,7 +24174,8 @@
  },
  "3981": {
   "family": "push-up",
-  "name": "finger push up"
+  "name": "finger push up",
+  "subtype": "fingertip"
  },
  "3982": {
   "family": "plank",
@@ -24169,8 +24190,7 @@
  },
  "3984": {
   "family": "push-up",
-  "name": "push up pike toe touch",
-  "subtype": "pike"
+  "name": "push up pike toe touch"
  },
  "3985": {
   "family": "push-up",
@@ -24673,7 +24693,8 @@
  },
  "4060": {
   "family": "push-up",
-  "name": "bird dog push up"
+  "name": "bird dog push up",
+  "subtype": "bird-dog"
  },
  "4061": {
   "family": "squat",
@@ -25079,10 +25100,10 @@
  "4117": {
   "family": "push-up",
   "name": "kneeling scapular push up",
-  "subtype": "knee",
   "mods": {
    "position": "kneeling"
-  }
+  },
+  "subtype": "scapular-knee"
  },
  "4118": {
   "family": "jump-squat-tuck",
@@ -25115,7 +25136,8 @@
   "equipment": "medicine-ball",
   "mods": {
    "side": "single"
-  }
+  },
+  "subtype": "one-arm-ball"
  },
  "4122": {
   "family": "rear-delt-fly",
@@ -25357,7 +25379,8 @@
   "name": "one side archer push up",
   "mods": {
    "side": "single"
-  }
+  },
+  "subtype": "archer-one-side"
  },
  "4154": {
   "family": "wrist-forearm",
@@ -25417,7 +25440,6 @@
  "4162": {
   "family": "push-up",
   "name": "push up to knee tap",
-  "subtype": "knee",
   "mods": {
    "position": "kneeling"
   }
@@ -25607,7 +25629,8 @@
  },
  "4192": {
   "family": "push-up",
-  "name": "knuckle push up"
+  "name": "knuckle push up",
+  "subtype": "knuckle"
  },
  "4193": {
   "family": "pallof-anti-rotation",
@@ -26254,8 +26277,7 @@
  },
  "4329": {
   "family": "push-up",
-  "name": "push with chair",
-  "subtype": "incline"
+  "name": "push with chair"
  },
  "4330": {
   "family": "lying-leg-raise",
@@ -27382,7 +27404,8 @@
  "4521": {
   "family": "push-up",
   "name": "kettlebell press up",
-  "equipment": "kettlebell"
+  "equipment": "kettlebell",
+  "subtype": "deep-kettlebells"
  },
  "4523": {
   "family": "single-leg-rdl",
@@ -27678,7 +27701,8 @@
  "4571": {
   "family": "push-up",
   "name": "resistance band push up",
-  "equipment": "band"
+  "equipment": "band",
+  "subtype": "band"
  },
  "4572": {
   "family": "woodchop-rotation",
@@ -27929,7 +27953,6 @@
  "4617": {
   "family": "push-up",
   "name": "single arm push up (wall supported)",
-  "subtype": "incline",
   "mods": {
    "side": "single"
   }
@@ -28059,10 +28082,10 @@
  "4658": {
   "family": "push-up",
   "name": "kneeling shoulder tap push up",
-  "subtype": "knee",
   "mods": {
    "position": "kneeling"
-  }
+  },
+  "subtype": "shoulder-tap-knee"
  },
  "4663": {
   "family": "overhead-press",
@@ -28486,7 +28509,8 @@
  "4736": {
   "family": "push-up",
   "name": "dumbbell deep push up and renegade row",
-  "equipment": "dumbbell"
+  "equipment": "dumbbell",
+  "subtype": "renegade"
  },
  "4737": {
   "family": "woodchop-rotation",
@@ -29284,10 +29308,10 @@
  "4860": {
   "family": "push-up",
   "name": "push up with knee drive",
-  "subtype": "knee",
   "mods": {
    "position": "kneeling"
-  }
+  },
+  "subtype": "knee-drive"
  },
  "4861": {
   "family": "deadlift",
@@ -29974,7 +29998,6 @@
  "4984": {
   "family": "push-up",
   "name": "kneeling modified hindu push up",
-  "subtype": "knee",
   "mods": {
    "position": "kneeling"
   }
@@ -30164,9 +30187,8 @@
   }
  },
  "5024": {
-  "family": "push-up",
+  "family": "mobility-flow",
   "name": "resistance band serratus wall slide",
-  "subtype": "incline",
   "equipment": "band"
  },
  "5025": {
@@ -30892,11 +30914,11 @@
  "5160": {
   "family": "push-up",
   "name": "incline close grip push up",
-  "subtype": "incline",
   "mods": {
    "position": "incline",
    "grip": "close"
-  }
+  },
+  "subtype": "incline-close"
  },
  "5161": {
   "family": "med-ball-throw",
@@ -31265,11 +31287,11 @@
  "5278": {
   "family": "push-up",
   "name": "kneeling staggered push up",
-  "subtype": "knee",
   "mods": {
    "position": "kneeling",
    "stance": "split"
-  }
+  },
+  "subtype": "staggered-knee"
  },
  "5282": {
   "family": "overhead-press",
@@ -31368,9 +31390,8 @@
   "subtype": "lateral"
  },
  "5311": {
-  "family": "push-up",
+  "family": "mobility-flow",
   "name": "exercise ball serratus wall slide",
-  "subtype": "incline",
   "equipment": "stability-ball"
  },
  "5312": {
@@ -31859,7 +31880,8 @@
   "name": "explosive push up",
   "mods": {
    "tempo": "explosive"
-  }
+  },
+  "subtype": "plyo"
  },
  "5466": {
   "family": "plank",
@@ -32113,7 +32135,8 @@
   "name": "negative push up",
   "mods": {
    "tempo": "negative"
-  }
+  },
+  "subtype": "negative"
  },
  "5557": {
   "family": "stretch-chest-shoulder",
@@ -32272,10 +32295,10 @@
  "5637": {
   "family": "push-up",
   "name": "incline push up (on bench)",
-  "subtype": "incline",
   "mods": {
    "position": "incline"
-  }
+  },
+  "subtype": "incline"
  },
  "5649": {
   "family": "plank",
@@ -32762,7 +32785,8 @@
   "mods": {
    "position": "decline",
    "grip": "close"
-  }
+  },
+  "subtype": "decline-diamond"
  },
  "5867": {
   "family": "row",
@@ -33912,7 +33936,6 @@
  "6231": {
   "family": "push-up",
   "name": "knee push up chest pullback",
-  "subtype": "knee",
   "mods": {
    "position": "kneeling"
   }
@@ -34617,10 +34640,10 @@
  "6550": {
   "family": "push-up",
   "name": "incline push up on a smith bar",
-  "subtype": "incline",
   "mods": {
    "position": "incline"
-  }
+  },
+  "subtype": "incline-bar"
  },
  "6551": {
   "family": "lunge-split-squat",
@@ -35300,7 +35323,8 @@
  },
  "6910": {
   "family": "push-up",
-  "name": "deep push up on parallel bars"
+  "name": "deep push up on parallel bars",
+  "subtype": "deep-bars"
  },
  "6913": {
   "family": "row",
@@ -35356,8 +35380,7 @@
  },
  "6986": {
   "family": "push-up",
-  "name": "downward dog push up against wall",
-  "subtype": "incline"
+  "name": "downward dog push up against wall"
  },
  "7019": {
   "family": "ab-wheel-rollout",
@@ -36477,7 +36500,8 @@
  "8076": {
   "family": "push-up",
   "name": "weighted plate push up",
-  "equipment": "weighted"
+  "equipment": "weighted",
+  "subtype": "weighted"
  },
  "8083": {
   "family": "glute-kickback",
@@ -37304,10 +37328,10 @@
  "8894": {
   "family": "push-up",
   "name": "knee tuck push up",
-  "subtype": "knee",
   "mods": {
    "position": "kneeling"
-  }
+  },
+  "subtype": "knee-drive"
  },
  "8895": {
   "family": "back-extension",
@@ -37606,15 +37630,16 @@
   "mods": {
    "grip": "wide",
    "tempo": "isometric"
-  }
+  },
+  "subtype": "hold-wide"
  },
  "9312": {
   "family": "push-up",
   "name": "high bar incline push up",
-  "subtype": "incline",
   "mods": {
    "position": "incline"
-  }
+  },
+  "subtype": "incline-bar"
  },
  "9313": {
   "family": "ab-wheel-rollout",
@@ -37639,7 +37664,6 @@
  "9316": {
   "family": "push-up",
   "name": "ring elevated pike push up from deficit",
-  "subtype": "pike",
   "equipment": "suspension"
  },
  "9317": {
@@ -37717,7 +37741,8 @@
   "name": "isometric hold push up",
   "mods": {
    "tempo": "isometric"
-  }
+  },
+  "subtype": "hold"
  },
  "9359": {
   "family": "hip-thrust-bridge",
