@@ -65,8 +65,9 @@ struct PulldownStationStaging: BodyStaging {
     static let give = 12.0, ropeGive = 22.0
     /// The slope of the grips of a wide lever machine.
     static let leverSlope = 0.35
-    /// How far to the front and the back of the line to the wheel two crossed arms point.
-    static let passing = 0.3
+    /// How far to the front and the back of the line to the wheel two crossed arms point, and how
+    /// far their middle is to the front, so that the arm at the back is free of the head.
+    static let passing = 0.3, leading = 0.12
     /// The ring of a stirrup, from its grip.
     static let ring = 0.13
     /// A neck bent more than this lets the bar pass behind the head.
@@ -335,7 +336,7 @@ struct PulldownStationStaging: BodyStaging {
             return at(0.185, -0.08)
         case .latBar where setup.grip == .under && setup.half < Self.shoulder:
             // Close together with the palms up, the elbows stay in front of the ribs.
-            return at(0.225, -0.09)
+            return at(0.23, -0.085)
         case .latBar where setup.grip == .over && setup.half < Self.shoulder: return at(0.21, -0.09)
         case .latBar where setup.grip == .under: return at(0.175, -0.1)
         case .latBar: return at(0.158, setup.half < Self.medium ? -0.1 : -0.085)
@@ -476,7 +477,7 @@ struct PulldownStationStaging: BodyStaging {
                 if setup.rig == .band { target.x = shoulder.x / 2 }
                 // Crossed arms pass each other, the right one in front.
                 let level = shoulder + (target - shoulder).unit * body.reach(s, grip, bend: Self.long)
-                if setup.crossed { target.y -= m * Self.passing }
+                if setup.crossed { target.y -= Self.leading + m * Self.passing }
                 let far = shoulder + (target - shoulder).unit * body.reach(s, grip, bend: Self.long)
                 let end = near + thorax * V(-m * setup.half, 0, 0)
                 at.hands[s] = way(u, from: far, to: end, g, h, beside: setup.half > 0.14)
@@ -752,7 +753,7 @@ enum PulldownStations {
         case "wide": s.half = P.wide
         case "close": s.half = P.close
         case "underhand": (s.grip, s.half) = (.under, P.shoulder)
-        case "underhand-close": (s.grip, s.half) = (.under, 0.17)
+        case "underhand-close": (s.grip, s.half) = (.under, 0.16)
         case "v-bar": (s.grip, s.handle, s.half) = (.neutral, .vHandle, P.vHalf)
         case "neutral": (s.grip, s.handle, s.half) = (.neutral, .parallelBar, P.shoulder + 0.02)
         case "neutral-wide": (s.grip, s.handle, s.half) = (.neutral, .parallelBar, 0.3)
