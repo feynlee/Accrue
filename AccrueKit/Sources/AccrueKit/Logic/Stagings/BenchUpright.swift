@@ -18,6 +18,9 @@ struct BenchUprightStaging: BodyStaging {
     static let behind = 0.32, out = 0.9
     /// A landmine bar's length from its pivot to the end of the sleeve, and the plate on it.
     static let mineLength = 2.0, minePlate = 0.15
+    /// How far each hand is from the middle of the sleeve, how far in front of the chest the hands hold it, and
+    /// how much further out the elbows point than the pose says (radians).
+    static let mineHalf = 0.045, mineOut = 0.12, mineFlare = 20.0 * .pi / 180
     /// A band's anchor post: how far out to each side and behind the shoulders it stands.
     static let postOut = 0.9, postBehind = 0.32
     /// The suspension straps' anchors: behind the shoulders, their height, and how far out to
@@ -289,7 +292,7 @@ struct BenchUprightStaging: BodyStaging {
         let t = tilt * .pi / 180
         let dir = V(0, -cos(t), sin(t))
         // Suspension handles a little outside the shoulders, so the straps clear them.
-        let x = close ? -m * 0.05 : load == .landmine ? -m * 0.04 : across ? m * 0.12 : load == .straps ? shoulder.x * 1.6 : shoulder.x
+        let x = close ? -m * 0.05 : load == .landmine ? -m * Self.mineHalf : across ? m * 0.12 : load == .straps ? shoulder.x * 1.6 : shoulder.x
         let reach = body.reach(s, grip, bend: 8)
         let aside = x - shoulder.x
         var outside = V(x, shoulder.y, shoulder.z) + dir * max(0.05, reach * reach - aside * aside).squareRoot()
@@ -297,7 +300,7 @@ struct BenchUprightStaging: BodyStaging {
         // A high-to-low band press starts at mid-chest height, so the hands travel down a little.
         let z = high ? shoulder.z - 0.06 : shoulder.z - 0.1 + sin(t) * 0.08
         let front = CableKit.front(h, at: z)
-        let inside = V(close || load == .landmine ? x : shoulder.x * (load == .straps ? 2.2 : 1.15), min(front, shoulder.y) - (close ? 0.1 : 0.07), z)
+        let inside = V(close || load == .landmine ? x : shoulder.x * (load == .straps ? 2.2 : 1.15), min(front, shoulder.y) - (close ? 0.1 : load == .landmine ? Self.mineOut : 0.07), z)
         return (inside, outside)
     }
 
@@ -378,7 +381,10 @@ struct BenchUprightStaging: BodyStaging {
             } else {
                 across = V(under ? m : -m, 0, 0)
             }
-            let pole = thorax * V(-m * sin(flare(s)), 0.25, -cos(flare(s)))
+            // The elbows of the landmine press stay in front of the ribs, a little out: the forearms then
+            // come up to the chest from in front of it and do not cross it.
+            let pole = load == .landmine ? thorax * V(-m * sin(flare(s) + Self.mineFlare), -0.2, -cos(flare(s) + Self.mineFlare))
+                : thorax * V(-m * sin(flare(s)), 0.25, -cos(flare(s)))
             if palms, let p = pressPalm(h, s, m, own) {
                 // The wrist bends back as far as keeps the fingers pointing along the press
                 // (and tipped up by the chest), so the two palms stay flat against each other.
