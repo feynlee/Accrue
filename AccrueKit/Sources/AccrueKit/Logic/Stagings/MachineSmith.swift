@@ -28,9 +28,13 @@ struct MachineSmithStaging: LoopStaging {
     let stiff: Bool
     let kinds: [PropKind] = [.smith]
     let fixed: [PropPiece]
+    /// A squat's pieces on the floor (the pegs its bands are tied to) stay on the floor when
+    /// the body drops to the rails.
+    let floorStays: Bool
 
     init?(_ guide: HowToGuide, _ body: Body3D) {
         guard guide.equipment == "smith-machine", let (inner, follow) = Self.freeBar(guide, body) else { return nil }
+        floorStays = guide.familyID == "squat"
         self.body = body
         self.inner = inner
         self.follow = follow
@@ -55,7 +59,11 @@ struct MachineSmithStaging: LoopStaging {
         case .arms:
             // The rails stand where the bar meets the body: on the chest for a press, at the
             // belly for a row.
-            railY = guide.familyID == "row" ? high.y : guide.familyID == "hip-thrust-bridge" ? (high.y + low.y) / 2 : low.y
+            // A free JM press locks out over the shoulders and lowers to the throat. On rails the
+            // bench is set so the bar runs over the base of the neck: half of the way to the throat.
+            railY = guide.familyID == "row" ? high.y
+                : guide.familyID == "hip-thrust-bridge" ? (high.y + low.y) / 2
+                : BenchStagings.base(guide.subtypeID) == "jm" ? high.y + (low.y - high.y) * 0.5 : low.y
         }
         // The rails run inside the plates.
         railX = min(max(0.56, (plates < 9 ? plates : half * 0.62) - 0.09), half - 0.2)
@@ -99,6 +107,10 @@ struct MachineSmithStaging: LoopStaging {
         "smith single leg split squat": "barbell split squat",
 
         "smith elevated split squat": "barbell bulgarian split squat", "smith curtsey lunge": "barbell curtsey lunge",
+        // Squats with a band from each end of the bar down to the floor, and a sumo squat down
+        // to a bench behind.
+        "resistance band smith squat": "barbell squat with resistance band", "smith banded full squat": "barbell banded full squat",
+        "smith sumo chair squat": "barbell sumo bench squat",
     ]
 
     /// The same lift with a free bar, as another group stages it, and how the body follows
@@ -179,7 +191,7 @@ struct MachineSmithStaging: LoopStaging {
                 g["toes.\(leg.s)"] = leg.toes
             }
             h = body.place(g, root: root + move)
-            props = props.map { Self.moved($0, by: move) }
+            props = props.map { floorStays && $0.center[2] < 0.06 ? Self.moved($0, by: V(move.x, move.y, 0)) : Self.moved($0, by: move) }
 
         case .arms:
             // The body stays; the hands carry the bar on the rails' line, as high as the

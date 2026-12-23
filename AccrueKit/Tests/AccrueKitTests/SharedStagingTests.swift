@@ -36,7 +36,9 @@ struct SharedStagingTests {
     }
 
     @Test func lyingOnABenchPutsTheFeetOnTheFloor() throws {
-        for name in ["barbell bench press (knees at 90 degrees)", "dumbbell around pullover", "dumbbell lying extension (across face)"] {
+        // (3174 "knees at 90 degrees" is the bench family's legs-up press, feet off the floor,
+        // so the plain barbell bench press stands in for it here.)
+        for name in ["barbell bench press", "dumbbell around pullover", "dumbbell lying extension (across face)"] {
             for (f, _) in postures(try plan(name)) {
                 for s in ["r", "l"] {
                     let ankle = try at(f, "foot.\(s)")
@@ -123,6 +125,11 @@ struct SharedStagingTests {
         let bands = props.filter { $0.finish == .accent && $0.shape == .cylinder }
         #expect(!bands.isEmpty)
         let feet = [try at(f, "foot.r"), try at(f, "foot.l")]
+        if p.staging is BenchPressStaging {
+            // The bench family's band press runs the band round the upper back: nothing at the feet.
+            for band in bands { #expect(feet.allSatisfy { (V(band.center) - $0).length > 0.4 }, "band at \(band.center)") }
+            return
+        }
         for s in ["r", "l"] {
             let anchor = try #require(p.bandTo[s])
             #expect(anchor.z < 0.15)

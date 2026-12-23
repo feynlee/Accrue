@@ -1899,7 +1899,7 @@
           },
           "note": "End of the bar at shoulder height, about a fist in front of you: one hand in front of that shoulder, two hands at the midline. Elbow down, glutes squeezed.",
           "refs": [
-            "onnit-landmine",
+            "onnit-landmine-press",
             "legion-landmine",
             "wellman-landmine"
           ]
@@ -1927,7 +1927,7 @@
           "refs": [
             "baechle-landmine",
             "legion-landmine",
-            "onnit-landmine"
+            "onnit-landmine-press"
           ]
         },
         {
@@ -2047,7 +2047,7 @@
           },
           "note": "End of the bar at shoulder height, about a fist in front of you: one hand in front of that shoulder, two hands at the midline. Elbow down, glutes squeezed.",
           "refs": [
-            "onnit-landmine",
+            "onnit-landmine-press",
             "legion-landmine",
             "wellman-landmine"
           ]
@@ -2075,7 +2075,7 @@
           "refs": [
             "baechle-landmine",
             "legion-landmine",
-            "onnit-landmine"
+            "onnit-landmine-press"
           ]
         },
         {
@@ -5587,7 +5587,7 @@
       "url": "https://legionathletics.com/landmine-press"
     },
     {
-      "key": "onnit-landmine",
+      "key": "onnit-landmine-press",
       "cite": "Hyson S. The expert's guide to the landmine press. Onnit Academy, July 10, 2025.",
       "url": "https://www.onnit.com/academy/the-experts-guide-to-the-landmine-press"
     },

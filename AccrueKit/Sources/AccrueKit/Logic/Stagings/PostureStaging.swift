@@ -58,6 +58,8 @@ struct PostureStaging: BodyStaging {
     let fixed: [PropPiece]
     /// The trunk's lean in the keyframes, which a pose is measured against.
     let baseLean: Double
+    /// How far the hips are bent where the loop starts.
+    let baseHip: Double
     /// The arms hang, and are held out to pass the thighs of someone sitting.
     let clears: Bool
     /// Where the middle of the hip joints rests.
@@ -91,6 +93,7 @@ struct PostureStaging: BodyStaging {
         self.plan = plan
         self.support = support
         baseLean = first.angles["trunk"] ?? 0
+        baseHip = first.angles["hipFlex"] ?? 0
         clears = PostureStagings.upright.contains(guide.familyID) || PostureStagings.bentOver.contains(guide.familyID)
         let thigh = (rKnee - rHip).length, shin = (rAnkle - rKnee).length
         let knee = body.ankleHeight + shin
@@ -317,7 +320,9 @@ struct PostureStaging: BodyStaging {
             }
         case .supine:
             guard let recline else { return (body.rotations(pose), [:], hip) }
-            (g, h) = recline.settle(pose)
+            // A bench press mistake that pushes the hips straight lifts them off the pad.
+            let rise = plan.guide.familyID == "bench-press" ? min(1, max(0, (baseHip - (pose.angles["hipFlex"] ?? baseHip)) / 25)) : 0
+            (g, h) = recline.settle(pose, lift: 11 * rise)
             recline.plant(&g, h)
         case .prone(let lean):
             // The chest stays on the pad; a mistake that lifts it shows as the trunk coming up.
