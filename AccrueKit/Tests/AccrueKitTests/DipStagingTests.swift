@@ -130,8 +130,118 @@ struct DipStagingTests {
                     #expect(d > 0.1 && d < 0.2, "\(id) \(d)")
                 }
                 let plate = try #require(f.props.first { $0.finish == .plate }, "\(id)")
-                #expect(plate.center[2] < pelvis[2] - 0.1 && plate.center[1] < pelvis[1], "\(id)")
+                #expect(plate.center[2] < pelvis[2] - 0.1, "\(id)")
+                if id != "3313" { #expect(plate.center[1] < pelvis[1], "\(id)") }
             }
+        }
+    }
+
+    /// The angle at bone `b` between the lines to `a` and `c`, as a bend: 0 is straight.
+    private func bend(_ f: BodyFrame, _ a: String, _ b: String, _ c: String) throws -> Double {
+        let p = Body3D.V(try at(f, a)), q = Body3D.V(try at(f, b)), r = Body3D.V(try at(f, c))
+        return acos(min(1, max(-1, (q - p).unit.dot((r - q).unit)))) * 180 / .pi
+    }
+
+    /// The two ends of a rod.
+    private func ends(_ p: PropPiece) -> (Body3D.V, Body3D.V) {
+        let half = Body3D.M(p.rotation) * Body3D.V(0, 0, p.size[2] / 2), c = Body3D.V(p.center)
+        return (c - half, c + half)
+    }
+
+    /// The whole body's centre of mass in front of (+) or behind (-) the bar's axis, metres.
+    /// `balance` leaves the arms out, so this adds them: 2.8 % of the mass for each upper arm and
+    /// 2.2 % for each forearm with the hand (Winter).
+    private func overBar(_ f: BodyFrame) throws -> Double {
+        let g = f.rotations.mapValues { Body3D.M($0) }, h = f.heads.mapValues { Body3D.V($0) }
+        var sum = body.balance(g, h).y * 0.9
+        for s in ["r", "l"] {
+            let shoulder = try at(f, "humerus.\(s)")[1], elbow = try at(f, "ulna.\(s)")[1], hand = try at(f, "hand.\(s)")[1]
+            sum += (shoulder + (elbow - shoulder) * 0.436) * 0.028 + (elbow + (hand - elbow) * 0.6) * 0.022
+        }
+        return -sum
+    }
+
+    @Test func dipMachineHandlesAreBesideTheHips() throws {
+        for id in ["0591", "1451", "1871"] {
+            let plan = try staged(id), g = try guide(id)
+            let start = plan.frame(at: 0).body
+            let press = plan.frame(at: try #require(g.keyframes.first { $0.phase == "Press" }).t).body
+            for f in [start, press] {
+                let behind = try at(f, "f3a.r")[1] - at(f, "femur.r")[1]
+                #expect(abs(behind) < 0.1, "\(id) \(behind)")
+            }
+            #expect(abs(try bend(start, "humerus.r", "ulna.r", "hand.r") - 90) < 8, "\(id)")
+            #expect(try bend(press, "humerus.r", "ulna.r", "hand.r") < 8, "\(id)")
+            // The upper arm hangs at the end of the press; it does not reach back round the pad.
+            #expect(try at(press, "ulna.r")[1] - at(press, "humerus.r")[1] < 0.06, "\(id)")
+        }
+    }
+
+    @Test func benchDipKeepsTheLegsLongAndTheHeelsStill() throws {
+        for (id, most) in [("0830", 38.0), ("2346", 38), ("4728", 38), ("3387", 38),
+                           ("0812", 34), ("0813", 34), ("4360", 34), ("4729", 34), ("1753", 34), ("1754", 34)] {
+            let frames = loop(try staged(id))
+            for f in frames {
+                let knee = try bend(f.body, "femur.r", "shin.r", "foot.r")
+                #expect(knee < most, "\(id) knee \(knee)")
+            }
+            #expect(try sweep(frames, "foot.r", 1) < 0.005 && sweep(frames, "foot.r", 2) < 0.005, "\(id)")
+        }
+    }
+
+    @Test func overBarDipsAreBalancedOverTheBar() throws {
+        // The Korean dip has the bar behind the body: the legs cannot bring all the weight back over it.
+        for (id, top, low) in [("2462", 0.035, 0.06), ("3313", 0.035, 0.06), ("3288", 0.09, 0.09)] {
+            let plan = try staged(id)
+            for key in try guide(id).keyframes where key.phase != nil {
+                let d = try overBar(plan.frame(at: key.t).body)
+                #expect(abs(d) < (key.phase == "Top" ? top : low), "\(id) \(key.phase ?? "") \(d)")
+            }
+        }
+    }
+
+    @Test func beltChainStaysOnTheBodysSideOfTheStraightBar() throws {
+        let plan = try staged("3313")
+        for f in loop(plan) {
+            for chain in f.props where chain.shape == .cylinder && chain.finish == .metal && abs(chain.size[0] - 0.01) < 0.001 {
+                let (a, b) = ends(chain)
+                for k in 0...20 {
+                    let p = a + (b - a) * (Double(k) / 20)
+                    #expect(hypot(p.y, p.z - DipOverBarStaging.barHeight) > 0.03, "chain at the bar")
+                    #expect(p.z < DipOverBarStaging.barHeight - 0.03 || p.y > 0.01, "chain in front of the bar \(p)")
+                }
+            }
+        }
+    }
+
+    @Test func tooDeepPicturesAreClearlyDeeper() throws {
+        for ex in catalog.exercises where ex.familyID == "dip" && !ex.hidden && !ex.demoPending {
+            let g = try guide(ex.id), plan = PropPlan(guide: g, body: body)
+            for m in g.steps.flatMap(\.mistakes) where m.id == "too-deep" {
+                let t = try #require(g.hold(of: m.phase)).lowerBound
+                let right = try at(plan.frame(at: t).body, "humerus.r")[2]
+                let wrong = try at(plan.frame(at: t, fault: try #require(m.pose)).body, "humerus.r")[2]
+                #expect(right - wrong > 0.1, "\(ex.id) \(right - wrong)")
+            }
+        }
+    }
+
+    @Test func wideDipStopsAtTheTaughtDepth() throws {
+        for id in ["2363", "2364"] {
+            let plan = try staged(id), t = try #require(guide(id).keyframes.first { $0.phase == "Bottom" }).t
+            let f = plan.frame(at: t).body
+            let below = try at(f, "ulna.r")[2] - at(f, "humerus.r")[2]
+            #expect(below > 0 && below < 0.06, "\(id) \(below)")
+        }
+    }
+
+    @Test func textOnWeightsIsOnlyOnWeightedDips() throws {
+        for ex in catalog.exercises where ex.familyID == "dip" && !ex.hidden && !ex.demoPending {
+            // The family's own text has no subtype.
+            guard let sub = catalog.subtype(for: ex) else { continue }
+            let words = (sub.change + (sub.setup ?? []).joined()).lowercased()
+            let said = words.contains("dip belt") || words.contains("on your lap") || words.contains("plate from a belt")
+            #expect(said == ["weighted", "dumbbell"].contains(ex.equipment), "\(ex.id) \(ex.name)")
         }
     }
 

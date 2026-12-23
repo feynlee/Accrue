@@ -616,7 +616,8 @@ struct MachineStagingTests {
                 plates.append(lifted.center[2])
             }
             let ride = (tops.max() ?? 0) - (tops.min() ?? 0)
-            #expect(ride > 0.2, "\(id) \(ride)")
+            // The wide dip stops with the elbows 4 cm above the shoulders, so its pad rides least.
+            #expect(ride > 0.15, "\(id) \(ride)")
             // The pad runs on upright rails: it does not move forward or back, and the feet stay on their spot.
             #expect((depths.max() ?? 0) - (depths.min() ?? 0) < 0.001, "\(id)")
             for s in ["r", "l"] {
