@@ -299,7 +299,7 @@
  },
  "dickie2017": {
   "cite": "Dickie JA, Faulkner JA, Barnes MJ, Lark SD. Electromyographic analysis of muscle activation during pull-up variations. J Electromyogr Kinesiol. 2017;32:30-36.",
-  "url": "https://pubmed.ncbi.nlm.nih.gov/28011412/"
+  "url": "https://research.winchester.ac.uk/en/publications/electromyographic-analysis-of-muscle-activation-during-pull-up-va-3/"
  },
  "dines2015": {
   "cite": "Dines JS, Bedi A, Williams PN, et al. Tennis injuries: epidemiology, pathophysiology, and treatment. J Am Acad Orthop Surg. 2015;23(3):181-189.",
@@ -671,7 +671,7 @@
  },
  "kolber2010": {
   "cite": "Kolber MJ, Beekhuizen KS, Cheng MS, Hellman MA. Shoulder injuries attributed to resistance training: a brief review. J Strength Cond Res. 2010;24(6):1696-1704.",
-  "url": "https://lida.sport-iat.de/ta/Record/4018858"
+  "url": "https://doi.org/10.1519/JSC.0b013e3181dc4330"
  },
  "kossow2018": {
   "cite": "Kossow AJ, DeChiara TG, Neahous SM, Ebben WP. Kinetic analysis of horizontal plyometric exercise intensity. J Strength Cond Res. 2018;32(5):1222-1229.",
@@ -1443,10 +1443,6 @@
  "wakai2005": {
   "cite": "Wakai M, Linthorne NP. Optimum take-off angle in the standing long jump. Hum Mov Sci. 2005;24(1):81-96.",
   "url": "https://doi.org/10.1016/j.humov.2004.12.001"
- },
- "walker2023": {
-  "cite": "Walker CW, Bruenger AJ, Tucker WS, Lee HR. Comparison of muscle activity during a ring muscle up and a bar muscle up. Int J Exerc Sci. 2023;16(1):1451-1460.",
-  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10824315/"
  },
  "wang2013": {
   "cite": "Wang MY, Yu SS, Hashish R et al. The biomechanical demands of standing yoga poses in seniors: the Yoga Empowers Seniors Study (YESS). BMC Complement Altern Med. 2013;13:8.",
@@ -2411,5 +2407,265 @@
  "fitwill-bosu": {
   "cite": "Fitwill. Squat on BOSU ball. Accessed 2026-12-22.",
   "url": "https://fitwill.app/exercise/8373/squat-on-bosu-ball/"
+ },
+ "marines-pullup": {
+  "cite": "U.S. Marine Corps. Pull-up training guide (strict pull-up standards). Accessed 2026-11-27.",
+  "url": "https://www.marines.mil/Portals/1/Docs/PullupTrainingGuide.pdf"
+ },
+ "nasm-pullup": {
+  "cite": "National Academy of Sports Medicine. Exercise library: pull-up. Accessed 2026-11-27.",
+  "url": "https://www.nasm.org/resource-center/exercise-library/pull-up"
+ },
+ "nasm-chinpull": {
+  "cite": "National Academy of Sports Medicine. Chin-ups vs. pull-ups: a trainer's guide to programming both. Accessed 2026-11-27.",
+  "url": "https://www.nasm.org/resource-center/blog/training/chin-ups-vs-pull-ups-the-difference-the-benefits-muscles-worked"
+ },
+ "nasm-bandpullup": {
+  "cite": "National Academy of Sports Medicine. Exercise library: band-assisted pull-up. Accessed 2026-11-27.",
+  "url": "https://www.nasm.org/resource-center/exercise-library/band-assisted-pull-up"
+ },
+ "ace-pullup": {
+  "cite": "American Council on Exercise. Exercise library: pull-ups. Accessed 2026-11-27.",
+  "url": "https://www.acefitness.org/education-and-resources/lifestyle/exercise-library/191/pull-ups/"
+ },
+ "catalyst-scappull": {
+  "cite": "Catalyst Athletics. Exercise library: scap pull-up. Accessed 2026-11-27.",
+  "url": "https://catalystathletics.com/exercise/918/Scap-Pull-Up/"
+ },
+ "masterclass-scappull": {
+  "cite": "MasterClass. Scapular pull-up guide. Accessed 2026-11-27.",
+  "url": "https://www.masterclass.com/articles/scapular-pull-ups-guide"
+ },
+ "masterclass-commando": {
+  "cite": "MasterClass. Commando pull-ups guide. Accessed 2026-11-27.",
+  "url": "https://www.masterclass.com/articles/commando-pull-ups-guide"
+ },
+ "gornation-lpullup": {
+  "cite": "GORNATION. The L-pull-up (calisthenics exercise guide). Accessed 2026-11-27.",
+  "url": "https://www.gornation.com/blogs/calisthenics-exercises/l-pull-up"
+ },
+ "dummies-lsit": {
+  "cite": "Dummies. Advanced pull for paleo fitness: the L-sit pull-up/chin-up. Accessed 2026-11-27.",
+  "url": "https://www.dummies.com/article/home-auto-hobbies/food-drink/recipes/paleo-diet-recipes/advanced-pull-for-paleo-fitness-the-l-sit-pull-upchin-up-203902"
+ },
+ "healthline-negative": {
+  "cite": "Stanborough RJ (reviewed by Bubnis D, NASM-CPT). Negative pull-ups. Healthline. Accessed 2026-11-27.",
+  "url": "https://www.healthline.com/health/negative-pull-ups"
+ },
+ "strengthlog-muscleup": {
+  "cite": "StrengthLog. How to do the bar muscle-up. Accessed 2026-11-27.",
+  "url": "https://www.strengthlog.com/bar-muscle-up/"
+ },
+ "theprogrm-rope": {
+  "cite": "The PROGRM. Rope climb tutorial: tips and drills. Accessed 2026-11-27.",
+  "url": "https://theprogrm.com/rope-climb-tutorial"
+ },
+ "military-rope": {
+  "cite": "Military.com. How you can develop grip strength to become a better rope climber. Accessed 2026-11-27.",
+  "url": "https://www.military.com/military-fitness/how-you-can-develop-grip-strength-become-better-rope-climber"
+ },
+ "gymshark-muscleup": {
+  "cite": "Dale-Tooze L (technique by calisthenics coach Z. Watson). How to do a muscle-up. Gymshark Central. Accessed 2026-11-28.",
+  "url": "https://www.gymshark.com/blog/article/how-to-do-a-muscle-up"
+ },
+ "barbend-muscleup": {
+  "cite": "Dewar M (MS, CSCS). Muscle-up: how to do it, muscles worked, and variations. BarBend. Accessed 2026-11-28.",
+  "url": "https://barbend.com/muscle-up"
+ },
+ "pullupdip-bardip": {
+  "cite": "Pullup & Dip. Straight bar dips: technique guide. Accessed 2026-11-28.",
+  "url": "https://www.pullup-dip.com/us/straight-bar-dips-"
+ },
+ "masterclass-kipping": {
+  "cite": "MasterClass. Kipping pull-up guide: how to master kipping pull-ups. Accessed 2026-11-28.",
+  "url": "https://www.masterclass.com/articles/kipping-pull-up-guide"
+ },
+ "fitnessvolt-onearm": {
+  "cite": "Fitness Volt. One-arm pull-up: technique, progression and assisted variations. Accessed 2026-11-28.",
+  "url": "https://fitnessvolt.com/one-arm-pull-up/"
+ },
+ "kavadlo-onearm": {
+  "cite": "Kavadlo A. How to train for a one-arm pull-up. Bodybuilding.com. Accessed 2026-11-28.",
+  "url": "https://bodybuilding.com/fun/how-to-train-for-a-one-arm-pull-up.html"
+ },
+ "dummies-onearm": {
+  "cite": "Petrucci K, Flynn P. Advanced pull for paleo fitness: the one-arm chin-up. Dummies (Paleo Workouts For Dummies). Accessed 2026-11-28.",
+  "url": "https://www.dummies.com/article/advanced-pull-for-paleo-fitness-the-one-arm-chin-up-203900"
+ },
+ "ggr-pullvariations": {
+  "cite": "Covello C, with Meier K (NASM-CPT, USAW-L1). Pull-up variations. Garage Gym Reviews. Accessed 2026-11-28.",
+  "url": "https://www.garagegymreviews.com/pull-up-variations"
+ },
+ "exercisecom-uneven": {
+  "cite": "Exercise.com exercise library. Uneven chin-up. Accessed 2026-11-28.",
+  "url": "https://www.exercise.com/exercises/uneven-chin-up"
+ },
+ "gmb-hanging": {
+  "cite": "GMB Fitness. Hanging: grip, active and passive hangs, one-arm hangs and swings. Accessed 2026-11-28.",
+  "url": "https://gmb.io/hanging/"
+ },
+ "exel2023": {
+  "cite": "Exel J, Deimel D, Koller W, Werle C, Baca A, Maffiodo D, Sesana R, Colombo A, Kainz H. Neuromechanics of finger hangs with arm lock-offs. Front Sports Act Living. 2023;5:1251089.",
+  "url": "https://www.frontiersin.org/articles/10.3389/fspor.2023.1251089"
+ },
+ "rei-hangboard": {
+  "cite": "Camerlin Z. How to use a hangboard to train for rock climbing. REI Expert Advice. Accessed 2026-11-28.",
+  "url": "https://www.rei.com/learn/expert-advice/how-to-use-a-hangboard-to-train-for-rock-climbing.html"
+ },
+ "gornation-commando": {
+  "cite": "GORNATION. The commando pull-up. Accessed 2026-11-28.",
+  "url": "https://www.gornation.com/blogs/calisthenics-exercises/commando-pull-up"
+ },
+ "puregym-seated": {
+  "cite": "PureGym exercise guides. Seated pull-ups. Accessed 2026-11-28.",
+  "url": "https://www.puregym.com/exercises/back/pull-up/seated-pull-ups/"
+ },
+ "fitnessvolt-seatedpike": {
+  "cite": "Fitness Volt. Seated pike pull-ups: technique guide. Accessed 2026-11-28.",
+  "url": "https://fitnessvolt.com/seated-pike-pull-ups-guide/"
+ },
+ "atg-pullscale": {
+  "cite": "ATG Online Coaching. Simplified pull-up scale (bar at shoulder height, just above the head, full). Accessed 2026-11-28.",
+  "url": "https://www.atgonlinecoaching.com/articles/article-simplified-pull-up-scale"
+ },
+ "evofitness-supported": {
+  "cite": "EVO Fitness. Tutorial: superfunctional supported pull-up. Accessed 2026-11-28.",
+  "url": "https://evofitness.ch/tutorial-superfunctional-supported-pull-up/"
+ },
+ "boxrox-scale": {
+  "cite": "Wlodarczyk K. 5 ways to scale pull-ups for CrossFit athletes. BOXROX, 2024. Accessed 2026-11-28.",
+  "url": "https://www.boxrox.com/?p=198266"
+ },
+ "fitnessvolt-jumping": {
+  "cite": "Fitness Volt. Jumping pull-ups: how to do them. Accessed 2026-11-28.",
+  "url": "https://fitnessvolt.com/jumping-pull-ups/"
+ },
+ "trx-advanced": {
+  "cite": "TRX Training. 6 advanced TRX moves that aren't rows (TRX pull-up). Accessed 2026-11-28.",
+  "url": "https://www.trxtraining.com/blogs/news/6-advanced-trx-moves-that-arent-rows"
+ },
+ "lifetime-trxpullup": {
+  "cite": "Experience Life (Life Time). Break it down: the TRX pull-up. Accessed 2026-11-28.",
+  "url": "https://experiencelife.lifetime.life/article/break-it-down-the-trx-pull-up/"
+ },
+ "bb-gironda": {
+  "cite": "Bodybuilding.com exercise database. Gironda sternum chins. Accessed 2026-11-28.",
+  "url": "https://www.bodybuilding.com/exercises/gironda-sternum-chins"
+ },
+ "hevy-gironda": {
+  "cite": "Hevy. What is the Gironda sternum pull-up? Accessed 2026-11-28.",
+  "url": "https://www.hevyapp.com/?p=7834"
+ },
+ "bb-gorilla": {
+  "cite": "Bodybuilding.com exercise database. Gorilla chin/crunch. Accessed 2026-11-28.",
+  "url": "https://bodybuilding.com/exercises/gorilla-chincrunch"
+ },
+ "wtg-gorilla": {
+  "cite": "WeightTraining.guide. Gorilla chin crunch. Accessed 2026-11-28.",
+  "url": "https://weighttraining.guide/exercises/gorilla-chin-crunch"
+ },
+ "bb-rearpullup": {
+  "cite": "Bodybuilding.com exercise database. Wide-grip rear pull-up (with rotator cuff caution). Accessed 2026-11-28.",
+  "url": "https://bodybuilding.com/exercises/wide-grip-rear-pull-up"
+ },
+ "bb-rocky": {
+  "cite": "Bodybuilding.com exercise database. Rocky pull-ups/pulldowns. Accessed 2026-11-28.",
+  "url": "https://www.bodybuilding.com/exercises/rocky-pull-upspulldowns"
+ },
+ "elitefts-bandresisted": {
+  "cite": "EliteFTS exercise index. Band resisted pull-ups. Accessed 2026-11-28.",
+  "url": "https://elitefts.com/education/exercise-index/band-resisted-pull-ups"
+ },
+ "breakingmuscle-banded": {
+  "cite": "Breaking Muscle. Resistance, not assistance: the case for banded pull-ups. Accessed 2026-11-28.",
+  "url": "https://breakingmuscle.com/resistance-not-assistance-the-case-for-banded-pull-ups/"
+ },
+ "fitnessvolt-ropeclimb": {
+  "cite": "Fitness Volt. Rope climbs: technique (J-hook clamp, stand, hand over hand), rope pull-up and L-climb. Accessed 2026-11-28.",
+  "url": "https://fitnessvolt.com/rope-climbs/"
+ },
+ "boxrox-footlocks": {
+  "cite": "BOXROX. Rope climb technique tips: 3 foot locks (S wrap, fast J wrap, secure J wrap). Accessed 2026-11-28.",
+  "url": "https://www.boxrox.com/?p=48716"
+ },
+ "aom-ropeclimb": {
+  "cite": "Art of Manliness. How to climb a rope like a Navy SEAL (brake and squat). Accessed 2026-11-28.",
+  "url": "https://www.artofmanliness.com/strength/fitness/how-to-climb-a-rope-like-a-navy-seal/"
+ },
+ "stack-rope": {
+  "cite": "STACK. How to exercise with a climbing rope (rope pull-ups, hanging L-sit). Accessed 2026-11-28.",
+  "url": "https://www.stack.com/?p=305308"
+ },
+ "exercisecom-doublerope": {
+  "cite": "Exercise.com exercise library. Double rope climb. Accessed 2026-11-28.",
+  "url": "https://www.exercise.com/exercises/double-rope-climb/"
+ },
+ "aom-monkeybars": {
+  "cite": "Art of Manliness. How to do the monkey bars. Accessed 2026-11-28.",
+  "url": "https://www.artofmanliness.com/strength/fitness/how-to-do-the-monkey-bars/"
+ },
+ "spartan-monkeybars": {
+  "cite": "Spartan Race. Monkey bars tutorial (alternate hands, reach far, the feet swing like a pendulum). Accessed 2026-11-28.",
+  "url": "https://shop.spartan.com/blogs/unbreakable-training/monkey-bars-tutorial"
+ },
+ "urbanczyk2020": {
+  "cite": "Urbanczyk CA, Prinold JAI, Reilly P, Bull AMJ. Avoiding high-risk rotator cuff loading: muscle force during three pull-up techniques. Scand J Med Sci Sports. 2020;30:2205-2214.",
+  "url": "https://core.ac.uk/download/328757677.pdf"
+ },
+ "snarr2017": {
+  "cite": "Snarr RL, Hallmark AV, Casey JC, Esco MR. Electromyographical comparison of a traditional, suspension device, and towel pull-up. J Hum Kinet. 2017;58:5-13.",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5548150/"
+ },
+ "ace-chinup": {
+  "cite": "American Council on Exercise. Exercise library: chin-ups. Accessed 2026-12-22.",
+  "url": "https://www.acefitness.org/education-and-resources/lifestyle/exercise-library/190/chin-ups"
+ },
+ "masterclass-ringpullup": {
+  "cite": "MasterClass. Ring pull-ups exercise guide. Accessed 2026-12-22.",
+  "url": "https://www.masterclass.com/articles/ring-pull-ups-exercise-guide"
+ },
+ "edelburg2017": {
+  "cite": "Edelburg HR. Electromyographic analysis of the back during various back exercises. Master's thesis, University of Wisconsin-La Crosse; 2017.",
+  "url": "https://minds.wisc.edu/server/api/core/bitstreams/fbcbc957-be96-4dd5-8358-1cfb6e570f13/content"
+ },
+ "sussex-assisted": {
+  "cite": "University of Sussex Sport. Assisted chin up: teaching points. Accessed 2026-12-22.",
+  "url": "https://www.sussex.ac.uk/sport/documents/assisted-chin-up.pdf"
+ },
+ "masterclass-weighted": {
+  "cite": "MasterClass. Weighted pull-ups guide. Accessed 2026-12-22.",
+  "url": "https://www.masterclass.com/articles/weighted-pull-ups-guide"
+ },
+ "exercisecom-sidetoside": {
+  "cite": "Exercise.com. Side to side pull-up. Accessed 2026-12-22.",
+  "url": "https://www.exercise.com/exercises/side-to-side-pull-up"
+ },
+ "sportskeeda-nobar": {
+  "cite": "Sportskeeda. How to do pull-ups without a bar (broomstick across two chairs). Accessed 2026-12-22.",
+  "url": "https://sportskeeda.com/us/olympics/how-to-do-pull-ups-without-a-bar"
+ },
+ "mns-mixedgrip": {
+  "cite": "Muscle & Strength. Mixed grip chin up. Accessed 2026-12-22.",
+  "url": "https://www.muscleandstrength.com/exercises/mixed-grip-chin-up"
+ },
+ "bb-mixedgrip": {
+  "cite": "Bodybuilding.com. Mixed grip chin. Accessed 2026-12-22.",
+  "url": "https://bodybuilding.com/exercises/mixed-grip-chin"
+ },
+ "calisthenicsworld-archer": {
+  "cite": "Calisthenics World. How to do archer pull-ups (bar and rings). Accessed 2026-12-22.",
+  "url": "https://calisthenicsworld.org/how-to-do-archer-pull-ups/"
+ },
+ "bullbar-dipbelt": {
+  "cite": "Bullbar Fit. The best dip belt for weighted dips is the one that stops the swing. Accessed 2026-12-22.",
+  "url": "https://bullbarfit.com/blogs/updates/the-best-dip-belt-for-weighted-dips-is-the-one-that-stops-the-swing"
+ },
+ "motra-weightedmuscleup": {
+  "cite": "Motra. Weighted muscle-up. Accessed 2026-12-22.",
+  "url": "https://motra.com/exercises/weightedMuscleUp"
+ },
+ "pullupdip-ringpullup": {
+  "cite": "Pullup & Dip. Tips for ring pull-ups. Accessed 2026-12-22.",
+  "url": "https://www.pullup-dip.com/blogs/training-camp/tips-for-ring-pull-ups"
  }
 }

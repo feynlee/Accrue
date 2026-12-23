@@ -971,11 +971,13 @@
   "name": "biceps narrow pull-ups",
   "mods": {
    "grip": "close"
-  }
+  },
+  "subtype": "chin-up-close"
  },
  "0140": {
   "family": "pull-up",
-  "name": "biceps pull-up"
+  "name": "biceps pull-up",
+  "subtype": "chin-up"
  },
  "0142": {
   "family": "plank",
@@ -1729,7 +1731,8 @@
   "name": "chin-ups (narrow parallel grip)",
   "mods": {
    "grip": "close"
-  }
+  },
+  "subtype": "neutral-close"
  },
  "0255": {
   "family": "mobility-flow",
@@ -3219,11 +3222,13 @@
  },
  "0466": {
   "family": "pull-up",
-  "name": "gironda sternum chin"
+  "name": "gironda sternum chin",
+  "subtype": "gironda"
  },
  "0467": {
   "family": "pull-up",
-  "name": "gorilla chin"
+  "name": "gorilla chin",
+  "subtype": "gorilla"
  },
  "0468": {
   "family": "push-up",
@@ -3746,7 +3751,7 @@
  "0558": {
   "family": "pull-up",
   "name": "kipping muscle up",
-  "subtype": "muscle-up"
+  "subtype": "kipping-muscle-up"
  },
  "0559": {
   "family": "stretch-glute-hip",
@@ -4206,7 +4211,8 @@
   "name": "mixed grip chin-up",
   "mods": {
    "grip": "underhand"
-  }
+  },
+  "subtype": "mixed"
  },
  "0628": {
   "family": "hip-abduction",
@@ -4273,6 +4279,7 @@
  "0638": {
   "family": "pull-up",
   "name": "one arm chin-up",
+  "subtype": "one-arm",
   "mods": {
    "side": "single",
    "grip": "underhand"
@@ -4335,7 +4342,8 @@
   "name": "pull up (neutral grip)",
   "mods": {
    "grip": "neutral"
-  }
+  },
+  "subtype": "neutral"
  },
  "0652": {
   "family": "pull-up",
@@ -4440,7 +4448,8 @@
  },
  "0670": {
   "family": "pull-up",
-  "name": "rear pull-up"
+  "name": "rear pull-up",
+  "subtype": "behind-neck"
  },
  "0672": {
   "family": "dip",
@@ -4460,7 +4469,8 @@
   "name": "reverse grip pull-up",
   "mods": {
    "grip": "underhand"
-  }
+  },
+  "subtype": "chin-up"
  },
  "0675": {
   "family": "back-extension",
@@ -4478,7 +4488,8 @@
  },
  "0678": {
   "family": "pull-up",
-  "name": "rocky pull-up pulldown"
+  "name": "rocky pull-up pulldown",
+  "subtype": "rocky"
  },
  "0679": {
   "family": "pilates-mat",
@@ -4524,7 +4535,8 @@
  },
  "0688": {
   "family": "pull-up",
-  "name": "scapular pull-up"
+  "name": "scapular pull-up",
+  "subtype": "scapular"
  },
  "0689": {
   "family": "lying-leg-raise",
@@ -4687,7 +4699,8 @@
  },
  "0720": {
   "family": "pull-up",
-  "name": "side-to-side chin"
+  "name": "side-to-side chin",
+  "subtype": "side-to-side"
  },
  "0721": {
   "family": "stretch-wrist-forearm",
@@ -5357,7 +5370,8 @@
  "0841": {
   "family": "pull-up",
   "name": "weighted pull-up",
-  "equipment": "weighted"
+  "equipment": "weighted",
+  "subtype": "weighted"
  },
  "0842": {
   "family": "pullover",
@@ -5995,7 +6009,7 @@
  "0970": {
   "family": "pull-up",
   "name": "band assisted pull-up",
-  "subtype": "assisted",
+  "subtype": "band-assisted",
   "equipment": "band"
  },
  "0971": {
@@ -7107,7 +7121,7 @@
  "10438": {
   "family": "pull-up",
   "name": "alternating dead hang",
-  "subtype": "hang",
+  "subtype": "alternating-hang",
   "mods": {
    "side": "alternating"
   }
@@ -7115,7 +7129,7 @@
  "10439": {
   "family": "pull-up",
   "name": "two ropes climb",
-  "subtype": "rope-climb",
+  "subtype": "two-rope-climb",
   "equipment": "battle-rope"
  },
  "1044": {
@@ -7677,7 +7691,7 @@
  "10660": {
   "family": "pull-up",
   "name": "resistance band assisted single arm pull up",
-  "subtype": "assisted",
+  "subtype": "band-one-arm",
   "equipment": "band",
   "mods": {
    "side": "single"
@@ -7686,7 +7700,7 @@
  "10661": {
   "family": "pull-up",
   "name": "ring resistance band assisted single arm pull up",
-  "subtype": "assisted",
+  "subtype": "ring-band-one-arm",
   "equipment": "suspension",
   "mods": {
    "side": "single"
@@ -7695,6 +7709,7 @@
  "10662": {
   "family": "pull-up",
   "name": "ring rocky pull up pulldown",
+  "subtype": "rocky",
   "equipment": "suspension"
  },
  "10663": {
@@ -7864,7 +7879,7 @@
  "10731": {
   "family": "pull-up",
   "name": "l sit rope climb",
-  "subtype": "rope-climb",
+  "subtype": "l-sit-rope-climb",
   "equipment": "battle-rope"
  },
  "10732": {
@@ -8436,6 +8451,7 @@
  "1088": {
   "family": "pull-up",
   "name": "suspension pull up",
+  "subtype": "suspension",
   "equipment": "suspension"
  },
  "10882": {
@@ -8478,7 +8494,7 @@
  "10902": {
   "family": "pull-up",
   "name": "eccentric single arm pull up",
-  "subtype": "negative",
+  "subtype": "one-arm-negative",
   "mods": {
    "side": "single",
    "tempo": "negative"
@@ -8487,7 +8503,7 @@
  "10903": {
   "family": "pull-up",
   "name": "resistance band assisted single arm pull up v. 2",
-  "subtype": "assisted",
+  "subtype": "band-one-arm",
   "equipment": "band",
   "mods": {
    "side": "single"
@@ -8749,12 +8765,13 @@
  "1094": {
   "family": "pull-up",
   "name": "suspension self assisted pull up",
-  "subtype": "assisted",
+  "subtype": "suspension-assisted",
   "equipment": "suspension"
  },
  "10948": {
   "family": "pull-up",
-  "name": "scapular pull up swing"
+  "name": "scapular pull up swing",
+  "subtype": "scapular"
  },
  "10949": {
   "family": "biceps-curl",
@@ -8893,7 +8910,8 @@
  },
  "11015": {
   "family": "pull-up",
-  "name": "scapular pull up v. 2"
+  "name": "scapular pull up v. 2",
+  "subtype": "scapular"
  },
  "11016": {
   "family": "overhead-press",
@@ -9391,6 +9409,7 @@
  "1127": {
   "family": "pull-up",
   "name": "suspender pull up v. 2",
+  "subtype": "suspension",
   "equipment": "suspension"
  },
  "11270": {
@@ -10041,6 +10060,7 @@
  "11714": {
   "family": "pull-up",
   "name": "bodyweight rope pull up",
+  "subtype": "rope-pull-up",
   "equipment": "battle-rope"
  },
  "11715": {
@@ -10475,7 +10495,7 @@
  "1198": {
   "family": "pull-up",
   "name": "jumping pull up",
-  "subtype": "assisted",
+  "subtype": "jumping",
   "mods": {
    "tempo": "explosive"
   }
@@ -11391,14 +11411,16 @@
   "name": "chin-up",
   "mods": {
    "grip": "underhand"
-  }
+  },
+  "subtype": "chin-up"
  },
  "1327": {
   "family": "pull-up",
   "name": "close grip chin-up",
   "mods": {
    "grip": "close"
-  }
+  },
+  "subtype": "chin-up-close"
  },
  "1328": {
   "family": "rear-delt-fly",
@@ -11613,7 +11635,7 @@
  "1357": {
   "family": "pull-up",
   "name": "one handed hang",
-  "subtype": "hang",
+  "subtype": "one-hand-hang",
   "mods": {
    "side": "single"
   }
@@ -11682,6 +11704,7 @@
  "1367": {
   "family": "pull-up",
   "name": "wide grip rear pull-up",
+  "subtype": "behind-neck",
   "mods": {
    "grip": "wide"
   }
@@ -12101,7 +12124,8 @@
   "name": "wide grip pull-up",
   "mods": {
    "grip": "wide"
-  }
+  },
+  "subtype": "wide"
  },
  "1430": {
   "family": "dip",
@@ -14438,7 +14462,8 @@
  },
  "1763": {
   "family": "pull-up",
-  "name": "shoulder grip pull-up"
+  "name": "shoulder grip pull-up",
+  "subtype": "shoulder-width"
  },
  "1764": {
   "family": "hanging-leg-raise",
@@ -15016,14 +15041,16 @@
   "name": "hammer grip pull up on dip cage",
   "mods": {
    "grip": "neutral"
-  }
+  },
+  "subtype": "neutral"
  },
  "1866": {
   "family": "pull-up",
   "name": "wide grip pull up on dip cage",
   "mods": {
    "grip": "wide"
-  }
+  },
+  "subtype": "wide"
  },
  "1867": {
   "family": "hip-adduction",
@@ -19146,7 +19173,8 @@
   "equipment": "weighted",
   "mods": {
    "grip": "neutral"
-  }
+  },
+  "subtype": "weighted-neutral"
  },
  "2987": {
   "family": "pull-up",
@@ -19154,7 +19182,8 @@
   "equipment": "weighted",
   "mods": {
    "grip": "close"
-  }
+  },
+  "subtype": "weighted-chin-up-close"
  },
  "2988": {
   "family": "mobility-flow",
@@ -19210,7 +19239,7 @@
  "2997": {
   "family": "pull-up",
   "name": "band assisted pull up v. 3",
-  "subtype": "assisted",
+  "subtype": "band-assisted",
   "equipment": "assisted"
  },
  "2998": {
@@ -20240,7 +20269,7 @@
  "3286": {
   "family": "pull-up",
   "name": "weighted muscle up",
-  "subtype": "muscle-up",
+  "subtype": "weighted-muscle-up",
   "equipment": "weighted"
  },
  "3287": {
@@ -20259,6 +20288,7 @@
  "3290": {
   "family": "pull-up",
   "name": "weighted one hand pull up",
+  "subtype": "weighted-one-arm",
   "equipment": "weighted",
   "mods": {
    "side": "single"
@@ -20275,7 +20305,8 @@
  },
  "3293": {
   "family": "pull-up",
-  "name": "archer pull up"
+  "name": "archer pull up",
+  "subtype": "archer"
  },
  "3294": {
   "family": "push-up",
@@ -20371,7 +20402,7 @@
  "3312": {
   "family": "pull-up",
   "name": "weighted muscle up (on bar)",
-  "subtype": "muscle-up",
+  "subtype": "weighted-muscle-up",
   "equipment": "weighted"
  },
  "3313": {
@@ -21056,7 +21087,8 @@
  },
  "3418": {
   "family": "pull-up",
-  "name": "l-pull-up"
+  "name": "l-pull-up",
+  "subtype": "l-sit"
  },
  "3419": {
   "family": "lever-hold",
@@ -21362,7 +21394,7 @@
  "3487": {
   "family": "pull-up",
   "name": "pull up with bent knee between chairs",
-  "subtype": "assisted",
+  "subtype": "chairs-bent-knee",
   "mods": {
    "position": "kneeling"
   }
@@ -21758,7 +21790,7 @@
  "3550": {
   "family": "pull-up",
   "name": "seated pull up between chairs",
-  "subtype": "assisted",
+  "subtype": "chairs-seated",
   "mods": {
    "position": "seated"
   }
@@ -23303,7 +23335,7 @@
  "3832": {
   "family": "pull-up",
   "name": "handboard slope hang",
-  "subtype": "hang"
+  "subtype": "board-hang"
  },
  "3833": {
   "family": "wrist-forearm",
@@ -23318,12 +23350,12 @@
  "3835": {
   "family": "pull-up",
   "name": "handboard hang with 90 degree elbow",
-  "subtype": "hang"
+  "subtype": "board-90"
  },
  "3836": {
   "family": "pull-up",
   "name": "handboard hang with 135 degree elbow",
-  "subtype": "hang"
+  "subtype": "board-135"
  },
  "3838": {
   "family": "crunch-sit-up",
@@ -24856,7 +24888,8 @@
   "equipment": "weighted",
   "mods": {
    "grip": "underhand"
-  }
+  },
+  "subtype": "weighted-chin-up"
  },
  "4103": {
   "family": "shrug",
@@ -25399,7 +25432,7 @@
  "4177": {
   "family": "pull-up",
   "name": "hanging scapular shrug",
-  "subtype": "hang",
+  "subtype": "scapular",
   "mods": {
    "position": "hanging"
   }
@@ -25431,7 +25464,8 @@
   "equipment": "weighted",
   "mods": {
    "grip": "underhand"
-  }
+  },
+  "subtype": "weighted-chin-up"
  },
  "4182": {
   "family": "rear-delt-fly",
@@ -25592,7 +25626,7 @@
  "4206": {
   "family": "pull-up",
   "name": "band assisted chin up (from knee)",
-  "subtype": "assisted",
+  "subtype": "band-knee",
   "equipment": "band",
   "mods": {
    "position": "kneeling",
@@ -25665,7 +25699,7 @@
  "4216": {
   "family": "pull-up",
   "name": "climbing monkey bars",
-  "subtype": "rope-climb"
+  "subtype": "monkey-bars"
  },
  "4217": {
   "family": "lat-pulldown",
@@ -26680,6 +26714,7 @@
  "4415": {
   "family": "pull-up",
   "name": "band resisted chin up",
+  "subtype": "band-resisted",
   "equipment": "band",
   "mods": {
    "grip": "underhand"
@@ -28218,7 +28253,7 @@
  "4716": {
   "family": "pull-up",
   "name": "assisted chin up (low bar position)",
-  "subtype": "assisted",
+  "subtype": "squat-supported",
   "equipment": "assisted",
   "mods": {
    "grip": "underhand"
@@ -28227,13 +28262,13 @@
  "4717": {
   "family": "pull-up",
   "name": "assisted commando pull up",
-  "subtype": "assisted",
+  "subtype": "commando",
   "equipment": "assisted"
  },
  "4718": {
   "family": "pull-up",
   "name": "band assisted chin up",
-  "subtype": "assisted",
+  "subtype": "band-chin-up",
   "equipment": "assisted",
   "mods": {
    "grip": "underhand"
@@ -28277,6 +28312,7 @@
  "4724": {
   "family": "pull-up",
   "name": "chin up (in squatting position)",
+  "subtype": "squat-supported",
   "mods": {
    "grip": "underhand"
   }
@@ -28284,7 +28320,7 @@
  "4725": {
   "family": "pull-up",
   "name": "chin up (isometric and negative)",
-  "subtype": "negative",
+  "subtype": "negative-hold",
   "mods": {
    "grip": "underhand",
    "tempo": "negative"
@@ -28292,7 +28328,8 @@
  },
  "4726": {
   "family": "pull-up",
-  "name": "commando pull up"
+  "name": "commando pull up",
+  "subtype": "commando"
  },
  "4727": {
   "family": "crunch-sit-up",
@@ -28616,7 +28653,7 @@
  "4773": {
   "family": "pull-up",
   "name": "narrow seated chin up",
-  "subtype": "assisted",
+  "subtype": "seated",
   "mods": {
    "position": "seated",
    "grip": "close"
@@ -28652,7 +28689,7 @@
  "4780": {
   "family": "pull-up",
   "name": "seated chin up (low bar position)",
-  "subtype": "assisted",
+  "subtype": "seated",
   "mods": {
    "position": "seated",
    "grip": "underhand"
@@ -28661,7 +28698,7 @@
  "4781": {
   "family": "pull-up",
   "name": "seated chin up",
-  "subtype": "assisted",
+  "subtype": "seated",
   "mods": {
    "position": "seated",
    "grip": "underhand"
@@ -28670,7 +28707,7 @@
  "4782": {
   "family": "pull-up",
   "name": "seated commando pull up",
-  "subtype": "assisted",
+  "subtype": "seated-commando",
   "mods": {
    "position": "seated"
   }
@@ -28678,7 +28715,7 @@
  "4783": {
   "family": "pull-up",
   "name": "seated pull up (legs elevated)",
-  "subtype": "assisted",
+  "subtype": "seated-raised",
   "mods": {
    "position": "seated"
   }
@@ -28686,7 +28723,7 @@
  "4784": {
   "family": "pull-up",
   "name": "seated pull up (low bar position)",
-  "subtype": "assisted",
+  "subtype": "seated",
   "mods": {
    "position": "seated"
   }
@@ -28694,7 +28731,7 @@
  "4785": {
   "family": "pull-up",
   "name": "seated pull up",
-  "subtype": "assisted",
+  "subtype": "seated",
   "mods": {
    "position": "seated"
   }
@@ -28830,7 +28867,7 @@
  "4806": {
   "family": "pull-up",
   "name": "wide seated pull up",
-  "subtype": "assisted",
+  "subtype": "seated",
   "mods": {
    "position": "seated",
    "grip": "wide"
@@ -29474,7 +29511,7 @@
  "4913": {
   "family": "pull-up",
   "name": "narrow top half pull up",
-  "subtype": "negative",
+  "subtype": "top-half",
   "mods": {
    "grip": "close"
   }
@@ -29517,7 +29554,7 @@
  "4920": {
   "family": "pull-up",
   "name": "leg assisted ring pull up",
-  "subtype": "assisted",
+  "subtype": "ring-leg-assisted",
   "equipment": "suspension"
  },
  "4921": {
@@ -29743,7 +29780,7 @@
  "4970": {
   "family": "pull-up",
   "name": "assisted chin up (squat position)",
-  "subtype": "assisted",
+  "subtype": "squat-supported",
   "equipment": "assisted",
   "mods": {
    "grip": "underhand"
@@ -29838,7 +29875,7 @@
  "4983": {
   "family": "pull-up",
   "name": "top pull up hold",
-  "subtype": "negative",
+  "subtype": "top-hold",
   "mods": {
    "tempo": "isometric"
   }
@@ -29967,6 +30004,7 @@
  "5008": {
   "family": "pull-up",
   "name": "suspension chin up",
+  "subtype": "suspension",
   "equipment": "suspension",
   "mods": {
    "grip": "underhand"
@@ -31034,6 +31072,7 @@
  "5236": {
   "family": "pull-up",
   "name": "bent arms chin up",
+  "subtype": "top-hold",
   "mods": {
    "grip": "underhand"
   }
@@ -31759,14 +31798,16 @@
   "name": "shoulder width neutral grip pull up",
   "mods": {
    "grip": "neutral"
-  }
+  },
+  "subtype": "neutral"
  },
  "5474": {
   "family": "pull-up",
   "name": "supinated narrow grip pull up",
   "mods": {
    "grip": "close"
-  }
+  },
+  "subtype": "chin-up-close"
  },
  "5476": {
   "family": "hip-thrust-bridge",
@@ -31794,7 +31835,8 @@
   "name": "close grip pull up",
   "mods": {
    "grip": "close"
-  }
+  },
+  "subtype": "close"
  },
  "5480": {
   "family": "stretch-calf",
@@ -31904,7 +31946,8 @@
  "5522": {
   "family": "pull-up",
   "name": "ring pull up",
-  "equipment": "suspension"
+  "equipment": "suspension",
+  "subtype": "rings"
  },
  "5524": {
   "family": "face-pull",
@@ -32395,7 +32438,7 @@
  "5801": {
   "family": "pull-up",
   "name": "band assisted muscle up",
-  "subtype": "assisted",
+  "subtype": "band-muscle-up",
   "equipment": "band"
  },
  "5803": {
@@ -35195,7 +35238,8 @@
  },
  "6961": {
   "family": "pull-up",
-  "name": "uneven pull up"
+  "name": "uneven pull up",
+  "subtype": "uneven"
  },
  "6964": {
   "family": "overhead-press",
@@ -35464,7 +35508,8 @@
   "equipment": "suspension",
   "mods": {
    "grip": "wide"
-  }
+  },
+  "subtype": "rings-wide"
  },
  "7229": {
   "family": "plank",
@@ -35779,11 +35824,13 @@
  "7512": {
   "family": "pull-up",
   "name": "ring archer pull up",
+  "subtype": "ring-archer",
   "equipment": "suspension"
  },
  "7517": {
   "family": "pull-up",
   "name": "ring one arm pull up",
+  "subtype": "ring-one-arm",
   "equipment": "suspension",
   "mods": {
    "side": "single"
@@ -36404,7 +36451,8 @@
   "name": "wide chin up",
   "mods": {
    "grip": "wide"
-  }
+  },
+  "subtype": "wide-chin-up"
  },
  "8191": {
   "family": "hip-flexion",
@@ -37492,7 +37540,7 @@
  "9317": {
   "family": "pull-up",
   "name": "seated isometric hold pull up",
-  "subtype": "assisted",
+  "subtype": "seated-hold",
   "mods": {
    "position": "seated",
    "tempo": "isometric"
@@ -37519,7 +37567,7 @@
  "9320": {
   "family": "pull-up",
   "name": "isometric hold close grip chin up",
-  "subtype": "negative",
+  "subtype": "top-hold",
   "mods": {
    "grip": "close",
    "tempo": "isometric"
@@ -37730,18 +37778,18 @@
  "9510": {
   "family": "pull-up",
   "name": "partner assisted pull up",
-  "subtype": "assisted",
+  "subtype": "partner",
   "equipment": "assisted"
  },
  "9511": {
   "family": "pull-up",
   "name": "box assisted pull up",
-  "subtype": "assisted"
+  "subtype": "box-assisted"
  },
  "9512": {
   "family": "pull-up",
   "name": "box single leg assisted pull up",
-  "subtype": "assisted",
+  "subtype": "box-single",
   "mods": {
    "side": "single"
   }
