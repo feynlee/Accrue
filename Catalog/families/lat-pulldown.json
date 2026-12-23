@@ -187,8 +187,7 @@
     "bad": "< 80 at the chest"
    },
    "refs": [
-    "ace-lat-pulldown",
-    "nasm-lat-pulldown"
+    "ace-lat-pulldown"
    ]
   }
  ],
@@ -335,8 +334,7 @@
       "bad": "< 80 at the chest"
      },
      "refs": [
-      "ace-lat-pulldown",
-      "nasm-lat-pulldown"
+      "ace-lat-pulldown"
      ]
     }
    ],
@@ -633,8 +631,7 @@
       "bad": "< 80 at the chest"
      },
      "refs": [
-      "ace-lat-pulldown",
-      "nasm-lat-pulldown"
+      "ace-lat-pulldown"
      ]
     }
    ],
@@ -840,7 +837,7 @@
     {
      "joint": "elbows",
      "cue": "Keep the elbows close to your ribs.",
-     "why": "With the palms toward you, the upper arms move in front of the body and not out to the side.",
+     "why": "In a study of pull-ups, the upper arms stayed in front of the body with this grip and did not go out to the side.",
      "refs": [
       "prinold2016"
      ]
@@ -932,8 +929,7 @@
       "bad": "< 80 at the chest"
      },
      "refs": [
-      "ace-lat-pulldown",
-      "nasm-lat-pulldown"
+      "ace-lat-pulldown"
      ]
     }
    ],
@@ -1137,7 +1133,7 @@
     {
      "joint": "elbows",
      "cue": "Keep the elbows close to your ribs.",
-     "why": "With the palms toward you, the upper arms move in front of the body and not out to the side.",
+     "why": "In a study of pull-ups, the upper arms stayed in front of the body with this grip and did not go out to the side.",
      "refs": [
       "prinold2016"
      ]
@@ -1229,8 +1225,7 @@
       "bad": "< 80 at the chest"
      },
      "refs": [
-      "ace-lat-pulldown",
-      "nasm-lat-pulldown"
+      "ace-lat-pulldown"
      ]
     }
    ],
@@ -1526,8 +1521,7 @@
       "bad": "< 80 at the chest"
      },
      "refs": [
-      "ace-lat-pulldown",
-      "nasm-lat-pulldown"
+      "ace-lat-pulldown"
      ]
     }
    ],
@@ -1712,7 +1706,7 @@
     },
     {
      "phase": "Squeeze",
-     "text": "Stop when the handles are beside your upper chest. Squeeze for a moment."
+     "text": "Stop when the handles are in front of your shoulders. Squeeze for a moment."
     },
     {
      "phase": "Return",
@@ -1824,8 +1818,7 @@
       "bad": "< 80 at the chest"
      },
      "refs": [
-      "ace-lat-pulldown",
-      "nasm-lat-pulldown"
+      "ace-lat-pulldown"
      ]
     }
    ],
@@ -1918,7 +1911,7 @@
       "elevation": -0.5,
       "upRot": 10
      },
-     "note": "The handles are beside your upper chest. The elbows are down at your sides.",
+     "note": "The handles are in front of your shoulders. The elbows are down at your sides.",
      "refs": [
       "jfmk2025-pulldown",
       "ace-lat-pulldown",
@@ -2010,7 +2003,7 @@
     },
     {
      "phase": "Squeeze",
-     "text": "Stop when the handles are beside your upper chest. Squeeze for a moment."
+     "text": "Stop when the handles are level with your upper chest. Squeeze for a moment."
     },
     {
      "phase": "Return",
@@ -2122,8 +2115,7 @@
       "bad": "< 80 at the chest"
      },
      "refs": [
-      "ace-lat-pulldown",
-      "nasm-lat-pulldown"
+      "ace-lat-pulldown"
      ]
     }
    ],
@@ -2321,8 +2313,7 @@
      "cue": "Keep the palms facing each other from the top to the chest.",
      "why": "The hands do not turn, so the wrists stay in line with the forearms.",
      "refs": [
-      "jefit-rope-pulldown",
-      "barbend-neutral-pulldown"
+      "jefit-rope-pulldown"
      ]
     },
     {
@@ -2421,8 +2412,7 @@
       "bad": "< 80 at the chest"
      },
      "refs": [
-      "ace-lat-pulldown",
-      "nasm-lat-pulldown"
+      "ace-lat-pulldown"
      ]
     }
    ],
@@ -2447,7 +2437,6 @@
      "note": "Arms straight and in line with the cable. Lean back slightly. The shoulders rise a little.",
      "refs": [
       "jefit-rope-pulldown",
-      "barbend-neutral-pulldown",
       "ace-lat-pulldown"
      ]
     },
@@ -2494,7 +2483,6 @@
      "note": "Halfway: elbows bent to about 90° and pointing down. The trunk has not moved.",
      "refs": [
       "jefit-rope-pulldown",
-      "barbend-neutral-pulldown",
       "ace-lat-pulldown"
      ]
     },
@@ -2542,7 +2530,6 @@
      "note": "Halfway up, slow and controlled. The trunk stays still.",
      "refs": [
       "jefit-rope-pulldown",
-      "barbend-neutral-pulldown",
       "ace-lat-pulldown"
      ]
     },
@@ -2871,7 +2858,7 @@
    "id": "one-arm",
    "name": "One-arm pulldown",
    "match": "cable one arm",
-   "change": "One arm pulls a single handle down beside the chest. The other hand rests on the thigh.",
+   "change": "One arm pulls a single handle down to the front of the shoulder. The other hand rests on the thigh.",
    "setup": [
     "Set the thigh pad so that it presses firmly on your thighs. Put both feet flat.",
     "Hang a single handle on the cable. Hold it with one hand. Rest the free hand on your thigh.",
@@ -2892,7 +2879,7 @@
     },
     {
      "phase": "Squeeze",
-     "text": "Stop when the handle is beside your upper chest. Squeeze for a moment."
+     "text": "Stop when the handle is in front of your shoulder. Squeeze for a moment."
     },
     {
      "phase": "Return",
@@ -2911,7 +2898,7 @@
     },
     {
      "joint": "hand",
-     "cue": "Start with the palm forward. Let it turn toward you as the handle comes down.",
+     "cue": "Start with the palm forward. Let it turn in as the handle comes down.",
      "why": "The handle turns freely, so the wrist and the elbow can follow a natural path.",
      "refs": [
       "bb-kneeling-onearm"
@@ -3005,8 +2992,7 @@
       "bad": "< 80 at the chest"
      },
      "refs": [
-      "ace-lat-pulldown",
-      "nasm-lat-pulldown"
+      "ace-lat-pulldown"
      ]
     }
    ],
@@ -3099,7 +3085,7 @@
       "elevation": -0.5,
       "upRot": 10
      },
-     "note": "The handle is beside your upper chest and the elbow is at your side. The chest still faces forward.",
+     "note": "The handle is in front of your shoulder and the elbow is at your side. The chest still faces forward.",
      "refs": [
       "legion-onearm-pulldown",
       "ace-lat-pulldown",
@@ -3304,8 +3290,7 @@
       "bad": "< 80 at the chest"
      },
      "refs": [
-      "ace-lat-pulldown",
-      "nasm-lat-pulldown"
+      "ace-lat-pulldown"
      ]
     }
    ],
@@ -3842,8 +3827,7 @@
       "bad": "< 80 at the chest"
      },
      "refs": [
-      "ace-lat-pulldown",
-      "nasm-lat-pulldown"
+      "ace-lat-pulldown"
      ]
     }
    ],
@@ -4028,7 +4012,7 @@
     },
     {
      "phase": "Squeeze",
-     "text": "Stop when the handles are beside your upper chest. Squeeze for a moment."
+     "text": "Stop when the handles are in front of your shoulders. Squeeze for a moment."
     },
     {
      "phase": "Return",
@@ -4138,8 +4122,7 @@
       "bad": "< 80 at the chest"
      },
      "refs": [
-      "ace-lat-pulldown",
-      "nasm-lat-pulldown"
+      "ace-lat-pulldown"
      ]
     }
    ],
@@ -4232,7 +4215,7 @@
       "elevation": -0.5,
       "upRot": 10
      },
-     "note": "The handles are beside your upper chest, palms facing each other. The elbows are at your sides.",
+     "note": "The handles are in front of your shoulders, palms facing each other. The elbows are at your sides.",
      "refs": [
       "bb-fullrom-pulldown",
       "ace-lat-pulldown",
@@ -4324,7 +4307,7 @@
     },
     {
      "phase": "Squeeze",
-     "text": "Stop when the handle is beside your upper chest. Squeeze for a moment."
+     "text": "Stop when the handle is in front of your shoulder. Squeeze for a moment."
     },
     {
      "phase": "Return",
@@ -4343,7 +4326,7 @@
     },
     {
      "joint": "hand",
-     "cue": "Start with the palm forward. Let it turn toward you as the handle comes down.",
+     "cue": "Start with the palm forward. Let it turn in as the handle comes down.",
      "why": "The handle turns freely, so the wrist and the elbow can follow a natural path.",
      "refs": [
       "bb-kneeling-onearm"
@@ -4437,8 +4420,7 @@
       "bad": "< 80 at the chest"
      },
      "refs": [
-      "ace-lat-pulldown",
-      "nasm-lat-pulldown"
+      "ace-lat-pulldown"
      ]
     }
    ],
@@ -4531,7 +4513,7 @@
       "elevation": -0.5,
       "upRot": 10
      },
-     "note": "The handle is beside your upper chest and the palm has turned in. The elbow is at your side.",
+     "note": "The handle is in front of your shoulder and the palm has turned in. The elbow is at your side.",
      "refs": [
       "bb-kneeling-onearm",
       "ace-lat-pulldown",
@@ -4652,7 +4634,7 @@
     {
      "joint": "trunk",
      "cue": "Lean slightly forward from the hips and keep the trunk still.",
-     "why": "The handles then travel over the shoulders, and the lats do the work.",
+     "why": "When the trunk stays still, the lats do the work.",
      "refs": [
       "hammer-front-pulldown",
       "nasm-lat-pulldown"
@@ -4735,8 +4717,7 @@
       "bad": "< 80 at the chest"
      },
      "refs": [
-      "ace-lat-pulldown",
-      "nasm-lat-pulldown"
+      "ace-lat-pulldown"
      ]
     }
    ],
@@ -4932,7 +4913,7 @@
     {
      "joint": "elbows",
      "cue": "Keep the elbows close to your ribs.",
-     "why": "With the palms toward you, the upper arms move in front of the body and not out to the side.",
+     "why": "In a study of pull-ups, the upper arms stayed in front of the body with this grip and did not go out to the side.",
      "refs": [
       "prinold2016"
      ]
@@ -4949,7 +4930,7 @@
     {
      "joint": "trunk",
      "cue": "Lean slightly forward from the hips and keep the trunk still.",
-     "why": "The handles then travel over the shoulders, and the lats do the work.",
+     "why": "When the trunk stays still, the lats do the work.",
      "refs": [
       "hammer-front-pulldown",
       "nasm-lat-pulldown"
@@ -5024,8 +5005,7 @@
       "bad": "< 80 at the chest"
      },
      "refs": [
-      "ace-lat-pulldown",
-      "nasm-lat-pulldown"
+      "ace-lat-pulldown"
      ]
     }
    ],
@@ -5315,8 +5295,7 @@
       "bad": "< 80 at the chest"
      },
      "refs": [
-      "ace-lat-pulldown",
-      "nasm-lat-pulldown"
+      "ace-lat-pulldown"
      ]
     }
    ],
@@ -5521,7 +5500,7 @@
     {
      "joint": "elbow",
      "cue": "Keep the elbow close to your ribs.",
-     "why": "With the palm toward you, the upper arm moves in front of the body and not out to the side.",
+     "why": "In a study of pull-ups, the upper arms stayed in front of the body with this grip and did not go out to the side.",
      "refs": [
       "prinold2016"
      ]
@@ -5605,8 +5584,7 @@
       "bad": "< 80 at the chest"
      },
      "refs": [
-      "ace-lat-pulldown",
-      "nasm-lat-pulldown"
+      "ace-lat-pulldown"
      ]
     }
    ],
@@ -5895,8 +5873,7 @@
       "bad": "< 80 at the chest"
      },
      "refs": [
-      "ace-lat-pulldown",
-      "nasm-lat-pulldown"
+      "ace-lat-pulldown"
      ]
     }
    ],
@@ -6184,8 +6161,7 @@
       "bad": "< 80 at the chest"
      },
      "refs": [
-      "ace-lat-pulldown",
-      "nasm-lat-pulldown"
+      "ace-lat-pulldown"
      ]
     }
    ],
@@ -6209,9 +6185,8 @@
      },
      "note": "Arms straight, up and forward along the band. Palms face each other. Stay tall on the knees.",
      "refs": [
-      "torokhtiy-band-pulldown",
-      "musclewiki-band-lats",
-      "sweat-vbar-pulldown"
+      "sweat-vbar-pulldown",
+      "puregym-kneeling-pulldown"
      ]
     },
     {
@@ -6280,7 +6255,7 @@
      },
      "note": "The hands are close together in front of your upper chest. The elbows are at your sides.",
      "refs": [
-      "torokhtiy-band-pulldown",
+      "sweat-vbar-pulldown",
       "ace-lat-pulldown",
       "nasm-lat-pulldown"
      ]
@@ -6381,7 +6356,7 @@
     {
      "joint": "elbows",
      "cue": "Keep the elbows close to your ribs.",
-     "why": "With the palms toward you, the upper arms move in front of the body and not out to the side.",
+     "why": "In a study of pull-ups, the upper arms stayed in front of the body with this grip and did not go out to the side.",
      "refs": [
       "prinold2016"
      ]
@@ -6473,8 +6448,7 @@
       "bad": "< 80 at the chest"
      },
      "refs": [
-      "ace-lat-pulldown",
-      "nasm-lat-pulldown"
+      "ace-lat-pulldown"
      ]
     }
    ],
@@ -6498,9 +6472,8 @@
      },
      "note": "Arms straight, up and forward along the band. Palms toward you. Stay tall on the knees.",
      "refs": [
-      "torokhtiy-band-pulldown",
-      "musclewiki-band-lats",
-      "sweat-underhand-pulldown"
+      "sweat-underhand-pulldown",
+      "puregym-kneeling-pulldown"
      ]
     },
     {
@@ -6569,7 +6542,7 @@
      },
      "note": "The hands are at shoulder width, level with your chest. The elbows are at your sides.",
      "refs": [
-      "torokhtiy-band-pulldown",
+      "sweat-underhand-pulldown",
       "ace-lat-pulldown",
       "nasm-lat-pulldown"
      ]
@@ -6638,7 +6611,7 @@
    "id": "band-one-arm",
    "name": "Kneeling one-arm band pulldown",
    "match": "band kneeling one arm",
-   "change": "One arm pulls a high band down beside the chest while you kneel.",
+   "change": "One arm pulls a high band down to the front of the shoulder while you kneel.",
    "setup": [
     "Fix the band firmly to an anchor above your head. Hold the end in one hand.",
     "Kneel facing the anchor, far enough away that the band is not slack. Let the free arm hang.",
@@ -6659,7 +6632,7 @@
     },
     {
      "phase": "Squeeze",
-     "text": "Stop when the handle is beside your upper chest. Squeeze for a moment."
+     "text": "Stop when the handle is in front of your shoulder. Squeeze for a moment."
     },
     {
      "phase": "Return",
@@ -6764,8 +6737,7 @@
       "bad": "< 80 at the chest"
      },
      "refs": [
-      "ace-lat-pulldown",
-      "nasm-lat-pulldown"
+      "ace-lat-pulldown"
      ]
     }
    ],
@@ -6858,7 +6830,7 @@
       "elevation": -0.5,
       "upRot": 10
      },
-     "note": "The hand is beside your upper chest and the palm has turned in. The elbow is at your side.",
+     "note": "The hand is in front of your shoulder and the palm has turned in. The elbow is at your side.",
      "refs": [
       "musclewiki-band-lats",
       "ace-lat-pulldown",
@@ -6950,7 +6922,7 @@
     },
     {
      "phase": "Squeeze",
-     "text": "Stop when the handles are beside your chest. Squeeze for a moment."
+     "text": "Stop when the handles are in front of your shoulders. Squeeze for a moment."
     },
     {
      "phase": "Return",
@@ -7150,7 +7122,7 @@
       "elevation": -0.5,
       "upRot": 10
      },
-     "note": "The hands are beside your chest and the elbows are at your ribs. The trunk has not moved.",
+     "note": "The hands are in front of your shoulders and the elbows are at your ribs. The trunk has not moved.",
      "refs": [
       "prehab-bent-pulldown",
       "eleiko-alt-pulldown",
@@ -7592,7 +7564,7 @@
     "good": "below 0 at the chest"
    }
   ],
-  "basis": "Grip widths from andersen2014, lehman2004 and lusk2010. Lean from ace-lat-pulldown (not more than 30°) and nfpt-lat-pulldown (slight and constant). End point from ace-lat-pulldown and mayo-lat-pulldown. Shoulder-blade values follow the pull-up (prinold2016) and are estimates.",
+  "basis": "Grip widths from andersen2014, lehman2004 and lusk2010. Lean from ace-lat-pulldown (not more than 30°) and nfpt-lat-pulldown (slight and constant). End point from ace-lat-pulldown and mayo-lat-pulldown. Shoulder-blade values follow the pull-up (prinold2016) and are estimates. No source gives the end position of the rope and of the bands: it follows the neutral and the underhand grip.",
   "variations": [
    {
     "id": "wide",
@@ -7858,7 +7830,7 @@
        "elevation": -0.5,
        "upRot": 10
       },
-      "note": "The handles are beside your upper chest. The elbows are down at your sides.",
+      "note": "The handles are in front of your shoulders. The elbows are down at your sides.",
       "refs": [
        "jfmk2025-pulldown",
        "ace-lat-pulldown",
@@ -8293,11 +8265,6 @@
    "url": "https://www.mdpi.com/2411-5142/10/3/345"
   },
   {
-   "key": "jfmk2017-pulling",
-   "cite": "Lorenzetti S, Dayer R, Plüss M, List R. Pulling exercises for strength training and rehabilitation: movements and loading conditions. J Funct Morphol Kinesiol. 2017;2(3):33.",
-   "url": "https://mdpi.com/2411-5142/2/3/33"
-  },
-  {
    "key": "ace-lat-pulldown",
    "cite": "American Council on Exercise. Exercise library: seated lat pulldown. Accessed 2026-12-22.",
    "url": "https://www.acefitness.org/education-and-resources/lifestyle/exercise-library/158/seated-lat-pulldown"
@@ -8316,11 +8283,6 @@
    "key": "mayo-lat-pulldown",
    "cite": "Mayo Clinic Healthy Living Program. Lat pull-down correction. 2014. Accessed 2026-12-22.",
    "url": "https://dahlc.mayoclinic.org/2014/09/30/lat-pull-down-correction/?pg=1"
-  },
-  {
-   "key": "rep-lat-pulldown",
-   "cite": "REP Fitness. How to do a lat pulldown. Accessed 2026-12-22.",
-   "url": "https://repfitness.com/blogs/training/how-to-do-a-lat-pulldown"
   },
   {
    "key": "bb-close-pulldown",

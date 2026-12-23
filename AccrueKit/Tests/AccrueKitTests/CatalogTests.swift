@@ -98,6 +98,7 @@ import Testing
             "bench-press",
             "deadlift",
             "dip",
+            "lat-pulldown",
             "overhead-press",
             "pull-up",
             "row",
