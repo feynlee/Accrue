@@ -202,6 +202,42 @@ struct TricepsStagingTests {
         }
     }
 
+    /// A mistake of the right arm does not move the arm that waits.
+    @Test func theWaitingArmStaysStillInAMistake() throws {
+        for id in ["1729", "1739", "1730", "6148"] {
+            let (g, staging) = try arms(id)
+            let good = Figure.smooth(g.keyframes, at: g.faultT)
+            for m in g.steps.flatMap(\.mistakes) {
+                guard let fault = m.pose, fault.angles["shoulderFlex"] != nil || fault.angles["shoulderAbd"] != nil, fault.angles["trunk"] == nil else { continue }
+                let bad = staging.frame(Figure.applying(fault, to: good)).body, was = staging.frame(good).body
+                #expect((try at(bad, "ulna.l") - (try at(was, "ulna.l"))).length < 0.01, "\(id) \(m.id)")
+                #expect((try at(bad, "ulna.r") - (try at(was, "ulna.r"))).length > 0.03, "\(id) \(m.id)")
+            }
+        }
+    }
+
+    /// One arm works, and the other arm stays still with no weight near its hand. 6159 is the left arm's.
+    @Test func oneArmWorksAndTheOtherRests() throws {
+        for (id, side) in [("0423", "r"), ("4343", "r"), ("0362", "r"), ("6158", "r"), ("6159", "l"), ("0354", "r"), ("1735", "r")] {
+            let (g, staging) = try arms(id)
+            #expect(staging.setup.sides == [side], "\(id)")
+            let idle = side == "r" ? "l" : "r", first = staging.frame(g.keyframes[0].pose).body
+            var travelled = 0.0
+            for pose in loop(g) {
+                let (f, props) = staging.frame(pose)
+                #expect((try at(f, "hand.\(idle)") - (try at(first, "hand.\(idle)"))).length < 0.01, "\(id)")
+                travelled = max(travelled, (try at(f, "hand.\(side)") - (try at(first, "hand.\(side)"))).length)
+                let near = props.filter { !staging.fixed.contains($0) }
+                #expect(!near.isEmpty, "\(id)")
+                for piece in near {
+                    #expect((V(piece.center) - (try at(f, "hand.\(idle)"))).length > 0.2, "\(id)")
+                    #expect((V(piece.center) - (try at(f, "hand.\(side)"))).length < 0.35, "\(id)")
+                }
+            }
+            #expect(travelled > 0.2, "\(id) \(travelled)")
+        }
+    }
+
     /// The bar of a lever machine turns about its axle, and its plates go up with the push.
     @Test func theLeverTurnsOnItsAxle() throws {
         for id in ["0607", "7864"] {
