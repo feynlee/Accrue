@@ -1691,7 +1691,7 @@
   "equipment": "cable-stack"
  },
  "0244": {
-  "family": "lat-pulldown",
+  "family": "woodchop-rotation",
   "name": "cable twisting pull",
   "equipment": "cable-stack"
  },
@@ -33190,9 +33190,8 @@
   "name": "twisting crunch v. 2"
  },
  "6017": {
-  "family": "lat-pulldown",
-  "name": "stepback pulldown",
-  "subtype": "kneeling"
+  "family": "lunge-split-squat",
+  "name": "stepback pulldown"
  },
  "6019": {
   "family": "back-extension",

@@ -74,19 +74,19 @@
   {
    "joint": "elbows",
    "cue": "Think of the elbows, not the hands: drive them down to your ribs.",
-   "why": "Beginners who were coached to use the lats had more lat activity.",
+   "why": "The lats pull the upper arms down to the sides. The hands only hold the handle.",
    "refs": [
-    "snyder2009",
-    "nasm-lat-pulldown"
+    "nasm-lat-pulldown",
+    "ace-lat-pulldown"
    ]
   },
   {
    "joint": "shoulder blades",
    "cue": "Pull the shoulders down before the elbows bend.",
-   "why": "The shoulder blades then give the arms a firm base, and the lower trapezius helps.",
+   "why": "The shoulder blades then give the arms a firm base.",
    "refs": [
     "ace-lat-pulldown",
-    "cools2007"
+    "nasm-lat-pulldown"
    ]
   },
   {
@@ -152,7 +152,7 @@
    "phase": "Squeeze",
    "looks": "The arms bend, but the shoulders stay up near the ears.",
    "fix": "Pull the shoulders down first, then bend the elbows.",
-   "why": "The upper trapezius takes over, and the lower back muscles of the shoulder blade do less.",
+   "why": "The shoulder blades must go down first, so that they hold the shoulders firm during the pull.",
    "pose": {
     "scapula": {
      "elevation": 2.1,
@@ -188,7 +188,7 @@
    },
    "refs": [
     "ace-lat-pulldown",
-    "jfmk2017-pulling"
+    "nasm-lat-pulldown"
    ]
   }
  ],
@@ -196,12 +196,7 @@
   "Shoulder pain: use a neutral grip and pull to the front only.",
   "Hold the bar until it is back on the stack; do not let the weight snap your arms up."
  ],
- "variants": [
-  {
-   "when": "mag grip",
-   "change": "A shaped neutral-grip handle: the palms face each other."
-  }
- ],
+ "variants": [],
  "subtypes": [
   {
    "id": "wide",
@@ -247,19 +242,19 @@
     {
      "joint": "shoulder blades",
      "cue": "Pull the shoulders down before the elbows bend.",
-     "why": "The shoulder blades then give the arms a firm base, and the lower trapezius helps.",
+     "why": "The shoulder blades then give the arms a firm base.",
      "refs": [
       "ace-lat-pulldown",
-      "cools2007"
+      "nasm-lat-pulldown"
      ]
     },
     {
      "joint": "elbows",
      "cue": "Think of the elbows, not the hands: drive them down to your ribs.",
-     "why": "Beginners who were coached to use the lats had more lat activity.",
+     "why": "The lats pull the upper arms down to the sides. The hands only hold the handle.",
      "refs": [
-      "snyder2009",
-      "nasm-lat-pulldown"
+      "nasm-lat-pulldown",
+      "ace-lat-pulldown"
      ]
     },
     {
@@ -305,7 +300,7 @@
      "phase": "Squeeze",
      "looks": "The arms bend, but the shoulders stay up near the ears.",
      "fix": "Pull the shoulders down first, then bend the elbows.",
-     "why": "The upper trapezius takes over, and the lower back muscles of the shoulder blade do less.",
+     "why": "The shoulder blades must go down first, so that they hold the shoulders firm during the pull.",
      "pose": {
       "scapula": {
        "elevation": 2.1,
@@ -341,7 +336,7 @@
      },
      "refs": [
       "ace-lat-pulldown",
-      "jfmk2017-pulling"
+      "nasm-lat-pulldown"
      ]
     }
    ],
@@ -437,8 +432,8 @@
      "note": "The bar is at your upper chest. The elbows are down, under the hands.",
      "refs": [
       "andersen2014",
-      "bb-close-pulldown",
-      "ace-lat-pulldown"
+      "ace-lat-pulldown",
+      "nasm-lat-pulldown"
      ]
     },
     {
@@ -526,7 +521,7 @@
     },
     {
      "phase": "Squeeze",
-     "text": "Stop when the bar is at your upper chest. Squeeze for a moment."
+     "text": "Stop when the bar is just in front of your upper chest. Squeeze for a moment."
     },
     {
      "phase": "Return",
@@ -537,27 +532,27 @@
     {
      "joint": "grip",
      "cue": "Keep the hands closer than the shoulders, but not touching.",
-     "why": "Narrow and medium grips let people lift slightly more than a wide grip, with similar lat activity.",
+     "why": "This is the usual width of the close grip. It is not better for the lats than other widths. Choose it for comfort.",
      "refs": [
-      "andersen2014"
+      "bb-close-pulldown"
      ]
     },
     {
      "joint": "shoulder blades",
      "cue": "Pull the shoulders down before the elbows bend.",
-     "why": "The shoulder blades then give the arms a firm base, and the lower trapezius helps.",
+     "why": "The shoulder blades then give the arms a firm base.",
      "refs": [
       "ace-lat-pulldown",
-      "cools2007"
+      "nasm-lat-pulldown"
      ]
     },
     {
      "joint": "elbows",
      "cue": "Think of the elbows, not the hands: drive them down to your ribs.",
-     "why": "Beginners who were coached to use the lats had more lat activity.",
+     "why": "The lats pull the upper arms down to the sides. The hands only hold the handle.",
      "refs": [
-      "snyder2009",
-      "nasm-lat-pulldown"
+      "nasm-lat-pulldown",
+      "ace-lat-pulldown"
      ]
     },
     {
@@ -603,7 +598,7 @@
      "phase": "Squeeze",
      "looks": "The arms bend, but the shoulders stay up near the ears.",
      "fix": "Pull the shoulders down first, then bend the elbows.",
-     "why": "The upper trapezius takes over, and the lower back muscles of the shoulder blade do less.",
+     "why": "The shoulder blades must go down first, so that they hold the shoulders firm during the pull.",
      "pose": {
       "scapula": {
        "elevation": 2.1,
@@ -639,7 +634,7 @@
      },
      "refs": [
       "ace-lat-pulldown",
-      "jfmk2017-pulling"
+      "nasm-lat-pulldown"
      ]
     }
    ],
@@ -732,7 +727,7 @@
       "elevation": -0.5,
       "upRot": 10
      },
-     "note": "The bar is at your upper chest. The elbows are down at your sides.",
+     "note": "The bar is just in front of your upper chest. The elbows are down at your sides.",
      "refs": [
       "bb-close-pulldown",
       "ace-lat-pulldown",
@@ -845,19 +840,18 @@
     {
      "joint": "elbows",
      "cue": "Keep the elbows close to your ribs.",
-     "why": "The palms-up grip lets the elbows travel in front of the body.",
+     "why": "With the palms toward you, the upper arms move in front of the body and not out to the side.",
      "refs": [
-      "sweat-underhand-pulldown",
-      "nasm-lat-pulldown"
+      "prinold2016"
      ]
     },
     {
      "joint": "shoulder blades",
      "cue": "Pull the shoulders down before the elbows bend.",
-     "why": "The shoulder blades then give the arms a firm base, and the lower trapezius helps.",
+     "why": "The shoulder blades then give the arms a firm base.",
      "refs": [
       "ace-lat-pulldown",
-      "cools2007"
+      "nasm-lat-pulldown"
      ]
     },
     {
@@ -903,7 +897,7 @@
      "phase": "Squeeze",
      "looks": "The arms bend, but the shoulders stay up near the ears.",
      "fix": "Pull the shoulders down first, then bend the elbows.",
-     "why": "The upper trapezius takes over, and the lower back muscles of the shoulder blade do less.",
+     "why": "The shoulder blades must go down first, so that they hold the shoulders firm during the pull.",
      "pose": {
       "scapula": {
        "elevation": 2.1,
@@ -939,7 +933,7 @@
      },
      "refs": [
       "ace-lat-pulldown",
-      "jfmk2017-pulling"
+      "nasm-lat-pulldown"
      ]
     }
    ],
@@ -1034,9 +1028,9 @@
      },
      "note": "The bar is at your upper chest. The elbows are down at your sides.",
      "refs": [
-      "sweat-underhand-pulldown",
       "lehman2004",
-      "ace-lat-pulldown"
+      "ace-lat-pulldown",
+      "nasm-lat-pulldown"
      ]
     },
     {
@@ -1143,19 +1137,18 @@
     {
      "joint": "elbows",
      "cue": "Keep the elbows close to your ribs.",
-     "why": "The palms-up grip lets the elbows travel in front of the body.",
+     "why": "With the palms toward you, the upper arms move in front of the body and not out to the side.",
      "refs": [
-      "sweat-underhand-pulldown",
-      "nasm-lat-pulldown"
+      "prinold2016"
      ]
     },
     {
      "joint": "shoulder blades",
      "cue": "Pull the shoulders down before the elbows bend.",
-     "why": "The shoulder blades then give the arms a firm base, and the lower trapezius helps.",
+     "why": "The shoulder blades then give the arms a firm base.",
      "refs": [
       "ace-lat-pulldown",
-      "cools2007"
+      "nasm-lat-pulldown"
      ]
     },
     {
@@ -1201,7 +1194,7 @@
      "phase": "Squeeze",
      "looks": "The arms bend, but the shoulders stay up near the ears.",
      "fix": "Pull the shoulders down first, then bend the elbows.",
-     "why": "The upper trapezius takes over, and the lower back muscles of the shoulder blade do less.",
+     "why": "The shoulder blades must go down first, so that they hold the shoulders firm during the pull.",
      "pose": {
       "scapula": {
        "elevation": 2.1,
@@ -1237,7 +1230,7 @@
      },
      "refs": [
       "ace-lat-pulldown",
-      "jfmk2017-pulling"
+      "nasm-lat-pulldown"
      ]
     }
    ],
@@ -1333,8 +1326,8 @@
      "note": "The bar is just in front of your chest. The elbows are down at your sides.",
      "refs": [
       "barbend-reverse-pulldown",
-      "sweat-underhand-pulldown",
-      "ace-lat-pulldown"
+      "ace-lat-pulldown",
+      "nasm-lat-pulldown"
      ]
     },
     {
@@ -1441,10 +1434,10 @@
     {
      "joint": "shoulder blades",
      "cue": "Pull the shoulders down before the elbows bend.",
-     "why": "The shoulder blades then give the arms a firm base, and the lower trapezius helps.",
+     "why": "The shoulder blades then give the arms a firm base.",
      "refs": [
       "ace-lat-pulldown",
-      "cools2007"
+      "nasm-lat-pulldown"
      ]
     },
     {
@@ -1498,7 +1491,7 @@
      "phase": "Squeeze",
      "looks": "The arms bend, but the shoulders stay up near the ears.",
      "fix": "Pull the shoulders down first, then bend the elbows.",
-     "why": "The upper trapezius takes over, and the lower back muscles of the shoulder blade do less.",
+     "why": "The shoulder blades must go down first, so that they hold the shoulders firm during the pull.",
      "pose": {
       "scapula": {
        "elevation": 2.1,
@@ -1534,7 +1527,7 @@
      },
      "refs": [
       "ace-lat-pulldown",
-      "jfmk2017-pulling"
+      "nasm-lat-pulldown"
      ]
     }
    ],
@@ -1629,9 +1622,9 @@
      },
      "note": "The handle is just in front of your upper chest. The elbows are down at your sides.",
      "refs": [
-      "sweat-vbar-pulldown",
       "signorile2002",
-      "sperandei2009"
+      "ace-lat-pulldown",
+      "nasm-lat-pulldown"
      ]
     },
     {
@@ -1715,11 +1708,11 @@
     },
     {
      "phase": "Pull",
-     "text": "Drive the elbows down. The handles comes down close to you."
+     "text": "Drive the elbows down. The handles come down close to you."
     },
     {
      "phase": "Squeeze",
-     "text": "Stop when the handles is beside your upper chest. Squeeze for a moment."
+     "text": "Stop when the handles are beside your upper chest. Squeeze for a moment."
     },
     {
      "phase": "Return",
@@ -1738,19 +1731,19 @@
     {
      "joint": "shoulder blades",
      "cue": "Pull the shoulders down before the elbows bend.",
-     "why": "The shoulder blades then give the arms a firm base, and the lower trapezius helps.",
+     "why": "The shoulder blades then give the arms a firm base.",
      "refs": [
       "ace-lat-pulldown",
-      "cools2007"
+      "nasm-lat-pulldown"
      ]
     },
     {
      "joint": "elbows",
      "cue": "Think of the elbows, not the hands: drive them down to your ribs.",
-     "why": "Beginners who were coached to use the lats had more lat activity.",
+     "why": "The lats pull the upper arms down to the sides. The hands only hold the handle.",
      "refs": [
-      "snyder2009",
-      "nasm-lat-pulldown"
+      "nasm-lat-pulldown",
+      "ace-lat-pulldown"
      ]
     },
     {
@@ -1796,7 +1789,7 @@
      "phase": "Squeeze",
      "looks": "The arms bend, but the shoulders stay up near the ears.",
      "fix": "Pull the shoulders down first, then bend the elbows.",
-     "why": "The upper trapezius takes over, and the lower back muscles of the shoulder blade do less.",
+     "why": "The shoulder blades must go down first, so that they hold the shoulders firm during the pull.",
      "pose": {
       "scapula": {
        "elevation": 2.1,
@@ -1832,7 +1825,7 @@
      },
      "refs": [
       "ace-lat-pulldown",
-      "jfmk2017-pulling"
+      "nasm-lat-pulldown"
      ]
     }
    ],
@@ -1928,8 +1921,8 @@
      "note": "The handles are beside your upper chest. The elbows are down at your sides.",
      "refs": [
       "jfmk2025-pulldown",
-      "barbend-neutral-pulldown",
-      "ace-lat-pulldown"
+      "ace-lat-pulldown",
+      "nasm-lat-pulldown"
      ]
     },
     {
@@ -2013,11 +2006,11 @@
     },
     {
      "phase": "Pull",
-     "text": "Drive the elbows down. The handles comes down close to you."
+     "text": "Drive the elbows down. The handles come down close to you."
     },
     {
      "phase": "Squeeze",
-     "text": "Stop when the handles is beside your upper chest. Squeeze for a moment."
+     "text": "Stop when the handles are beside your upper chest. Squeeze for a moment."
     },
     {
      "phase": "Return",
@@ -2036,19 +2029,19 @@
     {
      "joint": "shoulder blades",
      "cue": "Pull the shoulders down before the elbows bend.",
-     "why": "The shoulder blades then give the arms a firm base, and the lower trapezius helps.",
+     "why": "The shoulder blades then give the arms a firm base.",
      "refs": [
       "ace-lat-pulldown",
-      "cools2007"
+      "nasm-lat-pulldown"
      ]
     },
     {
      "joint": "elbows",
      "cue": "Think of the elbows, not the hands: drive them down to your ribs.",
-     "why": "Beginners who were coached to use the lats had more lat activity.",
+     "why": "The lats pull the upper arms down to the sides. The hands only hold the handle.",
      "refs": [
-      "snyder2009",
-      "nasm-lat-pulldown"
+      "nasm-lat-pulldown",
+      "ace-lat-pulldown"
      ]
     },
     {
@@ -2094,7 +2087,7 @@
      "phase": "Squeeze",
      "looks": "The arms bend, but the shoulders stay up near the ears.",
      "fix": "Pull the shoulders down first, then bend the elbows.",
-     "why": "The upper trapezius takes over, and the lower back muscles of the shoulder blade do less.",
+     "why": "The shoulder blades must go down first, so that they hold the shoulders firm during the pull.",
      "pose": {
       "scapula": {
        "elevation": 2.1,
@@ -2130,7 +2123,7 @@
      },
      "refs": [
       "ace-lat-pulldown",
-      "jfmk2017-pulling"
+      "nasm-lat-pulldown"
      ]
     }
    ],
@@ -2226,8 +2219,8 @@
      "note": "The handles are level with your upper chest. The elbows are down, close to your sides.",
      "refs": [
       "jfmk2025-pulldown",
-      "barbend-neutral-pulldown",
-      "ace-lat-pulldown"
+      "ace-lat-pulldown",
+      "nasm-lat-pulldown"
      ]
     },
     {
@@ -2294,7 +2287,7 @@
    "id": "rope",
    "name": "Rope pulldown",
    "match": "rope attachment",
-   "change": "A rope puts the palms face to face. The ends of the rope can move apart at the chest.",
+   "change": "A rope puts the palms face to face. They stay that way from the top to the chest.",
    "setup": [
     "Set the thigh pad so that it presses firmly on your thighs. Put both feet flat.",
     "Hang the rope on the cable. Hold one end in each hand, above the knob, with the palms facing each other.",
@@ -2315,7 +2308,7 @@
     },
     {
      "phase": "Squeeze",
-     "text": "Stop when the rope is beside your upper chest, with its ends apart. Squeeze for a moment."
+     "text": "Stop when the rope is in front of your upper chest. Squeeze for a moment."
     },
     {
      "phase": "Return",
@@ -2325,28 +2318,29 @@
    "cues": [
     {
      "joint": "hands",
-     "cue": "Move the ends of the rope apart as they come to the chest.",
-     "why": "The hands then pass on each side of the chin and the elbows can come to your sides.",
+     "cue": "Keep the palms facing each other from the top to the chest.",
+     "why": "The hands do not turn, so the wrists stay in line with the forearms.",
      "refs": [
+      "jefit-rope-pulldown",
       "barbend-neutral-pulldown"
      ]
     },
     {
      "joint": "shoulder blades",
      "cue": "Pull the shoulders down before the elbows bend.",
-     "why": "The shoulder blades then give the arms a firm base, and the lower trapezius helps.",
+     "why": "The shoulder blades then give the arms a firm base.",
      "refs": [
       "ace-lat-pulldown",
-      "cools2007"
+      "nasm-lat-pulldown"
      ]
     },
     {
      "joint": "elbows",
      "cue": "Think of the elbows, not the hands: drive them down to your ribs.",
-     "why": "Beginners who were coached to use the lats had more lat activity.",
+     "why": "The lats pull the upper arms down to the sides. The hands only hold the handle.",
      "refs": [
-      "snyder2009",
-      "nasm-lat-pulldown"
+      "nasm-lat-pulldown",
+      "ace-lat-pulldown"
      ]
     },
     {
@@ -2392,7 +2386,7 @@
      "phase": "Squeeze",
      "looks": "The arms bend, but the shoulders stay up near the ears.",
      "fix": "Pull the shoulders down first, then bend the elbows.",
-     "why": "The upper trapezius takes over, and the lower back muscles of the shoulder blade do less.",
+     "why": "The shoulder blades must go down first, so that they hold the shoulders firm during the pull.",
      "pose": {
       "scapula": {
        "elevation": 2.1,
@@ -2428,7 +2422,7 @@
      },
      "refs": [
       "ace-lat-pulldown",
-      "jfmk2017-pulling"
+      "nasm-lat-pulldown"
      ]
     }
    ],
@@ -2521,11 +2515,11 @@
       "elevation": -0.5,
       "upRot": 10
      },
-     "note": "The rope ends are apart, beside your upper chest. The elbows are down at your sides.",
+     "note": "The hands are in front of your upper chest, palms facing each other. The elbows are down at your sides.",
      "refs": [
       "jefit-rope-pulldown",
-      "barbend-neutral-pulldown",
-      "ace-lat-pulldown"
+      "ace-lat-pulldown",
+      "nasm-lat-pulldown"
      ]
     },
     {
@@ -2659,7 +2653,7 @@
      "name": "Head pushed forward",
      "phase": "Squeeze",
      "looks": "The chin drops to the chest to let the bar pass.",
-     "fix": "Lean the whole trunk forward a little. Stop the bar at ear height or use the front pulldown.",
+     "fix": "Lean the whole trunk forward a little and keep the neck in line with it. If the bar cannot pass, use the front pulldown.",
      "why": "The neck bends hard while the arms pull.",
      "pose": {
       "neck": 32
@@ -2679,7 +2673,7 @@
      "phase": "Squeeze",
      "looks": "The arms bend, but the shoulders stay up near the ears.",
      "fix": "Pull the shoulders down first, then bend the elbows.",
-     "why": "The upper trapezius takes over, and the lower back muscles of the shoulder blade do less.",
+     "why": "The shoulder blades must go down first, so that they hold the shoulders firm during the pull.",
      "pose": {
       "scapula": {
        "elevation": 2.1,
@@ -2702,7 +2696,7 @@
      "name": "Half reps",
      "phase": "Squeeze",
      "looks": "The bar stops at the top of the head.",
-     "fix": "Use less weight and finish each rep at the chest. Straighten the arms at the top.",
+     "fix": "Use less weight and bring the bar close to the back of the neck, or use the front pulldown.",
      "why": "A short pull trains the lats through only a part of their range.",
      "pose": {
       "elbowFlex": -65,
@@ -2713,8 +2707,7 @@
       "bad": "< 80 at the chest"
      },
      "refs": [
-      "ace-lat-pulldown",
-      "jfmk2017-pulling"
+      "bb-behind-neck-pulldown"
      ]
     }
    ],
@@ -2927,19 +2920,19 @@
     {
      "joint": "elbows",
      "cue": "Think of the elbows, not the hands: drive them down to your ribs.",
-     "why": "Beginners who were coached to use the lats had more lat activity.",
+     "why": "The lats pull the upper arms down to the sides. The hands only hold the handle.",
      "refs": [
-      "snyder2009",
-      "nasm-lat-pulldown"
+      "nasm-lat-pulldown",
+      "ace-lat-pulldown"
      ]
     },
     {
      "joint": "shoulder blades",
      "cue": "Pull the shoulders down before the elbows bend.",
-     "why": "The shoulder blades then give the arms a firm base, and the lower trapezius helps.",
+     "why": "The shoulder blades then give the arms a firm base.",
      "refs": [
       "ace-lat-pulldown",
-      "cools2007"
+      "nasm-lat-pulldown"
      ]
     }
    ],
@@ -2973,11 +2966,11 @@
     },
     {
      "id": "shrug",
-     "name": "Shoulders stay up",
+     "name": "Shoulder stays up",
      "phase": "Squeeze",
-     "looks": "The arms bend, but the shoulders stay up near the ears.",
-     "fix": "Pull the shoulders down first, then bend the elbows.",
-     "why": "The upper trapezius takes over, and the lower back muscles of the shoulder blade do less.",
+     "looks": "The arm bends, but the shoulder stays up near the ear.",
+     "fix": "Pull the shoulder down first, then bend the elbow.",
+     "why": "The shoulder blades must go down first, so that they hold the shoulders firm during the pull.",
      "pose": {
       "scapula": {
        "elevation": 2.1,
@@ -3013,7 +3006,7 @@
      },
      "refs": [
       "ace-lat-pulldown",
-      "jfmk2017-pulling"
+      "nasm-lat-pulldown"
      ]
     }
    ],
@@ -3109,8 +3102,8 @@
      "note": "The handle is beside your upper chest and the elbow is at your side. The chest still faces forward.",
      "refs": [
       "legion-onearm-pulldown",
-      "barbend-onearm-pulldown",
-      "puregym-onearm-pulldown"
+      "ace-lat-pulldown",
+      "nasm-lat-pulldown"
      ]
     },
     {
@@ -3194,7 +3187,7 @@
     },
     {
      "phase": "Pull",
-     "text": "Drive the elbows down. The handle comes down close to you."
+     "text": "Drive one elbow down. The handle comes down close to you."
     },
     {
      "phase": "Squeeze",
@@ -3217,8 +3210,8 @@
     },
     {
      "joint": "other arm",
-     "cue": "Keep the other arm long and still.",
-     "why": "It holds its own weight while the first arm works.",
+     "cue": "Pull with one arm at a time. The other arm waits at the top.",
+     "why": "Each arm then does its own full rep.",
      "refs": [
       "eleiko-alt-pulldown"
      ]
@@ -3226,19 +3219,19 @@
     {
      "joint": "elbows",
      "cue": "Think of the elbows, not the hands: drive them down to your ribs.",
-     "why": "Beginners who were coached to use the lats had more lat activity.",
+     "why": "The lats pull the upper arms down to the sides. The hands only hold the handle.",
      "refs": [
-      "snyder2009",
-      "nasm-lat-pulldown"
+      "nasm-lat-pulldown",
+      "ace-lat-pulldown"
      ]
     },
     {
      "joint": "shoulder blades",
      "cue": "Pull the shoulders down before the elbows bend.",
-     "why": "The shoulder blades then give the arms a firm base, and the lower trapezius helps.",
+     "why": "The shoulder blades then give the arms a firm base.",
      "refs": [
       "ace-lat-pulldown",
-      "cools2007"
+      "nasm-lat-pulldown"
      ]
     }
    ],
@@ -3272,11 +3265,11 @@
     },
     {
      "id": "shrug",
-     "name": "Shoulders stay up",
+     "name": "Shoulder stays up",
      "phase": "Squeeze",
-     "looks": "The arms bend, but the shoulders stay up near the ears.",
-     "fix": "Pull the shoulders down first, then bend the elbows.",
-     "why": "The upper trapezius takes over, and the lower back muscles of the shoulder blade do less.",
+     "looks": "The arm bends, but the shoulder stays up near the ear.",
+     "fix": "Pull the shoulder down first, then bend the elbow.",
+     "why": "The shoulder blades must go down first, so that they hold the shoulders firm during the pull.",
      "pose": {
       "scapula": {
        "elevation": 2.1,
@@ -3312,7 +3305,7 @@
      },
      "refs": [
       "ace-lat-pulldown",
-      "jfmk2017-pulling"
+      "nasm-lat-pulldown"
      ]
     }
    ],
@@ -3440,8 +3433,8 @@
      "note": "The handle is in front of the shoulder and the elbow is at the ribs. The other arm waits at the top.",
      "refs": [
       "eleiko-alt-pulldown",
-      "barbend-onearm-pulldown",
-      "ace-lat-pulldown"
+      "ace-lat-pulldown",
+      "nasm-lat-pulldown"
      ]
     },
     {
@@ -3624,8 +3617,8 @@
      "note": "The handle is in front of the shoulder and the elbow is at the ribs. The other arm waits at the top.",
      "refs": [
       "eleiko-alt-pulldown",
-      "barbend-onearm-pulldown",
-      "ace-lat-pulldown"
+      "ace-lat-pulldown",
+      "nasm-lat-pulldown"
      ]
     },
     {
@@ -3733,11 +3726,11 @@
     },
     {
      "phase": "Pull",
-     "text": "Drive the elbows down. The handles comes down close to you."
+     "text": "Drive the elbows down. The handles come down close to you."
     },
     {
      "phase": "Squeeze",
-     "text": "Stop when the handles is beside your upper chest. Squeeze for a moment."
+     "text": "Stop when the handles are in front of your shoulders. Squeeze for a moment."
     },
     {
      "phase": "Return",
@@ -3756,19 +3749,19 @@
     {
      "joint": "elbows",
      "cue": "Think of the elbows, not the hands: drive them down to your ribs.",
-     "why": "Beginners who were coached to use the lats had more lat activity.",
+     "why": "The lats pull the upper arms down to the sides. The hands only hold the handle.",
      "refs": [
-      "snyder2009",
-      "nasm-lat-pulldown"
+      "nasm-lat-pulldown",
+      "ace-lat-pulldown"
      ]
     },
     {
      "joint": "shoulder blades",
      "cue": "Pull the shoulders down before the elbows bend.",
-     "why": "The shoulder blades then give the arms a firm base, and the lower trapezius helps.",
+     "why": "The shoulder blades then give the arms a firm base.",
      "refs": [
       "ace-lat-pulldown",
-      "cools2007"
+      "nasm-lat-pulldown"
      ]
     },
     {
@@ -3814,7 +3807,7 @@
      "phase": "Squeeze",
      "looks": "The arms bend, but the shoulders stay up near the ears.",
      "fix": "Pull the shoulders down first, then bend the elbows.",
-     "why": "The upper trapezius takes over, and the lower back muscles of the shoulder blade do less.",
+     "why": "The shoulder blades must go down first, so that they hold the shoulders firm during the pull.",
      "pose": {
       "scapula": {
        "elevation": 2.1,
@@ -3850,7 +3843,7 @@
      },
      "refs": [
       "ace-lat-pulldown",
-      "jfmk2017-pulling"
+      "nasm-lat-pulldown"
      ]
     }
    ],
@@ -3943,10 +3936,10 @@
       "elevation": -0.5,
       "upRot": 10
      },
-     "note": "The handles are beside your upper chest, palms facing in. The elbows are at your sides.",
+     "note": "The handles are in front of your shoulders, palms facing in. The elbows are at your sides.",
      "refs": [
       "fitbod-crossover-pulldown",
-      "puregym-kneeling-pulldown",
+      "ace-lat-pulldown",
       "nasm-lat-pulldown"
      ]
     },
@@ -4031,11 +4024,11 @@
     },
     {
      "phase": "Pull",
-     "text": "Drive the elbows down. The handles comes down close to you."
+     "text": "Drive the elbows down. The handles come down close to you."
     },
     {
      "phase": "Squeeze",
-     "text": "Stop when the handles is beside your upper chest. Squeeze for a moment."
+     "text": "Stop when the handles are beside your upper chest. Squeeze for a moment."
     },
     {
      "phase": "Return",
@@ -4062,10 +4055,10 @@
     {
      "joint": "shoulder blades",
      "cue": "Pull the shoulders down before the elbows bend.",
-     "why": "The shoulder blades then give the arms a firm base, and the lower trapezius helps.",
+     "why": "The shoulder blades then give the arms a firm base.",
      "refs": [
       "ace-lat-pulldown",
-      "cools2007"
+      "nasm-lat-pulldown"
      ]
     },
     {
@@ -4110,7 +4103,7 @@
      "phase": "Squeeze",
      "looks": "The arms bend, but the shoulders stay up near the ears.",
      "fix": "Pull the shoulders down first, then bend the elbows.",
-     "why": "The upper trapezius takes over, and the lower back muscles of the shoulder blade do less.",
+     "why": "The shoulder blades must go down first, so that they hold the shoulders firm during the pull.",
      "pose": {
       "scapula": {
        "elevation": 2.1,
@@ -4133,11 +4126,11 @@
      "id": "short",
      "name": "Half reps",
      "phase": "Squeeze",
-     "looks": "The handle stops in front of the face.",
+     "looks": "The handle stops above the head, with the arms still crossed.",
      "fix": "Use less weight and finish each rep at the chest. Straighten the arms at the top.",
      "why": "A short pull trains the lats through only a part of their range.",
      "pose": {
-      "elbowFlex": -35,
+      "elbowFlex": -100,
       "shoulderFlex": 60
      },
      "detect": {
@@ -4146,7 +4139,7 @@
      },
      "refs": [
       "ace-lat-pulldown",
-      "jfmk2017-pulling"
+      "nasm-lat-pulldown"
      ]
     }
    ],
@@ -4207,7 +4200,7 @@
      "kneeFlex": 90,
      "shoulderFlex": 95,
      "shoulderAbd": 40,
-     "elbowFlex": 94,
+     "elbowFlex": 57,
      "forearm": 80,
      "wristExt": 0,
      "scapula": {
@@ -4255,7 +4248,7 @@
      "kneeFlex": 90,
      "shoulderFlex": 95,
      "shoulderAbd": 40,
-     "elbowFlex": 94,
+     "elbowFlex": 57,
      "forearm": 80,
      "wristExt": 0,
      "scapula": {
@@ -4359,10 +4352,10 @@
     {
      "joint": "elbows",
      "cue": "Think of the elbows, not the hands: drive them down to your ribs.",
-     "why": "Beginners who were coached to use the lats had more lat activity.",
+     "why": "The lats pull the upper arms down to the sides. The hands only hold the handle.",
      "refs": [
-      "snyder2009",
-      "nasm-lat-pulldown"
+      "nasm-lat-pulldown",
+      "ace-lat-pulldown"
      ]
     },
     {
@@ -4405,11 +4398,11 @@
     },
     {
      "id": "shrug",
-     "name": "Shoulders stay up",
+     "name": "Shoulder stays up",
      "phase": "Squeeze",
-     "looks": "The arms bend, but the shoulders stay up near the ears.",
-     "fix": "Pull the shoulders down first, then bend the elbows.",
-     "why": "The upper trapezius takes over, and the lower back muscles of the shoulder blade do less.",
+     "looks": "The arm bends, but the shoulder stays up near the ear.",
+     "fix": "Pull the shoulder down first, then bend the elbow.",
+     "why": "The shoulder blades must go down first, so that they hold the shoulders firm during the pull.",
      "pose": {
       "scapula": {
        "elevation": 2.1,
@@ -4445,7 +4438,7 @@
      },
      "refs": [
       "ace-lat-pulldown",
-      "jfmk2017-pulling"
+      "nasm-lat-pulldown"
      ]
     }
    ],
@@ -4541,8 +4534,8 @@
      "note": "The handle is beside your upper chest and the palm has turned in. The elbow is at your side.",
      "refs": [
       "bb-kneeling-onearm",
-      "puregym-kneeling-pulldown",
-      "barbend-onearm-pulldown"
+      "ace-lat-pulldown",
+      "nasm-lat-pulldown"
      ]
     },
     {
@@ -4613,12 +4606,12 @@
    "setup": [
     "Set the knee pad so that it holds your thighs. Put both feet flat.",
     "Set the seat so that you can just reach the handles with straight arms.",
-    "Hold the handles with the palms forward, wider than your shoulders. Sit tall."
+    "Hold the handles with the palms forward, wider than your shoulders. Lean slightly forward from the hips."
    ],
    "steps": [
     {
      "phase": "Top",
-     "text": "Arms straight overhead, palms forward. Sit tall with the thighs under the pad."
+     "text": "Arms straight overhead, palms forward. Lean slightly forward, with the thighs under the pad."
     },
     {
      "phase": "Set",
@@ -4626,11 +4619,11 @@
     },
     {
      "phase": "Pull",
-     "text": "Drive the elbows down. The handles comes down close to you."
+     "text": "Drive the elbows down. The handles come down close to you."
     },
     {
      "phase": "Squeeze",
-     "text": "Stop when the handles is level with your upper chest. Squeeze for a moment."
+     "text": "Stop when the handles are level with your upper chest. Squeeze for a moment."
     },
     {
      "phase": "Return",
@@ -4641,28 +4634,28 @@
     {
      "joint": "elbows",
      "cue": "Think of the elbows, not the hands: drive them down to your ribs.",
-     "why": "Beginners who were coached to use the lats had more lat activity.",
+     "why": "The lats pull the upper arms down to the sides. The hands only hold the handle.",
      "refs": [
-      "snyder2009",
-      "nasm-lat-pulldown"
+      "nasm-lat-pulldown",
+      "ace-lat-pulldown"
      ]
     },
     {
      "joint": "shoulder blades",
      "cue": "Pull the shoulders down before the elbows bend.",
-     "why": "The shoulder blades then give the arms a firm base, and the lower trapezius helps.",
+     "why": "The shoulder blades then give the arms a firm base.",
      "refs": [
       "ace-lat-pulldown",
-      "cools2007"
+      "nasm-lat-pulldown"
      ]
     },
     {
      "joint": "trunk",
-     "cue": "Sit tall and keep the trunk still.",
-     "why": "A swing of the trunk takes work from the lats.",
+     "cue": "Lean slightly forward from the hips and keep the trunk still.",
+     "why": "The handles then travel over the shoulders, and the lats do the work.",
      "refs": [
-      "nasm-lat-pulldown",
-      "ace-lat-pulldown"
+      "hammer-front-pulldown",
+      "nasm-lat-pulldown"
      ]
     },
     {
@@ -4707,7 +4700,7 @@
      "phase": "Squeeze",
      "looks": "The arms bend, but the shoulders stay up near the ears.",
      "fix": "Pull the shoulders down first, then bend the elbows.",
-     "why": "The upper trapezius takes over, and the lower back muscles of the shoulder blade do less.",
+     "why": "The shoulder blades must go down first, so that they hold the shoulders firm during the pull.",
      "pose": {
       "scapula": {
        "elevation": 2.1,
@@ -4743,7 +4736,7 @@
      },
      "refs": [
       "ace-lat-pulldown",
-      "jfmk2017-pulling"
+      "nasm-lat-pulldown"
      ]
     }
    ],
@@ -4751,7 +4744,7 @@
     {
      "t": 0,
      "phase": "Top",
-     "trunk": 0,
+     "trunk": 8,
      "neck": 0,
      "hipFlex": 100,
      "kneeFlex": 90,
@@ -4765,7 +4758,7 @@
       "elevation": 0.8,
       "upRot": 50
      },
-     "note": "Arms straight overhead, palms forward. Sit tall with the thighs under the pad.",
+     "note": "Arms straight overhead, palms forward. Lean slightly forward, with the thighs under the pad.",
      "refs": [
       "hammer-front-pulldown",
       "ace-lat-pulldown",
@@ -4775,7 +4768,7 @@
     {
      "t": 0.12,
      "phase": "Set",
-     "trunk": 0,
+     "trunk": 8,
      "neck": 0,
      "hipFlex": 100,
      "kneeFlex": 90,
@@ -4798,7 +4791,7 @@
     {
      "t": 0.24,
      "phase": "Pull",
-     "trunk": 0,
+     "trunk": 8,
      "neck": 0,
      "hipFlex": 100,
      "kneeFlex": 90,
@@ -4822,7 +4815,7 @@
     {
      "t": 0.36,
      "phase": "Squeeze",
-     "trunk": 0,
+     "trunk": 8,
      "neck": 0,
      "hipFlex": 100,
      "kneeFlex": 90,
@@ -4846,7 +4839,7 @@
     {
      "t": 0.6,
      "phase": "Return",
-     "trunk": 0,
+     "trunk": 8,
      "neck": 0,
      "hipFlex": 100,
      "kneeFlex": 90,
@@ -4869,7 +4862,7 @@
     },
     {
      "t": 0.82,
-     "trunk": 0,
+     "trunk": 8,
      "neck": 0,
      "hipFlex": 100,
      "kneeFlex": 90,
@@ -4886,7 +4879,7 @@
     },
     {
      "t": 1.0,
-     "trunk": 0,
+     "trunk": 8,
      "neck": 0,
      "hipFlex": 100,
      "kneeFlex": 90,
@@ -4911,12 +4904,12 @@
    "setup": [
     "Set the knee pad so that it holds your thighs. Put both feet flat.",
     "Set the seat so that you can just reach the handles with straight arms.",
-    "Hold the handles with the palms toward you, at shoulder width. Sit tall."
+    "Hold the handles with the palms toward you, at shoulder width. Lean slightly forward from the hips."
    ],
    "steps": [
     {
      "phase": "Top",
-     "text": "Arms straight overhead, palms toward you. Sit tall with the thighs under the pad."
+     "text": "Arms straight overhead, palms toward you. Lean slightly forward, with the thighs under the pad."
     },
     {
      "phase": "Set",
@@ -4924,11 +4917,11 @@
     },
     {
      "phase": "Pull",
-     "text": "Drive the elbows down. The handles comes down close to you."
+     "text": "Drive the elbows down. The handles come down close to you."
     },
     {
      "phase": "Squeeze",
-     "text": "Stop when the handles is level with your upper chest. Squeeze for a moment."
+     "text": "Stop when the handles are level with your upper chest. Squeeze for a moment."
     },
     {
      "phase": "Return",
@@ -4939,28 +4932,27 @@
     {
      "joint": "elbows",
      "cue": "Keep the elbows close to your ribs.",
-     "why": "The palms-up grip lets the elbows travel in front of the body.",
+     "why": "With the palms toward you, the upper arms move in front of the body and not out to the side.",
      "refs": [
-      "sweat-underhand-pulldown",
-      "nasm-lat-pulldown"
+      "prinold2016"
      ]
     },
     {
      "joint": "shoulder blades",
      "cue": "Pull the shoulders down before the elbows bend.",
-     "why": "The shoulder blades then give the arms a firm base, and the lower trapezius helps.",
+     "why": "The shoulder blades then give the arms a firm base.",
      "refs": [
       "ace-lat-pulldown",
-      "cools2007"
+      "nasm-lat-pulldown"
      ]
     },
     {
      "joint": "trunk",
-     "cue": "Sit tall and keep the trunk still.",
-     "why": "A swing of the trunk takes work from the lats.",
+     "cue": "Lean slightly forward from the hips and keep the trunk still.",
+     "why": "The handles then travel over the shoulders, and the lats do the work.",
      "refs": [
-      "nasm-lat-pulldown",
-      "ace-lat-pulldown"
+      "hammer-front-pulldown",
+      "nasm-lat-pulldown"
      ]
     }
    ],
@@ -4997,7 +4989,7 @@
      "phase": "Squeeze",
      "looks": "The arms bend, but the shoulders stay up near the ears.",
      "fix": "Pull the shoulders down first, then bend the elbows.",
-     "why": "The upper trapezius takes over, and the lower back muscles of the shoulder blade do less.",
+     "why": "The shoulder blades must go down first, so that they hold the shoulders firm during the pull.",
      "pose": {
       "scapula": {
        "elevation": 2.1,
@@ -5033,7 +5025,7 @@
      },
      "refs": [
       "ace-lat-pulldown",
-      "jfmk2017-pulling"
+      "nasm-lat-pulldown"
      ]
     }
    ],
@@ -5041,7 +5033,7 @@
     {
      "t": 0,
      "phase": "Top",
-     "trunk": 0,
+     "trunk": 8,
      "neck": 0,
      "hipFlex": 100,
      "kneeFlex": 90,
@@ -5055,7 +5047,7 @@
       "elevation": 0.8,
       "upRot": 50
      },
-     "note": "Arms straight overhead, palms toward you. Sit tall with the thighs under the pad.",
+     "note": "Arms straight overhead, palms toward you. Lean slightly forward, with the thighs under the pad.",
      "refs": [
       "lifefitness-front-pulldown",
       "hammer-front-pulldown",
@@ -5065,7 +5057,7 @@
     {
      "t": 0.12,
      "phase": "Set",
-     "trunk": 0,
+     "trunk": 8,
      "neck": 0,
      "hipFlex": 100,
      "kneeFlex": 90,
@@ -5088,7 +5080,7 @@
     {
      "t": 0.24,
      "phase": "Pull",
-     "trunk": 0,
+     "trunk": 8,
      "neck": 0,
      "hipFlex": 100,
      "kneeFlex": 90,
@@ -5112,7 +5104,7 @@
     {
      "t": 0.36,
      "phase": "Squeeze",
-     "trunk": 0,
+     "trunk": 8,
      "neck": 0,
      "hipFlex": 100,
      "kneeFlex": 90,
@@ -5129,14 +5121,14 @@
      "note": "The handles are level with your upper chest. The elbows are close to your ribs.",
      "refs": [
       "lifefitness-front-pulldown",
-      "hammer-front-pulldown",
-      "barbend-reverse-pulldown"
+      "ace-lat-pulldown",
+      "nasm-lat-pulldown"
      ]
     },
     {
      "t": 0.6,
      "phase": "Return",
-     "trunk": 0,
+     "trunk": 8,
      "neck": 0,
      "hipFlex": 100,
      "kneeFlex": 90,
@@ -5159,7 +5151,7 @@
     },
     {
      "t": 0.82,
-     "trunk": 0,
+     "trunk": 8,
      "neck": 0,
      "hipFlex": 100,
      "kneeFlex": 90,
@@ -5176,7 +5168,7 @@
     },
     {
      "t": 1.0,
-     "trunk": 0,
+     "trunk": 8,
      "neck": 0,
      "hipFlex": 100,
      "kneeFlex": 90,
@@ -5201,12 +5193,12 @@
    "setup": [
     "Set the knee pad so that it holds your thighs. Put both feet flat.",
     "Hold one handle with a wide grip, palm forward. Rest the free hand on your thigh.",
-    "Sit tall. Do all the reps on one side, then change sides."
+    "Lean slightly forward from the hips. Do all the reps on one side, then change sides."
    ],
    "steps": [
     {
      "phase": "Top",
-     "text": "Reach straight up and out with the working arm, palm forward. Sit tall. The free hand rests on the thigh."
+     "text": "Reach straight up and out with the working arm, palm forward. Lean slightly forward. The free hand rests on the thigh."
     },
     {
      "phase": "Set",
@@ -5238,19 +5230,19 @@
     {
      "joint": "elbows",
      "cue": "Think of the elbows, not the hands: drive them down to your ribs.",
-     "why": "Beginners who were coached to use the lats had more lat activity.",
+     "why": "The lats pull the upper arms down to the sides. The hands only hold the handle.",
      "refs": [
-      "snyder2009",
-      "nasm-lat-pulldown"
+      "nasm-lat-pulldown",
+      "ace-lat-pulldown"
      ]
     },
     {
      "joint": "shoulder blades",
      "cue": "Pull the shoulders down before the elbows bend.",
-     "why": "The shoulder blades then give the arms a firm base, and the lower trapezius helps.",
+     "why": "The shoulder blades then give the arms a firm base.",
      "refs": [
       "ace-lat-pulldown",
-      "cools2007"
+      "nasm-lat-pulldown"
      ]
     }
    ],
@@ -5284,11 +5276,11 @@
     },
     {
      "id": "shrug",
-     "name": "Shoulders stay up",
+     "name": "Shoulder stays up",
      "phase": "Squeeze",
-     "looks": "The arms bend, but the shoulders stay up near the ears.",
-     "fix": "Pull the shoulders down first, then bend the elbows.",
-     "why": "The upper trapezius takes over, and the lower back muscles of the shoulder blade do less.",
+     "looks": "The arm bends, but the shoulder stays up near the ear.",
+     "fix": "Pull the shoulder down first, then bend the elbow.",
+     "why": "The shoulder blades must go down first, so that they hold the shoulders firm during the pull.",
      "pose": {
       "scapula": {
        "elevation": 2.1,
@@ -5324,7 +5316,7 @@
      },
      "refs": [
       "ace-lat-pulldown",
-      "jfmk2017-pulling"
+      "nasm-lat-pulldown"
      ]
     }
    ],
@@ -5332,7 +5324,7 @@
     {
      "t": 0,
      "phase": "Top",
-     "trunk": 0,
+     "trunk": 8,
      "neck": 0,
      "hipFlex": 100,
      "kneeFlex": 90,
@@ -5346,7 +5338,7 @@
       "elevation": 0.8,
       "upRot": 50
      },
-     "note": "Reach straight up and out with the working arm, palm forward. Sit tall. The free hand rests on the thigh.",
+     "note": "Reach straight up and out with the working arm, palm forward. Lean slightly forward. The free hand rests on the thigh.",
      "refs": [
       "hammer-front-pulldown",
       "legion-onearm-pulldown",
@@ -5356,7 +5348,7 @@
     {
      "t": 0.12,
      "phase": "Set",
-     "trunk": 0,
+     "trunk": 8,
      "neck": 0,
      "hipFlex": 100,
      "kneeFlex": 90,
@@ -5379,7 +5371,7 @@
     {
      "t": 0.24,
      "phase": "Pull",
-     "trunk": 0,
+     "trunk": 8,
      "neck": 0,
      "hipFlex": 100,
      "kneeFlex": 90,
@@ -5403,7 +5395,7 @@
     {
      "t": 0.36,
      "phase": "Squeeze",
-     "trunk": 0,
+     "trunk": 8,
      "neck": 0,
      "hipFlex": 100,
      "kneeFlex": 90,
@@ -5420,14 +5412,14 @@
      "note": "The handle is level with your upper chest. The elbow is down and the chest still faces forward.",
      "refs": [
       "hammer-front-pulldown",
-      "legion-onearm-pulldown",
-      "barbend-onearm-pulldown"
+      "ace-lat-pulldown",
+      "nasm-lat-pulldown"
      ]
     },
     {
      "t": 0.6,
      "phase": "Return",
-     "trunk": 0,
+     "trunk": 8,
      "neck": 0,
      "hipFlex": 100,
      "kneeFlex": 90,
@@ -5450,7 +5442,7 @@
     },
     {
      "t": 0.82,
-     "trunk": 0,
+     "trunk": 8,
      "neck": 0,
      "hipFlex": 100,
      "kneeFlex": 90,
@@ -5467,7 +5459,7 @@
     },
     {
      "t": 1.0,
-     "trunk": 0,
+     "trunk": 8,
      "neck": 0,
      "hipFlex": 100,
      "kneeFlex": 90,
@@ -5492,12 +5484,12 @@
    "setup": [
     "Set the knee pad so that it holds your thighs. Put both feet flat.",
     "Load the same plate on each side. Hold one handle with the palm toward you. Rest the free hand on your thigh.",
-    "Sit tall. Do all the reps on one side, then change sides."
+    "Lean slightly forward from the hips. Do all the reps on one side, then change sides."
    ],
    "steps": [
     {
      "phase": "Top",
-     "text": "Reach straight up with the working arm, palm toward you. Sit tall. The free hand rests on the thigh."
+     "text": "Reach straight up with the working arm, palm toward you. Lean slightly forward. The free hand rests on the thigh."
     },
     {
      "phase": "Set",
@@ -5529,19 +5521,18 @@
     {
      "joint": "elbow",
      "cue": "Keep the elbow close to your ribs.",
-     "why": "The palm-up grip lets the elbow travel in front of the body.",
+     "why": "With the palm toward you, the upper arm moves in front of the body and not out to the side.",
      "refs": [
-      "sweat-underhand-pulldown",
-      "nasm-lat-pulldown"
+      "prinold2016"
      ]
     },
     {
      "joint": "shoulder blades",
      "cue": "Pull the shoulders down before the elbows bend.",
-     "why": "The shoulder blades then give the arms a firm base, and the lower trapezius helps.",
+     "why": "The shoulder blades then give the arms a firm base.",
      "refs": [
       "ace-lat-pulldown",
-      "cools2007"
+      "nasm-lat-pulldown"
      ]
     }
    ],
@@ -5575,11 +5566,11 @@
     },
     {
      "id": "shrug",
-     "name": "Shoulders stay up",
+     "name": "Shoulder stays up",
      "phase": "Squeeze",
-     "looks": "The arms bend, but the shoulders stay up near the ears.",
-     "fix": "Pull the shoulders down first, then bend the elbows.",
-     "why": "The upper trapezius takes over, and the lower back muscles of the shoulder blade do less.",
+     "looks": "The arm bends, but the shoulder stays up near the ear.",
+     "fix": "Pull the shoulder down first, then bend the elbow.",
+     "why": "The shoulder blades must go down first, so that they hold the shoulders firm during the pull.",
      "pose": {
       "scapula": {
        "elevation": 2.1,
@@ -5615,7 +5606,7 @@
      },
      "refs": [
       "ace-lat-pulldown",
-      "jfmk2017-pulling"
+      "nasm-lat-pulldown"
      ]
     }
    ],
@@ -5623,7 +5614,7 @@
     {
      "t": 0,
      "phase": "Top",
-     "trunk": 0,
+     "trunk": 8,
      "neck": 0,
      "hipFlex": 100,
      "kneeFlex": 90,
@@ -5637,7 +5628,7 @@
       "elevation": 0.8,
       "upRot": 50
      },
-     "note": "Reach straight up with the working arm, palm toward you. Sit tall. The free hand rests on the thigh.",
+     "note": "Reach straight up with the working arm, palm toward you. Lean slightly forward. The free hand rests on the thigh.",
      "refs": [
       "lifefitness-front-pulldown",
       "hammer-front-pulldown",
@@ -5647,7 +5638,7 @@
     {
      "t": 0.12,
      "phase": "Set",
-     "trunk": 0,
+     "trunk": 8,
      "neck": 0,
      "hipFlex": 100,
      "kneeFlex": 90,
@@ -5670,7 +5661,7 @@
     {
      "t": 0.24,
      "phase": "Pull",
-     "trunk": 0,
+     "trunk": 8,
      "neck": 0,
      "hipFlex": 100,
      "kneeFlex": 90,
@@ -5694,7 +5685,7 @@
     {
      "t": 0.36,
      "phase": "Squeeze",
-     "trunk": 0,
+     "trunk": 8,
      "neck": 0,
      "hipFlex": 100,
      "kneeFlex": 90,
@@ -5711,14 +5702,14 @@
      "note": "The handle is level with your upper chest. The elbow is close to your ribs.",
      "refs": [
       "lifefitness-front-pulldown",
-      "hammer-front-pulldown",
-      "legion-onearm-pulldown"
+      "ace-lat-pulldown",
+      "nasm-lat-pulldown"
      ]
     },
     {
      "t": 0.6,
      "phase": "Return",
-     "trunk": 0,
+     "trunk": 8,
      "neck": 0,
      "hipFlex": 100,
      "kneeFlex": 90,
@@ -5741,7 +5732,7 @@
     },
     {
      "t": 0.82,
-     "trunk": 0,
+     "trunk": 8,
      "neck": 0,
      "hipFlex": 100,
      "kneeFlex": 90,
@@ -5758,7 +5749,7 @@
     },
     {
      "t": 1.0,
-     "trunk": 0,
+     "trunk": 8,
      "neck": 0,
      "hipFlex": 100,
      "kneeFlex": 90,
@@ -5782,7 +5773,7 @@
    "change": "You kneel in front of a high band and pull both ends down to the chest.",
    "setup": [
     "Fix the band firmly to an anchor above your head. Hold one end in each hand.",
-    "Kneel facing the anchor with the palms forward.",
+    "Kneel facing the anchor with the palms forward, far enough away that the band is not slack.",
     "Stay tall and let the arms go up along the band."
    ],
    "steps": [
@@ -5796,11 +5787,11 @@
     },
     {
      "phase": "Pull",
-     "text": "Drive the elbows down. The handles comes down close to you."
+     "text": "Drive the elbows down. The handles come down close to you."
     },
     {
      "phase": "Squeeze",
-     "text": "Stop when the handles is level with your upper chest. Squeeze for a moment."
+     "text": "Stop when the handles are level with your upper chest. Squeeze for a moment."
     },
     {
      "phase": "Return",
@@ -5809,29 +5800,21 @@
    ],
    "cues": [
     {
-     "joint": "band",
-     "cue": "Kneel far enough away that the band is tight with straight arms.",
-     "why": "The band pulls most at the chest. It must also pull at the start.",
-     "refs": [
-      "torokhtiy-band-pulldown"
-     ]
-    },
-    {
      "joint": "elbows",
      "cue": "Think of the elbows, not the hands: drive them down to your ribs.",
-     "why": "Beginners who were coached to use the lats had more lat activity.",
+     "why": "The lats pull the upper arms down to the sides. The hands only hold the handle.",
      "refs": [
-      "snyder2009",
-      "nasm-lat-pulldown"
+      "nasm-lat-pulldown",
+      "ace-lat-pulldown"
      ]
     },
     {
      "joint": "shoulder blades",
      "cue": "Pull the shoulders down before the elbows bend.",
-     "why": "The shoulder blades then give the arms a firm base, and the lower trapezius helps.",
+     "why": "The shoulder blades then give the arms a firm base.",
      "refs": [
       "ace-lat-pulldown",
-      "cools2007"
+      "nasm-lat-pulldown"
      ]
     },
     {
@@ -5857,7 +5840,7 @@
      "name": "Swinging back",
      "phase": "Squeeze",
      "looks": "The trunk swings far back to drag the band down.",
-     "fix": "Use less weight. Keep the trunk still from the first rep to the last.",
+     "fix": "Use a lighter band. Keep the trunk still from the first rep to the last.",
      "why": "The swing moves the weight, so the lats do less of the work.",
      "pose": {
       "trunk": -26
@@ -5877,7 +5860,7 @@
      "phase": "Squeeze",
      "looks": "The arms bend, but the shoulders stay up near the ears.",
      "fix": "Pull the shoulders down first, then bend the elbows.",
-     "why": "The upper trapezius takes over, and the lower back muscles of the shoulder blade do less.",
+     "why": "The shoulder blades must go down first, so that they hold the shoulders firm during the pull.",
      "pose": {
       "scapula": {
        "elevation": 2.1,
@@ -5901,7 +5884,7 @@
      "name": "Half reps",
      "phase": "Squeeze",
      "looks": "The band stops in front of the face.",
-     "fix": "Use less weight and finish each rep at the chest. Straighten the arms at the top.",
+     "fix": "Use a lighter band and finish each rep at the chest. Straighten the arms at the start.",
      "why": "A short pull trains the lats through only a part of their range.",
      "pose": {
       "elbowFlex": -65,
@@ -5913,7 +5896,7 @@
      },
      "refs": [
       "ace-lat-pulldown",
-      "jfmk2017-pulling"
+      "nasm-lat-pulldown"
      ]
     }
    ],
@@ -6009,8 +5992,8 @@
      "note": "The hands are level with your upper chest. The elbows are down, close to your sides.",
      "refs": [
       "musclewiki-band-lats",
-      "torokhtiy-band-pulldown",
-      "puregym-kneeling-pulldown"
+      "ace-lat-pulldown",
+      "nasm-lat-pulldown"
      ]
     },
     {
@@ -6080,7 +6063,7 @@
    "change": "Palms face each other with the hands close together, in front of the chest.",
    "setup": [
     "Fix the band firmly to an anchor above your head. Hold one end in each hand.",
-    "Kneel facing the anchor with the palms facing each other and the hands closer than your shoulders.",
+    "Kneel facing the anchor with the palms facing each other and the hands closer than your shoulders. The band must not be slack.",
     "Stay tall and let the arms go up along the band."
    ],
    "steps": [
@@ -6094,11 +6077,11 @@
     },
     {
      "phase": "Pull",
-     "text": "Drive the elbows down. The handles comes down close to you."
+     "text": "Drive the elbows down. The handles come down close to you."
     },
     {
      "phase": "Squeeze",
-     "text": "Stop when the handles is in front of your upper chest. Squeeze for a moment."
+     "text": "Stop when the handles are in front of your upper chest. Squeeze for a moment."
     },
     {
      "phase": "Return",
@@ -6106,14 +6089,6 @@
     }
    ],
    "cues": [
-    {
-     "joint": "band",
-     "cue": "Kneel far enough away that the band is tight with straight arms.",
-     "why": "The band pulls most at the chest. It must also pull at the start.",
-     "refs": [
-      "torokhtiy-band-pulldown"
-     ]
-    },
     {
      "joint": "elbows",
      "cue": "Keep the elbows close to your ribs.",
@@ -6125,10 +6100,10 @@
     {
      "joint": "shoulder blades",
      "cue": "Pull the shoulders down before the elbows bend.",
-     "why": "The shoulder blades then give the arms a firm base, and the lower trapezius helps.",
+     "why": "The shoulder blades then give the arms a firm base.",
      "refs": [
       "ace-lat-pulldown",
-      "cools2007"
+      "nasm-lat-pulldown"
      ]
     },
     {
@@ -6154,7 +6129,7 @@
      "name": "Swinging back",
      "phase": "Squeeze",
      "looks": "The trunk swings far back to drag the band down.",
-     "fix": "Use less weight. Keep the trunk still from the first rep to the last.",
+     "fix": "Use a lighter band. Keep the trunk still from the first rep to the last.",
      "why": "The swing moves the weight, so the lats do less of the work.",
      "pose": {
       "trunk": -26
@@ -6174,7 +6149,7 @@
      "phase": "Squeeze",
      "looks": "The arms bend, but the shoulders stay up near the ears.",
      "fix": "Pull the shoulders down first, then bend the elbows.",
-     "why": "The upper trapezius takes over, and the lower back muscles of the shoulder blade do less.",
+     "why": "The shoulder blades must go down first, so that they hold the shoulders firm during the pull.",
      "pose": {
       "scapula": {
        "elevation": 2.1,
@@ -6198,7 +6173,7 @@
      "name": "Half reps",
      "phase": "Squeeze",
      "looks": "The band stops in front of the face.",
-     "fix": "Use less weight and finish each rep at the chest. Straighten the arms at the top.",
+     "fix": "Use a lighter band and finish each rep at the chest. Straighten the arms at the start.",
      "why": "A short pull trains the lats through only a part of their range.",
      "pose": {
       "elbowFlex": -65,
@@ -6210,7 +6185,7 @@
      },
      "refs": [
       "ace-lat-pulldown",
-      "jfmk2017-pulling"
+      "nasm-lat-pulldown"
      ]
     }
    ],
@@ -6306,8 +6281,8 @@
      "note": "The hands are close together in front of your upper chest. The elbows are at your sides.",
      "refs": [
       "torokhtiy-band-pulldown",
-      "musclewiki-band-lats",
-      "sweat-vbar-pulldown"
+      "ace-lat-pulldown",
+      "nasm-lat-pulldown"
      ]
     },
     {
@@ -6377,7 +6352,7 @@
    "change": "Palms toward you, with the hands at shoulder width at the chest.",
    "setup": [
     "Fix the band firmly to an anchor above your head. Hold one end in each hand.",
-    "Kneel facing the anchor with the palms toward you.",
+    "Kneel facing the anchor with the palms toward you, far enough away that the band is not slack.",
     "Stay tall and let the arms go up along the band."
    ],
    "steps": [
@@ -6391,11 +6366,11 @@
     },
     {
      "phase": "Pull",
-     "text": "Drive the elbows down. The handles comes down close to you."
+     "text": "Drive the elbows down. The handles come down close to you."
     },
     {
      "phase": "Squeeze",
-     "text": "Stop when the handles is at shoulder width, level with your chest. Squeeze for a moment."
+     "text": "Stop when the handles are at shoulder width, level with your chest. Squeeze for a moment."
     },
     {
      "phase": "Return",
@@ -6404,29 +6379,20 @@
    ],
    "cues": [
     {
-     "joint": "band",
-     "cue": "Kneel far enough away that the band is tight with straight arms.",
-     "why": "The band pulls most at the chest. It must also pull at the start.",
-     "refs": [
-      "torokhtiy-band-pulldown"
-     ]
-    },
-    {
      "joint": "elbows",
      "cue": "Keep the elbows close to your ribs.",
-     "why": "The palms-up grip lets the elbows travel in front of the body.",
+     "why": "With the palms toward you, the upper arms move in front of the body and not out to the side.",
      "refs": [
-      "sweat-underhand-pulldown",
-      "nasm-lat-pulldown"
+      "prinold2016"
      ]
     },
     {
      "joint": "shoulder blades",
      "cue": "Pull the shoulders down before the elbows bend.",
-     "why": "The shoulder blades then give the arms a firm base, and the lower trapezius helps.",
+     "why": "The shoulder blades then give the arms a firm base.",
      "refs": [
       "ace-lat-pulldown",
-      "cools2007"
+      "nasm-lat-pulldown"
      ]
     },
     {
@@ -6452,7 +6418,7 @@
      "name": "Swinging back",
      "phase": "Squeeze",
      "looks": "The trunk swings far back to drag the band down.",
-     "fix": "Use less weight. Keep the trunk still from the first rep to the last.",
+     "fix": "Use a lighter band. Keep the trunk still from the first rep to the last.",
      "why": "The swing moves the weight, so the lats do less of the work.",
      "pose": {
       "trunk": -26
@@ -6472,7 +6438,7 @@
      "phase": "Squeeze",
      "looks": "The arms bend, but the shoulders stay up near the ears.",
      "fix": "Pull the shoulders down first, then bend the elbows.",
-     "why": "The upper trapezius takes over, and the lower back muscles of the shoulder blade do less.",
+     "why": "The shoulder blades must go down first, so that they hold the shoulders firm during the pull.",
      "pose": {
       "scapula": {
        "elevation": 2.1,
@@ -6496,7 +6462,7 @@
      "name": "Half reps",
      "phase": "Squeeze",
      "looks": "The band stops in front of the face.",
-     "fix": "Use less weight and finish each rep at the chest. Straighten the arms at the top.",
+     "fix": "Use a lighter band and finish each rep at the chest. Straighten the arms at the start.",
      "why": "A short pull trains the lats through only a part of their range.",
      "pose": {
       "elbowFlex": -65,
@@ -6508,7 +6474,7 @@
      },
      "refs": [
       "ace-lat-pulldown",
-      "jfmk2017-pulling"
+      "nasm-lat-pulldown"
      ]
     }
    ],
@@ -6604,8 +6570,8 @@
      "note": "The hands are at shoulder width, level with your chest. The elbows are at your sides.",
      "refs": [
       "torokhtiy-band-pulldown",
-      "musclewiki-band-lats",
-      "sweat-underhand-pulldown"
+      "ace-lat-pulldown",
+      "nasm-lat-pulldown"
      ]
     },
     {
@@ -6675,7 +6641,7 @@
    "change": "One arm pulls a high band down beside the chest while you kneel.",
    "setup": [
     "Fix the band firmly to an anchor above your head. Hold the end in one hand.",
-    "Kneel facing the anchor. Let the free arm hang.",
+    "Kneel facing the anchor, far enough away that the band is not slack. Let the free arm hang.",
     "Stay tall. Do all the reps on one side, then change sides."
    ],
    "steps": [
@@ -6711,20 +6677,12 @@
      ]
     },
     {
-     "joint": "band",
-     "cue": "Kneel far enough away that the band is tight with straight arms.",
-     "why": "The band pulls most at the chest. It must also pull at the start.",
-     "refs": [
-      "torokhtiy-band-pulldown"
-     ]
-    },
-    {
      "joint": "elbows",
      "cue": "Think of the elbows, not the hands: drive them down to your ribs.",
-     "why": "Beginners who were coached to use the lats had more lat activity.",
+     "why": "The lats pull the upper arms down to the sides. The hands only hold the handle.",
      "refs": [
-      "snyder2009",
-      "nasm-lat-pulldown"
+      "nasm-lat-pulldown",
+      "ace-lat-pulldown"
      ]
     },
     {
@@ -6767,11 +6725,11 @@
     },
     {
      "id": "shrug",
-     "name": "Shoulders stay up",
+     "name": "Shoulder stays up",
      "phase": "Squeeze",
-     "looks": "The arms bend, but the shoulders stay up near the ears.",
-     "fix": "Pull the shoulders down first, then bend the elbows.",
-     "why": "The upper trapezius takes over, and the lower back muscles of the shoulder blade do less.",
+     "looks": "The arm bends, but the shoulder stays up near the ear.",
+     "fix": "Pull the shoulder down first, then bend the elbow.",
+     "why": "The shoulder blades must go down first, so that they hold the shoulders firm during the pull.",
      "pose": {
       "scapula": {
        "elevation": 2.1,
@@ -6795,7 +6753,7 @@
      "name": "Half reps",
      "phase": "Squeeze",
      "looks": "The band stops in front of the face.",
-     "fix": "Use less weight and finish each rep at the chest. Straighten the arms at the top.",
+     "fix": "Use a lighter band and finish each rep at the chest. Straighten the arms at the start.",
      "why": "A short pull trains the lats through only a part of their range.",
      "pose": {
       "elbowFlex": -65,
@@ -6807,7 +6765,7 @@
      },
      "refs": [
       "ace-lat-pulldown",
-      "jfmk2017-pulling"
+      "nasm-lat-pulldown"
      ]
     }
    ],
@@ -6903,8 +6861,8 @@
      "note": "The hand is beside your upper chest and the palm has turned in. The elbow is at your side.",
      "refs": [
       "musclewiki-band-lats",
-      "torokhtiy-band-pulldown",
-      "barbend-onearm-pulldown"
+      "ace-lat-pulldown",
+      "nasm-lat-pulldown"
      ]
     },
     {
@@ -6974,7 +6932,7 @@
    "change": "You hinge at the hips, so the arms start overhead in line with the trunk and the band pulls from the front.",
    "setup": [
     "Fix the band firmly to an anchor above head height. Hold one end in each hand.",
-    "Stand facing the anchor. Push the hips back with the knees soft and the back flat.",
+    "Stand facing the anchor. Make a small hip hinge, with the knees soft and the back flat.",
     "Let the arms go long toward the anchor, beside your ears."
    ],
    "steps": [
@@ -6988,11 +6946,11 @@
     },
     {
      "phase": "Pull",
-     "text": "Drive the elbows down. The handles comes down close to you."
+     "text": "Drive the elbows down. The handles come down close to you."
     },
     {
      "phase": "Squeeze",
-     "text": "Stop when the handles is beside your chest. Squeeze for a moment."
+     "text": "Stop when the handles are beside your chest. Squeeze for a moment."
     },
     {
      "phase": "Return",
@@ -7020,10 +6978,10 @@
     {
      "joint": "shoulder blades",
      "cue": "Pull the shoulders down before the elbows bend.",
-     "why": "The shoulder blades then give the arms a firm base, and the lower trapezius helps.",
+     "why": "The shoulder blades then give the arms a firm base.",
      "refs": [
       "ace-lat-pulldown",
-      "cools2007"
+      "nasm-lat-pulldown"
      ]
     }
    ],
@@ -7062,7 +7020,7 @@
      "phase": "Squeeze",
      "looks": "The arms bend, but the shoulders stay up near the ears.",
      "fix": "Pull the shoulders down first, then bend the elbows.",
-     "why": "The upper trapezius takes over, and the lower back muscles of the shoulder blade do less.",
+     "why": "The shoulder blades must go down first, so that they hold the shoulders firm during the pull.",
      "pose": {
       "scapula": {
        "elevation": 2.1,
@@ -7085,7 +7043,7 @@
      "name": "Half reps",
      "phase": "Squeeze",
      "looks": "The band stops in front of the face.",
-     "fix": "Use less weight and finish each rep at the chest. Straighten the arms at the top.",
+     "fix": "Use a lighter band and drive the elbows to the ribs. Straighten the arms at the start.",
      "why": "A short pull trains the lats through only a part of their range.",
      "pose": {
       "elbowFlex": -65,
@@ -7096,7 +7054,7 @@
       "bad": "< 80 at the chest"
      },
      "refs": [
-      "eleiko-alt-pulldown"
+      "prehab-bent-pulldown"
      ]
     }
    ],
@@ -7104,11 +7062,11 @@
     {
      "t": 0,
      "phase": "Top",
-     "trunk": 50,
-     "neck": -20,
-     "hipFlex": 60,
-     "kneeFlex": 25,
-     "ankleDorsi": 10,
+     "trunk": 36,
+     "neck": -12,
+     "hipFlex": 45,
+     "kneeFlex": 20,
+     "ankleDorsi": 8,
      "shoulderFlex": 165,
      "shoulderAbd": 25,
      "elbowFlex": 4,
@@ -7129,11 +7087,11 @@
     {
      "t": 0.12,
      "phase": "Set",
-     "trunk": 50,
-     "neck": -20,
-     "hipFlex": 60,
-     "kneeFlex": 25,
-     "ankleDorsi": 10,
+     "trunk": 36,
+     "neck": -12,
+     "hipFlex": 45,
+     "kneeFlex": 20,
+     "ankleDorsi": 8,
      "shoulderFlex": 160,
      "shoulderAbd": 25,
      "elbowFlex": 4,
@@ -7152,11 +7110,11 @@
     {
      "t": 0.24,
      "phase": "Pull",
-     "trunk": 50,
-     "neck": -20,
-     "hipFlex": 60,
-     "kneeFlex": 25,
-     "ankleDorsi": 10,
+     "trunk": 36,
+     "neck": -12,
+     "hipFlex": 45,
+     "kneeFlex": 20,
+     "ankleDorsi": 8,
      "shoulderFlex": 95,
      "shoulderAbd": 30,
      "elbowFlex": 57,
@@ -7177,11 +7135,11 @@
     {
      "t": 0.36,
      "phase": "Squeeze",
-     "trunk": 50,
-     "neck": -20,
-     "hipFlex": 60,
-     "kneeFlex": 25,
-     "ankleDorsi": 10,
+     "trunk": 36,
+     "neck": -12,
+     "hipFlex": 45,
+     "kneeFlex": 20,
+     "ankleDorsi": 8,
      "shoulderFlex": 20,
      "shoulderAbd": 25,
      "elbowFlex": 130,
@@ -7202,11 +7160,11 @@
     {
      "t": 0.6,
      "phase": "Return",
-     "trunk": 50,
-     "neck": -20,
-     "hipFlex": 60,
-     "kneeFlex": 25,
-     "ankleDorsi": 10,
+     "trunk": 36,
+     "neck": -12,
+     "hipFlex": 45,
+     "kneeFlex": 20,
+     "ankleDorsi": 8,
      "shoulderFlex": 95,
      "shoulderAbd": 30,
      "elbowFlex": 57,
@@ -7226,11 +7184,11 @@
     },
     {
      "t": 0.82,
-     "trunk": 50,
-     "neck": -20,
-     "hipFlex": 60,
-     "kneeFlex": 25,
-     "ankleDorsi": 10,
+     "trunk": 36,
+     "neck": -12,
+     "hipFlex": 45,
+     "kneeFlex": 20,
+     "ankleDorsi": 8,
      "shoulderFlex": 160,
      "shoulderAbd": 25,
      "elbowFlex": 4,
@@ -7244,11 +7202,11 @@
     },
     {
      "t": 1.0,
-     "trunk": 50,
-     "neck": -20,
-     "hipFlex": 60,
-     "kneeFlex": 25,
-     "ankleDorsi": 10,
+     "trunk": 36,
+     "neck": -12,
+     "hipFlex": 45,
+     "kneeFlex": 20,
+     "ankleDorsi": 8,
      "shoulderFlex": 165,
      "shoulderAbd": 25,
      "elbowFlex": 4,
@@ -7299,19 +7257,19 @@
     {
      "joint": "elbows",
      "cue": "Think of the elbows, not the hands: drive them down to your ribs.",
-     "why": "Beginners who were coached to use the lats had more lat activity.",
+     "why": "The lats pull the upper arms down to the sides. The hands only hold the handle.",
      "refs": [
-      "snyder2009",
-      "nasm-lat-pulldown"
+      "nasm-lat-pulldown",
+      "ace-lat-pulldown"
      ]
     },
     {
      "joint": "shoulder blades",
      "cue": "Pull the shoulders down before the elbows bend.",
-     "why": "The shoulder blades then give the arms a firm base, and the lower trapezius helps.",
+     "why": "The shoulder blades then give the arms a firm base.",
      "refs": [
       "ace-lat-pulldown",
-      "cools2007"
+      "nasm-lat-pulldown"
      ]
     }
    ],
@@ -7341,7 +7299,7 @@
      "phase": "Squeeze",
      "looks": "The arms bend, but the shoulders stay up near the ears.",
      "fix": "Pull the shoulders down first, then bend the elbows.",
-     "why": "The upper trapezius takes over, and the lower back muscles of the shoulder blade do less.",
+     "why": "The shoulder blades must go down first, so that they hold the shoulders firm during the pull.",
      "pose": {
       "scapula": {
        "elevation": 2.1,
@@ -7389,19 +7347,19 @@
     {
      "joint": "elbows",
      "cue": "Think of the elbows, not the hands: drive them down to your ribs.",
-     "why": "Beginners who were coached to use the lats had more lat activity.",
+     "why": "The lats pull the upper arms down to the sides. The hands only hold the handle.",
      "refs": [
-      "snyder2009",
-      "nasm-lat-pulldown"
+      "nasm-lat-pulldown",
+      "ace-lat-pulldown"
      ]
     },
     {
      "joint": "shoulder blades",
      "cue": "Pull the shoulders down before the elbows bend.",
-     "why": "The shoulder blades then give the arms a firm base, and the lower trapezius helps.",
+     "why": "The shoulder blades then give the arms a firm base.",
      "refs": [
       "ace-lat-pulldown",
-      "cools2007"
+      "nasm-lat-pulldown"
      ]
     }
    ],
@@ -7412,7 +7370,7 @@
      "phase": "Squeeze",
      "looks": "The arms bend, but the shoulders stay up near the ears.",
      "fix": "Pull the shoulders down first, then bend the elbows.",
-     "why": "The upper trapezius takes over, and the lower back muscles of the shoulder blade do less.",
+     "why": "The shoulder blades must go down first, so that they hold the shoulders firm during the pull.",
      "pose": {
       "scapula": {
        "elevation": 2.1,
@@ -7544,7 +7502,7 @@
     "refs": [
      "ace-lat-pulldown",
      "mayo-lat-pulldown",
-     "rep-lat-pulldown"
+     "nasm-lat-pulldown"
     ]
    },
    {
@@ -7737,8 +7695,8 @@
       "note": "The bar is at your upper chest. The elbows are down, under the hands.",
       "refs": [
        "andersen2014",
-       "bb-close-pulldown",
-       "ace-lat-pulldown"
+       "ace-lat-pulldown",
+       "nasm-lat-pulldown"
       ]
      },
      {
@@ -7809,7 +7767,7 @@
     "why": "Lat activity is the same as with the straight bar. Choose it if the palms-forward grip bothers your shoulders or wrists.",
     "refs": [
      "jfmk2025-pulldown",
-     "puregym-kneeling-pulldown"
+     "barbend-neutral-pulldown"
     ],
     "keyframes": [
      {
@@ -7903,8 +7861,8 @@
       "note": "The handles are beside your upper chest. The elbows are down at your sides.",
       "refs": [
        "jfmk2025-pulldown",
-       "barbend-neutral-pulldown",
-       "ace-lat-pulldown"
+       "ace-lat-pulldown",
+       "nasm-lat-pulldown"
       ]
      },
      {
@@ -7972,10 +7930,11 @@
     "name": "Underhand grip",
     "stage": "underhand",
     "note": "Palms toward you, hands at shoulder width, elbows close to the ribs.",
-    "why": "The elbows travel in front of the body. Use it for variety: studies measured the same or less lat activity.",
+    "why": "The upper arms move in front of the body. Use it for variety: studies measured the same or less lat activity.",
     "refs": [
      "lusk2010",
-     "jfmk2025-pulldown"
+     "jfmk2025-pulldown",
+     "prinold2016"
     ],
     "keyframes": [
      {
@@ -8068,9 +8027,9 @@
       },
       "note": "The bar is at your upper chest. The elbows are down at your sides.",
       "refs": [
-       "sweat-underhand-pulldown",
        "lehman2004",
-       "ace-lat-pulldown"
+       "ace-lat-pulldown",
+       "nasm-lat-pulldown"
       ]
      },
      {
@@ -8314,38 +8273,14 @@
    "url": "https://pubmed.ncbi.nlm.nih.gov/19855327/"
   },
   {
-   "key": "snyder2009",
-   "cite": "Snyder BJ, Leech JR. Voluntary increase in latissimus dorsi muscle activity during the lat pull-down following expert instruction. J Strength Cond Res. 2009;23(8):2204-2209.",
-   "url": "https://pubmed.ncbi.nlm.nih.gov/19826307/"
-  },
-  {
    "key": "lehman2004",
    "cite": "Lehman GJ, Buchan DD, Lundy A, Myers N, Nalborczyk A. Variations in muscle activation levels during traditional latissimus dorsi weight training exercises: an experimental study. Dyn Med. 2004;3:4.",
    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC449729/"
   },
   {
-   "key": "doma2013",
-   "cite": "Doma K, Deakin GB, Ness KF. Kinematic and electromyographic comparisons between chin-ups and lat-pull down exercises. Sports Biomech. 2013;12(3):302-313.",
-   "url": "https://pubmed.ncbi.nlm.nih.gov/24245055/"
-  },
-  {
-   "key": "cools2007",
-   "cite": "Cools AM, Dewitte V, Lanszweert F, et al. Rehabilitation of scapular muscle balance: which exercises to prescribe? Am J Sports Med. 2007;35(10):1744-1751.",
-   "url": "https://pubmed.ncbi.nlm.nih.gov/17606671/"
-  },
-  {
    "key": "prinold2016",
    "cite": "Prinold JA, Bull AM. Scapula kinematics of pull-up techniques: avoiding impingement risk with training changes. J Sci Med Sport. 2016;19(8):629-635.",
    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4916995/"
-  },
-  {
-   "key": "escamilla2009",
-   "cite": "Escamilla RF, Yamashiro K, Paulos L, Andrews JR. Shoulder muscle activity and function in common shoulder rehabilitation exercises. Sports Med. 2009;39(8):663-685.",
-   "url": "https://pubmed.ncbi.nlm.nih.gov/19769415/"
-  },
-  {
-   "key": "nsca2016",
-   "cite": "Haff GG, Triplett NT, eds. Essentials of Strength Training and Conditioning. 4th ed. Champaign, IL: Human Kinetics; 2016. Chapter 15, exercise technique."
   },
   {
    "key": "lusk2010",
@@ -8354,12 +8289,12 @@
   },
   {
    "key": "jfmk2025-pulldown",
-   "cite": "Study of seven lat pulldown variants: grip width, forearm orientation and trunk lean. J Funct Morphol Kinesiol. 2025;10(3):345. Accessed 2026-12-22.",
+   "cite": "Buonsenso A, Di Fonza D, Di Claudio G, Carangelo M, Centorbi M, di Cagno A, Calcagno G, Fiorilli G. An electromyographic analysis of back muscle activation during lat pulldown, focusing on grip variations and forearm orientation. J Funct Morphol Kinesiol. 2025;10(3):345.",
    "url": "https://www.mdpi.com/2411-5142/10/3/345"
   },
   {
    "key": "jfmk2017-pulling",
-   "cite": "Motion of the trunk and shoulder in the lat pulldown, seated row and upright row. J Funct Morphol Kinesiol. 2017;2(3):33. Accessed 2026-12-22.",
+   "cite": "Lorenzetti S, Dayer R, Plüss M, List R. Pulling exercises for strength training and rehabilitation: movements and loading conditions. J Funct Morphol Kinesiol. 2017;2(3):33.",
    "url": "https://mdpi.com/2411-5142/2/3/33"
   },
   {
