@@ -408,12 +408,14 @@ struct BodyPropsTests {
                 Double(spec).map { KeyPoses(g.keyframes, blend: $0) } ?? KeyPoses(g)
             }
             // BODY_DUMP_POSTURES=1 dumps one frame per posture, in the middle of its hold.
+            var kinds = [String](repeating: "posture", count: shots.count)
             if ProcessInfo.processInfo.environment["BODY_DUMP_POSTURES"] != nil {
                 let all = KeyPoses(g)
                 shots = all.shots.indices.map { i in
                     let end = i + 1 < all.shots.count ? all.shots[i + 1].start : 1 + all.shots[0].start
                     return ((all.shots[i].start + end) / 2, all.shots[i].pose)
                 }
+                kinds = [String](repeating: "posture", count: shots.count)
                 // With BODY_DUMP_FAULTS, each mistake after the postures, on the posture it names.
                 if ProcessInfo.processInfo.environment["BODY_DUMP_FAULTS"] != nil {
                     for m in g.steps.flatMap(\.mistakes) {
@@ -421,17 +423,30 @@ struct BodyPropsTests {
                         // Where the app shows it: the named posture, else the middle posture's hold.
                         let t = g.hold(of: m.phase)?.lowerBound ?? g.middleHold
                         shots.append((t, Figure.applying(change, to: all.pose(at: t))))
+                        kinds.append("mistake")
+                    }
+                }
+                // With BODY_DUMP_MOVES, three frames of the quick move into each posture (for scan_poses.py).
+                if ProcessInfo.processInfo.environment["BODY_DUMP_MOVES"] != nil, all.shots.count > 1 {
+                    for i in all.shots.indices {
+                        let end = i + 1 < all.shots.count ? all.shots[i + 1].start : 1 + all.shots[0].start
+                        for into in [0.3, 0.5, 0.7] {
+                            let t = all.shots[i].start + into * min(all.blend, (end - all.shots[i].start) / 2)
+                            shots.append((t, all.pose(at: t)))
+                            kinds.append("move")
+                        }
                     }
                 }
             }
             let posturesOnly = ProcessInfo.processInfo.environment["BODY_DUMP_POSTURES"] != nil
-            for (t, fault) in shots {
+            for (n, (t, fault)) in shots.enumerated() {
                 let (f, props) = posturesOnly ? plan.frame(fault ?? JointPose(), at: t)
                     : keyPoses.map { plan.frame($0.pose(at: t), at: t) } ?? plan.frame(at: t, fault: fault)
                 let k = KeyPoses(g).index(at: t.truncatingRemainder(dividingBy: 1)).shot
                 let all = KeyPoses(g).shots, key = all.indices.contains(k) ? all[k].keyframe : nil
                 frames.append([
                     "phase": key?.phase ?? "", "note": key?.note ?? "",
+                    "kind": kinds.indices.contains(n) ? kinds[n] : "mistake",
                     "t": t,
                     "root": f.root,
                     "heads": f.heads,
