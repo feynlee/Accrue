@@ -425,9 +425,9 @@ struct SeatedRowStaging: BodyStaging {
         let thorax = g["thorax"] ?? .identity
         let u = progress(pose)
 
-        // The squeeze: the handle in front of the belly, the fists almost touching it.
+        // The squeeze: the handle in front of the belly, close to it, the forearms beside the body.
         let waist = h["thorax"] ?? hip
-        let near = waist + (g["lumbar"] ?? .identity) * V(0, -0.235, -0.03)
+        let near = waist + (g["lumbar"] ?? .identity) * V(0, -0.265, -0.03)
         // Arms long: the handle on the line from the shoulders to the pulley.
         let shoulders = ["r", "l"].compactMap { h["humerus.\($0)"] }
         var mid = shoulders.reduce(V(0, 0, 0), +) * (1 / Double(max(1, shoulders.count)))
@@ -442,7 +442,7 @@ struct SeatedRowStaging: BodyStaging {
         for (s, m) in [("r", 1.0), ("l", -1.0)] {
             guard let grip = grips[s] else { continue }
             body.hold(s, grip, at: handle + V(-m * halfHandle, 0, 0), across: gripAxis * -1,
-                      pole: thorax * V(-m * 0.25, 1, -0.5), &g, h)
+                      pole: thorax * V(-m * 0.55, 1, -0.5), &g, h)
         }
         h = body.place(g, root: hip)
         return (body.made(g, h, floor: 0), handle)

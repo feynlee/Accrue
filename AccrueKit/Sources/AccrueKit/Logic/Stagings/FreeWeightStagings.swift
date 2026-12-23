@@ -23,11 +23,33 @@ enum FreeWeightStagings {
             if let hold = DeadliftIsometricStaging(guide, body) { return hold }
             if let straddle = DeadliftStraddleStaging(guide, body) { return straddle }
             return FreeWeightHingeStaging(guide, body)
-        case "row": return FreeWeightRowStaging(guide, body)
-        case "overhead-press": return FreeWeightPressStaging(guide, body)
+        case "row":
+            // Both hands on a bar, one arm on a bench, a plank on two dumbbells, or standing at a
+            // band tied to a post or one arm at a cable pulley, or one arm bent over with the
+            // free hand on the thigh or a rack.
+            let rows: [(HowToGuide, Body3D) -> (any BodyStaging)?] = [
+                FreeWeightRowStaging.init, LyingRowStaging.init, OneArmRowStaging.init, RenegadeRowStaging.init,
+                StandingRowStaging.init, BentRowStaging.init, OneArmBentRowStaging.init, Self.kneelingCableRow,
+                RowCableSeats.make, SeatedBandRowStaging.init, SeatedSidesRowStaging.init, ChestCableRowStaging.init,
+                InclineRowStaging.init, RowProxyStaging.init,
+            ]
+            for row in rows { if let staging = row(guide, body) { return staging } }
+            return nil
+        case "overhead-press":
+            return FreeWeightPressStaging(guide, body) ?? FreeWeightLandmineStaging(guide, body) ?? FreeWeightBallPressStaging(guide, body)
+                ?? BandPressStaging(guide, body)
         case "kettlebell-swing": return FreeWeightSwingStaging(guide, body)
         default: return nil
         }
+    }
+
+    /// The kneeling one-arm cable row whose name says it leans forward: on both knees at a low
+    /// pulley, one hand on a stirrup, as the other kneeling one-arm cable rows, with the trunk
+    /// leaned forward as its own keyframes lean it.
+    static func kneelingCableRow(_ guide: HowToGuide, _ body: Body3D) -> (any BodyStaging)? {
+        guard guide.subtypeID == "kneeling-lean", guide.equipment == "cable-stack",
+              guide.exerciseName == "cable kneeling leaning forward one arm row" else { return nil }
+        return SeatedRowGripStaging(guide, body, handle: .single, seat: .knees)
     }
 }
 
