@@ -499,6 +499,11 @@ extension LegLoad {
         }
     }
 
+    /// How much shorter an arm bent about 10 degrees is than one bent 5 (metres).
+    static let softer = 0.004
+    /// The bend of the elbows that carry a weight in front of the hips, both hands round its top end.
+    static let softElbow = 12.0
+
     /// Fits the hands to a squat-only hold and returns where its weight is, or nil for the
     /// holds `take` fits itself.
     func squatTake(_ body: Body3D, _ grips: [String: HandGrip], at: V, _ g: inout [String: M], _ h: [String: V]) -> [V]? {
@@ -513,8 +518,16 @@ extension LegLoad {
             // lies in the crooks of the elbows.
             for (s, m) in sides {
                 guard let grip = grips[s] else { continue }
-                body.hold(s, grip, at: neck + thorax * (Self.zercherFists + V(-m * 0.05, 0, 0)), across: thorax * V(0, 0, 1),
-                          pole: thorax * V(-m * 0.2, -0.3, -1), &g, h)
+                // Elbows that would go into the thighs (a trunk that folds over, a mistake) go out past them, and
+                // the fists a little up.
+                func close(_ k: Double, _ g: inout [String: M]) {
+                    body.hold(s, grip, at: neck + thorax * (Self.zercherFists + V(-m * 0.05, 0, 0)) + V(0, 0, 0.05 * k), across: thorax * V(0, 0, 1),
+                              pole: mix(thorax * V(-m * 0.2, -0.3, -1), V(-m, -0.3, -1), k), &g, h)
+                }
+                var trial = g
+                close(0, &trial)
+                let k = body.armInBody(s, trial, h) > 0.002 ? 1.0 : 0
+                close(k, &g)
             }
             let p = body.place(g, root: h["pelvis"] ?? V(0, 0, 0))
             var crooks: [V] = []
@@ -541,7 +554,10 @@ extension LegLoad {
         case .frankenstein:
             return [at]
         case .keyframed(let what):
-            // The arms are where the keyframes put them; the hands close on what they hold.
+            // The arms are where the keyframes put them; the hands close on what they hold. A free arm hangs
+            // beside the thigh, not in it.
+            if what == .empty { for s in ["r", "l"] { body.clearArm(s, &g, h) } }
+            if case .handles(single: true) = what { body.clearArm("l", &g, h) }
             return keyframedTake(what, grips, &g, h)
         case .straps(let strap):
             return strapTake(strap, body, grips, at: at, &g, h)
@@ -565,6 +581,7 @@ extension LegLoad {
             // For each weight: its handle, a point along the handle, and (a kettlebell) the
             // way from the handle to the bell.
             var held: [V] = []
+            if single { body.clearArm("l", &g, h) }
             for (s, m) in sides {
                 guard let grip = grips[s], let shoulder = h["humerus.\(s)"], !(single && s == "l") else { continue }
                 if kettlebell {
@@ -606,14 +623,43 @@ extension LegLoad {
                     top = V(top.x, clear, shoulders.z - max(0.04, d * d - out * out).squareRoot())
                 }
             }
-            for (s, m) in sides {
-                guard let grip = grips[s] else { continue }
-                if kettlebell {
-                    body.hold(s, grip, at: top + V(-m * apart, 0, 0), across: V(1, 0, 0), pole: V(-m, 0.4, 0), &g, h)
-                } else {
-                    body.clasp(s, grip, at: top, across: V(0, 1, 0), fingers: V(0, 0, -1), pole: V(-m, 0.4, 0), &g, h)
+            func close(_ top: V, _ g: inout [String: M]) {
+                for (s, m) in sides {
+                    guard let grip = grips[s] else { continue }
+                    if kettlebell {
+                        body.hold(s, grip, at: top + V(-m * apart, 0, 0), across: V(-m, 0, 0), pole: V(-m, 0.4, 0), &g, h)
+                    } else {
+                        body.clasp(s, grip, at: top, across: V(0, 1, 0), fingers: V(0, 0, -1), pole: V(-m, 0.4, 0), &g, h)
+                    }
                 }
             }
+            // The forearms lie on the front of the hips, not in it: the hands go as far forward as that takes,
+            // on soft elbows that point out to the sides.
+            func carried(_ out: Double) -> V {
+                guard out > 0 else { return top }
+                let soft: Double = min(1, out / 0.03)
+                let d: Double = shoulders.z - low - Self.softer * soft, y: Double = top.y - out, dy: Double = shoulders.y - y
+                var at = V(top.x, y, shoulders.z - max(0.04, d * d - dy * dy).squareRoot())
+                guard !kettlebell else { return at }
+                var high = at.z
+                for (s, _) in sides {
+                    guard let grip = grips[s], let shoulder = h["humerus.\(s)"], let a = body.head["humerus.\(s)"],
+                          let b = body.head["ulna.\(s)"], let c = body.head["hand.\(s)"] else { continue }
+                    let wrist: V = at - Body3D.frameMap(grip.across, grip.along, to: V(0, 1, 0), V(0, 0, -1)) * grip.centre
+                    let r: Double = Body3D.span((b - a).length, (c - b).length, bend: Self.softElbow)
+                    let dx: Double = wrist.x - shoulder.x, dy: Double = wrist.y - shoulder.y
+                    high = max(high, shoulder.z - max(0.04, r * r - dx * dx - dy * dy).squareRoot() + at.z - wrist.z)
+                }
+                at.z += (high - at.z) * soft
+                return at
+            }
+            let out = LimbSkin.least(0.16, limit: 0, from: 0.008) { out in
+                var t = g
+                close(carried(out), &t)
+                return max(body.armInBody("r", rest: 0.016, t, h), body.armInBody("l", rest: 0.016, t, h))
+            }
+            top = carried(out)
+            close(top, &g)
             return [top]
         case .plate(let reach):
             let mid: V, across: V
@@ -645,7 +691,7 @@ extension LegLoad {
             for (s, m) in sides {
                 guard let grip = grips[s], let shoulder = h["humerus.\(s)"] else { continue }
                 let point = shoulder + thorax * V(m * 0.01, -0.17, -0.02)
-                body.hold(s, grip, at: point, across: thorax * V(1, 0, 0), pole: thorax * V(-m * 0.3, -0.2, -1), &g, h)
+                body.hold(s, grip, at: point, across: thorax * V(-m, 0, 0), pole: thorax * V(-m * 0.3, -0.2, -1), &g, h)
                 held.append(point)
             }
             return held

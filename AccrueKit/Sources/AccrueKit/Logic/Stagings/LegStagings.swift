@@ -389,7 +389,10 @@ enum LegLoad: Sendable, Equatable {
             case .goblet(let kettlebell):
                 // A hand on each side, thumbs up, elbows tucked under.
                 let point = kettlebell ? at + V(-m * Self.halfHorns, 0, 0) : at
-                body.clasp(s, grip, at: point, across: V(0, 0, -1), fingers: V(0, -1, 0), pole: V(-m * 0.45, 0.1, -1), &g, h)
+                let pole = body.clearPole(s, at: point, pole: V(-m * 0.45, 0.1, -1), from: -0.004, g, h) {
+                    body.clasp(s, grip, at: point, across: V(0, 0, -1), fingers: V(0, -1, 0), pole: $0, &$1, h)
+                }
+                body.clasp(s, grip, at: point, across: V(0, 0, -1), fingers: V(0, -1, 0), pole: pole, &g, h)
                 held = [at]
             case .sides:
                 // Each dumbbell hangs under its shoulder, clear of the thigh.
@@ -697,7 +700,9 @@ struct SquatStaging: BodyStaging {
                     let h = body.stand(&t, on: feet, knee: knee, kneeTurn: turnout, heel: heel, load: i == 0 ? nil : carried, over: over, sitBack: sitBack)
                     guard let root = h["pelvis"], let at = path.besideLegs(body, grips, h) else { break }
                     let low = at - root
-                    carried = (path == .uprightRow ? low + (end - low) * share : low, max(path.mass, barMass ?? 0))
+                    // Between the two it passes in front of the belly.
+                    let round = V(0, -LegPath.round * 4 * share * (1 - share), 0)
+                    carried = (path == .uprightRow ? low + (end - low) * share + round : low, max(path.mass, barMass ?? 0))
                 }
             }
 
@@ -844,6 +849,8 @@ struct SquatStaging: BodyStaging {
         var out = top["hipRot"] ?? 20
         if name.contains("sumo"), subtype != "sumo" { (half, out) = (hip.x + 0.235, 40) }
         if carry == .sides { (half, out) = (hip.x + 0.05, 12) }
+        // The knees stay between the handles of a trap bar, inside the arms.
+        if carry == .trapBar { (half, out) = (hip.x + 0.06, 12) }
         if hinge { (half, out) = (hip.x + 0.07, 12) }
         // Both feet on the top of the dome, about hip width.
         if setup.deficit?.support == .bosu { (half, out) = (hip.x + 0.04, 14) }
@@ -1202,6 +1209,9 @@ struct WallSitStaging: BodyStaging {
             // A dumbbell at the chest or hanging between the legs, or a plate at the chest.
             let at = carry.load(g, body.place(g, root: V(0, 0, 0))).map { root + $0.at }
             held = carry.take(body, grips, at: at, &g, h)
+        } else {
+            // The empty arms hang beside the thighs.
+            for s in ["r", "l"] { body.clearArm(s, &g, h) }
         }
         h = body.place(g, root: root)
         var props = carry.props(held)
