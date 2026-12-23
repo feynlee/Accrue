@@ -59,12 +59,14 @@ struct PulldownStationStaging: BodyStaging {
     static let drop = 0.07
     /// The rope's ends with the arms long and at the chest.
     static let ropeFar = 0.06, ropeNear = 0.17
-    /// How far a hanging handle can tip in the hand, in degrees.
-    static let tip = 15.0
+    /// How far a hanging handle can tip off the square line of its cable, in degrees.
+    static let tip = 38.0
+    /// How far the wrist can bend to the side on a handle that tips, and on the rope (degrees).
+    static let give = 12.0, ropeGive = 22.0
     /// The slope of the grips of a wide lever machine.
     static let leverSlope = 0.35
     /// How far to the front and the back of the line to the wheel two crossed arms point.
-    static let passing = 0.12
+    static let passing = 0.3
     /// The ring of a stirrup, from its grip.
     static let ring = 0.13
     /// A neck bent more than this lets the bar pass behind the head.
@@ -101,7 +103,7 @@ struct PulldownStationStaging: BodyStaging {
     init?(_ guide: HowToGuide, _ body: Body3D, _ setup: Setup) {
         let r = setup.handle == .rope ? CableKit.rope : setup.handle == .latBar ? Self.barRadius : Self.gripRadius
         let square = setup.grip == .neutral || setup.handle == .rope || setup.handle == .vHandle ? 0.0
-            : setup.grip == .under ? 0.3 : setup.handle == .stirrups ? 0.4 : setup.half > 0.2 ? 0.6 : 0.3
+            : setup.grip == .under ? 0.55 : setup.handle == .stirrups ? 0.4 : setup.half > Self.bend || setup.behind ? 0.6 : setup.half > 0.2 ? 0.95 : 0.3
         guard let right = body.grip("r", radius: r, square: square), let left = body.grip("l", radius: r, square: square),
               let rHip = body.head["femur.r"], let rKnee = body.head["shin.r"], let rAnkle = body.head["foot.r"],
               let first = guide.keyframes.first?.pose else { return nil }
@@ -156,7 +158,7 @@ struct PulldownStationStaging: BodyStaging {
         // Where the pull comes from.
         var ends: [String: V] = [:]
         var column = -1.0
-        let ahead = setup.behind ? 0.3 : setup.base == .floor ? 0.4 : setup.base == .knees ? 0.35 : 0.25
+        let ahead = setup.crossed ? 0.6 : setup.behind ? 0.3 : setup.base == .floor ? 0.4 : setup.base == .knees ? 0.48 : setup.handle == .stirrups ? 0.38 : [.vHandle, .rope].contains(setup.handle) ? 0.33 : 0.25
         let wheel = V(0, -ahead, Self.top - 0.2)
         switch setup.rig {
         case .wheel:
@@ -175,7 +177,7 @@ struct PulldownStationStaging: BodyStaging {
             pieces.append(Plan.box(V(0, column, Self.top - 0.03), (2 * out, 0.08, 0.06), .metal))
         case .band:
             // A post with the band tied near its top; bent over, level with the head of someone standing.
-            let tie = setup.base == .hinge ? V(0, -1.35, 1.6) : V(0, -0.6, 2.1)
+            let tie = setup.base == .hinge ? V(0, -1.35, 1.9) : V(0, -0.75, 2.1)
             ends = ["r": tie, "l": tie]
             let post = V(0, tie.y - 0.045, 0)
             pieces += [Plan.rod(post, post + V(0, 0, tie.z + 0.12), 0.03, .metal),
@@ -318,18 +320,25 @@ struct PulldownStationStaging: BodyStaging {
     func finish(_ h: [String: V], _ g: [String: M]) -> V {
         let thorax = g["thorax"] ?? .identity, neck = h["neck"] ?? hip
         if setup.behind { return neck + thorax * V(0, 0.095, 0.005) }
+        func at(_ y: Double, _ z: Double) -> V { neck + thorax * V(0, -y, z) }
         switch setup.handle {
-        case .vHandle: return neck + thorax * V(0, -0.2, -0.1)
-        case .parallelBar: return neck + thorax * V(0, -0.17, -0.08)
-        case .rope: return neck + thorax * V(0, -0.19, -0.12)
+        case .vHandle: return at(0.24, -0.07)
+        case .parallelBar: return at(0.17, -0.08)
+        case .rope: return at(0.19, -0.12)
         case .stirrups:
-            // Upright on the knees, a band pulls from farther in front.
-            if setup.base == .hinge { return neck + thorax * V(0, -0.17, -0.1) }
-            return neck + thorax * (setup.rig == .band ? V(0, setup.half < 0.15 ? -0.19 : setup.half < 0.2 ? -0.165 : -0.13, -0.12) : V(0, -0.11, -0.11))
+            // The hands stop in front of the shoulders, so the elbows do not go behind the ribs.
+            if setup.base == .hinge { return at(0.22, -0.08) }
+            if setup.rig == .band {
+                return setup.half < 0.15 ? at(0.19, -0.12) : setup.half < 0.2 ? at(0.19, -0.11) : at(0.18, -0.1)
+            }
+            if case .twin = setup.rig { return setup.crossed ? at(0.175, -0.09) : setup.arms == .both ? at(0.2, -0.08) : at(0.19, -0.08) }
+            return at(0.185, -0.08)
         case .latBar where setup.grip == .under && setup.half < Self.shoulder:
             // Close together with the palms up, the elbows stay in front of the ribs.
-            return neck + thorax * V(0, -0.2, -0.13)
-        case .latBar: return neck + thorax * V(0, -0.158, setup.half < Self.medium ? -0.1 : -0.085)
+            return at(0.225, -0.09)
+        case .latBar where setup.grip == .over && setup.half < Self.shoulder: return at(0.21, -0.09)
+        case .latBar where setup.grip == .under: return at(0.175, -0.1)
+        case .latBar: return at(0.158, setup.half < Self.medium ? -0.1 : -0.085)
         }
     }
 
@@ -360,11 +369,38 @@ struct PulldownStationStaging: BodyStaging {
         return p
     }
 
+    /// The way of crossed hands: they open above the head, one in front of the other, then go down
+    /// in front of the shoulders. `apart` is how far the hand is in front of the middle at the top.
+    func opened(_ m: Double, _ u: Double, from far: V, to near: V, apart: Double) -> V {
+        let open = min(1, u / 0.6), side = open * open * (3 - 2 * open)
+        let y = far.y - apart
+        return V(
+            // Hands wider than the shoulders on the way down.
+            far.x + (near.x - far.x) * side - m * 0.04 * sin(.pi * u),
+            y + (near.y - y) * pow(u, 1.6) + apart * (1 - side),
+            far.z + (near.z - far.z) * u)
+    }
+
     /// A handle hangs in line with its cable, so its grip lies square to the cable.
-    /// At the chest the hand tips it a little, to stay in line with the forearm.
-    func square(_ across: V, to cable: V, _ u: Double) -> V {
-        let c = cable.unit, flat = (across - c * across.dot(c)).unit, tip = Self.tip * u * .pi / 180
-        return flat * cos(tip) - c * sin(tip)
+    func square(_ across: V, to cable: V) -> V {
+        let c = cable.unit
+        return (across - c * across.dot(c)).unit
+    }
+
+    /// The hand tips a hanging handle off its square line, as far as the wrist needs to stay near
+    /// the line of the forearm.
+    func tipped(_ s: String, _ grip: HandGrip, at hand: V, across: V, pole: V, _ g: [String: M], _ h: [String: V], root: V) -> V {
+        let rest = acos(min(1, max(-1, grip.across.dot(body.forearmAxis(s))))) * 180 / .pi
+        var line = across
+        for _ in 0..<4 {
+            var tried = g
+            body.hold(s, grip, at: hand, across: line, pole: pole, &tried, h)
+            let posed = body.place(tried, root: root)
+            guard let wrist = posed["hand.\(s)"], let elbow = posed["ulna.\(s)"] else { return across }
+            let kept = CableKit.keep(across, from: wrist - elbow, within: (rest - Self.give)...(rest + Self.give))
+            line = CableKit.keep(kept, from: across, within: 0...Self.tip)
+        }
+        return line
     }
 
     /// The way from a handle that both hands hold to the wheel.
@@ -386,7 +422,7 @@ struct PulldownStationStaging: BodyStaging {
             let tilt = setup.handle == .vHandle ? SeatedRowStaging.tilt * .pi / 180 : 0
             return (V(0, -cos(tilt), -sin(tilt)), thorax * V(-m * (half > 0.2 ? 0.35 : 0.2), -0.15, -1))
         case .turning:
-            let a = u * 80 * .pi / 180
+            let a = u * u * 80 * .pi / 180
             return (V(-m * cos(a), -sin(a), 0), thorax * V(-m * 0.3 - m * (setup.rig == .band ? 0.05 : 0.2) * u, 0.05, -1))
         }
     }
@@ -409,6 +445,10 @@ struct PulldownStationStaging: BodyStaging {
         var poles: [String: V] = [:]
         let near = finish(h, g)
         let shoulders = ["r", "l"].compactMap { h["humerus.\($0)"] }
+        // Shoulders that stay up at the chest push the elbows away from the ribs.
+        // So does a trunk that turns toward the working arm.
+        let shrugged = max(0, (pose.scapula?.elevation ?? 0) - 1), turned = max(0, pose.angles["trunkRot"] ?? 0)
+        let raised = shrugged * 0.6 + turned / 30 * 0.5
         guard shoulders.count == 2 else { return at }
         var mid = (shoulders[0] + shoulders[1]) * 0.5
         mid.x = 0
@@ -435,12 +475,14 @@ struct PulldownStationStaging: BodyStaging {
                 // Both ends of a band run to one tie. The arms close in half as much as the band does.
                 if setup.rig == .band { target.x = shoulder.x / 2 }
                 // Crossed arms pass each other, the right one in front.
+                let level = shoulder + (target - shoulder).unit * body.reach(s, grip, bend: Self.long)
                 if setup.crossed { target.y -= m * Self.passing }
                 let far = shoulder + (target - shoulder).unit * body.reach(s, grip, bend: Self.long)
                 let end = near + thorax * V(-m * setup.half, 0, 0)
                 at.hands[s] = way(u, from: far, to: end, g, h, beside: setup.half > 0.14)
+                if setup.crossed { at.hands[s] = opened(m, u, from: far, to: end, apart: far.y - level.y) }
                 (at.across[s], poles[s]) = line(m, u: u, half: setup.half, thorax: thorax)
-                at.across[s] = square(at.across[s]!, to: wheel - at.hands[s]!, u)
+                at.across[s] = square(at.across[s]!, to: wheel - at.hands[s]!)
             }
         } else if let wheel = wheels["r"] {
             let u = pulls["r"] ?? 0
@@ -457,7 +499,7 @@ struct PulldownStationStaging: BodyStaging {
             for (s, m) in working {
                 at.hands[s] = at.centre + V(-m * half, 0, 0)
                 (at.across[s], poles[s]) = line(m, u: u, half: half, thorax: thorax)
-                if setup.grip == .neutral { at.across[s] = square(at.across[s]!, to: up(at.centre), u) }
+                if setup.grip == .neutral { at.across[s] = square(at.across[s]!, to: up(at.centre)) }
                 if sloped {
                     // A wide hand lies on the sloping end of the bar.
                     let along = V(-m * cos(Self.slope), 0, -sin(Self.slope)), out = (half - Self.bend) / cos(Self.slope)
@@ -467,14 +509,19 @@ struct PulldownStationStaging: BodyStaging {
             }
         }
 
+        for (s, m) in working { poles[s] = poles[s].map { $0 + V(-m * raised, 0, 0) } }
+
         if setup.handle == .rope, let wheel = wheels["r"] {
-            let held = CableKit.holdRope(body, grips, hands: at.hands, poles: poles, pulley: wheel, side: V(0, 1, 0), lean: V(0, 0, -1),
-                                         &g, h, root: root)
-            (at.across, at.run) = (held.across, held.run)
-            at.eyes = ["r": held.eye]
+            holdRope(&at, poles: poles, wheel: wheel, &g, h, root: root)
         } else {
             for (s, _) in working {
-                guard let grip = grips[s], let hand = at.hands[s], let across = at.across[s], let pole = poles[s] else { continue }
+                guard let grip = grips[s], let hand = at.hands[s], var across = at.across[s], let pole = poles[s] else { continue }
+                if [.stirrups, .parallelBar, .vHandle].contains(setup.handle) {
+                    across = tipped(s, grip, at: hand, across: across, pole: pole, g, h, root: root)
+                    // The two grips of one handle stay parallel.
+                    if setup.handle != .stirrups { across = V(0, across.y, across.z).unit }
+                    at.across[s] = across
+                }
                 // Each arm starts from the shoulders `h` holds, so one arm never moves the other.
                 body.hold(s, grip, at: hand, across: across, pole: pole, &g, h)
             }
@@ -482,8 +529,8 @@ struct PulldownStationStaging: BodyStaging {
         if setup.arms == .right, let idle, setup.base != .knees, let hip = h["femur.l"], let knee = h["shin.l"] {
             // The free hand lies on the thigh, behind the pad.
             let along = (knee - hip).unit
-            body.press("l", idle, at: hip + (knee - hip) * 0.42 + V(0, 0, 0.082), fingers: along, normal: V(0, 0, 1),
-                       pole: V(1, 0.6, -0.4), &g, h)
+            body.press("l", idle, at: hip + (knee - hip) * 0.42 + V(0.04, 0, 0.083), fingers: (along + V(-0.7, 0, 0)).unit,
+                       normal: V(0, 0, 1), pole: V(1, 0.4, -0.1), &g, h)
         }
         h = body.place(g, root: root)
         at.frame = body.made(g, h, floor: 0)
@@ -499,6 +546,35 @@ struct PulldownStationStaging: BodyStaging {
             }
         }
         return at
+    }
+
+    /// Both fists on the rope with the palms facing each other. The rope comes in at the thumb and
+    /// leaves at the little finger, as far down as the wrist lets it go.
+    func holdRope(_ at: inout Layout, poles: [String: V], wheel: V, _ g: inout [String: M], _ h: [String: V], root: V) {
+        for s in ["r", "l"] {
+            guard let grip = grips[s], let hand = at.hands[s], let pole = poles[s] else { continue }
+            let rest = acos(min(1, max(-1, grip.across.dot(body.forearmAxis(s))))) * 180 / .pi
+            let angle = (rest + Self.ropeGive) * .pi / 180
+            var line = V(0, -1, 0)
+            for _ in 0..<5 {
+                var tried = g
+                body.hold(s, grip, at: hand, across: line, pole: pole, &tried, h)
+                let posed = body.place(tried, root: root)
+                guard let wrist = posed["hand.\(s)"], let elbow = posed["ulna.\(s)"] else { break }
+                // To the front of the forearm, then down.
+                let f = (wrist - elbow).unit, front = (V(0, -1, 0) - f * V(0, -1, 0).dot(f)).unit
+                line = f * cos(angle) + front * sin(angle)
+            }
+            var turned = g
+            body.hold(s, grip, at: hand, across: line, pole: pole, &turned, h)
+            for (bone, turn) in turned where bone.hasSuffix(".\(s)") { g[bone] = turn }
+            (at.across[s], at.run[s]) = (line, line)
+        }
+        let edges = ["r", "l"].compactMap { s in at.hands[s].flatMap { p in at.run[s].map { p - $0 * CableKit.fist } } }
+        guard edges.count == 2 else { return }
+        let mid = (edges[0] + edges[1]) * 0.5, apart = (edges[0] - edges[1]).length / 2
+        let rim = CableKit.rim(wheel, from: mid, side: V(0, 1, 0))
+        at.eyes = ["r": mid + (rim - mid).unit * max(0.02, CableKit.strand * CableKit.strand - apart * apart).squareRoot()]
     }
 
     /// The pose with each shoulder blade moved by its own arm: the left blade is where the right
@@ -676,17 +752,17 @@ enum PulldownStations {
         case "wide": s.half = P.wide
         case "close": s.half = P.close
         case "underhand": (s.grip, s.half) = (.under, P.shoulder)
-        case "underhand-close": (s.grip, s.half) = (.under, 0.14)
+        case "underhand-close": (s.grip, s.half) = (.under, 0.17)
         case "v-bar": (s.grip, s.handle, s.half) = (.neutral, .vHandle, P.vHalf)
         case "neutral": (s.grip, s.handle, s.half) = (.neutral, .parallelBar, P.shoulder + 0.02)
         case "neutral-wide": (s.grip, s.handle, s.half) = (.neutral, .parallelBar, 0.3)
         case "rope": (s.grip, s.handle, s.half) = (.neutral, .rope, P.ropeNear)
         case "behind-neck": (s.half, s.behind) = (P.wide, true)
         case "one-arm": (s.grip, s.handle, s.half, s.arms) = (.turning, .stirrups, 0.2, .right)
-        case "alternating": (s.grip, s.handle, s.half, s.arms, s.rig) = (.turning, .stirrups, 0.21, .turns, .twin(0.3))
-        case "crossover": (s.base, s.grip, s.handle, s.half, s.rig) = (.knees, .turning, .stirrups, 0.22, .twin(0.65))
+        case "alternating": (s.grip, s.handle, s.half, s.arms, s.rig) = (.turning, .stirrups, 0.23, .turns, .twin(0.26))
+        case "crossover": (s.base, s.grip, s.handle, s.half, s.rig) = (.knees, .turning, .stirrups, 0.27, .twin(0.5))
         case "full-range":
-            (s.base, s.grip, s.handle, s.half, s.rig, s.crossed) = (.bench, .turning, .stirrups, 0.22, .twin(0.45), true)
+            (s.base, s.grip, s.handle, s.half, s.rig, s.crossed) = (.bench, .turning, .stirrups, 0.22, .twin(0.4), true)
         case "floor-seated": (s.base, s.grip, s.handle, s.half) = (.floor, .neutral, .parallelBar, P.shoulder + 0.02)
         case "kneeling": s.base = .knees
         case "kneeling-one-arm": (s.base, s.grip, s.handle, s.half, s.arms) = (.knees, .turning, .stirrups, 0.2, .right)
@@ -699,7 +775,7 @@ enum PulldownStations {
         case "band-close": (s.base, s.handle, s.grip, s.half, s.rig) = (.knees, .stirrups, .neutral, P.close, .band)
         case "band-underhand": (s.base, s.handle, s.grip, s.half, s.rig) = (.knees, .stirrups, .under, P.shoulder, .band)
         case "band-one-arm": (s.base, s.handle, s.grip, s.half, s.arms, s.rig) = (.knees, .stirrups, .turning, 0.2, .right, .band)
-        case "band-bent-over": (s.base, s.handle, s.grip, s.half, s.rig) = (.hinge, .stirrups, .turning, 0.21, .band)
+        case "band-bent-over": (s.base, s.handle, s.grip, s.half, s.rig) = (.hinge, .stirrups, .turning, 0.18, .band)
         default: return nil
         }
         return s
