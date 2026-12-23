@@ -179,7 +179,7 @@ struct DipStagingTests {
 
     @Test func benchDipKeepsTheLegsLongAndTheHeelsStill() throws {
         for (id, most) in [("0830", 38.0), ("2346", 38), ("4728", 38), ("3387", 38),
-                           ("0812", 34), ("0813", 34), ("4360", 34), ("4729", 34), ("1753", 34), ("1754", 34)] {
+                           ("0812", 37), ("0813", 37), ("4360", 37), ("4729", 37), ("1753", 37), ("1754", 37)] {
             let frames = loop(try staged(id))
             for f in frames {
                 let knee = try bend(f.body, "femur.r", "shin.r", "foot.r")

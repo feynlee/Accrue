@@ -157,7 +157,7 @@ struct BenchDipStaging: BodyStaging {
         case .flat: (0.16, 0.16)
         }
     }
-    static let hipsLowest = 0.2
+    static let hipsLowest = 0.19
     /// Between two benches or chairs the hands are beside the hips: this much less far out.
     static let hipsBetween = 0.04
 
