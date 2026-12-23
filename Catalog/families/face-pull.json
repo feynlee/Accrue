@@ -362,7 +362,7 @@
           "id": "low",
           "name": "Elbows drop",
           "phase": "Rotate",
-          "looks": "The elbows fall far below the shoulders and the towels comes to the chest, like a row.",
+          "looks": "The elbows fall far below the shoulders and the towels come to the chest, like a row.",
           "fix": "Use less load and keep the elbows level with the shoulders.",
           "why": "With the elbows low the pull becomes a row, and the lats take over.",
           "pose": {
@@ -984,7 +984,7 @@
             "elevation": -0.1,
             "upRot": 20
           },
-          "note": "Forearms turned up, palms forward, fists beside the head; elbows bent about 90 degrees, body still straight.",
+          "note": "Forearms upright, palms forward, fists beside the head; elbows bent about 90 degrees, body still straight.",
           "refs": [
             "physitrack-strap-facepull",
             "motra-strap-facepull"
@@ -1101,7 +1101,7 @@
           "cue": "Step the feet forward to make it harder, back to make it easier.",
           "why": "The more the body leans, the more of its weight you pull.",
           "refs": [
-            "physitrack-strap-facepull"
+            "calisthenics-ring-facepull"
           ]
         }
       ],
@@ -1110,7 +1110,7 @@
           "id": "low",
           "name": "Elbows drop",
           "phase": "Rotate",
-          "looks": "The elbows fall far below the shoulders and the handles comes to the chest, like a row.",
+          "looks": "The elbows fall far below the shoulders and the handles come to the chest, like a row.",
           "fix": "Stand a little steeper and keep the elbows level with the shoulders.",
           "why": "With the elbows low the pull becomes a row, and the lats take over.",
           "pose": {
@@ -1258,7 +1258,7 @@
                 "elevation": -0.1,
                 "upRot": 20
               },
-              "note": "Forearms turned up, palms facing, thumbs back; fists beside the temples, body still straight.",
+              "note": "Forearms upright, palms facing, thumbs back; fists beside the head, elbows bent about 90 degrees, body still straight.",
               "refs": [
                 "gravitus-facepull",
                 "physitrack-strap-facepull"
@@ -1325,7 +1325,7 @@
       "id": "rings",
       "name": "Ring face pull",
       "match": "\\brings?\\b",
-      "change": "Body-weight version on rings: lean back in one line, pull the rings to the temples. The rings turn freely with the hands.",
+      "change": "Body-weight version on rings: lean back in one line, pull the rings to the sides of the head. The rings turn freely with the hands.",
       "keyframes": [
         {
           "t": 0,
@@ -1346,7 +1346,7 @@
           "note": "Body straight and leaning back on the heels; arms long along the straps, palms facing.",
           "refs": [
             "calisthenics-ring-facepull",
-            "calisteniapp-ring-facepull"
+            "calixpert-ring-facepull"
           ]
         },
         {
@@ -1387,10 +1387,10 @@
             "elevation": -0.1,
             "upRot": 20
           },
-          "note": "Forearms turned up, palms facing, thumbs back; fists beside the temples, body still straight.",
+          "note": "Forearms upright, palms facing, thumbs back; fists beside the head, elbows bent about 90 degrees, body still straight.",
           "refs": [
             "calisthenics-ring-facepull",
-            "gravitus-facepull"
+            "calixpert-ring-facepull"
           ]
         },
         {
@@ -1448,7 +1448,7 @@
         }
       ],
       "setup": [
-        "Hang two rings from a strong point above head height. Hold them with the palms facing each other.",
+        "Hang two rings from a strong point above head height, so that they are at about navel height. Hold them with the palms facing each other.",
         "Straighten the arms and lean back until the straps are tight.",
         "Make one line from the heels to the head."
       ],
@@ -1483,7 +1483,7 @@
         {
           "joint": "hands",
           "cue": "Finish with the forearms up and the hands level with your face.",
-          "why": "The forearms end near vertical and the elbows near 90 degrees.",
+          "why": "The forearms end near vertical and the elbows near 90 degrees. Guides differ about the last turn of the palms: one turns them forward, one back. The demo keeps them facing.",
           "refs": [
             "calisthenics-ring-facepull",
             "calixpert-ring-facepull"
@@ -1512,7 +1512,7 @@
           "id": "low",
           "name": "Elbows drop",
           "phase": "Rotate",
-          "looks": "The elbows fall far below the shoulders and the rings comes to the chest, like a row.",
+          "looks": "The elbows fall far below the shoulders and the rings come to the chest, like a row.",
           "fix": "Stand a little steeper and keep the elbows level with the shoulders.",
           "why": "With the elbows low the pull becomes a row, and the lats take over.",
           "pose": {
@@ -1592,7 +1592,7 @@
           "name": "Overhand grip",
           "stage": "overhand",
           "note": "Palms down. At the head the palms point forward.",
-          "why": "One ring guide starts with palms down, one with palms facing. No study compares them on rings.",
+          "why": "One ring guide starts with palms down; two others start with palms facing. No study that we found compares them on rings.",
           "refs": [
             "calisteniapp-ring-facepull",
             "calisthenics-ring-facepull"
@@ -1656,7 +1656,7 @@
                 "elevation": -0.1,
                 "upRot": 20
               },
-              "note": "Forearms turned up, palms forward, fists beside the head; elbows bent about 90 degrees, body still straight.",
+              "note": "Forearms upright, palms forward, fists beside the head; elbows bent about 90 degrees, body still straight.",
               "refs": [
                 "calisthenics-ring-facepull"
               ]
@@ -1915,7 +1915,7 @@
           "scapProtractionL": 0.5,
           "scapElevationL": 0.1,
           "scapUpRotL": 15,
-          "note": "Right arm long toward the pulley, holding one end of the rope; hips and shoulders square, left arm at the side.",
+          "note": "Left arm long toward the pulley, holding one end of the rope; hips and shoulders square, right arm at the side.",
           "refs": [
             "physitrack-onearm-facepull",
             "musclewiki-onearm-facepull"

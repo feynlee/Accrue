@@ -24,9 +24,9 @@ struct FacePullArms: Sendable {
 
     /// Half the distance between the fists at arm's length and at the face.
     static let together = 0.08, apart = 0.22
-    /// The same on straps and rings, which part freely: wide enough for elbows bent about 115
-    /// degrees with the hands level with the head.
-    static let strapsApart = 0.30
+    /// The fists' end on straps and rings, which part freely: the forearms upright over the
+    /// elbows, the elbows bent about 90 degrees (Motra, Calixpert, Calisthenics.com).
+    static let strapsApart = 0.39, strapsAhead = 0.09, strapsAbove = 0.25
     /// Where the fists start to part, as a part of the way.
     static let part = 0.4
     /// The fists at the face, from the joint at the base of the neck: ahead of it and above it.
@@ -74,7 +74,9 @@ struct FacePullArms: Sendable {
     func fist(_ s: String, _ u: Double, from start: V, neck: V, thorax: M, fault: FacePullCourse.Fault) -> V {
         let m = s == "r" ? 1.0 : -1.0
         let a = thorax.t * (start - neck), wide = abs(a.x)
-        let apart = load == .strap ? Self.strapsApart : Self.apart
+        let straps = load == .strap
+        let apart = straps ? Self.strapsApart : Self.apart
+        let ahead = straps ? Self.strapsAhead : Self.ahead, above = straps ? Self.strapsAbove : Self.above
         var p: V
         if load == .dumbbell {
             // Straight up to the elbow's height, the forearm hanging. Then the forearm turns up
@@ -92,10 +94,14 @@ struct FacePullArms: Sendable {
             let way = u < Self.halfway ? Self.halfReach * u / Self.halfway
                 : Self.halfReach + (1 - Self.halfReach) * (u - Self.halfway) / (1 - Self.halfway)
             let spread = wide + (apart - wide) * Self.ease((way - Self.part) / (1 - Self.part))
-            p = V(-m * spread, a.y + (-Self.ahead - a.y) * way, a.z + (Self.above - a.z) * way)
+            p = V(-m * spread, a.y + (-ahead - a.y) * way, a.z + (above - a.z) * way)
         }
         // The mistakes: a pull to the chest with the elbows down, and a stop in front of the face.
-        if fault.low > 0 { p = mix(p, load == .dumbbell ? V(-m * 0.24, -0.15, -0.40) : V(-m * 0.15, -0.24, -0.17), fault.low * u) }
+        if fault.low > 0 {
+            let chest = straps ? V(-m * 0.17, -0.33, -0.05)
+                : load == .dumbbell ? V(-m * 0.24, -0.15, -0.40) : V(-m * 0.15, -0.24, -0.17)
+            p = mix(p, chest, fault.low * u)
+        }
         if fault.short > 0, load != .dumbbell { p = mix(p, V(-m * 0.12, -0.36, 0.08), fault.short * u) }
         if fault.short > 0, load == .dumbbell { p = mix(p, V(-m * Self.hanging.x, Self.hanging.y, Self.hanging.z), fault.short * Self.ease(u)) }
         return neck + thorax * p

@@ -95,7 +95,9 @@ struct FacePullStraps: BodyStaging {
 
     /// The anchor's height, how far in front of the ankles it is, and half the distance between
     /// the two straps' hooks.
-    static let anchorHeight = 2.3, ahead = 0.45, hooks = 0.03
+    static let anchorHeight = 2.3, ahead = 0.8, hooks = 0.03
+    /// How far to the left of the anchor the post stands that carries it.
+    static let post = 0.95
     /// How far the body leans back with the arms long, in degrees.
     static let lean = 32.0
     /// How far the hips fold in the mistake that lets them sag.
@@ -117,13 +119,14 @@ struct FacePullStraps: BodyStaging {
         self.rings = rings
         kinds = [rings ? .rings : .suspension]
         anchor = V(0, -Self.ahead, Self.anchorHeight)
-        let top = 2.45
-        var p = [PropPlan.rod(V(-0.8, anchor.y, top), V(0.8, anchor.y, top), 0.025, .metal),
+        // The straps hang from the arm of one post, beside and in front of the body, so that no
+        // post stands between the body and the viewer.
+        let top = 2.45, post = V(Self.post, anchor.y, 0)
+        let p = [PropPlan.rod(post, V(post.x, post.y, top), 0.035, .metal),
+                 PropPlan.box(post + V(0, 0, 0.02), (0.5, 0.7, 0.04), .metal),
+                 PropPlan.rod(V(post.x + 0.03, post.y, top), V(-0.06, anchor.y, top), 0.03, .metal),
+                 PropPlan.rod(V(post.x, post.y, top - 0.35), V(post.x - 0.35, post.y, top), 0.02, .metal),
                  PropPlan.rod(anchor, V(0, anchor.y, top), 0.012, .dark), PropPlan.ball(anchor, 0.02, .metal)]
-        for x in [-0.8, 0.8] {
-            p.append(PropPlan.rod(V(x, anchor.y, 0), V(x, anchor.y, top), 0.03, .metal))
-            p.append(PropPlan.box(V(x, anchor.y, 0.02), (0.08, 0.9, 0.04), .metal))
-        }
         fixed = p
         // With the arms long, the straps are what is left of the way from the shoulders.
         let (_, h, _) = lying(first, lean: Self.lean, sag: 0)
