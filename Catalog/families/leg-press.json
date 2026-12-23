@@ -4,7 +4,7 @@
   "kind": "strength",
   "bodyModel": "anatomy",
   "tracking": "weight_reps",
-  "pattern": "Machine squat: the back is supported while the legs bend and press a sled or platform away.",
+  "pattern": "The back stays on a pad while the legs push a plate, a bar or a band away.",
   "muscles": {
     "primary": [
       "quads",
@@ -22,281 +22,4661 @@
     "band"
   ],
   "setup": [
-    "Sit with your back and hips flat on the pad.",
-    "Feet hip to shoulder width in the middle of the platform, toes slightly out.",
-    "Hold the handles, brace, and release the safety catches."
+    "Sit with your head, back and hips flat on the pad.",
+    "Put your feet hip to shoulder width apart on the plate, whole foot flat, toes slightly out.",
+    "Hold the handles, brace, press the sled up a little and open the safety stops."
   ],
   "steps": [
     {
       "phase": "Top",
-      "text": "Legs almost straight, knees soft, not locked."
+      "text": "Legs almost straight, knees soft. Your hips and back are on the pad."
     },
     {
       "phase": "Lower",
-      "text": "Bend your knees and let the platform come toward you, knees in line with your toes."
+      "text": "Bend your knees and let the plate come down slowly. Knees go in line with the toes."
     },
     {
       "phase": "Bottom",
-      "text": "Stop at about a 90° knee bend, or just before your hips start to lift off the pad."
+      "text": "Stop at about 90 degrees of knee bend, before your tailbone lifts."
     },
     {
       "phase": "Press",
-      "text": "Push through your whole foot back to the top."
+      "text": "Push the plate away with your whole foot. Stop before the knees lock."
     }
   ],
   "cues": [
     {
       "joint": "hips",
-      "cue": "Hips and lower back stay glued to the pad.",
-      "why": "Going so deep that the pelvis tucks rounds the lower back under load.",
+      "cue": "Hips and lower back stay on the pad.",
+      "why": "When the knees go too deep, the hips roll up and the lower back lifts off the pad.",
       "refs": [
-        "nsca-estc"
+        "ontario-legpress",
+        "puregym-seatedlegpress"
       ]
     },
     {
       "joint": "knees",
-      "cue": "Knees follow your toes, never inward.",
-      "why": "Keeps the load even across the knee.",
+      "cue": "Knees go in line with the toes.",
+      "why": "Knees that fall in are a sign of too much weight.",
       "refs": [
-        "escamilla2001b"
+        "nasm-legpress",
+        "exrx-45legpress"
       ]
     },
     {
       "joint": "depth",
-      "cue": "About 90° at the knee for most people.",
-      "why": "Quad activity peaks around 90° knee bend; going deeper mostly adds knee-cap pressure.",
+      "cue": "Bend the knees to about 90 degrees.",
+      "why": "The outer thigh muscle works hardest near 90 degrees of knee bend.",
       "refs": [
         "martinfuentes2020",
-        "escamilla1998"
+        "nasm-legpress"
       ]
     },
     {
       "joint": "feet",
-      "cue": "Higher feet for more glutes, lower feet for more quads.",
-      "why": "High foot placement raised glute activity; low placement raised quad activity in most studies.",
+      "cue": "Keep the whole foot flat on the plate, heel down.",
+      "why": "Heels that lift move the push to the toes.",
       "refs": [
-        "martinfuentes2020"
+        "exrx-45legpress",
+        "puregym-seatedlegpress"
       ]
     },
     {
       "joint": "top",
-      "cue": "Stop just short of locking your knees.",
-      "why": "Keeps tension on the muscles and avoids snapping the knee straight under a heavy sled.",
+      "cue": "Stop before the knees lock.",
+      "why": "The load stays on the muscles, not on the joint.",
       "refs": [
-        "nsca-estc"
+        "ontario-legpress",
+        "nasm-legpress"
       ]
     }
   ],
-  "breathing": "Breathe in as the platform comes down, out as you press.",
+  "breathing": "Breathe in as the plate comes down. Breathe out as you press.",
   "tempo": {
     "down": 2,
     "pause": 0,
     "up": 1,
-    "note": "Lower in about 2 seconds; never let the sled drop."
+    "note": "Lower for about 2 seconds. Do not let the plate drop."
   },
   "mistakes": [
     {
       "id": "tuck",
-      "name": "Hips curl off the pad",
-      "looks": "At the bottom the tailbone lifts and the lower back rounds.",
-      "fix": "Shorten the depth or move your feet higher on the platform.",
-      "why": "Hip flexion has run out, so the spine bends instead.",
+      "name": "Hips roll off the pad",
+      "looks": "At the deepest point the tailbone lifts and the lower back rounds.",
+      "fix": "Stop a little higher, or set the seat back a notch. Keep your tailbone on the pad.",
+      "why": "The hips have no bend left, so the lower back bends under the load.",
+      "phase": "Bottom",
       "pose": {
-        "lumbar": 20,
-        "hipFlex": 10
+        "lumbar": 45
       },
       "detect": {
         "metric": "lumbar",
         "bad": "> 10"
       },
       "refs": [
-        "nsca-estc"
+        "ontario-legpress",
+        "puregym-seatedlegpress",
+        "nasm-legpress"
       ]
     },
     {
       "id": "valgus",
-      "name": "Knees cave in",
-      "looks": "The knees drift toward each other as you press.",
-      "fix": "Push your knees out over your toes; use less weight.",
-      "why": "Weak hip abductors let the thighs roll in.",
+      "name": "Knees fall in",
+      "looks": "The knees move toward each other as you press.",
+      "fix": "Push the knee out over the toes. Use less weight.",
+      "why": "A knee that falls in is loaded from the side.",
+      "phase": "Press",
       "pose": {
-        "hipAbd": -10,
-        "hipRot": -12
+        "hipAbd": -14,
+        "hipRot": -18
       },
       "detect": {
         "metric": "kneeValgus",
         "bad": "> 10"
       },
       "refs": [
-        "escamilla2001b"
-      ]
-    },
-    {
-      "id": "lockout",
-      "name": "Knees snap locked",
-      "looks": "The knees straighten hard or bend slightly backward at the top.",
-      "fix": "Stop with a soft bend in the knee.",
-      "why": "A locked knee carries the whole sled on the joint.",
-      "pose": {
-        "kneeFlex": -8
-      },
-      "detect": {
-        "metric": "kneeFlex",
-        "bad": "< 3 at the top"
-      },
-      "refs": [
-        "nsca-estc"
+        "nasm-legpress",
+        "ontario-legpress",
+        "barbend-legpress"
       ]
     },
     {
       "id": "heels",
-      "name": "Heels lift off the platform",
-      "looks": "Only the balls of the feet stay on the platform at the bottom.",
-      "fix": "Move your feet higher and press through your heels.",
-      "why": "Feet too low for your ankle range; load shifts onto the knee and toes.",
+      "name": "Heels lift",
+      "looks": "Only the front of the foot stays on the plate.",
+      "fix": "Move your feet a little higher on the plate, and push through the whole foot.",
+      "why": "The push goes through the toes, and the knee gets more of the load.",
+      "phase": "Bottom",
       "pose": {
-        "ankleDorsi": -15
+        "ankleDorsi": -28
       },
       "detect": {
         "metric": "heelLift",
         "bad": "> 1"
       },
       "refs": [
-        "martinfuentes2020"
+        "exrx-45legpress",
+        "puregym-seatedlegpress"
+      ]
+    },
+    {
+      "id": "lockout",
+      "name": "Knees locked hard",
+      "looks": "The knees snap straight at the end of the press.",
+      "fix": "Stop with a small bend in the knees.",
+      "why": "A locked knee carries the load on the joint and not on the muscles.",
+      "phase": "Top",
+      "pose": {
+        "kneeFlex": -18
+      },
+      "detect": {
+        "metric": "kneeFlex",
+        "bad": "< 3"
+      },
+      "refs": [
+        "nasm-legpress",
+        "ontario-legpress"
+      ]
+    },
+    {
+      "id": "shallow",
+      "name": "Half reps",
+      "looks": "The plate stops high, with the knees only a little bent.",
+      "fix": "Use less weight. Bend the knees to about 90 degrees while your hips stay on the pad.",
+      "why": "A short move leaves out the part where the thighs work hardest.",
+      "phase": "Bottom",
+      "pose": {
+        "kneeFlex": -48
+      },
+      "detect": {
+        "metric": "kneeFlex",
+        "bad": "< 60"
+      },
+      "refs": [
+        "barbend-legpress"
       ]
     }
   ],
   "safety": [
-    "Set the safety catches and never push the sled with your hands on your knees.",
-    "Lower-back pain: keep the range shallow so your hips never leave the pad.",
-    "Knee pain: work from about 90° to nearly straight; deeper knee bend raises knee-cap pressure."
+    "Open the safety stops only with your feet flat on the plate. Close them again before you take your feet off.",
+    "Lower-back pain: use less depth, so that your hips never leave the pad.",
+    "Knee pain: the force on the knee grows as the knee bends more. Use less depth and less weight."
   ],
   "variants": [
     {
-      "when": "hack",
-      "change": "Hack squat: standing with your back on an angled pad; shins travel further forward, more knee bend and more quads."
+      "when": "wide",
+      "change": "Feet about one and a half times shoulder width, toes out about 30 degrees."
     },
     {
-      "when": "belt",
-      "change": "Belt squat: load hangs from a hip belt, trunk upright, spine unloaded; squat keyframes."
+      "when": "narrow",
+      "change": "Feet about hip width apart."
     },
     {
-      "when": "pendulum",
-      "change": "Pendulum squat: the pad swings on an arc; deep knee bend with an upright trunk."
+      "when": "glute",
+      "change": "Feet high and wide: more hip bend and more work for the glutes."
     },
     {
-      "when": "single|one leg|alternate|unilateral",
-      "change": "One leg at a time: half the load, the other foot rests on the frame."
+      "when": "single|one leg",
+      "change": "One leg presses. The other foot rests on the floor or the frame."
     },
     {
       "when": "horizontal|seated",
-      "change": "Seated horizontal press: trunk nearly upright, same leg angles."
+      "change": "The plate goes straight ahead, and the trunk is more upright."
     },
     {
-      "when": "band|lying",
-      "change": "Band leg press lying on the floor: pull the knee to the chest and push the foot out against the band."
+      "when": "vertical",
+      "change": "You lie flat, and the plate goes straight up."
     },
     {
       "when": "smith",
-      "change": "Smith leg press: lying under the bar, feet press it up; same leg keyframes, trunk flat."
+      "change": "You lie on the floor and press a Smith bar with the feet."
+    },
+    {
+      "when": "band",
+      "change": "You lie on the floor and push against a band held at the chest."
     }
   ],
   "easier": [
     "band leg press",
-    "single-leg press with assistance"
+    "seated leg press with less weight"
   ],
   "harder": [
+    "single-leg press",
     "hack squat",
-    "squat",
-    "single-leg press"
+    "squat"
   ],
   "subtypes": [
     {
-      "id": "hack",
-      "name": "Hack squat",
-      "match": "hack|pendulum|reverse vertical|linear hack",
-      "change": "You stand on the platform with your back and shoulders under pads that slide on rails tilted back; it moves like a squat.",
+      "id": "sled",
+      "name": "45° sled leg press",
+      "match": "^sled 45(°| degrees) leg press( \\((side|back) pov\\))?$",
+      "change": "You sit low against a pad and press a plate that slides on straight rails, 45 degrees up.",
+      "refs": [
+        "lifefitness-linearlp",
+        "martinfuentes2020b"
+      ],
+      "seconds": 4,
+      "setup": [
+        "Sit with your head, back and hips flat on the pad.",
+        "Put your feet hip to shoulder width apart on the plate, whole foot flat, toes slightly out.",
+        "Hold the handles, brace, press the sled up a little and open the safety stops."
+      ],
+      "steps": [
+        {
+          "phase": "Top",
+          "text": "Legs almost straight, knees soft. Your hips and back are on the pad."
+        },
+        {
+          "phase": "Lower",
+          "text": "Bend your knees and let the plate come down slowly. Knees go in line with the toes."
+        },
+        {
+          "phase": "Bottom",
+          "text": "Stop at about 90 degrees of knee bend, before your tailbone lifts."
+        },
+        {
+          "phase": "Press",
+          "text": "Push the plate away with your whole foot. Stop before the knees lock."
+        }
+      ],
+      "cues": [
+        {
+          "joint": "hips",
+          "cue": "Hips and lower back stay on the pad.",
+          "why": "When the knees go too deep, the hips roll up and the lower back lifts off the pad.",
+          "refs": [
+            "ontario-legpress",
+            "puregym-seatedlegpress"
+          ]
+        },
+        {
+          "joint": "knees",
+          "cue": "Knees go in line with the toes.",
+          "why": "Knees that fall in are a sign of too much weight.",
+          "refs": [
+            "nasm-legpress",
+            "exrx-45legpress"
+          ]
+        },
+        {
+          "joint": "depth",
+          "cue": "Bend the knees to about 90 degrees.",
+          "why": "The outer thigh muscle works hardest near 90 degrees of knee bend.",
+          "refs": [
+            "martinfuentes2020",
+            "nasm-legpress"
+          ]
+        },
+        {
+          "joint": "feet",
+          "cue": "Keep the whole foot flat on the plate, heel down.",
+          "why": "Heels that lift move the push to the toes.",
+          "refs": [
+            "exrx-45legpress",
+            "puregym-seatedlegpress"
+          ]
+        },
+        {
+          "joint": "top",
+          "cue": "Stop before the knees lock.",
+          "why": "The load stays on the muscles, not on the joint.",
+          "refs": [
+            "ontario-legpress",
+            "nasm-legpress"
+          ]
+        }
+      ],
+      "breathing": "Breathe in as the plate comes down. Breathe out as you press.",
+      "tempo": {
+        "down": 2,
+        "pause": 0,
+        "up": 1,
+        "note": "Lower for about 2 seconds. Do not let the plate drop."
+      },
+      "mistakes": [
+        {
+          "id": "tuck",
+          "name": "Hips roll off the pad",
+          "looks": "At the deepest point the tailbone lifts and the lower back rounds.",
+          "fix": "Stop a little higher, or set the seat back a notch. Keep your tailbone on the pad.",
+          "why": "The hips have no bend left, so the lower back bends under the load.",
+          "phase": "Bottom",
+          "pose": {
+            "lumbar": 45
+          },
+          "detect": {
+            "metric": "lumbar",
+            "bad": "> 10"
+          },
+          "refs": [
+            "ontario-legpress",
+            "puregym-seatedlegpress",
+            "nasm-legpress"
+          ]
+        },
+        {
+          "id": "valgus",
+          "name": "Knees fall in",
+          "looks": "The knees move toward each other as you press.",
+          "fix": "Push the knee out over the toes. Use less weight.",
+          "why": "A knee that falls in is loaded from the side.",
+          "phase": "Press",
+          "pose": {
+            "hipAbd": -14,
+            "hipRot": -18
+          },
+          "detect": {
+            "metric": "kneeValgus",
+            "bad": "> 10"
+          },
+          "refs": [
+            "nasm-legpress",
+            "ontario-legpress",
+            "barbend-legpress"
+          ]
+        },
+        {
+          "id": "heels",
+          "name": "Heels lift",
+          "looks": "Only the front of the foot stays on the plate.",
+          "fix": "Move your feet a little higher on the plate, and push through the whole foot.",
+          "why": "The push goes through the toes, and the knee gets more of the load.",
+          "phase": "Bottom",
+          "pose": {
+            "ankleDorsi": -28
+          },
+          "detect": {
+            "metric": "heelLift",
+            "bad": "> 1"
+          },
+          "refs": [
+            "exrx-45legpress",
+            "puregym-seatedlegpress"
+          ]
+        },
+        {
+          "id": "lockout",
+          "name": "Knees locked hard",
+          "looks": "The knees snap straight at the end of the press.",
+          "fix": "Stop with a small bend in the knees.",
+          "why": "A locked knee carries the load on the joint and not on the muscles.",
+          "phase": "Top",
+          "pose": {
+            "kneeFlex": -18
+          },
+          "detect": {
+            "metric": "kneeFlex",
+            "bad": "< 3"
+          },
+          "refs": [
+            "nasm-legpress",
+            "ontario-legpress"
+          ]
+        },
+        {
+          "id": "shallow",
+          "name": "Half reps",
+          "looks": "The plate stops high, with the knees only a little bent.",
+          "fix": "Use less weight. Bend the knees to about 90 degrees while your hips stay on the pad.",
+          "why": "A short move leaves out the part where the thighs work hardest.",
+          "phase": "Bottom",
+          "pose": {
+            "kneeFlex": -48
+          },
+          "detect": {
+            "metric": "kneeFlex",
+            "bad": "< 60"
+          },
+          "refs": [
+            "barbend-legpress"
+          ]
+        }
+      ],
       "keyframes": [
         {
           "t": 0.0,
           "phase": "Top",
-          "trunk": -30,
-          "hipFlex": 0,
-          "hipAbd": 12,
-          "hipRot": 15,
-          "kneeFlex": 5,
-          "ankleDorsi": 0
+          "trunk": -70,
+          "lumbar": 0,
+          "hipAbd": 6,
+          "hipRot": 6,
+          "hipFlex": 75,
+          "kneeFlex": 14,
+          "ankleDorsi": 0,
+          "shoulderFlex": -10,
+          "elbowFlex": 25,
+          "note": "Head, back and hips on the pad. Whole foot flat on the plate. Knees softly bent, not locked.",
+          "refs": [
+            "puregym-45legpress",
+            "nasm-legpress"
+          ]
         },
         {
-          "t": 0.5,
+          "t": 0.22,
+          "phase": "Lower",
+          "trunk": -70,
+          "lumbar": 0,
+          "hipAbd": 6,
+          "hipRot": 6,
+          "hipFlex": 96,
+          "kneeFlex": 52,
+          "ankleDorsi": 14,
+          "shoulderFlex": -10,
+          "elbowFlex": 25,
+          "note": "The sled slides down its rails under control. Knees in line with the toes, heels down.",
+          "refs": [
+            "puregym-45legpress",
+            "exrx-45legpress"
+          ]
+        },
+        {
+          "t": 0.45,
           "phase": "Bottom",
-          "trunk": -20,
-          "hipFlex": 100,
-          "hipAbd": 18,
-          "hipRot": 20,
-          "kneeFlex": 110,
-          "ankleDorsi": 25
+          "trunk": -70,
+          "lumbar": 0,
+          "hipAbd": 6,
+          "hipRot": 6,
+          "hipFlex": 120,
+          "kneeFlex": 90,
+          "ankleDorsi": 34,
+          "shoulderFlex": -10,
+          "elbowFlex": 25,
+          "note": "Knees bent about 90 degrees. Tailbone and lower back still flat on the pad, heels still on the plate.",
+          "refs": [
+            "martinfuentes2020b",
+            "nasm-legpress",
+            "ontario-legpress"
+          ]
+        },
+        {
+          "t": 0.75,
+          "phase": "Press",
+          "trunk": -70,
+          "lumbar": 0,
+          "hipAbd": 6,
+          "hipRot": 6,
+          "hipFlex": 96,
+          "kneeFlex": 52,
+          "ankleDorsi": 14,
+          "shoulderFlex": -10,
+          "elbowFlex": 25,
+          "note": "Push through the whole foot. Hips and back do not move on the pad.",
+          "refs": [
+            "puregym-45legpress",
+            "exrx-45legpress"
+          ]
         },
         {
           "t": 1.0,
-          "phase": "Top",
-          "trunk": -30,
-          "hipFlex": 0,
-          "hipAbd": 12,
-          "hipRot": 15,
-          "kneeFlex": 5,
-          "ankleDorsi": 0
+          "trunk": -70,
+          "lumbar": 0,
+          "hipAbd": 6,
+          "hipRot": 6,
+          "hipFlex": 75,
+          "kneeFlex": 14,
+          "ankleDorsi": 0,
+          "shoulderFlex": -10,
+          "elbowFlex": 25
+        }
+      ],
+      "variations": [
+        {
+          "id": "feet-high",
+          "name": "Feet higher on the plate",
+          "note": "Put both feet about 8 cm higher. The hips bend more and the knees and ankles bend less.",
+          "why": "In a study of the 45 degree press, high feet gave more work in the glutes and low feet gave more work in the front of the thigh.",
+          "refs": [
+            "martinfuentes2020",
+            "exrx-45legpress"
+          ],
+          "keyframes": [
+            {
+              "t": 0.0,
+              "phase": "Top",
+              "trunk": -70,
+              "lumbar": 0,
+              "hipAbd": 6,
+              "hipRot": 6,
+              "hipFlex": 75,
+              "kneeFlex": 14,
+              "ankleDorsi": 0,
+              "shoulderFlex": -10,
+              "elbowFlex": 25,
+              "note": "Head, back and hips on the pad. Whole foot flat on the plate. Knees softly bent, not locked.",
+              "refs": [
+                "puregym-45legpress",
+                "nasm-legpress"
+              ]
+            },
+            {
+              "t": 0.22,
+              "phase": "Lower",
+              "trunk": -70,
+              "lumbar": 0,
+              "hipAbd": 6,
+              "hipRot": 6,
+              "hipFlex": 96,
+              "kneeFlex": 52,
+              "ankleDorsi": 14,
+              "shoulderFlex": -10,
+              "elbowFlex": 25,
+              "note": "The sled slides down its rails under control. Knees in line with the toes, heels down.",
+              "refs": [
+                "puregym-45legpress",
+                "exrx-45legpress"
+              ]
+            },
+            {
+              "t": 0.45,
+              "phase": "Bottom",
+              "trunk": -70,
+              "lumbar": 0,
+              "hipAbd": 6,
+              "hipRot": 6,
+              "hipFlex": 120,
+              "kneeFlex": 82,
+              "ankleDorsi": 34,
+              "shoulderFlex": -10,
+              "elbowFlex": 25,
+              "note": "Hips bent as far as they go with the tailbone on the pad. Knees a little less bent than with the feet in the middle.",
+              "refs": [
+                "exrx-45legpress",
+                "plt-footplacement"
+              ]
+            },
+            {
+              "t": 0.75,
+              "phase": "Press",
+              "trunk": -70,
+              "lumbar": 0,
+              "hipAbd": 6,
+              "hipRot": 6,
+              "hipFlex": 96,
+              "kneeFlex": 52,
+              "ankleDorsi": 14,
+              "shoulderFlex": -10,
+              "elbowFlex": 25,
+              "note": "Push through the whole foot. Hips and back do not move on the pad.",
+              "refs": [
+                "puregym-45legpress",
+                "exrx-45legpress"
+              ]
+            },
+            {
+              "t": 1.0,
+              "trunk": -70,
+              "lumbar": 0,
+              "hipAbd": 6,
+              "hipRot": 6,
+              "hipFlex": 75,
+              "kneeFlex": 14,
+              "ankleDorsi": 0,
+              "shoulderFlex": -10,
+              "elbowFlex": 25
+            }
+          ]
+        },
+        {
+          "id": "feet-low",
+          "name": "Feet lower on the plate",
+          "note": "Put both feet about 6 cm lower. Use less depth if your heels start to lift.",
+          "why": "In a study of the 45 degree press, high feet gave more work in the glutes and low feet gave more work in the front of the thigh.",
+          "refs": [
+            "martinfuentes2020",
+            "plt-footplacement"
+          ],
+          "keyframes": [
+            {
+              "t": 0.0,
+              "phase": "Top",
+              "trunk": -70,
+              "lumbar": 0,
+              "hipAbd": 6,
+              "hipRot": 6,
+              "hipFlex": 75,
+              "kneeFlex": 14,
+              "ankleDorsi": 0,
+              "shoulderFlex": -10,
+              "elbowFlex": 25,
+              "note": "Head, back and hips on the pad. Whole foot flat on the plate. Knees softly bent, not locked.",
+              "refs": [
+                "puregym-45legpress",
+                "nasm-legpress"
+              ]
+            },
+            {
+              "t": 0.22,
+              "phase": "Lower",
+              "trunk": -70,
+              "lumbar": 0,
+              "hipAbd": 6,
+              "hipRot": 6,
+              "hipFlex": 96,
+              "kneeFlex": 52,
+              "ankleDorsi": 14,
+              "shoulderFlex": -10,
+              "elbowFlex": 25,
+              "note": "The sled slides down its rails under control. Knees in line with the toes, heels down.",
+              "refs": [
+                "puregym-45legpress",
+                "exrx-45legpress"
+              ]
+            },
+            {
+              "t": 0.45,
+              "phase": "Bottom",
+              "trunk": -70,
+              "lumbar": 0,
+              "hipAbd": 6,
+              "hipRot": 6,
+              "hipFlex": 120,
+              "kneeFlex": 87,
+              "ankleDorsi": 34,
+              "shoulderFlex": -10,
+              "elbowFlex": 25,
+              "note": "Knees go farther over the toes. Stop before the heels lift.",
+              "refs": [
+                "plt-footplacement",
+                "exrx-45legpress"
+              ]
+            },
+            {
+              "t": 0.75,
+              "phase": "Press",
+              "trunk": -70,
+              "lumbar": 0,
+              "hipAbd": 6,
+              "hipRot": 6,
+              "hipFlex": 96,
+              "kneeFlex": 52,
+              "ankleDorsi": 14,
+              "shoulderFlex": -10,
+              "elbowFlex": 25,
+              "note": "Push through the whole foot. Hips and back do not move on the pad.",
+              "refs": [
+                "puregym-45legpress",
+                "exrx-45legpress"
+              ]
+            },
+            {
+              "t": 1.0,
+              "trunk": -70,
+              "lumbar": 0,
+              "hipAbd": 6,
+              "hipRot": 6,
+              "hipFlex": 75,
+              "kneeFlex": 14,
+              "ankleDorsi": 0,
+              "shoulderFlex": -10,
+              "elbowFlex": 25
+            }
+          ]
         }
       ]
     },
     {
-      "id": "belt",
-      "name": "Belt squat",
-      "match": "belt",
-      "change": "Standing on a platform with the weight hung from a belt at the hips; upright squat.",
+      "id": "sled-wide",
+      "name": "Wide-stance leg press",
+      "match": "^sled 45(°| degrees) (leg wide press|wide stance leg press)$",
+      "change": "The same 45 degree sled with the feet wide and the toes turned out.",
+      "refs": [
+        "fitwill-0740",
+        "plt-footplacement",
+        "escamilla2001b"
+      ],
+      "seconds": 4,
+      "setup": [
+        "Sit with your head, back and hips flat on the pad.",
+        "Put your feet about one and a half times shoulder width apart, toes turned out about 30 degrees.",
+        "Hold the handles, brace, press the sled up a little and open the safety stops."
+      ],
+      "steps": [
+        {
+          "phase": "Top",
+          "text": "Legs almost straight, feet wide, knees soft."
+        },
+        {
+          "phase": "Lower",
+          "text": "Bend the knees outward over the toes and let the plate come down slowly."
+        },
+        {
+          "phase": "Bottom",
+          "text": "Stop at about 90 degrees of knee bend, before your tailbone lifts."
+        },
+        {
+          "phase": "Press",
+          "text": "Push the plate away with your whole foot. Keep the knees out."
+        }
+      ],
+      "cues": [
+        {
+          "joint": "knees",
+          "cue": "Push the knees out over the toes.",
+          "why": "With a wide stance the knees fall in more easily.",
+          "refs": [
+            "fitwill-0740",
+            "plt-footplacement"
+          ]
+        },
+        {
+          "joint": "hips",
+          "cue": "Hips and lower back stay on the pad.",
+          "why": "When the knees go too deep, the hips roll up and the lower back lifts off the pad.",
+          "refs": [
+            "ontario-legpress",
+            "puregym-seatedlegpress"
+          ]
+        },
+        {
+          "joint": "stance",
+          "cue": "Go only as wide as your knees can follow.",
+          "why": "If the knees cannot stay over the toes, the feet are too wide.",
+          "refs": [
+            "fitwill-0740"
+          ]
+        },
+        {
+          "joint": "feet",
+          "cue": "Keep the whole foot flat on the plate, heel down.",
+          "why": "Heels that lift move the push to the toes.",
+          "refs": [
+            "exrx-45legpress",
+            "puregym-seatedlegpress"
+          ]
+        },
+        {
+          "joint": "turnout",
+          "cue": "Turn the toes out as far as feels good, up to about 30 degrees.",
+          "why": "A study found no difference in muscle work between straight feet and feet turned out 30 degrees.",
+          "refs": [
+            "escamilla2001b"
+          ]
+        },
+        {
+          "joint": "top",
+          "cue": "Stop before the knees lock.",
+          "why": "The load stays on the muscles, not on the joint.",
+          "refs": [
+            "ontario-legpress",
+            "nasm-legpress"
+          ]
+        }
+      ],
+      "breathing": "Breathe in as the plate comes down. Breathe out as you press.",
+      "tempo": {
+        "down": 2,
+        "pause": 0,
+        "up": 1,
+        "note": "Lower for about 2 seconds. Do not let the plate drop."
+      },
+      "mistakes": [
+        {
+          "id": "valgus",
+          "name": "Knees fall in",
+          "looks": "The knees move toward each other as you press.",
+          "fix": "Push the knee out over the toes. Use less weight.",
+          "why": "A knee that falls in is loaded from the side.",
+          "phase": "Press",
+          "pose": {
+            "hipAbd": -14,
+            "hipRot": -18
+          },
+          "detect": {
+            "metric": "kneeValgus",
+            "bad": "> 10"
+          },
+          "refs": [
+            "fitwill-0740",
+            "plt-footplacement"
+          ]
+        },
+        {
+          "id": "tuck",
+          "name": "Hips roll off the pad",
+          "looks": "At the deepest point the tailbone lifts and the lower back rounds.",
+          "fix": "Stop a little higher, or set the seat back a notch. Keep your tailbone on the pad.",
+          "why": "The hips have no bend left, so the lower back bends under the load.",
+          "phase": "Bottom",
+          "pose": {
+            "lumbar": 45
+          },
+          "detect": {
+            "metric": "lumbar",
+            "bad": "> 10"
+          },
+          "refs": [
+            "fitwill-0740",
+            "ontario-legpress"
+          ]
+        },
+        {
+          "id": "heels",
+          "name": "Heels lift",
+          "looks": "Only the front of the foot stays on the plate.",
+          "fix": "Move your feet a little higher on the plate, and push through the whole foot.",
+          "why": "The push goes through the toes, and the knee gets more of the load.",
+          "phase": "Bottom",
+          "pose": {
+            "ankleDorsi": -28
+          },
+          "detect": {
+            "metric": "heelLift",
+            "bad": "> 1"
+          },
+          "refs": [
+            "fitwill-0740",
+            "exrx-45legpress"
+          ]
+        },
+        {
+          "id": "lockout",
+          "name": "Knees locked hard",
+          "looks": "The knees snap straight at the end of the press.",
+          "fix": "Stop with a small bend in the knees.",
+          "why": "A locked knee carries the load on the joint and not on the muscles.",
+          "phase": "Top",
+          "pose": {
+            "kneeFlex": -18
+          },
+          "detect": {
+            "metric": "kneeFlex",
+            "bad": "< 3"
+          },
+          "refs": [
+            "fitwill-0740",
+            "nasm-legpress"
+          ]
+        }
+      ],
       "keyframes": [
         {
           "t": 0.0,
           "phase": "Top",
-          "trunk": 5,
-          "hipFlex": 3,
-          "hipAbd": 18,
-          "hipRot": 22,
-          "kneeFlex": 3,
-          "ankleDorsi": 2,
-          "shoulderFlex": 40,
-          "elbowFlex": 60
+          "trunk": -70,
+          "lumbar": 0,
+          "hipAbd": 20,
+          "hipRot": 16,
+          "hipFlex": 75,
+          "kneeFlex": 14,
+          "ankleDorsi": 0,
+          "shoulderFlex": -10,
+          "elbowFlex": 25,
+          "note": "Feet about one and a half times shoulder width, toes turned out about 30 degrees. Knees soft, back on the pad.",
+          "refs": [
+            "plt-footplacement",
+            "escamilla2001b"
+          ]
         },
         {
-          "t": 0.5,
+          "t": 0.22,
+          "phase": "Lower",
+          "trunk": -70,
+          "lumbar": 0,
+          "hipAbd": 20,
+          "hipRot": 16,
+          "hipFlex": 96,
+          "kneeFlex": 52,
+          "ankleDorsi": 14,
+          "shoulderFlex": -10,
+          "elbowFlex": 25,
+          "note": "The knees open outward, in line with the turned-out toes. Heels stay down.",
+          "refs": [
+            "fitwill-0740",
+            "plt-footplacement"
+          ]
+        },
+        {
+          "t": 0.45,
           "phase": "Bottom",
-          "trunk": 20,
-          "hipFlex": 100,
-          "hipAbd": 25,
-          "hipRot": 28,
-          "kneeFlex": 115,
-          "ankleDorsi": 30,
-          "shoulderFlex": 40,
-          "elbowFlex": 60
+          "trunk": -70,
+          "lumbar": 0,
+          "hipAbd": 20,
+          "hipRot": 16,
+          "hipFlex": 120,
+          "kneeFlex": 90,
+          "ankleDorsi": 34,
+          "shoulderFlex": -10,
+          "elbowFlex": 25,
+          "note": "Knees bent about 90 degrees and wide, over the toes. Hips and lower back flat on the pad.",
+          "refs": [
+            "fitwill-0740",
+            "plt-footplacement"
+          ]
+        },
+        {
+          "t": 0.75,
+          "phase": "Press",
+          "trunk": -70,
+          "lumbar": 0,
+          "hipAbd": 20,
+          "hipRot": 16,
+          "hipFlex": 96,
+          "kneeFlex": 52,
+          "ankleDorsi": 14,
+          "shoulderFlex": -10,
+          "elbowFlex": 25,
+          "note": "Push through the whole foot. Keep the knees out until the legs are long.",
+          "refs": [
+            "fitwill-0740",
+            "plt-footplacement"
+          ]
         },
         {
           "t": 1.0,
+          "trunk": -70,
+          "lumbar": 0,
+          "hipAbd": 20,
+          "hipRot": 16,
+          "hipFlex": 75,
+          "kneeFlex": 14,
+          "ankleDorsi": 0,
+          "shoulderFlex": -10,
+          "elbowFlex": 25
+        }
+      ],
+      "variations": []
+    },
+    {
+      "id": "sled-narrow",
+      "name": "Narrow-stance leg press",
+      "match": "^sled 45(°| degrees) narrow stance leg press$",
+      "change": "The same 45 degree sled with the feet closer together, about hip width.",
+      "refs": [
+        "fitwill-3616",
+        "escamilla2001b"
+      ],
+      "seconds": 4,
+      "setup": [
+        "Sit with your head, back and hips flat on the pad.",
+        "Put your feet about hip width apart in the middle of the plate, not together, toes turned out only a little.",
+        "Hold the handles, brace, press the sled up a little and open the safety stops."
+      ],
+      "steps": [
+        {
           "phase": "Top",
-          "trunk": 5,
-          "hipFlex": 3,
+          "text": "Legs almost straight, feet hip width, knees soft."
+        },
+        {
+          "phase": "Lower",
+          "text": "Bend the knees and let the plate come down slowly. Knees stay over the feet."
+        },
+        {
+          "phase": "Bottom",
+          "text": "Stop at about 90 degrees of knee bend, or when your thighs touch your belly."
+        },
+        {
+          "phase": "Press",
+          "text": "Push the plate away with your whole foot."
+        }
+      ],
+      "cues": [
+        {
+          "joint": "hips",
+          "cue": "Hips and lower back stay on the pad.",
+          "why": "When the knees go too deep, the hips roll up and the lower back lifts off the pad.",
+          "refs": [
+            "ontario-legpress",
+            "puregym-seatedlegpress"
+          ]
+        },
+        {
+          "joint": "knees",
+          "cue": "Keep a gap between the knees.",
+          "why": "Knees that touch have moved inside the line of the feet.",
+          "refs": [
+            "fitwill-3616",
+            "nasm-legpress"
+          ]
+        },
+        {
+          "joint": "feet",
+          "cue": "Keep the whole foot flat on the plate, heel down.",
+          "why": "Heels that lift move the push to the toes.",
+          "refs": [
+            "exrx-45legpress",
+            "puregym-seatedlegpress"
+          ]
+        },
+        {
+          "joint": "load",
+          "cue": "Start with less weight than in your normal stance.",
+          "why": "In a study the narrow stance gave more pressure in the knee joint than the wide stance on the leg press.",
+          "refs": [
+            "escamilla2001b"
+          ]
+        },
+        {
+          "joint": "top",
+          "cue": "Stop before the knees lock.",
+          "why": "The load stays on the muscles, not on the joint.",
+          "refs": [
+            "ontario-legpress",
+            "nasm-legpress"
+          ]
+        }
+      ],
+      "breathing": "Breathe in as the plate comes down. Breathe out as you press.",
+      "tempo": {
+        "down": 2,
+        "pause": 0,
+        "up": 1,
+        "note": "Lower for about 2 seconds. Do not let the plate drop."
+      },
+      "mistakes": [
+        {
+          "id": "tuck",
+          "name": "Hips roll off the pad",
+          "looks": "At the deepest point the tailbone lifts and the lower back rounds.",
+          "fix": "Stop a little higher, or set the seat back a notch. Keep your tailbone on the pad.",
+          "why": "The hips have no bend left, so the lower back bends under the load.",
+          "phase": "Bottom",
+          "pose": {
+            "lumbar": 45
+          },
+          "detect": {
+            "metric": "lumbar",
+            "bad": "> 10"
+          },
+          "refs": [
+            "ontario-legpress",
+            "puregym-seatedlegpress"
+          ]
+        },
+        {
+          "id": "valgus",
+          "name": "Knees fall in",
+          "looks": "The knees move toward each other as you press.",
+          "fix": "Push the knee out over the toes. Use less weight.",
+          "why": "A knee that falls in is loaded from the side.",
+          "phase": "Press",
+          "pose": {
+            "hipAbd": -14,
+            "hipRot": -18
+          },
+          "detect": {
+            "metric": "kneeValgus",
+            "bad": "> 10"
+          },
+          "refs": [
+            "fitwill-3616",
+            "nasm-legpress"
+          ]
+        },
+        {
+          "id": "heels",
+          "name": "Heels lift",
+          "looks": "Only the front of the foot stays on the plate.",
+          "fix": "Move your feet a little higher on the plate, and push through the whole foot.",
+          "why": "The push goes through the toes, and the knee gets more of the load.",
+          "phase": "Bottom",
+          "pose": {
+            "ankleDorsi": -28
+          },
+          "detect": {
+            "metric": "heelLift",
+            "bad": "> 1"
+          },
+          "refs": [
+            "fitwill-3616",
+            "exrx-45legpress"
+          ]
+        },
+        {
+          "id": "lockout",
+          "name": "Knees locked hard",
+          "looks": "The knees snap straight at the end of the press.",
+          "fix": "Stop with a small bend in the knees.",
+          "why": "A locked knee carries the load on the joint and not on the muscles.",
+          "phase": "Top",
+          "pose": {
+            "kneeFlex": -18
+          },
+          "detect": {
+            "metric": "kneeFlex",
+            "bad": "< 3"
+          },
+          "refs": [
+            "nasm-legpress",
+            "ontario-legpress"
+          ]
+        }
+      ],
+      "keyframes": [
+        {
+          "t": 0.0,
+          "phase": "Top",
+          "trunk": -70,
+          "lumbar": 0,
+          "hipAbd": 2,
+          "hipRot": 2,
+          "hipFlex": 75,
+          "kneeFlex": 14,
+          "ankleDorsi": 0,
+          "shoulderFlex": -10,
+          "elbowFlex": 25,
+          "note": "Feet about hip width apart in the middle of the plate, not together, toes turned out only a little. Knees soft, back on the pad.",
+          "refs": [
+            "fitwill-3616",
+            "nasm-legpress"
+          ]
+        },
+        {
+          "t": 0.22,
+          "phase": "Lower",
+          "trunk": -70,
+          "lumbar": 0,
+          "hipAbd": 2,
+          "hipRot": 2,
+          "hipFlex": 96,
+          "kneeFlex": 52,
+          "ankleDorsi": 14,
+          "shoulderFlex": -10,
+          "elbowFlex": 25,
+          "note": "Knees come toward you side by side, in line with the feet. They do not touch.",
+          "refs": [
+            "fitwill-3616",
+            "nasm-legpress"
+          ]
+        },
+        {
+          "t": 0.45,
+          "phase": "Bottom",
+          "trunk": -70,
+          "lumbar": 0,
+          "hipAbd": 2,
+          "hipRot": 2,
+          "hipFlex": 120,
+          "kneeFlex": 90,
+          "ankleDorsi": 34,
+          "shoulderFlex": -10,
+          "elbowFlex": 25,
+          "note": "Knees bent about 90 degrees and close to the ribs. Heels down, tailbone on the pad.",
+          "refs": [
+            "fitwill-3616",
+            "nasm-legpress"
+          ]
+        },
+        {
+          "t": 0.75,
+          "phase": "Press",
+          "trunk": -70,
+          "lumbar": 0,
+          "hipAbd": 2,
+          "hipRot": 2,
+          "hipFlex": 96,
+          "kneeFlex": 52,
+          "ankleDorsi": 14,
+          "shoulderFlex": -10,
+          "elbowFlex": 25,
+          "note": "Push through the whole foot. Keep the knees apart, over the feet.",
+          "refs": [
+            "fitwill-3616",
+            "nasm-legpress"
+          ]
+        },
+        {
+          "t": 1.0,
+          "trunk": -70,
+          "lumbar": 0,
+          "hipAbd": 2,
+          "hipRot": 2,
+          "hipFlex": 75,
+          "kneeFlex": 14,
+          "ankleDorsi": 0,
+          "shoulderFlex": -10,
+          "elbowFlex": 25
+        }
+      ],
+      "variations": []
+    },
+    {
+      "id": "sled-high",
+      "name": "Glute-focused leg press",
+      "match": "^sled glute dominant leg press$",
+      "change": "The 45 degree sled with the feet high and wide. The hips bend more and the knees less, so the glutes do more of the work.",
+      "refs": [
+        "fitwill-7593",
+        "martinfuentes2020",
+        "exrx-45legpress"
+      ],
+      "seconds": 4,
+      "muscles": {
+        "primary": [
+          "glutes",
+          "quads"
+        ],
+        "secondary": [
+          "hamstrings",
+          "adductors",
+          "calves"
+        ]
+      },
+      "setup": [
+        "Sit with your head, back and hips flat on the pad.",
+        "Put your feet high and wide on the plate, toes turned out 15 to 30 degrees.",
+        "Hold the handles, brace, press the sled up a little and open the safety stops."
+      ],
+      "steps": [
+        {
+          "phase": "Top",
+          "text": "Legs almost straight, feet high and wide, knees soft."
+        },
+        {
+          "phase": "Lower",
+          "text": "Bend the hips and knees together. Take 2 to 3 seconds."
+        },
+        {
+          "phase": "Bottom",
+          "text": "Stop when your knees are close to your chest, before your tailbone lifts."
+        },
+        {
+          "phase": "Press",
+          "text": "Push through the whole foot, as if you push the plate apart."
+        }
+      ],
+      "cues": [
+        {
+          "joint": "feet",
+          "cue": "Feet high on the plate, heels heavy.",
+          "why": "In a study of the 45 degree press, high feet gave more work in the glutes and low feet gave more work in the front of the thigh.",
+          "refs": [
+            "martinfuentes2020",
+            "fitwill-7593"
+          ]
+        },
+        {
+          "joint": "hips",
+          "cue": "Hips and lower back stay on the pad.",
+          "why": "When the knees go too deep, the hips roll up and the lower back lifts off the pad.",
+          "refs": [
+            "ontario-legpress",
+            "puregym-seatedlegpress"
+          ]
+        },
+        {
+          "joint": "knees",
+          "cue": "Knees go out over the toes.",
+          "why": "Knees that fall in take work away from the glutes and load the knee from the side.",
+          "refs": [
+            "fitwill-7593"
+          ]
+        },
+        {
+          "joint": "top",
+          "cue": "Stop before the knees lock.",
+          "why": "The load stays on the muscles, not on the joint.",
+          "refs": [
+            "ontario-legpress",
+            "nasm-legpress"
+          ]
+        }
+      ],
+      "breathing": "Breathe in as the plate comes down. Breathe out as you press.",
+      "tempo": {
+        "down": 3,
+        "pause": 0,
+        "up": 1,
+        "note": "Lower for 2 to 3 seconds."
+      },
+      "mistakes": [
+        {
+          "id": "tuck",
+          "name": "Hips roll off the pad",
+          "looks": "At the deepest point the tailbone lifts and the lower back rounds.",
+          "fix": "Stop a little higher, or set the seat back a notch. Keep your tailbone on the pad.",
+          "why": "The hips have no bend left, so the lower back bends under the load.",
+          "phase": "Bottom",
+          "pose": {
+            "lumbar": 45
+          },
+          "detect": {
+            "metric": "lumbar",
+            "bad": "> 10"
+          },
+          "refs": [
+            "fitwill-7593",
+            "plt-footplacement"
+          ]
+        },
+        {
+          "id": "valgus",
+          "name": "Knees fall in",
+          "looks": "The knees move toward each other as you press.",
+          "fix": "Push the knee out over the toes. Use less weight.",
+          "why": "A knee that falls in is loaded from the side.",
+          "phase": "Press",
+          "pose": {
+            "hipAbd": -14,
+            "hipRot": -18
+          },
+          "detect": {
+            "metric": "kneeValgus",
+            "bad": "> 10"
+          },
+          "refs": [
+            "fitwill-7593"
+          ]
+        },
+        {
+          "id": "lockout",
+          "name": "Knees locked hard",
+          "looks": "The knees snap straight at the end of the press.",
+          "fix": "Stop with a small bend in the knees.",
+          "why": "A locked knee carries the load on the joint and not on the muscles.",
+          "phase": "Top",
+          "pose": {
+            "kneeFlex": -18
+          },
+          "detect": {
+            "metric": "kneeFlex",
+            "bad": "< 3"
+          },
+          "refs": [
+            "fitwill-7593",
+            "nasm-legpress"
+          ]
+        }
+      ],
+      "keyframes": [
+        {
+          "t": 0.0,
+          "phase": "Top",
+          "trunk": -70,
+          "lumbar": 0,
           "hipAbd": 18,
-          "hipRot": 22,
-          "kneeFlex": 3,
-          "ankleDorsi": 2,
-          "shoulderFlex": 40,
-          "elbowFlex": 60
+          "hipRot": 14,
+          "hipFlex": 75,
+          "kneeFlex": 14,
+          "ankleDorsi": 0,
+          "shoulderFlex": -10,
+          "elbowFlex": 25,
+          "note": "Feet high and wide on the plate, toes turned out about 25 degrees. Knees soft, tailbone on the pad.",
+          "refs": [
+            "fitwill-7593",
+            "plt-footplacement"
+          ]
+        },
+        {
+          "t": 0.22,
+          "phase": "Lower",
+          "trunk": -70,
+          "lumbar": 0,
+          "hipAbd": 18,
+          "hipRot": 14,
+          "hipFlex": 96,
+          "kneeFlex": 52,
+          "ankleDorsi": 14,
+          "shoulderFlex": -10,
+          "elbowFlex": 25,
+          "note": "Hips and knees bend together. Knees go out over the toes, weight on the heels and the middle of the foot.",
+          "refs": [
+            "fitwill-7593",
+            "plt-footplacement"
+          ]
+        },
+        {
+          "t": 0.45,
+          "phase": "Bottom",
+          "trunk": -70,
+          "lumbar": 0,
+          "hipAbd": 18,
+          "hipRot": 14,
+          "hipFlex": 120,
+          "kneeFlex": 82,
+          "ankleDorsi": 34,
+          "shoulderFlex": -10,
+          "elbowFlex": 25,
+          "note": "Knees close to the chest, hips bent as far as they go with the tailbone on the pad. Heels down.",
+          "refs": [
+            "fitwill-7593",
+            "martinfuentes2020"
+          ]
+        },
+        {
+          "t": 0.75,
+          "phase": "Press",
+          "trunk": -70,
+          "lumbar": 0,
+          "hipAbd": 18,
+          "hipRot": 14,
+          "hipFlex": 96,
+          "kneeFlex": 52,
+          "ankleDorsi": 14,
+          "shoulderFlex": -10,
+          "elbowFlex": 25,
+          "note": "Push the plate away through the whole foot, and push the feet apart.",
+          "refs": [
+            "fitwill-7593",
+            "plt-footplacement"
+          ]
+        },
+        {
+          "t": 1.0,
+          "trunk": -70,
+          "lumbar": 0,
+          "hipAbd": 18,
+          "hipRot": 14,
+          "hipFlex": 75,
+          "kneeFlex": 14,
+          "ankleDorsi": 0,
+          "shoulderFlex": -10,
+          "elbowFlex": 25
+        }
+      ],
+      "variations": []
+    },
+    {
+      "id": "sled-single",
+      "name": "Single-leg 45° leg press",
+      "match": "^sled (45 degrees one leg press|angled single leg press)$",
+      "change": "One leg presses the 45 degree sled. The other foot rests on the frame, away from the plate.",
+      "refs": [
+        "fitwill-6734",
+        "nasm-singlelegpress",
+        "puregym-singlelegpress"
+      ],
+      "seconds": 4,
+      "setup": [
+        "Sit with your head, back and hips flat on the pad.",
+        "Put one foot flat on the plate, in line with its hip. Rest the other foot on the frame, out of the path of the sled.",
+        "Hold the handles, brace, press the sled up a little and open the safety stops."
+      ],
+      "steps": [
+        {
+          "phase": "Top",
+          "text": "The working leg is almost straight, knee soft. The other foot is off the plate."
+        },
+        {
+          "phase": "Lower",
+          "text": "Bend the knee and let the plate come down slowly. Your hips stay square on the pad."
+        },
+        {
+          "phase": "Bottom",
+          "text": "Stop at about 90 degrees of knee bend, before your hip lifts."
+        },
+        {
+          "phase": "Press",
+          "text": "Push the plate away with the whole foot. Finish all reps, then change legs."
+        }
+      ],
+      "cues": [
+        {
+          "joint": "hips",
+          "cue": "Keep both hips flat and square on the pad.",
+          "why": "With one leg the trunk and hips can twist. Use less weight if this happens.",
+          "refs": [
+            "puregym-singlelegpress",
+            "fitwill-6734"
+          ]
+        },
+        {
+          "joint": "knee",
+          "cue": "The knee goes in line with the toes.",
+          "why": "One leg alone has to control the plate, and the knee can fall in.",
+          "refs": [
+            "nasm-singlelegpress",
+            "puregym-singlelegpress"
+          ]
+        },
+        {
+          "joint": "load",
+          "cue": "Start with less than half of your two-leg weight.",
+          "why": "Most people press less than half of their normal weight with one leg.",
+          "refs": [
+            "puregym-singlelegpress"
+          ]
+        },
+        {
+          "joint": "top",
+          "cue": "Stop before the knee locks.",
+          "why": "The load stays on the muscles, not on the joint.",
+          "refs": [
+            "nasm-singlelegpress",
+            "puregym-singlelegpress"
+          ]
+        }
+      ],
+      "breathing": "Breathe in as the plate comes down. Breathe out as you press.",
+      "tempo": {
+        "down": 2,
+        "pause": 0,
+        "up": 1,
+        "note": "Lower for about 2 seconds. Do not let the plate drop."
+      },
+      "mistakes": [
+        {
+          "id": "tuck",
+          "name": "Hips roll off the pad",
+          "looks": "At the deepest point the tailbone lifts and the lower back rounds.",
+          "fix": "Stop a little higher, or set the seat back a notch. Keep your tailbone on the pad.",
+          "why": "The hips have no bend left, so the lower back bends under the load.",
+          "phase": "Bottom",
+          "pose": {
+            "lumbar": 45
+          },
+          "detect": {
+            "metric": "lumbar",
+            "bad": "> 10"
+          },
+          "refs": [
+            "puregym-singlelegpress",
+            "fitwill-6734"
+          ]
+        },
+        {
+          "id": "valgus",
+          "name": "Knee falls in",
+          "looks": "The knee moves inside the line of the foot as you press.",
+          "fix": "Push the knee out over the toes. Use less weight.",
+          "why": "A knee that falls in is loaded from the side.",
+          "phase": "Press",
+          "pose": {
+            "hipAbd": -14,
+            "hipRot": -18
+          },
+          "detect": {
+            "metric": "kneeValgus",
+            "bad": "> 10"
+          },
+          "refs": [
+            "nasm-singlelegpress",
+            "puregym-singlelegpress"
+          ]
+        },
+        {
+          "id": "heels",
+          "name": "Heel lifts",
+          "looks": "Only the front of the foot stays on the plate.",
+          "fix": "Move the foot a little higher on the plate, and push through the whole foot.",
+          "why": "The push goes through the toes, and the knee gets more of the load.",
+          "phase": "Bottom",
+          "pose": {
+            "ankleDorsi": -28
+          },
+          "detect": {
+            "metric": "heelLift",
+            "bad": "> 1"
+          },
+          "refs": [
+            "puregym-singlelegpress",
+            "fitwill-6734"
+          ]
+        },
+        {
+          "id": "lockout",
+          "name": "Knees locked hard",
+          "looks": "The knees snap straight at the end of the press.",
+          "fix": "Stop with a small bend in the knees.",
+          "why": "A locked knee carries the load on the joint and not on the muscles.",
+          "phase": "Top",
+          "pose": {
+            "kneeFlex": -18
+          },
+          "detect": {
+            "metric": "kneeFlex",
+            "bad": "< 3"
+          },
+          "refs": [
+            "nasm-singlelegpress",
+            "puregym-singlelegpress"
+          ]
+        }
+      ],
+      "keyframes": [
+        {
+          "t": 0.0,
+          "phase": "Top",
+          "trunk": -70,
+          "lumbar": 0,
+          "hipAbd": 6,
+          "hipRot": 6,
+          "hipFlex": 75,
+          "kneeFlex": 14,
+          "ankleDorsi": 0,
+          "shoulderFlex": -10,
+          "elbowFlex": 25,
+          "note": "One foot flat on the plate in line with its hip. The other foot rests on the step of the frame, clear of the plate.",
+          "refs": [
+            "fitwill-6734",
+            "nasm-singlelegpress"
+          ]
+        },
+        {
+          "t": 0.22,
+          "phase": "Lower",
+          "trunk": -70,
+          "lumbar": 0,
+          "hipAbd": 6,
+          "hipRot": 6,
+          "hipFlex": 96,
+          "kneeFlex": 52,
+          "ankleDorsi": 14,
+          "shoulderFlex": -10,
+          "elbowFlex": 25,
+          "note": "The knee bends in line with the toes. Both hips stay flat on the pad.",
+          "refs": [
+            "fitwill-6734",
+            "nasm-singlelegpress"
+          ]
+        },
+        {
+          "t": 0.45,
+          "phase": "Bottom",
+          "trunk": -70,
+          "lumbar": 0,
+          "hipAbd": 6,
+          "hipRot": 6,
+          "hipFlex": 120,
+          "kneeFlex": 90,
+          "ankleDorsi": 34,
+          "shoulderFlex": -10,
+          "elbowFlex": 25,
+          "note": "Knee bent about 90 degrees. Hips square, lower back on the pad, heel down.",
+          "refs": [
+            "fitwill-6734",
+            "nasm-singlelegpress"
+          ]
+        },
+        {
+          "t": 0.75,
+          "phase": "Press",
+          "trunk": -70,
+          "lumbar": 0,
+          "hipAbd": 6,
+          "hipRot": 6,
+          "hipFlex": 96,
+          "kneeFlex": 52,
+          "ankleDorsi": 14,
+          "shoulderFlex": -10,
+          "elbowFlex": 25,
+          "note": "Push through the whole foot. The resting leg does not help.",
+          "refs": [
+            "fitwill-6734",
+            "nasm-singlelegpress"
+          ]
+        },
+        {
+          "t": 1.0,
+          "trunk": -70,
+          "lumbar": 0,
+          "hipAbd": 6,
+          "hipRot": 6,
+          "hipFlex": 75,
+          "kneeFlex": 14,
+          "ankleDorsi": 0,
+          "shoulderFlex": -10,
+          "elbowFlex": 25
+        }
+      ],
+      "variations": []
+    },
+    {
+      "id": "sled-negative",
+      "name": "One-leg lowering, two-leg press",
+      "match": "^sled alternating single leg negative press$",
+      "change": "One leg lowers the sled slowly, then both legs press it up. The legs take turns.",
+      "refs": [
+        "fitwill-10198",
+        "elitefts-eccentric"
+      ],
+      "seconds": 10,
+      "setup": [
+        "Use less weight than for your normal two-leg press.",
+        "Sit with your head, back and hips flat on the pad, both feet about hip width apart on the plate.",
+        "Hold the handles, press the sled up with both legs and open the safety stops."
+      ],
+      "steps": [
+        {
+          "phase": "Top",
+          "text": "Hold the sled with both legs, knees soft."
+        },
+        {
+          "phase": "Right leg lowers",
+          "text": "Take the left foot off the plate. Lower the sled with the right leg for 3 to 5 seconds."
+        },
+        {
+          "phase": "Bottom, right leg",
+          "text": "Stop at about 90 degrees of knee bend, before your hip lifts."
+        },
+        {
+          "phase": "Both feet on",
+          "text": "Put the left foot back flat on the plate."
+        },
+        {
+          "phase": "Press together",
+          "text": "Press the sled up with both legs."
+        },
+        {
+          "phase": "Left leg lowers",
+          "text": "Do the same with the left leg, and take turns."
+        }
+      ],
+      "cues": [
+        {
+          "joint": "tempo",
+          "cue": "Lower for 3 to 5 seconds.",
+          "why": "The slow way down is the purpose of this exercise.",
+          "refs": [
+            "elitefts-eccentric",
+            "sweat-negativelp",
+            "fitwill-10198"
+          ]
+        },
+        {
+          "joint": "hips",
+          "cue": "Keep both hips flat and square on the pad.",
+          "why": "With one leg the trunk and hips can twist. Use less weight if this happens.",
+          "refs": [
+            "puregym-singlelegpress",
+            "fitwill-6734"
+          ]
+        },
+        {
+          "joint": "press",
+          "cue": "Always press with both feet on the plate.",
+          "why": "The weight is chosen so that one leg can lower it. Two legs bring it back up.",
+          "refs": [
+            "fitwill-10198",
+            "elitefts-eccentric"
+          ]
+        },
+        {
+          "joint": "knee",
+          "cue": "The knee goes in line with the toes.",
+          "why": "One leg alone has to control the plate, and the knee can fall in.",
+          "refs": [
+            "nasm-singlelegpress",
+            "puregym-singlelegpress"
+          ]
+        }
+      ],
+      "breathing": "Breathe in as one leg lowers the sled. Breathe out as both legs press.",
+      "tempo": {
+        "down": 4,
+        "pause": 0,
+        "up": 1,
+        "note": "Lower for 3 to 5 seconds with one leg. Press in about 1 second with both."
+      },
+      "mistakes": [
+        {
+          "id": "tuck",
+          "name": "Hips roll off the pad",
+          "looks": "At the deepest point the tailbone lifts and the lower back rounds.",
+          "fix": "Stop a little higher, or set the seat back a notch. Keep your tailbone on the pad.",
+          "why": "The hips have no bend left, so the lower back bends under the load.",
+          "phase": "Bottom, right leg",
+          "pose": {
+            "lumbar": 45
+          },
+          "detect": {
+            "metric": "lumbar",
+            "bad": "> 10"
+          },
+          "refs": [
+            "fitwill-10198",
+            "puregym-singlelegpress"
+          ]
+        },
+        {
+          "id": "valgus",
+          "name": "Knee falls in",
+          "looks": "The knee moves inside the line of the foot as you press.",
+          "fix": "Push the knee out over the toes. Use less weight.",
+          "why": "A knee that falls in is loaded from the side.",
+          "phase": "Right leg lowers",
+          "pose": {
+            "hipAbd": -14,
+            "hipRot": -18
+          },
+          "detect": {
+            "metric": "kneeValgus",
+            "bad": "> 10"
+          },
+          "refs": [
+            "nasm-singlelegpress",
+            "puregym-singlelegpress"
+          ]
+        },
+        {
+          "id": "lockout",
+          "name": "Knees locked hard",
+          "looks": "The knees snap straight at the end of the press.",
+          "fix": "Stop with a small bend in the knees.",
+          "why": "A locked knee carries the load on the joint and not on the muscles.",
+          "phase": "Top",
+          "pose": {
+            "kneeFlex": -18
+          },
+          "detect": {
+            "metric": "kneeFlex",
+            "bad": "< 3"
+          },
+          "refs": [
+            "fitwill-10198",
+            "nasm-legpress"
+          ]
+        }
+      ],
+      "keyframes": [
+        {
+          "t": 0.0,
+          "phase": "Top",
+          "trunk": -70,
+          "lumbar": 0,
+          "hipAbd": 6,
+          "hipRot": 6,
+          "kneeFlex": 14,
+          "kneeFlexL": 14,
+          "footOff": 0,
+          "footOffL": 0,
+          "shoulderFlex": -10,
+          "elbowFlex": 25,
+          "note": "Both feet flat on the plate, knees soft. Head, back and hips on the pad.",
+          "refs": [
+            "fitwill-10198",
+            "nasm-legpress"
+          ]
+        },
+        {
+          "t": 0.08,
+          "phase": "Right leg lowers",
+          "trunk": -70,
+          "lumbar": 0,
+          "hipAbd": 6,
+          "hipRot": 6,
+          "kneeFlex": 52,
+          "kneeFlexL": 100,
+          "footOff": 0,
+          "footOffL": 1,
+          "shoulderFlex": -10,
+          "elbowFlex": 25,
+          "note": "The left foot is off the plate and rests on the frame. The right leg alone lowers the sled for 3 to 5 seconds.",
+          "refs": [
+            "fitwill-10198",
+            "elitefts-eccentric"
+          ]
+        },
+        {
+          "t": 0.24,
+          "phase": "Bottom, right leg",
+          "trunk": -70,
+          "lumbar": 0,
+          "hipAbd": 6,
+          "hipRot": 6,
+          "kneeFlex": 90,
+          "kneeFlexL": 100,
+          "footOff": 0,
+          "footOffL": 1,
+          "shoulderFlex": -10,
+          "elbowFlex": 25,
+          "note": "Right knee bent about 90 degrees. Hips square, lower back flat on the pad.",
+          "refs": [
+            "fitwill-10198"
+          ]
+        },
+        {
+          "t": 0.34,
+          "phase": "Both feet on",
+          "trunk": -70,
+          "lumbar": 0,
+          "hipAbd": 6,
+          "hipRot": 6,
+          "kneeFlex": 90,
+          "kneeFlexL": 90,
+          "footOff": 0,
+          "footOffL": 0,
+          "shoulderFlex": -10,
+          "elbowFlex": 25,
+          "note": "The left foot goes back flat on the plate before you press.",
+          "refs": [
+            "fitwill-10198"
+          ]
+        },
+        {
+          "t": 0.43,
+          "phase": "Press together",
+          "trunk": -70,
+          "lumbar": 0,
+          "hipAbd": 6,
+          "hipRot": 6,
+          "kneeFlex": 52,
+          "kneeFlexL": 52,
+          "footOff": 0,
+          "footOffL": 0,
+          "shoulderFlex": -10,
+          "elbowFlex": 25,
+          "note": "Both legs press the sled up together.",
+          "refs": [
+            "fitwill-10198"
+          ]
+        },
+        {
+          "t": 0.5,
+          "trunk": -70,
+          "lumbar": 0,
+          "hipAbd": 6,
+          "hipRot": 6,
+          "kneeFlex": 14,
+          "kneeFlexL": 14,
+          "footOff": 0,
+          "footOffL": 0,
+          "shoulderFlex": -10,
+          "elbowFlex": 25
+        },
+        {
+          "t": 0.58,
+          "phase": "Left leg lowers",
+          "trunk": -70,
+          "lumbar": 0,
+          "hipAbd": 6,
+          "hipRot": 6,
+          "kneeFlex": 100,
+          "kneeFlexL": 52,
+          "footOff": 1,
+          "footOffL": 0,
+          "shoulderFlex": -10,
+          "elbowFlex": 25,
+          "note": "The right foot is off the plate. The left leg alone lowers the sled for 3 to 5 seconds.",
+          "refs": [
+            "fitwill-10198",
+            "elitefts-eccentric"
+          ]
+        },
+        {
+          "t": 0.74,
+          "trunk": -70,
+          "lumbar": 0,
+          "hipAbd": 6,
+          "hipRot": 6,
+          "kneeFlex": 100,
+          "kneeFlexL": 90,
+          "footOff": 1,
+          "footOffL": 0,
+          "shoulderFlex": -10,
+          "elbowFlex": 25
+        },
+        {
+          "t": 0.84,
+          "trunk": -70,
+          "lumbar": 0,
+          "hipAbd": 6,
+          "hipRot": 6,
+          "kneeFlex": 90,
+          "kneeFlexL": 90,
+          "footOff": 0,
+          "footOffL": 0,
+          "shoulderFlex": -10,
+          "elbowFlex": 25
+        },
+        {
+          "t": 0.93,
+          "trunk": -70,
+          "lumbar": 0,
+          "hipAbd": 6,
+          "hipRot": 6,
+          "kneeFlex": 52,
+          "kneeFlexL": 52,
+          "footOff": 0,
+          "footOffL": 0,
+          "shoulderFlex": -10,
+          "elbowFlex": 25
+        },
+        {
+          "t": 1.0,
+          "trunk": -70,
+          "lumbar": 0,
+          "hipAbd": 6,
+          "hipRot": 6,
+          "kneeFlex": 14,
+          "kneeFlexL": 14,
+          "footOff": 0,
+          "footOffL": 0,
+          "shoulderFlex": -10,
+          "elbowFlex": 25
+        }
+      ],
+      "variations": []
+    },
+    {
+      "id": "seated",
+      "name": "Seated leg press",
+      "match": "^lever (seated( horizontal)?|horizontal) leg press( v\\. 2)?$",
+      "change": "You sit upright and press the plate straight ahead. The plate hangs on a lever with two equal arms, so it keeps its angle.",
+      "refs": [
+        "ace-legpress",
+        "puregym-seatedlegpress",
+        "us7608022",
+        "us5366432"
+      ],
+      "seconds": 4,
+      "setup": [
+        "Sit with your back and hips flat on the pad.",
+        "Put your feet shoulder width apart on the plate, whole foot flat.",
+        "Set the seat so that your knees are bent about 90 degrees at the start. Hold the handles."
+      ],
+      "steps": [
+        {
+          "phase": "Start",
+          "text": "Knees bent about 90 degrees, back and hips on the pad."
+        },
+        {
+          "phase": "Press",
+          "text": "Push the plate away with your whole foot."
+        },
+        {
+          "phase": "Legs long",
+          "text": "Stop before the knees lock."
+        },
+        {
+          "phase": "Return",
+          "text": "Let the plate come back slowly until your knees are bent about 90 degrees again."
+        }
+      ],
+      "cues": [
+        {
+          "joint": "hips",
+          "cue": "Hips and lower back stay on the pad.",
+          "why": "When the knees go too deep, the hips roll up and the lower back lifts off the pad.",
+          "refs": [
+            "ontario-legpress",
+            "puregym-seatedlegpress"
+          ]
+        },
+        {
+          "joint": "knees",
+          "cue": "Knees go in line with the toes.",
+          "why": "Knees that fall in are a sign of too much weight.",
+          "refs": [
+            "nasm-legpress",
+            "exrx-45legpress"
+          ]
+        },
+        {
+          "joint": "depth",
+          "cue": "Bend the knees to about 90 degrees.",
+          "why": "The outer thigh muscle works hardest near 90 degrees of knee bend.",
+          "refs": [
+            "martinfuentes2020",
+            "nasm-legpress"
+          ]
+        },
+        {
+          "joint": "feet",
+          "cue": "Keep the whole foot flat on the plate, heel down.",
+          "why": "Heels that lift move the push to the toes.",
+          "refs": [
+            "exrx-45legpress",
+            "puregym-seatedlegpress"
+          ]
+        },
+        {
+          "joint": "top",
+          "cue": "Stop before the knees lock.",
+          "why": "The load stays on the muscles, not on the joint.",
+          "refs": [
+            "ontario-legpress",
+            "nasm-legpress"
+          ]
+        },
+        {
+          "joint": "return",
+          "cue": "Do not let the weights bang at the end.",
+          "why": "A slow way back keeps the thighs at work.",
+          "refs": [
+            "ace-legpress",
+            "fitwill-2951"
+          ]
+        }
+      ],
+      "breathing": "Breathe out as you press. Breathe in as the plate comes back.",
+      "tempo": {
+        "down": 2,
+        "pause": 0,
+        "up": 1,
+        "note": "Press in about 1 second. Let the plate come back in about 2 seconds, and do not let the weights bang."
+      },
+      "mistakes": [
+        {
+          "id": "tuck",
+          "name": "Hips roll off the pad",
+          "looks": "At the deepest point the tailbone lifts and the lower back rounds.",
+          "fix": "Stop a little higher, or set the seat back a notch. Keep your tailbone on the pad.",
+          "why": "The hips have no bend left, so the lower back bends under the load.",
+          "phase": "Start",
+          "pose": {
+            "lumbar": 45
+          },
+          "detect": {
+            "metric": "lumbar",
+            "bad": "> 10"
+          },
+          "refs": [
+            "puregym-seatedlegpress",
+            "ontario-legpress"
+          ]
+        },
+        {
+          "id": "valgus",
+          "name": "Knees fall in",
+          "looks": "The knees move toward each other as you press.",
+          "fix": "Push the knee out over the toes. Use less weight.",
+          "why": "A knee that falls in is loaded from the side.",
+          "phase": "Press",
+          "pose": {
+            "hipAbd": -14,
+            "hipRot": -18
+          },
+          "detect": {
+            "metric": "kneeValgus",
+            "bad": "> 10"
+          },
+          "refs": [
+            "nasm-legpress",
+            "ontario-legpress"
+          ]
+        },
+        {
+          "id": "heels",
+          "name": "Heels lift",
+          "looks": "Only the front of the foot stays on the plate.",
+          "fix": "Move your feet a little higher on the plate, and push through the whole foot.",
+          "why": "The push goes through the toes, and the knee gets more of the load.",
+          "phase": "Press",
+          "pose": {
+            "ankleDorsi": -28
+          },
+          "detect": {
+            "metric": "heelLift",
+            "bad": "> 1"
+          },
+          "refs": [
+            "puregym-seatedlegpress",
+            "ace-legpress"
+          ]
+        },
+        {
+          "id": "lockout",
+          "name": "Knees locked hard",
+          "looks": "The knees snap straight at the end of the press.",
+          "fix": "Stop with a small bend in the knees.",
+          "why": "A locked knee carries the load on the joint and not on the muscles.",
+          "phase": "Legs long",
+          "pose": {
+            "kneeFlex": -18
+          },
+          "detect": {
+            "metric": "kneeFlex",
+            "bad": "< 3"
+          },
+          "refs": [
+            "ace-legpress",
+            "puregym-seatedlegpress"
+          ]
+        }
+      ],
+      "keyframes": [
+        {
+          "t": 0.0,
+          "phase": "Start",
+          "trunk": -25,
+          "lumbar": 0,
+          "hipAbd": 6,
+          "hipRot": 6,
+          "hipFlex": 120,
+          "kneeFlex": 90,
+          "ankleDorsi": 34,
+          "shoulderFlex": -10,
+          "elbowFlex": 25,
+          "note": "Back and tailbone on the pad. Feet flat on the plate, knees bent about 90 degrees.",
+          "refs": [
+            "ace-legpress",
+            "puregym-seatedlegpress"
+          ]
+        },
+        {
+          "t": 0.25,
+          "phase": "Press",
+          "trunk": -25,
+          "lumbar": 0,
+          "hipAbd": 6,
+          "hipRot": 6,
+          "hipFlex": 96,
+          "kneeFlex": 52,
+          "ankleDorsi": 14,
+          "shoulderFlex": -10,
+          "elbowFlex": 25,
+          "note": "Push the plate away with the whole foot. Knees in line with the toes.",
+          "refs": [
+            "ace-legpress",
+            "puregym-seatedlegpress"
+          ]
+        },
+        {
+          "t": 0.45,
+          "phase": "Legs long",
+          "trunk": -25,
+          "lumbar": 0,
+          "hipAbd": 6,
+          "hipRot": 6,
+          "hipFlex": 75,
+          "kneeFlex": 14,
+          "ankleDorsi": 0,
+          "shoulderFlex": -10,
+          "elbowFlex": 25,
+          "note": "Legs almost straight, knees soft. Hips still on the seat.",
+          "refs": [
+            "ace-legpress",
+            "fitwill-2267"
+          ]
+        },
+        {
+          "t": 0.72,
+          "phase": "Return",
+          "trunk": -25,
+          "lumbar": 0,
+          "hipAbd": 6,
+          "hipRot": 6,
+          "hipFlex": 96,
+          "kneeFlex": 52,
+          "ankleDorsi": 14,
+          "shoulderFlex": -10,
+          "elbowFlex": 25,
+          "note": "Let the plate come back slowly. Heels stay on the plate.",
+          "refs": [
+            "ace-legpress",
+            "puregym-seatedlegpress"
+          ]
+        },
+        {
+          "t": 1.0,
+          "trunk": -25,
+          "lumbar": 0,
+          "hipAbd": 6,
+          "hipRot": 6,
+          "hipFlex": 120,
+          "kneeFlex": 90,
+          "ankleDorsi": 34,
+          "shoulderFlex": -10,
+          "elbowFlex": 25
+        }
+      ],
+      "variations": [
+        {
+          "id": "seated-feet-high",
+          "name": "Feet higher on the plate",
+          "note": "Put both feet about 8 cm higher. The hips bend more and the knees and ankles bend less.",
+          "why": "In a study of the 45 degree press, high feet gave more work in the glutes and low feet gave more work in the front of the thigh.",
+          "refs": [
+            "martinfuentes2020",
+            "exrx-45legpress"
+          ],
+          "keyframes": [
+            {
+              "t": 0.0,
+              "phase": "Start",
+              "trunk": -25,
+              "lumbar": 0,
+              "hipAbd": 6,
+              "hipRot": 6,
+              "hipFlex": 120,
+              "kneeFlex": 82,
+              "ankleDorsi": 34,
+              "shoulderFlex": -10,
+              "elbowFlex": 25,
+              "note": "Hips bent as far as they go with the tailbone on the pad. Knees a little less bent than with the feet in the middle.",
+              "refs": [
+                "exrx-45legpress",
+                "plt-footplacement"
+              ]
+            },
+            {
+              "t": 0.25,
+              "phase": "Press",
+              "trunk": -25,
+              "lumbar": 0,
+              "hipAbd": 6,
+              "hipRot": 6,
+              "hipFlex": 96,
+              "kneeFlex": 52,
+              "ankleDorsi": 14,
+              "shoulderFlex": -10,
+              "elbowFlex": 25,
+              "note": "Push the plate away with the whole foot. Knees in line with the toes.",
+              "refs": [
+                "ace-legpress",
+                "puregym-seatedlegpress"
+              ]
+            },
+            {
+              "t": 0.45,
+              "phase": "Legs long",
+              "trunk": -25,
+              "lumbar": 0,
+              "hipAbd": 6,
+              "hipRot": 6,
+              "hipFlex": 75,
+              "kneeFlex": 14,
+              "ankleDorsi": 0,
+              "shoulderFlex": -10,
+              "elbowFlex": 25,
+              "note": "Legs almost straight, knees soft. Hips still on the seat.",
+              "refs": [
+                "ace-legpress",
+                "fitwill-2267"
+              ]
+            },
+            {
+              "t": 0.72,
+              "phase": "Return",
+              "trunk": -25,
+              "lumbar": 0,
+              "hipAbd": 6,
+              "hipRot": 6,
+              "hipFlex": 96,
+              "kneeFlex": 52,
+              "ankleDorsi": 14,
+              "shoulderFlex": -10,
+              "elbowFlex": 25,
+              "note": "Let the plate come back slowly. Heels stay on the plate.",
+              "refs": [
+                "ace-legpress",
+                "puregym-seatedlegpress"
+              ]
+            },
+            {
+              "t": 1.0,
+              "trunk": -25,
+              "lumbar": 0,
+              "hipAbd": 6,
+              "hipRot": 6,
+              "hipFlex": 120,
+              "kneeFlex": 82,
+              "ankleDorsi": 34,
+              "shoulderFlex": -10,
+              "elbowFlex": 25
+            }
+          ]
+        },
+        {
+          "id": "seated-feet-low",
+          "name": "Feet lower on the plate",
+          "note": "Put both feet about 6 cm lower. Use less depth if your heels start to lift.",
+          "why": "In a study of the 45 degree press, high feet gave more work in the glutes and low feet gave more work in the front of the thigh.",
+          "refs": [
+            "martinfuentes2020",
+            "plt-footplacement"
+          ],
+          "keyframes": [
+            {
+              "t": 0.0,
+              "phase": "Start",
+              "trunk": -25,
+              "lumbar": 0,
+              "hipAbd": 6,
+              "hipRot": 6,
+              "hipFlex": 120,
+              "kneeFlex": 87,
+              "ankleDorsi": 34,
+              "shoulderFlex": -10,
+              "elbowFlex": 25,
+              "note": "Knees go farther over the toes. Stop before the heels lift.",
+              "refs": [
+                "plt-footplacement",
+                "exrx-45legpress"
+              ]
+            },
+            {
+              "t": 0.25,
+              "phase": "Press",
+              "trunk": -25,
+              "lumbar": 0,
+              "hipAbd": 6,
+              "hipRot": 6,
+              "hipFlex": 96,
+              "kneeFlex": 52,
+              "ankleDorsi": 14,
+              "shoulderFlex": -10,
+              "elbowFlex": 25,
+              "note": "Push the plate away with the whole foot. Knees in line with the toes.",
+              "refs": [
+                "ace-legpress",
+                "puregym-seatedlegpress"
+              ]
+            },
+            {
+              "t": 0.45,
+              "phase": "Legs long",
+              "trunk": -25,
+              "lumbar": 0,
+              "hipAbd": 6,
+              "hipRot": 6,
+              "hipFlex": 75,
+              "kneeFlex": 14,
+              "ankleDorsi": 0,
+              "shoulderFlex": -10,
+              "elbowFlex": 25,
+              "note": "Legs almost straight, knees soft. Hips still on the seat.",
+              "refs": [
+                "ace-legpress",
+                "fitwill-2267"
+              ]
+            },
+            {
+              "t": 0.72,
+              "phase": "Return",
+              "trunk": -25,
+              "lumbar": 0,
+              "hipAbd": 6,
+              "hipRot": 6,
+              "hipFlex": 96,
+              "kneeFlex": 52,
+              "ankleDorsi": 14,
+              "shoulderFlex": -10,
+              "elbowFlex": 25,
+              "note": "Let the plate come back slowly. Heels stay on the plate.",
+              "refs": [
+                "ace-legpress",
+                "puregym-seatedlegpress"
+              ]
+            },
+            {
+              "t": 1.0,
+              "trunk": -25,
+              "lumbar": 0,
+              "hipAbd": 6,
+              "hipRot": 6,
+              "hipFlex": 120,
+              "kneeFlex": 87,
+              "ankleDorsi": 34,
+              "shoulderFlex": -10,
+              "elbowFlex": 25
+            }
+          ]
         }
       ]
+    },
+    {
+      "id": "seated-single",
+      "name": "Single-leg seated leg press",
+      "match": "^lever (horizontal one|seated single) leg press( v\\. 2)?$",
+      "change": "One leg presses the plate straight ahead. The other foot stands on the floor.",
+      "refs": [
+        "puregym-singlelegpress",
+        "fitwill-2611",
+        "nasm-singlelegpress"
+      ],
+      "seconds": 4,
+      "setup": [
+        "Sit with your back and hips flat on the pad.",
+        "Put one foot flat on the plate, in line with its hip. Put the other foot flat on the floor.",
+        "Set the seat so that the knee is bent about 90 degrees at the start. Hold the handles."
+      ],
+      "steps": [
+        {
+          "phase": "Start",
+          "text": "Knee bent about 90 degrees, hips square on the seat."
+        },
+        {
+          "phase": "Press",
+          "text": "Push the plate away with the whole foot."
+        },
+        {
+          "phase": "Legs long",
+          "text": "Stop before the knee locks."
+        },
+        {
+          "phase": "Return",
+          "text": "Let the plate come back slowly. Finish all reps, then change legs."
+        }
+      ],
+      "cues": [
+        {
+          "joint": "hips",
+          "cue": "Keep both hips flat and square on the pad.",
+          "why": "With one leg the trunk and hips can twist. Use less weight if this happens.",
+          "refs": [
+            "puregym-singlelegpress",
+            "fitwill-6734"
+          ]
+        },
+        {
+          "joint": "knee",
+          "cue": "The knee goes in line with the toes.",
+          "why": "One leg alone has to control the plate, and the knee can fall in.",
+          "refs": [
+            "nasm-singlelegpress",
+            "puregym-singlelegpress"
+          ]
+        },
+        {
+          "joint": "load",
+          "cue": "Start with less than half of your two-leg weight.",
+          "why": "Most people press less than half of their normal weight with one leg.",
+          "refs": [
+            "puregym-singlelegpress"
+          ]
+        },
+        {
+          "joint": "top",
+          "cue": "Stop before the knee locks.",
+          "why": "The load stays on the muscles, not on the joint.",
+          "refs": [
+            "nasm-singlelegpress",
+            "puregym-singlelegpress"
+          ]
+        }
+      ],
+      "breathing": "Breathe out as you press. Breathe in as the plate comes back.",
+      "tempo": {
+        "down": 2,
+        "pause": 0,
+        "up": 1,
+        "note": "Press in about 1 second. Let the plate come back in about 2 seconds, and do not let the weights bang."
+      },
+      "mistakes": [
+        {
+          "id": "tuck",
+          "name": "Hips roll off the pad",
+          "looks": "At the deepest point the tailbone lifts and the lower back rounds.",
+          "fix": "Stop a little higher, or set the seat back a notch. Keep your tailbone on the pad.",
+          "why": "The hips have no bend left, so the lower back bends under the load.",
+          "phase": "Start",
+          "pose": {
+            "lumbar": 45
+          },
+          "detect": {
+            "metric": "lumbar",
+            "bad": "> 10"
+          },
+          "refs": [
+            "puregym-singlelegpress",
+            "fitwill-2611"
+          ]
+        },
+        {
+          "id": "valgus",
+          "name": "Knee falls in",
+          "looks": "The knee moves inside the line of the foot as you press.",
+          "fix": "Push the knee out over the toes. Use less weight.",
+          "why": "A knee that falls in is loaded from the side.",
+          "phase": "Press",
+          "pose": {
+            "hipAbd": -14,
+            "hipRot": -18
+          },
+          "detect": {
+            "metric": "kneeValgus",
+            "bad": "> 10"
+          },
+          "refs": [
+            "nasm-singlelegpress",
+            "puregym-singlelegpress"
+          ]
+        },
+        {
+          "id": "heels",
+          "name": "Heel lifts",
+          "looks": "Only the front of the foot stays on the plate.",
+          "fix": "Move the foot a little higher on the plate, and push through the whole foot.",
+          "why": "The push goes through the toes, and the knee gets more of the load.",
+          "phase": "Start",
+          "pose": {
+            "ankleDorsi": -28
+          },
+          "detect": {
+            "metric": "heelLift",
+            "bad": "> 1"
+          },
+          "refs": [
+            "puregym-singlelegpress",
+            "fitwill-2611"
+          ]
+        },
+        {
+          "id": "lockout",
+          "name": "Knees locked hard",
+          "looks": "The knees snap straight at the end of the press.",
+          "fix": "Stop with a small bend in the knees.",
+          "why": "A locked knee carries the load on the joint and not on the muscles.",
+          "phase": "Legs long",
+          "pose": {
+            "kneeFlex": -18
+          },
+          "detect": {
+            "metric": "kneeFlex",
+            "bad": "< 3"
+          },
+          "refs": [
+            "nasm-singlelegpress",
+            "puregym-singlelegpress"
+          ]
+        }
+      ],
+      "keyframes": [
+        {
+          "t": 0.0,
+          "phase": "Start",
+          "trunk": -25,
+          "lumbar": 0,
+          "hipAbd": 6,
+          "hipRot": 6,
+          "hipFlex": 120,
+          "kneeFlex": 90,
+          "ankleDorsi": 34,
+          "shoulderFlex": -10,
+          "elbowFlex": 25,
+          "note": "One foot flat on the plate, knee bent about 90 degrees. The other foot stands flat on the floor.",
+          "refs": [
+            "puregym-singlelegpress",
+            "fitwill-2611"
+          ]
+        },
+        {
+          "t": 0.25,
+          "phase": "Press",
+          "trunk": -25,
+          "lumbar": 0,
+          "hipAbd": 6,
+          "hipRot": 6,
+          "hipFlex": 96,
+          "kneeFlex": 52,
+          "ankleDorsi": 14,
+          "shoulderFlex": -10,
+          "elbowFlex": 25,
+          "note": "Push with the whole foot. Both hips stay square on the seat.",
+          "refs": [
+            "puregym-singlelegpress",
+            "fitwill-2611"
+          ]
+        },
+        {
+          "t": 0.45,
+          "phase": "Legs long",
+          "trunk": -25,
+          "lumbar": 0,
+          "hipAbd": 6,
+          "hipRot": 6,
+          "hipFlex": 75,
+          "kneeFlex": 14,
+          "ankleDorsi": 0,
+          "shoulderFlex": -10,
+          "elbowFlex": 25,
+          "note": "The working leg is almost straight, knee soft. The other leg is relaxed.",
+          "refs": [
+            "puregym-singlelegpress",
+            "fitwill-2611"
+          ]
+        },
+        {
+          "t": 0.72,
+          "phase": "Return",
+          "trunk": -25,
+          "lumbar": 0,
+          "hipAbd": 6,
+          "hipRot": 6,
+          "hipFlex": 96,
+          "kneeFlex": 52,
+          "ankleDorsi": 14,
+          "shoulderFlex": -10,
+          "elbowFlex": 25,
+          "note": "Let the plate come back slowly. The knee stays in line with the toes.",
+          "refs": [
+            "puregym-singlelegpress",
+            "fitwill-2611"
+          ]
+        },
+        {
+          "t": 1.0,
+          "trunk": -25,
+          "lumbar": 0,
+          "hipAbd": 6,
+          "hipRot": 6,
+          "hipFlex": 120,
+          "kneeFlex": 90,
+          "ankleDorsi": 34,
+          "shoulderFlex": -10,
+          "elbowFlex": 25
+        }
+      ],
+      "variations": []
+    },
+    {
+      "id": "alternate",
+      "name": "Alternating leg press",
+      "match": "^lever alternate leg press$",
+      "change": "Each foot has its own plate and lever. The legs press in turn: the right, then the left.",
+      "refs": [
+        "fitwill-11531",
+        "hammerstrength-isolp",
+        "swh-legpresstypes"
+      ],
+      "seconds": 8,
+      "setup": [
+        "Load the same weight on both sides.",
+        "Sit with your back, head and hips on the pad. Put each foot flat on its own plate, about hip width apart.",
+        "Set the seat so that your knees are bent about 90 degrees at the start. Hold the handles."
+      ],
+      "steps": [
+        {
+          "phase": "Start",
+          "text": "Both knees bent about 90 degrees, one foot on each plate."
+        },
+        {
+          "phase": "Right press",
+          "text": "Push the right plate away. The left leg waits."
+        },
+        {
+          "phase": "Right leg long",
+          "text": "Stop before the knee locks."
+        },
+        {
+          "phase": "Right return",
+          "text": "Let the right plate come back slowly."
+        },
+        {
+          "phase": "Left press",
+          "text": "Do the same with the left leg."
+        },
+        {
+          "phase": "Left leg long",
+          "text": "Stop before the knee locks, then take turns."
+        }
+      ],
+      "cues": [
+        {
+          "joint": "hips",
+          "cue": "Keep both hips square on the seat.",
+          "why": "One leg pushes at a time, so the hips can twist.",
+          "refs": [
+            "puregym-singlelegpress",
+            "fitwill-11531"
+          ]
+        },
+        {
+          "joint": "waiting leg",
+          "cue": "The waiting foot stays on its plate.",
+          "why": "A foot that hangs or stands on the floor is not ready for its turn.",
+          "refs": [
+            "fitwill-11531"
+          ]
+        },
+        {
+          "joint": "knee",
+          "cue": "The knee goes in line with the toes.",
+          "why": "One leg alone has to control the plate, and the knee can fall in.",
+          "refs": [
+            "nasm-singlelegpress",
+            "puregym-singlelegpress"
+          ]
+        },
+        {
+          "joint": "top",
+          "cue": "Stop before the knee locks.",
+          "why": "The load stays on the muscles, not on the joint.",
+          "refs": [
+            "nasm-singlelegpress",
+            "puregym-singlelegpress"
+          ]
+        }
+      ],
+      "breathing": "Breathe out as one leg presses. Breathe in as its plate comes back.",
+      "tempo": {
+        "down": 2,
+        "pause": 0,
+        "up": 1,
+        "note": "Lower for about 2 seconds. Do not let the plate drop."
+      },
+      "mistakes": [
+        {
+          "id": "tuck",
+          "name": "Hips roll off the pad",
+          "looks": "At the deepest point the tailbone lifts and the lower back rounds.",
+          "fix": "Stop a little higher, or set the seat back a notch. Keep your tailbone on the pad.",
+          "why": "The hips have no bend left, so the lower back bends under the load.",
+          "phase": "Right return",
+          "pose": {
+            "lumbar": 45
+          },
+          "detect": {
+            "metric": "lumbar",
+            "bad": "> 10"
+          },
+          "refs": [
+            "fitwill-11531",
+            "puregym-singlelegpress"
+          ]
+        },
+        {
+          "id": "valgus",
+          "name": "Knee falls in",
+          "looks": "The knee moves inside the line of the foot as you press.",
+          "fix": "Push the knee out over the toes. Use less weight.",
+          "why": "A knee that falls in is loaded from the side.",
+          "phase": "Right press",
+          "pose": {
+            "hipAbd": -14,
+            "hipRot": -18
+          },
+          "detect": {
+            "metric": "kneeValgus",
+            "bad": "> 10"
+          },
+          "refs": [
+            "nasm-singlelegpress",
+            "puregym-singlelegpress"
+          ]
+        },
+        {
+          "id": "lockout",
+          "name": "Knees locked hard",
+          "looks": "The knees snap straight at the end of the press.",
+          "fix": "Stop with a small bend in the knees.",
+          "why": "A locked knee carries the load on the joint and not on the muscles.",
+          "phase": "Right leg long",
+          "pose": {
+            "kneeFlex": -18
+          },
+          "detect": {
+            "metric": "kneeFlex",
+            "bad": "< 3"
+          },
+          "refs": [
+            "fitwill-11531",
+            "hammerstrength-isolp"
+          ]
+        }
+      ],
+      "keyframes": [
+        {
+          "t": 0.0,
+          "phase": "Start",
+          "trunk": -25,
+          "lumbar": 0,
+          "hipAbd": 6,
+          "hipRot": 6,
+          "kneeFlex": 90,
+          "kneeFlexL": 90,
+          "shoulderFlex": -10,
+          "elbowFlex": 25,
+          "note": "Each foot flat on its own plate, both knees bent about 90 degrees. Back and head on the pad.",
+          "refs": [
+            "hammerstrength-isolp",
+            "fitwill-11531"
+          ]
+        },
+        {
+          "t": 0.12,
+          "phase": "Right press",
+          "trunk": -25,
+          "lumbar": 0,
+          "hipAbd": 6,
+          "hipRot": 6,
+          "kneeFlex": 52,
+          "kneeFlexL": 90,
+          "shoulderFlex": -10,
+          "elbowFlex": 25,
+          "note": "The right leg pushes its plate away. The left foot stays on its own plate.",
+          "refs": [
+            "hammerstrength-isolp",
+            "fitwill-11531"
+          ]
+        },
+        {
+          "t": 0.24,
+          "phase": "Right leg long",
+          "trunk": -25,
+          "lumbar": 0,
+          "hipAbd": 6,
+          "hipRot": 6,
+          "kneeFlex": 14,
+          "kneeFlexL": 90,
+          "shoulderFlex": -10,
+          "elbowFlex": 25,
+          "note": "Right leg almost straight, knee soft. The left leg has not moved.",
+          "refs": [
+            "hammerstrength-isolp",
+            "fitwill-11531"
+          ]
+        },
+        {
+          "t": 0.38,
+          "phase": "Right return",
+          "trunk": -25,
+          "lumbar": 0,
+          "hipAbd": 6,
+          "hipRot": 6,
+          "kneeFlex": 52,
+          "kneeFlexL": 90,
+          "shoulderFlex": -10,
+          "elbowFlex": 25,
+          "note": "The right plate comes back slowly. Hips stay square on the seat.",
+          "refs": [
+            "hammerstrength-isolp",
+            "fitwill-11531"
+          ]
+        },
+        {
+          "t": 0.5,
+          "trunk": -25,
+          "lumbar": 0,
+          "hipAbd": 6,
+          "hipRot": 6,
+          "kneeFlex": 90,
+          "kneeFlexL": 90,
+          "shoulderFlex": -10,
+          "elbowFlex": 25
+        },
+        {
+          "t": 0.62,
+          "phase": "Left press",
+          "trunk": -25,
+          "lumbar": 0,
+          "hipAbd": 6,
+          "hipRot": 6,
+          "kneeFlex": 90,
+          "kneeFlexL": 52,
+          "shoulderFlex": -10,
+          "elbowFlex": 25,
+          "note": "Now the left leg pushes. The right leg waits with the knee bent.",
+          "refs": [
+            "hammerstrength-isolp",
+            "fitwill-11531"
+          ]
+        },
+        {
+          "t": 0.74,
+          "phase": "Left leg long",
+          "trunk": -25,
+          "lumbar": 0,
+          "hipAbd": 6,
+          "hipRot": 6,
+          "kneeFlex": 90,
+          "kneeFlexL": 14,
+          "shoulderFlex": -10,
+          "elbowFlex": 25,
+          "note": "Left leg almost straight, knee soft. The right leg has not moved.",
+          "refs": [
+            "hammerstrength-isolp",
+            "fitwill-11531"
+          ]
+        },
+        {
+          "t": 0.88,
+          "trunk": -25,
+          "lumbar": 0,
+          "hipAbd": 6,
+          "hipRot": 6,
+          "kneeFlex": 90,
+          "kneeFlexL": 52,
+          "shoulderFlex": -10,
+          "elbowFlex": 25
+        },
+        {
+          "t": 1.0,
+          "trunk": -25,
+          "lumbar": 0,
+          "hipAbd": 6,
+          "hipRot": 6,
+          "kneeFlex": 90,
+          "kneeFlexL": 90,
+          "shoulderFlex": -10,
+          "elbowFlex": 25
+        }
+      ],
+      "variations": []
+    },
+    {
+      "id": "angled",
+      "name": "Angled lever leg press",
+      "match": "^lever angled leg press$",
+      "change": "You lean back and press a plate upward at an angle. The plate is on a lever with weight plates, not on rails.",
+      "refs": [
+        "fitwill-8375",
+        "swh-legpresstypes",
+        "us5366432"
+      ],
+      "seconds": 4,
+      "setup": [
+        "Sit with your back, hips and head flat on the pad.",
+        "Put your feet shoulder width apart in the middle of the plate, heels down.",
+        "Hold the handles, brace, and open the safety stop."
+      ],
+      "steps": [
+        {
+          "phase": "Start",
+          "text": "Knees bent about 90 degrees, back and hips on the pad."
+        },
+        {
+          "phase": "Press",
+          "text": "Push the plate away with your whole foot."
+        },
+        {
+          "phase": "Legs long",
+          "text": "Stop before the knees lock."
+        },
+        {
+          "phase": "Return",
+          "text": "Lower slowly until your knees are bent about 90 degrees again."
+        }
+      ],
+      "cues": [
+        {
+          "joint": "hips",
+          "cue": "Hips and lower back stay on the pad.",
+          "why": "When the knees go too deep, the hips roll up and the lower back lifts off the pad.",
+          "refs": [
+            "ontario-legpress",
+            "puregym-seatedlegpress"
+          ]
+        },
+        {
+          "joint": "knees",
+          "cue": "Knees go in line with the toes.",
+          "why": "Knees that fall in are a sign of too much weight.",
+          "refs": [
+            "nasm-legpress",
+            "exrx-45legpress"
+          ]
+        },
+        {
+          "joint": "depth",
+          "cue": "Bend the knees to about 90 degrees.",
+          "why": "The outer thigh muscle works hardest near 90 degrees of knee bend.",
+          "refs": [
+            "martinfuentes2020",
+            "nasm-legpress"
+          ]
+        },
+        {
+          "joint": "feet",
+          "cue": "Keep the whole foot flat on the plate, heel down.",
+          "why": "Heels that lift move the push to the toes.",
+          "refs": [
+            "exrx-45legpress",
+            "puregym-seatedlegpress"
+          ]
+        },
+        {
+          "joint": "top",
+          "cue": "Stop before the knees lock.",
+          "why": "The load stays on the muscles, not on the joint.",
+          "refs": [
+            "ontario-legpress",
+            "nasm-legpress"
+          ]
+        }
+      ],
+      "breathing": "Breathe out as you press. Breathe in as the plate comes back.",
+      "tempo": {
+        "down": 2,
+        "pause": 0,
+        "up": 1,
+        "note": "Lower for about 2 seconds. Do not let the plate drop."
+      },
+      "mistakes": [
+        {
+          "id": "tuck",
+          "name": "Hips roll off the pad",
+          "looks": "At the deepest point the tailbone lifts and the lower back rounds.",
+          "fix": "Stop a little higher, or set the seat back a notch. Keep your tailbone on the pad.",
+          "why": "The hips have no bend left, so the lower back bends under the load.",
+          "phase": "Start",
+          "pose": {
+            "lumbar": 45
+          },
+          "detect": {
+            "metric": "lumbar",
+            "bad": "> 10"
+          },
+          "refs": [
+            "fitwill-8375",
+            "ontario-legpress"
+          ]
+        },
+        {
+          "id": "valgus",
+          "name": "Knees fall in",
+          "looks": "The knees move toward each other as you press.",
+          "fix": "Push the knee out over the toes. Use less weight.",
+          "why": "A knee that falls in is loaded from the side.",
+          "phase": "Press",
+          "pose": {
+            "hipAbd": -14,
+            "hipRot": -18
+          },
+          "detect": {
+            "metric": "kneeValgus",
+            "bad": "> 10"
+          },
+          "refs": [
+            "nasm-legpress",
+            "ontario-legpress"
+          ]
+        },
+        {
+          "id": "heels",
+          "name": "Heels lift",
+          "looks": "Only the front of the foot stays on the plate.",
+          "fix": "Move your feet a little higher on the plate, and push through the whole foot.",
+          "why": "The push goes through the toes, and the knee gets more of the load.",
+          "phase": "Press",
+          "pose": {
+            "ankleDorsi": -28
+          },
+          "detect": {
+            "metric": "heelLift",
+            "bad": "> 1"
+          },
+          "refs": [
+            "exrx-45legpress",
+            "puregym-seatedlegpress"
+          ]
+        },
+        {
+          "id": "lockout",
+          "name": "Knees locked hard",
+          "looks": "The knees snap straight at the end of the press.",
+          "fix": "Stop with a small bend in the knees.",
+          "why": "A locked knee carries the load on the joint and not on the muscles.",
+          "phase": "Legs long",
+          "pose": {
+            "kneeFlex": -18
+          },
+          "detect": {
+            "metric": "kneeFlex",
+            "bad": "< 3"
+          },
+          "refs": [
+            "fitwill-8375",
+            "nasm-legpress"
+          ]
+        }
+      ],
+      "keyframes": [
+        {
+          "t": 0.0,
+          "phase": "Start",
+          "trunk": -70,
+          "lumbar": 0,
+          "hipAbd": 6,
+          "hipRot": 6,
+          "hipFlex": 120,
+          "kneeFlex": 90,
+          "ankleDorsi": 34,
+          "shoulderFlex": -10,
+          "elbowFlex": 25,
+          "note": "Back, hips and head on the pad. Feet shoulder width on the plate, knees bent about 90 degrees.",
+          "refs": [
+            "fitwill-8375",
+            "nasm-legpress"
+          ]
+        },
+        {
+          "t": 0.25,
+          "phase": "Press",
+          "trunk": -70,
+          "lumbar": 0,
+          "hipAbd": 6,
+          "hipRot": 6,
+          "hipFlex": 96,
+          "kneeFlex": 52,
+          "ankleDorsi": 14,
+          "shoulderFlex": -10,
+          "elbowFlex": 25,
+          "note": "Push through the whole foot. The plate moves on a small arc and keeps its angle.",
+          "refs": [
+            "fitwill-8375",
+            "nasm-legpress"
+          ]
+        },
+        {
+          "t": 0.45,
+          "phase": "Legs long",
+          "trunk": -70,
+          "lumbar": 0,
+          "hipAbd": 6,
+          "hipRot": 6,
+          "hipFlex": 75,
+          "kneeFlex": 14,
+          "ankleDorsi": 0,
+          "shoulderFlex": -10,
+          "elbowFlex": 25,
+          "note": "Legs almost straight, knees soft, not locked.",
+          "refs": [
+            "fitwill-8375",
+            "nasm-legpress"
+          ]
+        },
+        {
+          "t": 0.72,
+          "phase": "Return",
+          "trunk": -70,
+          "lumbar": 0,
+          "hipAbd": 6,
+          "hipRot": 6,
+          "hipFlex": 96,
+          "kneeFlex": 52,
+          "ankleDorsi": 14,
+          "shoulderFlex": -10,
+          "elbowFlex": 25,
+          "note": "Lower slowly, knees in line with the toes.",
+          "refs": [
+            "fitwill-8375",
+            "nasm-legpress"
+          ]
+        },
+        {
+          "t": 1.0,
+          "trunk": -70,
+          "lumbar": 0,
+          "hipAbd": 6,
+          "hipRot": 6,
+          "hipFlex": 120,
+          "kneeFlex": 90,
+          "ankleDorsi": 34,
+          "shoulderFlex": -10,
+          "elbowFlex": 25
+        }
+      ],
+      "variations": []
+    },
+    {
+      "id": "angled-single",
+      "name": "Single-leg angled lever press",
+      "match": "^lever angled single leg press$",
+      "change": "One leg presses the angled lever. The other foot rests on the frame.",
+      "refs": [
+        "fitwill-8375",
+        "nasm-singlelegpress",
+        "puregym-singlelegpress"
+      ],
+      "seconds": 4,
+      "setup": [
+        "Sit with your back, hips and head flat on the pad.",
+        "Put one foot flat on the plate, in line with its hip. Rest the other foot on the frame, out of the path of the plate.",
+        "Hold the handles, brace, and open the safety stop."
+      ],
+      "steps": [
+        {
+          "phase": "Start",
+          "text": "Knee bent about 90 degrees, hips square on the pad."
+        },
+        {
+          "phase": "Press",
+          "text": "Push the plate away with the whole foot."
+        },
+        {
+          "phase": "Legs long",
+          "text": "Stop before the knee locks."
+        },
+        {
+          "phase": "Return",
+          "text": "Lower slowly. Finish all reps, then change legs."
+        }
+      ],
+      "cues": [
+        {
+          "joint": "hips",
+          "cue": "Keep both hips flat and square on the pad.",
+          "why": "With one leg the trunk and hips can twist. Use less weight if this happens.",
+          "refs": [
+            "puregym-singlelegpress",
+            "fitwill-6734"
+          ]
+        },
+        {
+          "joint": "knee",
+          "cue": "The knee goes in line with the toes.",
+          "why": "One leg alone has to control the plate, and the knee can fall in.",
+          "refs": [
+            "nasm-singlelegpress",
+            "puregym-singlelegpress"
+          ]
+        },
+        {
+          "joint": "load",
+          "cue": "Start with less than half of your two-leg weight.",
+          "why": "Most people press less than half of their normal weight with one leg.",
+          "refs": [
+            "puregym-singlelegpress"
+          ]
+        },
+        {
+          "joint": "top",
+          "cue": "Stop before the knee locks.",
+          "why": "The load stays on the muscles, not on the joint.",
+          "refs": [
+            "nasm-singlelegpress",
+            "puregym-singlelegpress"
+          ]
+        }
+      ],
+      "breathing": "Breathe out as you press. Breathe in as the plate comes back.",
+      "tempo": {
+        "down": 2,
+        "pause": 0,
+        "up": 1,
+        "note": "Lower for about 2 seconds. Do not let the plate drop."
+      },
+      "mistakes": [
+        {
+          "id": "tuck",
+          "name": "Hips roll off the pad",
+          "looks": "At the deepest point the tailbone lifts and the lower back rounds.",
+          "fix": "Stop a little higher, or set the seat back a notch. Keep your tailbone on the pad.",
+          "why": "The hips have no bend left, so the lower back bends under the load.",
+          "phase": "Start",
+          "pose": {
+            "lumbar": 45
+          },
+          "detect": {
+            "metric": "lumbar",
+            "bad": "> 10"
+          },
+          "refs": [
+            "puregym-singlelegpress",
+            "nasm-singlelegpress"
+          ]
+        },
+        {
+          "id": "valgus",
+          "name": "Knee falls in",
+          "looks": "The knee moves inside the line of the foot as you press.",
+          "fix": "Push the knee out over the toes. Use less weight.",
+          "why": "A knee that falls in is loaded from the side.",
+          "phase": "Press",
+          "pose": {
+            "hipAbd": -14,
+            "hipRot": -18
+          },
+          "detect": {
+            "metric": "kneeValgus",
+            "bad": "> 10"
+          },
+          "refs": [
+            "nasm-singlelegpress",
+            "puregym-singlelegpress"
+          ]
+        },
+        {
+          "id": "heels",
+          "name": "Heel lifts",
+          "looks": "Only the front of the foot stays on the plate.",
+          "fix": "Move the foot a little higher on the plate, and push through the whole foot.",
+          "why": "The push goes through the toes, and the knee gets more of the load.",
+          "phase": "Start",
+          "pose": {
+            "ankleDorsi": -28
+          },
+          "detect": {
+            "metric": "heelLift",
+            "bad": "> 1"
+          },
+          "refs": [
+            "puregym-singlelegpress",
+            "nasm-singlelegpress"
+          ]
+        },
+        {
+          "id": "lockout",
+          "name": "Knees locked hard",
+          "looks": "The knees snap straight at the end of the press.",
+          "fix": "Stop with a small bend in the knees.",
+          "why": "A locked knee carries the load on the joint and not on the muscles.",
+          "phase": "Legs long",
+          "pose": {
+            "kneeFlex": -18
+          },
+          "detect": {
+            "metric": "kneeFlex",
+            "bad": "< 3"
+          },
+          "refs": [
+            "nasm-singlelegpress",
+            "puregym-singlelegpress"
+          ]
+        }
+      ],
+      "keyframes": [
+        {
+          "t": 0.0,
+          "phase": "Start",
+          "trunk": -70,
+          "lumbar": 0,
+          "hipAbd": 6,
+          "hipRot": 6,
+          "hipFlex": 120,
+          "kneeFlex": 90,
+          "ankleDorsi": 34,
+          "shoulderFlex": -10,
+          "elbowFlex": 25,
+          "note": "One foot flat on the plate, knee bent about 90 degrees. The other foot rests on the frame, clear of the plate.",
+          "refs": [
+            "nasm-singlelegpress",
+            "puregym-singlelegpress"
+          ]
+        },
+        {
+          "t": 0.25,
+          "phase": "Press",
+          "trunk": -70,
+          "lumbar": 0,
+          "hipAbd": 6,
+          "hipRot": 6,
+          "hipFlex": 96,
+          "kneeFlex": 52,
+          "ankleDorsi": 14,
+          "shoulderFlex": -10,
+          "elbowFlex": 25,
+          "note": "Push with the whole foot. Both hips stay square on the pad.",
+          "refs": [
+            "nasm-singlelegpress",
+            "puregym-singlelegpress"
+          ]
+        },
+        {
+          "t": 0.45,
+          "phase": "Legs long",
+          "trunk": -70,
+          "lumbar": 0,
+          "hipAbd": 6,
+          "hipRot": 6,
+          "hipFlex": 75,
+          "kneeFlex": 14,
+          "ankleDorsi": 0,
+          "shoulderFlex": -10,
+          "elbowFlex": 25,
+          "note": "The working leg is almost straight, knee soft.",
+          "refs": [
+            "nasm-singlelegpress",
+            "puregym-singlelegpress"
+          ]
+        },
+        {
+          "t": 0.72,
+          "phase": "Return",
+          "trunk": -70,
+          "lumbar": 0,
+          "hipAbd": 6,
+          "hipRot": 6,
+          "hipFlex": 96,
+          "kneeFlex": 52,
+          "ankleDorsi": 14,
+          "shoulderFlex": -10,
+          "elbowFlex": 25,
+          "note": "Lower slowly. The knee stays in line with the toes.",
+          "refs": [
+            "nasm-singlelegpress",
+            "puregym-singlelegpress"
+          ]
+        },
+        {
+          "t": 1.0,
+          "trunk": -70,
+          "lumbar": 0,
+          "hipAbd": 6,
+          "hipRot": 6,
+          "hipFlex": 120,
+          "kneeFlex": 90,
+          "ankleDorsi": 34,
+          "shoulderFlex": -10,
+          "elbowFlex": 25
+        }
+      ],
+      "variations": []
+    },
+    {
+      "id": "vertical",
+      "name": "Vertical leg press",
+      "match": "^sled vertical leg press$",
+      "change": "You lie flat on your back and press the plate straight up, above your hips.",
+      "refs": [
+        "strengthlog-verticallp",
+        "bodysolid-gvlp",
+        "fitwill-4327"
+      ],
+      "seconds": 4,
+      "setup": [
+        "Lie on your back with your head, back and hips flat on the pad, hips under the plate.",
+        "Put your feet hip to shoulder width apart on the plate, whole foot flat.",
+        "Hold the handles, brace, and open the safety stops."
+      ],
+      "steps": [
+        {
+          "phase": "Top",
+          "text": "Legs almost straight above your hips, knees soft."
+        },
+        {
+          "phase": "Lower",
+          "text": "Bend your knees and let the plate come straight down slowly."
+        },
+        {
+          "phase": "Bottom",
+          "text": "Stop before your tailbone lifts, at 90 degrees of knee bend at most."
+        },
+        {
+          "phase": "Press",
+          "text": "Push the plate straight up. Do not lock the knees."
+        }
+      ],
+      "cues": [
+        {
+          "joint": "hips",
+          "cue": "Tailbone and lower back stay on the pad.",
+          "why": "This position can put more pressure on the lower back.",
+          "refs": [
+            "strengthlog-verticallp",
+            "fitwill-4327"
+          ]
+        },
+        {
+          "joint": "knees",
+          "cue": "Knees go in line with the toes.",
+          "why": "Knees that fall in are a sign of too much weight.",
+          "refs": [
+            "nasm-legpress",
+            "exrx-45legpress"
+          ]
+        },
+        {
+          "joint": "safety",
+          "cue": "Use the safety stops every time.",
+          "why": "The weight is straight above you.",
+          "refs": [
+            "strengthlog-verticallp"
+          ]
+        },
+        {
+          "joint": "feet",
+          "cue": "Keep the whole foot flat on the plate, heel down.",
+          "why": "Heels that lift move the push to the toes.",
+          "refs": [
+            "exrx-45legpress",
+            "puregym-seatedlegpress"
+          ]
+        },
+        {
+          "joint": "top",
+          "cue": "Stop before the knees lock.",
+          "why": "The load stays on the muscles, not on the joint.",
+          "refs": [
+            "ontario-legpress",
+            "nasm-legpress"
+          ]
+        }
+      ],
+      "breathing": "Breathe in as the plate comes down. Breathe out as you press.",
+      "tempo": {
+        "down": 2,
+        "pause": 0,
+        "up": 1,
+        "note": "Lower for about 2 seconds. Do not let the plate drop."
+      },
+      "mistakes": [
+        {
+          "id": "tuck",
+          "name": "Hips roll off the pad",
+          "looks": "At the deepest point the tailbone lifts and the lower back rounds.",
+          "fix": "Stop a little higher. Keep your tailbone on the pad.",
+          "why": "The hips have no bend left, so the lower back bends under the load.",
+          "phase": "Bottom",
+          "pose": {
+            "lumbar": 45
+          },
+          "detect": {
+            "metric": "lumbar",
+            "bad": "> 10"
+          },
+          "refs": [
+            "fitwill-4327",
+            "fitmetrics-verticallp"
+          ]
+        },
+        {
+          "id": "valgus",
+          "name": "Knees fall in",
+          "looks": "The knees move toward each other as you press.",
+          "fix": "Push the knee out over the toes. Use less weight.",
+          "why": "A knee that falls in is loaded from the side.",
+          "phase": "Press",
+          "pose": {
+            "hipAbd": -14,
+            "hipRot": -18
+          },
+          "detect": {
+            "metric": "kneeValgus",
+            "bad": "> 10"
+          },
+          "refs": [
+            "fitwill-4327",
+            "nasm-legpress"
+          ]
+        },
+        {
+          "id": "lockout",
+          "name": "Knees locked hard",
+          "looks": "The knees snap straight at the end of the press.",
+          "fix": "Stop with a small bend in the knees.",
+          "why": "A locked knee carries the load on the joint and not on the muscles.",
+          "phase": "Top",
+          "pose": {
+            "kneeFlex": -18
+          },
+          "detect": {
+            "metric": "kneeFlex",
+            "bad": "< 3"
+          },
+          "refs": [
+            "strengthlog-verticallp",
+            "fitwill-4327"
+          ]
+        }
+      ],
+      "keyframes": [
+        {
+          "t": 0.0,
+          "phase": "Top",
+          "trunk": -90,
+          "lumbar": 0,
+          "hipAbd": 6,
+          "hipRot": 6,
+          "hipFlex": 75,
+          "kneeFlex": 14,
+          "ankleDorsi": 0,
+          "shoulderFlex": -10,
+          "elbowFlex": 25,
+          "note": "Flat on your back, hips under the plate. Feet flat on the plate, legs almost straight, knees soft.",
+          "refs": [
+            "strengthlog-verticallp",
+            "fitmetrics-verticallp",
+            "bodysolid-gvlp"
+          ]
+        },
+        {
+          "t": 0.22,
+          "phase": "Lower",
+          "trunk": -90,
+          "lumbar": 0,
+          "hipAbd": 6,
+          "hipRot": 6,
+          "hipFlex": 96,
+          "kneeFlex": 52,
+          "ankleDorsi": 14,
+          "shoulderFlex": -10,
+          "elbowFlex": 25,
+          "note": "The plate comes straight down its rails. Knees in line with the toes.",
+          "refs": [
+            "strengthlog-verticallp",
+            "fitwill-4327"
+          ]
+        },
+        {
+          "t": 0.45,
+          "phase": "Bottom",
+          "trunk": -90,
+          "lumbar": 0,
+          "hipAbd": 6,
+          "hipRot": 6,
+          "hipFlex": 120,
+          "kneeFlex": 76,
+          "ankleDorsi": 34,
+          "shoulderFlex": -10,
+          "elbowFlex": 25,
+          "note": "As deep as your hips and lower back stay flat on the pad. For many people this is a little less than 90 degrees.",
+          "refs": [
+            "fitwill-4327",
+            "fitmetrics-verticallp"
+          ]
+        },
+        {
+          "t": 0.75,
+          "phase": "Press",
+          "trunk": -90,
+          "lumbar": 0,
+          "hipAbd": 6,
+          "hipRot": 6,
+          "hipFlex": 96,
+          "kneeFlex": 52,
+          "ankleDorsi": 14,
+          "shoulderFlex": -10,
+          "elbowFlex": 25,
+          "note": "Push straight up through the middle of the foot and the heel.",
+          "refs": [
+            "strengthlog-verticallp",
+            "fitwill-4327"
+          ]
+        },
+        {
+          "t": 1.0,
+          "trunk": -90,
+          "lumbar": 0,
+          "hipAbd": 6,
+          "hipRot": 6,
+          "hipFlex": 75,
+          "kneeFlex": 14,
+          "ankleDorsi": 0,
+          "shoulderFlex": -10,
+          "elbowFlex": 25
+        }
+      ],
+      "variations": []
+    },
+    {
+      "id": "smith",
+      "name": "Smith machine leg press",
+      "match": "^smith leg press$",
+      "change": "You lie on the floor and press the bar of a Smith machine straight up with the feet.",
+      "refs": [
+        "bb-smithlp",
+        "ritfit-smithlp",
+        "workoutlabs-smithlp"
+      ],
+      "seconds": 4,
+      "setup": [
+        "First set the safety stops just below your lowest point. They must catch the bar.",
+        "Lie on your back with your hips almost under the bar, lower back flat on the floor.",
+        "Put the middle of both feet under the bar, about hip to shoulder width apart. Wear shoes with good grip."
+      ],
+      "steps": [
+        {
+          "phase": "Start",
+          "text": "Knees toward the chest, the bar on the middle of your feet."
+        },
+        {
+          "phase": "Press",
+          "text": "Push the bar straight up."
+        },
+        {
+          "phase": "Legs long",
+          "text": "Stop before the knees lock."
+        },
+        {
+          "phase": "Return",
+          "text": "Lower slowly to just above the safety stops."
+        }
+      ],
+      "cues": [
+        {
+          "joint": "safety",
+          "cue": "Set the safety stops before you lie down.",
+          "why": "If a foot slips or a rep fails, the stops catch the bar.",
+          "refs": [
+            "ritfit-smithlp",
+            "bb-smithlp"
+          ]
+        },
+        {
+          "joint": "back",
+          "cue": "Keep your lower back flat on the floor.",
+          "why": "Hips that rise round the lower back under the bar.",
+          "refs": [
+            "ritfit-smithlp"
+          ]
+        },
+        {
+          "joint": "feet",
+          "cue": "Keep the bar on the middle of the feet.",
+          "why": "A bar near the toes or heels can roll off.",
+          "refs": [
+            "bb-smithlp"
+          ]
+        },
+        {
+          "joint": "top",
+          "cue": "Stop before the knees lock.",
+          "why": "The load stays on the muscles.",
+          "refs": [
+            "bb-smithlp",
+            "ritfit-smithlp"
+          ]
+        }
+      ],
+      "breathing": "Breathe out as you press. Breathe in as the plate comes back.",
+      "tempo": {
+        "down": 2,
+        "pause": 0,
+        "up": 1,
+        "note": "Lower for about 2 seconds. Do not let the plate drop."
+      },
+      "mistakes": [
+        {
+          "id": "tuck",
+          "name": "Hips lift off the floor",
+          "looks": "At the deepest point the tailbone lifts and the lower back rounds.",
+          "fix": "Do not go so deep. Set the safety stops a little higher.",
+          "why": "The hips have no bend left, so the lower back bends under the load.",
+          "phase": "Start",
+          "pose": {
+            "lumbar": 45
+          },
+          "detect": {
+            "metric": "lumbar",
+            "bad": "> 10"
+          },
+          "refs": [
+            "ritfit-smithlp"
+          ]
+        },
+        {
+          "id": "valgus",
+          "name": "Knees fall in",
+          "looks": "The knees move toward each other as you press.",
+          "fix": "Push the knee out over the toes. Use less weight.",
+          "why": "A knee that falls in is loaded from the side.",
+          "phase": "Press",
+          "pose": {
+            "hipAbd": -14,
+            "hipRot": -18
+          },
+          "detect": {
+            "metric": "kneeValgus",
+            "bad": "> 10"
+          },
+          "refs": [
+            "nasm-legpress"
+          ]
+        },
+        {
+          "id": "lockout",
+          "name": "Knees locked hard",
+          "looks": "The knees snap straight at the end of the press.",
+          "fix": "Stop with a small bend in the knees.",
+          "why": "A locked knee carries the load on the joint and not on the muscles.",
+          "phase": "Legs long",
+          "pose": {
+            "kneeFlex": -18
+          },
+          "detect": {
+            "metric": "kneeFlex",
+            "bad": "< 3"
+          },
+          "refs": [
+            "bb-smithlp",
+            "ritfit-smithlp"
+          ]
+        }
+      ],
+      "keyframes": [
+        {
+          "t": 0.0,
+          "phase": "Start",
+          "trunk": -90,
+          "lumbar": 0,
+          "hipAbd": 6,
+          "hipRot": 6,
+          "hipFlex": 120,
+          "kneeFlex": 86,
+          "ankleDorsi": 34,
+          "shoulderFlex": 0,
+          "elbowFlex": 5,
+          "note": "Flat on the floor, hips almost under the bar. The bar is across the middle of both feet, knees toward the chest.",
+          "refs": [
+            "bb-smithlp",
+            "workoutlabs-smithlp"
+          ],
+          "shoulderAbd": 25,
+          "forearm": 90
+        },
+        {
+          "t": 0.25,
+          "phase": "Press",
+          "trunk": -90,
+          "lumbar": 0,
+          "hipAbd": 6,
+          "hipRot": 6,
+          "hipFlex": 96,
+          "kneeFlex": 52,
+          "ankleDorsi": 14,
+          "shoulderFlex": 0,
+          "elbowFlex": 5,
+          "note": "The bar goes straight up its rails. Knees in line with the toes.",
+          "refs": [
+            "ritfit-smithlp",
+            "bb-smithlp"
+          ],
+          "shoulderAbd": 25,
+          "forearm": 90
+        },
+        {
+          "t": 0.45,
+          "phase": "Legs long",
+          "trunk": -90,
+          "lumbar": 0,
+          "hipAbd": 6,
+          "hipRot": 6,
+          "hipFlex": 75,
+          "kneeFlex": 14,
+          "ankleDorsi": 0,
+          "shoulderFlex": 0,
+          "elbowFlex": 5,
+          "note": "Legs almost straight, knees soft. The bar is still on the middle of the feet.",
+          "refs": [
+            "bb-smithlp",
+            "ritfit-smithlp"
+          ],
+          "shoulderAbd": 25,
+          "forearm": 90
+        },
+        {
+          "t": 0.72,
+          "phase": "Return",
+          "trunk": -90,
+          "lumbar": 0,
+          "hipAbd": 6,
+          "hipRot": 6,
+          "hipFlex": 96,
+          "kneeFlex": 52,
+          "ankleDorsi": 14,
+          "shoulderFlex": 0,
+          "elbowFlex": 5,
+          "note": "Lower slowly. Hips and lower back stay flat on the floor.",
+          "refs": [
+            "ritfit-smithlp",
+            "bb-smithlp"
+          ],
+          "shoulderAbd": 25,
+          "forearm": 90
+        },
+        {
+          "t": 1.0,
+          "trunk": -90,
+          "lumbar": 0,
+          "hipAbd": 6,
+          "hipRot": 6,
+          "hipFlex": 120,
+          "kneeFlex": 86,
+          "ankleDorsi": 34,
+          "shoulderFlex": 0,
+          "elbowFlex": 5,
+          "shoulderAbd": 25,
+          "forearm": 90
+        }
+      ],
+      "variations": []
+    },
+    {
+      "id": "band",
+      "name": "Lying band leg press",
+      "match": "^resistance band lying leg press$",
+      "change": "You lie on the floor and push both feet out against a band that you hold at your chest.",
+      "refs": [
+        "puregym-bandlegpress",
+        "fitwill-8142",
+        "physitrack-bandlp"
+      ],
+      "seconds": 4,
+      "muscles": {
+        "primary": [
+          "quads"
+        ],
+        "secondary": [
+          "glutes",
+          "hamstrings",
+          "calves"
+        ]
+      },
+      "setup": [
+        "Lie on your back. Put the band round the soles of both feet and hold one end in each hand.",
+        "Bring your knees toward your chest and your hands to your upper chest, so that the band is tight.",
+        "Keep your lower back and hips on the floor."
+      ],
+      "steps": [
+        {
+          "phase": "Start",
+          "text": "Knees toward the chest, band tight."
+        },
+        {
+          "phase": "Press",
+          "text": "Push both feet away and up against the band."
+        },
+        {
+          "phase": "Legs long",
+          "text": "Stop with the legs about 45 degrees up, knees soft. Hold for a second."
+        },
+        {
+          "phase": "Return",
+          "text": "Bend your knees slowly to the start."
+        }
+      ],
+      "cues": [
+        {
+          "joint": "hands",
+          "cue": "Keep your hands and elbows still.",
+          "why": "Hands that move toward the feet make the band loose.",
+          "refs": [
+            "fitwill-8142",
+            "physitrack-bandlp"
+          ]
+        },
+        {
+          "joint": "back",
+          "cue": "Lower back stays on the floor.",
+          "why": "If it lifts, use a shorter move.",
+          "refs": [
+            "fitwill-8142",
+            "puregym-bandlegpress"
+          ]
+        },
+        {
+          "joint": "band",
+          "cue": "Keep the band on the arch of the foot, toes pulled up a little.",
+          "why": "A band near the toes can slip off.",
+          "refs": [
+            "fitwill-8142"
+          ]
+        },
+        {
+          "joint": "top",
+          "cue": "Stop before the knees lock.",
+          "why": "A soft bend protects the knee joint.",
+          "refs": [
+            "puregym-bandlegpress",
+            "fitwill-8142"
+          ]
+        }
+      ],
+      "breathing": "Breathe out as you push. Breathe in as you bend the knees.",
+      "tempo": {
+        "down": 3,
+        "pause": 1,
+        "up": 1,
+        "note": "Hold for a second with the legs long. Come back in 2 to 3 seconds."
+      },
+      "mistakes": [
+        {
+          "id": "arch",
+          "name": "Lower back lifts",
+          "looks": "The legs go low and the lower back comes off the floor.",
+          "fix": "Press higher, about 45 degrees up, and use a shorter move.",
+          "why": "The belly muscles can no longer hold the pelvis down.",
+          "phase": "Legs long",
+          "pose": {
+            "lumbar": -28,
+            "hipFlex": -26
+          },
+          "detect": {
+            "metric": "lumbar",
+            "bad": "< -10"
+          },
+          "refs": [
+            "fitwill-8142",
+            "puregym-bandlegpress"
+          ]
+        },
+        {
+          "id": "lockout",
+          "name": "Knees locked hard",
+          "looks": "The knees snap straight at the end of the press.",
+          "fix": "Stop with a small bend in the knees.",
+          "why": "A locked knee takes strain on the joint.",
+          "phase": "Legs long",
+          "pose": {
+            "kneeFlex": -18
+          },
+          "detect": {
+            "metric": "kneeFlex",
+            "bad": "< 3"
+          },
+          "refs": [
+            "puregym-bandlegpress",
+            "fitwill-8142"
+          ]
+        }
+      ],
+      "keyframes": [
+        {
+          "t": 0.0,
+          "phase": "Start",
+          "trunk": -90,
+          "lumbar": 0,
+          "hipFlex": 112,
+          "hipAbd": 4,
+          "hipRot": 2,
+          "kneeFlex": 100,
+          "ankleDorsi": 12,
+          "shoulderFlex": -10,
+          "elbowFlex": 25,
+          "note": "Head, back and hips on the floor. Knees toward the chest. The band goes round both soles and is tight in your hands.",
+          "refs": [
+            "puregym-bandlegpress",
+            "fitwill-8142"
+          ]
+        },
+        {
+          "t": 0.25,
+          "phase": "Press",
+          "trunk": -90,
+          "lumbar": 0,
+          "hipFlex": 80,
+          "hipAbd": 4,
+          "hipRot": 2,
+          "kneeFlex": 57,
+          "ankleDorsi": 10,
+          "shoulderFlex": -10,
+          "elbowFlex": 25,
+          "note": "Push both feet away and up. The hands stay at the chest.",
+          "refs": [
+            "puregym-bandlegpress",
+            "fitwill-8142"
+          ]
+        },
+        {
+          "t": 0.45,
+          "phase": "Legs long",
+          "trunk": -90,
+          "lumbar": 0,
+          "hipFlex": 49,
+          "hipAbd": 4,
+          "hipRot": 2,
+          "kneeFlex": 14,
+          "ankleDorsi": 8,
+          "shoulderFlex": -10,
+          "elbowFlex": 25,
+          "note": "Legs almost straight, about 45 degrees above the floor. Knees soft.",
+          "refs": [
+            "puregym-bandlegpress"
+          ]
+        },
+        {
+          "t": 0.72,
+          "phase": "Return",
+          "trunk": -90,
+          "lumbar": 0,
+          "hipFlex": 80,
+          "hipAbd": 4,
+          "hipRot": 2,
+          "kneeFlex": 57,
+          "ankleDorsi": 10,
+          "shoulderFlex": -10,
+          "elbowFlex": 25,
+          "note": "Bend the knees slowly. The band stays tight and the lower back stays down.",
+          "refs": [
+            "puregym-bandlegpress",
+            "fitwill-8142"
+          ]
+        },
+        {
+          "t": 1.0,
+          "trunk": -90,
+          "lumbar": 0,
+          "hipFlex": 112,
+          "hipAbd": 4,
+          "hipRot": 2,
+          "kneeFlex": 100,
+          "ankleDorsi": 12,
+          "shoulderFlex": -10,
+          "elbowFlex": 25
+        }
+      ],
+      "variations": []
+    },
+    {
+      "id": "lying-squat",
+      "name": "Lying sled squat",
+      "match": "^sled lying squat$",
+      "change": "You lie on a sled with your shoulders under two pads. The plate stays still, and your body slides away from it.",
+      "refs": [
+        "bb-lyingsquat",
+        "fitwill-0744",
+        "exrx-sledsquat"
+      ],
+      "seconds": 4,
+      "setup": [
+        "Lie on your back with your head and back flat on the pad and your shoulders under the shoulder pads.",
+        "Put your feet shoulder width apart on the plate, toes slightly out.",
+        "Hold the handles. Push up a little and open the safety stop."
+      ],
+      "steps": [
+        {
+          "phase": "Top",
+          "text": "Legs almost straight, knees soft, back flat on the pad."
+        },
+        {
+          "phase": "Lower",
+          "text": "Bend the hips and knees and let the sled slide down slowly."
+        },
+        {
+          "phase": "Bottom",
+          "text": "Stop when your thighs are level with the foot plate."
+        },
+        {
+          "phase": "Press",
+          "text": "Push the plate away with your whole foot. Do not lock the knees."
+        }
+      ],
+      "cues": [
+        {
+          "joint": "back",
+          "cue": "Keep your back and head flat on the pad.",
+          "why": "The pad carries the trunk only where you touch it.",
+          "refs": [
+            "bb-lyingsquat",
+            "fitwill-10764"
+          ]
+        },
+        {
+          "joint": "knees",
+          "cue": "Knees stay behind the toes and in line with them.",
+          "why": "Put the feet a little in front of the hips if the knees go past the toes.",
+          "refs": [
+            "bb-lyingsquat"
+          ]
+        },
+        {
+          "joint": "feet",
+          "cue": "Keep the heels down.",
+          "why": "Heels that lift move the push to the toes.",
+          "refs": [
+            "fitwill-0744",
+            "exrx-sledsquat"
+          ]
+        },
+        {
+          "joint": "top",
+          "cue": "Stop before the knees lock.",
+          "why": "The load stays on the muscles.",
+          "refs": [
+            "fitwill-0744",
+            "fitwill-10764"
+          ]
+        }
+      ],
+      "breathing": "Breathe in as you go down. Breathe out as you push.",
+      "tempo": {
+        "down": 2,
+        "pause": 0,
+        "up": 1,
+        "note": "Lower for about 2 seconds. Do not let the plate drop."
+      },
+      "mistakes": [
+        {
+          "id": "tuck",
+          "name": "Hips roll off the pad",
+          "looks": "At the deepest point the tailbone lifts and the lower back rounds.",
+          "fix": "Stop a little higher. Keep your tailbone on the pad.",
+          "why": "The hips have no bend left, so the lower back bends under the load.",
+          "phase": "Bottom",
+          "pose": {
+            "lumbar": 45
+          },
+          "detect": {
+            "metric": "lumbar",
+            "bad": "> 10"
+          },
+          "refs": [
+            "fitwill-10764",
+            "fitwill-0744"
+          ]
+        },
+        {
+          "id": "valgus",
+          "name": "Knees fall in",
+          "looks": "The knees move toward each other as you press.",
+          "fix": "Push the knee out over the toes. Use less weight.",
+          "why": "A knee that falls in is loaded from the side.",
+          "phase": "Press",
+          "pose": {
+            "hipAbd": -14,
+            "hipRot": -18
+          },
+          "detect": {
+            "metric": "kneeValgus",
+            "bad": "> 10"
+          },
+          "refs": [
+            "fitwill-10764",
+            "exrx-sledsquat"
+          ]
+        },
+        {
+          "id": "heels",
+          "name": "Heels lift",
+          "looks": "Only the front of the foot stays on the plate.",
+          "fix": "Move your feet a little higher on the plate, and push through the whole foot.",
+          "why": "The push goes through the toes, and the knee gets more of the load.",
+          "phase": "Bottom",
+          "pose": {
+            "ankleDorsi": -28
+          },
+          "detect": {
+            "metric": "heelLift",
+            "bad": "> 1"
+          },
+          "refs": [
+            "fitwill-0744",
+            "exrx-sledsquat"
+          ]
+        },
+        {
+          "id": "lockout",
+          "name": "Knees locked hard",
+          "looks": "The knees snap straight at the end of the press.",
+          "fix": "Stop with a small bend in the knees.",
+          "why": "A locked knee carries the load on the joint and not on the muscles.",
+          "phase": "Top",
+          "pose": {
+            "kneeFlex": -18
+          },
+          "detect": {
+            "metric": "kneeFlex",
+            "bad": "< 3"
+          },
+          "refs": [
+            "fitwill-0744",
+            "fitwill-10764"
+          ]
+        }
+      ],
+      "keyframes": [
+        {
+          "t": 0.0,
+          "phase": "Top",
+          "trunk": -78,
+          "lumbar": 0,
+          "hipAbd": 6,
+          "hipRot": 6,
+          "hipFlex": 75,
+          "kneeFlex": 14,
+          "ankleDorsi": 0,
+          "shoulderFlex": -10,
+          "elbowFlex": 25,
+          "note": "Flat on your back, shoulders under the pads. Feet shoulder width on the plate. Legs almost straight, knees soft.",
+          "refs": [
+            "bb-lyingsquat",
+            "fitwill-0744"
+          ]
+        },
+        {
+          "t": 0.22,
+          "phase": "Lower",
+          "trunk": -78,
+          "lumbar": 0,
+          "hipAbd": 6,
+          "hipRot": 6,
+          "hipFlex": 96,
+          "kneeFlex": 52,
+          "ankleDorsi": 14,
+          "shoulderFlex": -10,
+          "elbowFlex": 25,
+          "note": "The sled slides toward your feet. Knees go in line with the toes.",
+          "refs": [
+            "bb-lyingsquat",
+            "fitwill-0744"
+          ]
+        },
+        {
+          "t": 0.45,
+          "phase": "Bottom",
+          "trunk": -78,
+          "lumbar": 0,
+          "hipAbd": 6,
+          "hipRot": 6,
+          "hipFlex": 120,
+          "kneeFlex": 95,
+          "ankleDorsi": 34,
+          "shoulderFlex": -10,
+          "elbowFlex": 25,
+          "note": "Thighs level with the foot plate, knees bent about 90 degrees. Heels down, back flat on the pad.",
+          "refs": [
+            "bb-lyingsquat",
+            "fitwill-0744"
+          ]
+        },
+        {
+          "t": 0.75,
+          "phase": "Press",
+          "trunk": -78,
+          "lumbar": 0,
+          "hipAbd": 6,
+          "hipRot": 6,
+          "hipFlex": 96,
+          "kneeFlex": 52,
+          "ankleDorsi": 14,
+          "shoulderFlex": -10,
+          "elbowFlex": 25,
+          "note": "Push the plate away. The sled with your body slides back up.",
+          "refs": [
+            "bb-lyingsquat",
+            "fitwill-0744"
+          ]
+        },
+        {
+          "t": 1.0,
+          "trunk": -78,
+          "lumbar": 0,
+          "hipAbd": 6,
+          "hipRot": 6,
+          "hipFlex": 75,
+          "kneeFlex": 14,
+          "ankleDorsi": 0,
+          "shoulderFlex": -10,
+          "elbowFlex": 25
+        }
+      ],
+      "variations": []
+    },
+    {
+      "id": "lying-squat-single",
+      "name": "Single-leg lying sled squat",
+      "match": "^sled lying single leg squat$",
+      "change": "One leg pushes your body and the sled away from the plate. The other foot stays off the plate.",
+      "refs": [
+        "fitwill-10764",
+        "bb-lyingsquat"
+      ],
+      "seconds": 4,
+      "setup": [
+        "Lie on your back with your head and back flat on the pad and your shoulders under the shoulder pads.",
+        "Put one foot flat on the plate, about hip width from the middle. Keep the other foot off the plate and out of the path of the sled.",
+        "Hold the handles. Push up a little and open the safety stop."
+      ],
+      "steps": [
+        {
+          "phase": "Top",
+          "text": "The working leg is almost straight, knee soft."
+        },
+        {
+          "phase": "Lower",
+          "text": "Bend the hip and knee slowly. Keep the shoulders square on the pad."
+        },
+        {
+          "phase": "Bottom",
+          "text": "Stop before your hips lift or your lower back rounds."
+        },
+        {
+          "phase": "Press",
+          "text": "Push through the heel and the middle of the foot. Finish all reps, then change legs."
+        }
+      ],
+      "cues": [
+        {
+          "joint": "hips",
+          "cue": "Hips and lower back stay on the pad.",
+          "why": "If the hips lift, the lower back rounds under the load.",
+          "refs": [
+            "fitwill-10764"
+          ]
+        },
+        {
+          "joint": "knee",
+          "cue": "The knee goes in line with the toes.",
+          "why": "One leg alone has to control the sled.",
+          "refs": [
+            "fitwill-10764",
+            "nasm-singlelegpress"
+          ]
+        },
+        {
+          "joint": "load",
+          "cue": "Start with your weaker leg.",
+          "why": "It sets the weight and the reps for the stronger leg.",
+          "refs": [
+            "fitwill-10764"
+          ]
+        },
+        {
+          "joint": "top",
+          "cue": "Stop just before the knee locks.",
+          "why": "The load stays on the muscles.",
+          "refs": [
+            "fitwill-10764"
+          ]
+        }
+      ],
+      "breathing": "Breathe in as you go down. Breathe out as you push.",
+      "tempo": {
+        "down": 2,
+        "pause": 0,
+        "up": 1,
+        "note": "Lower for about 2 seconds. Do not let the plate drop."
+      },
+      "mistakes": [
+        {
+          "id": "tuck",
+          "name": "Hips roll off the pad",
+          "looks": "At the deepest point the tailbone lifts and the lower back rounds.",
+          "fix": "Stop a little higher. Keep your tailbone on the pad.",
+          "why": "The hips have no bend left, so the lower back bends under the load.",
+          "phase": "Bottom",
+          "pose": {
+            "lumbar": 45
+          },
+          "detect": {
+            "metric": "lumbar",
+            "bad": "> 10"
+          },
+          "refs": [
+            "fitwill-10764"
+          ]
+        },
+        {
+          "id": "valgus",
+          "name": "Knee falls in",
+          "looks": "The knee moves inside the line of the foot as you press.",
+          "fix": "Push the knee out over the toes. Use less weight.",
+          "why": "A knee that falls in is loaded from the side.",
+          "phase": "Press",
+          "pose": {
+            "hipAbd": -14,
+            "hipRot": -18
+          },
+          "detect": {
+            "metric": "kneeValgus",
+            "bad": "> 10"
+          },
+          "refs": [
+            "fitwill-10764",
+            "nasm-singlelegpress"
+          ]
+        },
+        {
+          "id": "lockout",
+          "name": "Knees locked hard",
+          "looks": "The knees snap straight at the end of the press.",
+          "fix": "Stop with a small bend in the knees.",
+          "why": "A locked knee carries the load on the joint and not on the muscles.",
+          "phase": "Top",
+          "pose": {
+            "kneeFlex": -18
+          },
+          "detect": {
+            "metric": "kneeFlex",
+            "bad": "< 3"
+          },
+          "refs": [
+            "fitwill-10764",
+            "nasm-singlelegpress"
+          ]
+        }
+      ],
+      "keyframes": [
+        {
+          "t": 0.0,
+          "phase": "Top",
+          "trunk": -78,
+          "lumbar": 0,
+          "hipAbd": 6,
+          "hipRot": 6,
+          "hipFlex": 75,
+          "kneeFlex": 14,
+          "ankleDorsi": 0,
+          "shoulderFlex": -10,
+          "elbowFlex": 25,
+          "note": "Flat on your back, one foot on the plate about hip width from the middle. The other foot is off the plate and relaxed.",
+          "refs": [
+            "fitwill-10764"
+          ]
+        },
+        {
+          "t": 0.22,
+          "phase": "Lower",
+          "trunk": -78,
+          "lumbar": 0,
+          "hipAbd": 6,
+          "hipRot": 6,
+          "hipFlex": 96,
+          "kneeFlex": 52,
+          "ankleDorsi": 14,
+          "shoulderFlex": -10,
+          "elbowFlex": 25,
+          "note": "The knee bends in line with the toes. Shoulders and hips stay square on the pad.",
+          "refs": [
+            "fitwill-10764"
+          ]
+        },
+        {
+          "t": 0.45,
+          "phase": "Bottom",
+          "trunk": -78,
+          "lumbar": 0,
+          "hipAbd": 6,
+          "hipRot": 6,
+          "hipFlex": 120,
+          "kneeFlex": 95,
+          "ankleDorsi": 34,
+          "shoulderFlex": -10,
+          "elbowFlex": 25,
+          "note": "Knee toward the chest, as deep as the hips stay on the pad. Heel down.",
+          "refs": [
+            "fitwill-10764"
+          ]
+        },
+        {
+          "t": 0.75,
+          "phase": "Press",
+          "trunk": -78,
+          "lumbar": 0,
+          "hipAbd": 6,
+          "hipRot": 6,
+          "hipFlex": 96,
+          "kneeFlex": 52,
+          "ankleDorsi": 14,
+          "shoulderFlex": -10,
+          "elbowFlex": 25,
+          "note": "Push through the heel and the middle of the foot. The other leg does not help.",
+          "refs": [
+            "fitwill-10764"
+          ]
+        },
+        {
+          "t": 1.0,
+          "trunk": -78,
+          "lumbar": 0,
+          "hipAbd": 6,
+          "hipRot": 6,
+          "hipFlex": 75,
+          "kneeFlex": 14,
+          "ankleDorsi": 0,
+          "shoulderFlex": -10,
+          "elbowFlex": 25
+        }
+      ],
+      "variations": []
     }
   ],
   "motion": {
     "loop": "rep",
-    "seconds": 3.0,
+    "seconds": 4.0,
     "views": [
       "side",
       "angle",
@@ -306,67 +4686,87 @@
       {
         "t": 0.0,
         "phase": "Top",
-        "trunk": -45,
+        "trunk": -70,
         "lumbar": 0,
-        "hipFlex": 45,
-        "hipAbd": 15,
-        "hipRot": 15,
-        "kneeFlex": 8,
+        "hipAbd": 6,
+        "hipRot": 6,
+        "hipFlex": 75,
+        "kneeFlex": 14,
         "ankleDorsi": 0,
         "shoulderFlex": -10,
-        "elbowFlex": 10
+        "elbowFlex": 25,
+        "note": "Head, back and hips on the pad. Whole foot flat on the plate. Knees softly bent, not locked.",
+        "refs": [
+          "puregym-45legpress",
+          "nasm-legpress"
+        ]
       },
       {
-        "t": 0.3,
+        "t": 0.22,
         "phase": "Lower",
-        "trunk": -45,
+        "trunk": -70,
         "lumbar": 0,
-        "hipFlex": 80,
-        "hipAbd": 18,
-        "hipRot": 18,
-        "kneeFlex": 50,
-        "ankleDorsi": 10,
+        "hipAbd": 6,
+        "hipRot": 6,
+        "hipFlex": 96,
+        "kneeFlex": 52,
+        "ankleDorsi": 14,
         "shoulderFlex": -10,
-        "elbowFlex": 10
+        "elbowFlex": 25,
+        "note": "The sled slides down its rails under control. Knees in line with the toes, heels down.",
+        "refs": [
+          "puregym-45legpress",
+          "exrx-45legpress"
+        ]
       },
       {
-        "t": 0.5,
+        "t": 0.45,
         "phase": "Bottom",
-        "trunk": -45,
-        "lumbar": 3,
-        "hipFlex": 115,
-        "hipAbd": 20,
-        "hipRot": 20,
-        "kneeFlex": 92,
-        "ankleDorsi": 20,
+        "trunk": -70,
+        "lumbar": 0,
+        "hipAbd": 6,
+        "hipRot": 6,
+        "hipFlex": 120,
+        "kneeFlex": 90,
+        "ankleDorsi": 34,
         "shoulderFlex": -10,
-        "elbowFlex": 10
+        "elbowFlex": 25,
+        "note": "Knees bent about 90 degrees. Tailbone and lower back still flat on the pad, heels still on the plate.",
+        "refs": [
+          "martinfuentes2020b",
+          "nasm-legpress",
+          "ontario-legpress"
+        ]
       },
       {
         "t": 0.75,
         "phase": "Press",
-        "trunk": -45,
+        "trunk": -70,
         "lumbar": 0,
-        "hipFlex": 80,
-        "hipAbd": 18,
-        "hipRot": 18,
-        "kneeFlex": 50,
-        "ankleDorsi": 10,
+        "hipAbd": 6,
+        "hipRot": 6,
+        "hipFlex": 96,
+        "kneeFlex": 52,
+        "ankleDorsi": 14,
         "shoulderFlex": -10,
-        "elbowFlex": 10
+        "elbowFlex": 25,
+        "note": "Push through the whole foot. Hips and back do not move on the pad.",
+        "refs": [
+          "puregym-45legpress",
+          "exrx-45legpress"
+        ]
       },
       {
         "t": 1.0,
-        "phase": "Top",
-        "trunk": -45,
+        "trunk": -70,
         "lumbar": 0,
-        "hipFlex": 45,
-        "hipAbd": 15,
-        "hipRot": 15,
-        "kneeFlex": 8,
+        "hipAbd": 6,
+        "hipRot": 6,
+        "hipFlex": 75,
+        "kneeFlex": 14,
         "ankleDorsi": 0,
         "shoulderFlex": -10,
-        "elbowFlex": 10
+        "elbowFlex": 25
       }
     ],
     "contacts": [
@@ -397,13 +4797,40 @@
         "good": "0"
       }
     ],
-    "basis": "Knee range (about 90° to near straight) and foot-height effects from martinfuentes2020 and escamilla2001b; seat back assumed at 45° (trunk -45) for a 45° sled. Hip angles estimated from the seat and knee angles. Hack and belt squat keyframes estimated from the squat pattern."
+    "basis": "Knee range (about 90 degrees to nearly straight) from martinfuentes2020b and nasm-legpress. Hip and ankle angles are measured on the body model, with the hip at about 120 degrees at most so that the pelvis stays on the pad.",
+    "variations": []
   },
+  "confidence": "medium",
   "sources": [
     {
-      "key": "martinfuentes2020",
-      "cite": "Martín-Fuentes I, Oliva-Lozano JM, Muyor JM. Evaluation of the lower limb muscles' electromyographic activity during the leg press exercise and its variants: a systematic review. Int J Environ Res Public Health. 2020;17(13):4626.",
-      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7369968/"
+      "key": "ace-legpress",
+      "cite": "ACE. Seated leg press. Exercise library.",
+      "url": "https://www.acefitness.org/resources/everyone/exercise-library/154/seated-leg-press/"
+    },
+    {
+      "key": "barbend-legpress",
+      "cite": "BarBend. Leg press.",
+      "url": "https://barbend.com/Leg-Press/"
+    },
+    {
+      "key": "bb-lyingsquat",
+      "cite": "Bodybuilding.com. Lying machine squat.",
+      "url": "https://bodybuilding.com/exercises/lying-machine-squat"
+    },
+    {
+      "key": "bb-smithlp",
+      "cite": "Bodybuilding.com. Smith machine leg press.",
+      "url": "https://bodybuilding.com/exercises/detail/view/name/smith-machine-leg-press"
+    },
+    {
+      "key": "bodysolid-gvlp",
+      "cite": "Body-Solid. GVLP vertical leg press: product description.",
+      "url": "https://bodysolid.com/home/GVLP/Vertical_Leg_Press/Description"
+    },
+    {
+      "key": "elitefts-eccentric",
+      "cite": "EliteFTS. Eccentric training techniques for added strength and size (2/1 technique).",
+      "url": "https://elitefts.com/blogs/training/eccentric-training-techniques-for-added-strength-and-size"
     },
     {
       "key": "escamilla2001b",
@@ -411,14 +4838,189 @@
       "url": "https://pubmed.ncbi.nlm.nih.gov/11528346/"
     },
     {
-      "key": "escamilla1998",
-      "cite": "Escamilla RF et al. Biomechanics of the knee during closed kinetic chain and open kinetic chain exercises. Med Sci Sports Exerc. 1998;30(4):556-569.",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/9565938/"
+      "key": "exrx-45legpress",
+      "cite": "ExRx. Sled 45° leg press (gluteus maximus). Exercise directory.",
+      "url": "https://exrx.net/WeightExercises/GluteusMaximus/SL45LegPress"
     },
     {
-      "key": "nsca-estc",
-      "cite": "Haff GG, Triplett NT (eds). Essentials of Strength Training and Conditioning, 4th ed. NSCA / Human Kinetics, 2016. Exercise technique chapters."
+      "key": "exrx-sledsquat",
+      "cite": "ExRx. Sled squat (gluteus maximus). Exercise directory.",
+      "url": "https://exrx.net/WeightExercises/GluteusMaximus/SLSquat"
+    },
+    {
+      "key": "fitmetrics-verticallp",
+      "cite": "Fitmetrics. Vertical leg press.",
+      "url": "https://www.fitmetrics.ch/en/exercise/6733d71291d8b-vertical-leg-press"
+    },
+    {
+      "key": "fitwill-0740",
+      "cite": "Fitwill. Sled 45° leg wide press. Exercise library.",
+      "url": "https://fitwill.app/exercise/0740/sled-45-leg-wide-press/"
+    },
+    {
+      "key": "fitwill-0744",
+      "cite": "Fitwill. Sled lying squat. Exercise library.",
+      "url": "https://fitwill.app/exercise/0744/sled-lying-squat"
+    },
+    {
+      "key": "fitwill-10198",
+      "cite": "Fitwill. Sled alternating single leg negative press. Exercise library.",
+      "url": "https://fitwill.app/exercise/10198/sled-alternating-single-leg-negativ-press/"
+    },
+    {
+      "key": "fitwill-10764",
+      "cite": "Fitwill. Sled lying single leg squat. Exercise library.",
+      "url": "https://fitwill.app/exercise/10764/sled-lying-single-leg-squat/"
+    },
+    {
+      "key": "fitwill-11531",
+      "cite": "Fitwill. Lever alternate leg press (plate loaded). Exercise library.",
+      "url": "https://fitwill.app/exercise/11531/lever-alternate-leg-press-plate-loaded/"
+    },
+    {
+      "key": "fitwill-2267",
+      "cite": "Fitwill. Lever seated leg press. Exercise library.",
+      "url": "https://fitwill.app/exercise/2267/lever-seated-leg-press/"
+    },
+    {
+      "key": "fitwill-2611",
+      "cite": "Fitwill. Lever horizontal one leg press. Exercise library.",
+      "url": "https://fitwill.app/exercise/2611/lever-horizontal-one-leg-press"
+    },
+    {
+      "key": "fitwill-2951",
+      "cite": "Fitwill. Lever horizontal leg press. Exercise library.",
+      "url": "https://fitwill.app/exercise/2951/lever-horizontal-leg-press"
+    },
+    {
+      "key": "fitwill-3616",
+      "cite": "Fitwill. Sled 45 degrees narrow stance leg press. Exercise library.",
+      "url": "https://fitwill.app/exercise/3616/sled-45-degrees-narrow-stance-leg-press/"
+    },
+    {
+      "key": "fitwill-4327",
+      "cite": "Fitwill. Sled vertical leg press. Exercise library.",
+      "url": "https://fitwill.app/exercise/4327/sled-vertical-leg-press.md"
+    },
+    {
+      "key": "fitwill-6734",
+      "cite": "Fitwill. Sled angled single leg press. Exercise library.",
+      "url": "https://fitwill.app/exercise/6734/sled-angled-single-leg-press/"
+    },
+    {
+      "key": "fitwill-7593",
+      "cite": "Fitwill. Sled glute dominant leg press. Exercise library.",
+      "url": "https://fitwill.app/exercise/7593/sled-glute-dominant-leg-press/"
+    },
+    {
+      "key": "fitwill-8142",
+      "cite": "Fitwill. Resistance band lying leg press. Exercise library.",
+      "url": "https://fitwill.app/exercise/8142/resistance-band-lying-leg-press/"
+    },
+    {
+      "key": "fitwill-8375",
+      "cite": "Fitwill. Lever angled leg press. Exercise library.",
+      "url": "https://fitwill.app/exercise/8375/lever-angled-leg-press/"
+    },
+    {
+      "key": "hammerstrength-isolp",
+      "cite": "Hammer Strength. Iso-lateral owner's manual: leg press (IL-LP), page 24.",
+      "url": "https://manualslib.com/manual/1070990/Hammer-Strength-Iso-Lateral.html?page=24"
+    },
+    {
+      "key": "lifefitness-linearlp",
+      "cite": "Life Fitness. Hammer Strength plate loaded linear leg press: product page.",
+      "url": "https://www.lifefitness.com/en-us/catalog/strength-training/plate-loaded/plate-loaded-linear-leg-press"
+    },
+    {
+      "key": "martinfuentes2020",
+      "cite": "Martín-Fuentes I, Oliva-Lozano JM, Muyor JM. Evaluation of the lower limb muscles' electromyographic activity during the leg press exercise and its variants: a systematic review. Int J Environ Res Public Health. 2020;17(13):4626.",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7369968/"
+    },
+    {
+      "key": "martinfuentes2020b",
+      "cite": "Martín-Fuentes I, Oliva-Lozano JM, Muyor JM. Muscle activation and kinematic analysis during the inclined leg press exercise in young females. Int J Environ Res Public Health. 2020;17(22):8698.",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7700405/"
+    },
+    {
+      "key": "nasm-legpress",
+      "cite": "NASM. Leg press. Exercise library.",
+      "url": "https://www.nasm.org/resource-center/exercise-library/leg-press"
+    },
+    {
+      "key": "nasm-singlelegpress",
+      "cite": "NASM. Single-leg press. Exercise library.",
+      "url": "https://www.nasm.org/resource-center/exercise-library/single-leg-press"
+    },
+    {
+      "key": "ontario-legpress",
+      "cite": "eCampusOntario Pressbooks. Human movement: leg press.",
+      "url": "https://ecampusontario.pressbooks.pub/humanmovement/?p=1351"
+    },
+    {
+      "key": "physitrack-bandlp",
+      "cite": "Physitrack. Resisted quads in supine.",
+      "url": "https://au.physitrack.com/home-exercise-video/resisted-quads-in-supine"
+    },
+    {
+      "key": "plt-footplacement",
+      "cite": "PowerliftingTechnique. Leg press foot placement.",
+      "url": "https://powerliftingtechnique.com/leg-press-foot-placement/"
+    },
+    {
+      "key": "puregym-45legpress",
+      "cite": "PureGym. 45 degree leg press: how to do it. Exercise library.",
+      "url": "https://www.puregym.com/exercises/legs/quad-exercises/leg-presses/45-degree-leg-press/"
+    },
+    {
+      "key": "puregym-bandlegpress",
+      "cite": "PureGym. Resistance band leg press. Exercise library.",
+      "url": "https://www.puregym.com/exercises/legs/quad-exercises/leg-presses/resistance-band-leg-press/"
+    },
+    {
+      "key": "puregym-seatedlegpress",
+      "cite": "PureGym. Seated leg press: how to do it. Exercise library.",
+      "url": "https://www.puregym.com/exercises/legs/quad-exercises/leg-presses/seated-leg-press/"
+    },
+    {
+      "key": "puregym-singlelegpress",
+      "cite": "PureGym. Single leg press: how to do it. Exercise library.",
+      "url": "https://www.puregym.com/exercises/legs/quad-exercises/leg-presses/single-leg-press/"
+    },
+    {
+      "key": "ritfit-smithlp",
+      "cite": "RitFit. Vertical leg press on the Smith machine.",
+      "url": "https://www.ritfitsports.com/blogs/article/vertical-leg-press-on-the-smith-machine"
+    },
+    {
+      "key": "strengthlog-verticallp",
+      "cite": "StrengthLog. How to do vertical leg press.",
+      "url": "https://www.strengthlog.com/vertical-leg-press/"
+    },
+    {
+      "key": "sweat-negativelp",
+      "cite": "Sweat. Negative single-leg press.",
+      "url": "https://sweat.com/exercises/negative-single-leg-press"
+    },
+    {
+      "key": "swh-legpresstypes",
+      "cite": "Strength Warehouse USA. 8 types of leg press machines explained.",
+      "url": "https://strengthwarehouseusa.com/blogs/resources/types-of-leg-press-machines"
+    },
+    {
+      "key": "us5366432",
+      "cite": "US patent 5366432. Leg press (push plate on linkage arms).",
+      "url": "https://patents.google.com/patent/US5366432"
+    },
+    {
+      "key": "us7608022",
+      "cite": "US patent 7608022. Leg press and abdominal crunch exercise machine (four-bar foot plate linkage).",
+      "url": "https://patents.google.com/patent/US7608022"
+    },
+    {
+      "key": "workoutlabs-smithlp",
+      "cite": "WorkoutLabs. Smith machine leg press.",
+      "url": "https://workoutlabs.com/exercise-guide/smith-machine-leg-press/"
     }
-  ],
-  "confidence": "medium"
+  ]
 }

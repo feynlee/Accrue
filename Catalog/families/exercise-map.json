@@ -4799,11 +4799,13 @@
  "0739": {
   "family": "leg-press",
   "name": "sled 45° leg press",
+  "subtype": "sled",
   "equipment": "machine"
  },
  "0740": {
   "family": "leg-press",
   "name": "sled 45° leg wide press",
+  "subtype": "sled-wide",
   "equipment": "machine",
   "mods": {
    "grip": "wide"
@@ -4832,6 +4834,7 @@
  "0744": {
   "family": "leg-press",
   "name": "sled lying squat",
+  "subtype": "lying-squat",
   "equipment": "machine",
   "mods": {
    "position": "lying"
@@ -4902,9 +4905,8 @@
   }
  },
  "0755": {
-  "family": "leg-press",
+  "family": "squat",
   "name": "smith hack squat",
-  "subtype": "hack",
   "equipment": "smith-machine"
  },
  "0756": {
@@ -4943,6 +4945,7 @@
  "0760": {
   "family": "leg-press",
   "name": "smith leg press",
+  "subtype": "smith",
   "equipment": "smith-machine"
  },
  "0761": {
@@ -6821,6 +6824,7 @@
  "10198": {
   "family": "leg-press",
   "name": "sled alternating single leg negative press",
+  "subtype": "sled-negative",
   "equipment": "machine",
   "mods": {
    "side": "alternating",
@@ -8143,6 +8147,7 @@
  "10764": {
   "family": "leg-press",
   "name": "sled lying single leg squat",
+  "subtype": "lying-squat-single",
   "equipment": "machine",
   "mods": {
    "position": "lying",
@@ -12109,6 +12114,7 @@
  "1425": {
   "family": "leg-press",
   "name": "sled 45 degrees one leg press",
+  "subtype": "sled-single",
   "equipment": "machine",
   "mods": {
    "side": "single"
@@ -12380,11 +12386,13 @@
  "1463": {
   "family": "leg-press",
   "name": "sled 45° leg press (side pov)",
+  "subtype": "sled",
   "equipment": "machine"
  },
  "1464": {
   "family": "leg-press",
   "name": "sled 45° leg press (back pov)",
+  "subtype": "sled",
   "equipment": "machine"
  },
  "1465": {
@@ -13061,6 +13069,7 @@
  "1575": {
   "family": "leg-press",
   "name": "sled 45° narrow stance leg press",
+  "subtype": "sled-narrow",
   "equipment": "machine",
   "mods": {
    "grip": "close",
@@ -16519,6 +16528,7 @@
  "2224": {
   "family": "leg-press",
   "name": "sled 45 degrees leg press",
+  "subtype": "sled",
   "equipment": "machine"
  },
  "2234": {
@@ -16561,6 +16571,7 @@
  "2267": {
   "family": "leg-press",
   "name": "lever seated leg press",
+  "subtype": "seated",
   "equipment": "machine",
   "mods": {
    "position": "seated"
@@ -16665,6 +16676,7 @@
  "2287": {
   "family": "leg-press",
   "name": "lever alternate leg press",
+  "subtype": "alternate",
   "equipment": "machine",
   "mods": {
    "side": "alternating"
@@ -17624,6 +17636,7 @@
  "2611": {
   "family": "leg-press",
   "name": "lever horizontal one leg press",
+  "subtype": "seated-single",
   "equipment": "machine",
   "mods": {
    "side": "single"
@@ -19034,14 +19047,14 @@
   "equipment": "foam-roller"
  },
  "2950": {
-  "family": "leg-press",
+  "family": "squat",
   "name": "lever belt squat",
-  "subtype": "belt",
   "equipment": "machine"
  },
  "2951": {
   "family": "leg-press",
   "name": "lever horizontal leg press",
+  "subtype": "seated",
   "equipment": "machine"
  },
  "2952": {
@@ -20895,6 +20908,7 @@
  "3385": {
   "family": "leg-press",
   "name": "lever seated leg press v. 2",
+  "subtype": "seated",
   "equipment": "machine",
   "mods": {
    "position": "seated"
@@ -22080,6 +22094,7 @@
  "3616": {
   "family": "leg-press",
   "name": "sled 45 degrees narrow stance leg press",
+  "subtype": "sled-narrow",
   "equipment": "machine",
   "mods": {
    "grip": "close",
@@ -22089,6 +22104,7 @@
  "3617": {
   "family": "leg-press",
   "name": "sled 45 degrees wide stance leg press",
+  "subtype": "sled-wide",
   "equipment": "machine",
   "mods": {
    "grip": "wide",
@@ -23004,6 +23020,7 @@
  "3768": {
   "family": "leg-press",
   "name": "lever seated horizontal leg press",
+  "subtype": "seated",
   "equipment": "machine",
   "mods": {
    "position": "seated"
@@ -26182,6 +26199,7 @@
  "4327": {
   "family": "leg-press",
   "name": "sled vertical leg press",
+  "subtype": "vertical",
   "equipment": "machine"
  },
  "4328": {
@@ -29714,9 +29732,8 @@
   "name": "bodyweight forward lunge (smaller stance upright torso)"
  },
  "4951": {
-  "family": "leg-press",
+  "family": "squat",
   "name": "lever pendulum squat (plate loaded)",
-  "subtype": "hack",
   "equipment": "machine"
  },
  "4957": {
@@ -31942,9 +31959,8 @@
   }
  },
  "5516": {
-  "family": "leg-press",
+  "family": "squat",
   "name": "lever hack squat",
-  "subtype": "hack",
   "equipment": "machine"
  },
  "5517": {
@@ -32138,9 +32154,8 @@
   "name": "biceps curl front step"
  },
  "5628": {
-  "family": "leg-press",
+  "family": "squat",
   "name": "landmine hack squat",
-  "subtype": "hack",
   "equipment": "landmine"
  },
  "5630": {
@@ -32444,9 +32459,8 @@
   }
  },
  "5784": {
-  "family": "leg-press",
+  "family": "squat",
   "name": "lever reverse vertical hack squat",
-  "subtype": "hack",
   "equipment": "machine"
  },
  "5800": {
@@ -34450,9 +34464,8 @@
   }
  },
  "6523": {
-  "family": "leg-press",
+  "family": "squat",
   "name": "lever linear hack squat",
-  "subtype": "hack",
   "equipment": "machine"
  },
  "6537": {
@@ -34686,6 +34699,7 @@
  "6734": {
   "family": "leg-press",
   "name": "sled angled single leg press",
+  "subtype": "sled-single",
   "equipment": "machine",
   "mods": {
    "side": "single"
@@ -35318,6 +35332,7 @@
  "7107": {
   "family": "leg-press",
   "name": "lever seated single leg press v. 2",
+  "subtype": "seated-single",
   "equipment": "machine",
   "mods": {
    "position": "seated",
@@ -36120,6 +36135,7 @@
  "7593": {
   "family": "leg-press",
   "name": "sled glute dominant leg press",
+  "subtype": "sled-high",
   "equipment": "machine"
  },
  "7597": {
@@ -36440,6 +36456,7 @@
  "8142": {
   "family": "leg-press",
   "name": "resistance band lying leg press",
+  "subtype": "band",
   "equipment": "band",
   "mods": {
    "position": "lying"
@@ -36744,6 +36761,7 @@
  "8375": {
   "family": "leg-press",
   "name": "lever angled leg press",
+  "subtype": "angled",
   "equipment": "machine"
  },
  "8399": {
@@ -37656,6 +37674,7 @@
  "9387": {
   "family": "leg-press",
   "name": "lever angled single leg press",
+  "subtype": "angled-single",
   "equipment": "machine",
   "mods": {
    "side": "single"
@@ -37771,13 +37790,13 @@
   }
  },
  "9493": {
-  "family": "leg-press",
+  "family": "squat",
   "name": "lever belt sumo squat",
-  "subtype": "belt",
   "equipment": "machine",
   "mods": {
    "stance": "sumo"
-  }
+  },
+  "subtype": "sumo"
  },
  "9494": {
   "family": "deadlift",
@@ -38263,9 +38282,8 @@
   }
  },
  "9929": {
-  "family": "leg-press",
+  "family": "squat",
   "name": "leverage single leg squat on hack squat machine",
-  "subtype": "hack",
   "equipment": "machine",
   "mods": {
    "side": "single"

@@ -955,7 +955,7 @@
 "9486": "plank",
 "9488": "lever-hold",
 "9489": "hanging-leg-raise",
-"9493": "leg-press",
+"9493": "squat",
 "9515": "back-extension",
 "9516": "squat",
 "9601": "step-up",
@@ -966,5 +966,13 @@
 "9848": "deadlift",
 "9927": "hip-abduction",
 "9942": "stretch-spine",
-"9980": "mobility-flow"
+"9980": "mobility-flow",
+"0755": "squat",
+"2950": "squat",
+"4951": "squat",
+"5516": "squat",
+"5628": "squat",
+"5784": "squat",
+"6523": "squat",
+"9929": "squat"
 }

@@ -4,12 +4,13 @@ import Foundation
 /// Each exercise is staged as BodyStaging describes: the equipment first, the body fitted to it.
 enum MachineStagings {
     static func make(_ guide: HowToGuide, _ body: Body3D) -> (any BodyStaging)? {
+        // The leg presses, also with a Smith bar on the feet and with a band.
+        if guide.familyID == "leg-press" { return LegPressStaging(guide, body) ?? MachineHackSquatStaging(guide, body) }
         // Only what is done in a machine with its own seat, pads and levers. Cable stations,
         // Smith machines and free weights belong to other groups.
         if guide.equipment == "smith-machine" { return MachineSmithStaging(guide, body) ?? MachineSmithStandStaging(guide, body) }
         guard guide.equipment == "machine" else { return nil }
         switch guide.familyID {
-        case "leg-press": return MachineLegPressStaging(guide, body) ?? MachineHackSquatStaging(guide, body)
         case "squat":
             return MachineHackSquatStaging(guide, body) ?? MachineLegPressStaging(guide, body) ?? MachineLeverSquatStaging(guide, body)
         case "single-leg-squat": return MachineLegPressStaging(guide, body)

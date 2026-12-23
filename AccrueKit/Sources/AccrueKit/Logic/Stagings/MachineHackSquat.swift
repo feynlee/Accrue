@@ -31,10 +31,10 @@ struct MachineHackSquatStaging: BodyStaging {
         let words = MachineStagings.words(guide)
         let lying = words.contains("lying")
         switch (guide.familyID, guide.subtypeID) {
-        case ("leg-press", "hack"), ("squat", nil), ("squat", "hack-machine"), ("squat", "hack-machine-full"), ("squat", "hack-machine-close"), ("squat", "hack-machine-wide"),
+        case ("squat", nil), ("squat", "hack-machine"), ("squat", "hack-machine-full"), ("squat", "hack-machine-close"), ("squat", "hack-machine-wide"),
              ("squat", "hack-machine-single"):
             guard words.contains("squat"), !words.isDisjoint(with: ["hack", "pendulum"]) else { return nil }
-        case ("leg-press", nil):
+        case ("leg-press", "lying-squat"), ("leg-press", "lying-squat-single"):
             guard words.isSuperset(of: ["sled", "lying", "squat"]) else { return nil }
         case ("calf-raise", nil):
             // The same carriage ridden with the legs long and only the ankles working.
