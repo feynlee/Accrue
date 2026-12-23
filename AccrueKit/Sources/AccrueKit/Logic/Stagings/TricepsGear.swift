@@ -1,0 +1,175 @@
+import Foundation
+
+extension TricepsStaging {
+    /// A cable station that faces the body: the wheel, and the stack behind it.
+    struct Station: Sendable {
+        let wheel: V
+        let pieces: [PropPiece]
+        private let turn: M, base: V, column: Double, toward: V
+        /// The cable's length outside the station where the stack rests.
+        var slack = 0.0
+
+        static let top = 2.2
+
+        init(wheel: V, toward: V) {
+            self.wheel = wheel
+            let way = toward.flat.length > 1e-6 ? toward.flat.unit : V(0, 1, 0)
+            self.toward = way
+            turn = M.z(atan2(-way.x, way.y) * 180 / .pi)
+            base = wheel.flat
+            let made = CableKit.mastStation(pulley: V(0, 0, wheel.z), top: Self.top)
+            column = made.column
+            pieces = CableKit.moved(made.pieces, turn: turn, by: base)
+        }
+
+        /// The cable from the wheel to `end`, and the plates it holds up.
+        func cable(to end: V) -> [PropPiece] {
+            let rim = CableKit.rim(wheel, axis: turn * V(1, 0, 0), from: end, side: toward + V(0, 0, -0.3))
+            let plates = liftedPlates(y: column, height: Self.top, travel: max(0, (end - wheel).length - slack))
+            return [Plan.rod(end, rim, CableKit.cable, .cable)] + CableKit.moved(plates, turn: turn, by: base)
+        }
+    }
+
+    /// The equipment that is only in this family's pictures.
+    enum Gear {
+        static let vHand = 0.11, vLength = 0.2
+        /// A 0.5 litre bottle: its radius, and its height without the cap.
+        static let bottle = (radius: 0.032, height: 0.2)
+        /// The heavy dumbbell that both hands hold by one end.
+        static let heavy = (head: 0.078, thick: 0.075, apart: 0.105)
+        /// A 10 kg plate held by its rim.
+        static let disc = (radius: 0.15, thick: 0.03)
+
+        /// Half the distance between the palms on a weight that both hands hold.
+        static func claspHalf(_ load: Load) -> Double {
+            switch load {
+            case .plate: return disc.radius - 0.012
+            case .oneBottle: return bottle.radius + 0.012
+            case .oneKettlebell: return KettlebellHold.ball + 0.006
+            default: return 0.04
+            }
+        }
+
+        static func shortBar(_ mid: V, half: Double) -> [PropPiece] {
+            let left = V(1, 0, 0)
+            return [Plan.rod(mid - left * half, mid + left * half, 0.013, .metal)]
+                + [-1.0, 1.0].map { Plan.ball(mid + left * ($0 * half), 0.013, .metal) }
+        }
+
+        static func shortEZ(_ bar: FreeWeightEZStaging.Bar) -> [PropPiece] {
+            typealias EZ = FreeWeightEZStaging
+            var out: [PropPiece] = []
+            for side in [-1.0, 1.0] {
+                for (a, b) in zip(EZ.bends, EZ.bends.dropFirst()) {
+                    out.append(Plan.rod(bar.point(side * a.along), bar.point(side * b.along), EZ.radius, .metal))
+                    out.append(Plan.ball(bar.point(side * b.along), EZ.radius, .metal))
+                }
+                out.append(Plan.rod(bar.point(side * 0.235), bar.point(side * 0.3), EZ.radius, .metal))
+                out.append(Plan.ball(bar.point(side * 0.3), EZ.radius, .metal))
+            }
+            return out
+        }
+
+        /// Where the two arms of the V bar meet.
+        static func apex(_ mid: V, _ across: [String: V]) -> V {
+            mid - ((across["r"] ?? V(0, 0, 0)) + (across["l"] ?? V(0, 0, 0))) * 0.5 * vHand
+        }
+
+        /// The V bar: each hand on an arm that slopes down from the middle.
+        static func vBar(mid: V, eye: V, across: [String: V]) -> [PropPiece] {
+            guard let r = across["r"], let l = across["l"] else { return [] }
+            let apex = apex(mid, across)
+            var p: [PropPiece] = [Plan.ball(apex, 0.012, .metal)]
+            for way in [r, l] {
+                p.append(Plan.rod(apex, apex + way * vLength, 0.012, .metal))
+                p.append(Plan.rod(apex + way * 0.045, apex + way * vLength, 0.015, .dark))
+                p.append(Plan.ball(apex + way * vLength, 0.015, .dark))
+            }
+            return p + CableKit.swivel(from: apex, eye: eye)
+        }
+
+        static func stirrup(_ fist: V, _ line: V, eye: V) -> [PropPiece] {
+            let a = fist - line * 0.065, b = fist + line * 0.065
+            var p = [Plan.rod(a, b, 0.015, .dark), Plan.ball(eye, 0.012, .metal)]
+            for end in [a, b] { p += [Plan.rod(end, eye, 0.005, .metal), Plan.ball(end, 0.008, .metal)] }
+            return p
+        }
+
+        /// One end of a rope in one hand, the other end hanging free from the swivel.
+        static func oneRope(_ fist: V, _ line: V, eye: V) -> [PropPiece] {
+            let edge = fist - line * CableKit.fist, end = fist + line * (CableKit.fist + 0.02), rope = CableKit.rope
+            let free = eye + V(0.03, 0.02, -0.24)
+            return [Plan.ball(eye, 0.016, .metal), Plan.rod(eye, edge, rope, .dark), Plan.ball(edge, rope, .dark),
+                    Plan.rod(edge, end, rope, .dark), Plan.ball(end + line * 0.012, 0.024, .rubber),
+                    Plan.rod(eye, free, rope, .dark), Plan.ball(free, 0.024, .rubber)]
+        }
+
+        /// A bottle with its cap toward `axis`.
+        static func bottle(_ mid: V, axis: V) -> [PropPiece] {
+            let a = axis.unit, half = bottle.height / 2
+            return [Plan.disc(mid, axis: a, radius: bottle.radius, thickness: bottle.height, .accent),
+                    Plan.disc(mid + a * (half + 0.012), axis: a, radius: 0.018, thickness: 0.024, .accent),
+                    Plan.disc(mid + a * (half + 0.032), axis: a, radius: 0.016, thickness: 0.018, .rubber)]
+        }
+
+        /// The weight between both hands: `mid` is midway between the palms.
+        static func held(_ load: Load, _ mid: V, fore: V, fold: V) -> [PropPiece] {
+            let side = V(1, 0, 0), up = V(0, 0, 1)
+            switch load {
+            case .oneDumbbell:
+                // It hangs by its upper head, which lies on both palms.
+                let top = mid + up * (heavy.thick / 2 + 0.03) + V(0, 0.03, 0), low = top - up * (2 * heavy.apart)
+                return [Plan.rod(low, top, 0.017, .metal)]
+                    + [top, low].map { Plan.disc($0, axis: up, radius: heavy.head, thickness: heavy.thick, .dark) }
+            case .plate:
+                return [Plan.disc(mid, axis: fold, radius: disc.radius, thickness: disc.thick, .plate),
+                        Plan.disc(mid, axis: fold, radius: 0.026, thickness: disc.thick + 0.004, .metal)]
+            case .oneBottle: return bottle(mid + fore * 0.02, axis: fore)
+            case .oneKettlebell:
+                // Held by the sides of its ball, the handle beyond the hands.
+                let a = mid - side * 0.055 + fore * 0.15, b = mid + side * 0.055 + fore * 0.15
+                return [Plan.ball(mid, KettlebellHold.ball, .dark), Plan.rod(a, b, 0.0165, .dark), Plan.ball(a, 0.0165, .dark),
+                        Plan.ball(b, 0.0165, .dark), Plan.rod(a, mid - side * 0.05 + fore * 0.06, 0.0165, .dark),
+                        Plan.rod(b, mid + side * 0.05 + fore * 0.06, 0.0165, .dark)]
+            default: return []
+            }
+        }
+
+        /// A band's handle in the hand and the band to its tie, round the body on the side `away`.
+        static func band(_ fist: V, _ line: V, tie: V, rods: [BulkRod], away: V) -> [PropPiece] {
+            var way = tie - fist
+            way = way - line * way.dot(line)
+            let eye = fist + way.unit * 0.11
+            let a = fist - line * 0.06, b = fist + line * 0.06
+            return [Plan.rod(a, b, 0.016, .dark), Plan.rod(a, eye, 0.005, .accent), Plan.rod(b, eye, 0.005, .accent),
+                    Plan.ball(eye, 0.009, .metal)] + BandKit.pieces(BandKit.route(from: eye, to: tie, round: rods, out: away))
+        }
+
+        /// The post that a band is tied to.
+        static func post(_ ties: [String: V], from shoulders: V) -> [PropPiece] {
+            guard let any = ties.values.first else { return [] }
+            return BandKit.posts(ties, forward: V(0, any.y > shoulders.y ? -1 : 1, 0), side: V(1, 0, 0))
+        }
+
+        /// An arm blaster: a curved plate across the belly that hangs from the neck, the elbows against its ends.
+        static func blaster(_ body: Body3D, _ g: [String: M], _ h: [String: V]) -> [PropPiece] {
+            guard let r = h["ulna.r"], let l = h["ulna.l"], let chest = h["thorax"], let turn = g["thorax"], let rest = body.head["thorax"] else { return [] }
+            // The body's own places, carried by the rib cage.
+            func at(_ x: Double, _ y: Double, _ z: Double) -> V { chest + turn * (V(x, y, z) - rest) }
+            let low = turn.t * ((r + l) * 0.5 - chest) + rest
+            let z = low.z + 0.05, front = -0.165, back = low.y + 0.075
+            let points = [at(-0.27, back, z), at(-0.2, (back + front) / 2, z), at(-0.1, front, z), at(0.1, front, z), at(0.2, (back + front) / 2, z), at(0.27, back, z)]
+            let up = turn * V(0, 0, 1)
+            var p = zip(points, points.dropFirst()).map { a, b in
+                Plan.box((a + b) * 0.5, ((b - a).length + 0.01, 0.008, 0.1), x: (b - a).unit, z: up, .metal)
+            }
+            // The strap goes up the chest and round the back of the neck.
+            for m in [-1.0, 1.0] {
+                let path = [at(m * 0.11, front - 0.002, z + 0.05), at(m * 0.11, -0.158, 1.29), at(m * 0.1, -0.098, 1.41), at(m * 0.092, -0.02, 1.475),
+                            at(m * 0.08, 0.055, 1.49), at(m * 0.045, 0.1, 1.475), at(0, 0.112, 1.47)]
+                p += zip(path, path.dropFirst()).map { Plan.rod($0, $1, 0.007, .dark) }
+            }
+            return p
+        }
+    }
+}

@@ -109,7 +109,6 @@
  "0018": {
   "family": "triceps-extension",
   "name": "assisted standing triceps extension (with towel)",
-  "subtype": "overhead",
   "equipment": "assisted",
   "mods": {
    "position": "standing"
@@ -222,7 +221,7 @@
  "0035": {
   "family": "triceps-extension",
   "name": "barbell decline close grip to skull press",
-  "subtype": "lying",
+  "subtype": "decline-press-skull",
   "equipment": "barbell",
   "mods": {
    "position": "decline",
@@ -372,7 +371,7 @@
  "0056": {
   "family": "triceps-extension",
   "name": "barbell lying close-grip triceps extension",
-  "subtype": "lying",
+  "subtype": "lying-bar-close",
   "equipment": "barbell",
   "mods": {
    "position": "lying",
@@ -382,7 +381,7 @@
  "0057": {
   "family": "triceps-extension",
   "name": "barbell lying extension",
-  "subtype": "lying",
+  "subtype": "lying-bar",
   "equipment": "barbell",
   "mods": {
    "position": "lying"
@@ -408,7 +407,7 @@
  "0060": {
   "family": "triceps-extension",
   "name": "barbell lying triceps extension skull crusher",
-  "subtype": "lying",
+  "subtype": "lying-bar",
   "equipment": "barbell",
   "mods": {
    "position": "lying"
@@ -417,7 +416,7 @@
  "0061": {
   "family": "triceps-extension",
   "name": "barbell lying triceps extension",
-  "subtype": "lying",
+  "subtype": "lying-bar",
   "equipment": "barbell",
   "mods": {
    "position": "lying"
@@ -641,7 +640,7 @@
  "0092": {
   "family": "triceps-extension",
   "name": "barbell seated overhead triceps extension",
-  "subtype": "overhead",
+  "subtype": "overhead-bar-seated",
   "equipment": "barbell",
   "mods": {
    "position": "seated"
@@ -776,7 +775,7 @@
  "0109": {
   "family": "triceps-extension",
   "name": "barbell standing overhead triceps extension",
-  "subtype": "overhead",
+  "subtype": "overhead-bar-standing",
   "equipment": "barbell",
   "mods": {
    "position": "standing"
@@ -958,8 +957,7 @@
  },
  "0137": {
   "family": "triceps-extension",
-  "name": "body-up",
-  "subtype": "bodyweight"
+  "name": "body-up"
  },
  "0138": {
   "family": "lying-leg-raise",
@@ -1164,7 +1162,7 @@
   }
  },
  "0172": {
-  "family": "triceps-extension",
+  "family": "pullover",
   "name": "cable incline pushdown",
   "equipment": "cable-stack",
   "mods": {
@@ -1196,7 +1194,6 @@
  "0176": {
   "family": "triceps-extension",
   "name": "cable kneeling triceps extension",
-  "subtype": "bodyweight",
   "equipment": "cable-stack",
   "mods": {
    "position": "kneeling"
@@ -1257,7 +1254,6 @@
  "0184": {
   "family": "triceps-extension",
   "name": "cable lying extension pullover (with rope attachment)",
-  "subtype": "lying",
   "equipment": "cable-stack",
   "mods": {
    "position": "lying"
@@ -1274,7 +1270,7 @@
  "0186": {
   "family": "triceps-extension",
   "name": "cable lying triceps extension v. 2",
-  "subtype": "lying",
+  "subtype": "lying-cable-bar",
   "equipment": "cable-stack",
   "mods": {
    "position": "lying"
@@ -1283,7 +1279,7 @@
  "0187": {
   "family": "triceps-extension",
   "name": "cable lying triceps extension",
-  "subtype": "lying",
+  "subtype": "lying-cable-bar",
   "equipment": "cable-stack",
   "mods": {
    "position": "lying"
@@ -1341,7 +1337,7 @@
  "0194": {
   "family": "triceps-extension",
   "name": "cable overhead triceps extension (rope attachment)",
-  "subtype": "overhead",
+  "subtype": "overhead-low-rope",
   "equipment": "cable-stack"
  },
  "0195": {
@@ -1374,12 +1370,14 @@
  "0200": {
   "family": "triceps-extension",
   "name": "cable pushdown (with rope attachment)",
-  "equipment": "cable-stack"
+  "equipment": "cable-stack",
+  "subtype": "pushdown-rope"
  },
  "0201": {
   "family": "triceps-extension",
   "name": "cable pushdown",
-  "equipment": "cable-stack"
+  "equipment": "cable-stack",
+  "subtype": "pushdown-bar"
  },
  "0202": {
   "family": "rear-delt-fly",
@@ -1396,7 +1394,7 @@
  "0204": {
   "family": "triceps-extension",
   "name": "cable rear drive",
-  "subtype": "kickback",
+  "subtype": "rear-drive",
   "equipment": "cable-stack"
  },
  "0205": {
@@ -1413,7 +1411,8 @@
  "0207": {
   "family": "triceps-extension",
   "name": "cable reverse-grip pushdown",
-  "equipment": "cable-stack"
+  "equipment": "cable-stack",
+  "subtype": "pushdown-under-bar"
  },
  "0208": {
   "family": "row",
@@ -1672,7 +1671,8 @@
  "0241": {
   "family": "triceps-extension",
   "name": "cable triceps pushdown (v-bar)",
-  "equipment": "cable-stack"
+  "equipment": "cable-stack",
+  "subtype": "pushdown-vbar"
  },
  "0242": {
   "family": "lying-leg-raise",
@@ -2032,7 +2032,7 @@
  "0306": {
   "family": "triceps-extension",
   "name": "dumbbell decline triceps extension",
-  "subtype": "lying",
+  "subtype": "decline-dumbbells",
   "equipment": "dumbbell",
   "mods": {
    "position": "decline"
@@ -2233,7 +2233,8 @@
   "equipment": "dumbbell",
   "mods": {
    "position": "incline"
-  }
+  },
+  "subtype": "incline-dumbbells"
  },
  "0331": {
   "family": "chest-fly",
@@ -2251,7 +2252,7 @@
  "0333": {
   "family": "triceps-extension",
   "name": "dumbbell kickback",
-  "subtype": "kickback",
+  "subtype": "kickback-two",
   "equipment": "dumbbell"
  },
  "0334": {
@@ -2272,7 +2273,7 @@
  "0337": {
   "family": "triceps-extension",
   "name": "dumbbell lying extension (across face)",
-  "subtype": "lying",
+  "subtype": "lying-dumbbells",
   "equipment": "dumbbell",
   "mods": {
    "position": "lying"
@@ -2337,7 +2338,7 @@
  "0344": {
   "family": "triceps-extension",
   "name": "dumbbell lying one arm pronated triceps extension",
-  "subtype": "lying",
+  "subtype": "lying-one-over",
   "equipment": "dumbbell",
   "mods": {
    "position": "lying",
@@ -2358,7 +2359,7 @@
  "0346": {
   "family": "triceps-extension",
   "name": "dumbbell lying one arm supinated triceps extension",
-  "subtype": "lying",
+  "subtype": "lying-one-under",
   "equipment": "dumbbell",
   "mods": {
    "position": "lying",
@@ -2405,7 +2406,7 @@
  "0351": {
   "family": "triceps-extension",
   "name": "dumbbell lying triceps extension",
-  "subtype": "lying",
+  "subtype": "lying-dumbbells",
   "equipment": "dumbbell",
   "mods": {
    "position": "lying"
@@ -2432,7 +2433,7 @@
  "0354": {
   "family": "triceps-extension",
   "name": "dumbbell one arm kickback",
-  "subtype": "kickback",
+  "subtype": "kickback-one",
   "equipment": "dumbbell",
   "mods": {
    "side": "single"
@@ -2504,7 +2505,8 @@
   "equipment": "dumbbell",
   "mods": {
    "side": "single"
-  }
+  },
+  "subtype": "overhead-one-bench"
  },
  "0363": {
   "family": "upright-row",
@@ -2581,7 +2583,8 @@
  "0373": {
   "family": "triceps-extension",
   "name": "dumbbell pronate-grip triceps extension",
-  "equipment": "dumbbell"
+  "equipment": "dumbbell",
+  "subtype": "lying-dumbbells-over"
  },
  "0374": {
   "family": "biceps-curl",
@@ -2680,7 +2683,7 @@
  "0389": {
   "family": "triceps-extension",
   "name": "dumbbell seated bench extension",
-  "subtype": "overhead",
+  "subtype": "overhead-dumbbell-seated",
   "equipment": "dumbbell",
   "mods": {
    "position": "seated"
@@ -2722,7 +2725,7 @@
  "0394": {
   "family": "triceps-extension",
   "name": "dumbbell seated kickback",
-  "subtype": "kickback",
+  "subtype": "kickback-seated-two",
   "equipment": "dumbbell",
   "mods": {
    "position": "seated"
@@ -2756,7 +2759,7 @@
  "0398": {
   "family": "triceps-extension",
   "name": "dumbbell seated one arm kickback",
-  "subtype": "kickback",
+  "subtype": "kickback-seated-one",
   "equipment": "dumbbell",
   "mods": {
    "position": "seated",
@@ -2939,7 +2942,7 @@
  "0420": {
   "family": "triceps-extension",
   "name": "dumbbell standing kickback",
-  "subtype": "kickback",
+  "subtype": "kickback-two",
   "equipment": "dumbbell",
   "mods": {
    "position": "standing"
@@ -2972,7 +2975,8 @@
   "mods": {
    "position": "standing",
    "side": "single"
-  }
+  },
+  "subtype": "overhead-one-standing"
  },
  "0424": {
   "family": "overhead-press",
@@ -3033,7 +3037,7 @@
  "0430": {
   "family": "triceps-extension",
   "name": "dumbbell standing triceps extension",
-  "subtype": "overhead",
+  "subtype": "overhead-dumbbell-standing",
   "equipment": "dumbbell",
   "mods": {
    "position": "standing"
@@ -3073,7 +3077,8 @@
  "0436": {
   "family": "triceps-extension",
   "name": "dumbbell tate press",
-  "equipment": "dumbbell"
+  "equipment": "dumbbell",
+  "subtype": "tate"
  },
  "0437": {
   "family": "upright-row",
@@ -3120,7 +3125,7 @@
  "0448": {
   "family": "triceps-extension",
   "name": "ez barbell decline close grip face press",
-  "subtype": "lying",
+  "subtype": "decline-ez-close",
   "equipment": "ez-bar",
   "mods": {
    "position": "decline",
@@ -3133,7 +3138,8 @@
   "equipment": "ez-bar",
   "mods": {
    "position": "incline"
-  }
+  },
+  "subtype": "incline-ez"
  },
  "0450": {
   "family": "bench-press",
@@ -3162,7 +3168,7 @@
  "0453": {
   "family": "triceps-extension",
   "name": "ez barbell seated triceps extension",
-  "subtype": "overhead",
+  "subtype": "overhead-ez-seated",
   "equipment": "ez-bar",
   "mods": {
    "position": "seated"
@@ -4089,7 +4095,6 @@
  "0607": {
   "family": "triceps-extension",
   "name": "lever triceps extension",
-  "subtype": "machine",
   "equipment": "machine"
  },
  "0608": {
@@ -4274,7 +4279,8 @@
  "0637": {
   "family": "triceps-extension",
   "name": "olympic barbell triceps extension",
-  "equipment": "barbell"
+  "equipment": "barbell",
+  "subtype": "overhead-bar-standing"
  },
  "0638": {
   "family": "pull-up",
@@ -5494,7 +5500,7 @@
  "0860": {
   "family": "triceps-extension",
   "name": "cable kickback",
-  "subtype": "kickback",
+  "subtype": "kickback-cable-two",
   "equipment": "cable-stack"
  },
  "0861": {
@@ -6942,7 +6948,6 @@
  "1033": {
   "family": "triceps-extension",
   "name": "lever triceps extension v. 2",
-  "subtype": "machine",
   "equipment": "machine"
  },
  "10330": {
@@ -7823,7 +7828,7 @@
  "1068": {
   "family": "triceps-extension",
   "name": "cable kickback v. 3",
-  "subtype": "kickback",
+  "subtype": "kickback-cable-two",
   "equipment": "cable-stack"
  },
  "1069": {
@@ -8947,7 +8952,6 @@
  "1104": {
   "family": "triceps-extension",
   "name": "suspension triceps extension v. 2",
-  "subtype": "bodyweight",
   "equipment": "suspension"
  },
  "11047": {
@@ -8994,7 +8998,8 @@
   "mods": {
    "position": "standing",
    "grip": "neutral"
-  }
+  },
+  "subtype": "cross-high"
  },
  "11053": {
   "family": "hip-thrust-bridge",
@@ -9490,7 +9495,7 @@
  "11279": {
   "family": "triceps-extension",
   "name": "cable standing single arm overhead triceps extension v. 3",
-  "subtype": "overhead",
+  "subtype": "overhead-low-one-under",
   "equipment": "cable-stack",
   "mods": {
    "position": "standing",
@@ -9708,7 +9713,7 @@
  "11436": {
   "family": "triceps-extension",
   "name": "cable standing neutral grip overhead triceps extension",
-  "subtype": "overhead",
+  "subtype": "overhead-low-rope",
   "equipment": "cable-stack",
   "mods": {
    "position": "standing",
@@ -9776,7 +9781,6 @@
  "1150": {
   "family": "triceps-extension",
   "name": "suspender triceps kickback",
-  "subtype": "kickback",
   "equipment": "suspension"
  },
  "1151": {
@@ -10446,8 +10450,7 @@
  },
  "1191": {
   "family": "triceps-extension",
-  "name": "triceps press (head below bench)",
-  "equipment": "dumbbell"
+  "name": "triceps press (head below bench)"
  },
  "1193": {
   "family": "plank",
@@ -10700,7 +10703,8 @@
    "position": "standing",
    "side": "single",
    "grip": "overhand"
-  }
+  },
+  "subtype": "pushdown-one"
  },
  "1228": {
   "family": "biceps-curl",
@@ -12564,7 +12568,8 @@
  "1502": {
   "family": "triceps-extension",
   "name": "band pushdown",
-  "equipment": "band"
+  "equipment": "band",
+  "subtype": "pushdown-band"
  },
  "1503": {
   "family": "rear-delt-fly",
@@ -12575,7 +12580,6 @@
  "1504": {
   "family": "triceps-extension",
   "name": "band skull crusher",
-  "subtype": "lying",
   "equipment": "band"
  },
  "1505": {
@@ -13250,7 +13254,8 @@
  "1605": {
   "family": "triceps-extension",
   "name": "cable triceps pushdown (sz bar)",
-  "equipment": "cable-stack"
+  "equipment": "cable-stack",
+  "subtype": "pushdown-ez"
  },
  "1606": {
   "family": "triceps-extension",
@@ -13258,7 +13263,8 @@
   "equipment": "cable-stack",
   "mods": {
    "grip": "underhand"
-  }
+  },
+  "subtype": "pushdown-under-ez"
  },
  "1607": {
   "family": "biceps-curl",
@@ -14104,7 +14110,7 @@
  "1718": {
   "family": "triceps-extension",
   "name": "barbell seated close grip behind neck triceps extension",
-  "subtype": "overhead",
+  "subtype": "overhead-bar-seated-close",
   "equipment": "barbell",
   "mods": {
    "position": "seated",
@@ -14124,7 +14130,7 @@
  "1720": {
   "family": "triceps-extension",
   "name": "barbell lying back of the head tricep extension",
-  "subtype": "overhead",
+  "subtype": "lying-bar-behind",
   "equipment": "barbell",
   "mods": {
    "position": "lying"
@@ -14133,7 +14139,7 @@
  "1721": {
   "family": "triceps-extension",
   "name": "barbell reverse grip skullcrusher",
-  "subtype": "lying",
+  "subtype": "lying-bar-under",
   "equipment": "barbell",
   "mods": {
    "grip": "underhand"
@@ -14142,7 +14148,7 @@
  "1722": {
   "family": "triceps-extension",
   "name": "cable high pulley overhead tricep extension",
-  "subtype": "overhead",
+  "subtype": "overhead-high-bar",
   "equipment": "cable-stack"
  },
  "1723": {
@@ -14151,12 +14157,13 @@
   "equipment": "cable-stack",
   "mods": {
    "side": "single"
-  }
+  },
+  "subtype": "pushdown-one"
  },
  "1724": {
   "family": "triceps-extension",
   "name": "cable rope high pulley overhead tricep extension",
-  "subtype": "overhead",
+  "subtype": "overhead-high-rope",
   "equipment": "cable-stack"
  },
  "1725": {
@@ -14165,12 +14172,13 @@
   "equipment": "cable-stack",
   "mods": {
    "position": "incline"
-  }
+  },
+  "subtype": "incline-cable-rope"
  },
  "1726": {
   "family": "triceps-extension",
   "name": "cable rope lying on floor tricep extension",
-  "subtype": "lying",
+  "subtype": "floor-cable-rope",
   "equipment": "cable-stack",
   "mods": {
    "position": "lying"
@@ -14179,7 +14187,7 @@
  "1727": {
   "family": "triceps-extension",
   "name": "cable standing reverse grip one arm overhead tricep extension",
-  "subtype": "overhead",
+  "subtype": "overhead-low-one-under",
   "equipment": "cable-stack",
   "mods": {
    "position": "standing",
@@ -14190,13 +14198,13 @@
  "1728": {
   "family": "triceps-extension",
   "name": "cable two arm tricep kickback",
-  "subtype": "kickback",
+  "subtype": "kickback-cable-two",
   "equipment": "cable-stack"
  },
  "1729": {
   "family": "triceps-extension",
   "name": "dumbbell lying alternate extension",
-  "subtype": "lying",
+  "subtype": "lying-alternate",
   "equipment": "dumbbell",
   "mods": {
    "position": "lying",
@@ -14206,7 +14214,7 @@
  "1730": {
   "family": "triceps-extension",
   "name": "dumbbell seated bent over alternate kickback",
-  "subtype": "kickback",
+  "subtype": "kickback-seated-alternate",
   "equipment": "dumbbell",
   "mods": {
    "position": "seated",
@@ -14233,18 +14241,19 @@
   "equipment": "dumbbell",
   "mods": {
    "position": "incline"
-  }
+  },
+  "subtype": "incline-dumbbells"
  },
  "1734": {
   "family": "triceps-extension",
   "name": "dumbbell kickbacks on exercise ball",
-  "subtype": "kickback",
+  "subtype": "kickback-ball",
   "equipment": "dumbbell"
  },
  "1735": {
   "family": "triceps-extension",
   "name": "dumbbell lying single extension",
-  "subtype": "lying",
+  "subtype": "lying-one",
   "equipment": "dumbbell",
   "mods": {
    "position": "lying",
@@ -14254,7 +14263,7 @@
  "1736": {
   "family": "triceps-extension",
   "name": "dumbbell one arm french press on exercise ball",
-  "subtype": "overhead",
+  "subtype": "overhead-one-ball",
   "equipment": "dumbbell",
   "mods": {
    "side": "single"
@@ -14263,7 +14272,7 @@
  "1737": {
   "family": "triceps-extension",
   "name": "dumbbell seated bent over triceps extension",
-  "subtype": "kickback",
+  "subtype": "kickback-seated-two",
   "equipment": "dumbbell",
   "mods": {
    "position": "seated"
@@ -14272,7 +14281,7 @@
  "1738": {
   "family": "triceps-extension",
   "name": "dumbbell seated reverse grip one arm overhead tricep extension",
-  "subtype": "overhead",
+  "subtype": "overhead-one-under",
   "equipment": "dumbbell",
   "mods": {
    "position": "seated",
@@ -14283,7 +14292,7 @@
  "1739": {
   "family": "triceps-extension",
   "name": "dumbbell standing alternating tricep kickback",
-  "subtype": "kickback",
+  "subtype": "kickback-alternate",
   "equipment": "dumbbell",
   "mods": {
    "position": "standing",
@@ -14293,7 +14302,7 @@
  "1740": {
   "family": "triceps-extension",
   "name": "dumbbell standing bent over one arm triceps extension",
-  "subtype": "kickback",
+  "subtype": "kickback-one",
   "equipment": "dumbbell",
   "mods": {
    "position": "standing",
@@ -14303,7 +14312,7 @@
  "1741": {
   "family": "triceps-extension",
   "name": "dumbbell standing bent over two arm triceps extension",
-  "subtype": "kickback",
+  "subtype": "kickback-two",
   "equipment": "dumbbell",
   "mods": {
    "position": "standing"
@@ -14312,7 +14321,7 @@
  "1742": {
   "family": "triceps-extension",
   "name": "dumbbell tricep kickback with stork stance",
-  "subtype": "kickback",
+  "subtype": "kickback-stork",
   "equipment": "dumbbell"
  },
  "1743": {
@@ -14338,7 +14347,7 @@
  "1746": {
   "family": "triceps-extension",
   "name": "exercise ball supine triceps extension",
-  "subtype": "lying",
+  "subtype": "ball-dumbbells",
   "equipment": "dumbbell",
   "mods": {
    "position": "lying"
@@ -14347,13 +14356,13 @@
  "1747": {
   "family": "triceps-extension",
   "name": "ez bar french press on exercise ball",
-  "subtype": "overhead",
+  "subtype": "overhead-ez-ball",
   "equipment": "ez-bar"
  },
  "1748": {
   "family": "triceps-extension",
   "name": "ez bar lying close grip triceps extension behind head",
-  "subtype": "lying",
+  "subtype": "lying-ez-behind",
   "equipment": "ez-bar",
   "mods": {
    "position": "lying",
@@ -14363,7 +14372,7 @@
  "1749": {
   "family": "triceps-extension",
   "name": "ez bar standing french press",
-  "subtype": "overhead",
+  "subtype": "overhead-ez-standing",
   "equipment": "ez-bar",
   "mods": {
    "position": "standing"
@@ -14387,7 +14396,6 @@
  "1752": {
   "family": "triceps-extension",
   "name": "smith machine incline tricep extension",
-  "subtype": "machine",
   "equipment": "smith-machine",
   "mods": {
    "position": "incline"
@@ -14502,7 +14510,6 @@
  "1771": {
   "family": "triceps-extension",
   "name": "bodyweight kneeling triceps extension",
-  "subtype": "bodyweight",
   "mods": {
    "position": "kneeling"
   }
@@ -15001,7 +15008,6 @@
  "1859": {
   "family": "triceps-extension",
   "name": "cable kneeling triceps extension v. 2",
-  "subtype": "bodyweight",
   "equipment": "cable-stack",
   "mods": {
    "position": "kneeling"
@@ -16386,7 +16392,7 @@
  "2186": {
   "family": "triceps-extension",
   "name": "ez barbell decline triceps extension",
-  "subtype": "lying",
+  "subtype": "decline-ez",
   "equipment": "ez-bar",
   "mods": {
    "position": "decline"
@@ -16404,7 +16410,7 @@
  "2188": {
   "family": "triceps-extension",
   "name": "dumbbell seated triceps extension",
-  "subtype": "overhead",
+  "subtype": "overhead-dumbbell-seated",
   "equipment": "dumbbell",
   "mods": {
    "position": "seated"
@@ -16413,7 +16419,7 @@
  "2189": {
   "family": "triceps-extension",
   "name": "dumbbells seated triceps extension",
-  "subtype": "overhead",
+  "subtype": "overhead-dumbbells-seated",
   "equipment": "dumbbell",
   "mods": {
    "position": "seated"
@@ -16439,7 +16445,6 @@
  "2198": {
   "family": "triceps-extension",
   "name": "lever triceps extension v. 3",
-  "subtype": "machine",
   "equipment": "machine"
  },
  "2200": {
@@ -16518,7 +16523,8 @@
  "2249": {
   "family": "triceps-extension",
   "name": "cable triceps pushdown (v bar)",
-  "equipment": "cable-stack"
+  "equipment": "cable-stack",
+  "subtype": "pushdown-vbar"
  },
  "2258": {
   "family": "walk",
@@ -17181,7 +17187,8 @@
  "2405": {
   "family": "triceps-extension",
   "name": "cable triceps pushdown (v-bar) (with arm blaster)",
-  "equipment": "cable-stack"
+  "equipment": "cable-stack",
+  "subtype": "pushdown-vbar-blaster"
  },
  "2406": {
   "family": "triceps-extension",
@@ -17189,7 +17196,8 @@
   "equipment": "cable-stack",
   "mods": {
    "grip": "underhand"
-  }
+  },
+  "subtype": "pushdown-under-ez-blaster"
  },
  "2407": {
   "family": "biceps-curl",
@@ -17601,7 +17609,7 @@
  "2589": {
   "family": "triceps-extension",
   "name": "dumbbell lying triceps extension v. 2",
-  "subtype": "lying",
+  "subtype": "lying-dumbbells",
   "equipment": "dumbbell",
   "mods": {
    "position": "lying"
@@ -17953,7 +17961,7 @@
  "2738": {
   "family": "triceps-extension",
   "name": "dumbbell lying triceps extension on floor",
-  "subtype": "lying",
+  "subtype": "floor-dumbbells",
   "equipment": "dumbbell",
   "mods": {
    "position": "lying"
@@ -19396,7 +19404,7 @@
  "3040": {
   "family": "triceps-extension",
   "name": "cable bar high pulley overhead tricep extension",
-  "subtype": "overhead",
+  "subtype": "overhead-high-bar",
   "equipment": "cable-stack"
  },
  "3048": {
@@ -20659,7 +20667,7 @@
  "3353": {
   "family": "triceps-extension",
   "name": "cable one arm high pulley overhead tricep extension",
-  "subtype": "overhead",
+  "subtype": "overhead-high-one",
   "equipment": "cable-stack",
   "mods": {
    "side": "single"
@@ -22702,7 +22710,8 @@
   "equipment": "cable-stack",
   "mods": {
    "position": "standing"
-  }
+  },
+  "subtype": "cross-high"
  },
  "3720": {
   "family": "box-jump",
@@ -22879,8 +22888,7 @@
  },
  "3745": {
   "family": "triceps-extension",
-  "name": "overhead triceps extension with bed sheet",
-  "subtype": "overhead"
+  "name": "overhead triceps extension with bed sheet"
  },
  "3746": {
   "family": "rear-delt-fly",
@@ -23886,7 +23894,6 @@
  "3939": {
   "family": "triceps-extension",
   "name": "band overhead triceps extension",
-  "subtype": "overhead",
   "equipment": "band"
  },
  "3942": {
@@ -24562,7 +24569,8 @@
   "equipment": "dumbbell",
   "mods": {
    "side": "single"
-  }
+  },
+  "subtype": "overhead-one-ball"
  },
  "4055": {
   "family": "lateral-raise",
@@ -24824,7 +24832,7 @@
  "4092": {
   "family": "triceps-extension",
   "name": "weighted seated triceps extension",
-  "subtype": "overhead",
+  "subtype": "overhead-plate-seated",
   "equipment": "weighted",
   "mods": {
    "position": "seated"
@@ -24992,7 +25000,7 @@
  "4115": {
   "family": "triceps-extension",
   "name": "cable overhead tricep extension straight bar",
-  "subtype": "overhead",
+  "subtype": "overhead-low-bar",
   "equipment": "cable-stack"
  },
  "4116": {
@@ -25096,7 +25104,7 @@
  "4130": {
   "family": "triceps-extension",
   "name": "ez bar california skullcrusher",
-  "subtype": "lying",
+  "subtype": "california",
   "equipment": "ez-bar"
  },
  "4131": {
@@ -25162,13 +25170,11 @@
  "4139": {
   "family": "triceps-extension",
   "name": "band overhead triceps extension v. 2",
-  "subtype": "overhead",
   "equipment": "band"
  },
  "4140": {
   "family": "triceps-extension",
   "name": "band overhead single arm triceps extension",
-  "subtype": "overhead",
   "equipment": "band",
   "mods": {
    "side": "single"
@@ -25177,7 +25183,6 @@
  "4141": {
   "family": "triceps-extension",
   "name": "band overhead single arm triceps extension v. 2",
-  "subtype": "overhead",
   "equipment": "band",
   "mods": {
    "side": "single"
@@ -25186,7 +25191,6 @@
  "4142": {
   "family": "triceps-extension",
   "name": "band lying reverse grip pressdown",
-  "subtype": "lying",
   "equipment": "band",
   "mods": {
    "position": "lying",
@@ -25196,7 +25200,6 @@
  "4143": {
   "family": "triceps-extension",
   "name": "band triceps kickback",
-  "subtype": "kickback",
   "equipment": "band"
  },
  "4144": {
@@ -25261,7 +25264,7 @@
  "4151": {
   "family": "triceps-extension",
   "name": "dumbbell lying floor skullcrusher",
-  "subtype": "lying",
+  "subtype": "floor-dumbbells",
   "equipment": "dumbbell",
   "mods": {
    "position": "lying"
@@ -26256,12 +26259,13 @@
   "equipment": "dumbbell",
   "mods": {
    "side": "single"
-  }
+  },
+  "subtype": "overhead-one-standing"
  },
  "4344": {
   "family": "triceps-extension",
   "name": "barbell incline triceps extension skull crusher",
-  "subtype": "lying",
+  "subtype": "incline-bar",
   "equipment": "barbell",
   "mods": {
    "position": "incline"
@@ -26317,7 +26321,7 @@
  "4351": {
   "family": "triceps-extension",
   "name": "cable incline skull crusher",
-  "subtype": "lying",
+  "subtype": "incline-cable-bar",
   "equipment": "cable-stack",
   "mods": {
    "position": "incline"
@@ -26331,7 +26335,7 @@
  "4353": {
   "family": "triceps-extension",
   "name": "cable lying triceps extension (with rope)",
-  "subtype": "lying",
+  "subtype": "lying-cable-rope",
   "equipment": "cable-stack",
   "mods": {
    "position": "lying"
@@ -26348,7 +26352,8 @@
  "4355": {
   "family": "triceps-extension",
   "name": "cable triceps pushdown (v bar) v. 2",
-  "equipment": "cable-stack"
+  "equipment": "cable-stack",
+  "subtype": "pushdown-vbar"
  },
  "4356": {
   "family": "pallof-anti-rotation",
@@ -26372,7 +26377,6 @@
  "4359": {
   "family": "triceps-extension",
   "name": "band overhead triceps extension v. 3",
-  "subtype": "overhead",
   "equipment": "band"
  },
  "4360": {
@@ -26669,9 +26673,8 @@
   "subtype": "cat-cow"
  },
  "4407": {
-  "family": "triceps-extension",
-  "name": "tiger tail tricep",
-  "subtype": "lying"
+  "family": "foam-roll",
+  "name": "tiger tail tricep"
  },
  "4408": {
   "family": "upright-row",
@@ -27439,7 +27442,7 @@
  "4545": {
   "family": "triceps-extension",
   "name": "cable bent over single arm kickback",
-  "subtype": "kickback",
+  "subtype": "kickback-cable-one",
   "equipment": "cable-stack",
   "mods": {
    "position": "bent-over",
@@ -27550,7 +27553,7 @@
  "4566": {
   "family": "triceps-extension",
   "name": "cable neutral grip kickback",
-  "subtype": "kickback",
+  "subtype": "kickback-cable-one-rope",
   "equipment": "cable-stack",
   "mods": {
    "grip": "neutral"
@@ -27559,7 +27562,7 @@
  "4567": {
   "family": "triceps-extension",
   "name": "cable bent over single arm neutral grip kickback with rope attachment",
-  "subtype": "kickback",
+  "subtype": "kickback-cable-one-rope",
   "equipment": "cable-stack",
   "mods": {
    "position": "bent-over",
@@ -27652,7 +27655,7 @@
  "4578": {
   "family": "triceps-extension",
   "name": "cable bent over neutral grip kickback with rope attachment",
-  "subtype": "kickback",
+  "subtype": "kickback-cable-rope",
   "equipment": "cable-stack",
   "mods": {
    "position": "bent-over",
@@ -27992,7 +27995,7 @@
  "4667": {
   "family": "triceps-extension",
   "name": "bodyweight overhead triceps extension",
-  "subtype": "overhead"
+  "subtype": "overhead-hands"
  },
  "4669": {
   "family": "hip-thrust-bridge",
@@ -28050,7 +28053,6 @@
  "4680": {
   "family": "triceps-extension",
   "name": "band standing triceps extension",
-  "subtype": "overhead",
   "equipment": "band",
   "mods": {
    "position": "standing"
@@ -28115,7 +28117,8 @@
  "4688": {
   "family": "triceps-extension",
   "name": "resistance band triceps pushdown",
-  "equipment": "band"
+  "equipment": "band",
+  "subtype": "pushdown-band"
  },
  "4689": {
   "family": "lunge-split-squat",
@@ -28159,7 +28162,6 @@
  "4694": {
   "family": "triceps-extension",
   "name": "band overhead triceps extension v. 4",
-  "subtype": "overhead",
   "equipment": "band"
  },
  "4695": {
@@ -28848,13 +28850,11 @@
  },
  "4803": {
   "family": "triceps-extension",
-  "name": "triceps press (high bar position)",
-  "equipment": "barbell"
+  "name": "triceps press (high bar position)"
  },
  "4804": {
   "family": "triceps-extension",
-  "name": "triceps press (low bar position)",
-  "equipment": "barbell"
+  "name": "triceps press (low bar position)"
  },
  "4805": {
   "family": "squat",
@@ -29362,7 +29362,6 @@
  "4893": {
   "family": "triceps-extension",
   "name": "kneeling half triceps extension",
-  "equipment": "cable-stack",
   "mods": {
    "position": "kneeling"
   }
@@ -29711,7 +29710,7 @@
  "4958": {
   "family": "triceps-extension",
   "name": "cable overhead single arm triceps extension (rope attachment)",
-  "subtype": "overhead",
+  "subtype": "overhead-low-one-rope",
   "equipment": "cable-stack",
   "mods": {
    "side": "single"
@@ -29729,7 +29728,7 @@
  "4961": {
   "family": "triceps-extension",
   "name": "dumbbell prone triceps kickback",
-  "subtype": "kickback",
+  "subtype": "kickback-prone",
   "equipment": "dumbbell",
   "mods": {
    "position": "lying"
@@ -30133,7 +30132,8 @@
   "equipment": "cable-stack",
   "mods": {
    "side": "single"
-  }
+  },
+  "subtype": "pushdown-one-rope"
  },
  "5034": {
   "family": "row",
@@ -30871,8 +30871,7 @@
  },
  "5174": {
   "family": "triceps-extension",
-  "name": "wall pulse",
-  "subtype": "bodyweight"
+  "name": "wall pulse"
  },
  "5178": {
   "family": "leg-extension",
@@ -31095,7 +31094,6 @@
  "5239": {
   "family": "triceps-extension",
   "name": "dumbbell biceps curl with overhead extension on stability ball",
-  "subtype": "overhead",
   "equipment": "dumbbell"
  },
  "5240": {
@@ -31118,7 +31116,7 @@
  "5243": {
   "family": "triceps-extension",
   "name": "cable lying triceps extension (low)",
-  "subtype": "lying",
+  "subtype": "lying-cable-bar",
   "equipment": "cable-stack",
   "mods": {
    "position": "lying"
@@ -31974,7 +31972,6 @@
  "5528": {
   "family": "triceps-extension",
   "name": "cable standing crossover overhead tricep extension",
-  "subtype": "overhead",
   "equipment": "cable-stack",
   "mods": {
    "position": "standing"
@@ -32622,13 +32619,13 @@
  "5860": {
   "family": "triceps-extension",
   "name": "kettlebell overhead triceps extension",
-  "subtype": "overhead",
+  "subtype": "overhead-kettlebell",
   "equipment": "kettlebell"
  },
  "5861": {
   "family": "triceps-extension",
   "name": "kettlebell lying triceps extension skull crusher",
-  "subtype": "lying",
+  "subtype": "lying-kettlebells",
   "equipment": "kettlebell",
   "mods": {
    "position": "lying"
@@ -32646,7 +32643,8 @@
   "mods": {
    "position": "standing",
    "side": "single"
-  }
+  },
+  "subtype": "overhead-one-kettlebell"
  },
  "5864": {
   "family": "kettlebell-swing",
@@ -32682,7 +32680,7 @@
  "5873": {
   "family": "triceps-extension",
   "name": "ez barbell lying triceps extension",
-  "subtype": "lying",
+  "subtype": "lying-ez",
   "equipment": "ez-bar",
   "mods": {
    "position": "lying"
@@ -32691,13 +32689,12 @@
  "5874": {
   "family": "triceps-extension",
   "name": "cable high pulley straight bar overhead triceps extension",
-  "subtype": "overhead",
+  "subtype": "overhead-high-bar",
   "equipment": "cable-stack"
  },
  "5876": {
   "family": "triceps-extension",
   "name": "suspension triceps extension",
-  "subtype": "bodyweight",
   "equipment": "suspension"
  },
  "5879": {
@@ -32893,7 +32890,6 @@
  "5916": {
   "family": "triceps-extension",
   "name": "cable seated high pulley overhead tricep extension",
-  "subtype": "overhead",
   "equipment": "cable-stack",
   "mods": {
    "position": "seated"
@@ -33392,19 +33388,19 @@
  "6065": {
   "family": "triceps-extension",
   "name": "bottle weighted kickback",
-  "subtype": "kickback",
+  "subtype": "kickback-bottle-one",
   "equipment": "weighted"
  },
  "6066": {
   "family": "triceps-extension",
   "name": "bottle weighted two arms kickback",
-  "subtype": "kickback",
+  "subtype": "kickback-bottle-two",
   "equipment": "weighted"
  },
  "6067": {
   "family": "triceps-extension",
   "name": "bottle weighted overhead triceps extension",
-  "subtype": "overhead",
+  "subtype": "overhead-bottle",
   "equipment": "weighted"
  },
  "6068": {
@@ -33618,7 +33614,7 @@
  "6148": {
   "family": "triceps-extension",
   "name": "dumbbell seated alternate overhead triceps extension",
-  "subtype": "overhead",
+  "subtype": "overhead-alternate",
   "equipment": "dumbbell",
   "mods": {
    "position": "seated",
@@ -33667,7 +33663,7 @@
  "6158": {
   "family": "triceps-extension",
   "name": "dumbbell seated single arm overhead triceps extension",
-  "subtype": "overhead",
+  "subtype": "overhead-one-seated",
   "equipment": "dumbbell",
   "mods": {
    "position": "seated",
@@ -33677,7 +33673,7 @@
  "6159": {
   "family": "triceps-extension",
   "name": "dumbbell seated single arm overhead triceps extension (left)",
-  "subtype": "overhead",
+  "subtype": "overhead-one-left",
   "equipment": "dumbbell",
   "mods": {
    "position": "seated",
@@ -33796,7 +33792,7 @@
  "6221": {
   "family": "triceps-extension",
   "name": "dumbbell standing french press",
-  "subtype": "overhead",
+  "subtype": "overhead-dumbbell-standing",
   "equipment": "dumbbell",
   "mods": {
    "position": "standing"
@@ -34231,8 +34227,7 @@
  },
  "6423": {
   "family": "triceps-extension",
-  "name": "bodyweight triceps extension from plank position",
-  "subtype": "bodyweight"
+  "name": "bodyweight triceps extension from plank position"
  },
  "6424": {
   "family": "back-extension",
@@ -36251,13 +36246,12 @@
  "7864": {
   "family": "triceps-extension",
   "name": "lever overhead triceps extension",
-  "subtype": "overhead",
   "equipment": "machine"
  },
  "7879": {
   "family": "triceps-extension",
   "name": "dumbbell incline triceps kickback",
-  "subtype": "kickback",
+  "subtype": "kickback-incline",
   "equipment": "dumbbell",
   "mods": {
    "position": "incline"
@@ -36266,7 +36260,7 @@
  "7880": {
   "family": "triceps-extension",
   "name": "dumbbell kneeling triceps kickback",
-  "subtype": "kickback",
+  "subtype": "kickback-bench",
   "equipment": "dumbbell",
   "mods": {
    "position": "kneeling"
@@ -36290,7 +36284,7 @@
  "7892": {
   "family": "triceps-extension",
   "name": "dumbbell seated triceps extension v. 2",
-  "subtype": "overhead",
+  "subtype": "overhead-dumbbell-seated",
   "equipment": "dumbbell",
   "mods": {
    "position": "seated"
@@ -36967,7 +36961,6 @@
  "8654": {
   "family": "triceps-extension",
   "name": "seated overhead triceps extension on a chair",
-  "subtype": "overhead",
   "mods": {
    "position": "seated"
   }
