@@ -914,7 +914,7 @@
           "lumbar": 0,
           "hipAbd": 20,
           "hipRot": 16,
-          "hipFlex": 96,
+          "hipFlex": 93,
           "kneeFlex": 52,
           "ankleDorsi": 11,
           "shoulderFlex": -10,
@@ -932,7 +932,7 @@
           "lumbar": 0,
           "hipAbd": 20,
           "hipRot": 16,
-          "hipFlex": 116,
+          "hipFlex": 112,
           "kneeFlex": 90,
           "ankleDorsi": 27,
           "shoulderFlex": -10,
@@ -950,7 +950,7 @@
           "lumbar": 0,
           "hipAbd": 20,
           "hipRot": 16,
-          "hipFlex": 96,
+          "hipFlex": 93,
           "kneeFlex": 52,
           "ankleDorsi": 11,
           "shoulderFlex": -10,
@@ -1820,7 +1820,7 @@
         {
           "id": "valgus",
           "name": "Knee falls in",
-          "looks": "The knee moves inside the line of the foot as you press.",
+          "looks": "The knee moves inside the line of the foot as one leg lowers the sled.",
           "fix": "Push the knee out over the toes. Use less weight.",
           "why": "A knee that falls in is loaded from the side.",
           "phase": "Right leg lowers",
@@ -2833,7 +2833,7 @@
           "looks": "At the deepest point the tailbone lifts and the lower back rounds.",
           "fix": "Stop a little higher, or set the seat back a notch. Keep your tailbone on the pad.",
           "why": "The hips have no bend left, so the lower back bends under the load.",
-          "phase": "Right return",
+          "phase": "Start",
           "pose": {
             "lumbar": 34
           },
@@ -3286,7 +3286,7 @@
       "match": "^lever angled single leg press$",
       "change": "One leg presses the angled lever. The other foot rests on the frame.",
       "refs": [
-        "fitwill-8375",
+        "fitwill-9387",
         "nasm-singlelegpress",
         "puregym-singlelegpress"
       ],
@@ -3580,10 +3580,12 @@
         },
         {
           "joint": "safety",
-          "cue": "Use the safety stops every time.",
-          "why": "The weight is straight above you.",
+          "cue": "Release the safety lock only with both feet flat on the plate.",
+          "why": "The weight is straight above you. Close the lock again before you take your feet off.",
           "refs": [
-            "strengthlog-verticallp"
+            "strengthlog-verticallp",
+            "ritfit-smithlp",
+            "fitwill-4327"
           ]
         },
         {
@@ -3775,7 +3777,8 @@
       "setup": [
         "First set the safety stops just below your lowest point. They must catch the bar.",
         "Lie on your back with your hips almost under the bar, lower back flat on the floor.",
-        "Put the middle of both feet under the bar, about hip to shoulder width apart. Wear shoes with good grip."
+        "Put the middle of both feet under the bar, about hip to shoulder width apart. Wear shoes with good grip.",
+        "Rest your hands on the floor beside your hips. You can also hold the frame of the machine."
       ],
       "steps": [
         {
@@ -3818,7 +3821,17 @@
           "cue": "Keep the bar on the middle of the feet.",
           "why": "A bar near the toes or heels can roll off.",
           "refs": [
-            "bb-smithlp"
+            "fitwill-0760",
+            "ritfit-smithlp"
+          ]
+        },
+        {
+          "joint": "hands",
+          "cue": "Keep your hands still on the floor or on the frame.",
+          "why": "They steady your body under the bar.",
+          "refs": [
+            "fitwill-0760",
+            "ritfit-smithlp"
           ]
         },
         {
@@ -3831,12 +3844,12 @@
           ]
         }
       ],
-      "breathing": "Breathe out as you press. Breathe in as the plate comes back.",
+      "breathing": "Breathe out as you press. Breathe in as the bar comes down.",
       "tempo": {
         "down": 2,
         "pause": 0,
         "up": 1,
-        "note": "Lower for about 2 seconds. Do not let the plate drop."
+        "note": "Lower for about 2 seconds. Do not let the bar drop."
       },
       "mistakes": [
         {
@@ -3904,15 +3917,15 @@
           "lumbar": 0,
           "hipAbd": 6,
           "hipRot": 6,
-          "hipFlex": 120,
+          "hipFlex": 119,
           "kneeFlex": 86,
-          "ankleDorsi": 34,
+          "ankleDorsi": 31,
           "shoulderFlex": 0,
           "elbowFlex": 5,
           "note": "Flat on the floor, hips almost under the bar. The bar is across the middle of both feet, knees toward the chest.",
           "refs": [
             "bb-smithlp",
-            "workoutlabs-smithlp"
+            "ritfit-smithlp"
           ],
           "shoulderAbd": 25,
           "forearm": 90
@@ -3924,9 +3937,9 @@
           "lumbar": 0,
           "hipAbd": 6,
           "hipRot": 6,
-          "hipFlex": 96,
+          "hipFlex": 103,
           "kneeFlex": 52,
-          "ankleDorsi": 14,
+          "ankleDorsi": 21,
           "shoulderFlex": 0,
           "elbowFlex": 5,
           "note": "The bar goes straight up its rails. Knees in line with the toes.",
@@ -3944,9 +3957,9 @@
           "lumbar": 0,
           "hipAbd": 6,
           "hipRot": 6,
-          "hipFlex": 75,
+          "hipFlex": 85,
           "kneeFlex": 14,
-          "ankleDorsi": 0,
+          "ankleDorsi": 11,
           "shoulderFlex": 0,
           "elbowFlex": 5,
           "note": "Legs almost straight, knees soft. The bar is still on the middle of the feet.",
@@ -3964,9 +3977,9 @@
           "lumbar": 0,
           "hipAbd": 6,
           "hipRot": 6,
-          "hipFlex": 96,
+          "hipFlex": 103,
           "kneeFlex": 52,
-          "ankleDorsi": 14,
+          "ankleDorsi": 21,
           "shoulderFlex": 0,
           "elbowFlex": 5,
           "note": "Lower slowly. Hips and lower back stay flat on the floor.",
@@ -3983,9 +3996,9 @@
           "lumbar": 0,
           "hipAbd": 6,
           "hipRot": 6,
-          "hipFlex": 120,
+          "hipFlex": 119,
           "kneeFlex": 86,
-          "ankleDorsi": 34,
+          "ankleDorsi": 31,
           "shoulderFlex": 0,
           "elbowFlex": 5,
           "shoulderAbd": 25,
@@ -4286,7 +4299,7 @@
         "down": 2,
         "pause": 0,
         "up": 1,
-        "note": "Lower for about 2 seconds. Do not let the plate drop."
+        "note": "Lower for about 2 seconds. Do not let the sled drop."
       },
       "mistakes": [
         {
@@ -4411,15 +4424,15 @@
           "lumbar": 0,
           "hipAbd": 6,
           "hipRot": 6,
-          "hipFlex": 76,
-          "kneeFlex": 95,
+          "hipFlex": 87,
+          "kneeFlex": 108,
           "ankleDorsi": 16,
           "shoulderFlex": -10,
           "elbowFlex": 25,
-          "note": "Thighs level with the foot plate, knees bent about 90 degrees. Heels down, back flat on the pad.",
+          "note": "Thighs level with the foot plate, knees bent a little more than 90 degrees. Heels down, back flat on the pad.",
           "refs": [
             "bb-lyingsquat",
-            "fitwill-0744"
+            "exrx-sledsquat"
           ]
         },
         {
@@ -4459,7 +4472,7 @@
       "id": "lying-squat-single",
       "name": "Single-leg lying sled squat",
       "match": "^sled lying single leg squat$",
-      "change": "One leg pushes your body and the sled away from the plate. The other foot stays off the plate.",
+      "change": "One leg pushes your body and the sled away from the plate. The other foot rests on the floor.",
       "refs": [
         "fitwill-10764",
         "bb-lyingsquat"
@@ -4467,7 +4480,7 @@
       "seconds": 4,
       "setup": [
         "Lie on your back with your head and back flat on the pad and your shoulders under the shoulder pads.",
-        "Put one foot flat on the plate, about hip width from the middle. Keep the other foot off the plate and out of the path of the sled.",
+        "Put one foot flat on the plate, about hip width from the middle. Rest the other foot flat on the floor, out of the path of the sled.",
         "Hold the handles. Push up a little and open the safety stop."
       ],
       "steps": [
@@ -4528,7 +4541,7 @@
         "down": 2,
         "pause": 0,
         "up": 1,
-        "note": "Lower for about 2 seconds. Do not let the plate drop."
+        "note": "Lower for about 2 seconds. Do not let the sled drop."
       },
       "mistakes": [
         {
@@ -4602,7 +4615,7 @@
           "ankleDorsi": -15,
           "shoulderFlex": -10,
           "elbowFlex": 25,
-          "note": "Flat on your back, one foot on the plate about hip width from the middle. The other foot is off the plate and relaxed.",
+          "note": "Flat on your back, one foot on the plate about hip width from the middle. The other foot rests flat on the floor.",
           "refs": [
             "fitwill-10764"
           ]
@@ -4631,8 +4644,8 @@
           "lumbar": 0,
           "hipAbd": 6,
           "hipRot": 6,
-          "hipFlex": 76,
-          "kneeFlex": 95,
+          "hipFlex": 87,
+          "kneeFlex": 108,
           "ankleDorsi": 16,
           "shoulderFlex": -10,
           "elbowFlex": 25,
@@ -4863,6 +4876,11 @@
       "url": "https://fitwill.app/exercise/0744/sled-lying-squat"
     },
     {
+      "key": "fitwill-0760",
+      "cite": "Fitwill. Smith leg press. Exercise library.",
+      "url": "https://fitwill.app/exercise/0760/smith-leg-press/"
+    },
+    {
       "key": "fitwill-10198",
       "cite": "Fitwill. Sled alternating single leg negative press. Exercise library.",
       "url": "https://fitwill.app/exercise/10198/sled-alternating-single-leg-negativ-press/"
@@ -4921,6 +4939,11 @@
       "key": "fitwill-8375",
       "cite": "Fitwill. Lever angled leg press. Exercise library.",
       "url": "https://fitwill.app/exercise/8375/lever-angled-leg-press/"
+    },
+    {
+      "key": "fitwill-9387",
+      "cite": "Fitwill. Lever angled single leg press. Exercise library.",
+      "url": "https://fitwill.app/exercise/9387/lever-angled-single-leg-press/"
     },
     {
       "key": "hammerstrength-isolp",

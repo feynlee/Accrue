@@ -232,4 +232,72 @@ struct LegPressStagingTests {
             }
         }
     }
+
+    /// The skin of a foot.
+    private func sole(_ f: BodyFrame, _ s: String) -> [V] {
+        let g = f.rotations.mapValues { Body3D.M($0) }, h = f.heads.mapValues { V($0) }
+        return ["foot.\(s)", "toes.\(s)"].flatMap { body.floorSkin($0, g, h) }
+    }
+
+    @Test func thePlateHoldsTheWholeFoot() throws {
+        let feet = ["feet-high", "feet-low"]
+        let cases: [(String, String?)] = (Self.sleds + Self.levers).map { ($0, nil) }
+            + feet.map { ("0739", $0) } + feet.map { ("2267", "seated-" + $0) }
+        for (id, variation) in cases {
+            let plan = try plan(id, variation), staging = try press(plan)
+            let frame = plan.frame(at: 0)
+            for s in staging.setup.single ? ["r"] : ["r", "l"] {
+                let own = plates(frame.props), plate = try #require(s == "r" ? own.first : own.last)
+                let skin = sole(frame.body, s)
+                #expect(!skin.isEmpty)
+                for p in skin {
+                    let from = p - V(plate.center)
+                    #expect(abs(from.dot(staging.toes)) < plate.size[1] / 2, "\(id) \(variation ?? "") \(s) over the top or bottom edge")
+                    #expect(abs(from.x) < plate.size[0] / 2, "\(id) \(variation ?? "") \(s) over the side")
+                }
+            }
+        }
+    }
+
+    @Test func theAnkleOnTheSmithBarBendsAsFarAsAnAnkleDoes() throws {
+        let rest = (try #require(body.head["toes.r"]) - (try #require(body.head["foot.r"]))).unit
+        let sole = asin(-rest.z) * 180 / .pi
+        for f in loop(try plan("0760")) {
+            let shin = (try joint(f.body, "shin.r") - joint(f.body, "foot.r")).unit
+            let foot = (try joint(f.body, "toes.r") - joint(f.body, "foot.r")).unit
+            // The angle between shin and foot is 90 degrees and the slope of the foot when the ankle is neutral.
+            let bend: Double = 90 + sole - acos(shin.dot(foot)) * 180 / .pi
+            #expect(bend > 0 && bend < 45, "\(bend) at \(f.t)")
+        }
+    }
+
+    @Test func theFreeFootOfTheLyingSquatStandsStillOnTheFloor() throws {
+        let frames = loop(try plan("10764"))
+        let foot = try joint(frames[0].body, "foot.l")
+        #expect(abs(foot.z - body.ankleHeight) < 1e-6)
+        for f in frames { #expect((try joint(f.body, "foot.l") - foot).length < 1e-6, "at \(f.t)") }
+        // At the deepest point the thigh is level with the plate.
+        for id in Self.lying {
+            let plan = try plan(id)
+            let staging = try #require(plan.staging as? MachineHackSquatStaging)
+            let slope = try loop(plan).map { f -> Double in
+                let thigh = (try joint(f.body, "shin.r") - joint(f.body, "femur.r")).unit
+                return asin(thigh.dot(staging.press.push)) * 180 / .pi
+            }
+            #expect(abs(slope.min() ?? 90) < 5, "\(id): \(slope.min() ?? 90)")
+        }
+    }
+
+    @Test func noMistakeGoesUnderTheFloor() throws {
+        for id in ["8142", "0760"] {
+            let plan = try plan(id)
+            for mistake in plan.guide.steps.flatMap(\.mistakes) {
+                guard let pose = mistake.pose else { continue }
+                let frame = plan.frame(at: plan.guide.faultT, fault: pose).body
+                let g = frame.rotations.mapValues { Body3D.M($0) }, h = frame.heads.mapValues { V($0) }
+                let low = ["pelvis", "thorax", "humerus.r", "ulna.r"].flatMap { body.floorSkin($0, g, h) }.map(\.z).min() ?? 0
+                #expect(low > -0.02, "\(id) \(mistake.id): \(low)")
+            }
+        }
+    }
 }

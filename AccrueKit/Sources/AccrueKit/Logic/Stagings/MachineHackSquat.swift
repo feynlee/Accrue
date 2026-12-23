@@ -82,7 +82,7 @@ struct MachineHackSquatStaging: BodyStaging {
         let plate = MachineLegPressStaging.plate
         let face = press.probe.plateLine(0)
         let low = (face - press.toes * (plate.tall / 2) + press.push * plate.thick).z
-        let lift = V(0, 0, (raised ? 0.31 : 0.05) - min(low, (face - press.toes * (plate.tall / 2)).z))
+        let lift = V(0, 0, (raised ? 0.33 : 0.05) - min(low, (face - press.toes * (plate.tall / 2)).z))
         self.lift = lift
 
         var p = [Plan.box(face + lift + press.push * (plate.thick / 2), (plate.wide, plate.tall, plate.thick), z: press.push, .dark)]
@@ -123,7 +123,13 @@ struct MachineHackSquatStaging: BodyStaging {
         guard let root = h["pelvis"] else { return (solved.frame, []) }
         for (key, at) in h { h[key] = at + move }
         let rest = press.rest
-        var p = [rest.backPad(from: 0.02, to: 0.6),
+        // Lying down, the foot that does not work stands on the floor between the rails and stays there.
+        if padUp > 0.1, press.setup.single {
+            let low = rest.hip + lift - press.push * press.near
+            body.plant("l", ankle: V(0.17, low.y - 0.20, body.ankleHeight), foot: .identity, pole: V(0.15, -0.3, 1), &g, h)
+            h = body.place(g, root: root + move)
+        }
+        var p = [rest.backPad(from: padUp > 0.1 ? -0.12 : 0.02, to: 0.6),
                  rest.backPad(from: 0.62, to: 0.84, width: 0.26, thick: 0.07 + MachineFit.back - MachineFit.head,
                               proud: MachineFit.back - MachineFit.head)]
         let spineLow = rest.behind(0.05, 0.12), spineHigh = rest.behind(0.8, 0.12)

@@ -38,13 +38,19 @@ struct LegPressStaging: BodyStaging {
         var restsOnFloor = false
         /// The frame has a step for the foot that does not press.
         var steps = false
+        /// How much farther out than the toes the knees are pushed, in degrees: a wide stance needs it.
+        var kneesOut = 0.0
+        /// How far the middle of the plate is above the middle of a foot at hip height, toward the toes.
+        /// The feet stand on the lower half, so that there is room to put them higher.
+        var plateUp = 0.14
         /// From the ankle joint to the sole.
         var sole = 0.075
         /// A Smith bar lets the foot tilt round it: the tilt with the knees bent most.
         var tilt = 0.0
     }
 
-    static let plate = (wide: 0.72, tall: 0.5, thick: 0.03)
+    /// The plate of a big press holds the whole foot, also with the feet high, low or wide.
+    static let plate = (wide: 0.78, tall: 0.5, thick: 0.03)
     static let railX = 0.45, railDrop = 0.36, gripRadius = 0.015
     /// The lever: the length of each arm between its axles, how far behind the plate the first
     /// arm hangs, and the space between the first and the second arm.
@@ -146,10 +152,11 @@ struct LegPressStaging: BodyStaging {
             setup.drive = .lever
         case "vertical":
             (setup.rise, setup.recline, setup.hipHeight, setup.high) = (90, 90, 0.36, 0)
+            (setup.kneesOut, setup.plateUp) = (8, 0.05)
         case "smith":
             setup.drive = .smith
             (setup.rise, setup.recline, setup.hipHeight) = (90, 90, MachineFit.back + 0.008)
-            (setup.high, setup.tilt) = (-0.12, 20)
+            (setup.high, setup.tilt) = (-0.12, -20)
         case "band":
             setup.drive = .band
             (setup.rise, setup.recline, setup.hipHeight) = (45, 90, MachineFit.back + 0.008)
@@ -158,9 +165,9 @@ struct LegPressStaging: BodyStaging {
         setup.single = guide.subtypeID?.hasSuffix("-single") ?? false
         if setup.single { setup.stance = 0.12 }
         setup.steps = (setup.single && !setup.restsOnFloor) || guide.subtypeID == "sled-negative"
-        if guide.subtypeID == "sled-wide" { (setup.stance, setup.turnout) = (0.27, 30) }
+        if guide.subtypeID == "sled-wide" { (setup.stance, setup.turnout, setup.kneesOut) = (0.27, 30, 12) }
         if guide.subtypeID == "sled-narrow" { (setup.stance, setup.turnout) = (0.12, 6) }
-        if guide.subtypeID == "sled-high" { (setup.stance, setup.turnout, setup.high) = (0.25, 25, 0.2) }
+        if guide.subtypeID == "sled-high" { (setup.stance, setup.turnout, setup.high, setup.kneesOut) = (0.25, 25, 0.2, 8) }
         // The variations: the feet higher or lower on the plate.
         if guide.variationID?.hasSuffix("feet-high") == true { setup.high = 0.19 }
         if guide.variationID?.hasSuffix("feet-low") == true { setup.high = 0.05 }
@@ -244,7 +251,7 @@ struct LegPressStaging: BodyStaging {
         let tilt: Double = setup.drive == .smith ? setup.tilt * min(1, max(0, bend / max(1, most))) : 0
         let heel: Double = setup.drive == .smith ? 0 : min(30, max(0, -off("ankleDorsi", pose) - 3))
         // Knees go over the toes; knees that fall in point inside them.
-        let turn: Double = min(60, max(-30, setup.turnout + off("hipAbd", pose) + off("hipRot", pose)))
+        let turn: Double = min(60, max(-30, setup.turnout + setup.kneesOut + off("hipAbd", pose) + off("hipRot", pose)))
         let k: Double = turn * .pi / 180
         var travel: [String: Double] = [:]
         let offRight: Double = setup.single ? 0 : pose.angles["footOff"] ?? 0
@@ -299,7 +306,9 @@ struct LegPressStaging: BodyStaging {
 
     /// Lying on the floor with a band from the hands round both soles: the keyframes give the legs.
     func banded(_ pose: JointPose) -> (frame: BodyFrame, travel: [String: Double], hands: [String: V]) {
-        var (g, h) = rest.settle(pose)
+        // A lower back that arches: the hips and the shoulders stay on the floor, the part between lifts.
+        let arch: Double = max(0, -(pose.angles["lumbar"] ?? 0))
+        var (g, h) = rest.settle(pose, forward: -arch * 0.46, shift: V(0, 0, arch * 0.0035))
         let root = h["pelvis"] ?? rest.hip
         var hands: [String: V] = [:]
         for (s, m) in Self.sides {
@@ -307,7 +316,7 @@ struct LegPressStaging: BodyStaging {
             // The fists stay beside the upper chest; the elbows stay on the floor.
             let at = shoulder + V(-m * 0.06, -0.13, 0.2)
             hands[s] = at
-            body.hold(s, grip, at: at, across: V(0, -0.5, -1).unit, pole: V(-m * 1.0, -0.3, -0.7), &g, h)
+            body.hold(s, grip, at: at, across: V(0, -0.5, -1).unit, pole: V(-m * 1.0, -0.3, -0.7 + arch * 0.03), &g, h)
         }
         h = body.place(g, root: root)
         FloorSupine(body).layHead(&g, &h, nod: 0, held: 0)
@@ -343,9 +352,11 @@ struct LegPressStaging: BodyStaging {
     /// The sled: the plate, the sleeves on the two rails, and the weights on a horn at each side.
     func carriage(_ travel: Double) -> [PropPiece] {
         let face = face(travel), size = Self.plate
-        var p = [Plan.box(face + push * (size.thick / 2), (size.wide, size.tall, size.thick), z: push, .dark)]
+        var p = [Plan.box(face + toes * setup.plateUp + push * (size.thick / 2), (size.wide, size.tall, size.thick), z: push, .dark)]
         let back = face + push * (size.thick + 0.025)
-        for up in [-0.17, 0.12] { p.append(Plan.box(back + toes * up, (size.wide - 0.06, 0.06, 0.05), z: push, .metal)) }
+        // The two braces behind the plate, near its lower and its upper edge.
+        let low: Double = setup.plateUp - 0.19, high: Double = setup.plateUp + 0.15
+        for up in [low, high] { p.append(Plan.box(back + toes * up, (size.wide - 0.06, 0.06, 0.05), z: push, .metal)) }
         let foot = (face - rest.hip).dot(toes) + Self.railDrop
         let axis = V(1, 0, 0)
         for m in [-1.0, 1.0] {
@@ -353,8 +364,8 @@ struct LegPressStaging: BodyStaging {
             let sleeve = face - toes * foot + push * 0.12 + x
             p.append(Plan.rod(sleeve - push * 0.13, sleeve + push * 0.13, 0.038, .dark))
             let hold = back + V(m * (size.wide / 2 - 0.05), 0, 0)
-            p.append(Plan.rod(sleeve - push * 0.08, hold - toes * 0.17, 0.022, .metal))
-            p.append(Plan.rod(sleeve + push * 0.1, hold + toes * 0.12, 0.022, .metal))
+            p.append(Plan.rod(sleeve - push * 0.08, hold + toes * low, 0.022, .metal))
+            p.append(Plan.rod(sleeve + push * 0.1, hold + toes * high, 0.022, .metal))
             // The horn stands out to the side, behind the plate.
             let horn = sleeve + push * 0.2 - toes * 0.02
             p.append(Plan.rod(sleeve + push * 0.1, horn, 0.024, .metal))
@@ -384,7 +395,7 @@ struct LegPressStaging: BodyStaging {
         let face = face(travel), size = Self.plate
         let wide: Double = side == 0 ? size.wide : 0.33
         let x = V(side * 0.18, 0, 0)
-        var p = [Plan.box(face + x + push * (size.thick / 2), (wide, size.tall, size.thick), z: push, .dark)]
+        var p = [Plan.box(face + x + toes * setup.plateUp + push * (size.thick / 2), (wide, size.tall, size.thick), z: push, .dark)]
         let axles = Self.axles(setup, hip: rest.hip, push: push, toes: toes, sole: sole, near: near, far: far)
         let s: Double = travel - (near + far) / 2
         let swing = push * s + toes * max(0, Self.arm * Self.arm - s * s).squareRoot()
@@ -397,7 +408,7 @@ struct LegPressStaging: BodyStaging {
             p.append(Plan.rod(tops[0] - push * 0.05, tops[1], 0.026, .metal))
             let bracket = V(at, face.y, face.z) + push * (size.thick + 0.02)
             let height: Double = (tops[0] - bracket).dot(toes)
-            p.append(Plan.rod(bracket - toes * 0.2, bracket + toes * max(0.2, height), 0.022, .metal))
+            p.append(Plan.rod(bracket + toes * (setup.plateUp - 0.2), bracket + toes * max(setup.plateUp + 0.2, height), 0.022, .metal))
             p.append(Plan.rod(bracket + toes * height, tops[0], 0.024, .metal))
         }
         // The weight is on a crank that is rigid with the first arm.
