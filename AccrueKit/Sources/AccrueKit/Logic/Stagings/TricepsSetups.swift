@@ -68,6 +68,8 @@ extension TricepsStaging {
         "overhead-bottle": Setup(base: .stand, load: .oneBottle),
         "overhead-plate-seated": Setup(base: .seat(back: true), load: .plate),
         "overhead-hands": Setup(base: .stand, load: .none),
+        "machine-pad": Setup(base: .seat(back: true), load: .lever, half: 0.17, pads: true),
+        "machine-overhead": Setup(base: .seat(back: true), load: .lever, half: 0.17),
         "overhead-band": Setup(base: .stand, load: .band(nil)),
         "overhead-band-one": Setup(base: .stand, load: .band(nil), sides: ["r"], idle: .hip),
 
@@ -119,6 +121,6 @@ extension TricepsStaging {
         // Across the body, elbow at shoulder height.
         "rear-drive": Setup(base: .stand, load: .cable(.oneRope, Source(x: -1.3, y: -0.5, z: 1.4)), sides: ["r"], idle: .hip),
         "tate": Setup(base: .supine(tilt: 0), load: .dumbbells),
-        "concentration": Setup(base: .kneel(half: true), load: .cable(.stirrup, Source(y: -0.7, z: 1.6)), sides: ["l"], idle: .hip),
+        "concentration": Setup(base: .kneel(half: true), load: .cable(.stirrup, Source(y: -0.8, z: 2.0)), sides: ["l"], idle: .hip),
     ]
 }

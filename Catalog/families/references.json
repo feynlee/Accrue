@@ -2783,5 +2783,85 @@
  "wtguide-seatedoverhead": {
   "cite": "Weight Training Guide. Seated dumbbell overhead triceps extension.",
   "url": "https://weighttraining.guide/exercises/seated-dumbbell-overhead-triceps-extension"
+ },
+ "ace-machinetriceps": {
+  "cite": "American Council on Exercise. Exercise library: triceps extension (machine).",
+  "url": "https://acefitness.org/education-and-resources/lifestyle/exercise-library/292/tricep-extension"
+ },
+ "ace-trxtriceps": {
+  "cite": "American Council on Exercise. Exercise library: TRX overhead triceps extension.",
+  "url": "https://www.acefitness.org/exercise-library-details/2/80/"
+ },
+ "barbend-bwskull": {
+  "cite": "BarBend. Bodyweight skull crushers.",
+  "url": "https://barbend.com/bodyweight-skull-crushers/"
+ },
+ "bb-onearmcable": {
+  "cite": "Bodybuilding.com. Single-arm cable triceps extension.",
+  "url": "https://bodybuilding.com/exercises/cable-one-arm-tricep-extension"
+ },
+ "fitwill-0152": {
+  "cite": "Fitwill. Cable concentration extension on knee.",
+  "url": "https://fitwill.app/exercise/0152/cable-concentration-extension-on-knee"
+ },
+ "fitwill-0816": {
+  "cite": "Fitwill. Triceps press.",
+  "url": "https://fitwill.app/exercise/0816/triceps-press"
+ },
+ "fitwill-11543": {
+  "cite": "Fitwill. Band skull crusher.",
+  "url": "https://fitwill.app/exercise/11543/band-skull-crusher"
+ },
+ "fitwill-1191": {
+  "cite": "Fitwill. Triceps press head below bench.",
+  "url": "https://fitwill.app/exercise/1191/triceps-press-head-below-bench"
+ },
+ "fitwill-1771": {
+  "cite": "Fitwill. Bodyweight kneeling triceps extension.",
+  "url": "https://fitwill.app/exercise/1771/bodyweight-kneeling-triceps-extension"
+ },
+ "fitwill-4803": {
+  "cite": "Fitwill. Triceps press high bar position.",
+  "url": "https://fitwill.app/exercise/4803/triceps-press-high-bar-position"
+ },
+ "fitwill-4893": {
+  "cite": "Fitwill. Kneeling half triceps extension.",
+  "url": "https://fitwill.app/exercise/4893/kneeling-half-triceps-extension"
+ },
+ "fitwill-6423": {
+  "cite": "Fitwill. Bodyweight triceps extension from plank position.",
+  "url": "https://fitwill.app/exercise/6423/bodyweight-triceps-extension-from-plank-position"
+ },
+ "fitwill-7864": {
+  "cite": "Fitwill. Lever overhead triceps extension.",
+  "url": "https://fitwill.app/exercise/7864/lever-overhead-triceps-extension"
+ },
+ "fitwill-7879": {
+  "cite": "Fitwill. Dumbbell incline triceps kickback.",
+  "url": "https://fitwill.app/exercise/7879/dumbbell-incline-triceps-kickback"
+ },
+ "gymgeek-kickback": {
+  "cite": "GymGeek. Tricep kickbacks.",
+  "url": "https://gymgeek.com/exercises/arms/tricep-kickbacks/"
+ },
+ "nfpt-suspensiontriceps": {
+  "cite": "National Federation of Professional Trainers. Suspension trainer tricep extension.",
+  "url": "https://nfpt.com/suspension-trainer-tricep-extension/"
+ },
+ "setforset-bandtriceps": {
+  "cite": "SET FOR SET. Resistance band tricep exercises.",
+  "url": "https://www.setforset.com/blogs/news/resistance-band-tricep-exercises"
+ },
+ "strengthlog-tatepress": {
+  "cite": "StrengthLog. Tate press.",
+  "url": "https://www.strengthlog.com/tate-press/"
+ },
+ "workoutlabs-bandoverhead": {
+  "cite": "WorkoutLabs. Resistance band tricep overhead extensions.",
+  "url": "https://workoutlabs.com/exercise-guide/resistance-band-tricep-overhead-extensions/"
+ },
+ "wtguide-bodyweighttriceps": {
+  "cite": "Weight Training Guide. Bodyweight triceps extension.",
+  "url": "https://weighttraining.guide/exercises/bodyweight-triceps-extension"
  }
 }

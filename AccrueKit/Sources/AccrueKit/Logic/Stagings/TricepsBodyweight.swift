@@ -25,19 +25,23 @@ struct TricepsBodyweightStaging: BodyStaging {
         var hands: Hands
         var knees = false
         var half = 0.17
+        /// The keyframes give the lean and the elbow bend follows from it. The hands are then above the
+        /// shoulders in the low position, so one elbow bend can belong to two leans.
+        var leans = false
     }
 
     static let setups: [String: Setup] = [
         "plank-floor": Setup(hands: .floor, half: 0.18),
         "plank-knees": Setup(hands: .floor, knees: true, half: 0.18),
-        "press-bench": Setup(hands: .bench(0.43), half: 0.15),
+        "press-knees": Setup(hands: .floor, knees: true, half: 0.18),
+        "press-bench": Setup(hands: .bench(0.5), half: 0.15, leans: true),
         "press-bar": Setup(hands: .bar(height: 0.98), half: 0.15),
         "press-bar-high": Setup(hands: .bar(height: 1.3), half: 0.12),
         "press-bar-low": Setup(hands: .bar(height: 0.72), half: 0.15),
         "suspension": Setup(hands: .straps, half: 0.17),
     ]
 
-    static let barRadius = 0.015, anchor = V(0, 1.05, 2.35)
+    static let barRadius = 0.015, anchor = V(0, 0.75, 2.5)
 
     let body: Body3D
     let setup: Setup
@@ -54,7 +58,7 @@ struct TricepsBodyweightStaging: BodyStaging {
         guard guide.familyID == "triceps-extension", let id = guide.subtypeID, let setup = Self.setups[id],
               let first = guide.keyframes.first?.pose,
               let r = body.grip("r", radius: 0.016, square: 0.4), let l = body.grip("l", radius: 0.016, square: 0.4) else { return nil }
-        let curl: [Double] = setup.hands == .floor ? [0, 0, 0] : [6, 8, 6]
+        let curl: [Double] = [0, 0, 0]
         guard let pr = body.flatHand("r", curl: curl), let pl = body.flatHand("l", curl: curl) else { return nil }
         self.body = body
         self.setup = setup
@@ -124,7 +128,7 @@ struct TricepsBodyweightStaging: BodyStaging {
         return V(0, both.y, both.z)
     }
 
-    static let kneePad = 0.055, shinUp = 62.0
+    static let kneePad = 0.088, shinUp = 62.0
     /// How far the ankles bend up before the heels rise.
     static let dorsi = 14.0
 
@@ -175,7 +179,17 @@ struct TricepsBodyweightStaging: BodyStaging {
     }
 
     func frame(_ pose: JointPose) -> (body: BodyFrame, props: [PropPiece]) {
-        let lean = lean(pose), bend = pose.angles["elbowFlex"] ?? 0
+        let lean = setup.leans ? min(88, pose.angles["trunk"] ?? firstLean) : self.lean(pose)
+        var bend = pose.angles["elbowFlex"] ?? 0
+        if setup.leans {
+            let far = (hold - middle(turned(pose, lean: lean).h)).length
+            var low = 0.0, high = 150.0
+            for _ in 0..<30 {
+                let mid = (low + high) / 2
+                if reach(mid) > far { low = mid } else { high = mid }
+            }
+            bend = (low + high) / 2
+        }
         var (g, h) = turned(pose, lean: lean)
         let shoulder = middle(h)
         let to = setup.hands == .straps ? shoulder + chord(pose, lean: lean) * reach(bend) : hold
@@ -208,7 +222,7 @@ struct TricepsBodyweightStaging: BodyStaging {
         case .floor: return []
         case .bench(let top):
             // Across the hands: its near long edge is under the heels of the hands.
-            let near = hold.y + 0.03, mid = near - 0.15
+            let near = hold.y - 0.015, mid = near - 0.15
             var p = [Plan.box(V(0, mid, top - 0.035), (1.1, 0.3, 0.07), .pad), Plan.box(V(0, mid, top - 0.09), (1.0, 0.07, 0.04), .metal)]
             for x in [-0.42, 0.42] {
                 p.append(Plan.box(V(x, mid, (top - 0.11) / 2), (0.06, 0.06, top - 0.11), .metal))

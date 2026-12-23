@@ -151,6 +151,51 @@ extension TricepsStaging {
             return BandKit.posts(ties, forward: V(0, any.y > shoulders.y ? -1 : 1, 0), side: V(1, 0, 0))
         }
 
+        /// Half the width of the lever machine's moving arm.
+        static let leverHalf = 0.34
+
+        /// The bar of a lever machine with its two arms and the plates. They turn together about the
+        /// axle, and the plates go up as the arms straighten: they are beyond the axle where the bar is
+        /// pushed down (`down`), and on the bar's own side where it is pushed up.
+        static func lever(_ bar: V, axle: V, down: Bool) -> [PropPiece] {
+            let side = V(1, 0, 0), way = (bar - axle).unit
+            var p = [Plan.rod(bar - side * leverHalf, bar + side * leverHalf, 0.015, .dark)]
+            for m in [-1.0, 1.0] {
+                let hinge = axle + side * (m * leverHalf), end = bar + side * (m * leverHalf), peg = hinge + way * (down ? -0.22 : 0.2)
+                p += [Plan.rod(hinge, end, 0.018, .metal), Plan.ball(end, 0.02, .metal), Plan.rod(hinge, peg, 0.018, .metal),
+                      Plan.rod(hinge, hinge + side * (m * 0.08), 0.022, .metal),
+                      Plan.disc(peg + side * (m * 0.045), axis: side, radius: 0.11, thickness: 0.05, .plate)]
+            }
+            return p
+        }
+
+        /// A pad under the lower half of each upper arm, on a post between the knees.
+        static func armPads(_ h: [String: V]) -> [PropPiece] {
+            var p: [PropPiece] = [], mid = V(0, 0, 0)
+            for s in ["r", "l"] {
+                guard let shoulder = h["humerus.\(s)"], let elbow = h["ulna.\(s)"] else { return [] }
+                let along = (elbow - shoulder).unit, under = (V(0, 0, -1) + along * along.z).unit
+                let pad = mix(shoulder, elbow, 0.82) + under * 0.1 + V(s == "r" ? -0.02 : 0.02, 0, 0), beam = elbow + along * 0.02 + under * 0.17
+                p.append(Plan.box(pad, (0.12, 0.12, 0.05), z: under, .pad))
+                p.append(Plan.rod(pad + along * 0.03 + under * 0.03, beam, 0.015, .metal))
+                mid = mid + beam * 0.5
+            }
+            mid.x = 0
+            return p + [Plan.rod(mid - V(0.2, 0, 0), mid + V(0.2, 0, 0), 0.02, .metal), Plan.rod(mid, V(0, mid.y - 0.06, 0.04), 0.025, .metal)]
+        }
+
+        /// The two posts that carry the axle, outside the plates, and their feet.
+        static func leverFrame(_ axle: V) -> [PropPiece] {
+            var p: [PropPiece] = []
+            for m in [-1.0, 1.0] {
+                let x = m * (leverHalf + 0.11)
+                p.append(Plan.box(V(x, axle.y, (axle.z + 0.04) / 2), (0.05, 0.06, axle.z + 0.04), .metal))
+                p.append(Plan.box(V(x, axle.y + 0.1, 0.02), (0.06, 1.0, 0.04), .metal))
+            }
+            p.append(Plan.box(V(0, axle.y + 0.55, 0.02), (2 * leverHalf + 0.28, 0.06, 0.04), .metal))
+            return p
+        }
+
         /// An arm blaster: a curved plate across the belly that hangs from the neck, the elbows against its ends.
         static func blaster(_ body: Body3D, _ g: [String: M], _ h: [String: V]) -> [PropPiece] {
             guard let r = h["ulna.r"], let l = h["ulna.l"], let chest = h["thorax"], let turn = g["thorax"], let rest = body.head["thorax"] else { return [] }

@@ -957,7 +957,8 @@
  },
  "0137": {
   "family": "triceps-extension",
-  "name": "body-up"
+  "name": "body-up",
+  "subtype": "plank-floor"
  },
  "0138": {
   "family": "lying-leg-raise",
@@ -1027,7 +1028,8 @@
   "equipment": "cable-stack",
   "mods": {
    "position": "kneeling"
-  }
+  },
+  "subtype": "concentration"
  },
  "0153": {
   "family": "lat-pulldown",
@@ -1592,7 +1594,8 @@
   "mods": {
    "position": "standing",
    "side": "single"
-  }
+  },
+  "subtype": "pushdown-one-under"
  },
  "0232": {
   "family": "lat-pulldown",
@@ -4095,7 +4098,8 @@
  "0607": {
   "family": "triceps-extension",
   "name": "lever triceps extension",
-  "equipment": "machine"
+  "equipment": "machine",
+  "subtype": "machine-pad"
  },
  "0608": {
   "family": "woodchop-rotation",
@@ -5252,7 +5256,8 @@
  },
  "0816": {
   "family": "triceps-extension",
-  "name": "triceps press"
+  "name": "triceps press",
+  "subtype": "press-bar"
  },
  "0817": {
   "family": "stretch-chest-shoulder",
@@ -6948,7 +6953,8 @@
  "1033": {
   "family": "triceps-extension",
   "name": "lever triceps extension v. 2",
-  "equipment": "machine"
+  "equipment": "machine",
+  "subtype": "machine-pad"
  },
  "10330": {
   "family": "rear-delt-fly",
@@ -8952,7 +8958,8 @@
  "1104": {
   "family": "triceps-extension",
   "name": "suspension triceps extension v. 2",
-  "equipment": "suspension"
+  "equipment": "suspension",
+  "subtype": "suspension"
  },
  "11047": {
   "family": "hip-abduction",
@@ -10450,7 +10457,8 @@
  },
  "1191": {
   "family": "triceps-extension",
-  "name": "triceps press (head below bench)"
+  "name": "triceps press (head below bench)",
+  "subtype": "press-bench"
  },
  "1193": {
   "family": "plank",
@@ -12580,7 +12588,8 @@
  "1504": {
   "family": "triceps-extension",
   "name": "band skull crusher",
-  "equipment": "band"
+  "equipment": "band",
+  "subtype": "lying-band"
  },
  "1505": {
   "family": "calf-raise",
@@ -14512,7 +14521,8 @@
   "name": "bodyweight kneeling triceps extension",
   "mods": {
    "position": "kneeling"
-  }
+  },
+  "subtype": "press-knees"
  },
  "1772": {
   "family": "push-up",
@@ -16445,7 +16455,8 @@
  "2198": {
   "family": "triceps-extension",
   "name": "lever triceps extension v. 3",
-  "equipment": "machine"
+  "equipment": "machine",
+  "subtype": "machine-pad"
  },
  "2200": {
   "family": "hip-thrust-bridge",
@@ -23894,7 +23905,8 @@
  "3939": {
   "family": "triceps-extension",
   "name": "band overhead triceps extension",
-  "equipment": "band"
+  "equipment": "band",
+  "subtype": "overhead-band"
  },
  "3942": {
   "family": "crunch-sit-up",
@@ -25170,7 +25182,8 @@
  "4139": {
   "family": "triceps-extension",
   "name": "band overhead triceps extension v. 2",
-  "equipment": "band"
+  "equipment": "band",
+  "subtype": "overhead-band"
  },
  "4140": {
   "family": "triceps-extension",
@@ -25178,7 +25191,8 @@
   "equipment": "band",
   "mods": {
    "side": "single"
-  }
+  },
+  "subtype": "overhead-band-one"
  },
  "4141": {
   "family": "triceps-extension",
@@ -25186,7 +25200,8 @@
   "equipment": "band",
   "mods": {
    "side": "single"
-  }
+  },
+  "subtype": "overhead-band-one"
  },
  "4142": {
   "family": "triceps-extension",
@@ -25200,7 +25215,8 @@
  "4143": {
   "family": "triceps-extension",
   "name": "band triceps kickback",
-  "equipment": "band"
+  "equipment": "band",
+  "subtype": "kickback-band"
  },
  "4144": {
   "family": "lat-pulldown",
@@ -26377,7 +26393,8 @@
  "4359": {
   "family": "triceps-extension",
   "name": "band overhead triceps extension v. 3",
-  "equipment": "band"
+  "equipment": "band",
+  "subtype": "overhead-band"
  },
  "4360": {
   "family": "dip",
@@ -27655,7 +27672,6 @@
  "4578": {
   "family": "triceps-extension",
   "name": "cable bent over neutral grip kickback with rope attachment",
-  "subtype": "kickback-cable-rope",
   "equipment": "cable-stack",
   "mods": {
    "position": "bent-over",
@@ -28056,7 +28072,8 @@
   "equipment": "band",
   "mods": {
    "position": "standing"
-  }
+  },
+  "subtype": "overhead-band"
  },
  "4681": {
   "family": "leg-press",
@@ -28162,7 +28179,8 @@
  "4694": {
   "family": "triceps-extension",
   "name": "band overhead triceps extension v. 4",
-  "equipment": "band"
+  "equipment": "band",
+  "subtype": "overhead-band"
  },
  "4695": {
   "family": "upright-row",
@@ -28850,11 +28868,13 @@
  },
  "4803": {
   "family": "triceps-extension",
-  "name": "triceps press (high bar position)"
+  "name": "triceps press (high bar position)",
+  "subtype": "press-bar-high"
  },
  "4804": {
   "family": "triceps-extension",
-  "name": "triceps press (low bar position)"
+  "name": "triceps press (low bar position)",
+  "subtype": "press-bar-low"
  },
  "4805": {
   "family": "squat",
@@ -29364,7 +29384,8 @@
   "name": "kneeling half triceps extension",
   "mods": {
    "position": "kneeling"
-  }
+  },
+  "subtype": "plank-knees"
  },
  "4894": {
   "family": "side-plank",
@@ -32695,7 +32716,8 @@
  "5876": {
   "family": "triceps-extension",
   "name": "suspension triceps extension",
-  "equipment": "suspension"
+  "equipment": "suspension",
+  "subtype": "suspension"
  },
  "5879": {
   "family": "side-plank",
@@ -34227,7 +34249,8 @@
  },
  "6423": {
   "family": "triceps-extension",
-  "name": "bodyweight triceps extension from plank position"
+  "name": "bodyweight triceps extension from plank position",
+  "subtype": "plank-floor"
  },
  "6424": {
   "family": "back-extension",
@@ -36246,7 +36269,8 @@
  "7864": {
   "family": "triceps-extension",
   "name": "lever overhead triceps extension",
-  "equipment": "machine"
+  "equipment": "machine",
+  "subtype": "machine-overhead"
  },
  "7879": {
   "family": "triceps-extension",

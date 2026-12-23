@@ -27,7 +27,7 @@ extension TricepsStaging {
         static let lowBack = 0.34, seatLean = 2.0
         /// How high the bench is that a knee and a hand rest on.
         static let kneeBench = 0.37
-        static let bellyBall = 0.3, bellySink = 0.04
+        static let bellyBall = 0.275, bellySink = 0.04
 
         init?(_ base: Base, _ guide: HowToGuide, _ body: Body3D) {
             guard let first = guide.keyframes.first?.pose else { return nil }

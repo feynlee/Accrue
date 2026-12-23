@@ -66,6 +66,8 @@ struct TricepsStaging: BodyStaging {
         case oneDumbbell, oneBottle, oneKettlebell, plate
         /// A band with a handle in each working hand; from under a foot, or from an anchor.
         case band(Source?)
+        /// The bar of a lever machine whose axle is in line with the elbows.
+        case lever
         case none
     }
 
@@ -82,6 +84,8 @@ struct TricepsStaging: BodyStaging {
         var idle = Idle.hang
         /// An arm blaster: the plate on a neck strap that the elbows rest against.
         var blaster = false
+        /// Two pads under the upper arms of a lever machine.
+        var pads = false
     }
 
     // MARK: State
@@ -97,6 +101,8 @@ struct TricepsStaging: BodyStaging {
     let elbowRange: (low: Double, high: Double)
     private(set) var stations: [String: Station] = [:]
     private(set) var ties: [String: V] = [:]
+    /// The lever machine's axle, midway between the elbows of the first posture.
+    private(set) var axle: V?
     /// The EZ bar's slopes lie toward the palms (see `FreeWeightEZStaging`).
     static let ezSlope = 21.0
 
@@ -108,7 +114,7 @@ struct TricepsStaging: BodyStaging {
         // With one arm, the band is under the foot on the other side.
         var rest = settled
         if setup.load == .band(nil), setup.sides.count == 1 { rest.bandFoot = "l" }
-        if setup.base == .stand, (first.angles["shoulderFlex"] ?? 0) > 120, setup.load != .none, setup.load != .band(nil) { rest.ahead = 0.035 }
+        if setup.base == .stand, (first.angles["shoulderFlex"] ?? 0) > 120, setup.load != .none, setup.load != .band(nil) { rest.ahead = 0.023 }
         self.rest = rest
         firstAbd = first.angles["shoulderAbd"] ?? 0
         let bends = guide.keyframes.map { $0.pose.angles["elbowFlex"] ?? 0 }
@@ -119,6 +125,7 @@ struct TricepsStaging: BodyStaging {
             radius = handle == .rope || handle == .oneRope ? CableKit.rope : 0.015
             square = handle == .bar ? 0.4 : handle == .ezBar ? 0.25 : 0
         case .bar: (radius, square) = (0.014, 0.5)
+        case .lever: (radius, square) = (0.015, 0.4)
         case .ezBar: (radius, square) = (0.014, 0.25)
         case .dumbbells: radius = BenchStagings.dumbbellHandle
         case .bottles: radius = Gear.bottle.radius
@@ -170,6 +177,13 @@ struct TricepsStaging: BodyStaging {
                     }
                 }
             }
+        case .lever:
+            if let r = start.h["ulna.r"], let l = start.h["ulna.l"] {
+                let at = V(0, (r.y + l.y) / 2, (r.z + l.z) / 2)
+                axle = at
+                fixed += Gear.leverFrame(at)
+                if setup.pads { fixed += Gear.armPads(start.h) }
+            }
         default: break
         }
     }
@@ -184,11 +198,12 @@ struct TricepsStaging: BodyStaging {
         case .kettlebell, .oneKettlebell: k = [.kettlebell]
         case .plate: k = [.plate]
         case .band: k = [.band]
+        case .lever: k = [.machine]
         case .bottles, .oneBottle, .none: k = []
         }
         switch setup.base {
         case .ballSeat, .backOnBall, .bellyOnBall: k.append(.stabilityBall)
-        case .seat, .supine, .prone, .kneeOnBench: k.append(.bench)
+        case .seat, .supine, .prone, .kneeOnBench: if setup.load != .lever { k.append(.bench) }
         default: break
         }
         return k
@@ -340,7 +355,7 @@ struct TricepsStaging: BodyStaging {
         let back = pose.angles["wristExt"] ?? 0
 
         switch setup.load {
-        case .bar, .cable(.bar, _):
+        case .bar, .lever, .cable(.bar, _):
             placeBar(pose, half: setup.half, slope: 0, back: back, &g, &h, &out)
         case .ezBar, .cable(.ezBar, _):
             placeBar(pose, half: setup.half, slope: Self.ezSlope, back: back, &g, &h, &out)
@@ -559,6 +574,8 @@ struct TricepsStaging: BodyStaging {
                 guard let fist = p.fists[s], let line = p.across[s], let tie = ties[s] else { continue }
                 pieces += Gear.band(fist, line, tie: tie, rods: rods, away: setup.base == .supine(tilt: 0) ? V(s == "r" ? -1 : 1, 0, 0.3) : V(0, 1, 0))
             }
+        case .lever:
+            if let r = p.fists["r"], let l = p.fists["l"], let axle { pieces += Gear.lever((r + l) * 0.5, axle: axle, down: setup.pads) }
         case .none: break
         }
         if setup.blaster { pieces += Gear.blaster(body, p.g, p.h) }
