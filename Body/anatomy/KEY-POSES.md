@@ -40,9 +40,10 @@ family share its motion, unless a subtype has its own keyframes.
   and `mistakes` text when it is wrong.
 - `motion.variations` (or `subtypes[].variations`): 0 to 4 recommended ways to do it
   differently, each a real option a coach would give:
-  `{ "id", "name", "note", "why", "refs", "keyframes"?, "stage"? }`. `keyframes` gives the
+  `{ "id", "name", "note", "why", "refs", "keyframes"?, "stage"?, "muscles"? }`. `keyframes` gives the
   variation its own postures. `stage` adds words to the exercise name, which the staging
-  maker reads (for example "overhand" in the face pull). Each variation must render
+  maker reads (for example "overhand" in the face pull). `muscles` (as in a subtype) replaces
+  the exercise's muscles where the variation works other ones. Each variation must render
   correctly, the same as the main version.
 - New sources go into `Catalog/families/references.json` as `"id": {"cite", "url"}`. Keep
   its indent of 1 space.

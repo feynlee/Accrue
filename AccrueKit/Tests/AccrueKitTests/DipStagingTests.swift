@@ -135,6 +135,20 @@ struct DipStagingTests {
         }
     }
 
+    @Test func variationMayHaveItsOwnMuscles() throws {
+        var g = try guide("0251")
+        let own = MuscleSet(primary: ["triceps"], secondary: ["chest"])
+        g.variations = [Variation(id: "a", name: "A", note: "A", muscles: own), Variation(id: "b", name: "B", note: "B")]
+        #expect(g.with(variation: "a").muscles == own)
+        #expect(g.with(variation: "b").muscles == g.muscles && g.with(variation: nil).muscles == g.muscles)
+        // The field is optional in the catalog's JSON.
+        let read = try JSONDecoder().decode([Variation].self, from: Data("""
+            [{"id": "a", "name": "A", "note": "A", "muscles": {"primary": ["triceps"], "secondary": ["chest"]}},
+             {"id": "b", "name": "B", "note": "B"}]
+            """.utf8))
+        #expect(read[0].muscles == own && read[1].muscles == nil)
+    }
+
     @Test func eachDipSubtypeHasItsOwnText() throws {
         let family = try #require(catalog.families["dip"])
         for sub in family.subtypes {
