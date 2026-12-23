@@ -99,7 +99,7 @@ struct OneArmLandmineRowStaging: BodyStaging {
     /// How far forward the left foot and back the right foot stand, and the back knee's bend.
     static let stance = (front: 0.22, back: 0.16, backKnee: 10.0)
     /// How far down the thigh the free hand rests, and the thigh's half thickness there.
-    static let onThigh = 0.75, thighSkin = 0.065
+    static let onThigh = 0.75, thighSkin = 0.085
     /// The hand's place beside the lower ribs, from the joint at the bottom of the rib cage in
     /// the rib cage's axes, and the most the upper arm goes behind the trunk's line.
     static let ribs = V(-0.2, -0.04, -0.08), behind = 58.0
@@ -213,6 +213,9 @@ struct OneArmLandmineRowStaging: BodyStaging {
     }
 
     func frame(_ pose: JointPose) -> (body: BodyFrame, props: [PropPiece]) {
+        var pose = pose
+        // The shoulder of the arm that braces does not ride up with the working one: its hand is down.
+        if let up = pose.scapula?.elevation, up > OneArmBentRowStaging.braced { pose.angles["scapElevationL"] = OneArmBentRowStaging.braced }
         var (g, h, root) = Self.stand(pose, body: body, ankles: ankles)
         if let benchPalm {
             body.press("l", palm, at: benchPalm, fingers: Body3D.forward, pole: V(0.5, 1, 0), &g, h)

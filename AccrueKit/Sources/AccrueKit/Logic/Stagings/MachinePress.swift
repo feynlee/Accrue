@@ -94,6 +94,9 @@ struct MachinePressStaging: BodyStaging {
         /// Loaded with plates on the lever arms, without a weight stack. The arms turn on an axle
         /// low in front, outside the legs, and a peg in front of it carries each plate.
         var plates = false
+        /// How much higher than `plateRest` the plates' pegs stand, in degrees: a low row's arms
+        /// start lower, and the plates must stay off the floor.
+        var plateUp = 0.0
         /// Only the right arm works; the left holds its handle where the machine rests.
         var single = false
         /// How far out from the chest the idle handle of a one-arm press rests (0 = in at the
@@ -294,7 +297,7 @@ struct MachinePressStaging: BodyStaging {
             if words.contains("reverse") { (setup.neutral, setup.under, setup.half) = (false, true, 0.24) }
             // A high row pulls down from above the head, a low row up from below the chest.
             if words.contains("high") { (setup.pitch, setup.near, setup.drop) = (40, 0.14, 0.1) }
-            if words.contains("low") { (setup.pitch, setup.drop) = (-15, 0.22) }
+            if words.contains("low") { (setup.pitch, setup.drop, setup.plateUp) = (-15, 0.22, 4) }
         case "dip":
             guard guide.subtypeID == nil, words.contains("dip"),
                   words.isSubset(of: ["lever", "seated", "dip", "overhand", "triceps", "plate", "loaded"]) else { return nil }
@@ -345,7 +348,7 @@ struct MachinePressStaging: BodyStaging {
     /// The direction from the axle to a plate's peg with the arm swung to `angle`: fixed to the
     /// arm, in front of the axle, so the plate rises as the handle comes in.
     func plateArm(_ angle: Double) -> V {
-        let a = swing.far - angle + Self.plateRest * .pi / 180
+        let a = swing.far - angle + (Self.plateRest + setup.plateUp) * .pi / 180
         return V(0, -cos(a), sin(a))
     }
 

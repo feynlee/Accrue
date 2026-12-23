@@ -648,6 +648,62 @@ struct FreeWeightStagingTests {
 
     // MARK: Bent-over row
 
+    /// The trunk's skin at rest, from the body model: height, front, back and half its width.
+    static let trunkSkin: [(z: Double, front: Double, back: Double, half: Double)] = [
+        (0.916, -0.109, 0.144, 0.162), (0.976, -0.124, 0.107, 0.154), (1.036, -0.122, 0.102, 0.153),
+        (1.096, -0.127, 0.113, 0.150), (1.156, -0.135, 0.128, 0.162), (1.216, -0.133, 0.133, 0.169),
+        (1.276, -0.139, 0.140, 0.179), (1.336, -0.124, 0.139, 0.190),
+    ]
+
+    /// How deep the middle line of a forearm lies inside the trunk, hips to armpits (below zero: outside).
+    /// The trunk is a rounded box round each slice of `trunkSkin`, carried by the bone it belongs to; it
+    /// agrees with the posed skin (Body/anatomy/scan_poses.py) to about 1 cm.
+    private func inTrunk(_ side: String, _ frame: BodyFrame) throws -> Double {
+        let skin = Self.trunkSkin, elbow = try at(frame, "ulna.\(side)"), hand = try at(frame, "hand.\(side)")
+        var worst = -1.0
+        for bone in ["pelvis", "lumbar", "thorax"] {
+            let from = bone == "pelvis" ? skin[0].z : try #require(body.head[bone]).z
+            let to = bone == "pelvis" ? try #require(body.head["lumbar"]).z
+                : bone == "lumbar" ? try #require(body.head["thorax"]).z : skin[skin.count - 1].z
+            let turn = Body3D.M(try #require(frame.rotations[bone])).t, base = try at(frame, bone)
+            for k in 0...20 {
+                let p = turn * (elbow + (hand - elbow) * (Double(k) / 20) - base) + (try #require(body.head[bone]))
+                guard p.z >= from, p.z < to, let i = skin.indices.dropLast().last(where: { skin[$0].z <= p.z }) else { continue }
+                let (a, b) = (skin[i], skin[i + 1]), u = (p.z - a.z) / (b.z - a.z)
+                let front = a.front + (b.front - a.front) * u, back = a.back + (b.back - a.back) * u
+                let wide = a.half + (b.half - a.half) * u, deep = (back - front) / 2
+                let r = pow(pow(abs(p.x) / wide, 2.5) + pow(abs(p.y - (front + back) / 2) / deep, 2.5), 0.4)
+                worst = max(worst, (1 - r) * min(wide, deep))
+            }
+        }
+        return worst
+    }
+
+    /// No arm goes through the body in any row that the app shows: held postures and mistake pictures.
+    @Test func rowForearmsStayOutsideTheTrunk() throws {
+        var checked = 0
+        for ex in catalog.exercises where ex.familyID == "row" && !ex.demoPending {
+            guard let g = catalog.howTo(for: ex) else { continue }
+            let plan = PropPlan(guide: g, body: body), all = KeyPoses(g)
+            guard plan.staging != nil else { continue }
+            var shots = all.shots.map { (t: $0.start, pose: $0.pose, name: $0.keyframe.phase ?? "") }
+            for m in g.steps.flatMap(\.mistakes) {
+                guard let change = m.pose else { continue }
+                let t = g.hold(of: m.phase)?.lowerBound ?? g.middleHold
+                shots.append((t, Figure.applying(change, to: all.pose(at: t)), "mistake \(m.name)"))
+            }
+            for shot in shots {
+                let frame = plan.frame(shot.pose, at: shot.t).body
+                for s in ["r", "l"] {
+                    let deep = try inTrunk(s, frame)
+                    #expect(deep < 0.01, "\(ex.id) \(shot.name): \(s) forearm \(deep) m in the trunk")
+                }
+            }
+            checked += 1
+        }
+        #expect(checked > 200, "\(checked)")
+    }
+
     @Test func bentOverRowPullsTheBarToTheRibs() throws {
         // Overhand, wide and underhand.
         for id in ["0027", "3721", "0118"] {

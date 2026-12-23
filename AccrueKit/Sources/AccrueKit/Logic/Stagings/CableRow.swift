@@ -68,6 +68,9 @@ struct SeatedRowGripStaging: BodyStaging {
     let foot: M
     /// Where the stack stands, and how tall its frame is.
     let column, stackTop: Double
+    /// The trunk turns during the row, and how far out to the side the free arm then hangs, in degrees.
+    let twists: Bool
+    static let twistFree = 22.0
     private(set) var slack = 0.0
     /// A band round the feet instead of a cable: where it goes round each sole. The arms reach
     /// toward the feet, and each hand finishes beside the waist.
@@ -85,6 +88,7 @@ struct SeatedRowGripStaging: BodyStaging {
               let rToe = body.tail["toes.r"] else { return nil }
         self.body = body
         sway = CableKit.sway(guide.keyframes)
+        twists = guide.keyframes.contains { ($0.pose.angles["trunkRot"] ?? 0) != 0 }
         self.handle = handle
         self.halfGrip = handle == .close ? Self.closeHalf : halfGrip
         self.seat = seat
@@ -176,6 +180,10 @@ struct SeatedRowGripStaging: BodyStaging {
             // rests just off the floor beside the hip.
             pose.angles["elbowFlexL"] = 30
         }
+        if handle == .single && twists {
+            // The turn takes the free shoulder forward: the arm hangs further out, clear of the thigh.
+            pose.angles["shoulderAbdL"] = Self.twistFree
+        }
         var g: [String: M], h: [String: V], root = hip
         if let posture {
             (g, h, root) = posture.settle(pose)
@@ -207,7 +215,7 @@ struct SeatedRowGripStaging: BodyStaging {
         case (.barOver, .low): near = waist + lumbar * V(0, -0.195, -0.03)
         case (.barUnder, .low): near = waist + lumbar * V(0, -0.185, -0.06)
         case (.rope, .low): near = waist + lumbar * V(0, -0.12, -0.02)
-        case (.close, .low): near = waist + lumbar * V(0, -0.235, -0.03)
+        case (.close, .low): near = waist + lumbar * V(0, -0.265, -0.03)
         // A high row: the hands come right in front of the shoulders, the elbows out to the
         // sides at about shoulder height (ACE high row, Physitrack high cable row).
         case (.barOver, .high): near = waist + thorax * V(0, -0.24, Self.highTop)
@@ -256,7 +264,7 @@ struct SeatedRowGripStaging: BodyStaging {
             case .single:
                 // The grip stands square across the cable, thumb up, the elbow close to the side.
                 across[s] = SeatedRowStaging.axes(centre, pulley: rim).grip * -1
-                poles[s] = thorax * V(-m * 0.15, 1, -0.6 + down)
+                poles[s] = thorax * V(-m * (twists ? 0.45 : 0.15), 1, -0.6 + down)
             case .barOver:
                 // Wide hands, palms down: the elbows travel out to the sides.
                 across[s] = V(-m, 0, 0)
@@ -269,7 +277,7 @@ struct SeatedRowGripStaging: BodyStaging {
             case .close:
                 // Each grip stands square across the cable, its top leaning toward the wheel.
                 across[s] = SeatedRowStaging.axes(centre, pulley: rim).grip * -1
-                poles[s] = thorax * V(-m * 0.25, 1, -0.5 + down)
+                poles[s] = thorax * V(-m * (from == .low && ties == nil ? 0.55 : 0.25), 1, -0.5 + down)
             }
         }
         if flare {

@@ -415,7 +415,9 @@ struct CableStagingTests {
                 // The left arm hangs from its shoulder, nearly straight down.
                 let shoulder = try point(now.frame, "humerus.l"), wrist = try point(now.frame, "hand.l")
                 #expect(shoulder.z - wrist.z > 0.42, "\(id) frame \(i)")
-                #expect(abs(wrist.x - shoulder.x) < 0.14 && abs(wrist.y - shoulder.y) < 0.14, "\(id) frame \(i) \(wrist - shoulder)")
+                // The twisting rows hold it further out, clear of the thigh that the turn brings it over.
+                let out = ["1205", "9875"].contains(id) ? 0.22 : 0.14
+                #expect(abs(wrist.x - shoulder.x) < out && abs(wrist.y - shoulder.y) < 0.14, "\(id) frame \(i) \(wrist - shoulder)")
             }
         }
         // A standing arm works in line with its own wheel.

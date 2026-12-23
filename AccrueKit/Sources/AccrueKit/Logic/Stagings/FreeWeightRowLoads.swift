@@ -70,11 +70,14 @@ struct BentRowStaging: BodyStaging {
     /// A sandbag is thick: it stops higher up the trunk than a bar, in front of the ribs and clear
     /// of the thighs.
     static let bagHigher = V(0, -0.02, 0.06)
+    /// The hands are close together on a plate's rim: it stops a little off the belly, so that the
+    /// forearms stay in front of it.
+    static let plateOff = V(0, -0.035, 0)
     /// The straight arms on a cable, from straight down (degrees, forward is negative), and the
     /// height of the low pulley they point at.
     static let alongCable = -52.0, pulleyHeight = 0.2
     /// The T-bar's handle meets the top of the belly.
-    static let atBelly = V(0, -0.205, -0.035)
+    static let atBelly = V(0, -0.235, -0.035)
 
     let lifter: FreeWeightLifter
     let load: Load
@@ -339,7 +342,7 @@ struct BentRowStaging: BodyStaging {
     /// The body and where each hand goes. `together` keeps both hands on one bar's line.
     static func solve(_ lifter: FreeWeightLifter, _ pose: JointPose, together: Bool, half: Double,
                       progress: [String: FreeWeightRange], beside: V = besideRibs, drawn: Double = FreeWeightRowStaging.drawnIn,
-                      sandbag: Bool = false, tBar: Bool = false, tBarPivot: V? = nil,
+                      sandbag: Bool = false, plate: Bool = false, tBar: Bool = false, tBarPivot: V? = nil,
                       hand: Hand = .over, flare: Double = 0.3, rest: Double? = nil, stands: [String: V] = [:]) -> Solved {
         let body = lifter.body
         var g = body.rotations(pose)
@@ -359,7 +362,7 @@ struct BentRowStaging: BodyStaging {
         if together {
             var high = low
             if let ribs = h["thorax"], let rest = body.head["thorax"] {
-                high = ribs + thorax * (tBar ? atBelly : atRibs - rest + (sandbag ? bagHigher : V(0, 0, 0)))
+                high = ribs + thorax * (tBar ? atBelly : atRibs - rest + (sandbag ? bagHigher : plate ? plateOff : V(0, 0, 0)))
             }
             high.x = 0
             let u = pow(progress["r"]?(pose) ?? 0, way)
@@ -428,7 +431,7 @@ struct BentRowStaging: BodyStaging {
         }
         let half = lifter.half
         let s = Self.solve(lifter, pose, together: together, half: half, progress: progress, beside: beside, drawn: drawn,
-                           sandbag: load == .sandbag, tBar: load == .tBar, tBarPivot: load == .tBar ? anchor : nil, hand: hand, flare: wide ? 0.9 : 0.3, rest: rest, stands: stands)
+                           sandbag: load == .sandbag, plate: load == .plate, tBar: load == .tBar, tBarPivot: load == .tBar ? anchor : nil, hand: hand, flare: wide ? 0.9 : load == .tBar ? 0.7 : 0.3, rest: rest, stands: stands)
         return (s.frame, props(s))
     }
 
@@ -802,7 +805,7 @@ struct SeatedSidesRowStaging: BodyStaging {
 
     /// The kayak bar's half length between the hands, how far in front of the feet its high pulley
     /// is and how high, and the width of the stance.
-    static let kayakHalf = 0.32, kayakPulley = V(0, -0.85, 2.3), kayakStance = 0.13
+    static let kayakHalf = 0.4, kayakPulley = V(0, -0.85, 2.3), kayakStance = 0.13
 
     let body: Body3D
     let seat: SeatedRowGripStaging
@@ -876,7 +879,7 @@ struct SeatedSidesRowStaging: BodyStaging {
 
     func frame(_ pose: JointPose) -> (body: BodyFrame, props: [PropPiece]) {
         var pose = pose
-        if mode == .band, let blade = pose.scapula?.protraction {
+        if mode != .kayak, let blade = pose.scapula?.protraction {
             // The blade of the long arm stays forward while the other arm rows.
             let (r, l) = (progress["r"]?(pose) ?? 0, progress["l"]?(pose) ?? 0)
             pose.angles["scapProtractionL"] = l > r ? blade : planted
@@ -907,7 +910,7 @@ struct SeatedSidesRowStaging: BodyStaging {
             let lateral = max(0, Self.kayakHalf - abs(so.x - sw.x) / 2)
             let far = centre + (aim - centre).unit * max(0.1, reach * reach - lateral * lateral).squareRoot()
             let start = far + V(-m * Self.kayakHalf, 0, 0)
-            let target = mix(start, sw + thorax * V(-m * 0.05, -0.1, -0.2), k)
+            let target = mix(start, sw + thorax * V(-m * 0.12, -0.2, -0.17), k)
             // The long arm's height at which the two hands are a bar's length apart.
             let dir = (far + V(m * Self.kayakHalf, 0, 0) - so).unit
             let level = V(dir.x, -hypot(dir.y, dir.z), 0)
@@ -948,7 +951,7 @@ struct SeatedSidesRowStaging: BodyStaging {
                 let line = (anchor - at).unit
                 let upright = (V(0, 0, -1) + line * line.z).unit
                 across[s] = upright
-                poles[s] = thorax * V(-m * 0.15, 1, -0.6)
+                poles[s] = thorax * V(-m * 0.45, 1, -0.6)
                 let a = at - upright * 0.065, b = at + upright * 0.065
                 p.append(Plan.rod(a, b, SeatedRowStaging.gripRadius, .dark))
                 if mode == .band {
@@ -1062,7 +1065,7 @@ struct ChestCableRowStaging: BodyStaging {
         if oneArm, let shoulder = h["humerus.l"] {
             // A grip on a post under the left shoulder. The elbow is bent, so the hand stays on
             // the grip as the shoulder blades move and when the chest comes off the pad.
-            let at = shoulder + V(0.02, 0, -body.reach("l", l, bend: 76))
+            let at = shoulder + V(0.02, 0, -body.reach("l", l, bend: 94))
             rest = at
             p.append(Plan.rod(at - V(0, 0.07, 0), at + V(0, 0.07, 0), 0.016, .dark))
             p.append(Plan.rod(at + V(0.03, 0, 0), V(at.x + 0.03, at.y, 0), 0.02, .metal))

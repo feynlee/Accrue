@@ -882,8 +882,8 @@
           "fix": "Keep your chest on the pad the whole rep; use less weight.",
           "why": "Momentum moves the work from the back to the hips and loads the lower back with each jerk.",
           "pose": {
-            "trunk": -25,
-            "hipFlex": -25
+            "trunk": -20,
+            "hipFlex": -20
           },
           "phase": "Squeeze",
           "detect": {
@@ -1170,8 +1170,8 @@
           "fix": "Keep your chest on the pad the whole rep; use less weight.",
           "why": "Momentum moves the work from the back to the hips and loads the lower back with each jerk.",
           "pose": {
-            "trunk": -25,
-            "hipFlex": -25
+            "trunk": -20,
+            "hipFlex": -20
           },
           "phase": "Squeeze",
           "detect": {
@@ -1713,8 +1713,8 @@
           "fix": "Keep your chest on the pad the whole rep; use less weight.",
           "why": "Momentum moves the work from the back to the hips and loads the lower back with each jerk.",
           "pose": {
-            "trunk": -25,
-            "hipFlex": -25
+            "trunk": -20,
+            "hipFlex": -20
           },
           "phase": "Squeeze",
           "detect": {
@@ -6634,8 +6634,8 @@
           "fix": "Keep the arms long and still; move only the shoulder blades, a few centimetres.",
           "why": "Bending the elbows turns the drill into a short row, and the shoulder blades move less.",
           "pose": {
-            "elbowFlex": 45,
-            "shoulderFlex": -20,
+            "elbowFlex": 70,
+            "shoulderFlex": -10,
             "scapula": {
               "protraction": 0.5
             }
@@ -7374,7 +7374,7 @@
           "elbowFlexL": 8,
           "forearmL": 0,
           "trunkRot": 0,
-          "note": "Same halfway position on the way back; the twist comes from the waist, not the hips.",
+          "note": "Same halfway position on the way back; the turn comes mostly from the waist, the feet stay put.",
           "refs": [
             "weighttraining-twistrow",
             "exrx-twisthighrow",
@@ -7656,7 +7656,7 @@
           "elbowFlexL": 8,
           "forearmL": 0,
           "trunkRot": 12,
-          "note": "Same halfway position on the way back; the twist comes from the waist, not the hips.",
+          "note": "Same halfway position on the way back; the turn comes mostly from the waist, the feet stay put.",
           "refs": [
             "loadmuscle-vbartwistrow"
           ]
@@ -8133,7 +8133,7 @@
             "upRot": 12
           },
           "shoulderFlexL": 0,
-          "shoulderAbdL": 6,
+          "shoulderAbdL": 12,
           "elbowFlexL": 8,
           "forearmL": 0,
           "note": "Standing tall, knees soft; the working arm long toward the pulley or band anchor, the free arm relaxed at the side.",
@@ -8159,7 +8159,7 @@
             "upRot": 5
           },
           "shoulderFlexL": 0,
-          "shoulderAbdL": 6,
+          "shoulderAbdL": 12,
           "elbowFlexL": 8,
           "forearmL": 0,
           "note": "Halfway: shoulder blade back first, elbow close to the side; hips and chest stay square.",
@@ -8184,7 +8184,7 @@
             "upRot": 0
           },
           "shoulderFlexL": 0,
-          "shoulderAbdL": 6,
+          "shoulderAbdL": 12,
           "elbowFlexL": 8,
           "forearmL": 0,
           "note": "Handle beside the waist, elbow just behind the body; no twist toward the working side.",
@@ -8209,7 +8209,7 @@
             "upRot": 0
           },
           "shoulderFlexL": 0,
-          "shoulderAbdL": 6,
+          "shoulderAbdL": 12,
           "elbowFlexL": 8,
           "forearmL": 0
         },
@@ -8230,7 +8230,7 @@
             "upRot": 5
           },
           "shoulderFlexL": 0,
-          "shoulderAbdL": 6,
+          "shoulderAbdL": 12,
           "elbowFlexL": 8,
           "forearmL": 0,
           "note": "Same halfway position on the way back; the trunk does not turn to follow the handle.",
@@ -8254,7 +8254,7 @@
             "upRot": 12
           },
           "shoulderFlexL": 0,
-          "shoulderAbdL": 6,
+          "shoulderAbdL": 12,
           "elbowFlexL": 8,
           "forearmL": 0
         },
@@ -8274,7 +8274,7 @@
             "upRot": 12
           },
           "shoulderFlexL": 0,
-          "shoulderAbdL": 6,
+          "shoulderAbdL": 12,
           "elbowFlexL": 8,
           "forearmL": 0
         }
@@ -9100,9 +9100,9 @@
           "elbowFlex": 5,
           "forearm": 0,
           "scapula": {
-            "protraction": 0.7,
-            "elevation": 0.1,
-            "upRot": 10
+            "protraction": -0.5,
+            "elevation": 0.0,
+            "upRot": 4
           },
           "shoulderFlexL": 30,
           "shoulderAbdL": 12,
@@ -9120,9 +9120,9 @@
           "elbowFlex": 5,
           "forearm": 0,
           "scapula": {
-            "protraction": 0.7,
-            "elevation": 0.1,
-            "upRot": 10
+            "protraction": -0.9,
+            "elevation": -0.1,
+            "upRot": 0
           },
           "shoulderFlexL": -35,
           "shoulderAbdL": 15,
@@ -9146,9 +9146,9 @@
           "elbowFlex": 5,
           "forearm": 0,
           "scapula": {
-            "protraction": 0.7,
-            "elevation": 0.1,
-            "upRot": 10
+            "protraction": -0.5,
+            "elevation": 0.0,
+            "upRot": 4
           },
           "shoulderFlexL": 30,
           "shoulderAbdL": 12,
@@ -9451,9 +9451,9 @@
           "elbowFlex": 5,
           "forearm": 0,
           "scapula": {
-            "protraction": 0.7,
-            "elevation": 0.1,
-            "upRot": 10
+            "protraction": -0.5,
+            "elevation": 0.0,
+            "upRot": 4
           },
           "shoulderFlexL": 30,
           "shoulderAbdL": 12,
@@ -9472,9 +9472,9 @@
           "elbowFlex": 5,
           "forearm": 0,
           "scapula": {
-            "protraction": 0.7,
-            "elevation": 0.1,
-            "upRot": 10
+            "protraction": -0.9,
+            "elevation": -0.1,
+            "upRot": 0
           },
           "shoulderFlexL": -35,
           "shoulderAbdL": 15,
@@ -9499,9 +9499,9 @@
           "elbowFlex": 5,
           "forearm": 0,
           "scapula": {
-            "protraction": 0.7,
-            "elevation": 0.1,
-            "upRot": 10
+            "protraction": -0.5,
+            "elevation": 0.0,
+            "upRot": 4
           },
           "shoulderFlexL": 30,
           "shoulderAbdL": 12,
@@ -11858,9 +11858,9 @@
           "elbowFlex": 5,
           "forearm": 0,
           "scapula": {
-            "protraction": 0.7,
-            "elevation": 0.1,
-            "upRot": 10
+            "protraction": -0.5,
+            "elevation": 0.0,
+            "upRot": 4
           },
           "shoulderFlexL": 30,
           "shoulderAbdL": 12,
@@ -11878,9 +11878,9 @@
           "elbowFlex": 5,
           "forearm": 0,
           "scapula": {
-            "protraction": 0.7,
-            "elevation": 0.1,
-            "upRot": 10
+            "protraction": -0.9,
+            "elevation": -0.1,
+            "upRot": 0
           },
           "shoulderFlexL": -35,
           "shoulderAbdL": 15,
@@ -11904,9 +11904,9 @@
           "elbowFlex": 5,
           "forearm": 0,
           "scapula": {
-            "protraction": 0.7,
-            "elevation": 0.1,
-            "upRot": 10
+            "protraction": -0.5,
+            "elevation": 0.0,
+            "upRot": 4
           },
           "shoulderFlexL": 30,
           "shoulderAbdL": 12,
@@ -13284,7 +13284,7 @@
           },
           "note": "Hinged about 45 degrees or more, back flat, chest square to the floor; a weight hangs on a long arm under each shoulder.",
           "refs": [
-            "fitwill-twistrow"
+            "fitwill-alttwistrow"
           ]
         },
         {
@@ -13311,7 +13311,7 @@
           },
           "note": "Halfway: right blade back, elbow close; the chest starts to turn right a little, the left arm long.",
           "refs": [
-            "fitwill-twistrow"
+            "fitwill-alttwistrow"
           ],
           "trunkRot": 10
         },
@@ -13339,7 +13339,7 @@
           },
           "note": "Right weight beside the lower ribs, chest turned about 20 degrees to the right; hips stay square.",
           "refs": [
-            "fitwill-twistrow"
+            "fitwill-alttwistrow"
           ],
           "trunkRot": 20
         },
@@ -13390,7 +13390,7 @@
           },
           "note": "Lower the right weight as the chest turns back to square.",
           "refs": [
-            "fitwill-twistrow"
+            "fitwill-alttwistrow"
           ],
           "trunkRot": 10
         },
@@ -13418,7 +13418,7 @@
           },
           "note": "Both arms long, chest square again before the left side.",
           "refs": [
-            "fitwill-twistrow"
+            "fitwill-alttwistrow"
           ]
         },
         {
@@ -13445,7 +13445,7 @@
           "phase": "Other pull",
           "note": "Halfway on the left: the chest starts to turn left, the right arm long.",
           "refs": [
-            "fitwill-twistrow"
+            "fitwill-alttwistrow"
           ],
           "trunkRot": -10
         },
@@ -13473,7 +13473,7 @@
           },
           "note": "Left weight beside the lower ribs, chest turned about 20 degrees to the left; hips square.",
           "refs": [
-            "fitwill-twistrow"
+            "fitwill-alttwistrow"
           ],
           "trunkRot": -20
         },
@@ -13524,7 +13524,7 @@
           "phase": "Other lower",
           "note": "Lower the left weight as the chest turns back to square.",
           "refs": [
-            "fitwill-twistrow"
+            "fitwill-alttwistrow"
           ],
           "trunkRot": -10
         },
@@ -13568,9 +13568,9 @@
         {
           "joint": "turn",
           "cue": "Turn the chest only a little toward the rowing arm.",
-          "why": "A small turn adds the obliques; a big twist takes the work off the back.",
+          "why": "The small turn adds the obliques; the hips stay square, so the back and the arm still do most of the pull.",
           "refs": [
-            "fitwill-twistrow"
+            "fitwill-alttwistrow"
           ]
         },
         {
@@ -14387,9 +14387,9 @@
         },
         {
           "id": "shrug",
-          "name": "Shoulders shrug",
-          "looks": "Shoulders ride up toward the ears at the top instead of squeezing back.",
-          "fix": "Pull your shoulder blades back and down, elbows toward your hips.",
+          "name": "Shoulder shrugs",
+          "looks": "The working shoulder rides up toward the ear at the top instead of squeezing back.",
+          "fix": "Pull your shoulder blade back and down, elbow toward your hip.",
           "why": "The shrug works the upper trapezius most; a row is for the lats and the middle back.",
           "pose": {
             "scapula": {
@@ -14726,9 +14726,9 @@
         },
         {
           "id": "shrug",
-          "name": "Shoulders shrug",
-          "looks": "Shoulders ride up toward the ears at the top instead of squeezing back.",
-          "fix": "Pull your shoulder blades back and down, elbows toward your hips.",
+          "name": "Shoulder shrugs",
+          "looks": "The working shoulder rides up toward the ear at the top instead of squeezing back.",
+          "fix": "Pull your shoulder blade back and down, elbow toward your hip.",
           "why": "The shrug works the upper trapezius most; a row is for the lats and the middle back.",
           "pose": {
             "scapula": {
@@ -16798,6 +16798,11 @@
       "key": "exrx-twisthighrow",
       "cite": "ExRx.net. Cable twisting standing high row. Accessed 2026-12-22.",
       "url": "https://exrx.net/WeightExercises/BackGeneral/CBStandingTwistingHighRow"
+    },
+    {
+      "key": "fitwill-alttwistrow",
+      "cite": "Fitwill. Kettlebell bent over alternate twist row. Accessed 2026-12-23.",
+      "url": "https://fitwill.app/exercise/5867/kettlebell-bent-over-alternate-twist-row"
     }
   ],
   "confidence": "medium"
