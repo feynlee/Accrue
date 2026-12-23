@@ -26,6 +26,7 @@ dump=$OUT/dump-$name.json
 if [ -z "${REUSE:-}" ] || [ ! -s "$dump" ]; then
   in=$wt/AccrueKit/.build/scan-$$.json
   docker run --rm -e BODY_DUMP=/pkg/.build/scan-$$.json -e BODY_DUMP_IDS="$ids" -e BODY_DUMP_POSTURES=1 \
+    -e BODY_DUMP_FAULTS=1 -e BODY_DUMP_MOVES=1 \
     ${VARIATION:+-e BODY_DUMP_VARIATION="$VARIATION"} -v "$wt/AccrueKit":/pkg -w /pkg swift:6.1-noble \
     swift test --filter BodyPropsTests/dumpForRenderer > "$OUT/swift-$name.log" 2>&1 || { tail -20 "$OUT/swift-$name.log"; exit 3; }
   [ -s "$in" ] || { echo "the dump is empty, see $OUT/swift-$name.log"; exit 3; }
