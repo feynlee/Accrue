@@ -412,6 +412,17 @@ struct PushUpStaging: BodyStaging {
             let hung = weight["r"]! + weight["l"]!
             let lie = min(1, max(0, key("lie")))
             if hung > 0.01 { turn = Self.root(near: trunk) { miss($0, at) } }
+            if sway != 0, setup.hand == .palm {
+                // The shoulders go over one hand. The other arm must still reach the floor: the
+                // body goes down until it does, and the bent arm bends more.
+                func short(_ deg: Double) -> Double {
+                    let t = turned(deg)
+                    return sides.filter { weight[$0]! > 0.99 }.map { (s: String) -> Double in
+                        (at + t * (shape.shoulder(s) - shape.pivot) - spots[s]!.target).length - body.armSpan(s, bend: 2)
+                    }.max() ?? 0
+                }
+                if short(turn) > 0.001 { turn = Self.root(near: turn, short) }
+            }
             if lie > 0 || hung <= 0.01 {
                 // Down on the floor: the chest touches it.
                 let down = Self.root(near: 86) { (deg: Double) -> Double in
@@ -454,6 +465,22 @@ struct PushUpStaging: BodyStaging {
             } else {
                 // The foot stands upright on its toes: no lean to the side.
                 want = V(x, 0, pivot.z) - turn * (rToe - rAnkle)
+                if value(pose, "sway", "r", 0) != 0 {
+                    // Shoulders over one hand turn the hips a little. The heel moves over the toes,
+                    // so the leg keeps the length that its knee bend gives.
+                    let upright = turn, leg = (ankle - hip).length
+                    func off(_ deg: Double) -> Double {
+                        (V(x, 0, pivot.z) - M.x(deg) * upright * (rToe - rAnkle) - hip).length - leg
+                    }
+                    var tilt = 0.0
+                    for _ in 0..<5 {
+                        let slope = (off(tilt + 0.5) - off(tilt - 0.5))
+                        guard abs(slope) > 1e-5 else { break }
+                        tilt = max(-16, min(16, tilt - off(tilt) / slope))
+                    }
+                    turn = M.x(tilt) * upright
+                    want = V(x, 0, pivot.z) - turn * (rToe - rAnkle)
+                }
             }
             want = mix(ankle, want, share)
             let line = (ankle - hip).unit

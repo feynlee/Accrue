@@ -4270,7 +4270,7 @@
           "footX": 14,
           "elbowFlexL": 8,
           "shoulderAbdL": 80,
-          "sway": 19
+          "sway": 15
         },
         {
           "t": 1.0,
@@ -4372,7 +4372,7 @@
           "why": "Then it is only a wide push-up.",
           "phase": "Right",
           "pose": {
-            "sway": -19,
+            "sway": -15,
             "elbowFlexL": 85,
             "shoulderAbdL": -25
           },
@@ -4454,7 +4454,7 @@
           "footX": 14,
           "elbowFlexL": 8,
           "shoulderAbdL": 80,
-          "sway": 19
+          "sway": 15
         },
         {
           "t": 0.5,
@@ -4510,7 +4510,7 @@
           "footX": 14,
           "elbowFlexL": 100,
           "shoulderAbdL": 50,
-          "sway": -19
+          "sway": -15
         },
         {
           "t": 1.0,
@@ -4620,7 +4620,7 @@
           "why": "Then it is only a wide push-up.",
           "phase": "Right",
           "pose": {
-            "sway": -19,
+            "sway": -15,
             "elbowFlexL": 85,
             "shoulderAbdL": -25
           },
