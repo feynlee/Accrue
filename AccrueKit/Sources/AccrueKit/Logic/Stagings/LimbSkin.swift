@@ -32,6 +32,8 @@ enum LimbSkin {
     ]
     /// The height at which the rib cage carries the skin, not the pelvis.
     static let waist = 1.02
+    /// Past the end of a table the skin closes like a dome this high (metres), so nothing jumps when a limb passes it.
+    static let dome = 0.06
     /// How deep the middle line of an upper arm that lies against the ribs may be.
     static let upperArm = 0.018
     /// The same for a fist, whose middle is some 4 cm under its skin.
@@ -85,10 +87,12 @@ extension Body3D {
         for (bone, from, to) in [("pelvis", LimbSkin.low, LimbSkin.waist), ("thorax", LimbSkin.waist, 1.42)] {
             guard let at = h[bone], let rest = head[bone], let turn = g[bone] else { continue }
             let q = rest + turn.t * (p - at)
-            guard q.z >= from - 0.02, q.z <= to + 0.02 else { continue }
+            let under: Double = bone == "pelvis" ? max(0, from - 0.02 - q.z) : 0
+            guard q.z >= from - 0.02 || under > 0 && under < 2 * LimbSkin.dome, q.z <= to + 0.02 else { continue }
             let angle = atan2(abs(q.x), -q.y) * 180 / .pi
             let skin = LimbSkin.between(LimbSkin.trunk, (q.z - LimbSkin.low) / LimbSkin.step, angle / 15, round: false)
-            deepest = max(deepest ?? -.infinity, skin - (q.x * q.x + q.y * q.y).squareRoot())
+            let past: Double = under / LimbSkin.dome * skin
+            deepest = max(deepest ?? -.infinity, skin - (q.x * q.x + q.y * q.y + past * past).squareRoot())
         }
         return deepest
     }
@@ -98,13 +102,16 @@ extension Body3D {
     func depthInThigh(_ p: V, _ s: String, _ g: [String: M], _ h: [String: V]) -> Double? {
         guard let at = h["femur.\(s)"], let rest = head["femur.\(s)"], let knee = head["shin.\(s)"], let turn = g["femur.\(s)"] else { return nil }
         let along = knee - rest, line = along.unit, d = turn.t * (p - at), share = d.dot(line) / along.length
-        guard share > -0.1, share < 1.05 else { return nil }
+        let past: Double = max(0, (share - 1.05) * along.length, (-0.1 - share) * along.length)
+        guard past < 2 * LimbSkin.dome else { return nil }
         let m = s == "r" ? 1.0 : -1.0
         let front = (Self.forward - line * Self.forward.dot(line)).unit, outer = (V(-m, 0, 0) - line * -m * line.x)
         let off = d - line * d.dot(line)
         var angle = atan2(off.dot(outer.unit), off.dot(front)) * 180 / .pi
         if angle < 0 { angle += 360 }
-        return LimbSkin.between(LimbSkin.thigh, share * 10 - 1, angle / 20, round: true) - off.length
+        let skin: Double = LimbSkin.between(LimbSkin.thigh, share * 10 - 1, angle / 20, round: true)
+        let beyond: Double = past / LimbSkin.dome * skin
+        return skin - (off.length * off.length + beyond * beyond).squareRoot()
     }
 
     /// The middle line of the forearm of side `s`, from near the elbow to the middle of the fist.
@@ -155,21 +162,40 @@ extension Body3D {
         return max(deepest(Array(line.prefix(12))) + rest, deepest(Array(line.suffix(2))) + rest - LimbSkin.fist, deepest(upper) - LimbSkin.upperArm)
     }
 
+    /// The bones of the arm of side `s`: the upper arm, the forearm, the hand and the fingers.
+    static func isArm(_ bone: String, _ s: String) -> Bool {
+        guard bone.hasSuffix(".\(s)") else { return false }
+        if ["humerus", "ulna", "radius", "hand", "fore"].contains(where: { bone.hasPrefix($0) }) { return true }
+        return bone.first == "f" && bone.dropFirst().first?.isNumber == true
+    }
+
+    /// 1 for a hand at `p` beside or on the thigh of side `s`, 0 for one well inside its line (between the legs),
+    /// as seen from the front.
+    func besideThigh(_ p: V, _ s: String, _ h: [String: V]) -> Double {
+        guard let hip = h["femur.\(s)"], let knee = h["shin.\(s)"] else { return 1 }
+        let line = knee - hip, k = min(1, max(0, (p - hip).dot(line) / line.dot(line)))
+        return min(1, max(0, (abs(p.x) - abs((hip + line * k).x) + 0.08) / 0.06))
+    }
+
     /// Lifts the arm of side `s` that holds nothing out to the side, from the shoulder, only as far as takes it
     /// out of the trunk and the thigh: beside the body, an arm hangs outside the thigh.
     func clearArm(_ s: String, _ g: inout [String: M], _ h: [String: V]) {
-        let m = s == "r" ? 1.0 : -1.0, axis = (g["thorax"] ?? .identity) * V(0, 1, 0)
-        let arm = g.keys.filter { bone in
-            bone.hasSuffix(".\(s)") && (["humerus", "ulna", "radius", "hand"].contains { bone.hasPrefix($0) } || bone.first == "f" && bone.dropFirst().first?.isNumber == true)
-        }
+        guard let shoulder = h["humerus.\(s)"], let fist = forearmLine(s, g, h).last else { return }
+        // From where the arm points toward the side, so an arm that reaches forward swings out and does not roll.
+        // An arm that hangs between the legs stays there.
+        let beside: Double = besideThigh(fist, s, h)
+        guard beside > 0 else { return }
+        let side: V = (g["thorax"] ?? .identity) * V(s == "r" ? -1 : 1, 0, 0), axis: V = (fist - shoulder).cross(side)
+        guard axis.length > 0.05 else { return }
+        let arm = g.keys.filter { Self.isArm($0, s) }
         let start = g
         func lifted(_ a: Double) -> [String: M] {
             var t = start
-            let turn = M.axis(axis, m * a)
+            let turn = M.axis(axis.unit, a)
             for bone in arm { t[bone] = turn * (start[bone] ?? .identity) }
             return t
         }
         let a = LimbSkin.least(45, limit: -0.03, from: -0.02) { armInBody(s, lifted($0), h) }
-        if a > 0 { g = lifted(a) }
+        if a > 0 { g = lifted(a * beside) }
     }
 }

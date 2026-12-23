@@ -35,6 +35,8 @@ struct CablePullThroughStaging: BodyStaging {
     /// The bend of the long arms, in degrees, and how far outside the skin of the hips the middle line of
     /// each forearm stays (metres): the arm touches the front of the hips and does not go into it.
     static let soft = 9.0, onSkin = 0.012
+    /// How far forward of the groin's room the hands are, standing tall (metres).
+    static let lead = 0.08
     /// How much higher than the shared kneeling posture the shins lie, so their skin is on the floor.
     static let shinUp = 0.034
     /// How much the groin presses the kneeling lifter's rope down, at its swivel.
@@ -180,7 +182,9 @@ struct CablePullThroughStaging: BodyStaging {
                                       thumbsIn: false, &t, h, root: root)
                 return max(body.forearmInTrunk("r", t, h), body.forearmInThigh("r", t, h))
             }
-            hands = fists(out)
+            // Standing up, they start forward before the hips come through, so they do not jump.
+            let k: Double = kneel ? 0 : min(1, max(0, (0.6 - depth) / 0.3))
+            hands = fists(max(out, Self.lead * k * k * (3 - 2 * k)))
         }
         // Palms face each other; the rope comes up between the legs into the little-finger
         // side of each fist and its knobs stand out beyond the thumbs.
