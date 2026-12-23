@@ -11329,6 +11329,8 @@
             "upRot": 20
           },
           "elbowFlexL": 4,
+          "shoulderFlexL": 90,
+          "shoulderAbdL": 0,
           "note": "Both arms straight, one dumbbell over each shoulder, palms facing.",
           "refs": [
             "ace-lyingtriceps",
@@ -11354,6 +11356,8 @@
             "upRot": 20
           },
           "elbowFlexL": 4,
+          "shoulderFlexL": 90,
+          "shoulderAbdL": 0,
           "note": "The right dumbbell is beside the head. The left arm waits.",
           "refs": [
             "ace-lyingtriceps",
@@ -11379,6 +11383,8 @@
             "upRot": 20
           },
           "elbowFlexL": 4,
+          "shoulderFlexL": 90,
+          "shoulderAbdL": 0,
           "note": "Both arms straight again before the change of side.",
           "refs": [
             "ace-lyingtriceps",
@@ -11404,6 +11410,8 @@
             "upRot": 20
           },
           "elbowFlexL": 112,
+          "shoulderFlexL": 90,
+          "shoulderAbdL": 0,
           "note": "The left dumbbell is beside the head. The right arm waits.",
           "refs": [
             "ace-lyingtriceps",
@@ -11427,7 +11435,9 @@
             "elevation": 0,
             "upRot": 20
           },
-          "elbowFlexL": 4
+          "elbowFlexL": 4,
+          "shoulderFlexL": 90,
+          "shoulderAbdL": 0
         }
       ],
       "seconds": 6
@@ -15110,6 +15120,8 @@
             "upRot": 0
           },
           "elbowFlexL": 90,
+          "shoulderFlexL": -16,
+          "shoulderAbdL": 14,
           "note": "Both upper arms level beside the trunk, elbows bent about 90°.",
           "refs": [
             "ace-kickback"
@@ -15137,6 +15149,8 @@
             "upRot": 0
           },
           "elbowFlexL": 90,
+          "shoulderFlexL": -16,
+          "shoulderAbdL": 14,
           "note": "The right forearm is level behind you. The left arm waits.",
           "refs": [
             "ace-kickback"
@@ -15164,6 +15178,8 @@
             "upRot": 0
           },
           "elbowFlexL": 90,
+          "shoulderFlexL": -16,
+          "shoulderAbdL": 14,
           "note": "Both elbows bent again before the change of side.",
           "refs": [
             "ace-kickback"
@@ -15191,6 +15207,8 @@
             "upRot": 0
           },
           "elbowFlexL": 4,
+          "shoulderFlexL": -16,
+          "shoulderAbdL": 14,
           "note": "The left forearm is level behind you. The right arm waits.",
           "refs": [
             "ace-kickback"
@@ -15216,7 +15234,9 @@
             "elevation": -0.1,
             "upRot": 0
           },
-          "elbowFlexL": 90
+          "elbowFlexL": 90,
+          "shoulderFlexL": -16,
+          "shoulderAbdL": 14
         }
       ],
       "seconds": 6
@@ -15334,6 +15354,8 @@
             "upRot": 0
           },
           "elbowFlexL": 90,
+          "shoulderFlexL": -28,
+          "shoulderAbdL": 27,
           "note": "Both upper arms level beside the trunk, elbows bent about 90°.",
           "refs": [
             "bb-seatedkickback",
@@ -15360,6 +15382,8 @@
             "upRot": 0
           },
           "elbowFlexL": 90,
+          "shoulderFlexL": -28,
+          "shoulderAbdL": 27,
           "note": "The right forearm is level behind you. The left arm waits.",
           "refs": [
             "bb-seatedkickback",
@@ -15386,6 +15410,8 @@
             "upRot": 0
           },
           "elbowFlexL": 90,
+          "shoulderFlexL": -28,
+          "shoulderAbdL": 27,
           "note": "Both elbows bent again before the change of side.",
           "refs": [
             "bb-seatedkickback",
@@ -15412,6 +15438,8 @@
             "upRot": 0
           },
           "elbowFlexL": 4,
+          "shoulderFlexL": -28,
+          "shoulderAbdL": 27,
           "note": "The left forearm is level behind you. The right arm waits.",
           "refs": [
             "bb-seatedkickback",
@@ -15436,7 +15464,9 @@
             "elevation": -0.1,
             "upRot": 0
           },
-          "elbowFlexL": 90
+          "elbowFlexL": 90,
+          "shoulderFlexL": -28,
+          "shoulderAbdL": 27
         }
       ],
       "seconds": 6
@@ -15593,6 +15623,8 @@
             "upRot": 50
           },
           "elbowFlexL": 4,
+          "shoulderFlexL": 172,
+          "shoulderAbdL": 2,
           "note": "Both arms straight overhead, one dumbbell in each hand, palms facing.",
           "refs": [
             "wtguide-seatedoverhead",
@@ -15618,6 +15650,8 @@
             "upRot": 50
           },
           "elbowFlexL": 4,
+          "shoulderFlexL": 172,
+          "shoulderAbdL": 2,
           "note": "The right forearm is just below level, behind the head. The left arm waits.",
           "refs": [
             "wtguide-seatedoverhead",
@@ -15643,6 +15677,8 @@
             "upRot": 50
           },
           "elbowFlexL": 4,
+          "shoulderFlexL": 172,
+          "shoulderAbdL": 2,
           "note": "Both arms straight again before the change of side.",
           "refs": [
             "wtguide-seatedoverhead",
@@ -15668,6 +15704,8 @@
             "upRot": 50
           },
           "elbowFlexL": 116,
+          "shoulderFlexL": 172,
+          "shoulderAbdL": 2,
           "note": "The left forearm is just below level, behind the head. The right arm waits.",
           "refs": [
             "wtguide-seatedoverhead",
@@ -15691,7 +15729,9 @@
             "elevation": 0.4,
             "upRot": 50
           },
-          "elbowFlexL": 4
+          "elbowFlexL": 4,
+          "shoulderFlexL": 172,
+          "shoulderAbdL": 2
         }
       ],
       "seconds": 6
@@ -18949,26 +18989,6 @@
           "phase": "Bottom",
           "detect": {
             "metric": "elbowOut",
-            "bad": "> 15"
-          },
-          "refs": [
-            "fitwill-7864",
-            "wtguide-seatedoverhead"
-          ]
-        },
-        {
-          "id": "elbows-drop",
-          "name": "Elbows drop forward",
-          "looks": "The upper arms come down in front of your face.",
-          "fix": "Keep your upper arms beside your head.",
-          "why": "The shoulders then move the weight and the long head is not stretched.",
-          "pose": {
-            "shoulderFlex": -42,
-            "elbowFlex": -25
-          },
-          "phase": "Bottom",
-          "detect": {
-            "metric": "upperArmMove",
             "bad": "> 15"
           },
           "refs": [
