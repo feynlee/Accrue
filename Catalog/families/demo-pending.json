@@ -84,5 +84,17 @@
  "9510": "pull-up: partner-assisted pull-up: the partner is not drawn, so the help is not visible",
  "1401": "pull-up: muscle-up on a vertical bar: the setup is not clear and no source defines it",
  "4726": "pull-up: commando pull-up: on the second side the back elbow bends to about 160 degrees, more than a person can",
- "4782": "pull-up: seated commando pull-up: the toes go into the front stand of the bar at the top, and on the second side the back elbow bends to about 154 degrees, more than a person can"
+ "4782": "pull-up: seated commando pull-up: the toes go into the front stand of the bar at the top, and on the second side the back elbow bends to about 154 degrees, more than a person can",
+ "1591": "box-jump: moved here from squat; not checked in this family yet",
+ "3365": "single-leg-squat: moved here from squat; not checked in this family yet",
+ "4256": "step-up: moved here from squat; not checked in this family yet",
+ "6744": "hip-abduction: moved here from squat; not checked in this family yet",
+ "4629": "row: moved here from squat; not checked in this family yet",
+ "2943": "hip-abduction: moved here from bench-press; not checked in this family yet",
+ "10553": "punch: moved here from bench-press; not checked in this family yet",
+ "10594": "punch: moved here from bench-press; not checked in this family yet",
+ "4329": "push-up: moved here from bench-press; not checked in this family yet",
+ "4237": "overhead-press: moved here from bench-press; not checked in this family yet",
+ "0316": "chest-fly: moved here from bench-press; not checked in this family yet",
+ "9515": "back-extension: moved here from deadlift; not checked in this family yet"
 }
