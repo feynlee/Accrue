@@ -107,7 +107,7 @@
       "why": "The hips have no bend left, so the lower back bends under the load.",
       "phase": "Bottom",
       "pose": {
-        "lumbar": 45
+        "lumbar": 34
       },
       "detect": {
         "metric": "lumbar",
@@ -342,7 +342,7 @@
           "why": "The hips have no bend left, so the lower back bends under the load.",
           "phase": "Bottom",
           "pose": {
-            "lumbar": 45
+            "lumbar": 34
           },
           "detect": {
             "metric": "lumbar",
@@ -838,7 +838,7 @@
           "why": "The hips have no bend left, so the lower back bends under the load.",
           "phase": "Bottom",
           "pose": {
-            "lumbar": 45
+            "lumbar": 34
           },
           "detect": {
             "metric": "lumbar",
@@ -1071,7 +1071,7 @@
           "why": "The hips have no bend left, so the lower back bends under the load.",
           "phase": "Bottom",
           "pose": {
-            "lumbar": 45
+            "lumbar": 34
           },
           "detect": {
             "metric": "lumbar",
@@ -1327,7 +1327,7 @@
           "why": "The hips have no bend left, so the lower back bends under the load.",
           "phase": "Bottom",
           "pose": {
-            "lumbar": 45
+            "lumbar": 34
           },
           "detect": {
             "metric": "lumbar",
@@ -1552,7 +1552,7 @@
           "why": "The hips have no bend left, so the lower back bends under the load.",
           "phase": "Bottom",
           "pose": {
-            "lumbar": 45
+            "lumbar": 34
           },
           "detect": {
             "metric": "lumbar",
@@ -1806,7 +1806,7 @@
           "why": "The hips have no bend left, so the lower back bends under the load.",
           "phase": "Bottom, right leg",
           "pose": {
-            "lumbar": 45
+            "lumbar": 34
           },
           "detect": {
             "metric": "lumbar",
@@ -2144,7 +2144,7 @@
           "why": "The hips have no bend left, so the lower back bends under the load.",
           "phase": "Start",
           "pose": {
-            "lumbar": 45
+            "lumbar": 34
           },
           "detect": {
             "metric": "lumbar",
@@ -2582,7 +2582,7 @@
           "why": "The hips have no bend left, so the lower back bends under the load.",
           "phase": "Start",
           "pose": {
-            "lumbar": 45
+            "lumbar": 34
           },
           "detect": {
             "metric": "lumbar",
@@ -2835,7 +2835,7 @@
           "why": "The hips have no bend left, so the lower back bends under the load.",
           "phase": "Right return",
           "pose": {
-            "lumbar": 45
+            "lumbar": 34
           },
           "detect": {
             "metric": "lumbar",
@@ -3122,7 +3122,7 @@
           "why": "The hips have no bend left, so the lower back bends under the load.",
           "phase": "Start",
           "pose": {
-            "lumbar": 45
+            "lumbar": 34
           },
           "detect": {
             "metric": "lumbar",
@@ -3367,7 +3367,7 @@
           "why": "The hips have no bend left, so the lower back bends under the load.",
           "phase": "Start",
           "pose": {
-            "lumbar": 45
+            "lumbar": 34
           },
           "detect": {
             "metric": "lumbar",
@@ -3621,7 +3621,7 @@
           "why": "The hips have no bend left, so the lower back bends under the load.",
           "phase": "Bottom",
           "pose": {
-            "lumbar": 45
+            "lumbar": 34
           },
           "detect": {
             "metric": "lumbar",
@@ -3847,7 +3847,7 @@
           "why": "The hips have no bend left, so the lower back bends under the load.",
           "phase": "Start",
           "pose": {
-            "lumbar": 45
+            "lumbar": 34
           },
           "detect": {
             "metric": "lumbar",
@@ -4092,7 +4092,7 @@
           "phase": "Legs long",
           "pose": {
             "lumbar": -28,
-            "hipFlex": -26
+            "hipFlex": -6
           },
           "detect": {
             "metric": "lumbar",
@@ -4297,7 +4297,7 @@
           "why": "The hips have no bend left, so the lower back bends under the load.",
           "phase": "Bottom",
           "pose": {
-            "lumbar": 45
+            "lumbar": 34
           },
           "detect": {
             "metric": "lumbar",
@@ -4539,7 +4539,7 @@
           "why": "The hips have no bend left, so the lower back bends under the load.",
           "phase": "Bottom",
           "pose": {
-            "lumbar": 45
+            "lumbar": 34
           },
           "detect": {
             "metric": "lumbar",
