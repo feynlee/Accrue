@@ -1135,9 +1135,9 @@
     {
      "joint": "grip",
      "cue": "Hands a little closer than the shoulders. Move them out if the wrists hurt.",
-     "why": "A straight bar turns the wrists more when the hands are very close.",
+     "why": "A coach guide sets the hands slightly narrower than the shoulders and allows a wider grip if you need it.",
      "refs": [
-      "nasm-lat-pulldown"
+      "barbend-reverse-pulldown"
      ]
     },
     {
@@ -1261,8 +1261,8 @@
      },
      "note": "Arms straight and in line with the cable. Lean back slightly. The shoulders rise a little.",
      "refs": [
+      "barbend-reverse-pulldown",
       "sweat-underhand-pulldown",
-      "bb-close-pulldown",
       "ace-lat-pulldown"
      ]
     },
@@ -1308,8 +1308,8 @@
      },
      "note": "Halfway: elbows bent to about 90° and in front of the body.",
      "refs": [
+      "barbend-reverse-pulldown",
       "sweat-underhand-pulldown",
-      "bb-close-pulldown",
       "ace-lat-pulldown"
      ]
     },
@@ -1332,8 +1332,8 @@
      },
      "note": "The bar is just in front of your chest. The elbows are down at your sides.",
      "refs": [
+      "barbend-reverse-pulldown",
       "sweat-underhand-pulldown",
-      "bb-close-pulldown",
       "ace-lat-pulldown"
      ]
     },
@@ -1356,8 +1356,8 @@
      },
      "note": "Halfway up, slow and controlled. The trunk stays still.",
      "refs": [
+      "barbend-reverse-pulldown",
       "sweat-underhand-pulldown",
-      "bb-close-pulldown",
       "ace-lat-pulldown"
      ]
     },
@@ -1857,7 +1857,7 @@
      "note": "Arms straight and in line with the cable. Lean back slightly. The shoulders rise a little.",
      "refs": [
       "jfmk2025-pulldown",
-      "nasm-lat-pulldown",
+      "barbend-neutral-pulldown",
       "ace-lat-pulldown"
      ]
     },
@@ -1904,7 +1904,7 @@
      "note": "Halfway: elbows bent to about 90° and pointing down. The trunk has not moved.",
      "refs": [
       "jfmk2025-pulldown",
-      "nasm-lat-pulldown",
+      "barbend-neutral-pulldown",
       "ace-lat-pulldown"
      ]
     },
@@ -1928,7 +1928,7 @@
      "note": "The handles are beside your upper chest. The elbows are down at your sides.",
      "refs": [
       "jfmk2025-pulldown",
-      "nasm-lat-pulldown",
+      "barbend-neutral-pulldown",
       "ace-lat-pulldown"
      ]
     },
@@ -1952,7 +1952,7 @@
      "note": "Halfway up, slow and controlled. The trunk stays still.",
      "refs": [
       "jfmk2025-pulldown",
-      "nasm-lat-pulldown",
+      "barbend-neutral-pulldown",
       "ace-lat-pulldown"
      ]
     },
@@ -2155,7 +2155,7 @@
      "note": "Arms straight and in line with the cable. Lean back slightly. The shoulders rise a little.",
      "refs": [
       "jfmk2025-pulldown",
-      "nasm-lat-pulldown",
+      "barbend-neutral-pulldown",
       "ace-lat-pulldown"
      ]
     },
@@ -2202,7 +2202,7 @@
      "note": "Halfway: elbows bent to about 90° and out to the sides, under the handles.",
      "refs": [
       "jfmk2025-pulldown",
-      "nasm-lat-pulldown",
+      "barbend-neutral-pulldown",
       "ace-lat-pulldown"
      ]
     },
@@ -2226,7 +2226,7 @@
      "note": "The handles are level with your upper chest. The elbows are down, close to your sides.",
      "refs": [
       "jfmk2025-pulldown",
-      "nasm-lat-pulldown",
+      "barbend-neutral-pulldown",
       "ace-lat-pulldown"
      ]
     },
@@ -2250,7 +2250,7 @@
      "note": "Halfway up, slow and controlled. The trunk stays still.",
      "refs": [
       "jfmk2025-pulldown",
-      "nasm-lat-pulldown",
+      "barbend-neutral-pulldown",
       "ace-lat-pulldown"
      ]
     },
@@ -2328,7 +2328,7 @@
      "cue": "Move the ends of the rope apart as they come to the chest.",
      "why": "The hands then pass on each side of the chin and the elbows can come to your sides.",
      "refs": [
-      "nasm-lat-pulldown"
+      "barbend-neutral-pulldown"
      ]
     },
     {
@@ -2452,9 +2452,9 @@
      },
      "note": "Arms straight and in line with the cable. Lean back slightly. The shoulders rise a little.",
      "refs": [
-      "ace-lat-pulldown",
-      "nasm-lat-pulldown",
-      "jfmk2025-pulldown"
+      "jefit-rope-pulldown",
+      "barbend-neutral-pulldown",
+      "ace-lat-pulldown"
      ]
     },
     {
@@ -2499,9 +2499,9 @@
      },
      "note": "Halfway: elbows bent to about 90° and pointing down. The trunk has not moved.",
      "refs": [
-      "ace-lat-pulldown",
-      "nasm-lat-pulldown",
-      "jfmk2025-pulldown"
+      "jefit-rope-pulldown",
+      "barbend-neutral-pulldown",
+      "ace-lat-pulldown"
      ]
     },
     {
@@ -2523,9 +2523,9 @@
      },
      "note": "The rope ends are apart, beside your upper chest. The elbows are down at your sides.",
      "refs": [
-      "ace-lat-pulldown",
-      "nasm-lat-pulldown",
-      "jfmk2025-pulldown"
+      "jefit-rope-pulldown",
+      "barbend-neutral-pulldown",
+      "ace-lat-pulldown"
      ]
     },
     {
@@ -2547,9 +2547,9 @@
      },
      "note": "Halfway up, slow and controlled. The trunk stays still.",
      "refs": [
-      "ace-lat-pulldown",
-      "nasm-lat-pulldown",
-      "jfmk2025-pulldown"
+      "jefit-rope-pulldown",
+      "barbend-neutral-pulldown",
+      "ace-lat-pulldown"
      ]
     },
     {
@@ -5059,7 +5059,7 @@
      "refs": [
       "lifefitness-front-pulldown",
       "hammer-front-pulldown",
-      "sweat-underhand-pulldown"
+      "barbend-reverse-pulldown"
      ]
     },
     {
@@ -5106,7 +5106,7 @@
      "refs": [
       "lifefitness-front-pulldown",
       "hammer-front-pulldown",
-      "sweat-underhand-pulldown"
+      "barbend-reverse-pulldown"
      ]
     },
     {
@@ -5130,7 +5130,7 @@
      "refs": [
       "lifefitness-front-pulldown",
       "hammer-front-pulldown",
-      "sweat-underhand-pulldown"
+      "barbend-reverse-pulldown"
      ]
     },
     {
@@ -5154,7 +5154,7 @@
      "refs": [
       "lifefitness-front-pulldown",
       "hammer-front-pulldown",
-      "sweat-underhand-pulldown"
+      "barbend-reverse-pulldown"
      ]
     },
     {
@@ -7832,7 +7832,7 @@
       "note": "Arms straight and in line with the cable. Lean back slightly. The shoulders rise a little.",
       "refs": [
        "jfmk2025-pulldown",
-       "nasm-lat-pulldown",
+       "barbend-neutral-pulldown",
        "ace-lat-pulldown"
       ]
      },
@@ -7879,7 +7879,7 @@
       "note": "Halfway: elbows bent to about 90° and pointing down. The trunk has not moved.",
       "refs": [
        "jfmk2025-pulldown",
-       "nasm-lat-pulldown",
+       "barbend-neutral-pulldown",
        "ace-lat-pulldown"
       ]
      },
@@ -7903,7 +7903,7 @@
       "note": "The handles are beside your upper chest. The elbows are down at your sides.",
       "refs": [
        "jfmk2025-pulldown",
-       "nasm-lat-pulldown",
+       "barbend-neutral-pulldown",
        "ace-lat-pulldown"
       ]
      },
@@ -7927,7 +7927,7 @@
       "note": "Halfway up, slow and controlled. The trunk stays still.",
       "refs": [
        "jfmk2025-pulldown",
-       "nasm-lat-pulldown",
+       "barbend-neutral-pulldown",
        "ace-lat-pulldown"
       ]
      },
@@ -8476,6 +8476,21 @@
    "key": "prehab-bent-pulldown",
    "cite": "The Prehab Guys. Bent over lat pull down, band. Accessed 2026-12-23.",
    "url": "https://theprehabguys.com/vimeo-video/bent-over-lat-pull-down-band/"
+  },
+  {
+   "key": "jefit-rope-pulldown",
+   "cite": "Jefit. Cable rope lat pulldown (seated, knees under the pads). Accessed 2026-12-23.",
+   "url": "https://www.jefit.com/my-jefit/exercises/1244/cable-rope-lat-pulldown"
+  },
+  {
+   "key": "barbend-neutral-pulldown",
+   "cite": "BarBend. Neutral-grip pulldown. Accessed 2026-12-23.",
+   "url": "https://barbend.com/neutral-grip-pulldown/"
+  },
+  {
+   "key": "barbend-reverse-pulldown",
+   "cite": "BarBend. Reverse-grip lat pulldown. Accessed 2026-12-23.",
+   "url": "https://barbend.com/reverse-grip-lat-pulldown/"
   }
  ],
  "confidence": "high"

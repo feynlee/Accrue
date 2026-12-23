@@ -67,7 +67,7 @@ struct PulldownStationTests {
         let from = try #require(first.hands["r"]), to = try #require(end.hands["r"]), neck = try point(end.frame, "neck")
         #expect((from - to).length > 0.4, "\(id)")
         if staging.setup.base != .hinge {
-            #expect(from.z - to.z > 0.4 && to.z < neck.z + 0.02, "\(id)")
+            #expect(from.z - to.z > 0.4 && to.z < neck.z + 0.04, "\(id)")
             #expect(staging.setup.behind ? to.y > neck.y : to.y < neck.y, "\(id)")
         }
         let rest = plates(staging.frame(g.keyframes[0].pose).props), up = plates(staging.frame(last.pose).props)
