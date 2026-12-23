@@ -302,7 +302,13 @@ struct BenchDipStaging: BodyStaging {
             let up = V(1, 0, 0).cross(line).unit * (line.y < 0 ? -1 : 1)
             // The more the thighs tip up, the further from the belly it has to lie.
             let tip = max(0, line.z), radius = load == .plate ? 0.125 : 0.06
-            let along = min(0.36, radius + (load == .plate ? 0 : 0.035) + (0.14 + 0.16 * tip) / max(0.5, -line.y))
+            var along = min(0.36, radius + (load == .plate ? 0 : 0.035) + (0.14 + 0.16 * tip) / max(0.5, -line.y))
+            // A chest that leans over the thighs (the "lean" picture) pushes it toward the knees.
+            if let low = h["pelvis"], let high = h["thorax"] {
+                let c = (high - low).unit.dot(line), s = max(0.3, (1 - c * c).squareRoot())
+                let (clear, lift) = load == .plate ? (0.22, 0.105) : (0.18, 0.15)
+                along = max(along, min(0.48, (clear + lift * c) / s))
+            }
             let lap = V(0, hip.y, hip.z) + line * along
             // The thighs get thinner toward the knees.
             let thin = (load == .plate ? 0.12 : 0.06) * max(0, along - 0.25)
