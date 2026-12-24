@@ -1,7 +1,10 @@
-"""Test two parts of scan_poses.py on saved postures.
+"""Test the parts of scan_poses.py on saved postures.
 Limbs: four postures with a forearm through the trunk (as the row family had them at 1612f30) and four correct ones.
 Feet on a tilted plate of a machine: correct feet have no finding. A heel that lifts, knees that fall in and a foot
 that slides on the plate are found.
+Holds: each new check has a real fault that a review found, or that the scan found first (id-old: the pose before its
+correction), and a correct pose that must have no finding: a head in a pad, a palm that turns on its handle, a bent
+wrist, a palm that floats over its support, a band through the body, a foot off its plate.
 
     /tmp/claude-0/body/.venv/bin/python Body/anatomy/test_scan_poses.py      (needs bpy and numpy)
 """
@@ -41,6 +44,14 @@ def main():
         ok = found == ({fault} if fault else set()) and on
         wrong += not ok
         print("ok  " if ok else "BAD ", e["id"], e["name"], "| on a plate", on, "| fault", fault, "| found", sorted(found))
+    checks = ("pad", "turn", "spin", "wrist", "palm", "line", "off_plate", "over_edge", "gap", "length")
+    text = {e["id"]: e["text"] for e in json.load(open(os.path.join(HERE, "scan-hold-cases.json")))}
+    for e, fault in scan("scan-hold-cases.json"):
+        found = {(level, check): tx for level, check, _, tx in e["flags"] if check in checks and level != "note"}
+        hit = [tx for (level, check), tx in found.items() if check == fault and (level == "FAIL" or fault == "off_plate")]
+        ok = bool(hit) if fault else not found
+        wrong += not ok
+        print("ok  " if ok else "BAD ", e["id"], text[e["id"]], "| fault", fault, "| found", hit or found)
     sys.exit(1 if wrong else 0)
 
 
