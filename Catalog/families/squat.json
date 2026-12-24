@@ -2367,7 +2367,9 @@
           "why": "A shallow sit takes much of the work off the quads.",
           "pose": {
             "hipFlex": -30,
+            "hipFlexL": -30,
             "kneeFlex": -38,
+            "kneeFlexL": -38,
             "ankleDorsi": -8
           },
           "detect": {
@@ -2388,8 +2390,10 @@
           "why": "Knees forward of the toes put more stress on the front of the knee.",
           "pose": {
             "kneeFlex": 28,
+            "kneeFlexL": 28,
             "ankleDorsi": 35,
-            "hipFlex": -10
+            "hipFlex": -10,
+            "hipFlexL": -10
           },
           "detect": {
             "metric": "shinLean",
@@ -2409,7 +2413,8 @@
           "why": "Leaning forward moves the load off the thighs and onto the lower back.",
           "pose": {
             "trunk": 20,
-            "hipFlex": 20
+            "hipFlex": 20,
+            "hipFlexL": 20
           },
           "detect": {
             "metric": "trunk",
