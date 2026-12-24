@@ -143,6 +143,12 @@ A mistake pose adds its angles to the correct posture, so the body can go into i
 - A machine bar stays on its way round the axle. When the trunk leans, the arms bend (`TricepsStaging.leanOver`).
 - A weight between two hands stays between them: solve the palms, not the wrists (`placeClasp`).
 - A wrist that is bent too far back stays below 65 degrees.
+- A bar on rails stops on the chest, also when the free bar would go to the neck. The elbows alone show the mistake then.
+- Shoulders that shrug do not bend the elbows: move the handles as far as the shoulders go.
+- Legs that are hooked over a roller hold the body in place when the hips lift.
+- A pad or a plate that the arms leave stays where it was on the trunk.
+- Look at each mistake picture next to its correct posture, and read its text. A lean of 6 degrees or an elbow of 30 degrees is hard to
+  see. An arch on a seat needs about 34 degrees in `lumbar` and the chest off the pad, a bent arm about 50 degrees.
 
 ## Tests of the wrists
 
