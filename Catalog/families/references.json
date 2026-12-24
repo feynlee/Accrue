@@ -3399,5 +3399,509 @@
  "gymreapers-band-facepull": {
   "cite": "Gymreapers. Face pulls with bands. Accessed 2026-12-23.",
   "url": "https://uk.gymreapers.com/blogs/news/face-pulls-with-bands"
+ },
+ "lusk2010": {
+  "cite": "Lusk SJ, Hale BD, Russell DM. Grip width and forearm orientation effects on muscle activity during the lat pull-down. J Strength Cond Res. 2010;24(7):1895-1900.",
+  "url": "https://pure.psu.edu/en/publications/grip-width-and-forearm-orientation-effects-on-muscle-activity-dur/"
+ },
+ "jfmk2025-pulldown": {
+  "cite": "Buonsenso A, Di Fonza D, Di Claudio G, Carangelo M, Centorbi M, di Cagno A, Calcagno G, Fiorilli G. An electromyographic analysis of back muscle activation during lat pulldown, focusing on grip variations and forearm orientation. J Funct Morphol Kinesiol. 2025;10(3):345.",
+  "url": "https://www.mdpi.com/2411-5142/10/3/345"
+ },
+ "ace-lat-pulldown": {
+  "cite": "American Council on Exercise. Exercise library: seated lat pulldown. Accessed 2026-12-22.",
+  "url": "https://www.acefitness.org/education-and-resources/lifestyle/exercise-library/158/seated-lat-pulldown"
+ },
+ "nasm-lat-pulldown": {
+  "cite": "National Academy of Sports Medicine. The biomechanics of the lat pulldown: muscles, grip and form. Accessed 2026-12-22.",
+  "url": "https://www.nasm.org/resource-center/blog/training/the-biomechanics-of-the-lat-pulldown-muscles-grip-and-form"
+ },
+ "nfpt-lat-pulldown": {
+  "cite": "National Federation of Professional Trainers. Proper form for a lat pulldown. Accessed 2026-12-22.",
+  "url": "https://nfpt.com/blog/proper-form-for-a-lat-pulldown"
+ },
+ "mayo-lat-pulldown": {
+  "cite": "Mayo Clinic Healthy Living Program. Lat pull-down correction. 2014. Accessed 2026-12-22.",
+  "url": "https://dahlc.mayoclinic.org/2014/09/30/lat-pull-down-correction/?pg=1"
+ },
+ "bb-close-pulldown": {
+  "cite": "Bodybuilding.com. Close-grip front lat pulldown. Accessed 2026-12-23.",
+  "url": "https://bodybuilding.com/exercises/close-grip-front-lat-pulldown"
+ },
+ "sweat-vbar-pulldown": {
+  "cite": "Sweat. V-bar pulldown. Accessed 2026-12-23.",
+  "url": "https://sweat.com/exercises/v-bar-pulldown"
+ },
+ "sweat-underhand-pulldown": {
+  "cite": "Sweat. Underhand cable pulldown. Accessed 2026-12-23.",
+  "url": "https://sweat.com/exercises/underhand-cable-pulldown"
+ },
+ "bb-behind-neck-pulldown": {
+  "cite": "Bodybuilding.com. Wide-grip pulldown behind the neck. Accessed 2026-12-22.",
+  "url": "https://www.bodybuilding.com/exercises/wide-grip-pulldown-behind-the-neck"
+ },
+ "milsport-behind-neck": {
+  "cite": "Swiss Armed Forces, Sport. Behind the neck lat pulldown (exercise sheet). Accessed 2026-12-22.",
+  "url": "https://www.milsport.admin.ch/media/postPdf/Behind_the_Neck_Lat_Pulldown.pdf"
+ },
+ "legion-onearm-pulldown": {
+  "cite": "Legion Athletics. Single-arm lat pulldown. Accessed 2026-12-22.",
+  "url": "https://legionathletics.com/single-arm-lat-pulldown/"
+ },
+ "barbend-onearm-pulldown": {
+  "cite": "BarBend. Single-arm lat pulldown. Accessed 2026-12-22.",
+  "url": "https://barbend.com/single-arm-lat-pulldown/"
+ },
+ "puregym-onearm-pulldown": {
+  "cite": "PureGym. Single-arm lat pulldown. Accessed 2026-12-22.",
+  "url": "https://www.puregym.com/exercises/back/lat-exercises/single-arm-lat-pulldown/"
+ },
+ "puregym-kneeling-pulldown": {
+  "cite": "PureGym. Kneeling lat pulldown. Accessed 2026-12-22.",
+  "url": "https://www.puregym.com/exercises/back/lat-exercises/kneeling-lat-pulldown/"
+ },
+ "bb-kneeling-onearm": {
+  "cite": "Bodybuilding.com. Kneeling single-arm high pulley pull. Accessed 2026-12-22.",
+  "url": "https://bodybuilding.com/exercises/kneeling-single-arm-high-pulley-row"
+ },
+ "eleiko-alt-pulldown": {
+  "cite": "Eleiko. Dual cable pulldown, alternating, hinge. Accessed 2026-12-22.",
+  "url": "https://eleiko.inspire360.com/resource/6598327f38052d6fbf0a5fe1"
+ },
+ "fitbod-crossover-pulldown": {
+  "cite": "Fitbod. Cable crossover lat pulldown. Accessed 2026-12-22.",
+  "url": "https://fitbod.me/exercises/cable-crossover-lat-pulldown"
+ },
+ "bb-fullrom-pulldown": {
+  "cite": "Bodybuilding.com. Full range-of-motion lat pulldown. Accessed 2026-12-22.",
+  "url": "https://bodybuilding.com/exercises/full-range-of-motion-lat-pulldown"
+ },
+ "hammer-front-pulldown": {
+  "cite": "Hammer Strength. Iso-Lateral owner's manual, front lat pulldown, p. 30. Accessed 2026-12-22.",
+  "url": "https://manualslib.com/manual/1070990/Hammer-Strength-Iso-Lateral.html?page=30"
+ },
+ "lifefitness-front-pulldown": {
+  "cite": "Life Fitness. Signature Series plate-loaded front pulldown. Accessed 2026-12-22.",
+  "url": "https://www.lifefitness.com/en-gb/catalog/strength-training/plate-loaded/signature-series-plate-loaded-front-pulldown"
+ },
+ "torokhtiy-band-pulldown": {
+  "cite": "Torokhtiy Weightlifting. Resistance band lat pull-down. Accessed 2026-12-22.",
+  "url": "https://torokhtiy.com/blogs/guides/resistance-band-lat-pull-down"
+ },
+ "musclewiki-band-lats": {
+  "cite": "MuscleWiki. Lat exercises with a band: kneeling pulldown and half-kneeling single-arm pulldown. Accessed 2026-12-22.",
+  "url": "https://musclewiki.com/exercises/lats/35"
+ },
+ "prehab-bent-pulldown": {
+  "cite": "The Prehab Guys. Bent over lat pull down, band. Accessed 2026-12-23.",
+  "url": "https://theprehabguys.com/vimeo-video/bent-over-lat-pull-down-band/"
+ },
+ "jefit-rope-pulldown": {
+  "cite": "Jefit. Cable rope lat pulldown (seated, knees under the pads). Accessed 2026-12-23.",
+  "url": "https://www.jefit.com/my-jefit/exercises/1244/cable-rope-lat-pulldown"
+ },
+ "barbend-neutral-pulldown": {
+  "cite": "BarBend. Neutral-grip pulldown. Accessed 2026-12-23.",
+  "url": "https://barbend.com/neutral-grip-pulldown/"
+ },
+ "barbend-reverse-pulldown": {
+  "cite": "BarBend. Reverse-grip lat pulldown. Accessed 2026-12-23.",
+  "url": "https://barbend.com/reverse-grip-lat-pulldown/"
+ },
+ "ace-kickback": {
+  "cite": "American Council on Exercise. Exercise library: dumbbell triceps kickback.",
+  "url": "https://acefitness.org/exerciselibrary/55/dumbbell-triceps-kickback"
+ },
+ "ace-lyingtriceps": {
+  "cite": "American Council on Exercise. Exercise library: lying barbell triceps extensions.",
+  "url": "https://www.acefitness.org/resources/everyone/exercise-library/36/lying-barbell-triceps-extensions"
+ },
+ "ace-pressdown": {
+  "cite": "American Council on Exercise. Exercise library: triceps pressdown.",
+  "url": "https://acefitness.org/education-and-resources/lifestyle/exercise-library/3/triceps-pressdown"
+ },
+ "bb-declinepressskull": {
+  "cite": "Bodybuilding.com. Decline close-grip bench to skull crusher.",
+  "url": "https://www.bodybuilding.com/exercises/decline-close-grip-bench-to-skull-crusher"
+ },
+ "bb-pronatedtriceps": {
+  "cite": "Bodybuilding.com. One arm pronated dumbbell triceps extension.",
+  "url": "https://bodybuilding.com/exercises/one-arm-pronated-dumbbell-triceps-extension"
+ },
+ "bb-ropeoverhead": {
+  "cite": "Bodybuilding.com. Low cable overhead triceps extension.",
+  "url": "https://www.bodybuilding.com/exercises/triceps-overhead-extension-with-rope"
+ },
+ "bb-seatedkickback": {
+  "cite": "Bodybuilding.com. Seated bent-over one-arm dumbbell triceps extension.",
+  "url": "https://bodybuilding.com/exercises/seated-bent-over-one-arm-dumbbell-triceps-extension"
+ },
+ "bb-standingonearm": {
+  "cite": "Bodybuilding.com. Standing one-arm dumbbell triceps extension.",
+  "url": "https://www.bodybuilding.com/exercises/standing-one-arm-dumbbell-triceps-extension"
+ },
+ "bb-supinatedtriceps": {
+  "cite": "Bodybuilding.com. One arm supinated dumbbell triceps extension.",
+  "url": "https://www.bodybuilding.com/exercises/one-arm-supinated-dumbbell-triceps-extension"
+ },
+ "bb-tatepress": {
+  "cite": "Bodybuilding.com. Tate press.",
+  "url": "https://bodybuilding.com/exercises/tate-press"
+ },
+ "boxrox-california": {
+  "cite": "BOXROX. The California press.",
+  "url": "https://www.boxrox.com/the-california-press-the-forgotten-hybrid-exercise-for-bigger-and-stronger-triceps/"
+ },
+ "fitwill-0337": {
+  "cite": "Fitwill. Dumbbell lying extension across face.",
+  "url": "https://fitwill.app/exercise/0337/dumbbell-lying-extension-across-face"
+ },
+ "fitwill-0373": {
+  "cite": "Fitwill. Dumbbell pronate grip triceps extension.",
+  "url": "https://fitwill.app/exercise/0373/dumbbell-pronate-grip-triceps-extension"
+ },
+ "fitwill-0448": {
+  "cite": "Fitwill. Ez barbell decline close grip face press.",
+  "url": "https://fitwill.app/exercise/0448/ez-barbell-decline-close-grip-face-press"
+ },
+ "fitwill-0637": {
+  "cite": "Fitwill. Olympic barbell triceps extension.",
+  "url": "https://fitwill.app/exercise/0637/olympic-barbell-triceps-extension"
+ },
+ "fitwill-1720": {
+  "cite": "Fitwill. Barbell lying back of the head tricep extension.",
+  "url": "https://fitwill.app/exercise/1720/barbell-lying-back-of-the-head-tricep-extension"
+ },
+ "fitwill-4092": {
+  "cite": "Fitwill. Weighted seated triceps extension.",
+  "url": "https://fitwill.app/exercise/4092/weighted-seated-triceps-extension"
+ },
+ "fitwill-4130": {
+  "cite": "Fitwill. Ez bar california skullcrusher.",
+  "url": "https://fitwill.app/exercise/4130/ez-bar-california-skullcrusher"
+ },
+ "fitwill-4667": {
+  "cite": "Fitwill. Bodyweight overhead triceps extension.",
+  "url": "https://fitwill.app/exercise/4667/bodyweight-overhead-triceps-extension"
+ },
+ "hk-triceps": {
+  "cite": "Human Kinetics. Strengthen the triceps (excerpt).",
+  "url": "https://us.humankinetics.com/blogs/excerpt/strengthen-the-triceps"
+ },
+ "mns-highpulley": {
+  "cite": "Muscle & Strength. High pulley overhead tricep extension.",
+  "url": "https://www.muscleandstrength.com/exercises/high-pulley-overhead-tricep-extension.html"
+ },
+ "mns-inclinerope": {
+  "cite": "Muscle & Strength. Incline bench rope extension.",
+  "url": "https://www.muscleandstrength.com/exercises/incline-bench-rope-extension.html"
+ },
+ "mns-twoarmdb": {
+  "cite": "Muscle & Strength. Seated two arm dumbbell extension.",
+  "url": "https://www.muscleandstrength.com/exercises/two-arm-dumbbell-extension.html"
+ },
+ "ptech-armblaster": {
+  "cite": "PowerliftingTechnique. Arm blaster workout.",
+  "url": "https://powerliftingtechnique.com/arm-blaster-workout/"
+ },
+ "setforset-kbtriceps": {
+  "cite": "SET FOR SET. Kettlebell tricep exercises.",
+  "url": "https://www.setforset.com/blogs/news/kettlebell-tricep-exercises"
+ },
+ "strengthlog-crossbody": {
+  "cite": "StrengthLog. Crossbody cable triceps extension.",
+  "url": "https://www.strengthlog.com/crossbody-cable-triceps-extension/"
+ },
+ "strengthlog-overheadcable": {
+  "cite": "StrengthLog. Overhead cable triceps extension (lower position).",
+  "url": "https://www.strengthlog.com/overhead-cable-triceps-extension/"
+ },
+ "wtguide-reardrive": {
+  "cite": "Weight Training Guide. Cable rear drive.",
+  "url": "https://weighttraining.guide/exercises/cable-rear-drive"
+ },
+ "wtguide-seatedoverhead": {
+  "cite": "Weight Training Guide. Seated dumbbell overhead triceps extension.",
+  "url": "https://weighttraining.guide/exercises/seated-dumbbell-overhead-triceps-extension"
+ },
+ "ace-machinetriceps": {
+  "cite": "American Council on Exercise. Exercise library: triceps extension (machine).",
+  "url": "https://acefitness.org/education-and-resources/lifestyle/exercise-library/292/tricep-extension"
+ },
+ "ace-trxtriceps": {
+  "cite": "American Council on Exercise. Exercise library: TRX overhead triceps extension.",
+  "url": "https://www.acefitness.org/exercise-library-details/2/80/"
+ },
+ "barbend-bwskull": {
+  "cite": "BarBend. Bodyweight skull crushers.",
+  "url": "https://barbend.com/bodyweight-skull-crushers/"
+ },
+ "bb-onearmcable": {
+  "cite": "Bodybuilding.com. Single-arm cable triceps extension.",
+  "url": "https://bodybuilding.com/exercises/cable-one-arm-tricep-extension"
+ },
+ "fitwill-0152": {
+  "cite": "Fitwill. Cable concentration extension on knee.",
+  "url": "https://fitwill.app/exercise/0152/cable-concentration-extension-on-knee"
+ },
+ "fitwill-0816": {
+  "cite": "Fitwill. Triceps press.",
+  "url": "https://fitwill.app/exercise/0816/triceps-press"
+ },
+ "fitwill-11543": {
+  "cite": "Fitwill. Band skull crusher.",
+  "url": "https://fitwill.app/exercise/11543/band-skull-crusher"
+ },
+ "fitwill-1191": {
+  "cite": "Fitwill. Triceps press head below bench.",
+  "url": "https://fitwill.app/exercise/1191/triceps-press-head-below-bench"
+ },
+ "fitwill-1771": {
+  "cite": "Fitwill. Bodyweight kneeling triceps extension.",
+  "url": "https://fitwill.app/exercise/1771/bodyweight-kneeling-triceps-extension"
+ },
+ "fitwill-4803": {
+  "cite": "Fitwill. Triceps press high bar position.",
+  "url": "https://fitwill.app/exercise/4803/triceps-press-high-bar-position"
+ },
+ "fitwill-4893": {
+  "cite": "Fitwill. Kneeling half triceps extension.",
+  "url": "https://fitwill.app/exercise/4893/kneeling-half-triceps-extension"
+ },
+ "fitwill-6423": {
+  "cite": "Fitwill. Bodyweight triceps extension from plank position.",
+  "url": "https://fitwill.app/exercise/6423/bodyweight-triceps-extension-from-plank-position"
+ },
+ "fitwill-7864": {
+  "cite": "Fitwill. Lever overhead triceps extension.",
+  "url": "https://fitwill.app/exercise/7864/lever-overhead-triceps-extension"
+ },
+ "fitwill-7879": {
+  "cite": "Fitwill. Dumbbell incline triceps kickback.",
+  "url": "https://fitwill.app/exercise/7879/dumbbell-incline-triceps-kickback"
+ },
+ "gymgeek-kickback": {
+  "cite": "GymGeek. Tricep kickbacks.",
+  "url": "https://gymgeek.com/exercises/arms/tricep-kickbacks/"
+ },
+ "nfpt-suspensiontriceps": {
+  "cite": "National Federation of Professional Trainers. Suspension trainer tricep extension.",
+  "url": "https://nfpt.com/suspension-trainer-tricep-extension/"
+ },
+ "setforset-bandtriceps": {
+  "cite": "SET FOR SET. Resistance band tricep exercises.",
+  "url": "https://www.setforset.com/blogs/news/resistance-band-tricep-exercises"
+ },
+ "strengthlog-tatepress": {
+  "cite": "StrengthLog. Tate press.",
+  "url": "https://www.strengthlog.com/tate-press/"
+ },
+ "workoutlabs-bandoverhead": {
+  "cite": "WorkoutLabs. Resistance band tricep overhead extensions.",
+  "url": "https://workoutlabs.com/exercise-guide/resistance-band-tricep-overhead-extensions/"
+ },
+ "wtguide-bodyweighttriceps": {
+  "cite": "Weight Training Guide. Bodyweight triceps extension.",
+  "url": "https://weighttraining.guide/exercises/bodyweight-triceps-extension"
+ },
+ "bb-inclinecabletriceps": {
+  "cite": "Bodybuilding.com. Incline cable straight-bar triceps extension.",
+  "url": "https://bodybuilding.com/exercises/cable-incline-triceps-extension"
+ },
+ "bb-kneelingcable": {
+  "cite": "Bodybuilding.com. Kneeling cable triceps extension.",
+  "url": "https://www.bodybuilding.com/exercises/kneeling-cable-triceps-extension"
+ },
+ "fitnessvolt-concentration": {
+  "cite": "Fitness Volt. Cable concentration tricep extension.",
+  "url": "https://fitnessvolt.com/cable-concentration-tricep-extension"
+ },
+ "jefit-kneelingcable": {
+  "cite": "Jefit. Cable tricep extension, kneeling.",
+  "url": "https://www.jefit.com/my-jefit/exercises/150/cable-tricep-extension-kneeling"
+ },
+ "setforset-pushdown": {
+  "cite": "SET FOR SET. Triceps pushdown.",
+  "url": "https://www.setforset.com/blogs/news/triceps-pushdown"
+ },
+ "strengthlog-pushdown": {
+  "cite": "StrengthLog. Tricep pushdown with bar.",
+  "url": "https://www.strengthlog.com/tricep-pushdown-with-bar/"
+ },
+ "wtguide-concentration": {
+  "cite": "Weight Training Guide. Cable concentration triceps extension.",
+  "url": "https://weighttraining.guide/exercises/cable-concentration-triceps-extension"
+ },
+ "ace-legpress": {
+  "cite": "ACE. Seated leg press. Exercise library.",
+  "url": "https://www.acefitness.org/resources/everyone/exercise-library/154/seated-leg-press/"
+ },
+ "barbend-legpress": {
+  "cite": "BarBend. Leg press.",
+  "url": "https://barbend.com/Leg-Press/"
+ },
+ "bb-lyingsquat": {
+  "cite": "Bodybuilding.com. Lying machine squat.",
+  "url": "https://bodybuilding.com/exercises/lying-machine-squat"
+ },
+ "bb-smithlp": {
+  "cite": "Bodybuilding.com. Smith machine leg press.",
+  "url": "https://bodybuilding.com/exercises/detail/view/name/smith-machine-leg-press"
+ },
+ "bodysolid-gvlp": {
+  "cite": "Body-Solid. GVLP vertical leg press: product description.",
+  "url": "https://bodysolid.com/home/GVLP/Vertical_Leg_Press/Description"
+ },
+ "elitefts-eccentric": {
+  "cite": "EliteFTS. Eccentric training techniques for added strength and size (2/1 technique).",
+  "url": "https://elitefts.com/blogs/training/eccentric-training-techniques-for-added-strength-and-size"
+ },
+ "exrx-45legpress": {
+  "cite": "ExRx. Sled 45° leg press (gluteus maximus). Exercise directory.",
+  "url": "https://exrx.net/WeightExercises/GluteusMaximus/SL45LegPress"
+ },
+ "exrx-sledsquat": {
+  "cite": "ExRx. Sled squat (gluteus maximus). Exercise directory.",
+  "url": "https://exrx.net/WeightExercises/GluteusMaximus/SLSquat"
+ },
+ "fitmetrics-verticallp": {
+  "cite": "Fitmetrics. Vertical leg press.",
+  "url": "https://www.fitmetrics.ch/en/exercise/6733d71291d8b-vertical-leg-press"
+ },
+ "fitwill-0740": {
+  "cite": "Fitwill. Sled 45° leg wide press. Exercise library.",
+  "url": "https://fitwill.app/exercise/0740/sled-45-leg-wide-press/"
+ },
+ "fitwill-0744": {
+  "cite": "Fitwill. Sled lying squat. Exercise library.",
+  "url": "https://fitwill.app/exercise/0744/sled-lying-squat"
+ },
+ "fitwill-10198": {
+  "cite": "Fitwill. Sled alternating single leg negative press. Exercise library.",
+  "url": "https://fitwill.app/exercise/10198/sled-alternating-single-leg-negativ-press/"
+ },
+ "fitwill-10764": {
+  "cite": "Fitwill. Sled lying single leg squat. Exercise library.",
+  "url": "https://fitwill.app/exercise/10764/sled-lying-single-leg-squat/"
+ },
+ "fitwill-11531": {
+  "cite": "Fitwill. Lever alternate leg press (plate loaded). Exercise library.",
+  "url": "https://fitwill.app/exercise/11531/lever-alternate-leg-press-plate-loaded/"
+ },
+ "fitwill-2267": {
+  "cite": "Fitwill. Lever seated leg press. Exercise library.",
+  "url": "https://fitwill.app/exercise/2267/lever-seated-leg-press/"
+ },
+ "fitwill-2611": {
+  "cite": "Fitwill. Lever horizontal one leg press. Exercise library.",
+  "url": "https://fitwill.app/exercise/2611/lever-horizontal-one-leg-press"
+ },
+ "fitwill-2951": {
+  "cite": "Fitwill. Lever horizontal leg press. Exercise library.",
+  "url": "https://fitwill.app/exercise/2951/lever-horizontal-leg-press"
+ },
+ "fitwill-3616": {
+  "cite": "Fitwill. Sled 45 degrees narrow stance leg press. Exercise library.",
+  "url": "https://fitwill.app/exercise/3616/sled-45-degrees-narrow-stance-leg-press/"
+ },
+ "fitwill-4327": {
+  "cite": "Fitwill. Sled vertical leg press. Exercise library.",
+  "url": "https://fitwill.app/exercise/4327/sled-vertical-leg-press.md"
+ },
+ "fitwill-6734": {
+  "cite": "Fitwill. Sled angled single leg press. Exercise library.",
+  "url": "https://fitwill.app/exercise/6734/sled-angled-single-leg-press/"
+ },
+ "fitwill-7593": {
+  "cite": "Fitwill. Sled glute dominant leg press. Exercise library.",
+  "url": "https://fitwill.app/exercise/7593/sled-glute-dominant-leg-press/"
+ },
+ "fitwill-8142": {
+  "cite": "Fitwill. Resistance band lying leg press. Exercise library.",
+  "url": "https://fitwill.app/exercise/8142/resistance-band-lying-leg-press/"
+ },
+ "fitwill-8375": {
+  "cite": "Fitwill. Lever angled leg press. Exercise library.",
+  "url": "https://fitwill.app/exercise/8375/lever-angled-leg-press/"
+ },
+ "hammerstrength-isolp": {
+  "cite": "Hammer Strength. Iso-lateral owner's manual: leg press (IL-LP), page 24.",
+  "url": "https://manualslib.com/manual/1070990/Hammer-Strength-Iso-Lateral.html?page=24"
+ },
+ "lifefitness-linearlp": {
+  "cite": "Life Fitness. Hammer Strength plate loaded linear leg press: product page.",
+  "url": "https://www.lifefitness.com/en-us/catalog/strength-training/plate-loaded/plate-loaded-linear-leg-press"
+ },
+ "martinfuentes2020b": {
+  "cite": "Martín-Fuentes I, Oliva-Lozano JM, Muyor JM. Muscle activation and kinematic analysis during the inclined leg press exercise in young females. Int J Environ Res Public Health. 2020;17(22):8698.",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7700405/"
+ },
+ "nasm-legpress": {
+  "cite": "NASM. Leg press. Exercise library.",
+  "url": "https://www.nasm.org/resource-center/exercise-library/leg-press"
+ },
+ "nasm-singlelegpress": {
+  "cite": "NASM. Single-leg press. Exercise library.",
+  "url": "https://www.nasm.org/resource-center/exercise-library/single-leg-press"
+ },
+ "ontario-legpress": {
+  "cite": "eCampusOntario Pressbooks. Human movement: leg press.",
+  "url": "https://ecampusontario.pressbooks.pub/humanmovement/?p=1351"
+ },
+ "physitrack-bandlp": {
+  "cite": "Physitrack. Resisted quads in supine.",
+  "url": "https://au.physitrack.com/home-exercise-video/resisted-quads-in-supine"
+ },
+ "plt-footplacement": {
+  "cite": "PowerliftingTechnique. Leg press foot placement.",
+  "url": "https://powerliftingtechnique.com/leg-press-foot-placement/"
+ },
+ "puregym-45legpress": {
+  "cite": "PureGym. 45 degree leg press: how to do it. Exercise library.",
+  "url": "https://www.puregym.com/exercises/legs/quad-exercises/leg-presses/45-degree-leg-press/"
+ },
+ "puregym-bandlegpress": {
+  "cite": "PureGym. Resistance band leg press. Exercise library.",
+  "url": "https://www.puregym.com/exercises/legs/quad-exercises/leg-presses/resistance-band-leg-press/"
+ },
+ "puregym-singlelegpress": {
+  "cite": "PureGym. Single leg press: how to do it. Exercise library.",
+  "url": "https://www.puregym.com/exercises/legs/quad-exercises/leg-presses/single-leg-press/"
+ },
+ "ritfit-smithlp": {
+  "cite": "RitFit. Vertical leg press on the Smith machine.",
+  "url": "https://www.ritfitsports.com/blogs/article/vertical-leg-press-on-the-smith-machine"
+ },
+ "strengthlog-verticallp": {
+  "cite": "StrengthLog. How to do vertical leg press.",
+  "url": "https://www.strengthlog.com/vertical-leg-press/"
+ },
+ "sweat-negativelp": {
+  "cite": "Sweat. Negative single-leg press.",
+  "url": "https://sweat.com/exercises/negative-single-leg-press"
+ },
+ "swh-legpresstypes": {
+  "cite": "Strength Warehouse USA. 8 types of leg press machines explained.",
+  "url": "https://strengthwarehouseusa.com/blogs/resources/types-of-leg-press-machines"
+ },
+ "us5366432": {
+  "cite": "US patent 5366432. Leg press (push plate on linkage arms).",
+  "url": "https://patents.google.com/patent/US5366432"
+ },
+ "us7608022": {
+  "cite": "US patent 7608022. Leg press and abdominal crunch exercise machine (four-bar foot plate linkage).",
+  "url": "https://patents.google.com/patent/US7608022"
+ },
+ "workoutlabs-smithlp": {
+  "cite": "WorkoutLabs. Smith machine leg press.",
+  "url": "https://workoutlabs.com/exercise-guide/smith-machine-leg-press/"
+ },
+ "fitwill-9387": {
+  "cite": "Fitwill. Lever angled single leg press. Exercise library.",
+  "url": "https://fitwill.app/exercise/9387/lever-angled-single-leg-press/"
+ },
+ "fitwill-0760": {
+  "cite": "Fitwill. Smith leg press. Exercise library.",
+  "url": "https://fitwill.app/exercise/0760/smith-leg-press/"
  }
 }

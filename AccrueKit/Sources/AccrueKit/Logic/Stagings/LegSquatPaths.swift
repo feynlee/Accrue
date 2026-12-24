@@ -47,7 +47,7 @@ enum LegPath: Sendable, Equatable {
     /// with free weights).
     case behind(bar: Bool)
 
-    static let barHalf = 0.27, rowHalf = 0.12, bellHalf = 0.045, behindBar = 0.36
+    static let barHalf = 0.27, rowHalf = 0.18, bellHalf = 0.045, behindBar = 0.36
     /// The knee bends (degrees) between which a weight behind the legs goes from behind the thighs
     /// to under them.
     static let underFrom = 70.0, underAt = 112.0
@@ -96,6 +96,10 @@ enum LegPath: Sendable, Equatable {
         }
     }
 
+    /// How far in front of the straight line between two postures a weight passes the body on its way up or down,
+    /// for a press past the face, and how far in front of the shoulders the weight of a curl hangs (metres).
+    static let round = 0.08, pressRound = 0.1, curlRound = 0.12, curlOut = 0.24
+
     /// How far the straight arms reach from the shoulder to the hand's grip, with the hands
     /// `out` from the middle of the shoulders.
     static func reach(_ body: Body3D, _ grips: [String: HandGrip], _ shoulders: (r: V, l: V), out: Double, bend: Double = 4) -> (up: Double, r: Double) {
@@ -132,7 +136,9 @@ enum LegPath: Sendable, Equatable {
             let (up, _) = Self.reach(body, grips, (rs, ls), out: Self.rowHalf, bend: 6)
             let low = V(shoulders.x, shoulders.y - 0.06, shoulders.z - up)
             let top = neck + thorax * V(0, -0.17, -0.2)
-            return between([low, top])
+            // On its way up the bar passes in front of the belly.
+            let k = min(1, max(0, u))
+            return between([low, top]) + thorax * V(0, -Self.round * 4 * k * (1 - k), 0)
         case .plateSide:
             let half = LegLoad.plateRadius, m = u < 0 ? -1.0 : 1.0
             let (up, r) = Self.reach(body, grips, (rs, ls), out: half, bend: 5)
@@ -166,20 +172,24 @@ enum LegPath: Sendable, Equatable {
         case .gobletCurl:
             let (up, _) = Self.reach(body, grips, (rs, ls), out: 0.0, bend: 8)
             let chest = neck + thorax * LegLoad.headAtChest
-            let low = V(shoulders.x, shoulders.y - 0.14, shoulders.z - up + 0.03)
-            return between([chest, low])
+            // The forearms lie on the front of the hips, not in it, on soft elbows.
+            let low = V(shoulders.x, shoulders.y - Self.curlOut, shoulders.z - max(0.05, up * up - Self.curlOut * Self.curlOut).squareRoot() + 0.01)
+            let k = min(1, max(0, u))
+            return between([chest, low]) + V(0, -Self.curlRound * 4 * k * (1 - k), 0)
         case .swingClean(let press):
             let (up, r) = Self.reach(body, grips, (rs, ls), out: Self.bellHalf, bend: 4)
             // Between the legs on hanging arms, level in front at the top of the swing, in front
             // of the chest, and overhead.
             // Between the legs: the hands high between the thighs, the bell behind them.
             let hips = ((h["femur.r"] ?? shoulders) + (h["femur.l"] ?? shoulders)) * 0.5
-            let hike = shoulders + (hips + V(0, 0.06, -0.24) - shoulders).unit * r * 0.99
+            let hike = shoulders + (hips + V(0, 0.02, -0.28) - shoulders).unit * r * 0.99
             let swing = shoulders + V(0, -r * 0.97, -0.08)
             let chest = neck + thorax * V(0, -0.26, -0.17)
             var pts = [hike, swing, chest]
             if press { pts.append(shoulders + V(0, 0.03, up)) }
-            return between(pts)
+            // On its way overhead the bell passes in front of the chest and the face.
+            let k = min(1, max(0, u - 2))
+            return between(pts) + V(0, -Self.pressRound * 4 * k * (1 - k), 0)
         case .deck:
             let (_, r) = Self.reach(body, grips, (rs, ls), out: LegLoad.halfHorns, bend: 6)
             let chest = neck + thorax * LegLoad.atChest
@@ -220,7 +230,7 @@ enum LegPath: Sendable, Equatable {
         let half: Double, clear: Double, side: Double
         switch self {
         case .behind(let bar): (half, clear, side) = (Self.behindHalf(bar: bar, h), bar ? 0.022 : 0.08, 1)
-        case .uprightRow: (half, clear, side) = (Self.rowHalf, 0.03, -1)
+        case .uprightRow: (half, clear, side) = (Self.rowHalf, 0.045, -1)
         default: return nil
         }
         let (_, r) = Self.reach(body, grips, (rs, ls), out: half, bend: 4)
@@ -310,22 +320,36 @@ enum LegPath: Sendable, Equatable {
         case .plateSide:
             for (s, m) in sides {
                 guard let grip = grips[s] else { continue }
-                body.hold(s, grip, at: at + V(-m * LegLoad.plateRadius, 0, 0), across: V(0, 0, 1),
-                          pole: mixV(V(-m, 0.4, -0.2), V(-m, 0.2, -0.6), abs(u)), &g, h)
+                let point = at + V(-m * LegLoad.plateRadius, 0, 0)
+                let pole = body.clearPole(s, at: point, pole: mixV(V(-m, 0.4, -0.2), V(-m, 0.2, -0.6), abs(u)), g, h) {
+                    body.hold(s, grip, at: point, across: V(0, 0, 1), pole: $0, &$1, h)
+                }
+                body.hold(s, grip, at: point, across: V(0, 0, 1), pole: pole, &g, h)
             }
             return [at, at + V(0, -1, 0)]
         case .uprightRow:
+            // The hands turn a little on the bar as the elbows go out: the bar goes from square
+            // across the palm to a slant, and the wrists stay near straight.
+            let slant = 0.6 - 1.3 * min(1, max(0, u))
             for (s, m) in sides {
-                guard let grip = grips[s] else { continue }
+                guard let grip = body.grip(s, radius: LegWeights.barRadius, square: slant) else { continue }
                 // Elbows lead up and out as the bar rises.
                 let pole = mixV(V(-m * 0.4, 0.2, -1), V(-m, 0.1, 0.25), u)
                 body.hold(s, grip, at: at + V(-m * Self.rowHalf, 0, 0), across: V(-m, 0, 0), pole: pole, &g, h)
             }
             return [at]
         case .gobletCurl:
+            // The hands turn as the arms straighten: thumbs toward the face at the chest, and
+            // under the top head with the fingers down where the dumbbell hangs.
+            let tip = Body3D.M.x(90 * min(1, max(0, u))), across = tip * V(0, 0, -1), fingers = tip * V(0, -1, 0)
             for (s, m) in sides {
                 guard let grip = grips[s] else { continue }
-                body.clasp(s, grip, at: at, across: V(0, 0, -1), fingers: V(0, -1, 0), pole: V(-m * 0.45, 0.1, -1), &g, h)
+                // Elbows down at the chest, out to the sides as the arms straighten.
+                let way = mixV(V(-m * 0.45, 0.1, -1), V(-m, 0.3, -0.3), u)
+                let pole = body.clearPole(s, at: at, pole: way, from: -0.004, g, h) {
+                    body.clasp(s, grip, at: at, across: across, fingers: fingers, pole: $0, &$1, h)
+                }
+                body.clasp(s, grip, at: at, across: across, fingers: fingers, pole: pole, &g, h)
             }
             return [at]
         case .swingClean(let press):

@@ -27,8 +27,6 @@ struct FacePullStaging: BodyStaging {
     static let strand = 0.31
     /// The eyes above the neck joint.
     static let eyes = 0.11
-    /// How far a knelt body is raised so that the shin lies on the floor and not in it.
-    static let shinLift = 0.024
 
     let body: Body3D
     let line: Line
@@ -74,22 +72,8 @@ struct FacePullStaging: BodyStaging {
         }
     }
 
-    /// The posed body on its feet or its support. A knelt body is raised until the shin lies on
-    /// the floor; the front foot stays flat.
-    func settle(_ pose: JointPose) -> (g: [String: M], h: [String: V], root: V) {
-        var (g, h, root) = footing.settle(body, pose)
-        guard case .kneel = footing.support else { return (g, h, root) }
-        let was = h
-        root.z += Self.shinLift
-        h = body.place(g, root: root)
-        for s in ["r", "l"] {
-            guard var ankle = was["foot.\(s)"], let foot = g["foot.\(s)"] else { continue }
-            let knelt = ankle.y > (was["femur.\(s)"]?.y ?? 0)
-            if knelt { ankle.z += Self.shinLift }
-            body.plant(s, ankle: ankle, foot: foot, pole: knelt ? V(0, -1, -1) : V(0, -0.3, 1), &g, h)
-        }
-        return (g, body.place(g, root: root), root)
-    }
+    /// The posed body on its feet or its support.
+    func settle(_ pose: JointPose) -> (g: [String: M], h: [String: V], root: V) { footing.settle(body, pose) }
 
     struct Layout {
         var frame: BodyFrame

@@ -1,8 +1,9 @@
 # Pose scan
 
 Measures every held posture of the 3D demos before a review: the app's own skinned body and
-equipment, checked against fixed limits. It reads one frame dump. The squat family (224 exercises,
-916 postures) took 58 s with 3 processes on a busy 4-CPU machine, plus the dump itself.
+equipment, checked against fixed limits. It reads one frame dump. With mistakes and moves in the dump and 3
+processes, the pull-up family (103 exercises) took 71 s, and the squat family (233 exercises, 955 postures) took 161 s.
+Other programs kept the 4 CPUs busy at that time. The dump itself is extra.
 It finds geometry faults. It does not replace looking at the renders or reading the text.
 
 ## Run
@@ -21,7 +22,7 @@ second Docker daemon. It changes nothing in the repository.
 `REUSE=1` keeps the old dump, so do not use it after a change to the poses.
 
 With a dump of your own (it needs `BODY_DUMP_POSTURES=1`; `BODY_DUMP_FAULTS=1` adds the mistake
-pictures and `BODY_DUMP_MOVES=1` three frames of each quick move, both for the limb check only):
+pictures and `BODY_DUMP_MOVES=1` three frames of each quick move, for the checks that also run on them):
 
     /tmp/claude-0/body/.venv/bin/python $T/scan_poses.py Accrue/Body/Body.usdz dump.json \
         --map Catalog/families/exercise-map.json --pending Catalog/families/demo-pending.json \
@@ -58,7 +59,8 @@ Pairs are right/left. Angles in degrees, lengths in cm.
 | hand cm | hand to the nearest piece of equipment |
 | lowest | lowest point of the body above the floor |
 
-Finding: level, check, the postures, the worst value. The two sides are one line. `prop#n` is the
+Finding: level, check, the postures, the worst value. A mistake picture (`mistake at Bottom`) or a quick move
+(`move into Bottom`) has its own line, but only when the postures do not already have the same finding. The two sides are one line. `prop#n` is the
 place in the dump's `props` list. JSON: a list of exercises with `flags` ([level, check, postures,
 text]) and `frames`; each frame has the columns above plus `ankle`, `heel_gap`, `foot`, `props`
 (`into_body`: depth per bone; `hand`; `below_floor`) and `prop_prop` ([prop, prop, depth]).
@@ -73,7 +75,7 @@ They are in `LIMITS` at the top of `scan_poses.py`. They are working limits, not
 | balance_pct: body and load along the feet | outside 25-75 % | outside 10-90 % |
 | slide: planted foot moves between postures (8 cm and more is noted as a step) | 1 cm | 2.5 cm |
 | float: nothing touches floor or equipment | 1.5 | 3 |
-| heel: heel up, toes down (off when a note says so) | 1.5 | 3 |
+| heel: heel up, toes down (off when a note says so, and for a kneeling foot that lies on its instep) | 1.5 | 3 |
 | cave: knee inside its foot, knee bent over 40 | 4 | 8 |
 | knee_out: knee outside its foot | 10 | 20 |
 | ankle: shin forward over a planted sole | 45 deg | 50 deg |
@@ -81,12 +83,23 @@ They are in `LIMITS` at the top of `scan_poses.py`. They are working limits, not
 | into_body: prop inside the body | 1.5 | 3 |
 | into_foot: box, bench or plate inside a foot | 1 | 2.5 |
 | into_hand: prop inside the hand | 3 | 5 |
-| into_seat: pad, ball or box under trunk or thighs | 5 | 9 |
-| gap: body does not reach the ball it leans on | 1.5 | 3 |
+| into_seat: pad or box under the thighs, ball under trunk or thighs | 5 | 9 |
+| pad: head or neck inside a pad, bench, box or wall | 1 | 2 |
+| pad: back or chest | 2.2 | 3.5 |
+| pad: hips | 7.2 | 9 |
+| line: middle line of a cable, band or strap inside the skin | 0.5 | 1.5 |
+| turn: hand turns on the same handle between two postures | 40 deg | 70 deg |
+| spin: extra turn in a quick move, and back | 35 deg | 60 deg |
+| wrist: see the table below | | |
+| palm: flat hand floats over the surface that it leans on | 1 | 2 |
+| off_plate: foot in the air over a tilted machine plate that it stands on in other postures | 1.5 | 3 |
+| over_edge: sole over the edge of a tilted machine plate | 2 | 5 |
+| let_go: a hand is off the handle in a mistake or a move, but holds it in the postures | 1 | 2 |
+| gap: body does not reach the ball it leans on (balls of 30 cm or more) | 1.5 | 3 |
 | prop_prop: a moving prop inside another one | 1 | 2.5 |
 | floor: body below the floor | 1 | 3 |
 | prop_floor: equipment below the floor | 0.6 | 2 |
-| length: rigid part changes length (cables, straps, bands may) | 0.6 | 1.5 |
+| length: rigid part changes length (cables, straps, bands may; a thin piece of a rope, towel or strap gives a note) | 0.6 | 1.5 |
 | limb: middle line of a forearm, shin or foot inside the skin of another part | 0 | 0.5 |
 | limb, fist | 1 | 2.5 |
 | limb, upper arm (outer two thirds) | 2 | 3.5 |
@@ -108,6 +121,96 @@ The finding names the frame: `Squeeze`, `mistake at Squeeze`, `move into Squeeze
   `more` holds the mistake pictures and the moves.
 - `test_scan_poses.py` runs the check on eight saved postures (four faults, four correct).
 
+## Head, back and hips in a pad (`pad`)
+
+The depth is measured from the side of the box that the part rests on, not to the nearest face. A pad is 7 cm thick,
+so the nearest face is never more than 3.5 cm away, and a head in the middle of a pad stayed under the old limit of
+5 cm. Contact in the passed families: head 0-0.4 cm, back 0.5-1.9 cm, buttocks up to 7.0 cm. The limits start just above.
+Balls stay in `into_seat`; bars and plates stay in `into_body`.
+
+## Cables, bands and straps (`line`)
+
+The scan follows the middle line of each cable, band or strap (thin cylinders with the finish `cable` or `accent`) in
+steps of 1 cm and measures how deep it is inside the skin. It does not judge the hands that hold it, the feet that stand on
+it, or the last 9 cm of a line that ends in an arm or a leg (tied round it). Contact on the skin gives 0.4 cm or less.
+
+## Turn of the hand (`turn`, `spin`)
+
+`turn` in the JSON is the rotation of the forearm: 0 palm up, 90 thumb up, 180 palm down. The finding is the smaller of
+two values: the change of this rotation, and the change of the direction that the palm faces. A skullcrusher changes
+only the second, a pull-up only the first, and both are correct. Ropes give up to 31 deg. The hand must hold the same
+piece of equipment in both postures. The scan gives only a note when the exercise says that it turns: a word such as
+Arnold, Zottman, supinating, rotating, twist or "palms turn" in the name, a note or the subtype, a `forearm` value
+that changes by more than 40 in the keyframes, or a kettlebell (its press turns the palm out on the way up).
+
+## Wrist (`wrist`)
+
+The angle between the forearm (elbow to wrist) and the third metacarpal, as a goniometer measures it. `bend` in the JSON:
+[back + or to the palm -, to the thumb + or to the little finger -].
+
+| The hand | back | to the palm | to the thumb | to the little finger |
+|---|---|---|---|---|
+| free | 70 / 80 | 75 / 85 | 35 / 45 | 35 / 45 |
+| holds a load | 35 / 45 | 15 / 30 | 35 / 45 | 35 / 45 |
+| flat on a floor, bench or ball | 90 / 100 | 15 / 30 | 35 / 45 | 35 / 45 |
+| front rack: a held weight at less than 24 cm from its shoulder joint, wrist bent back | 80 / 90 | 30 / 45 | 35 / 45 | 35 / 45 |
+| both hands round one weight, palms facing, or a bag or ball in the arms | 70 / 80 | 65 / 80 | 35 / 45 | 35 / 45 |
+
+A mistake or a move gives a WARN from the FAIL value, and a FAIL 20 deg above it.
+
+- Normal range: AAOS reference values are flexion 60-80, extension 60-70, thumb side 20, little finger side 30
+  ([Physiopedia, table 1](https://www.physio-pedia.com/Range_of_Motion_Normative_Values)). Means with a goniometer: 74, 67,
+  29 (SD 11) and 39 (SD 12) ([PMC6535937, table 2](https://pmc.ncbi.nlm.nih.gov/articles/PMC6535937/table/table2-1558944717730604)); 74, 66, 19 and
+  28 in 120 adults of 20-49 years ([KoreaMed 1122791](https://synapse.koreamed.org/articles/1122791)).
+- The side bend has a wider limit than the table of the AAOS for one reason: the hand of the model holds each handle square to the
+  palm. A handle that is square to the forearm then gives 20-25 deg to the thumb. A real hand lets a bar lie at a slant
+  in the palm, and so it takes up part of a wide grip. 45 is the mean plus 1.5 SD. From 45 a viewer sees the kink.
+- The limits for a loaded hand are working limits. Passed families have 15-33 deg back. The range tables do not cover a
+  flat hand under load; 90 is a forearm square to the floor, as in a push-up.
+- We found no source with degrees for the front rack. A coaching page says that the
+  front squat needs more bend back than the back squat ([Torokhtiy](https://store.torokhtiy.com/blogs/guides/front-squat-wrist-pain)).
+  So a hand that bends to the palm there is a fault.
+
+## Hand on a support (`palm`)
+
+A palm that faces a floor, bench or ball at 5 cm or less, and holds nothing, leans on it. It must touch it.
+
+A dark ball or a plate is a held weight, not a support.
+
+## Hand off its handle (`let_go`)
+
+A mistake picture bends the body, and the equipment can stay behind. The scan compares the mistake with the posture of
+the same name, and a move with the postures before and after it. A hand that holds the same piece there must also hold it here.
+
+## Rules that stop false findings
+
+- `elbow`: "arms straight" means both arms. "The left arm stays long" means one arm, so the scan judges the straighter one.
+- `hand`: a hand that lies on a pad or a box has not lost its handle.
+- `heel`: the heel of the back foot may be up when the feet are more than 25 cm apart from front to back, and when a
+  note says that the toes stay on something.
+- `load_pct`: not for a bar with one end on the floor (landmine, T-bar), and not for a bar behind the head when body and
+  load together are over the feet.
+- `balance_pct`: a value below -50 % or above 150 % means that the hands carry the body (a plank, a strap). It is not judged.
+
+## Feet on a plate (`heel`, `cave`, `knee_out`, `ankle`, `slide`)
+
+A foot of a machine exercise can stand on a tilted plate: a sled, a lever press, a hack squat. The scan
+turns that plate level in its calculation, and then measures the foot as it measures a foot on the floor.
+
+- It does this only for the prop kind `machine`, for a thin box that tilts 10 degrees or more, when
+  the skin of the foot is within 1.5 cm of it, or when the foot hangs over it at 12 cm or less (`off_plate`). Other
+  feet are measured against the floor.
+- The slide is measured on the plate, so a sled that moves with the feet is not a slide. A foot that goes
+  from one surface to another gives a note.
+- The rule for a kneeling foot does not apply on a plate: there the shin is often level.
+- `floor`, `prop_floor`, `into_foot` and `prop_prop` do not change.
+- `on.r` and `on.l` in the JSON give the number of the plate, or null for the floor.
+- `test_scan_poses.py` also runs seven saved cases: three correct ones, and heels that lift (two), knees
+  that fall in and a foot that slides on the plate.
+
+`test_scan_poses.py` also runs 20 saved cases of `pad`, `turn`, `wrist`, `palm`, `line`, `let_go` and `off_plate`: 9 real faults and
+11 correct holds. A new limit must keep them all right.
+
 ## What to check by eye
 
 - **Load on machines, Smith, cable, band, suspension and landmine** is not judged against midfoot.
@@ -115,9 +218,11 @@ The finding names the frame: `Squeeze`, `mistake at Squeeze`, `move into Squeeze
   exercises is estimated from the dark or plate pieces, with 60 kg for a barbell and 20 kg otherwise.
 - **Props in props**: pieces that overlap by the same depth in every posture count as one assembly
   and are not flagged, so a box through a bench in all postures is missed.
-- **A band that ends inside a limb** is only a note: loop bands are drawn that way.
+- **A band that ends inside a limb** is not judged in its last 9 cm.
+- **The turn of a hand that goes round a fixed bar** and a forearm that is turned further than a joint allows (`turn` below 0 or
+  above 180) are not judged.
 - **Soft contact**: a bar pressed into the chest or a hip into a box shows as WARN. A dumbbell
   drawn between the thighs often does too. Look before you change a pose.
 - **A step** under 8 cm looks like a slide.
 - **Not covered**: depth against the text, the side the rack stands on, whether name and
-  motion match. In mistake poses and in the moves between postures only the limbs are checked.
+  motion match. In mistake poses and in the moves between postures only these are checked: limb, pad, line, wrist, palm, and for moves spin.

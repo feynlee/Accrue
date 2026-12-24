@@ -1052,6 +1052,22 @@ struct LegStagingTests {
             let first = try #require(loop(try staged(id), steps: 24).first).body
             for s in ["r", "l"] { #expect(try at(first, "shin.\(s)")[2] < 0.12, "\(id) knee \(s)") }
         }
+        // The knees stay on the floor and on their place while the hips sit back.
+        for id in ["0102", "6051"] {
+            let frames = loop(try staged(id), steps: 24)
+            let first = try #require(frames.first).body
+            for f in frames {
+                for s in ["r", "l"] {
+                    let knee = try at(f.body, "shin.\(s)")
+                    #expect(far(try at(first, "shin.\(s)"), knee) < 0.02, "\(id) knee \(s) slides at \(f.t)")
+                    #expect(knee[2] > 0.06 && knee[2] < 0.08, "\(id) knee \(s) at \(f.t)")
+                }
+            }
+        }
+        // In the step up, one knee is on the floor until the other foot stands: it does not sink.
+        for f in loop(try staged("8533"), steps: 96) {
+            for s in ["r", "l"] { #expect(try at(f.body, "shin.\(s)")[2] > 0.07, "8533 knee \(s) at \(f.t)") }
+        }
         // A step out moves one foot at a time; the other stays where it was.
         for id in ["7203", "7206", "4909", "8374"] {
             let steps = loop(try staged(id), steps: 48)

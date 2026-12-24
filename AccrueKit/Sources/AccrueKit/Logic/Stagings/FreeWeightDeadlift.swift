@@ -857,7 +857,8 @@ struct FreeWeightTrapBarStaging: BodyStaging {
         // little in front of them (the arms `ahead` degrees from straight down at a 70° lean), so
         // the hips can sit above the knees. A trunk that leans back past upright (a mistake)
         // takes the shoulders only half as far behind it: the hips go forward the other half.
-        let bow = min(1, max(0, (pose.angles["trunk"] ?? 0) / 70)) * lead * .pi / 180
+        let leaning: Double = min(1, max(0, (pose.angles["trunk"] ?? 0) / 70))
+        let bow: Double = leaning * lead * .pi / 180
         let over = lifter.middle + max(0, trunk.mid.y) / 2 - down * sin(bow)
         // A mistake that lets the weight drift swings the handles forward of the shoulders; the
         // body stays where it was.
@@ -1249,18 +1250,36 @@ struct DeadliftBellStaging: BodyStaging {
             // The weight hangs between the legs, under the hips (nasm-kb-deadlift, fitwill-db-sumo-deadlift).
             // Only where the legs are too close together for it (near the top, between the thighs) do the
             // arms angle forward, just enough to carry it in front of them.
+            let hung = handle.y
             handle.y = min(handle.y, clearOfLegs(handle, h))
+            if hinge || !pair && handle.y < hung - 1e-9 { handle.z = max(rest, straight(handle.y, h)) }
+            if hinge { handle.y = min(handle.y, clearOfLegs(handle, h)) }
         }
-        if hinge, !landmine {
-            // The arms stay straight: carried forward clear of the legs, the bell is that much higher.
-            let shoulders = lifter.shoulders(h).mid, out = min(reach * 0.9, abs(handle.y - shoulders.y))
-            handle.z = max(rest, shoulders.z - (reach * reach - out * out).squareRoot())
-            handle.y = min(handle.y, clearOfLegs(handle, h))
-        }
-        if length > 0 {
-            // On the landmine's circle at that height: higher up, the end is further from the body.
-            let rise = handle.z - pivot.z
-            handle.y = pivot.y + max(0, length * length - rise * rise).squareRoot()
+        if length > 0 { handle = onArc(handle.z) }
+        // Near the top the forearms lie on the front of the hips, not in it: the hands carry the weight as
+        // far forward as that takes, the elbows a little bent and pointing out to the sides.
+        if !pair {
+            let first = handle
+            func carried(_ out: Double, arc: Bool = true) -> V {
+                // A landmine's end goes round its pivot: further forward is further up.
+                if length > 0, arc { return onArc(first.z + out) }
+                let y = first.y - out
+                return V(0, y, max(rest, min(first.z + out, straight(y, h, bend: Self.soft))))
+            }
+            func needed(arc: Bool) -> Double {
+                LimbSkin.least(Self.mostOut, limit: -Self.onSkin, from: 0.003) { out in
+                    var t = g
+                    lifter.close(&t, h, on: carried(out, arc: arc)) { m in V(-m, 0.3, 0) }
+                    return body.forearmInTrunk("r", t, h)
+                }
+            }
+            let out = needed(arc: true)
+            if out > 0 { handle = carried(out) }
+            if length > 0, out > 0, (handle - lifter.shoulders(h).mid).length < lifter.shoulders(h).reach - 0.03 {
+                // A lean back brings the shoulders behind the arc: long arms do not reach the skin's
+                // front on it. That lifter stands a little further from the pivot.
+                handle = carried(needed(arc: false), arc: false)
+            }
         }
         if pair {
             for (s, m) in FreeWeightLifter.sides {
@@ -1268,11 +1287,32 @@ struct DeadliftBellStaging: BodyStaging {
                 body.hold(s, grip, at: handle + V(-m * Self.pairHalf, 0, 0), across: V(0, 1, 0), pole: V(-m, 0.3, 0), &g, h)
             }
         } else {
-            lifter.close(&g, h, on: handle) { m in V(-m, 0.3, 0) }
+            // Bent arms between the knees (a mistake) keep their elbows in front of the thighs.
+            let (mid, full) = lifter.shoulders(h), ahead = 0.7 * min(1, max(0, (full - (handle - mid).length - 0.01) / 0.03))
+            lifter.close(&g, h, on: handle) { m in V(-m, 0.3 - ahead, 0) }
         }
         h = body.place(g, root: root)
         return (body.made(g, h, floor: 0), handle)
     }
+
+    /// How high the hands are on arms bent `bend` degrees with the weight at `y`.
+    func straight(_ y: Double, _ h: [String: V], bend: Double = 5) -> Double {
+        let (mid, full) = lifter.shoulders(h)
+        let reach = full - (lifter.body.reach("r", lifter.grips["r"]!, bend: 5) - lifter.body.reach("r", lifter.grips["r"]!, bend: bend))
+        let out = min(reach * 0.9, abs(y - mid.y))
+        return mid.z - (reach * reach - out * out).squareRoot()
+    }
+
+    /// The end of the landmine's bar at height `z`: higher up, the end is further from the body.
+    func onArc(_ z: Double) -> V {
+        let rise = z - pivot.z
+        return V(0, pivot.y + max(0, length * length - rise * rise).squareRoot(), z)
+    }
+
+    /// The bend of the arms that carry the weight in front of the hips, how far outside the skin the middle line
+    /// of each forearm stays (less than 0: the soft tissue gives way, and the forearm lies on the front of the
+    /// hips), and the furthest the hands go forward for it (degrees, metres).
+    static let soft = 12.0, onSkin = -0.035, mostOut = 0.16
 
     /// The parts of the weight, as balls (offset from the handle, radius) that must not go into the legs.
     var parts: [(V, Double)] {
@@ -1327,6 +1367,8 @@ struct DeadliftBellStaging: BodyStaging {
     func frame(_ pose: JointPose) -> (body: BodyFrame, props: [PropPiece]) {
         let (frame, handle) = solve(pose)
         if landmine {
+            let rise = handle.z - Self.pivotHeight
+            let pivot = V(0, handle.y - max(0, length * length - rise * rise).squareRoot(), Self.pivotHeight)
             // The bar from the pivot to the hands, a thicker sleeve with a plate on it just in front of them.
             let along = (handle - pivot).unit, sleeve = handle - along * (Self.plateIn + 0.15)
             return (frame, [PropPlan.box(pivot - V(0, 0, Self.pivotHeight / 2), (0.25, 0.25, Self.pivotHeight), .metal),

@@ -15,6 +15,9 @@ family share its motion, unless a subtype has its own keyframes.
 - An exercise that has no correct demo yet goes into `Catalog/families/demo-pending.json`
   (`"id": "family: reason"`). The app then shows "Demo is being checked" instead of a
   wrong demo. Take the id out when its demo passes the independent review.
+- A family that has not passed the independent review shows no demo at all. When it passes,
+  add it to `Catalog/families/checked-families.json` and to `onlyCheckedFamiliesShowDemos`
+  in `CatalogTests.swift`. Tests that filter on `demoPending` see no member before that.
 - Never use openGym or Gym images or clips, and never give them to an AI tool.
 - Muscles are never transparent. Do not change the look of the body.
 - Edit only your family: its JSON file, its entries in `references.json`, and the cases for

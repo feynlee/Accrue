@@ -348,8 +348,8 @@ struct BodyweightStagingTests {
     }
 
     @Test func gripWidthsFollowTheName() throws {
-        // Plain a little wider than the shoulders, wide about 2x biacromial, chin-up shoulder width.
-        for (id, half) in [("1429", 0.36), ("1326", 0.2), ("5473", 0.2), ("1327", 0.1)] {
+        // Plain a little wider than the shoulders, wide about 2x biacromial, chin-up shoulder width, close chin-up 25 cm.
+        for (id, half) in [("1429", 0.36), ("1326", 0.2), ("5473", 0.2), ("1327", 0.125)] {
             let staging = try #require(try staged(id).staging as? BarHangStaging)
             #expect(staging.halfGrip == half, "\(id)")
         }

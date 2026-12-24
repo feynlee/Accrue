@@ -1,51 +1,31 @@
 import Foundation
 
-/// Standing or kneeling at a cable stack: pushdown, face pull, cable curl, cable fly, woodchop, and the rest of the pulldown and seated row families.
+/// Standing or kneeling at a cable stack: face pull, cable curl, cable fly, woodchop, and the rest of the pulldown and seated row families.
 /// Each exercise is staged as BodyStaging describes: the equipment first, the body fitted to it.
 enum CableStagings {
     static func make(_ guide: HowToGuide, _ body: Body3D) -> (any BodyStaging)? {
         // Every face pull, also with a band, dumbbells, straps or rings (FacePullLoads.swift).
         if guide.familyID == "face-pull" { return FacePullStagings.make(guide, body) }
+        // Cable, band and lever pulldowns share one station.
+        if guide.familyID == "lat-pulldown" { return PulldownStations.make(guide, body) }
         guard guide.equipment == "cable-stack" else { return nil }
         let name = guide.exerciseName
         let said = words(name)
         func has(_ words: String...) -> Bool { words.contains { name.contains($0) } }
 
         switch guide.familyID {
-        case "triceps-extension":
-            // Standing at the high pulley with both hands on one handle, pushing it straight
-            // down. Lying, kneeling, overhead, one arm and across the body are other pictures.
-            if guide.subtypeID == "lying" {
-                // Lying on a bench with the low pulley beyond the head, both hands on one
-                // handle. The floor, an incline and the pullover are other pictures.
-                guard said.isSubset(of: ["cable", "lying", "triceps", "extension", "with", "rope", "low"]) else { return nil }
-                return StandingCableStaging(guide, body, move: .lyingExtension, handle: said.contains("rope") ? .rope : .bar,
-                                            on: .supine(tilt: 0))
-            }
-            guard guide.subtypeID == nil, has("pushdown", "push down") else { return nil }
-            // One arm alone on a stirrup, the other hanging.
-            if ["cable one arm tricep pushdown", "cable standing one arm triceps pushdown (overhand grip)"].contains(name) {
-                return StandingCableStaging(guide, body, move: .pushdown, handle: .stirrup)
-            }
-            if has("incline", "floor", "one arm", "single arm", "side", "kneeling", "seated", "cross") { return nil }
-            let reverse = has("reverse", "underhand", "supinated")
-            let handle: StandingCableStaging.Handle = said.contains("rope") ? .rope
-                : has("v-bar", "v bar") ? .vBar : said.contains("sz") || said.contains("ez") ? .ezBar : .bar
-            // Palms up is a grip for a bar, not for a rope or a V.
-            if reverse, handle == .rope || handle == .vBar { return nil }
-            return StandingCableStaging(guide, body, move: .pushdown, handle: handle, underhand: reverse)
         case "biceps-curl":
             // Standing square to a low pulley and curling one handle with both hands: only the
             // names that say no more than the handle and the grip. One arm, seated, lying,
             // squatting, the bench and the drag are other pictures.
             if ["cable one arm curl", "cable unilateral bicep curl", "cable reverse one arm curl"].contains(name) {
                 // One arm alone on a stirrup, the other hanging.
-                return StandingCableStaging(guide, body, move: .curl, handle: .stirrup, underhand: !said.contains("reverse"))
+                return StandingCableStaging(guide, body, handle: .stirrup, underhand: !said.contains("reverse"))
             }
             if guide.subtypeID == "overhead", said.isSubset(of: ["cable", "lying", "close", "regular", "grip", "bicep", "curl"]), said.contains("lying") {
                 // Lying on a bench with the feet toward the low wheel, the bar curled from over
                 // the thighs to the shoulders.
-                return StandingCableStaging(guide, body, move: .curl, handle: .bar, underhand: true, close: said.contains("close"),
+                return StandingCableStaging(guide, body, handle: .bar, underhand: true, close: said.contains("close"),
                                             on: .supine(tilt: 0))
             }
             if guide.subtypeID == "incline", ["cable incline biceps curl", "cable seated incline curl", "cable two arm curl on incline bench"].contains(name) {
@@ -59,34 +39,10 @@ enum CableStagings {
             let seat: PostureStaging.Support? = said.contains("seated") ? .seat(back: false) : nil
             if said.contains("rope") || said.contains("hammer") {
                 // A rope is held with the palms facing each other whatever the name adds.
-                return said.contains("reverse") ? nil : StandingCableStaging(guide, body, move: .curl, handle: .rope, on: seat)
+                return said.contains("reverse") ? nil : StandingCableStaging(guide, body, handle: .rope, on: seat)
             }
-            return StandingCableStaging(guide, body, move: .curl, handle: said.contains("sz") || said.contains("ez") ? .ezBar : .bar,
+            return StandingCableStaging(guide, body, handle: said.contains("sz") || said.contains("ez") ? .ezBar : .bar,
                                         underhand: !said.contains("reverse"), close: said.contains("close"), on: seat)
-        case "lat-pulldown" where guide.subtypeID == "kneeling":
-            // On both knees under a high wheel, one arm pulling a stirrup down beside the shoulder.
-            guard ["cable kneeling one arm lat pulldown", "cable kneeling single lat pulldown"].contains(name) else { return nil }
-            return SeatedRowGripStaging(guide, body, handle: .single, seat: .knees, from: .overhead)
-        case "lat-pulldown":
-            // Seated at the pulldown machine with both hands on one handle, pulling it down in
-            // front of the face: only the names that say no more than the grip. Behind the neck,
-            // one arm, ropes, twists, kneeling and the floor are other pictures.
-            guard guide.subtypeID == nil,
-                  said.isSubset(of: ["cable", "bar", "lateral", "lat", "pulldown", "pro", "wide", "grip", "close", "front",
-                                     "underhand", "reverse", "narrow", "twin", "handle", "parallel", "neutral", "with",
-                                     "v", "full", "range", "of", "motion"]) else { return nil }
-            let narrow = said.contains("narrow") || said.contains("close"), wide = said.contains("wide")
-            if said.contains("v") {
-                return PulldownGripStaging(guide, body, grip: .neutral, handle: .vHandle, halfGrip: 0)
-            }
-            if said.contains("neutral") || said.contains("parallel") {
-                return PulldownGripStaging(guide, body, grip: .neutral, handle: .parallelBar, halfGrip: wide ? 0.32 : narrow ? 0.14 : 0.22)
-            }
-            if said.contains("underhand") || said.contains("reverse") {
-                return PulldownGripStaging(guide, body, grip: .under, handle: .latBar, halfGrip: narrow ? 0.1 : wide ? 0.3 : 0.19)
-            }
-            return PulldownGripStaging(guide, body, grip: .over, handle: .latBar,
-                                       halfGrip: narrow ? 0.12 : wide ? 0.41 : PulldownStaging.halfGrip)
         case "row":
             // Seated on the row bench with the feet on the plates and both hands on one handle
             // from the low pulley. High pulleys, the floor, one arm, twists, standing and
@@ -138,7 +94,7 @@ enum CableStagings {
             let bars = ["cable lying front raise": StandingCableStaging.Handle.bar, "cable lying upright row": .bar,
                         "cable lying upright row (sz bar)": .ezBar]
             guard let bar = bars[name] else { return nil }
-            return StandingCableStaging(guide, body, move: .curl, handle: bar, on: .supine(tilt: 0))
+            return StandingCableStaging(guide, body, handle: bar, on: .supine(tilt: 0))
         case "shrug":
             // Sitting at the row with the arms long: only the shoulder blades draw the handle back.
             guard guide.subtypeID == "retraction", ["cable seated scapular retraction", "cable seated horizontal shrug"].contains(name) else { return nil }
@@ -428,11 +384,12 @@ enum CableKit {
     /// along the forearm, so the rope bends where it leaves the fist and the part in the hand
     /// lies as the wrist allows. `poles` say where the elbows go. `lean` tips the
     /// little-finger end of each fist that way: down for palms that face each other, nothing
-    /// for palms that face down. Returns the line of the rope in each hand from thumb to
+    /// for palms that face down. `most` is the furthest that a wrist bends to the thumb side, in
+    /// degrees. Returns the line of the rope in each hand from thumb to
     /// little finger, the way it runs through the fist toward its knob, the swivel, and where
     /// the cable leaves the wheel.
     static func holdRope(_ body: Body3D, _ grips: [String: HandGrip], hands: [String: V], poles: [String: V],
-                         pulley: V, side: V, thumbsIn: Bool = true, lean: V = V(0, 0, 0),
+                         pulley: V, side: V, thumbsIn: Bool = true, lean: V = V(0, 0, 0), most: Double = 35,
                          _ g: inout [String: M], _ h: [String: V], root: V)
         -> (across: [String: V], run: [String: V], eye: V, rim: V) {
         let all = ["r", "l"].compactMap { hands[$0] }
@@ -458,7 +415,7 @@ enum CableKit {
             guard let grip = grips[s], let line = across[s], let wrist = posed["hand.\(s)"],
                   let elbow = posed["ulna.\(s)"] else { continue }
             let rest = acos(min(1, max(-1, grip.across.dot(body.forearmAxis(s))))) * 180 / .pi
-            across[s] = keep(line, from: wrist - elbow, within: (rest - 35)...(rest + 30))
+            across[s] = keep(line, from: wrist - elbow, within: (rest - most)...(rest + 30))
         }
         hold()
         let run = across.mapValues { $0 * way }
