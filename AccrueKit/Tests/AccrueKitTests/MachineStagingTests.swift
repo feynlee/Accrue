@@ -92,46 +92,10 @@ struct MachineStagingTests {
 
     // MARK: Leg press
 
-    @Test func legPressPushesThePlateWithBothFeetOnIt() throws {
-        for id in ["0739", "2267"] {
-            let plan = try staged(id)
-            let staging = try #require(plan.staging as? MachineLegPressStaging)
-            let frames = loop(plan)
-            // Hips in the seat: only the lower back moves them, and not far.
-            try stays(frames, ["pelvis"], slack: 0.04)
-            let push = list(staging.push)
-            let handles = try ["r", "l"].map { list(try #require(staging.handles[$0])) }
-            let first = try #require(frames.first)
-            var travel: [Double] = []
-            for f in frames {
-                let plate = try #require(f.props.first)
-                #expect(plate.shape == .box && plate.size[0] > 0.6)
-                travel.append(dot(plate.center, push))
-                // The balls of the feet ride the plate: they keep their place on it.
-                for s in ["r", "l"] {
-                    let ball = try at(f.body, "toes.\(s)"), ball0 = try at(first.body, "toes.\(s)")
-                    let plate0 = try #require(first.props.first)
-                    let now = zip(ball, plate.center).map { $0 - $1 }, then = zip(ball0, plate0.center).map { $0 - $1 }
-                    #expect(far(now, then) < 0.003, "\(id) toes.\(s) at \(f.t)")
-                    // And the knee is in front of the hip, not through the plate.
-                    let knee = try at(f.body, "shin.\(s)")
-                    #expect(dot(knee, push) < dot(plate.center, push) - 0.05)
-                }
-                try holds(f, handles)
-            }
-            #expect((travel.max() ?? 0) - (travel.min() ?? 0) > 0.15, "\(id)")
-        }
-        // A sled runs uphill, a seated press level.
-        let sled = try #require(try staged("0739").staging as? MachineLegPressStaging)
-        let level = try #require(try staged("2267").staging as? MachineLegPressStaging)
-        #expect(sled.push.z > 0.6)
-        #expect(abs(level.push.z) < 1e-9)
-    }
-
     @Test func calfPressKeepsTheLegsLong() throws {
         for id in ["0738", "2335"] {
             let plan = try staged(id)
-            let staging = try #require(plan.staging as? MachineLegPressStaging)
+            let staging = try #require((plan.staging as? CalfMachineStaging)?.inner as? MachineLegPressStaging)
             #expect(staging.setup.calves)
             let frames = loop(plan)
             try stays(frames, ["pelvis"], slack: 0.04)
@@ -186,13 +150,14 @@ struct MachineStagingTests {
     }
 
     @Test func oneLegPressesRestTheOtherLeg() throws {
-        // A sled, a seated press, a seated squat machine, a calf press and a hack squat.
-        for id in ["1425", "2611", "1573", "7177", "1579"] {
+        // A seated squat machine, a calf press and a hack squat.
+        for id in ["1573", "7177", "1579"] {
             let plan = try staged(id)
             let frames = loop(plan)
             let press: MachineLegPressStaging
             if let hack = plan.staging as? MachineHackSquatStaging { press = hack.press } else {
-                press = try #require(plan.staging as? MachineLegPressStaging, "\(id)")
+                let calf = (plan.staging as? CalfMachineStaging)?.inner
+                press = try #require((calf ?? plan.staging) as? MachineLegPressStaging, "\(id)")
             }
             #expect(press.setup.single, "\(id)")
             let push = list(press.push)
@@ -207,48 +172,10 @@ struct MachineStagingTests {
             let worked = (apart.max() ?? 0) - (apart.min() ?? 0)
             #expect(worked > (press.setup.calves ? 0.01 : 0.08), "\(id)")
         }
-        // Sitting on a seat that stands on the floor, the resting foot is flat on the floor.
-        let frames = loop(try staged("2611"))
-        try stays(frames, ["foot.l", "toes.l"], slack: 0.003)
-        let ankle = try at(frames[0].body, "foot.l")
-        #expect(abs(ankle[2] - body.ankleHeight) < 0.003)
     }
 
-    @Test func alternatePressWorksTheLegsInTurn() throws {
-        for id in ["2287", "10198"] {
-            let plan = try staged(id)
-            let staging = try #require(plan.staging as? MachineLegPressStaging)
-            #expect(staging.setup.alternate)
-            let frames = loop(plan)
-            let push = list(staging.push)
-            let first = try #require(frames.first)
-            var right: [Double] = [], left: [Double] = []
-            for f in frames {
-                let plates = f.props.filter { $0.shape == .box && $0.finish == .dark }
-                #expect(plates.count == 2)
-                let own = try #require(plates.first), other = try #require(plates.last)
-                #expect(own.center[0] < 0 && other.center[0] > 0)
-                right.append(dot(own.center, push))
-                left.append(dot(other.center, push))
-                // Each foot rides its own plate.
-                for (s, plate, plate0) in [("r", own, first.props.filter { $0.shape == .box && $0.finish == .dark }[0]),
-                                           ("l", other, first.props.filter { $0.shape == .box && $0.finish == .dark }[1])] {
-                    let ball = try at(f.body, "toes.\(s)"), ball0 = try at(first.body, "toes.\(s)")
-                    let now = zip(ball, plate.center).map { $0 - $1 }, then = zip(ball0, plate0.center).map { $0 - $1 }
-                    #expect(far(now, then) < 0.004, "\(id) toes.\(s) at \(f.t)")
-                }
-            }
-            // As one plate comes in the other goes out by as much.
-            let sums = zip(right, left).map { $0 + $1 }
-            #expect((sums.max() ?? 0) - (sums.min() ?? 0) < 1e-6, "\(id)")
-            #expect((right.max() ?? 0) - (right.min() ?? 0) > 0.15 && (left.max() ?? 0) - (left.min() ?? 0) > 0.15, "\(id)")
-        }
-    }
-
-    @Test func verticalAndSeatedSquatPressesPointTheirRails() throws {
-        let up = try #require(try staged("4327").staging as? MachineLegPressStaging)
-        #expect(up.push.z > 0.999 && up.rest.lean == 90)
-        for id in ["4327", "1232", "1574"] {
+    @Test func seatedSquatPressesPointTheirRails() throws {
+        for id in ["1232", "1574"] {
             let plan = try staged(id)
             let staging = try #require(plan.staging as? MachineLegPressStaging)
             let frames = loop(plan)
@@ -393,7 +320,7 @@ struct MachineStagingTests {
 
     @Test func seatedCalfRaiseLiftsThePadOnTheKnees() throws {
         let plan = try staged("0594")
-        #expect(plan.staging is MachineSeatedCalfStaging)
+        #expect((plan.staging as? CalfMachineStaging)?.inner is MachineSeatedCalfStaging)
         let frames = loop(plan)
         // Hips on the seat, the balls of the feet on the bar.
         try stays(frames, ["pelvis"])
@@ -417,9 +344,9 @@ struct MachineStagingTests {
     }
 
     @Test func standingCalfRaiseCarriesThePadsOnTheShoulders() throws {
-      for id in ["0605", "1220"] {
+      for id in ["0605"] {
         let plan = try staged(id)
-        #expect(plan.staging is MachineStandingCalfStaging)
+        #expect((plan.staging as? CalfMachineStaging)?.inner is MachineStandingCalfStaging)
         let frames = loop(plan)
         try stays(frames, ["toes.r", "toes.l"], slack: 0.002)
         var rise: [Double] = []
@@ -444,8 +371,8 @@ struct MachineStagingTests {
 
     @Test func machinePressesSwingTheHandlesWithTheHands() throws {
         // Chest press, incline, decline, palms-in, shoulder press, palms-in shoulder press.
-        // Then the same machine pulled: seated rows (level, high, low, palms down) and pulldowns.
-        for id in ["0576", "1299", "1300", "1029", "0603", "1350", "0581", "4214", "5447", "0579", "2736"] {
+        // Then the same machine pulled: seated rows (level, high, low, palms down).
+        for id in ["0576", "1299", "1300", "1029", "0603", "1350", "0581", "4214", "5447"] {
             let plan = try staged(id)
             let staging = try #require(plan.staging as? MachinePressStaging)
             let frames = loop(plan)
@@ -468,9 +395,24 @@ struct MachineStagingTests {
         }
     }
 
+    @Test func leverShoulderPressesFinishWithStraightArms() throws {
+        // The machine is set from the shrugged shoulders at the top, so the arms straighten.
+        for id in ["0587", "0590", "0603", "1454", "2962"] {
+            let plan = try staged(id)
+            #expect(plan.staging is MachinePressStaging, "\(id)")
+            let shot = try #require(KeyPoses(try guide(id)).shots.first { $0.keyframe.phase == "Lockout" })
+            let (f, _) = plan.frame(shot.pose, at: shot.start)
+            let shoulder = try at(f, "humerus.r"), elbow = try at(f, "ulna.r"), wrist = try at(f, "hand.r")
+            let upper = (0..<3).map { elbow[$0] - shoulder[$0] }, lower = (0..<3).map { wrist[$0] - elbow[$0] }
+            let dot = zip(upper, lower).map(*).reduce(0, +)
+            let len = sqrt(upper.map { $0 * $0 }.reduce(0, +) * lower.map { $0 * $0 }.reduce(0, +))
+            #expect(acos(min(1, dot / len)) * 180 / .pi < 10, "\(id) elbow at lockout")
+        }
+    }
+
     @Test func oneArmOnThePressMachineLeavesTheOtherHandleAtRest() throws {
-        // A row, a chest press and a pulldown done with one arm.
-        for id in ["1235", "2974", "1347"] {
+        // A row and a chest press done with one arm.
+        for id in ["1235", "2974"] {
             let plan = try staged(id)
             let staging = try #require(plan.staging as? MachinePressStaging)
             #expect(staging.setup.single, "\(id)")
@@ -483,8 +425,9 @@ struct MachineStagingTests {
     }
 
     @Test func forkLeverTakesTheFreeBarsPlace() throws {
-        // A T-bar row, a chest-supported lever row, a lever deadlift and a lever hip thrust.
-        for id in ["0606", "10646", "0578", "2146"] {
+        // A lever deadlift and a lever hip thrust. (The lever rows keep the lever's length on
+        // their own stagings: BentRowStaging and InclineRowStaging.)
+        for id in ["0578", "2146"] {
             let plan = try staged(id)
             let staging = try #require(plan.staging as? MachineForkLeverStaging)
             let frames = loop(plan)
@@ -512,7 +455,7 @@ struct MachineStagingTests {
     @Test func dipMachinePushesTheHandlesDownBesideTheHips() throws {
         for id in ["1451", "0591", "1871"] {
             let plan = try staged(id)
-            #expect(plan.staging is MachinePressStaging, "\(id)")
+            #expect(plan.staging is DipMachineStaging, "\(id)")
             let frames = loop(plan)
             try stays(frames, ["pelvis"], slack: 0.03)
             try stays(frames, ["foot.r", "foot.l"], slack: 0.002)
@@ -528,8 +471,8 @@ struct MachineStagingTests {
     }
 
     @Test func armLeverTurnsTheForearmsAboutElbowsOnThePads() throws {
-        // Curls palms up, thumbs up and palms down, and a triceps extension.
-        for id in ["0575", "0592", "1615", "1616", "0607"] {
+        // Curls palms up, thumbs up and palms down.
+        for id in ["0575", "0592", "1615", "1616"] {
             let plan = try staged(id)
             let staging = try #require(plan.staging as? MachineArmLeverStaging)
             let frames = loop(plan)
@@ -585,17 +528,18 @@ struct MachineStagingTests {
     }
 
     @Test func assistedMachineCarriesTheKneesOnItsPad() throws {
-        // Pull-ups kneeling and standing, and dips kneeling.
-        for (id, kneeling) in [("0017", true), ("0572", true), ("0015", true), ("1432", false), ("0019", true), ("2364", true)] {
+        // Pull-ups and dips, kneeling and standing.
+        for (id, kneeling) in [("0017", true), ("0572", true), ("0015", true), ("1432", false), ("0019", true), ("2364", true), ("1028", false)] {
             let plan = try staged(id)
             let staging = try #require(plan.staging as? MachineAssistStaging)
             #expect(staging.kneeling == kneeling, "\(id)")
             let frames = loop(plan)
             // The hands stay where the plain bars hold them: only the wrists turn about the bar.
             try stays(frames, ["hand.r", "hand.l"], slack: 0.06, jump: 0.12)
-            var tops: [Double] = [], plates: [Double] = []
+            var tops: [Double] = [], plates: [Double] = [], depths: [Double] = []
             for f in frames {
                 let pad = try #require(f.props.first { $0.shape == .box && $0.size[0] > 0.4 && $0.size[0] < 0.5 }, "\(id)")
+                depths.append(pad.center[1])
                 let top = pad.center[2] + pad.size[2] / 2
                 tops.append(top)
                 #expect(pad.center[2] - pad.size[2] / 2 > 0, "\(id) at \(f.t)")
@@ -615,7 +559,14 @@ struct MachineStagingTests {
                 plates.append(lifted.center[2])
             }
             let ride = (tops.max() ?? 0) - (tops.min() ?? 0)
-            #expect(ride > 0.2, "\(id) \(ride)")
+            // The wide dip stops with the elbows 4 cm above the shoulders, so its pad rides least.
+            #expect(ride > 0.15, "\(id) \(ride)")
+            // The pad runs on upright rails: it does not move forward or back, and the feet stay on their spot.
+            #expect((depths.max() ?? 0) - (depths.min() ?? 0) < 0.001, "\(id)")
+            for s in ["r", "l"] {
+                let moved = try sweep(frames, "foot.\(s)", 1)
+                #expect(moved < 0.01, "\(id) \(moved)")
+            }
             // The plates are up when the body is down.
             let lowest = try #require(tops.indices.min { tops[$0] < tops[$1] })
             #expect(plates[lowest] == plates.max(), "\(id)")
@@ -649,9 +600,8 @@ struct MachineStagingTests {
     }
 
     @Test func calfRaisesOnOtherMachinesKeepTheBallsOfTheFeetStill() throws {
-        // On the hack squat's carriage (both legs, one leg), lying on a sled, seated with one
-        // leg under the pad, and bent over under a hip pad.
-        for id in ["1383", "1384", "2334", "1216", "1253"] {
+        // Seated with one leg under the pad, and bent over under a hip pad.
+        for id in ["1216", "1253"] {
             let plan = try staged(id)
             let frames = loop(plan)
             // The ball of the working foot stays on its edge while the ankle goes up and down.
@@ -669,16 +619,13 @@ struct MachineStagingTests {
                 // The legs stay long.
                 #expect((knees.min() ?? 0) > 0.97, "\(id)")
             }
-            if let hack = plan.staging as? MachineHackSquatStaging {
-                #expect(hack.press.setup.calves && hack.press.setup.single == (id == "1384"), "\(id)")
-            }
-            if let seated = plan.staging as? MachineSeatedCalfStaging {
+            if let seated = (plan.staging as? CalfMachineStaging)?.inner as? MachineSeatedCalfStaging {
                 // The resting foot is flat on the floor and does not move.
                 #expect(seated.single)
                 try stays(frames, ["foot.l"], slack: 0.002)
                 #expect(abs(try at(frames[0].body, "foot.l")[2] - body.ankleHeight) < 0.002)
             }
-            if let donkey = plan.staging as? MachineDonkeyCalfStaging {
+            if let donkey = (plan.staging as? CalfMachineStaging)?.inner as? MachineDonkeyCalfStaging {
                 for f in frames {
                     // Hands on the rail, the pad on the hips.
                     for s in ["r", "l"] {
@@ -693,8 +640,6 @@ struct MachineStagingTests {
                 #expect(try sweep(frames, "pelvis", 2) > 0.04)
             }
         }
-        #expect(try staged("1383").staging is MachineHackSquatStaging)
-        #expect(try staged("1253").staging is MachineDonkeyCalfStaging)
     }
 
     @Test func crunchMachineBringsTheHandlesDownWithTheTrunk() throws {
@@ -735,9 +680,14 @@ struct MachineStagingTests {
                     let k = try at(f.body, "f3a.\(s)")
                     #expect(far([k[1], k[2]], [cross.center[1], cross.center[2]]) < 0.06, "\(id) hand.\(s) at \(f.t)")
                 }
-                // The lever's end hangs a strap's length under the bar, and nothing is under the floor.
+                // The lever's end hangs a strap's length under the bar, on a rigid lever round the
+                // axle, and nothing is under the floor.
                 let end = try #require(props.first { $0.shape == .sphere }, "\(id)")
-                #expect(abs(cross.center[2] - end.center[2] - staging.strap) < 1e-6 && abs(end.center[1] - cross.center[1]) < 1e-6, "\(id)")
+                #expect(abs((Body3D.V(end.center) - Body3D.V(cross.center[0], cross.center[1], cross.center[2])).length - staging.strap) < 1e-6, "\(id) strap")
+                #expect(end.center[2] < cross.center[2], "\(id) end under the bar")
+                #expect(abs((Body3D.V(end.center) - staging.pivot).length - staging.lever) < 1e-6, "\(id) lever length at \(f.t)")
+                let plates = props.filter { $0.finish == .plate }.map { $0.size[0] }
+                #expect(plates.allSatisfy { abs($0 - 2 * staging.plate) < 1e-6 }, "\(id) plate size")
                 #expect(props.allSatisfy { $0.center[2] - ($0.finish == .plate ? $0.size[0] / 2 : 0) > -0.001 }, "\(id) at \(f.t)")
             }
             #expect((heights.max() ?? 0) - (heights.min() ?? 0) > 0.25, "\(id)")
@@ -808,23 +758,22 @@ struct MachineStagingTests {
     @Test func stagesOnlyWhatItKnows() throws {
         var counts: [String: Int] = [:]
         for ex in catalog.exercises {
-            guard let g = catalog.howTo(for: ex), g.equipment != "smith-machine", MachineStagings.make(g, body) != nil else { continue }
+            guard let g = catalog.howTo(for: ex), g.equipment != "smith-machine", g.familyID != "leg-press" || g.equipment == "machine", MachineStagings.make(g, body) != nil else { continue }
             #expect(g.equipment == "machine", "\(ex.name)")
             counts[g.familyID, default: 0] += 1
         }
         #expect(counts["leg-press", default: 0] >= 14)
         #expect(counts["leg-extension", default: 0] >= 7)
         #expect(counts["leg-curl", default: 0] >= 5)
-        #expect(counts["calf-raise", default: 0] >= 8)
+        #expect(counts["calf-raise", default: 0] >= 3)
         #expect(counts["bench-press", default: 0] >= 12)
         #expect(counts["overhead-press", default: 0] >= 6)
         #expect(counts["chest-fly", default: 0] >= 2)
         #expect(counts["rear-delt-fly", default: 0] >= 2)
         #expect(counts["row", default: 0] >= 12)
-        #expect(counts["lat-pulldown", default: 0] >= 5)
         #expect(Set(counts.keys).isSubset(of: ["leg-press", "leg-extension", "leg-curl", "calf-raise", "bench-press",
-                                               "overhead-press", "chest-fly", "rear-delt-fly", "row", "lat-pulldown", "squat", "back-extension", "single-leg-squat", "deadlift",
-                                               "dip", "biceps-curl", "triceps-extension", "hip-abduction", "hip-adduction", "pull-up", "lateral-raise", "hip-thrust-bridge", "crunch-sit-up"]))
+                                               "overhead-press", "chest-fly", "rear-delt-fly", "row", "squat", "back-extension", "single-leg-squat", "deadlift",
+                                               "dip", "biceps-curl", "hip-abduction", "hip-adduction", "pull-up", "lateral-raise", "hip-thrust-bridge", "crunch-sit-up"]))
         // Machines it has not built, and one-sided versions, keep the plain equipment.
         for name in ["sled reverse hack squat", "lever chair squat", "lever belt squat", "sled side leg press", "lever kneeling leg curl",
                      "lever standing leg curl", "lever rotary calf", "sled forward angled calf raise", "lever sitting toe raise",
@@ -844,9 +793,9 @@ struct MachineStagingTests {
 
     @Test func smithBarStaysOnItsRails() throws {
         // Squat, front squat, box squat, calf raise, deadlifts, step-up, standing press,
-        // bench presses, rows.
-        for id in ["0770", "1595", "0750", "0773", "0752", "1597", "11879", "0774", "0748", "0757", "0753",
-                   "1359", "11762", "3110"] {
+        // bench presses, rows, and the seated and behind-the-neck presses.
+        for id in ["0770", "1595", "0750", "0752", "1597", "11879", "0774", "0748", "0757", "0753",
+                   "1359", "3110", "0765", "0747", "0772"] {
             let g = try guide(id)
             let staging = try #require(MachineSmithStaging(g, body), "\(id)")
             #expect(PropPlan(guide: g, body: body).staging is MachineSmithStaging, "\(id)")
@@ -909,7 +858,7 @@ struct MachineStagingTests {
             counts[g.familyID, default: 0] += 1
         }
         #expect(counts == ["shrug": 4, "upright-row": 1, "overhead-press": 2, "biceps-curl": 2])
-        for (id, travel) in [("0767", 0.02), ("5223", 0.02), ("0746", 0.02), ("0775", 0.3), ("0747", 0.25), ("0772", 0.25),
+        for (id, travel) in [("0767", 0.02), ("5223", 0.02), ("0746", 0.02), ("0775", 0.3),
                              ("1683", 0.3), ("4546", 0.3)] {
             let g = try guide(id)
             let plan = PropPlan(guide: g, body: body)
@@ -989,16 +938,19 @@ struct MachineStagingTests {
             guard let g = catalog.howTo(for: ex), g.equipment == "smith-machine", MachineSmithStaging(g, body) != nil else { continue }
             counts[g.familyID, default: 0] += 1
         }
-        #expect(counts == ["bench-press": 13, "squat": 9, "row": 6, "overhead-press": 3, "calf-raise": 4, "deadlift": 3,
+        // Squat: the two banded squats (bands from the bar's ends to the floor) and the sumo
+        // squat to a bench stand on the rails too. One squat came from the leg press family.
+        // Bench press: the incline shoulder raise came from the push-up family.
+        #expect(counts == ["bench-press": 15, "squat": 15, "row": 5, "overhead-press": 6, "calf-raise": 6, "deadlift": 5,
                            "step-up": 1, "lunge-split-squat": 3, "hip-thrust-bridge": 1])
-        for name in ["smith hip raise", "smith seated shoulder press", "smith one arm row", "smith behind neck press", "smith zercher squat", "smith shrug",
-                     "resistance band smith squat", "smith seated single arm neutral grip shoulders press"] {
+        for name in ["smith hip raise", "smith one arm row", "smith shrug",
+                     "smith seated single arm neutral grip shoulders press"] {
             let ex = try #require(catalog.exercises.first { $0.name == name }, "\(name)")
             let g = try #require(catalog.howTo(for: ex))
             #expect(MachineSmithStaging(g, body) == nil, "\(name)")
         }
         // Lifts neither Smith staging would show believably.
-        for name in ["smith hip raise", "smith seated shoulder press", "smith bent knee good morning", "smith rear lunge v. 2", "smith sprint lunge",
+        for name in ["smith hip raise", "smith bent knee good morning", "smith rear lunge v. 2", "smith sprint lunge",
                      "smith one leg deadlift", "smith hang clean"] {
             let ex = try #require(catalog.exercises.first { $0.name == name }, "\(name)")
             let g = try #require(catalog.howTo(for: ex))

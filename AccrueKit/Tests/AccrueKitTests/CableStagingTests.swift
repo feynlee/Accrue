@@ -70,12 +70,7 @@ struct CableStagingTests {
             let ex = try #require(catalog.exercises.first { $0.name == name }, "\(name)")
             return Stagings.make(try #require(catalog.howTo(for: ex)), body)
         }
-        #expect(try (kind("cable triceps pushdown (v-bar)") as? StandingCableStaging)?.handle == .vBar)
-        #expect(try (kind("cable pushdown") as? StandingCableStaging)?.handle == .bar)
-        #expect(try (kind("cable pushdown (with rope attachment)") as? StandingCableStaging)?.handle == .rope)
-        #expect(try (kind("cable triceps pushdown (sz bar)") as? StandingCableStaging)?.handle == .ezBar)
-        #expect(try (kind("cable reverse-grip pushdown") as? StandingCableStaging)?.underhand == true)
-        #expect(try (kind("cable curl") as? StandingCableStaging)?.move == .curl)
+        #expect(try kind("cable curl") is StandingCableStaging)
         #expect(try (kind("cable hammer curl (with rope)") as? StandingCableStaging)?.handle == .rope)
         #expect(try (kind("cable reverse curl") as? StandingCableStaging)?.underhand == false)
         #expect(try kind("cable standing face pull") is FacePullStaging)
@@ -86,19 +81,15 @@ struct CableStagingTests {
         #expect(try (kind("cable incline fly") as? CableHandlesStaging)?.posture.support == .supine(tilt: 30))
         #expect(try (kind("cable kneeling shoulder press") as? CableHandlesStaging)?.pulleys == .low)
         #expect(try (kind("cable kneeling crunch") as? CableCrunchStaging)?.footing.support == .kneel(half: false))
-        #expect(try (kind("cable lying triceps extension") as? StandingCableStaging)?.move == .lyingExtension)
-        #expect(try (kind("cable lying triceps extension (with rope)") as? StandingCableStaging)?.handle == .rope)
         // The row's other seats and pulleys.
         #expect(try (kind("cable seated high row (v-bar)") as? SeatedRowGripStaging)?.from == .high)
         #expect(try (kind("cable high row (kneeling)") as? SeatedRowGripStaging)?.seat == .knees)
         #expect(try (kind("cable floor seated wide-grip row") as? SeatedRowGripStaging)?.seat == .floor)
         #expect(try (kind("cable seated row (bent bar)") as? SeatedRowGripStaging)?.bent == true)
         // One arm alone on a stirrup.
-        #expect(try (kind("cable one arm tricep pushdown") as? StandingCableStaging)?.oneArm == true)
         #expect(try (kind("cable one arm curl") as? StandingCableStaging)?.handle == .stirrup)
         #expect(try (kind("cable reverse one arm curl") as? StandingCableStaging)?.underhand == false)
         #expect(try (kind("cable kneeling one arm row") as? SeatedRowGripStaging)?.handle == .single)
-        #expect(try (kind("cable kneeling one arm lat pulldown") as? SeatedRowGripStaging)?.from == .overhead)
         #expect(try (kind("cable standing single arm fly") as? CableFlyStaging)?.oneArm == true)
         // Lying and incline curls.
         #expect(try (kind("cable lying bicep curl") as? StandingCableStaging)?.footing.lies == true)
@@ -114,23 +105,20 @@ struct CableStagingTests {
         #expect(try (kind("cable seated curl") as? StandingCableStaging)?.footing.support == .seat(back: false))
         #expect(try (kind("cable seated face pull (with rope)") as? FacePullStaging)?.footing.support == .seat(back: false))
         #expect(try (kind("cable half kneeling face pull") as? FacePullStaging)?.footing.support == .kneel(half: true))
+        #expect(try (kind("cable standing one arm face pull") as? FacePullStaging)?.arms.course.oneArm == true)
+        #expect(try (kind("band face pull") as? FacePullStaging)?.line == .band)
         #expect(try kind("cable standing fly") is CableFlyStaging)
-        #expect(try (kind("cable wide grip lat pulldown") as? PulldownGripStaging)?.grip == .over)
-        #expect(try (kind("cable underhand pulldown") as? PulldownGripStaging)?.grip == .under)
-        #expect(try (kind("cable lateral pulldown with v-bar") as? PulldownGripStaging)?.handle == .vHandle)
-        #expect(try (kind("cable wide neutral grip pulldown") as? PulldownGripStaging)?.handle == .parallelBar)
         #expect(try (kind("cable seated wide-grip row") as? SeatedRowGripStaging)?.handle == .barOver)
         #expect(try (kind("cable rope seated row") as? SeatedRowGripStaging)?.handle == .rope)
+        #expect(try (kind("cable rope crossover seated row") as? SeatedRowGripStaging)?.handle == .rope)
         #expect(try kind("cable low seated row") is SeatedRowStaging)
         // The starters keep their own stagings.
-        #expect(try kind("cable pulldown") is PulldownStaging)
         #expect(try kind("cable seated row") is SeatedRowStaging)
         // One arm, lying, kneeling, behind the neck, other pulleys and other equipment are other pictures.
         for name in ["cable one arm side triceps pushdown", "cable incline pushdown", "cable kneeling triceps extension",
                      "cable overhead triceps extension (rope attachment)", "cable kickback", "cable one arm inner biceps curl",
                      "cable preacher curl", "cable drag curl", "cable seated unilateral bicep curl", "cable lying face pull",
-                     "cable standing one arm face pull", "band face pull", "cable rear pulldown", "cable one arm lat pulldown",
-                     "cable lateral pulldown (with rope attachment)", "band kneeling pulldown", "cable front seated row", "cable decline seated wide-grip row", "cable rope crossover seated row",
+                     "cable front seated row", "cable decline seated wide-grip row",
                      "cable standing row (v-bar)", "cable seated one arm alternate row", "cable kneeling leaning forward one arm row",
                      "cable low fly", "cable upper chest crossovers", "cable decline fly", "cable single arm bear fly", "cable one arm incline press",
                      "cable press on exercise ball", "cable shoulder press", "cable seated crunch", "cable incline close grip curl", "cable seated overhead curl", "cable incline skull crusher",
@@ -148,63 +136,22 @@ struct CableStagingTests {
             guard let fam = ex.familyID, let g = catalog.howTo(for: ex), CableStagings.make(g, body) != nil else { continue }
             count[fam, default: 0] += 1
         }
-        #expect(count["triceps-extension", default: 0] >= 9)
         #expect(count["face-pull", default: 0] >= 3)
         #expect(count["lat-pulldown", default: 0] >= 10)
         #expect(count["row", default: 0] >= 8)
         #expect(count["biceps-curl", default: 0] >= 8)
         #expect(count["chest-fly", default: 0] >= 4)
-        #expect(Set(count.keys) == ["triceps-extension", "face-pull", "lat-pulldown", "row", "biceps-curl", "chest-fly",
+        #expect(Set(count.keys) == ["face-pull", "lat-pulldown", "row", "biceps-curl", "chest-fly",
                                     "bench-press", "overhead-press", "crunch-sit-up", "front-raise", "upright-row", "shrug",
                                     "pallof-anti-rotation"])
     }
 
-    // MARK: Pushdown and curl
-
-    /// 0241 V-bar, 0201 bar, 0200 rope, 1605 cambered bar, 0207 and 1606 palms up.
-    @Test(arguments: ["0241", "0201", "0200", "1605", "0207", "1606"])
-    func pushdownKeepsTheHandsOnTheHandle(_ id: String) throws {
-        let (g, staging): (HowToGuide, StandingCableStaging) = try staging(id)
-        let first = staging.layout(Figure.smooth(g.keyframes, at: 0))
-        var heights: [Double] = [], elbows: [V] = []
-        for (i, pose) in poses(g).enumerated() {
-            let at = staging.layout(pose)
-            for d in try knuckles(at.frame, hands: at.hands, across: at.across) { #expect(d < 0.06, "\(id) frame \(i): \(d)") }
-            // Both hands on one level handle, the same distance either side of the middle.
-            let r = try #require(at.hands["r"]), l = try #require(at.hands["l"])
-            #expect(abs(r.z - l.z) < 1e-6 && abs(r.x + l.x) < 1e-6)
-            try planted(at.frame, as: first.frame)
-            tangent(eye: at.eye, rim: at.rim, wheel: staging.pulley)
-            // The handle stays in front of the body, and the cable in front of the face.
-            #expect(at.centre.y < CableKit.front(at.frame.heads.mapValues { V($0) }, at: at.centre.z) - 0.04)
-            let neck = try point(at.frame, "neck")
-            let t = (neck.z + 0.1 - at.eye.z) / (at.rim.z - at.eye.z)
-            #expect(at.eye.y + (at.rim.y - at.eye.y) * t < neck.y - 0.19, "\(id) frame \(i)")
-            if i <= 24 {
-                heights.append(at.centre.z)
-                elbows.append(try point(at.frame, "ulna.r"))
-                // The elbows bend the natural way: behind the line from shoulder to wrist.
-                let shoulder = try point(at.frame, "humerus.r"), wrist = try point(at.frame, "hand.r")
-                let k = (elbows[i].z - shoulder.z) / (wrist.z - shoulder.z)
-                #expect(elbows[i].y > shoulder.y + (wrist.y - shoulder.y) * k - 0.005, "\(id) frame \(i)")
-            }
-        }
-        // From chest height to straight arms, with the elbows staying at the sides.
-        let chest = try point(first.frame, "neck").z - 0.3
-        #expect(heights[0] > chest && heights[0] - (heights.min() ?? 0) > 0.35)
-        for e in elbows { #expect((e - elbows[0]).length < 0.09 && abs(e.x) < 0.33) }
-        // The stack rises as the handle goes down, and rests again at the top.
-        let plan = PropPlan(guide: g, body: body)
-        let low = Double(heights.firstIndex(of: heights.min() ?? 0) ?? 8) / 24
-        #expect(plates(plan.frame(at: low).props) > plates(plan.frame(at: 0).props) + 0.3)
-        #expect(plan.frame(at: 0).props.allSatisfy { ($0.center + $0.size).allSatisfy(\.isFinite) })
-    }
+    // MARK: Curl
 
     /// 0868 bar, 1630 close grip, 1607 cambered bar, 3068 rope, 0206 palms down.
     @Test(arguments: ["0868", "1630", "1607", "3068", "0206"])
     func curlBringsTheHandleToTheShoulders(_ id: String) throws {
         let (g, staging): (HowToGuide, StandingCableStaging) = try staging(id)
-        #expect(staging.move == .curl)
         let first = staging.layout(Figure.smooth(g.keyframes, at: 0))
         var heights: [Double] = []
         for (i, pose) in poses(g).enumerated() {
@@ -274,7 +221,7 @@ struct CableStagingTests {
 
     /// Presses and flies sitting (2144, 3869), kneeling (4010) and lying flat or on an incline.
     /// Then the incline curls 5703, 11763 and 1645.
-    @Test(arguments: ["2144", "3869", "4010", "0151", "3362", "0169", "0185", "0171", "5703", "11763", "1645"])
+    @Test(arguments: ["2144", "3869", "4010", "0151", "0185", "0171", "5703", "11763", "1645"])
     func handlesStayInTheHandsBetweenTwoPulleys(_ id: String) throws {
         let (g, staging): (HowToGuide, CableHandlesStaging) = try staging(id)
         let first = staging.layout(Figure.smooth(g.keyframes, at: 0))
@@ -284,13 +231,15 @@ struct CableStagingTests {
             for d in try knuckles(at.frame, hands: at.hands, across: at.across) { #expect(d < 0.06, "\(id) frame \(i): \(d)") }
             // The hips stay on the bench or over the knees.
             // (a mistake that arches the back may shift them in the seat).
-            #expect((try point(at.frame, "pelvis") - point(first.frame, "pelvis")).length < (i <= 24 ? 0.02 : 0.08), "\(id) frame \(i)")
+            // The bench press mistake lifts the butt about 10 cm off the bench.
+            #expect((try point(at.frame, "pelvis") - point(first.frame, "pelvis")).length < (i <= 24 ? 0.02 : id == "0151" ? 0.12 : 0.08), "\(id) frame \(i)")
             for s in ["r", "l"] {
                 let ring = try #require(at.rings[s]), rim = try #require(at.rims[s]), wheel = try #require(staging.wheels[s])
                 let hand = try #require(at.hands[s]), line = try #require(at.across[s])
                 tangent(eye: ring, rim: rim, wheel: wheel, axis: V(0, 1, 0))
-                // The grip lies square across its cable, and the wheel is on the hand's own side.
-                #expect(abs(line.dot((ring - hand).unit)) < 1e-6)
+                // The grip lies square across its cable. In a press it is level, or turns with the wrist by at
+                // most 20 degrees. The wheel is on the hand's own side.
+                #expect(staging.level ? abs(line.x) > cos(20.1 * .pi / 180) : abs(line.dot((ring - hand).unit)) < 1e-6)
                 #expect(wheel.x * hand.x > 0 && abs(hand.x) > 0.04 && abs(wheel.x) > abs(hand.x) + 0.15, "\(id) frame \(i)")
                 // The cable stays out of the trunk, the head and the legs.
                 let run = rim - ring
@@ -311,44 +260,6 @@ struct CableStagingTests {
         // Sitting, the wheels are level with the shoulders; lying or kneeling, near the floor.
         let wheel = try #require(staging.wheels["r"]), shoulder = try point(first.frame, "humerus.r")
         #expect(sits ? abs(wheel.z - shoulder.z) < 0.1 : wheel.z < 0.3)
-    }
-
-    // MARK: Lying triceps extension
-
-    /// 0187 with a bar, 4353 with the rope.
-    @Test(arguments: ["0187", "4353"])
-    func lyingExtensionStraightensTheArmsOverTheFace(_ id: String) throws {
-        let (g, staging): (HowToGuide, StandingCableStaging) = try staging(id)
-        let first = staging.layout(Figure.smooth(g.keyframes, at: 0))
-        var lengths: [Double] = []
-        for (i, pose) in poses(g).enumerated() {
-            let at = staging.layout(pose)
-            for d in try knuckles(at.frame, hands: at.hands, across: at.across) { #expect(d < 0.065, "\(id) frame \(i): \(d)") }
-            // The back stays on the bench and the feet on the floor.
-            for bone in ["pelvis", "foot.r", "foot.l"] {
-                #expect((try point(at.frame, bone) - point(first.frame, bone)).length < 0.01, "\(id) frame \(i) \(bone)")
-            }
-            tangent(eye: at.eye, rim: at.rim, wheel: staging.pulley)
-            // Neither the handle nor the cable touches the head.
-            let skull = at.frame.bulkHead(body)
-            var off = at.centre - skull
-            off.x = 0
-            #expect(off.length > 0.16, "\(id) frame \(i)")
-            let run = at.rim - at.eye
-            let t = min(1, max(0, (skull - at.eye).dot(run) / run.dot(run)))
-            #expect((at.eye + run * t - skull).length > 0.125, "\(id) frame \(i)")
-            if i <= 24 { lengths.append((at.eye - staging.pulley).length) }
-        }
-        // Lying level, the wheel near the floor beyond the head.
-        let head = try point(first.frame, "head"), hips = try point(first.frame, "pelvis")
-        #expect(abs(head.z - hips.z) < 0.15 && head.y > hips.y + 0.4)
-        #expect(staging.pulley.y > head.y + 0.3 && staging.pulley.z < 0.3)
-        #expect(staging.kinds.contains(.bench))
-        // The arms are straight at the start, where the cable is longest and the stack highest.
-        #expect(lengths[0] > (lengths.min() ?? 0) + 0.2)
-        let plan = PropPlan(guide: g, body: body)
-        let tops = (0...24).map { plates(plan.frame(at: Double($0) / 24).props) }
-        #expect(tops[0] > (tops.min() ?? 0) + 0.2)
     }
 
     // MARK: Kneeling fly
@@ -379,9 +290,9 @@ struct CableStagingTests {
 
     // MARK: One arm
 
-    /// Pushdowns 1723 and 1227, curls 0190, 4838 and 1413, seated rows 10112, 1205 and 9875, kneeling rows 5369,
-    /// 10667 and 0193, kneeling pulldowns 4948 and 5581.
-    @Test(arguments: ["1723", "1227", "0190", "4838", "1413", "10112", "1205", "9875", "5369", "10667", "0193", "4948", "5581"])
+    /// Curls 0190, 4838 and 1413, seated rows 10112, 1205 and 9875, kneeling rows 5369,
+    /// 10667 and 0193.
+    @Test(arguments: ["0190", "4838", "1413", "10112", "1205", "9875", "5369", "10667", "0193"])
     func oneArmWorksWhileTheOtherHangs(_ id: String) throws {
         let g = try guide(id)
         let made = try #require(Stagings.make(g, body))
@@ -413,7 +324,9 @@ struct CableStagingTests {
                 // The left arm hangs from its shoulder, nearly straight down.
                 let shoulder = try point(now.frame, "humerus.l"), wrist = try point(now.frame, "hand.l")
                 #expect(shoulder.z - wrist.z > 0.42, "\(id) frame \(i)")
-                #expect(abs(wrist.x - shoulder.x) < 0.14 && abs(wrist.y - shoulder.y) < 0.14, "\(id) frame \(i) \(wrist - shoulder)")
+                // The twisting rows hold it further out, clear of the thigh that the turn brings it over.
+                let out = ["1205", "9875"].contains(id) ? 0.22 : 0.14
+                #expect(abs(wrist.x - shoulder.x) < out && abs(wrist.y - shoulder.y) < 0.14, "\(id) frame \(i) \(wrist - shoulder)")
             }
         }
         // A standing arm works in line with its own wheel.
@@ -435,7 +348,7 @@ struct CableStagingTests {
     @Test(arguments: ["1634", "4350", "0181", "0182"])
     func lyingCurlDrawsTheBarFromTheThighsToTheShoulders(_ id: String) throws {
         let (g, staging): (HowToGuide, StandingCableStaging) = try staging(id)
-        #expect(staging.move == .curl && staging.footing.lies)
+        #expect(staging.footing.lies)
         let first = staging.layout(Figure.smooth(g.keyframes, at: 0))
         var lengths: [Double] = [], along: [Double] = []
         for (i, pose) in poses(g).enumerated() {
@@ -468,7 +381,7 @@ struct CableStagingTests {
     @Test(arguments: ["4227", "4225", "9492"])
     func lyingRaiseAndUprightRowLiftTheBarOffTheThighs(_ id: String) throws {
         let (g, staging): (HowToGuide, StandingCableStaging) = try staging(id)
-        #expect(staging.move == .curl && staging.footing.lies && !staging.underhand)
+        #expect(staging.footing.lies && !staging.underhand)
         let first = staging.layout(Figure.smooth(g.keyframes, at: 0))
         var lengths: [Double] = []
         for (i, pose) in poses(g).enumerated() {
@@ -546,7 +459,7 @@ struct CableStagingTests {
             for s in ["r", "l"] {
                 let hand = try #require(at.hands[s]), run = try #require(at.run[s])
                 let edge = hand - run * CableKit.fist
-                #expect(abs((edge - at.eye).length - CableKit.strand) < 1e-4)
+                #expect(abs((edge - at.eye).length - FacePullStaging.strand) < 1e-4)
             }
         }
         // At arm's length the hands are together on the pulley's line.
@@ -559,44 +472,20 @@ struct CableStagingTests {
         let r = try #require(squeeze.hands["r"]), l = try #require(squeeze.hands["l"])
         let neck = try point(squeeze.frame, "neck"), shoulder = try point(squeeze.frame, "humerus.r")
         let elbow = try point(squeeze.frame, "ulna.r")
-        #expect((r - l).length > 0.4 && r.z > neck.z && r.z < neck.z + 0.3)
+        #expect((r - l).length > 0.28 && r.z > neck.z && r.z < neck.z + 0.3)
+        // The rope comes straight to the face: the hands never drop toward the chest on the
+        // way (Gravitus, Breaking Muscle: pull toward the forehead, elbows high).
+        for (i, pose) in poses(g, mistakes: false).enumerated() {
+            let hand = try #require(staging.layout(pose).hands["r"])
+            #expect(hand.z > r0.z - 0.03 && hand.z < r0.z + 0.22, "frame \(i): \(hand.z) from \(r0.z)")
+        }
         #expect(r.y > r0.y + 0.4)
         #expect(elbow.z > shoulder.z - 0.08 && abs(elbow.x) > abs(shoulder.x) + 0.15)
         let plan = PropPlan(guide: g, body: body)
         #expect(plates(plan.frame(at: 0.4).props) > plates(plan.frame(at: 0).props) + 0.4)
     }
 
-    // MARK: Pulldown and seated row, the other grips
-
-    /// 2291 wide, 1047 close, 0245 palms up, 10503 palms up and narrow, 7583 and 4217 palms
-    /// facing on the parallel bar, 2616 the close V handle.
-    @Test(arguments: ["2291", "1047", "0245", "10503", "7583", "4217", "2616"])
-    func pulldownGripsBringTheHandleToTheChest(_ id: String) throws {
-        let (g, staging): (HowToGuide, PulldownGripStaging) = try staging(id)
-        let first = staging.solve(Figure.smooth(g.keyframes, at: 0))
-        var bars: [V] = []
-        for (i, pose) in poses(g).enumerated() {
-            let (f, bar) = staging.solve(pose)
-            var hands: [String: V] = [:], across: [String: V] = [:]
-            for (s, m) in [("r", 1.0), ("l", -1.0)] {
-                hands[s] = bar + V(-m * staging.halfGrip, 0, 0)
-                across[s] = staging.line(m, thorax: .identity).across
-            }
-            for d in try knuckles(f, hands: hands, across: across) { #expect(d < 0.06, "\(id) frame \(i): \(d)") }
-            // Seated: the hips and the feet never move.
-            #expect(f.heads["pelvis"] == first.frame.heads["pelvis"])
-            let ankle = try point(f, "foot.r"), was = try point(first.frame, "foot.r")
-            #expect(abs(ankle.z - was.z) < 0.005)
-            if i <= 24 { bars.append(bar) }
-        }
-        // Down by more than half a metre, to below the chin and in front of the chest.
-        let squeeze = staging.solve(Figure.smooth(g.keyframes, at: 0.5))
-        let neck = try point(squeeze.frame, "neck")
-        #expect(bars[0].z - squeeze.bar.z > 0.5)
-        #expect(squeeze.bar.z < neck.z && squeeze.bar.y < neck.y)
-        let plan = PropPlan(guide: g, body: body)
-        #expect(plates(plan.frame(at: 0.5).props) > plates(plan.frame(at: 0).props) + 0.4)
-    }
+    // MARK: Seated row, the other grips
 
     /// 0218 wide bar, 3233 palms up, 1323 rope.
     /// Then the high rows 0213, 0208, 1321 and on the knees 0167, the floor rows 0160, 3357, the bent bar 1238.

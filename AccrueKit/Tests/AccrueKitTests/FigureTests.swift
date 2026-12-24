@@ -73,7 +73,7 @@ import Testing
         #expect(guide.steps.first?.kind == .setup)
         #expect(guide.steps.last?.kind == .mistakes)
         let phases = guide.steps.filter { $0.kind == .phase }
-        #expect(phases.map(\.title) == ["Lower", "Bottom", "Press", "Plus"])
+        #expect(phases.map(\.title) == ["Top", "Lower", "Bottom", "Press"])
         // "Bottom" plays from Lower to Bottom.
         let bottom = try #require(phases.first { $0.title == "Bottom" })
         #expect(bottom.window.lowerBound < bottom.window.upperBound)

@@ -166,8 +166,8 @@
   "url": "https://producciocientifica.uv.es/documentos/5ef106e5299952068d595081"
  },
  "calatayud2017": {
-  "cite": "Calatayud J, Casana J, Martin F, et al. Progression of core stability exercises based on the extent of muscle activity. Am J Phys Med Rehabil. 2017;96(10):694-699.",
-  "url": "https://pubmed.ncbi.nlm.nih.gov/28157133/"
+  "cite": "Calatayud J, Casana J, Martin F, Jakobsen MD, Colado JC, Andersen LL. Progression of core stability exercises based on the extent of muscle activity. Am J Phys Med Rehabil. 2017;96(10):694-699.",
+  "url": "https://doi.org/10.1097/PHM.0000000000000713"
  },
  "callaghan1998": {
   "cite": "Callaghan JP, Gunning JL, McGill SM. The relationship between lumbar spine load and muscle activity during extensor exercises. Phys Ther. 1998;78(1):8-18.",
@@ -299,7 +299,7 @@
  },
  "dickie2017": {
   "cite": "Dickie JA, Faulkner JA, Barnes MJ, Lark SD. Electromyographic analysis of muscle activation during pull-up variations. J Electromyogr Kinesiol. 2017;32:30-36.",
-  "url": "https://pubmed.ncbi.nlm.nih.gov/28011412/"
+  "url": "https://research.winchester.ac.uk/en/publications/electromyographic-analysis-of-muscle-activation-during-pull-up-va-3/"
  },
  "dines2015": {
   "cite": "Dines JS, Bedi A, Williams PN, et al. Tennis injuries: epidemiology, pathophysiology, and treatment. J Am Acad Orthop Surg. 2015;23(3):181-189.",
@@ -342,8 +342,8 @@
   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6162543/"
  },
  "ekstrom2003": {
-  "cite": "Ekstrom RA, Donatelli RA, Soderberg GL. Surface electromyographic analysis of exercises for the trapezius and serratus anterior muscles. J Orthop Sports Phys Ther. 2003;33(5):247-258.",
-  "url": "https://pubmed.ncbi.nlm.nih.gov/12774999/"
+  "cite": "Ekstrom RA, Donatelli RA, Soderberg GL. Surface electromyographic analysis of exercises for the trapezius and serratus anterior muscles. J Orthop Sports Phys Ther. 2003;33(5):247-258. (abstract)",
+  "url": "https://bearworks.missouristate.edu/articles-chhs/1184"
  },
  "ekstrom2007": {
   "cite": "Ekstrom RA, Donatelli RA, Carp KC. Electromyographic analysis of core trunk, hip, and thigh muscles during 9 rehabilitation exercises. J Orthop Sports Phys Ther. 2007;37(12):754-762.",
@@ -403,7 +403,7 @@
  },
  "fenwick2009": {
   "cite": "Fenwick CM, Brown SH, McGill SM. Comparison of different rowing exercises: trunk muscle activation and lumbar spine motion, load, and stiffness. J Strength Cond Res. 2009;23(2):350-358.",
-  "url": "https://pubmed.ncbi.nlm.nih.gov/19197209/"
+  "url": "https://www.backfitpro.com/medical-scientific-articles/2009/[80]Fenwick,C.M.J.(2009)Comparison-of-different-rowing-exercises[J.Strength-and-Cond.].pdf"
  },
  "fhft-knee": {
   "cite": "Frimley Health NHS Foundation Trust. Knee arthroscopy: exercises (quad set in bed). Patient information. Accessed 2026-10-23.",
@@ -671,7 +671,7 @@
  },
  "kolber2010": {
   "cite": "Kolber MJ, Beekhuizen KS, Cheng MS, Hellman MA. Shoulder injuries attributed to resistance training: a brief review. J Strength Cond Res. 2010;24(6):1696-1704.",
-  "url": "https://lida.sport-iat.de/ta/Record/4018858"
+  "url": "https://paulogentil.com/pdf/Shoulder%20Injuries%20Attributed%20to%20Resistance%20Training%20-%20A%20Brief%20Review.pdf"
  },
  "kossow2018": {
   "cite": "Kossow AJ, DeChiara TG, Neahous SM, Ebben WP. Kinetic analysis of horizontal plyometric exercise intensity. J Strength Cond Res. 2018;32(5):1222-1229.",
@@ -1142,11 +1142,7 @@
  },
  "saeterbakken2013": {
   "cite": "Saeterbakken AH, Fimland MS. Effects of body position and loading modality on muscle activity and strength in shoulder presses. J Strength Cond Res. 2013;27(7):1824-1831.",
-  "url": "https://doi.org/10.1519/JSC.0b013e318276b873"
- },
- "saeterbakken2015": {
-  "cite": "Saeterbakken A, Andersen V, Brudeseth A, Lund H, Fimland MS. The effect of performing bi- and unilateral row exercises on core muscle activation. Int J Sports Med. 2015;36(11):900-905.",
-  "url": "https://pubmed.ncbi.nlm.nih.gov/26134664/"
+  "url": "https://www.bisp-surf.de/Record/PU201311007613"
  },
  "sakamoto2009": {
   "cite": "Sakamoto AC et al. Muscular activation patterns during active prone hip extension exercises. J Electromyogr Kinesiol. 2009;19(1):105-112.",
@@ -1444,10 +1440,6 @@
   "cite": "Wakai M, Linthorne NP. Optimum take-off angle in the standing long jump. Hum Mov Sci. 2005;24(1):81-96.",
   "url": "https://doi.org/10.1016/j.humov.2004.12.001"
  },
- "walker2023": {
-  "cite": "Walker CW, Bruenger AJ, Tucker WS, Lee HR. Comparison of muscle activity during a ring muscle up and a bar muscle up. Int J Exerc Sci. 2023;16(1):1451-1460.",
-  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10824315/"
- },
  "wang2013": {
   "cite": "Wang MY, Yu SS, Hashish R et al. The biomechanical demands of standing yoga poses in seniors: the Yoga Empowers Seniors Study (YESS). BMC Complement Altern Med. 2013;13:8.",
   "url": "https://pubmed.ncbi.nlm.nih.gov/23302513/"
@@ -1551,5 +1543,3213 @@
  "zhu2025": {
   "cite": "Zhu Q, Chen Z, Feng L. Biomechanical evaluation of posterior deltoid exercises and kinematic trajectory modeling. Acta Bioeng Biomech. 2025;27(4):135-147.",
   "url": "https://doi.org/10.37190/abb/217836"
+ },
+ "gravitus-facepull": {
+  "cite": "Gravitus. Face pull: form, pulley height, grip and weight. Accessed 2026-11-27.",
+  "url": "https://gravitus.com/guides/exercises/face-pull/"
+ },
+ "breakingmuscle-facepull": {
+  "cite": "Breaking Muscle. How to do the face pull. Accessed 2026-11-27.",
+  "url": "https://breakingmuscle.com/face-pull/"
+ },
+ "barbend-facepull": {
+  "cite": "BarBend. Face pull: how to, muscles worked and variations. Accessed 2026-11-27.",
+  "url": "https://barbend.com/face-pul"
+ },
+ "schoenfeld2013": {
+  "cite": "Schoenfeld BJ, et al. Effect of hand position on EMG activity of the posterior shoulder musculature during a horizontal abduction exercise. J Strength Cond Res. 2013;27(10):2644-2649.",
+  "url": "https://journals.lww.com/nsca-jscr/fulltext/2013/10000/effect_of_hand_position_on_emg_activity_of_the.2.aspx"
+ },
+ "gymshark-facepull": {
+  "cite": "Gymshark. How to do face pulls. Accessed 2026-11-27.",
+  "url": "https://www.gymshark.com/blog/article/how-to-do-face-pulls"
+ },
+ "dai2020": {
+  "cite": "Dai B, Gorsic M, Rochelle L, Layer J, Smith D, Novak D. Effects of anterior-posterior load placements imposed by a transformer bar on squat biomechanics. ISBS Proceedings Archive. 2020;38(1):488-491.",
+  "url": "https://commons.nmu.edu/isbs/vol38/iss1/124/"
+ },
+ "giustino2024": {
+  "cite": "Giustino V, Vicari DSS, Figlioli F, et al. Kinematic analysis of the back squat at different load intensities in powerlifters and weightlifters. Front Sports Act Living. 2024;6:1454309.",
+  "url": "https://doi.org/10.3389/fspor.2024.1454309"
+ },
+ "jmu-backsquat": {
+  "cite": "James Madison University Strength & Conditioning. Exercise technique: barbell back squat. Accessed 2026-11-27.",
+  "url": "https://educ.jmu.edu/~strength/Exercise_Technique/barbell_back_squat.htm"
+ },
+ "hk-squat": {
+  "cite": "Broussal-Derval A. Squat technique. Human Kinetics, 2019. Accessed 2026-11-27.",
+  "url": "https://us.humankinetics.com/blogs/strength-conditioning-fitness/squat-technique"
+ },
+ "swinton2012": {
+  "cite": "Swinton PA, Lloyd R, Keogh JWL, Agouris I, Stewart AD. A biomechanical comparison of the traditional squat, powerlifting squat, and box squat. J Strength Cond Res. 2012;26(7):1805-1816.",
+  "url": "https://doi.org/10.1519/JSC.0b013e3182577067"
+ },
+ "nasm-wallsit": {
+  "cite": "National Academy of Sports Medicine. Wall sits: how trainers can program this isometric staple. NASM blog.",
+  "url": "https://blog.nasm.org/wall-sits"
+ },
+ "issa-wallsit": {
+  "cite": "International Sports Sciences Association. Master the wall sit: good form, variations, common mistakes. ISSA blog.",
+  "url": "https://issaonline.com/blog/post/master-the-wall-sit-good-form-variations-common-mistakes"
+ },
+ "hecker2018": {
+  "cite": "Hecker KA, Carlson LA, Lawrence MA. Effects of the safety squat bar on trunk and lower-body mechanics during a back squat. J Strength Cond Res. 2019 (published online October 2018).",
+  "url": "https://pubmed.ncbi.nlm.nih.gov/30363042/"
+ },
+ "vandentillaar2021": {
+  "cite": "van den Tillaar R, Kristiansen EL, Larsen S. A biomechanical comparison of the safety-bar, high-bar and low-bar squat around the sticking region among recreationally resistance-trained men and women. Int J Environ Res Public Health. 2021;18(16):8351.",
+  "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC8392107/"
+ },
+ "onnit-landmine": {
+  "cite": "Onnit Academy. How to do the landmine squat: hack squats, goblet squats, and more.",
+  "url": "https://www.onnit.com/academy/how-to-do-the-landmine-squat-hack-squats-goblet-squats-and-more"
+ },
+ "coach-landmine": {
+  "cite": "Coach magazine. How to nail the landmine squat.",
+  "url": "https://www.coachweb.com/leg-exercises/4920/how-to-nail-the-landmine-squat"
+ },
+ "plt-anderson": {
+  "cite": "PowerliftingTechnique.com. Anderson squat: how to, benefits, and programming.",
+  "url": "https://powerliftingtechnique.com/anderson-squat/"
+ },
+ "ace-squatpress": {
+  "cite": "American Council on Exercise. Squat to overhead press. ACE Exercise Library.",
+  "url": "https://acefitness.org/education-and-resources/lifestyle/exercise-library/357/squat-to-overhead-press"
+ },
+ "ace-squatraise": {
+  "cite": "American Council on Exercise. Squat to overhead raise. ACE Exercise Library.",
+  "url": "https://www.acefitness.org/education-and-resources/lifestyle/exercise-library/361/squat-to-overhead-raise"
+ },
+ "jefit-squatcurl": {
+  "cite": "Jefit. Dumbbell squat to bicep curl. Jefit Exercise Database.",
+  "url": "https://www.jefit.com/exercises/286/dumbbell-squat-to-bicep-curl"
+ },
+ "hinge-deepsquat": {
+  "cite": "Hinge Health. Deep squats: benefits and how to do them.",
+  "url": "https://www.hingehealth.com/gb/en/resources/articles/benefits-of-deep-squat/"
+ },
+ "liftosaur-assisted": {
+  "cite": "Liftosaur. Bodyweight assisted squat.",
+  "url": "https://www.liftosaur.com/exercises/bodyweight-assisted-squat"
+ },
+ "rehabhero-tiptoe": {
+  "cite": "Rehab Hero. Tip toe squat. Exercise library.",
+  "url": "https://www.rehabhero.ca/exercise/tip-toe-squat"
+ },
+ "ace-squatrow": {
+  "cite": "American Council on Exercise. Squat to row. ACE Exercise Library.",
+  "url": "https://www.acefitness.org/education-and-resources/lifestyle/exercise-library/344/squat-to-row"
+ },
+ "ace-uprightrow": {
+  "cite": "American Council on Exercise. Upright row. ACE Exercise Library.",
+  "url": "https://www.acefitness.org/education-and-resources/lifestyle/exercise-library/"
+ },
+ "nasm-goblet": {
+  "cite": "National Academy of Sports Medicine. Goblet squat. NASM Exercise Library.",
+  "url": "https://www.nasm.org/resource-center/exercise-library/goblet-squat"
+ },
+ "ace-kbswing": {
+  "cite": "American Council on Exercise. Kettlebell swing. ACE Exercise Library.",
+  "url": "https://www.acefitness.org/education-and-resources/lifestyle/exercise-library/391/swing/"
+ },
+ "sweat-landminepress": {
+  "cite": "Sweat. Landmine squat and press.",
+  "url": "https://sweat.com/exercises/landmine-squat-press"
+ },
+ "ucalgary-squatrot": {
+  "cite": "University of Calgary SHRed Injuries. Squat hold with rotation.",
+  "url": "https://www.ucalgary.ca/shred-injuries/all-sports/field-hockey/squat-hold-rotation"
+ },
+ "tg-frogsquat": {
+  "cite": "Tom's Guide. Frog squats: how to do them.",
+  "url": "https://www.tomsguide.com/features/i-did-50-frog-squats-every-day-for-a-week-heres-what-happened"
+ },
+ "hinge-kneel": {
+  "cite": "Hinge Health. How to do a kneeling squat.",
+  "url": "https://www.hingehealth.com/resources/articles/kneeling-squat/"
+ },
+ "liftmanual-deck": {
+  "cite": "Lift Manual. Kettlebell deck squat: roll-to-stand squat.",
+  "url": "https://liftmanual.com/kettlebell-deck-squat/"
+ },
+ "liftmanual-duck": {
+  "cite": "Lift Manual. Duck walk: deep squat walking drill.",
+  "url": "https://liftmanual.com/duck-walk/"
+ },
+ "greenphysique-stepout": {
+  "cite": "Green Physique. Banded step out squat.",
+  "url": "https://greenphysique.com/workout-anywhere/banded-step-out-squat"
+ },
+ "f24-stepout": {
+  "cite": "Fitness 24 Xpress. How to do a lateral step out squat.",
+  "url": "https://fitness24xpress.com/how-to-perform-a-step-out-lateral-squat.html"
+ },
+ "ace-ballwall": {
+  "cite": "American Council on Exercise. Stability ball wall squats. ACE Exercise Library.",
+  "url": "https://www.acefitness.org/resources/everyone/exercise-library/69/stability-ball-wall-squats/"
+ },
+ "ace-wallsquat": {
+  "cite": "American Council on Exercise. Wall squat. ACE Exercise Library.",
+  "url": "https://www.acefitness.org/resources/everyone/exercise-library/69/wall-squat/"
+ },
+ "catalyst-wallmarch": {
+  "cite": "Catalyst Athletics. Wall sit march. Exercise library.",
+  "url": "https://catalystathletics.com/exercise/750/Wall-Sit-March/"
+ },
+ "loadmuscle-sidereach": {
+  "cite": "LoadMuscle. Half squat side reach. Exercise library.",
+  "url": "https://loadmuscle.com/exercises/half-squat-side-reach"
+ },
+ "physitrack-sidebend": {
+  "cite": "Physitrack. Overhead reach with side bend. Home exercise library.",
+  "url": "https://au.physitrack.com/home-exercise-video/overhead-reach---with-side-bend"
+ },
+ "fitnessdrum-deck": {
+  "cite": "Fitness Drum. Deck squats: how (and why) you should do them.",
+  "url": "https://fitnessdrum.com/deck-squats/"
+ },
+ "motra-deck": {
+  "cite": "Motra (Train Fitness). Kettlebell deck squat. Exercise library.",
+  "url": "https://motra.com/exercises/kettlebellDeckSquat"
+ },
+ "barbelllogic-squat": {
+  "cite": "Barbell Logic. How to squat: a beginner's guide (low-bar back squat).",
+  "url": "https://barbell-logic.com/how-to-squat-a-beginners-guide/"
+ },
+ "unc-partialsquat": {
+  "cite": "McClure C. Squat depth and knee loading (half and partial squats at 30-60 degrees of knee flexion). UNC Doctor of Physical Therapy portfolio, 2020.",
+  "url": "https://dptportfolios.web.unc.edu/wp-content/uploads/sites/2565/2020/05/McClureC_AdvOrtho.pdf"
+ },
+ "puregym-seatedlegpress": {
+  "cite": "PureGym. Seated leg press: how to do it. Exercise library.",
+  "url": "https://www.puregym.com/exercises/legs/quad-exercises/leg-presses/seated-leg-press/"
+ },
+ "liftosaur-seatedlegpress": {
+  "cite": "Liftosaur. Leverage machine seated leg press. Exercise library.",
+  "url": "https://liftosaur.com/exercises/leverage-machine-seated-leg-press"
+ },
+ "barbend-hacksquat": {
+  "cite": "BarBend. Hack squat: how to do the barbell hack squat. Accessed 2026-12-22.",
+  "url": "https://barbend.com/hack-squat"
+ },
+ "catalyst-overhead": {
+  "cite": "Catalyst Athletics. Overhead squat. Exercise library. Accessed 2026-12-22.",
+  "url": "https://catalystathletics.com/exercise/79/Overhead-Squat"
+ },
+ "catalyst-pinsquat": {
+  "cite": "Catalyst Athletics. Pin back squat. Exercise library. Accessed 2026-12-22.",
+  "url": "https://catalystathletics.com/exercise/444/Pin-Back-Squat/"
+ },
+ "crossfit-thruster": {
+  "cite": "CrossFit. The thruster. CrossFit essentials. Accessed 2026-12-22.",
+  "url": "https://www.crossfit.com/essentials/the-thruster"
+ },
+ "diggin2011": {
+  "cite": "Diggin D, O'Regan C, Whelan N, et al. A biomechanical analysis of front versus back squat: injury implications. ISBS 2011, Porto.",
+  "url": "https://ojs.ub.uni-konstanz.de/cpa/article/view/4916/4559"
+ },
+ "fitnessvolt-bearhug": {
+  "cite": "Fitness Volt. Bear hug squats: how to do them. Accessed 2026-12-22.",
+  "url": "https://fitnessvolt.com/bear-hug-squats/"
+ },
+ "glassbrook2019": {
+  "cite": "Glassbrook DJ, Brown SR, Helms ER, Duncan S, Storey AG. The high-bar and low-bar back-squats: a biomechanical analysis. J Strength Cond Res. 2019;33 Suppl 1:S1-S18 (accepted manuscript).",
+  "url": "https://openrepository.aut.ac.nz/handle/10292/12171"
+ },
+ "hinge-wallsquat": {
+  "cite": "Hinge Health. Wall squats: how to do them. Accessed 2026-12-22.",
+  "url": "https://www.hingehealth.com/gb/en/resources/articles/wall-squats/"
+ },
+ "jefit-squatrow": {
+  "cite": "Jefit. Barbell squat to upright row. Jefit Exercise Database. Accessed 2026-12-22.",
+  "url": "https://www.jefit.com/exercises/752/barbell-squat-to-upright-row"
+ },
+ "kbw-deck": {
+  "cite": "Kettlebells Workouts. Kettlebell deck squat. Accessed 2026-12-22.",
+  "url": "https://kettlebellsworkouts.com/kettlebell-deck-squat/"
+ },
+ "lifetime-sumo": {
+  "cite": "Life Time (Experience Life). Break it down: the sumo squat. Accessed 2026-12-22.",
+  "url": "https://experiencelife.lifetime.life/article/break-it-down-the-sumo-squat/"
+ },
+ "loadmuscle-bandrow": {
+  "cite": "LoadMuscle. Band squat with single-arm row. Accessed 2026-12-22.",
+  "url": "https://loadmuscle.com/exercises/band-squat-with-single-arm-row"
+ },
+ "loadmuscle-floortouch": {
+  "cite": "LoadMuscle. Sumo squat floor touch. Accessed 2026-12-22.",
+  "url": "https://loadmuscle.com/exercises/sumo-squat-floor-touch"
+ },
+ "loadmuscle-reachtwist": {
+  "cite": "LoadMuscle. Squat to overhead reach with twist. Accessed 2026-12-22.",
+  "url": "https://loadmuscle.com/exercises/squat-to-overhead-reach-with-twist"
+ },
+ "masterclass-kneel": {
+  "cite": "MasterClass. Kneeling squat guide. Accessed 2026-12-22.",
+  "url": "https://www.masterclass.com/articles/kneeling-squat-guide"
+ },
+ "mns-hacksquat": {
+  "cite": "Muscle & Strength. Barbell hack squat. Exercise guide. Accessed 2026-12-22.",
+  "url": "https://www.muscleandstrength.com/exercises/barbell-hack-squat.html"
+ },
+ "motra-powerpull": {
+  "cite": "Motra (Train Fitness). TRX power pull. Exercise library. Accessed 2026-12-22.",
+  "url": "https://motra.com/exercises/trxPowerPull"
+ },
+ "nfpt-gobletclean": {
+  "cite": "National Federation of Professional Trainers. Kettlebell goblet clean. Accessed 2026-12-22.",
+  "url": "https://www.nfpt.com/?p=61704"
+ },
+ "nsca-kbswing": {
+  "cite": "National Strength and Conditioning Association. Two-arm kettlebell swing. Kinetic Select. Accessed 2026-12-22.",
+  "url": "https://www.nsca.com/education/articles/kinetic-select/two-arm-kettlebell-swing/"
+ },
+ "plt-walkout": {
+  "cite": "PowerliftingTechnique.com. How to do the squat walkout. Accessed 2026-12-22.",
+  "url": "https://powerliftingtechnique.com/squat-walkout/"
+ },
+ "puregym-pulse": {
+  "cite": "PureGym. Pulse squats. Accessed 2026-12-22.",
+  "url": "https://puregym.com/exercises/legs/quad-exercises/squats/pulse-squats"
+ },
+ "puregym-zercher": {
+  "cite": "PureGym. Zercher squat. Accessed 2026-12-22.",
+  "url": "https://www.puregym.com/exercises/legs/quad-exercises/squats/zercher-squat/"
+ },
+ "squatu-overhead": {
+  "cite": "Squat University. Perfecting the overhead squat. 2016. Accessed 2026-12-22.",
+  "url": "https://squatuniversity.com/2016/07/22/perfecting-the-overhead-squat/"
+ },
+ "straub2024": {
+  "cite": "Straub RK, Powers CM. A biomechanical review of the squat exercise: implications for clinical practice. Int J Sports Phys Ther. 2024;19(4).",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10987311/"
+ },
+ "strengthlog-depth": {
+  "cite": "StrengthLog. Squat depth: how deep should you squat? Accessed 2026-12-22.",
+  "url": "https://www.strengthlog.com/?p=9286"
+ },
+ "sweat-sitsquat": {
+  "cite": "Sweat. Sit squat. Accessed 2026-12-22.",
+  "url": "https://sweat.com/exercises/sit-squat"
+ },
+ "sweat-squatrow": {
+  "cite": "Sweat. Squat and upright row. Accessed 2026-12-22.",
+  "url": "https://sweat.com/exercises/squat-upright-row"
+ },
+ "fitwill-clocksquat": {
+  "cite": "Fitwill. Clock goblet squat. Accessed 2026-12-22.",
+  "url": "https://fitwill.app/exercise/10191/clock-goblet-squat/"
+ },
+ "fitwill-plateside": {
+  "cite": "Fitwill. Weighted plate side up squat. Accessed 2026-12-22.",
+  "url": "https://fitwill.app/exercise/10097/weighted-plate-side-up-squat/"
+ },
+ "fitwill-bandedwallsit": {
+  "cite": "Fitwill. Dumbbell banded wall sit. Accessed 2026-12-22.",
+  "url": "https://fitwill.app/exercise/6558/dumbbell-banded-wall-sit/"
+ },
+ "fitwill-powerpull": {
+  "cite": "Fitwill. Suspender squat power pull. Accessed 2026-12-22.",
+  "url": "https://fitwill.app/exercise/7279/suspender-squat-power-pull/"
+ },
+ "fitwill-wallslide": {
+  "cite": "Fitwill. Heels squat slide wall. Accessed 2026-12-22.",
+  "url": "https://fitwill.app/exercise/8956/heels-squat-slide-wall/"
+ },
+ "fitwill-coresquat": {
+  "cite": "Fitwill. Barbell core squat. Accessed 2026-12-22.",
+  "url": "https://fitwill.app/exercise/10092/barbell-core-squat/"
+ },
+ "loadmuscle-stepout": {
+  "cite": "LoadMuscle. Step out from squat. Accessed 2026-12-22.",
+  "url": "https://loadmuscle.com/exercises/step-out-from-squat"
+ },
+ "puregym-hacksquat": {
+  "cite": "PureGym. Hack squat (machine). Accessed 2026-12-22.",
+  "url": "https://www.puregym.com/exercises/legs/quad-exercises/squats/hack-squat/"
+ },
+ "healthline-hacksquat": {
+  "cite": "Healthline. Hack squats: benefits, how to do them, and variations. Accessed 2026-12-22.",
+  "url": "https://www.healthline.com/health/fitness-exercise/hack-squat"
+ },
+ "catalyst-pausesquat": {
+  "cite": "Catalyst Athletics. Pause back squat. Exercise library. Accessed 2026-12-22.",
+  "url": "https://catalystathletics.com/exercise/317/Pause-Back-Squat/"
+ },
+ "wallace2006": {
+  "cite": "Wallace BJ, Winchester JB, McGuigan MR. Effects of elastic bands on force and power characteristics during the back squat exercise. J Strength Cond Res. 2006;20(2):268-272.",
+  "url": "https://ro.ecu.edu.au/ecuworks/1961"
+ },
+ "fitwill-kneelstand": {
+  "cite": "Fitwill. Kneeling to standing squat. Accessed 2026-12-22.",
+  "url": "https://fitwill.app/exercise/8533/kneeling-to-standing-squat/"
+ },
+ "sanchez2017": {
+  "cite": "Sánchez-Medina L, Pallarés JG, Pérez CE, Morán-Navarro R, González-Badillo JJ. Estimation of relative load from bar velocity in the full back squat exercise. Sports Med Int Open. 2017;1(2):E80-E88.",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6226068"
+ },
+ "fitwill-hangingband": {
+  "cite": "Fitwill. Barbell squat (with hanging band technique). Accessed 2026-12-22.",
+  "url": "https://fitwill.app/exercise/3184/barbell-squat-with-hanging-band-technique/"
+ },
+ "ace-bosu": {
+  "cite": "Kovar E. 7 basic BOSU balance exercises. American Council on Exercise. Accessed 2026-12-22.",
+  "url": "https://www.acefitness.org/resources/pros/expert-articles/5819/7-basic-bosu-balance-exercises/"
+ },
+ "sfs-chains": {
+  "cite": "Science for Sport. Chain-resistance training. Accessed 2026-12-22.",
+  "url": "https://www.scienceforsport.com/chain-resistance-training/"
+ },
+ "sweat-deficitsumo": {
+  "cite": "Sweat. Deficit sumo squat. Accessed 2026-12-22.",
+  "url": "https://sweat.com/exercises/deficit-sumo-squat.md"
+ },
+ "hanen2025": {
+  "cite": "Hanen NC, Ben Mansour K, Ertel GN, Duchene Y, Gauchard GC. Biomechanical analysis of conventional and sumo deadlift. Front Bioeng Biotechnol. 2025;13:1597209.",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12148905/"
+ },
+ "escamilla2001": {
+  "cite": "Escamilla RF, Lowry TM, Osbahr DC, Speer KP. Biomechanical analysis of the deadlift during the 1999 Special Olympics World Games. Biomechanics Symposia 2001, University of San Francisco: 63-67.",
+  "url": "https://ojs.ub.uni-konstanz.de/cpa/article/view/3819"
+ },
+ "rippetoe2020": {
+  "cite": "Rippetoe M. The primary start position error in the deadlift. Starting Strength, June 2020.",
+  "url": "https://startingstrength.com/training/the-primary-start-position-error-in-the-deadlift"
+ },
+ "stronglifts-deadlift": {
+  "cite": "Mehdi. How to deadlift with proper form: the definitive guide. StrongLifts. Accessed 2026-11-27.",
+  "url": "https://stronglifts.com/deadlift/"
+ },
+ "nsca2019rdl": {
+  "cite": "NSCA. Romanian deadlift (RDL). Excerpt from Exercise Technique Manual for Resistance Training, 3rd ed. Kinetic Select, 2019.",
+  "url": "https://www.nsca.com/education/articles/kinetic-select/romanian-deadlift-rdl/"
+ },
+ "strengthlog-pullthrough": {
+  "cite": "StrengthLog. How to do cable pull-through: muscles worked and proper form. Accessed 2026-11-27.",
+  "url": "https://www.strengthlog.com/cable-pull-through/"
+ },
+ "camara2016": {
+  "cite": "Camara KD, Coburn JW, Dunnick DD, Brown LE, Galpin AJ, Costa PB. An examination of muscle activation and power characteristics while performing the deadlift exercise with straight and hexagonal barbells. J Strength Cond Res. 2016;30(5):1183-1188.",
+  "url": "https://pubmed.ncbi.nlm.nih.gov/26840440/"
+ },
+ "strengthlog-trapbar": {
+  "cite": "StrengthLog. How to do trap bar deadlift with low handles. Accessed 2026-11-27.",
+  "url": "https://www.strengthlog.com/trap-bar-deadlift-with-low-handles/"
+ },
+ "strengthlog-sldl": {
+  "cite": "StrengthLog. How to do stiff-legged deadlifts: muscles worked and proper form. Accessed 2026-11-28.",
+  "url": "https://www.strengthlog.com/stiff-legged-deadlift/"
+ },
+ "catalyst-staggered-rdl": {
+  "cite": "Catalyst Athletics. Staggered RDL: exercise description. Accessed 2026-11-28.",
+  "url": "https://catalystathletics.com/exercise/721/Staggered-RDL/"
+ },
+ "nfpt-kickstand-rdl": {
+  "cite": "National Federation of Professional Trainers. How to do a kickstand Romanian deadlift. Accessed 2026-11-28.",
+  "url": "https://www.nfpt.com/?p=64619"
+ },
+ "robertson-kickstand-rdl": {
+  "cite": "Robertson M. How to kickstand RDL. Robertson Training Systems. Accessed 2026-11-28.",
+  "url": "https://robertsontrainingsystems.com/?p=4889"
+ },
+ "miller2021imtp": {
+  "cite": "Miller BA, Arroyo E, Tagesen EC, Jajtner AR. Relationships between hex bar deadlift one-repetition maximum and maximal isometric pulls. Int J Exerc Sci. 2021;15(4):45-57.",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9987429/"
+ },
+ "montano2021": {
+  "cite": "Montano J, Torossian E, Martinez VGF, et al. Different barbell height positions affect maximal isometric deadlift force and subsequent squat jump performance in recreationally-trained men. Int J Exerc Sci. 2021;14(4):1247-1255.",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8758167/"
+ },
+ "masterclass-db-deadlift": {
+  "cite": "MasterClass. Dumbbell deadlift guide: how to master the dumbbell deadlift. Accessed 2026-11-28.",
+  "url": "https://www.masterclass.com/articles/dumbbell-deadlift-guide"
+ },
+ "masterclass-suitcase": {
+  "cite": "MasterClass. Suitcase deadlift guide. Accessed 2026-11-28.",
+  "url": "https://www.masterclass.com/articles/suitcase-deadlift-guide"
+ },
+ "garagegym-suitcase": {
+  "cite": "Garage Gym Reviews. Suitcase deadlift: how to do it, muscles worked and benefits. Accessed 2026-11-28.",
+  "url": "https://www.garagegymreviews.com/suitcase-deadlift"
+ },
+ "coachweb-rdl-row": {
+  "cite": "Coach. How to do the Romanian deadlift to row. Accessed 2026-11-28.",
+  "url": "https://www.coachweb.com/exercises/full-body-workouts/2672/combination-3-romanian-deadlift-row"
+ },
+ "loadmuscle-db-deadlift-row": {
+  "cite": "LoadMuscle. Dumbbell deadlift bent over row: exercise guide. Accessed 2026-11-28.",
+  "url": "https://loadmuscle.com/exercises/dumbbell-deadlift-bent-over-row"
+ },
+ "fitnessvolt-landmine-rdl": {
+  "cite": "Fitness Volt. Landmine RDLs: target your hamstrings, glutes, and core. Accessed 2026-11-28.",
+  "url": "https://fitnessvolt.com/landmine-rdls/"
+ },
+ "yourhouse-landmine": {
+  "cite": "Your House Fitness. Exercise tutorial: landmine deadlift. Accessed 2026-11-28.",
+  "url": "https://www.yourhousefitness.com/blog/exercise-tutorial-landmine-deadlift"
+ },
+ "powerliftingtechnique-reverse-band": {
+  "cite": "Powerlifting Technique. Reverse band deadlift: how to set up and use it. Accessed 2026-11-28.",
+  "url": "https://powerliftingtechnique.com/reverse-band-deadlift/"
+ },
+ "rusin-reverse-band": {
+  "cite": "Rusin J. How to use the lightening band (reverse band) method. Accessed 2026-11-28.",
+  "url": "https://drjohnrusin.com/how-to-use-the-lightening-band-aka-reverse-band-method"
+ },
+ "barbend-jefferson": {
+  "cite": "BarBend. Jefferson deadlift: how to, benefits, muscles worked. Accessed 2026-11-28.",
+  "url": "https://barbend.com/jefferson-deadlift"
+ },
+ "garagegym-jefferson": {
+  "cite": "Garage Gym Builder. Jefferson deadlift: when, why and how to perform this lift. Accessed 2026-11-28.",
+  "url": "https://garagegymbuilder.com/jefferson-deadlift"
+ },
+ "masterclass-jefferson": {
+  "cite": "MasterClass. How to do Jefferson squats with perfect form. Accessed 2026-11-28.",
+  "url": "https://www.masterclass.com/articles/jefferson-squat-guide"
+ },
+ "usawa-jefferson": {
+  "cite": "USAWA (United States All-Round Weightlifting Association). Jefferson lift technique (rule 18). Accessed 2026-11-28.",
+  "url": "https://usawa.com/?p=8520"
+ },
+ "bodybuilding-one-arm-side-deadlift": {
+  "cite": "Bodybuilding.com. Single-arm side deadlift. Accessed 2026-11-28.",
+  "url": "https://bodybuilding.com/exercises/one-arm-side-deadlift"
+ },
+ "breakingmuscle-one-hand-deadlift": {
+  "cite": "Breaking Muscle. Test grip strength and balance with the one-hand deadlift. Accessed 2026-11-28.",
+  "url": "https://breakingmuscle.com/test-grip-strength-and-balance-with-the-one-hand-deadlift/"
+ },
+ "loadmuscle-band-deadlift-row": {
+  "cite": "LoadMuscle. Band deadlift with single arm row. Accessed 2026-11-28.",
+  "url": "https://loadmuscle.com/exercises/band-deadlift-with-single-arm-row"
+ },
+ "loadmuscle-resistance-band-deadlift-row": {
+  "cite": "LoadMuscle. Resistance band deadlift with single arm row. Accessed 2026-11-28.",
+  "url": "https://loadmuscle.com/exercises/resistance-band-deadlift-with-single-arm-row"
+ },
+ "masterclass-hack-squat": {
+  "cite": "MasterClass. Hack squat guide: how to do barbell hack squats. Accessed 2026-11-28.",
+  "url": "https://www.masterclass.com/articles/hack-squat-exercise-guide"
+ },
+ "mikolo-behind-back-deadlift": {
+  "cite": "Gym Mikolo. The behind-the-back deadlift: a unique variation for strength and stability. Accessed 2026-11-28.",
+  "url": "https://gym-mikolo.com/blogs/home-gym/the-behind-the-back-deadlift-a-unique-variation-for-strength-and-stability"
+ },
+ "loadmuscle-behind-back-deadlift": {
+  "cite": "LoadMuscle. Barbell behind the back deadlift. Accessed 2026-11-28.",
+  "url": "https://loadmuscle.com/exercises/barbell-behind-the-back-deadlift"
+ },
+ "sussex-deadlift": {
+  "cite": "University of Sussex Sport. Barbell deadlift: teaching points (exercise sheet). Accessed 2026-12-22.",
+  "url": "https://www.sussex.ac.uk/sport/documents/barbell-deadlift.pdf"
+ },
+ "sussex-trap-bar": {
+  "cite": "University of Sussex Sport. Trap bar deadlift: teaching points (exercise sheet). Accessed 2026-12-22.",
+  "url": "https://www.sussex.ac.uk/sport/documents/trap-bar-deadlift.pdf"
+ },
+ "nasm-kb-deadlift": {
+  "cite": "NASM. Kettlebell deadlift. Exercise library. Accessed 2026-12-22.",
+  "url": "https://www.nasm.org/resource-center/exercise-library/kettlebell-deadlift"
+ },
+ "barbend-kb-deadlift": {
+  "cite": "BarBend. Kettlebell deadlift: how to, muscles worked and benefits. Accessed 2026-12-22.",
+  "url": "https://barbend.com/kettlebell-deadlift"
+ },
+ "fitwill-db-sumo-deadlift": {
+  "cite": "Fitwill. Dumbbell sumo deadlift: exercise guide. Accessed 2026-12-22.",
+  "url": "https://fitwill.app/exercise/8192/dumbbell-sumo-deadlift/"
+ },
+ "sweat-db-sumo-deadlift": {
+  "cite": "Sweat. Dumbbell sumo deadlift. Exercise library. Accessed 2026-12-22.",
+  "url": "https://www.sweat.com/exercises/dumbbell-sumo-deadlift"
+ },
+ "fitwill-db-sumo-pull-through": {
+  "cite": "Fitwill. Dumbbell sumo pull through: exercise guide. Accessed 2026-12-22.",
+  "url": "https://fitwill.app/exercise/2808/dumbbell-sumo-pull-through/"
+ },
+ "loadmuscle-db-sumo-pull-through": {
+  "cite": "LoadMuscle. Dumbbell sumo pull through: exercise guide. Accessed 2026-12-22.",
+  "url": "https://loadmuscle.com/exercises/dumbbell-sumo-pull-through"
+ },
+ "muscleandstrength-db-deadlift": {
+  "cite": "Muscle & Strength. Dumbbell deadlift: exercise guide. Accessed 2026-12-22.",
+  "url": "https://www.muscleandstrength.com/exercises/dumbbell-deadlift.html"
+ },
+ "strengthlog-rack-pull": {
+  "cite": "StrengthLog. How to rack pull: muscles worked and proper form. Accessed 2026-12-22.",
+  "url": "https://www.strengthlog.com/rack-pull/"
+ },
+ "barbend-rack-pulls": {
+  "cite": "BarBend. Rack pulls: how to, muscles worked and benefits. Accessed 2026-12-22.",
+  "url": "https://barbend.com/rack-pulls/"
+ },
+ "trx-band-deadlift": {
+  "cite": "TRX Training. Resistance band deadlifts: how to. Accessed 2026-12-22.",
+  "url": "https://www.trxtraining.com/blogs/news/resistance-band-deadlifts"
+ },
+ "nfpt-band-deadlift-row": {
+  "cite": "National Federation of Professional Trainers. Instructions: resistance band deadlift row. Accessed 2026-12-22.",
+  "url": "https://nfpt.com/instructions-resistance-band-deadlift-row/"
+ },
+ "onnit-suitcase": {
+  "cite": "Onnit Academy. Barbell exercise: 1-arm suitcase deadlift. Accessed 2026-12-22.",
+  "url": "https://www.onnit.com/academy/barbell-exercise-1-arm-suitcase-deadlift"
+ },
+ "jo2022hexbar": {
+  "cite": "Jo E, Valenzuela KA, Leyva W, Rivera J, Tomlinson K, Zeitz E. Electromyographic examination of hip and knee extension hex bar exercises varied by starting knee and torso angles. Int J Exerc Sci. 2022;15(1):541-551.",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9022700/"
+ },
+ "ramirez2022": {
+  "cite": "Ramirez VJ, Bazrgari B, Gao F, Samaan M. Low back biomechanics during repetitive deadlifts: a narrative review. IISE Trans Occup Ergon Hum Factors. 2022;10(1):34-46.",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9837526/"
+ },
+ "fitwill-kneeling-pullthrough": {
+  "cite": "Fitwill. Cable kneeling pull through: exercise guide. Accessed 2026-12-22.",
+  "url": "https://fitwill.app/exercise/3352/cable-kneeling-pull-through/"
+ },
+ "fitwill-db-sumo-pullthrough": {
+  "cite": "Fitwill. Dumbbell sumo pull through: exercise guide. Accessed 2026-12-22.",
+  "url": "https://fitwill.app/exercise/2808/dumbbell-sumo-pull-through/"
+ },
+ "bodybuilding-deficit-rdl": {
+  "cite": "Bodybuilding.com. Romanian deadlift from deficit. Accessed 2026-12-22.",
+  "url": "https://www.bodybuilding.com/exercises/romanian-deadlift-from-deficit"
+ },
+ "strengthlog-pause": {
+  "cite": "StrengthLog. Pause deadlifts: benefits and how to do them. Accessed 2026-12-22.",
+  "url": "https://www.strengthlog.com/pause-deadlift-benefits/"
+ },
+ "fitwill-straight-pullthrough": {
+  "cite": "Fitwill. Cable straight legs pull through with rope: exercise guide. Accessed 2026-12-22.",
+  "url": "https://fitwill.app/exercise/2324/cable-straight-legs-pull-through-with-rope/"
+ },
+ "nfpt-hacksquat": {
+  "cite": "NFPT. How to do hack squats. Accessed 2026-12-22.",
+  "url": "https://nfpt.com/how-to-do-hack-squats/"
+ },
+ "boxrox-hacksquat": {
+  "cite": "BOXROX. Hack squat: muscles worked, benefits, technique. Accessed 2026-12-22.",
+  "url": "https://www.boxrox.com/hack-squat-muscles-worked-benefits-technique/"
+ },
+ "fitwill-seatedsquat": {
+  "cite": "Fitwill. Lever seated squat. Accessed 2026-12-22.",
+  "url": "https://fitwill.app/exercise/1232/lever-seated-squat/"
+ },
+ "fitwill-stepout": {
+  "cite": "Fitwill. Step out from squat. Accessed 2026-12-22.",
+  "url": "https://fitwill.app/exercise/8374/step-out-from-squat/"
+ },
+ "healthline-cossack": {
+  "cite": "Healthline. Cossack squat. Accessed 2026-12-22.",
+  "url": "https://www.healthline.com/health/fitness-exercise/cossack-squat"
+ },
+ "bosu-manual": {
+  "cite": "BOSU. BOSU Elite owner's manual: safety tips and warning labels (standing on the platform side is not recommended). Accessed 2026-12-22.",
+  "url": "https://assets.roguefitness.com/pdf/BOSU_Elite_Owner_s_Manual_8.16.17.01.pdf"
+ },
+ "fitwill-widehack": {
+  "cite": "Fitwill. Sled wide hack squat. Accessed 2026-12-22.",
+  "url": "https://fitwill.app/exercise/11532/sled-wide-hack-squat/"
+ },
+ "fitwill-oneleghack": {
+  "cite": "Fitwill. Sled one leg hack squat. Accessed 2026-12-22.",
+  "url": "https://fitwill.app/exercise/1579/sled-one-leg-hack-squat.md"
+ },
+ "trx-squat": {
+  "cite": "TRX Training. TRX squat. Accessed 2026-12-22.",
+  "url": "https://www.trxtraining.com/blogs/news/trx-squat"
+ },
+ "charlton2017": {
+  "cite": "Charlton JM, Hammond CA, Cochrane CK, Hatfield GL, Hunt MA. The effects of a heel wedge on hip, pelvis and trunk biomechanics during squatting in resistance trained individuals. J Strength Cond Res. 2017;31(6):1678-1687.",
+  "url": "https://pubmed.ncbi.nlm.nih.gov/28538320/"
+ },
+ "madsen1984": {
+  "cite": "Madsen N, McLaughlin T. Kinematic factors influencing performance and injury risk in the bench press exercise. Med Sci Sports Exerc. 1984;16(4):376-381.",
+  "url": "https://pubmed.ncbi.nlm.nih.gov/6493018/"
+ },
+ "williams2007": {
+  "cite": "Williams R, Silver T, Fortenbaugh D, Ludwig K. Effects of the bench shirt on sagittal bar path. ISBS Conference Proceedings, 2007.",
+  "url": "https://ojs.ub.uni-konstanz.de/cpa/article/view/467"
+ },
+ "faigenbaum2009": {
+  "cite": "Faigenbaum AD, Westcott WL. Youth Strength Training. Human Kinetics; 2009. Excerpt: A step-by-step guide for a proper bench press.",
+  "url": "https://us.humankinetics.com/blogs/excerpt/a-step-by-step-guide-for-a-proper-bench-press"
+ },
+ "cscca-bench": {
+  "cite": "James Madison University Strength and Conditioning (CSCCa). Exercise technique: bench press.",
+  "url": "https://educ.jmu.edu/~strength/CSCCA/CSCCa_ex_tech_Bench_Press.htm"
+ },
+ "cscca-incline": {
+  "cite": "James Madison University Strength and Conditioning (CSCCa). Exercise technique: incline bench press.",
+  "url": "https://educ.jmu.edu/~strength/CSCCA/CSCCa_ex_tech_Incline_Bench_Press.htm"
+ },
+ "pallares2014": {
+  "cite": "Pallarés JG, Sánchez-Medina L, Pérez CE, De La Cruz-Sánchez E, Mora-Rodríguez R. Imposing a pause between the eccentric and concentric phases increases the reliability of isoinertial strength assessments. J Sports Sci. 2014;32(12):1165-1175.",
+  "url": "https://pubmed.ncbi.nlm.nih.gov/24575723/"
+ },
+ "blakley-jm": {
+  "cite": "Tate D, Blakley JM. How to perform the JM press: a step-by-step guide from the inventor. EliteFTS.",
+  "url": "https://elitefts.com/blogs/training/how-to-perform-the-jm-press-a-step-by-step-guide-from-the-inventor"
+ },
+ "catalyst-jm": {
+  "cite": "Catalyst Athletics. JM press. Exercise library.",
+  "url": "https://catalystathletics.com/exercise/801/JM-Press/"
+ },
+ "ptech-boards": {
+  "cite": "Powerlifting Technique. Boards for bench press: what they are and how to use them.",
+  "url": "https://powerliftingtechnique.com/boards-for-bench-press/"
+ },
+ "elitefts-board": {
+  "cite": "EliteFTS. 2-board press. Exercise index.",
+  "url": "https://www.elitefts.com/education/exercise-index/2-board-press"
+ },
+ "barbend-pin": {
+  "cite": "BarBend. Pin press guide: how to do it, benefits, and variations.",
+  "url": "https://barbend.com/pin-press-guide"
+ },
+ "westside-pin": {
+  "cite": "Westside Barbell. Pin press bench.",
+  "url": "https://www.westside-barbell.com/blogs/the-blog/pin-press-bench"
+ },
+ "muyor2019": {
+  "cite": "Muyor JM, Rodríguez-Ridao D, Martín-Fuentes I, Antequera-Vique JA. Evaluation and comparison of electromyographic activity in bench press with feet on the ground and active hip flexion. PLoS ONE. 2019;14(6):e0218209.",
+  "url": "https://doi.org/10.1371/journal.pone.0218209"
+ },
+ "ptech-legsup": {
+  "cite": "Powerlifting Technique. Bench press with legs up: benefits and how to do it.",
+  "url": "https://powerliftingtechnique.com/bench-press-with-legs-up/"
+ },
+ "mands-ballpress": {
+  "cite": "Muscle & Strength. Swiss ball dumbbell bench press. Exercise guide.",
+  "url": "https://www.muscleandstrength.com/exercises/swiss-ball-dumbbell-bench-press.html"
+ },
+ "wtguide-ballpress": {
+  "cite": "Weight Training Guide. Dumbbell press on a stability ball.",
+  "url": "https://weighttraining.guide/exercises/dumbbell-press-on-a-stability-ball"
+ },
+ "coachweb-bridgepress": {
+  "cite": "Coach. The glute bridge floor press.",
+  "url": "https://coachweb.com/exercises/shoulder-exercises/4321/the-glute-bridge-floor-press"
+ },
+ "nike-bridge": {
+  "cite": "Nike. How to do a glute bridge, with proper form.",
+  "url": "https://www.nike.com/a/glute-bridges-exercise"
+ },
+ "kovo-chairpress": {
+  "cite": "Kovo Fitness. Seated chest press on a chair. Exercise library.",
+  "url": "https://www.kovofitness.com/exercises/seated-chest-press-on-a-chair"
+ },
+ "loadmuscle-chairpress": {
+  "cite": "LoadMuscle. Seated chest press on a chair.",
+  "url": "https://loadmuscle.com/exercises/seated-chest-press-on-a-chair"
+ },
+ "fitnesskar-pushpull": {
+  "cite": "Fitnesskar. Push and pull bodyweight chest exercise.",
+  "url": "https://fitnesskar.com/en/exercises/1845-push-and-pull-bodyweight-chest-exercise"
+ },
+ "drmuscle-pushpull": {
+  "cite": "Dr. Muscle. Cable push-pull: a functional exercise for strength and stability.",
+  "url": "https://dr-muscle.com/cable-push-pull-a-functional-exercise-for-strength-stability/"
+ },
+ "ggr-landmine": {
+  "cite": "Garage Gym Reviews. How to do the landmine press.",
+  "url": "https://www.garagegymreviews.com/landmine-press"
+ },
+ "gymshark-landmine": {
+  "cite": "Gymshark. How to landmine press.",
+  "url": "https://row.gymshark.com/blog/article/how-to-landmine-press"
+ },
+ "budy-sprinter": {
+  "cite": "Budy. Dumbbell sprinter thrust chest press.",
+  "url": "https://budy.fit/exercises/dumbbell-sprinter-thrust-chest-press"
+ },
+ "justgains-sidelying": {
+  "cite": "JustGains. Dumbbell side-lying single-arm bench press.",
+  "url": "https://justgains.com/e/dumbbell-one-arm-side-lying-bench-press"
+ },
+ "kovo-sidelying": {
+  "cite": "Kovo Fitness. One-arm side-lying bench press.",
+  "url": "https://www.kovofitness.com/exercises/dumbell-one-arm-side-lying-bench-press"
+ },
+ "trx-chestpress": {
+  "cite": "TRX Training. TRX chest press: how to (back to the anchor, a standing plank on the toes).",
+  "url": "https://trxtraining.com/blogs/news/trx-chest-press"
+ },
+ "ace-trxchest": {
+  "cite": "American Council on Exercise. TRX chest press. Exercise library.",
+  "url": "https://www.acefitness.org/resources/everyone/exercise-library/85/trx-reg-chest-press/"
+ },
+ "mands-guillotine": {
+  "cite": "Muscle & Strength. Guillotine press. Exercise guide.",
+  "url": "https://www.muscleandstrength.com/exercises/guillotine-press.html"
+ },
+ "barbend-guillotine": {
+  "cite": "BarBend. Guillotine press: how to do it, muscles worked, benefits.",
+  "url": "https://barbend.com/guillotine-press/"
+ },
+ "ace-seatedchest": {
+  "cite": "American Council on Exercise. Seated chest press. Exercise library (handles level with the mid-chest, about nipple height).",
+  "url": "https://www.acefitness.org/resources/everyone/exercise-library/188/seated-chest-press/"
+ },
+ "ace-seatedcable": {
+  "cite": "American Council on Exercise. Seated cable press. Exercise library.",
+  "url": "https://www.acefitness.org/education-and-resources/lifestyle/exercise-library/165/seated-cable-press"
+ },
+ "ace-seateddecline": {
+  "cite": "American Council on Exercise. Seated decline cable press. Exercise library (handles from the lower chest forward toward the thighs).",
+  "url": "https://www.acefitness.org/education-and-resources/lifestyle/exercise-library/166/seated-decline-cable-press"
+ },
+ "wtguide-smithjm": {
+  "cite": "Weight Training Guide. Smith machine JM press. Exercise library.",
+  "url": "https://weighttraining.guide/exercises/smith-machine-jm-press"
+ },
+ "hk-dbbench": {
+  "cite": "Human Kinetics. How to perform a dumbbell bench press (one-arm and alternating pattern). Excerpt.",
+  "url": "https://us.humankinetics.com/blogs/excerpt/how-to-perform-a-dumbbell-bench-press"
+ },
+ "barbend-altdb": {
+  "cite": "BarBend. Alternating dumbbell press: how to do it, benefits and variations.",
+  "url": "https://barbend.com/alternating-dumbbell-press/"
+ },
+ "motra-altdb": {
+  "cite": "Motra. Dumbbell alternating bench press. Exercise library.",
+  "url": "https://motra.com/exercises/dumbbellAlternatingBenchPress"
+ },
+ "fitwill-bandlowpress": {
+  "cite": "Fitwill. Band low chest press (anchor high behind, press forward and slightly down). Exercise library.",
+  "url": "https://fitwill.app/exercise/4074/band-low-chest-press/"
+ },
+ "motra-banddecline": {
+  "cite": "Motra. Resistance band decline chest press. Exercise library.",
+  "url": "https://motra.com/exercises/resistanceBandDeclineChestPress"
+ },
+ "santana2007": {
+  "cite": "Santana JC, Vera-Garcia FJ, McGill SM. A kinetic and electromyographic comparison of the standing cable press and bench press. J Strength Cond Res. 2007;21(4):1271-1277.",
+  "url": "https://www.backfitpro.com/medical-scientific-articles/2007/Santana-and-McGill.pdf"
+ },
+ "ggr-floor": {
+  "cite": "Garage Gym Reviews. Floor press exercise: how to, benefits and mistakes.",
+  "url": "https://www.garagegymreviews.com/floor-press-exercise"
+ },
+ "barbend-larsen": {
+  "cite": "BarBend. Larsen press: a bench press with the legs held out.",
+  "url": "https://barbend.com/larsen-press/"
+ },
+ "fitwill-cableclose": {
+  "cite": "Fitwill. Cable lying close press. Exercise library.",
+  "url": "https://fitwill.app/exercise/3362/cable-lying-close-press/"
+ },
+ "fitwill-squeeze": {
+  "cite": "Fitwill. Dumbbell reverse grip squeeze bench press. Exercise library.",
+  "url": "https://fitwill.app/exercise/4836/dumbbell-reverse-grip-squeeze-bench-press/"
+ },
+ "rep-smith": {
+  "cite": "REP Fitness. How to bench the right way on a Smith machine.",
+  "url": "https://www.repfitness.com/blogs/training/smith-machine-bench-press"
+ },
+ "healthline-reverse": {
+  "cite": "Healthline. Reverse grip bench press: form, benefits and variations.",
+  "url": "https://www.healthline.com/health/fitness/reverse-grip-bench-press"
+ },
+ "fitwill-smithjm": {
+  "cite": "Fitwill. Smith JM bench press. Exercise library.",
+  "url": "https://fitwill.app/exercise/9385/smith-jm-bench-press/"
+ },
+ "fitwill-closestand": {
+  "cite": "Fitwill. Cable standing close press. Exercise library.",
+  "url": "https://fitwill.app/exercise/3363/cable-standing-close-press/"
+ },
+ "fitwill-bandcross": {
+  "cite": "Fitwill. Band cross body one arm chest press. Exercise library.",
+  "url": "https://fitwill.app/exercise/4076/band-cross-body-one-arm-chest-press/"
+ },
+ "fitwill-lowcable": {
+  "cite": "Fitwill. Cable low chest press. Exercise library.",
+  "url": "https://fitwill.app/exercise/5814/cable-low-chest-press/"
+ },
+ "fitwill-bandstand": {
+  "cite": "Fitwill. Band standing chest press. Exercise library.",
+  "url": "https://fitwill.app/exercise/3780/band-standing-chest-press/"
+ },
+ "ace-rotpress": {
+  "cite": "American Council on Exercise. Standing single-arm rotational press. Exercise library.",
+  "url": "https://www.acefitness.org/resources/everyone/exercise-library/339/standing-single-arm-rotational-press/"
+ },
+ "fitwill-bandincline": {
+  "cite": "Fitwill. Band standing incline chest press. Exercise library.",
+  "url": "https://fitwill.app/exercise/0923/band-standing-incline-chest-press/"
+ },
+ "kb-bottomsup": {
+  "cite": "BarBend. Bottoms-up kettlebell press: how to, benefits and the floor version.",
+  "url": "https://barbend.com/bottoms-up-kettlebell-press/"
+ },
+ "shi2022": {
+  "cite": "Shi L, Cai Z, Chen S, Han D. Acute effects of variable resistance training on force, velocity, and power measures: a systematic review and meta-analysis. PeerJ. 2022;10:e13870.",
+  "url": "https://doi.org/10.7717/peerj.13870"
+ },
+ "fitwill-kneel": {
+  "cite": "Fitwill. Band kneeling incline press. Exercise library (kneeling tall, press forward and slightly up).",
+  "url": "https://fitwill.app/exercise/4684/band-kneeling-incline-press/"
+ },
+ "ordasbayon2016": {
+  "cite": "Ordas Bayon A, Sandoval E, Valencia Mora M. Acute pectoralis major rupture captured on video. Case Rep Orthop. 2016;2016:2482189.",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4995344"
+ },
+ "strongfirst-kbpress": {
+  "cite": "Iardella S. The 3 key distinctions of the kettlebell press. StrongFirst.",
+  "url": "https://www.strongfirst.com/?p=58626"
+ },
+ "fitwill-bosu": {
+  "cite": "Fitwill. Squat on BOSU ball. Accessed 2026-12-22.",
+  "url": "https://fitwill.app/exercise/8373/squat-on-bosu-ball/"
+ },
+ "marines-pullup": {
+  "cite": "U.S. Marine Corps. Pull-up training guide (strict pull-up standards). Accessed 2026-11-27.",
+  "url": "https://www.marines.mil/Portals/1/Docs/PullupTrainingGuide.pdf"
+ },
+ "nasm-pullup": {
+  "cite": "National Academy of Sports Medicine. Exercise library: pull-up. Accessed 2026-11-27.",
+  "url": "https://www.nasm.org/resource-center/exercise-library/pull-up"
+ },
+ "nasm-chinpull": {
+  "cite": "National Academy of Sports Medicine. Chin-ups vs. pull-ups: a trainer's guide to programming both. Accessed 2026-11-27.",
+  "url": "https://www.nasm.org/resource-center/blog/training/chin-ups-vs-pull-ups-the-difference-the-benefits-muscles-worked"
+ },
+ "nasm-bandpullup": {
+  "cite": "National Academy of Sports Medicine. Exercise library: band-assisted pull-up. Accessed 2026-11-27.",
+  "url": "https://www.nasm.org/resource-center/exercise-library/band-assisted-pull-up"
+ },
+ "ace-pullup": {
+  "cite": "American Council on Exercise. Exercise library: pull-ups. Accessed 2026-11-27.",
+  "url": "https://www.acefitness.org/education-and-resources/lifestyle/exercise-library/191/pull-ups/"
+ },
+ "catalyst-scappull": {
+  "cite": "Catalyst Athletics. Exercise library: scap pull-up. Accessed 2026-11-27.",
+  "url": "https://catalystathletics.com/exercise/918/Scap-Pull-Up/"
+ },
+ "masterclass-scappull": {
+  "cite": "MasterClass. Scapular pull-up guide. Accessed 2026-11-27.",
+  "url": "https://www.masterclass.com/articles/scapular-pull-ups-guide"
+ },
+ "masterclass-commando": {
+  "cite": "MasterClass. Commando pull-ups guide. Accessed 2026-11-27.",
+  "url": "https://www.masterclass.com/articles/commando-pull-ups-guide"
+ },
+ "gornation-lpullup": {
+  "cite": "GORNATION. The L-pull-up (calisthenics exercise guide). Accessed 2026-11-27.",
+  "url": "https://www.gornation.com/blogs/calisthenics-exercises/l-pull-up"
+ },
+ "dummies-lsit": {
+  "cite": "Dummies. Advanced pull for paleo fitness: the L-sit pull-up/chin-up. Accessed 2026-11-27.",
+  "url": "https://www.dummies.com/article/home-auto-hobbies/food-drink/recipes/paleo-diet-recipes/advanced-pull-for-paleo-fitness-the-l-sit-pull-upchin-up-203902"
+ },
+ "healthline-negative": {
+  "cite": "Stanborough RJ (reviewed by Bubnis D, NASM-CPT). Negative pull-ups. Healthline. Accessed 2026-11-27.",
+  "url": "https://www.healthline.com/health/negative-pull-ups"
+ },
+ "strengthlog-muscleup": {
+  "cite": "StrengthLog. How to do the bar muscle-up. Accessed 2026-11-27.",
+  "url": "https://www.strengthlog.com/bar-muscle-up/"
+ },
+ "theprogrm-rope": {
+  "cite": "The PROGRM. Rope climb tutorial: tips and drills. Accessed 2026-11-27.",
+  "url": "https://theprogrm.com/rope-climb-tutorial"
+ },
+ "military-rope": {
+  "cite": "Military.com. How you can develop grip strength to become a better rope climber. Accessed 2026-11-27.",
+  "url": "https://www.military.com/military-fitness/how-you-can-develop-grip-strength-become-better-rope-climber"
+ },
+ "gymshark-muscleup": {
+  "cite": "Dale-Tooze L (technique by calisthenics coach Z. Watson). How to do a muscle-up. Gymshark Central. Accessed 2026-11-28.",
+  "url": "https://www.gymshark.com/blog/article/how-to-do-a-muscle-up"
+ },
+ "barbend-muscleup": {
+  "cite": "Dewar M (MS, CSCS). Muscle-up: how to do it, muscles worked, and variations. BarBend. Accessed 2026-11-28.",
+  "url": "https://barbend.com/muscle-up"
+ },
+ "pullupdip-bardip": {
+  "cite": "Pullup & Dip. Straight bar dips: technique guide. Accessed 2026-11-28.",
+  "url": "https://www.pullup-dip.com/us/straight-bar-dips-"
+ },
+ "masterclass-kipping": {
+  "cite": "MasterClass. Kipping pull-up guide: how to master kipping pull-ups. Accessed 2026-11-28.",
+  "url": "https://www.masterclass.com/articles/kipping-pull-up-guide"
+ },
+ "fitnessvolt-onearm": {
+  "cite": "Fitness Volt. One-arm pull-up: technique, progression and assisted variations. Accessed 2026-11-28.",
+  "url": "https://fitnessvolt.com/one-arm-pull-up/"
+ },
+ "kavadlo-onearm": {
+  "cite": "Kavadlo A. How to train for a one-arm pull-up. Bodybuilding.com. Accessed 2026-11-28.",
+  "url": "https://bodybuilding.com/fun/how-to-train-for-a-one-arm-pull-up.html"
+ },
+ "dummies-onearm": {
+  "cite": "Petrucci K, Flynn P. Advanced pull for paleo fitness: the one-arm chin-up. Dummies (Paleo Workouts For Dummies). Accessed 2026-11-28.",
+  "url": "https://www.dummies.com/article/advanced-pull-for-paleo-fitness-the-one-arm-chin-up-203900"
+ },
+ "ggr-pullvariations": {
+  "cite": "Covello C, with Meier K (NASM-CPT, USAW-L1). Pull-up variations. Garage Gym Reviews. Accessed 2026-11-28.",
+  "url": "https://www.garagegymreviews.com/pull-up-variations"
+ },
+ "exercisecom-uneven": {
+  "cite": "Exercise.com exercise library. Uneven chin-up. Accessed 2026-11-28.",
+  "url": "https://www.exercise.com/exercises/uneven-chin-up"
+ },
+ "gmb-hanging": {
+  "cite": "GMB Fitness. Hanging: grip, active and passive hangs, one-arm hangs and swings. Accessed 2026-11-28.",
+  "url": "https://gmb.io/hanging/"
+ },
+ "exel2023": {
+  "cite": "Exel J, Deimel D, Koller W, Werle C, Baca A, Maffiodo D, Sesana R, Colombo A, Kainz H. Neuromechanics of finger hangs with arm lock-offs. Front Sports Act Living. 2023;5:1251089.",
+  "url": "https://www.frontiersin.org/articles/10.3389/fspor.2023.1251089"
+ },
+ "rei-hangboard": {
+  "cite": "Camerlin Z. How to use a hangboard to train for rock climbing. REI Expert Advice. Accessed 2026-11-28.",
+  "url": "https://www.rei.com/learn/expert-advice/how-to-use-a-hangboard-to-train-for-rock-climbing.html"
+ },
+ "gornation-commando": {
+  "cite": "GORNATION. The commando pull-up. Accessed 2026-11-28.",
+  "url": "https://www.gornation.com/blogs/calisthenics-exercises/commando-pull-up"
+ },
+ "puregym-seated": {
+  "cite": "PureGym exercise guides. Seated pull-ups. Accessed 2026-11-28.",
+  "url": "https://www.puregym.com/exercises/back/pull-up/seated-pull-ups/"
+ },
+ "fitnessvolt-seatedpike": {
+  "cite": "Fitness Volt. Seated pike pull-ups: technique guide. Accessed 2026-11-28.",
+  "url": "https://fitnessvolt.com/seated-pike-pull-ups-guide/"
+ },
+ "atg-pullscale": {
+  "cite": "ATG Online Coaching. Simplified pull-up scale (bar at shoulder height, just above the head, full). Accessed 2026-11-28.",
+  "url": "https://www.atgonlinecoaching.com/articles/article-simplified-pull-up-scale"
+ },
+ "evofitness-supported": {
+  "cite": "EVO Fitness. Tutorial: superfunctional supported pull-up. Accessed 2026-11-28.",
+  "url": "https://evofitness.ch/tutorial-superfunctional-supported-pull-up/"
+ },
+ "boxrox-scale": {
+  "cite": "Wlodarczyk K. 5 ways to scale pull-ups for CrossFit athletes. BOXROX, 2024. Accessed 2026-11-28.",
+  "url": "https://www.boxrox.com/?p=198266"
+ },
+ "fitnessvolt-jumping": {
+  "cite": "Fitness Volt. Jumping pull-ups: how to do them. Accessed 2026-11-28.",
+  "url": "https://fitnessvolt.com/jumping-pull-ups/"
+ },
+ "trx-advanced": {
+  "cite": "TRX Training. 6 advanced TRX moves that aren't rows (TRX pull-up). Accessed 2026-11-28.",
+  "url": "https://www.trxtraining.com/blogs/news/6-advanced-trx-moves-that-arent-rows"
+ },
+ "lifetime-trxpullup": {
+  "cite": "Experience Life (Life Time). Break it down: the TRX pull-up. Accessed 2026-11-28.",
+  "url": "https://experiencelife.lifetime.life/article/break-it-down-the-trx-pull-up/"
+ },
+ "bb-gironda": {
+  "cite": "Bodybuilding.com exercise database. Gironda sternum chins. Accessed 2026-11-28.",
+  "url": "https://www.bodybuilding.com/exercises/gironda-sternum-chins"
+ },
+ "hevy-gironda": {
+  "cite": "Hevy. What is the Gironda sternum pull-up? Accessed 2026-11-28.",
+  "url": "https://www.hevyapp.com/?p=7834"
+ },
+ "bb-gorilla": {
+  "cite": "Bodybuilding.com exercise database. Gorilla chin/crunch. Accessed 2026-11-28.",
+  "url": "https://bodybuilding.com/exercises/gorilla-chincrunch"
+ },
+ "wtg-gorilla": {
+  "cite": "WeightTraining.guide. Gorilla chin crunch. Accessed 2026-11-28.",
+  "url": "https://weighttraining.guide/exercises/gorilla-chin-crunch"
+ },
+ "bb-rearpullup": {
+  "cite": "Bodybuilding.com exercise database. Wide-grip rear pull-up (with rotator cuff caution). Accessed 2026-11-28.",
+  "url": "https://bodybuilding.com/exercises/wide-grip-rear-pull-up"
+ },
+ "bb-rocky": {
+  "cite": "Bodybuilding.com exercise database. Rocky pull-ups/pulldowns. Accessed 2026-11-28.",
+  "url": "https://www.bodybuilding.com/exercises/rocky-pull-upspulldowns"
+ },
+ "elitefts-bandresisted": {
+  "cite": "EliteFTS exercise index. Band resisted pull-ups. Accessed 2026-11-28.",
+  "url": "https://elitefts.com/education/exercise-index/band-resisted-pull-ups"
+ },
+ "breakingmuscle-banded": {
+  "cite": "Breaking Muscle. Resistance, not assistance: the case for banded pull-ups. Accessed 2026-11-28.",
+  "url": "https://breakingmuscle.com/resistance-not-assistance-the-case-for-banded-pull-ups/"
+ },
+ "fitnessvolt-ropeclimb": {
+  "cite": "Fitness Volt. Rope climbs: technique (J-hook clamp, stand, hand over hand), rope pull-up and L-climb. Accessed 2026-11-28.",
+  "url": "https://fitnessvolt.com/rope-climbs/"
+ },
+ "boxrox-footlocks": {
+  "cite": "BOXROX. Rope climb technique tips: 3 foot locks (S wrap, fast J wrap, secure J wrap). Accessed 2026-11-28.",
+  "url": "https://www.boxrox.com/?p=48716"
+ },
+ "aom-ropeclimb": {
+  "cite": "Art of Manliness. How to climb a rope like a Navy SEAL (brake and squat). Accessed 2026-11-28.",
+  "url": "https://www.artofmanliness.com/strength/fitness/how-to-climb-a-rope-like-a-navy-seal/"
+ },
+ "stack-rope": {
+  "cite": "STACK. How to exercise with a climbing rope (rope pull-ups, hanging L-sit). Accessed 2026-11-28.",
+  "url": "https://www.stack.com/?p=305308"
+ },
+ "exercisecom-doublerope": {
+  "cite": "Exercise.com exercise library. Double rope climb. Accessed 2026-11-28.",
+  "url": "https://www.exercise.com/exercises/double-rope-climb/"
+ },
+ "aom-monkeybars": {
+  "cite": "Art of Manliness. How to do the monkey bars. Accessed 2026-11-28.",
+  "url": "https://www.artofmanliness.com/strength/fitness/how-to-do-the-monkey-bars/"
+ },
+ "spartan-monkeybars": {
+  "cite": "Spartan Race. Monkey bars tutorial (alternate hands, reach far, the feet swing like a pendulum). Accessed 2026-11-28.",
+  "url": "https://shop.spartan.com/blogs/unbreakable-training/monkey-bars-tutorial"
+ },
+ "urbanczyk2020": {
+  "cite": "Urbanczyk CA, Prinold JAI, Reilly P, Bull AMJ. Avoiding high-risk rotator cuff loading: muscle force during three pull-up techniques. Scand J Med Sci Sports. 2020;30:2205-2214.",
+  "url": "https://core.ac.uk/download/328757677.pdf"
+ },
+ "snarr2017": {
+  "cite": "Snarr RL, Hallmark AV, Casey JC, Esco MR. Electromyographical comparison of a traditional, suspension device, and towel pull-up. J Hum Kinet. 2017;58:5-13.",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5548150/"
+ },
+ "ace-chinup": {
+  "cite": "American Council on Exercise. Exercise library: chin-ups. Accessed 2026-12-22.",
+  "url": "https://www.acefitness.org/education-and-resources/lifestyle/exercise-library/190/chin-ups"
+ },
+ "masterclass-ringpullup": {
+  "cite": "MasterClass. Ring pull-ups exercise guide. Accessed 2026-12-22.",
+  "url": "https://www.masterclass.com/articles/ring-pull-ups-exercise-guide"
+ },
+ "edelburg2017": {
+  "cite": "Edelburg HR. Electromyographic analysis of the back during various back exercises. Master's thesis, University of Wisconsin-La Crosse; 2017.",
+  "url": "https://minds.wisc.edu/server/api/core/bitstreams/fbcbc957-be96-4dd5-8358-1cfb6e570f13/content"
+ },
+ "sussex-assisted": {
+  "cite": "University of Sussex Sport. Assisted chin up: teaching points. Accessed 2026-12-22.",
+  "url": "https://www.sussex.ac.uk/sport/documents/assisted-chin-up.pdf"
+ },
+ "masterclass-weighted": {
+  "cite": "MasterClass. Weighted pull-ups guide. Accessed 2026-12-22.",
+  "url": "https://www.masterclass.com/articles/weighted-pull-ups-guide"
+ },
+ "exercisecom-sidetoside": {
+  "cite": "Exercise.com. Side to side pull-up. Accessed 2026-12-22.",
+  "url": "https://www.exercise.com/exercises/side-to-side-pull-up"
+ },
+ "sportskeeda-nobar": {
+  "cite": "Sportskeeda. How to do pull-ups without a bar (broomstick across two chairs). Accessed 2026-12-22.",
+  "url": "https://sportskeeda.com/us/olympics/how-to-do-pull-ups-without-a-bar"
+ },
+ "mns-mixedgrip": {
+  "cite": "Muscle & Strength. Mixed grip chin up. Accessed 2026-12-22.",
+  "url": "https://www.muscleandstrength.com/exercises/mixed-grip-chin-up"
+ },
+ "bb-mixedgrip": {
+  "cite": "Bodybuilding.com. Mixed grip chin. Accessed 2026-12-22.",
+  "url": "https://bodybuilding.com/exercises/mixed-grip-chin"
+ },
+ "calisthenicsworld-archer": {
+  "cite": "Calisthenics World. How to do archer pull-ups (bar and rings). Accessed 2026-12-22.",
+  "url": "https://calisthenicsworld.org/how-to-do-archer-pull-ups/"
+ },
+ "bullbar-dipbelt": {
+  "cite": "Bullbar Fit. The best dip belt for weighted dips is the one that stops the swing. Accessed 2026-12-22.",
+  "url": "https://bullbarfit.com/blogs/updates/the-best-dip-belt-for-weighted-dips-is-the-one-that-stops-the-swing"
+ },
+ "motra-weightedmuscleup": {
+  "cite": "Motra. Weighted muscle-up. Accessed 2026-12-22.",
+  "url": "https://motra.com/exercises/weightedMuscleUp"
+ },
+ "pullupdip-ringpullup": {
+  "cite": "Pullup & Dip. Tips for ring pull-ups. Accessed 2026-12-22.",
+  "url": "https://www.pullup-dip.com/blogs/training-camp/tips-for-ring-pull-ups"
+ },
+ "stronglifts-dips": {
+  "cite": "StrongLifts. How to do dips with proper form. Accessed 2026-12-22.",
+  "url": "https://stronglifts.com/dips/"
+ },
+ "e3rehab-dips": {
+  "cite": "E3 Rehab. How to perform dips. Accessed 2026-12-22.",
+  "url": "https://e3rehab.com/how-to-perform-dips/"
+ },
+ "ms-band-dip": {
+  "cite": "Muscle & Strength. Band assisted dip. Accessed 2026-12-22.",
+  "url": "https://www.muscleandstrength.com/exercises/band-assisted-dip"
+ },
+ "motra-band-dip": {
+  "cite": "Motra. Resistance band assisted dip. Accessed 2026-12-22.",
+  "url": "https://motra.com/exercises/resistanceBandAssistedDip"
+ },
+ "ms-ring-dip": {
+  "cite": "Muscle & Strength. Ring dip. Accessed 2026-12-22.",
+  "url": "https://www.muscleandstrength.com/exercises/ring-dip"
+ },
+ "crossfit-ring-support": {
+  "cite": "CrossFit. Support strength on the rings. Accessed 2026-12-22.",
+  "url": "https://crossfit.com/essentials/support-strength-on-the-rings"
+ },
+ "torokhtiy-ring-dip": {
+  "cite": "Torokhtiy Weightlifting. Ring dips: technique guide. Accessed 2026-12-22.",
+  "url": "https://torokhtiy.com/blogs/guides/ring-dips-for-crossfit"
+ },
+ "gb-korean-dip": {
+  "cite": "GymnasticBodies. Korean dip. Accessed 2026-12-22.",
+  "url": "https://www.gymnasticbodies.com/exercises/korean-dip/"
+ },
+ "cw-korean-dip": {
+  "cite": "Calisthenics World. Korean dips. Accessed 2026-12-22.",
+  "url": "https://calisthenicsworld.org/?p=1808"
+ },
+ "gornation-straight-bar-dip": {
+  "cite": "Gornation. Straight bar dip. Accessed 2026-12-22.",
+  "url": "https://www.gornation.com/blogs/calisthenics-exercises/straight-bar-dip"
+ },
+ "geniron-straight-bar-dip": {
+  "cite": "Generation Iron. Straight bar dips. Accessed 2026-12-22.",
+  "url": "https://generationiron.com/straight-bar-dips-bodybuilding/"
+ },
+ "gornation-dip-hold": {
+  "cite": "Gornation. Dip hold. Accessed 2026-12-22.",
+  "url": "https://www.gornation.com/blogs/calisthenics-exercises/dip-hold"
+ },
+ "nasm-bench-dip": {
+  "cite": "National Academy of Sports Medicine. Bench dips. Exercise library. Accessed 2026-12-22.",
+  "url": "https://www.nasm.org/resource-center/exercise-library/bench-dips"
+ },
+ "catalyst-bench-dip": {
+  "cite": "Catalyst Athletics. Bench dip. Accessed 2026-12-22.",
+  "url": "https://catalystathletics.com/exercise/546/Bench-Dip"
+ },
+ "healthline-bench-dip": {
+  "cite": "Healthline. How to do bench dips. Accessed 2026-12-22.",
+  "url": "https://www.healthline.com/health/fitness-exercise/bench-dips"
+ },
+ "healthline-chair-dip": {
+  "cite": "Healthline. Chair dips. Accessed 2026-12-22.",
+  "url": "https://www.healthline.com/health/chair-dips"
+ },
+ "topend-dips-home": {
+  "cite": "Topend Sports. Dips at home. Accessed 2026-12-22.",
+  "url": "https://www.topendsports.com/fitness/technique/dips-home.htm"
+ },
+ "peloton-dips": {
+  "cite": "Peloton. Triceps dips: form and variations. Accessed 2026-12-22.",
+  "url": "https://www.onepeloton.com/blog/triceps-dips"
+ },
+ "jefit-three-bench-dip": {
+  "cite": "Jefit. Three bench dip. Accessed 2026-12-22.",
+  "url": "https://cdn.jefit.com/exercises/1190/three-bench-dip"
+ },
+ "spotebi-single-leg-dip": {
+  "cite": "Spotebi. Single leg tricep dips. Accessed 2026-12-22.",
+  "url": "https://spotebi.com/exercise-guide/single-leg-tricep-dips/"
+ },
+ "wtg-machine-dip": {
+  "cite": "Weight Training Guide. Machine triceps dip. Accessed 2026-12-22.",
+  "url": "https://weighttraining.guide/exercises/machine-triceps-dip/"
+ },
+ "bbcom-dip-machine": {
+  "cite": "Bodybuilding.com. Dip machine. Accessed 2026-12-22.",
+  "url": "https://bodybuilding.com/exercises/main/popup/name/dip-machine"
+ },
+ "sussex-assisted-dip": {
+  "cite": "University of Sussex Sport. Dips (assisted). Accessed 2026-12-22.",
+  "url": "https://www.sussex.ac.uk/sport/documents/dips-assisted.pdf"
+ },
+ "strengthlog-assisted-dip": {
+  "cite": "StrengthLog. Assisted dips. Accessed 2026-12-22.",
+  "url": "https://www.strengthlog.com/assisted-dips/"
+ },
+ "fitbod-assisted-dip": {
+  "cite": "Fitbod. Assisted dip. Accessed 2026-12-22.",
+  "url": "https://fitbod.me/exercises/assisted-dip"
+ },
+ "caliverse-scapula-dip": {
+  "cite": "Caliverse. Scapula dips. Accessed 2026-12-22.",
+  "url": "https://caliverse.app/exercises/scapula-dips-506"
+ },
+ "physitrack-suspension-dip": {
+  "cite": "Physitrack. Suspension strap triceps dips. Accessed 2026-12-22.",
+  "url": "https://us.physitrack.com/home-exercise-video/suspension-strap-triceps-dips"
+ },
+ "motra-suspension-dip": {
+  "cite": "Motra. TRX triceps dip. Accessed 2026-12-22.",
+  "url": "https://motra.com/exercises/trxTricepDip"
+ },
+ "dieringe-assisted-dip": {
+  "cite": "Die Ringe. Assisted dips. Accessed 2026-12-22.",
+  "url": "https://dieringe.com/exercises/assisted-dips"
+ },
+ "caliverse-korean-dip": {
+  "cite": "Caliverse. Korean dips. Accessed 2026-12-23.",
+  "url": "https://www.caliverse.app/exercises/korean-dips-97"
+ },
+ "wiu-lift": {
+  "cite": "Western Illinois University, Kinesiology. Resistance exercise technique: bent-over row and seated row (NSCA technique checklist). Accessed 2026-11-27.",
+  "url": "https://wiu.edu/coehs/healthwellness/documents/exercise_science/lift.pdf"
+ },
+ "catalyst-bentrow": {
+  "cite": "Everett G. Bent row. Catalyst Athletics exercise library. Accessed 2026-11-27.",
+  "url": "https://catalystathletics.com/exercise/171/Bent-Row/"
+ },
+ "ace-bentrow": {
+  "cite": "American Council on Exercise. Bent-over row. ACE exercise library. Accessed 2026-11-27.",
+  "url": "https://www.acefitness.org/resources/everyone/exercise-library/12/bent-over-row/"
+ },
+ "sussex-bentrow": {
+  "cite": "University of Sussex Sport. Bent over barbell row: technique guide. Accessed 2026-11-27.",
+  "url": "https://www.sussex.ac.uk/sport/documents/bent-over-barbell-row.pdf"
+ },
+ "unmc-barbellrow": {
+  "cite": "University of Nebraska Medical Center, Center for Healthy Living. Barbell row (video transcript). Accessed 2026-11-27.",
+  "url": "https://www.unmc.edu/cfhl/_documents/barbell_row_transcript.txt"
+ },
+ "unmc-cablerow": {
+  "cite": "University of Nebraska Medical Center, Center for Healthy Living. Cable row (video transcript). Accessed 2026-11-27.",
+  "url": "https://www.unmc.edu/cfhl/_documents/cable_row_video_transcript.txt"
+ },
+ "ace-seatedrow": {
+  "cite": "American Council on Exercise. Seated row. ACE exercise library. Accessed 2026-11-27.",
+  "url": "https://acefitness.org/resources/everyone/exercise-library/168/seated-row"
+ },
+ "breakingmuscle-seatedrow": {
+  "cite": "Breaking Muscle. How to do the seated cable row. Accessed 2026-11-27.",
+  "url": "https://breakingmuscle.com/seated-cable-row/"
+ },
+ "barbend-chestsupported": {
+  "cite": "BarBend. How to do the chest-supported row. Accessed 2026-11-27.",
+  "url": "https://barbend.com/Chest-Supported-Row/"
+ },
+ "coachweb-inclinerow": {
+  "cite": "Coach. How to do the incline bench row. Accessed 2026-11-27.",
+  "url": "https://www.coachweb.com/back-exercises/9105/incline-bench-row"
+ },
+ "snarr2013": {
+  "cite": "Snarr RL, Esco MR. Exercise technique: inverted row. J Aust Strength Cond. 2013;21(4).",
+  "url": "https://www.researchgate.net/profile/Ronald-Snarr/publication/265294454_Exercise_Highlight_Inverted_Row/links/5661956908ae4931cd59f1e2/Exercise-Highlight-Inverted-Row.pdf"
+ },
+ "ace-renegade": {
+  "cite": "American Council on Exercise. Push-up with renegade row. ACE exercise library. Accessed 2026-11-27.",
+  "url": "https://acefitness.org/acefit/exercise-library-details/0/355"
+ },
+ "barbend-renegade": {
+  "cite": "BarBend. How to do the renegade row. Accessed 2026-11-27.",
+  "url": "https://barbend.com/renegade-row/"
+ },
+ "ace-standingrow": {
+  "cite": "American Council on Exercise. Standing row. ACE exercise library. Accessed 2026-11-27.",
+  "url": "https://acefitness.org/resources/everyone/exercise-library/335/standing-row"
+ },
+ "ace-singlerow": {
+  "cite": "American Council on Exercise. Single-arm row. ACE exercise library. Accessed 2026-11-27.",
+  "url": "https://www.acefitness.org/resources/everyone/exercise-library/337/single-arm-row/"
+ },
+ "ace-onearmrow": {
+  "cite": "American Council on Exercise. One-arm row. ACE exercise library. Accessed 2026-11-27.",
+  "url": "https://acefitness.org/acefit/exercise-library-details/3/126"
+ },
+ "nfpt-onearmrow": {
+  "cite": "National Federation of Professional Trainers. Proper form for a one-arm dumbbell row. Accessed 2026-11-27.",
+  "url": "https://nfpt.com/blog/proper-form-for-a-one-arm-dumbbell-row"
+ },
+ "athleanx-meadows": {
+  "cite": "Athlean-X. How to do the Meadows row. Accessed 2026-11-27.",
+  "url": "https://learn.athleanx.com/articles/back-for-men/how-to-do-the-meadows-row"
+ },
+ "strengthlog-sealrow": {
+  "cite": "StrengthLog. How to do seal row: muscles worked and proper form. Accessed 2026-11-27.",
+  "url": "https://www.strengthlog.com/seal-row/"
+ },
+ "fitnessvolt-sealrow": {
+  "cite": "Fitness Volt. Seal row: build back strength and sculpt your upper body. Accessed 2026-11-27.",
+  "url": "https://fitnessvolt.com/seal-row/"
+ },
+ "weighttraining-twistrow": {
+  "cite": "WeightTraining.guide. Standing twisting cable row. Accessed 2026-11-28.",
+  "url": "https://weighttraining.guide/exercises/standing-twisting-cable-row"
+ },
+ "fitnessvolt-gorillarow": {
+  "cite": "Fitness Volt. Gorilla row: build your back and strengthen your core. Accessed 2026-11-28.",
+  "url": "https://fitnessvolt.com/gorilla-row/"
+ },
+ "fitnessvolt-kbaltrow": {
+  "cite": "Fitness Volt. Kettlebell alternating row. Accessed 2026-11-28.",
+  "url": "https://fitnessvolt.com/kettlebell-alternating-row/"
+ },
+ "loadmuscle-behindbackraise": {
+  "cite": "LoadMuscle. Seated behind back raise. Accessed 2026-11-28.",
+  "url": "https://loadmuscle.com/exercises/seated-behind-back-raise"
+ },
+ "yahoo-lyingbackpress": {
+  "cite": "Yahoo Lifestyle (Men's Health). This bodyweight exercise will blow up your summer back workout: the lying back press. Accessed 2026-11-28.",
+  "url": "https://www.yahoo.com/lifestyle/bodyweight-exercise-blow-summer-back-191500088.html"
+ },
+ "fitnessvolt-kayakrow": {
+  "cite": "Fitness Volt. Thibaudeau kayak row. Accessed 2026-11-28.",
+  "url": "https://fitnessvolt.com/thibaudeau-kayak-row-guide/"
+ },
+ "ace-highrow": {
+  "cite": "American Council on Exercise, Exercise Library: Seated high-back rows (elbows flared out, level with the shoulders, pulled toward the chest)",
+  "url": "https://www.acefitness.org/education-and-resources/lifestyle/exercise-library/169/seated-high-back-rows"
+ },
+ "exrx-reardeltrow": {
+  "cite": "ExRx.net, Cable rear delt row: upper arms horizontal, perpendicular to the trunk; elbows at shoulder height toward the upper chest",
+  "url": "https://exrx.net/WeightExercises/DeltoidPosterior/CBRearDeltRow"
+ },
+ "trx-powerpull": {
+  "cite": "TRX Training, Moves of the week, compound movements part 1: TRX Power Pull (rotate away until the free arm reaches behind; pull while turning back and circling the free arm up)",
+  "url": "https://www.trxtraining.com/train/trx-moves-of-the-week-compound-movements-part-1"
+ },
+ "fitbod-powerpull": {
+  "cite": "Fitbod, TRX Power Pull: straight line from shoulders to heels; extend the working arm while the torso turns and the free arm reaches behind",
+  "url": "https://fitbod.me/exercises/trx-power-pull"
+ },
+ "fitbod-landminerow": {
+  "cite": "Fitbod. Single arm landmine row. Accessed 2026-12-22.",
+  "url": "https://fitbod.me/exercises/single-arm-landmine-row"
+ },
+ "mensfitness-landminerow": {
+  "cite": "Men's Fitness UK (Nov 2021), Single-arm landmine row: hold the end of the bar facing away from the anchor, back almost parallel, row toward the armpit",
+  "url": "https://www.pressreader.com/uk/mens-fitness/20211101/283957475725434"
+ },
+ "lifetime-gorillarow": {
+  "cite": "Life Time. Break it down: the gorilla row. Experience Life. Accessed 2026-11-28.",
+  "url": "https://experiencelife.lifetime.life/article/break-it-down-the-gorilla-row/"
+ },
+ "strengthlog-gorillarow": {
+  "cite": "StrengthLog. How to do gorilla row: muscles worked and proper form. Accessed 2026-11-28.",
+  "url": "https://www.strengthlog.com/gorilla-row/"
+ },
+ "loadmuscle-twistrow": {
+  "cite": "LoadMuscle. Kettlebell bent over alternate twist row. Accessed 2026-11-28.",
+  "url": "https://loadmuscle.com/exercises/kettlebell-bent-over-alternate-twist-row"
+ },
+ "fitwill-twistrow": {
+  "cite": "Fitwill. Cable twisting standing row. Accessed 2026-12-22.",
+  "url": "https://fitwill.app/exercise/1212/cable-twisting-standing-row/"
+ },
+ "ace-highrow336": {
+  "cite": "American Council on Exercise. High row (rope at shoulder height; pull the elbows back until the hands are right in front of the shoulders). ACE exercise library. Accessed 2026-11-29.",
+  "url": "https://acefitness.org/resources/everyone/exercise-library/336/high-row"
+ },
+ "sussex-highpull": {
+  "cite": "University of Sussex Sport. Half kneeling cable high pull: technique sheet (tall or half kneeling; at the pause the elbows are just past the shoulders). Accessed 2026-11-29.",
+  "url": "https://www.sussex.ac.uk/sport/documents/half-kneeling-cable-high-pull.pdf"
+ },
+ "bodybuilding-reardeltrow": {
+  "cite": "Bodybuilding.com. Standing cable rear delt row (elbows up and out, upper arms level with the floor, attachment to the upper chest). Accessed 2026-11-29.",
+  "url": "https://bodybuilding.com/exercises/cable-rope-rear-delt-rows"
+ },
+ "fitnessvolt-machinehighrow": {
+  "cite": "Fitness Volt. Machine high row (pull the handles toward the body until the elbows are behind you; chest up, shoulders back). Accessed 2026-11-29.",
+  "url": "https://fitnessvolt.com/24579/machine-high-row/"
+ },
+ "loadmuscle-pushaways": {
+  "cite": "LoadMuscle. Power push aways (described as a plank push-up, not a row). Accessed 2026-11-29.",
+  "url": "https://loadmuscle.com/exercises/power-push-aways"
+ },
+ "legion-tbar": {
+  "cite": "Legion Athletics. How to do the T-bar row. Accessed 2026-12-22.",
+  "url": "https://legionathletics.com/t-bar-row/"
+ },
+ "stronglifts-row": {
+  "cite": "StrongLifts. How to barbell row with proper form (bar over mid-foot, hips high, bar to the lower chest). Accessed 2026-12-22.",
+  "url": "https://stronglifts.com/barbell-row/"
+ },
+ "barbelllogic-row": {
+  "cite": "Barbell Logic. How to barbell row (bar over the front third of the foot to mid-foot). Accessed 2026-12-22.",
+  "url": "https://barbell-logic.com/how-to-barbell-row/"
+ },
+ "fitwill-headsupported": {
+  "cite": "Fitwill. Dumbbell head supported row. Accessed 2026-12-22.",
+  "url": "https://fitwill.app/exercise/4741/dumbbell-head-supported-row"
+ },
+ "loadmuscle-kayakrow": {
+  "cite": "LoadMuscle. Cable Thibaudeau kayak row (standing). Accessed 2026-12-22.",
+  "url": "https://loadmuscle.com/exercises/cable-thibaudeau-kayak-row"
+ },
+ "fitnessvolt-inclinecable": {
+  "cite": "Fitness Volt. Incline bench cable row. Accessed 2026-12-22.",
+  "url": "https://fitnessvolt.com/incline-bench-cable-row/"
+ },
+ "snarr-jep2013": {
+  "cite": "Snarr RL, Esco MR. Comparison of electromyographic activity when performing an inverted row with and without a suspension device. J Exerc Physiol Online. 2013;16(6):51-58.",
+  "url": "https://www.asep.org/asep/asep/JEPonlineDecember2013_Snarr_Esco.pdf"
+ },
+ "mns-ropecrossover": {
+  "cite": "Muscle & Strength. Rope crossover seated row. Accessed 2026-12-22.",
+  "url": "https://www.muscleandstrength.com/exercises/rope-crossover-seated-row.html"
+ },
+ "fitwill-widetonarrow": {
+  "cite": "Fitwill. Inverted wide to narrow row. Accessed 2026-12-22.",
+  "url": "https://fitwill.app/exercise/4911/inverted-wide-to-narrow-row/"
+ },
+ "schory2016": {
+  "cite": "Schory A, Bidinger E, Wolf J, Murray L. A systematic review of the exercises that produce optimal muscle ratios of the scapular stabilizers in normal shoulders. Int J Sports Phys Ther. 2016;11(3):321-336.",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4886800"
+ },
+ "fitwill-standingtowelrow": {
+  "cite": "Fitwill. Bodyweight standing row (with towel). Accessed 2026-12-22.",
+  "url": "https://fitwill.app/exercise/3165/bodyweight-standing-row-with-towel"
+ },
+ "fitwill-standingrow": {
+  "cite": "Fitwill. Bodyweight standing row. Accessed 2026-12-22.",
+  "url": "https://fitwill.app/exercise/3166/bodyweight-standing-row/"
+ },
+ "fitwill-standingcloserow": {
+  "cite": "Fitwill. Bodyweight standing close-grip row. Accessed 2026-12-22.",
+  "url": "https://fitwill.app/exercise/3158/bodyweight-standing-close-grip-row"
+ },
+ "fitwill-doorwayrow": {
+  "cite": "Fitwill. Bodyweight row in doorway. Accessed 2026-12-22.",
+  "url": "https://fitwill.app/exercise/3506/bodyweight-row-in-doorway/"
+ },
+ "fitwill-standingonearm": {
+  "cite": "Fitwill. Bodyweight standing close-grip one-arm row. Accessed 2026-12-22.",
+  "url": "https://fitwill.app/exercise/3156/bodyweight-standing-close-grip-one-arm-row/"
+ },
+ "fitwill-bedsheetrow": {
+  "cite": "Fitwill. Inverted row with bed sheet. Accessed 2026-12-22.",
+  "url": "https://fitwill.app/exercise/3749/inverted-row-with-bed-sheet/"
+ },
+ "fitwill-ringhighrow": {
+  "cite": "Fitwill. Ring high row. Accessed 2026-12-22.",
+  "url": "https://fitwill.app/exercise/5269/ring-high-row/"
+ },
+ "fitwill-strapsrow": {
+  "cite": "Fitwill. Inverted row with straps. Accessed 2026-12-22.",
+  "url": "https://fitwill.app/exercise/0498/inverted-row-with-straps/"
+ },
+ "fitwill-bandrenegade": {
+  "cite": "Fitwill. Resistance band renegade row. Accessed 2026-12-22.",
+  "url": "https://fitwill.app/exercise/8224/resistance-band-renegade-row/"
+ },
+ "fitwill-altmachinerow": {
+  "cite": "Fitwill. Lever alternating narrow grip seated row. Accessed 2026-12-22.",
+  "url": "https://fitwill.app/exercise/0571/lever-alternating-narrow-grip-seated-row-plate-loaded/"
+ },
+ "fitwill-altplaterow": {
+  "cite": "Fitwill. Lever alternating narrow grip seated row (plate loaded). Accessed 2026-12-22.",
+  "url": "https://fitwill.app/exercise/3096/lever-alternating-narrow-grip-seated-row-plate-loaded"
+ },
+ "fitwill-bandhighrow": {
+  "cite": "Fitwill. Band narrow grip high row. Accessed 2026-12-22.",
+  "url": "https://fitwill.app/exercise/4147/band-narrow-grip-high-row"
+ },
+ "fitwill-bandhighrow2": {
+  "cite": "Fitwill. Band narrow grip high row, version 2. Accessed 2026-12-22.",
+  "url": "https://fitwill.app/exercise/4148/band-narrow-grip-high-row-version-2/"
+ },
+ "fitwill-cablebentrow": {
+  "cite": "Fitwill. Cable bent over row with bar. Accessed 2026-12-22.",
+  "url": "https://fitwill.app/exercise/4011/cable-bent-over-row-with-bar/"
+ },
+ "fitwill-cableonearm": {
+  "cite": "Fitwill. Cable bent over single arm row, version 3. Accessed 2026-12-22.",
+  "url": "https://fitwill.app/exercise/11269/cable-bent-over-single-arm-row-version-3/"
+ },
+ "fitwill-inclinehead": {
+  "cite": "Fitwill. Dumbbell incline head supported row (a dumbbell in each hand). Accessed 2026-12-22.",
+  "url": "https://fitwill.app/exercise/4744/dumbbell-incline-head-supported-row/"
+ },
+ "fitwill-scapulastanding": {
+  "cite": "Fitwill. Bodyweight standing scapula row. Accessed 2026-12-22.",
+  "url": "https://fitwill.app/exercise/6137/bodyweight-standing-scapula-row/"
+ },
+ "barbend-cablerow": {
+  "cite": "BarBend. How to do the bent-over cable row. Accessed 2026-12-22.",
+  "url": "https://barbend.com/bent-over-cable-row/"
+ },
+ "legion-machinerow": {
+  "cite": "Legion Athletics. Seated machine row. Accessed 2026-12-22.",
+  "url": "https://legionathletics.com/seated-machine-row/"
+ },
+ "ace-trxrow": {
+  "cite": "American Council on Exercise. TRX back row. ACE exercise library. Accessed 2026-12-22.",
+  "url": "https://www.acefitness.org/resources/everyone/exercise-library/84/trx-reg-back-row/"
+ },
+ "fitbod-trxrow": {
+  "cite": "Fitbod. TRX row. Accessed 2026-12-22.",
+  "url": "https://fitbod.me/exercises/trx-row"
+ },
+ "strengthlog-towelrow": {
+  "cite": "StrengthLog. How to do the towel row. Accessed 2026-12-22.",
+  "url": "https://www.strengthlog.com/towel-row/"
+ },
+ "fitnessvolt-towelrow": {
+  "cite": "Fitness Volt. One-arm towel row. Accessed 2026-12-22.",
+  "url": "https://fitnessvolt.com/24600/one-arm-towel-row/"
+ },
+ "fitnessvolt-twisthighrow": {
+  "cite": "Fitness Volt. Standing twisting cable high row. Accessed 2026-12-22.",
+  "url": "https://fitnessvolt.com/standing-twisting-cable-high-row-back/"
+ },
+ "bodylastics-onearmrow": {
+  "cite": "Bodylastics. One-arm bent-over row (band under the front foot). Accessed 2026-12-22.",
+  "url": "https://bodylastics.com/1-arm-bent-over-row-lawn-mower/"
+ },
+ "bodybuilding-camberedrow": {
+  "cite": "Bodybuilding.com. Lying cambered barbell row. Accessed 2026-12-22.",
+  "url": "https://bodybuilding.com/exercises/lying-cambered-barbell-row"
+ },
+ "prehabguys-scapcable": {
+  "cite": "The Prehab Guys. Scapula retraction, cable (pull the shoulder blade back; do not bend the elbow). Accessed 2026-12-22.",
+  "url": "https://theprehabguys.com/vimeo-video/scapula-retraction-cable/"
+ },
+ "ummhealth-scapularpinch": {
+  "cite": "UMass Memorial Health. Standing scapular pinch. Accessed 2026-12-22.",
+  "url": "https://www.ummhealth.org/health-library/standing-scapular-pinch"
+ },
+ "fitwill-landminerow": {
+  "cite": "Fitwill. Landmine one arm bent over row. Accessed 2026-12-22.",
+  "url": "https://fitwill.app/exercise/4038/landmine-one-arm-bent-over-row"
+ },
+ "fitwill-bandseated": {
+  "cite": "Fitwill. Band seated row. Accessed 2026-12-22.",
+  "url": "https://fitwill.app/exercise/3896/band-seated-row/"
+ },
+ "fitwill-bandseatedwide": {
+  "cite": "Fitwill. Band seated wide-grip row. Accessed 2026-12-22.",
+  "url": "https://fitwill.app/exercise/4454/band-seated-wide-grip-row/"
+ },
+ "loadmuscle-standingscapula": {
+  "cite": "LoadMuscle. Bodyweight standing scapula row. Accessed 2026-12-22.",
+  "url": "https://loadmuscle.com/exercises/bodyweight-standing-scapula-row"
+ },
+ "prehabguys-bentscap": {
+  "cite": "The Prehab Guys. Bent-over scapular protraction and retraction (arm straight; move the shoulder blade only). Accessed 2026-12-22.",
+  "url": "https://theprehabguys.com/vimeo-video/bent-over-scapular-protraction-and-retraction/"
+ },
+ "hingehealth-scapsqueeze": {
+  "cite": "Hinge Health. Scapular squeezes (elbows bent at 90 degrees at the sides). Accessed 2026-12-22.",
+  "url": "https://www.hingehealth.com/gb/en/resources/articles/scapular-squeezes/"
+ },
+ "loadmuscle-vbartwistrow": {
+  "cite": "LoadMuscle. Cable standing twist row (V-bar). Accessed 2026-12-22.",
+  "url": "https://loadmuscle.com/exercises/cable-standing-twist-row-v-bar"
+ },
+ "stack-bandinverted": {
+  "cite": "STACK. Build back strength and core stability with the banded inverted row. Accessed 2026-12-22.",
+  "url": "https://www.stack.com/?p=276091"
+ },
+ "exrx-twisthighrow": {
+  "cite": "ExRx.net. Cable twisting standing high row. Accessed 2026-12-22.",
+  "url": "https://exrx.net/WeightExercises/BackGeneral/CBStandingTwistingHighRow"
+ },
+ "fitwill-alttwistrow": {
+  "cite": "Fitwill. Kettlebell bent over alternate twist row. Accessed 2026-12-23.",
+  "url": "https://fitwill.app/exercise/5867/kettlebell-bent-over-alternate-twist-row"
+ },
+ "stronglifts-ohp": {
+  "cite": "Laurent M. How to overhead press with proper form: the definitive guide. StrongLifts. Accessed 2026-11-27.",
+  "url": "https://stronglifts.com/overhead-press/"
+ },
+ "lewis2022press": {
+  "cite": "Lewis A. Critical technique elements, part 2: the press. Starting Strength, December 21, 2022.",
+  "url": "https://startingstrength.com/article/critical-technique-elements-part-2-the-press"
+ },
+ "rippetoe2017press": {
+  "cite": "Rippetoe M. The standing overhead press. Starting Strength, June 9, 2017.",
+  "url": "https://startingstrength.com/article/the-standing-overhead-press"
+ },
+ "flagg-hk": {
+  "cite": "Flagg J. What is the overhead press? Excerpt from Foundational Strength. Human Kinetics.",
+  "url": "https://us.humankinetics.com/blogs/excerpt/what-is-the-overhead-press"
+ },
+ "nsca-proficiency": {
+  "cite": "National Strength and Conditioning Association. NSCA lifting proficiencies for various strength movements: seated shoulder press (hosted by Western Illinois University).",
+  "url": "https://wiu.edu/coehs/healthwellness/documents/exercise_science/lift.pdf"
+ },
+ "cscca-military": {
+  "cite": "Collegiate Strength and Conditioning Coaches association. Exercise technique: military press (hosted by James Madison University).",
+  "url": "https://educ.jmu.edu/~strength/CSCCA/CSCCa_ex_tech_Military_Press.htm"
+ },
+ "coratella2022ohp": {
+  "cite": "Coratella G, Tornatore G, Longo S, Esposito F, Cè E. Front vs back and barbell vs machine overhead press: an electromyographic analysis and implications for resistance training. Front Physiol. 2022;13:825880.",
+  "url": "https://doi.org/10.3389/fphys.2022.825880"
+ },
+ "gundersen2025ohp": {
+  "cite": "Gundersen AH, Krosshaug T, Mausehund L, van den Tillaar R, Larsen S. The impact of grip width on kinetics and kinematics in the shoulder press among resistance-trained men. Sports Biomech. 2025. PMID 41335596.",
+  "url": "https://doi.org/10.1080/14763141.2025.2590028"
+ },
+ "barbend-arnold": {
+  "cite": "Dewar M, Dickson J. How to do the Arnold press for bigger shoulders. BarBend, May 7, 2022 (updated Dec 15, 2023).",
+  "url": "https://barbend.com/arnold-press/"
+ },
+ "wellman-landmine": {
+  "cite": "Wellman A. Half-kneeling landmine one-arm press. Excerpt from Complete Conditioning for Football. Human Kinetics.",
+  "url": "https://us.humankinetics.com/blogs/excerpt/half-kneeling-landmine-one-arm-press"
+ },
+ "szelog2016": {
+  "cite": "Szelog MM. The landmine press: implementation and variation. NSCA Coach. 2016;4(2).",
+  "url": "https://www.nsca.com/education/articles/nsca-coach/the-landmine-pressimplementation-and-variation"
+ },
+ "nasm-pike": {
+  "cite": "National Academy of Sports Medicine. Exercise library: pike push-up. Accessed 2026-11-27.",
+  "url": "https://www.nasm.org/exercise-library/pike-push-up"
+ },
+ "ace-seated-press": {
+  "cite": "American Council on Exercise. Exercise library: seated overhead press (dumbbells). Accessed 2026-11-28.",
+  "url": "https://www.acefitness.org/resources/everyone/exercise-library/45/seated-overhead-press/"
+ },
+ "barbend-db-press": {
+  "cite": "BarBend. How to do the dumbbell shoulder press. Accessed 2026-11-28.",
+  "url": "https://barbend.com/dumbbell-shoulder-press/"
+ },
+ "garagegym-db-press": {
+  "cite": "Garage Gym Reviews. Dumbbell shoulder press: how to, muscles worked and benefits. Accessed 2026-11-28.",
+  "url": "https://www.garagegymreviews.com/dumbbell-shoulder-press"
+ },
+ "coachweb-neutral-press": {
+  "cite": "Coach. How to do the neutral-grip shoulder press. Accessed 2026-11-28.",
+  "url": "https://coachweb.com/exercises/shoulder-exercises/3190/1-neutral-grip-shoulder-press"
+ },
+ "physionetwork-ohp": {
+  "cite": "Bowman E. The best damn overhead press article for physios. Physio Network. Accessed 2026-11-28.",
+  "url": "https://www.physio-network.com/blog/best-damn-overhead-press-article-physios/"
+ },
+ "kbkings-press": {
+  "cite": "Kettlebell Kings. Kettlebell foundations: overhead press. Accessed 2026-11-28.",
+  "url": "https://kettlebellkings.com/blog/kettlebell-foundations-overhead-press/"
+ },
+ "breakingmuscle-kbpress": {
+  "cite": "Read A. How to do the perfect kettlebell press. Breaking Muscle, 2022.",
+  "url": "https://breakingmuscle.com/how-to-do-the-perfect-kettlebell-press/"
+ },
+ "gmb-handstand": {
+  "cite": "GMB Fitness. Freestanding handstand: chest-to-wall and back-to-wall drills. Accessed 2026-11-28.",
+  "url": "https://gmb.io/freestanding-handstand/"
+ },
+ "torokhtiy-wall-handstand": {
+  "cite": "Kononov O, Torokhtiy O. How to do a wall handstand. Torokhtiy. Accessed 2026-11-28.",
+  "url": "https://torokhtiy.com/blogs/guides/how-to-do-a-wall-handstand"
+ },
+ "athlean-arnold": {
+  "cite": "Cavaliere J. How to do the Arnold press. ATHLEAN-X, July 11, 2025.",
+  "url": "https://learn.athleanx.com/articles/shoulders-for-men/how-to-do-the-arnold-press"
+ },
+ "garagegym-arnold": {
+  "cite": "Covello C, Meier K. Arnold press: how to, benefits and muscles worked. Garage Gym Reviews. Accessed 2026-12-22.",
+  "url": "https://www.garagegymreviews.com/arnold-press"
+ },
+ "athlean-landmine": {
+  "cite": "Cavaliere J. How to do the landmine press. ATHLEAN-X, June 5, 2025.",
+  "url": "https://learn.athleanx.com/articles/shoulders-for-men/how-to-do-the-landmine-press"
+ },
+ "crossfit-wallwalk": {
+  "cite": "CrossFit. The wall walk. CrossFit Essentials. Accessed 2026-12-22.",
+  "url": "https://www.crossfit.com/essentials/the-wall-walk"
+ },
+ "crossfit-211": {
+  "cite": "Carroll N. Nicole Carroll's tips for Open Workout 21.1. CrossFit, 2021.",
+  "url": "https://www.crossfit.com/sport/nicole-carrolls-tips-for-open-workout-21-1"
+ },
+ "boxrox-211": {
+  "cite": "BOXROX. Movement standards for CrossFit Open workout 21.1: everything you need to know. 2021.",
+  "url": "https://www.boxrox.com/movements-standards-for-crossfit-open-workout-21-1-everything-you-need-to-know/"
+ },
+ "crossfit-c2w-hspu": {
+  "cite": "CrossFit. The chest-to-wall handstand push-up. CrossFit Essentials. Accessed 2026-12-22.",
+  "url": "https://www.crossfit.com/essentials/the-chest-to-wall-handstand-push-up"
+ },
+ "ace-machine-press": {
+  "cite": "American Council on Exercise. Exercise library: seated machine close-grip shoulder press. Accessed 2026-12-22.",
+  "url": "https://www.acefitness.org/resources/everyone/exercise-library/187/seated-machine-close-grip-shoulder-press/"
+ },
+ "western-shoulder-press": {
+  "cite": "Western University Campus Recreation. Equipment guide: shoulders (shoulder press machine). Accessed 2026-12-22.",
+  "url": "https://www.uwo.ca/campusrec/orientation/equipment_guides/shoulders.html"
+ },
+ "bodylastics-band-press": {
+  "cite": "Bodylastics. Standing shoulder press with bands. Accessed 2026-12-22.",
+  "url": "https://bodylastics.com/standing-shoulder-press-with-bands"
+ },
+ "prehab-band-press": {
+  "cite": "The Prehab Guys. Exercise library: overhead press, band. Accessed 2026-12-22.",
+  "url": "https://theprehabguys.com/vimeo-video/overhead-press-band/"
+ },
+ "boyle-kneeling": {
+  "cite": "Boyle M. Overhead pressing. Excerpt from New Functional Training for Sports, 2nd ed. Human Kinetics.",
+  "url": "https://us.humankinetics.com/blogs/excerpt/overhead-pressing"
+ },
+ "ruth-halfkneel": {
+  "cite": "Ruth W. Move of the month: the half-kneeling overhead press. Craftsbury Outdoor Center. Accessed 2026-12-22.",
+  "url": "https://www.craftsbury.com/blog/move-of-the-month-the-half-kneeling-overhead-press"
+ },
+ "sussex-cable-press": {
+  "cite": "University of Sussex Sport. Half kneeling cable press (exercise guide). Accessed 2026-12-22.",
+  "url": "https://www.sussex.ac.uk/sport/documents/half-kneeling-cable-press.pdf"
+ },
+ "barbend-cuban": {
+  "cite": "Lubinsky C. How to do the Cuban press. BarBend, updated June 17, 2024.",
+  "url": "https://barbend.com/cuban-press"
+ },
+ "coachweb-cuban": {
+  "cite": "Hutchings N. How to do the Cuban press. Coach, September 3, 2009.",
+  "url": "https://www.coachweb.com/exercises/shoulder-exercises/208/cuban-press"
+ },
+ "breakingmuscle-wallhs": {
+  "cite": "Breaking Muscle. How to work up to a handstand against the wall. Accessed 2026-12-22.",
+  "url": "https://breakingmuscle.com/learn/how-to-work-up-to-a-handstand-against-the-wall"
+ },
+ "saeterbakken2012": {
+  "cite": "Saeterbakken AH, Fimland MS. Muscle activity of the core during bilateral, unilateral, seated and standing resistance exercise. Eur J Appl Physiol. 2012;112(5):1671-1678.",
+  "url": "https://doi.org/10.1007/s00421-011-2141-7"
+ },
+ "sussex-machine-press": {
+  "cite": "University of Sussex Sport. Signature shoulder press machine (exercise guide). Accessed 2026-12-22.",
+  "url": "https://www.sussex.ac.uk/sport/documents/signature-shoulder-press.pdf"
+ },
+ "spinehealth-ball": {
+  "cite": "Spine-health. Choosing the right exercise ball. Accessed 2026-12-22.",
+  "url": "https://spine-health.com/wellness/exercise/choosing-right-exercise-ball"
+ },
+ "baechle-landmine": {
+  "cite": "Baechle TR, Earle RW. Landmine shoulder press. Excerpt from Weight Training, 5th ed. Human Kinetics.",
+  "url": "https://us.humankinetics.com/blogs/excerpt/landmine-shoulder-press"
+ },
+ "legion-landmine": {
+  "cite": "Matthews M. How to do the landmine press. Legion Athletics, May 15, 2023.",
+  "url": "https://legionathletics.com/landmine-press"
+ },
+ "rep-smith-press": {
+  "cite": "Dickson J. Smith machine shoulder press. REP Fitness, September 30, 2025 (updated August 3, 2026).",
+  "url": "https://repfitness.com/blogs/training/smith-machine-shoulder-press"
+ },
+ "onnit-landmine-press": {
+  "cite": "Hyson S. The expert's guide to the landmine press. Onnit Academy, July 10, 2025.",
+  "url": "https://www.onnit.com/academy/the-experts-guide-to-the-landmine-press"
+ },
+ "peloton-pushups": {
+  "cite": "Peloton. Push-up variations. The Output. Accessed 2026-12-23.",
+  "url": "https://www.onepeloton.com/blog/push-up-variations"
+ },
+ "masterclass-onearm-pushup": {
+  "cite": "MasterClass. One-hand push-up guide. Accessed 2026-12-23.",
+  "url": "https://www.masterclass.com/articles/one-hand-push-up-guide"
+ },
+ "ace-pushup": {
+  "cite": "American Council on Exercise. Push-up, exercise library no. 41. Accessed 2026-12-23.",
+  "url": "https://www.acefitness.org/education-and-resources/lifestyle/exercise-library/41/push-up"
+ },
+ "masterclass-scap-pushup": {
+  "cite": "MasterClass. Scapular push-up guide. Accessed 2026-12-23.",
+  "url": "https://www.masterclass.com/articles/scapular-push-ups-guide"
+ },
+ "yahoo-82": {
+  "cite": "Yahoo Health. 82 push-ups you need to know about. Accessed 2026-12-23.",
+  "url": "https://www.yahoo.com/health/82-push-ups-you-need-to-know-about-122435136848.html"
+ },
+ "sfs-pushups": {
+  "cite": "SET FOR SET. Push-up variations. Accessed 2026-12-23.",
+  "url": "https://www.setforset.com/blogs/news/push-up-variations"
+ },
+ "tomsguide-scap-pushup": {
+  "cite": "Tom's Guide. The scapula push-up. Accessed 2026-12-23.",
+  "url": "https://tomsguide.com/wellness/fitness/im-a-personal-trainer-the-scapula-push-up-is-the-best-bodyweight-exercise-for-your-barbell-bench-press"
+ },
+ "rs-birddog-pushup": {
+  "cite": "Redefining Strength. Bird dog push-ups. Accessed 2026-12-23.",
+  "url": "https://redefiningstrength.com/?p=12067"
+ },
+ "rs-pushup-holds": {
+  "cite": "Redefining Strength. Push-up holds. Accessed 2026-12-23.",
+  "url": "https://redefiningstrength.com/push-up-holds/"
+ },
+ "topend-pushup-hold": {
+  "cite": "Topend Sports. Isometric push-up hold test. Accessed 2026-12-23.",
+  "url": "https://fallback.topendsports.com/testing/tests/push-up-isometric-hold.htm"
+ },
+ "nasm-plyo-pushup": {
+  "cite": "National Academy of Sports Medicine. Plyometric push-up, exercise library. Accessed 2026-12-23.",
+  "url": "https://www.nasm.org/resource-center/exercise-library/plyometric-push-up"
+ },
+ "peloton-t-pushup": {
+  "cite": "Peloton. How to master the T push-up. The Output. Accessed 2026-12-23.",
+  "url": "https://onepeloton.com/blog/t-push-ups"
+ },
+ "nasm-knee-pushup": {
+  "cite": "National Academy of Sports Medicine. Modified push-up, exercise library. Accessed 2026-12-23.",
+  "url": "https://www.nasm.org/resource-center/exercise-library/modified-push-up"
+ },
+ "nasm-archer-pushup": {
+  "cite": "National Academy of Sports Medicine. Archer push-up, exercise library. Accessed 2026-12-23.",
+  "url": "https://www.nasm.org/resource-center/exercise-library/archer-push-up"
+ },
+ "bm-onearm-pushup": {
+  "cite": "Breaking Muscle. How to achieve your first one-arm push-up. Accessed 2026-12-23.",
+  "url": "https://breakingmuscle.com/how-to-achieve-your-first-one-arm-push-up/"
+ },
+ "nasm-incline-pushup": {
+  "cite": "National Academy of Sports Medicine. Incline push-up, exercise library. Accessed 2026-12-23.",
+  "url": "https://www.nasm.org/resource-center/exercise-library/incline-push-up"
+ },
+ "nasm-decline-pushup": {
+  "cite": "National Academy of Sports Medicine. Decline push-up, exercise library. Accessed 2026-12-23.",
+  "url": "https://www.nasm.org/resource-center/exercise-library/decline-push-up"
+ },
+ "masterclass-pushups": {
+  "cite": "MasterClass. 9 push-up variations to try at home. Accessed 2026-12-23.",
+  "url": "https://www.masterclass.com/articles/push-up-variations"
+ },
+ "masterclass-planche-pushup": {
+  "cite": "MasterClass. Planche push-up guide. Accessed 2026-12-23.",
+  "url": "https://www.masterclass.com/articles/planche-push-up-guide"
+ },
+ "bodybuilding-8-pushups": {
+  "cite": "Bodybuilding.com. 8 push-ups for every occasion. Accessed 2026-12-23.",
+  "url": "https://www.bodybuilding.com/fun/8-push-ups-for-every-occasion-strength-power-flexibility.html"
+ },
+ "ace-medball-pushup": {
+  "cite": "American Council on Exercise. Medicine ball push-ups, exercise library no. 40. Accessed 2026-12-23.",
+  "url": "https://www.acefitness.org/education-and-resources/lifestyle/exercise-library/40/medicine-ball-push-ups"
+ },
+ "military-trx-spiderman": {
+  "cite": "Military.com. TRX move 1: spiderman push-up. Accessed 2026-12-23.",
+  "url": "https://365.military.com/military-fitness/equipment/trx-move-1---spiderman-push-up"
+ },
+ "ace-onearm-ball": {
+  "cite": "American Council on Exercise. Single arm medicine ball push-up, exercise library no. 134. Accessed 2026-12-23.",
+  "url": "https://www.acefitness.org/resources/everyone/exercise-library/134/single-arm-medicine-ball-push-up"
+ },
+ "fitbod-dome-pushup": {
+  "cite": "Fitbod. Balance trainer dome push-ups. Accessed 2026-12-23.",
+  "url": "https://fitbod.me/exercises/balance-trainer-dome-push-ups"
+ },
+ "crossfit-hspu": {
+  "cite": "CrossFit. HSPU and you: master the movement. Accessed 2026-12-23.",
+  "url": "https://crossfit.com/essentials/hspu-and-you-master-the-movement"
+ },
+ "ace-ball-pushup": {
+  "cite": "American Council on Exercise. Stability ball push-up, exercise library no. 63. Accessed 2026-12-23.",
+  "url": "https://www.acefitness.org/education-and-resources/lifestyle/exercise-library/63/stability-ball-push-up"
+ },
+ "hk-hrp": {
+  "cite": "Human Kinetics. Hand release push-up - arm extension (HRP). Excerpt. Accessed 2026-12-23.",
+  "url": "https://us.humankinetics.com/blogs/excerpt/hand-release-push-up-arm-extension-hrp"
+ },
+ "nasm-pike-pushup": {
+  "cite": "National Academy of Sports Medicine. Pike push-up, exercise library. Accessed 2026-12-23.",
+  "url": "https://www.nasm.org/resource-center/exercise-library/pike-push-up"
+ },
+ "ace-bosu-core": {
+  "cite": "American Council on Exercise. 6 BOSU exercises for the core. Accessed 2026-12-23.",
+  "url": "https://www.acefitness.org/resources/everyone/blog/5173/6-bosu-exercises-for-the-core/"
+ },
+ "calatayud2014": {
+  "cite": "Calatayud J, Borreani S, Colado JC, et al. Muscle activation during push-ups with different suspension training systems. J Sports Sci Med. 2014;13(3):502-510.",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4126284/"
+ },
+ "liftosaur-pseudo-planche": {
+  "cite": "Liftosaur. Bodyweight pseudo planche push-up. Accessed 2026-12-23.",
+  "url": "https://www.liftosaur.com/exercises/bodyweight-pseudo-planche-pushup"
+ },
+ "hk-ballistic": {
+  "cite": "Human Kinetics. Ballistic and resistance push-up variations. Excerpt. Accessed 2026-12-23.",
+  "url": "https://us.humankinetics.com/blogs/excerpt/ballistic-and-resistance-push-up-variations"
+ },
+ "masterclass-closegrip": {
+  "cite": "MasterClass. Close-grip push-ups guide. Accessed 2026-12-23.",
+  "url": "https://www.masterclass.com/articles/close-grip-push-ups-guide"
+ },
+ "masterclass-wide": {
+  "cite": "MasterClass. Wide push-up exercise guide. Accessed 2026-12-23.",
+  "url": "https://www.masterclass.com/articles/wide-push-up-exercise-guide"
+ },
+ "trx-pushup": {
+  "cite": "TRX Training. TRX push-up. Accessed 2026-12-23.",
+  "url": "https://www.trxtraining.com/blogs/news/trx-push-up"
+ },
+ "origym-bars": {
+  "cite": "OriGym. Push-up bars. Accessed 2026-12-23.",
+  "url": "https://www.origym.co.uk/blog/push-up-bars/"
+ },
+ "masterclass-sphinx": {
+  "cite": "MasterClass. Sphinx push-up guide. Accessed 2026-12-23.",
+  "url": "https://www.masterclass.com/articles/sphinx-push-ups-guide"
+ },
+ "gymshark-hspu": {
+  "cite": "Gymshark. How to do a handstand push-up. Accessed 2026-12-23.",
+  "url": "https://www.gymshark.com/blog/article/handstand-push-up"
+ },
+ "t3-hindu": {
+  "cite": "T3. I tried the Hindu push-up. Accessed 2026-12-23.",
+  "url": "https://www.t3.com/active/i-tried-the-hindu-push-up-increase-mobility-strength"
+ },
+ "t3-sphinx": {
+  "cite": "T3. Sphinx push-ups. Accessed 2026-12-23.",
+  "url": "https://www.t3.com/active/sphinx-push-ups-the-underrated-bodyweight-exercise-to-sculpt-bigger-arms"
+ },
+ "sfs-band-pushup": {
+  "cite": "SET FOR SET. Resistance band push-ups. Accessed 2026-12-23.",
+  "url": "https://www.setforset.com/blogs/news/resistance-band-push-ups"
+ },
+ "liftosaur-band-pushup": {
+  "cite": "Liftosaur. Band push-up. Accessed 2026-12-23.",
+  "url": "https://www.liftosaur.com/exercises/band-push-up"
+ },
+ "fitnessvolt-deficit": {
+  "cite": "Fitness Volt. Deficit push-ups. Accessed 2026-12-23.",
+  "url": "https://fitnessvolt.com/deficit-push-ups/"
+ },
+ "garagegym-pike": {
+  "cite": "Garage Gym Reviews. How to do pike push-ups. Accessed 2026-12-23.",
+  "url": "https://www.garagegymreviews.com/how-to-do-pike-push-ups"
+ },
+ "lusk2010": {
+  "cite": "Lusk SJ, Hale BD, Russell DM. Grip width and forearm orientation effects on muscle activity during the lat pull-down. J Strength Cond Res. 2010;24(7):1895-1900.",
+  "url": "https://pure.psu.edu/en/publications/grip-width-and-forearm-orientation-effects-on-muscle-activity-dur/"
+ },
+ "jfmk2025-pulldown": {
+  "cite": "Buonsenso A, Di Fonza D, Di Claudio G, Carangelo M, Centorbi M, di Cagno A, Calcagno G, Fiorilli G. An electromyographic analysis of back muscle activation during lat pulldown, focusing on grip variations and forearm orientation. J Funct Morphol Kinesiol. 2025;10(3):345.",
+  "url": "https://www.mdpi.com/2411-5142/10/3/345"
+ },
+ "ace-lat-pulldown": {
+  "cite": "American Council on Exercise. Exercise library: seated lat pulldown. Accessed 2026-12-22.",
+  "url": "https://www.acefitness.org/education-and-resources/lifestyle/exercise-library/158/seated-lat-pulldown"
+ },
+ "nasm-lat-pulldown": {
+  "cite": "National Academy of Sports Medicine. The biomechanics of the lat pulldown: muscles, grip and form. Accessed 2026-12-22.",
+  "url": "https://www.nasm.org/resource-center/blog/training/the-biomechanics-of-the-lat-pulldown-muscles-grip-and-form"
+ },
+ "nfpt-lat-pulldown": {
+  "cite": "National Federation of Professional Trainers. Proper form for a lat pulldown. Accessed 2026-12-22.",
+  "url": "https://nfpt.com/blog/proper-form-for-a-lat-pulldown"
+ },
+ "mayo-lat-pulldown": {
+  "cite": "Mayo Clinic Healthy Living Program. Lat pull-down correction. 2014. Accessed 2026-12-22.",
+  "url": "https://dahlc.mayoclinic.org/2014/09/30/lat-pull-down-correction/?pg=1"
+ },
+ "bb-close-pulldown": {
+  "cite": "Bodybuilding.com. Close-grip front lat pulldown. Accessed 2026-12-23.",
+  "url": "https://bodybuilding.com/exercises/close-grip-front-lat-pulldown"
+ },
+ "sweat-vbar-pulldown": {
+  "cite": "Sweat. V-bar pulldown. Accessed 2026-12-23.",
+  "url": "https://sweat.com/exercises/v-bar-pulldown"
+ },
+ "sweat-underhand-pulldown": {
+  "cite": "Sweat. Underhand cable pulldown. Accessed 2026-12-23.",
+  "url": "https://sweat.com/exercises/underhand-cable-pulldown"
+ },
+ "bb-behind-neck-pulldown": {
+  "cite": "Bodybuilding.com. Wide-grip pulldown behind the neck. Accessed 2026-12-22.",
+  "url": "https://www.bodybuilding.com/exercises/wide-grip-pulldown-behind-the-neck"
+ },
+ "milsport-behind-neck": {
+  "cite": "Swiss Armed Forces, Sport. Behind the neck lat pulldown (exercise sheet). Accessed 2026-12-22.",
+  "url": "https://www.milsport.admin.ch/media/postPdf/Behind_the_Neck_Lat_Pulldown.pdf"
+ },
+ "legion-onearm-pulldown": {
+  "cite": "Legion Athletics. Single-arm lat pulldown. Accessed 2026-12-22.",
+  "url": "https://legionathletics.com/single-arm-lat-pulldown/"
+ },
+ "barbend-onearm-pulldown": {
+  "cite": "BarBend. Single-arm lat pulldown. Accessed 2026-12-22.",
+  "url": "https://barbend.com/single-arm-lat-pulldown/"
+ },
+ "puregym-onearm-pulldown": {
+  "cite": "PureGym. Single-arm lat pulldown. Accessed 2026-12-22.",
+  "url": "https://www.puregym.com/exercises/back/lat-exercises/single-arm-lat-pulldown/"
+ },
+ "puregym-kneeling-pulldown": {
+  "cite": "PureGym. Kneeling lat pulldown. Accessed 2026-12-22.",
+  "url": "https://www.puregym.com/exercises/back/lat-exercises/kneeling-lat-pulldown/"
+ },
+ "bb-kneeling-onearm": {
+  "cite": "Bodybuilding.com. Kneeling single-arm high pulley pull. Accessed 2026-12-22.",
+  "url": "https://bodybuilding.com/exercises/kneeling-single-arm-high-pulley-row"
+ },
+ "eleiko-alt-pulldown": {
+  "cite": "Eleiko. Dual cable pulldown, alternating, hinge. Accessed 2026-12-22.",
+  "url": "https://eleiko.inspire360.com/resource/6598327f38052d6fbf0a5fe1"
+ },
+ "fitbod-crossover-pulldown": {
+  "cite": "Fitbod. Cable crossover lat pulldown. Accessed 2026-12-22.",
+  "url": "https://fitbod.me/exercises/cable-crossover-lat-pulldown"
+ },
+ "bb-fullrom-pulldown": {
+  "cite": "Bodybuilding.com. Full range-of-motion lat pulldown. Accessed 2026-12-22.",
+  "url": "https://bodybuilding.com/exercises/full-range-of-motion-lat-pulldown"
+ },
+ "hammer-front-pulldown": {
+  "cite": "Hammer Strength. Iso-Lateral owner's manual, front lat pulldown, p. 30. Accessed 2026-12-22.",
+  "url": "https://manualslib.com/manual/1070990/Hammer-Strength-Iso-Lateral.html?page=30"
+ },
+ "lifefitness-front-pulldown": {
+  "cite": "Life Fitness. Signature Series plate-loaded front pulldown. Accessed 2026-12-22.",
+  "url": "https://www.lifefitness.com/en-gb/catalog/strength-training/plate-loaded/signature-series-plate-loaded-front-pulldown"
+ },
+ "torokhtiy-band-pulldown": {
+  "cite": "Torokhtiy Weightlifting. Resistance band lat pull-down. Accessed 2026-12-22.",
+  "url": "https://torokhtiy.com/blogs/guides/resistance-band-lat-pull-down"
+ },
+ "musclewiki-band-lats": {
+  "cite": "MuscleWiki. Lat exercises with a band: kneeling pulldown and half-kneeling single-arm pulldown. Accessed 2026-12-22.",
+  "url": "https://musclewiki.com/exercises/lats/35"
+ },
+ "prehab-bent-pulldown": {
+  "cite": "The Prehab Guys. Bent over lat pull down, band. Accessed 2026-12-23.",
+  "url": "https://theprehabguys.com/vimeo-video/bent-over-lat-pull-down-band/"
+ },
+ "jefit-rope-pulldown": {
+  "cite": "Jefit. Cable rope lat pulldown (seated, knees under the pads). Accessed 2026-12-23.",
+  "url": "https://www.jefit.com/my-jefit/exercises/1244/cable-rope-lat-pulldown"
+ },
+ "barbend-neutral-pulldown": {
+  "cite": "BarBend. Neutral-grip pulldown. Accessed 2026-12-23.",
+  "url": "https://barbend.com/neutral-grip-pulldown/"
+ },
+ "barbend-reverse-pulldown": {
+  "cite": "BarBend. Reverse-grip lat pulldown. Accessed 2026-12-23.",
+  "url": "https://barbend.com/reverse-grip-lat-pulldown/"
+ },
+ "ace-kickback": {
+  "cite": "American Council on Exercise. Exercise library: dumbbell triceps kickback.",
+  "url": "https://acefitness.org/exerciselibrary/55/dumbbell-triceps-kickback"
+ },
+ "ace-lyingtriceps": {
+  "cite": "American Council on Exercise. Exercise library: lying barbell triceps extensions.",
+  "url": "https://www.acefitness.org/resources/everyone/exercise-library/36/lying-barbell-triceps-extensions"
+ },
+ "ace-pressdown": {
+  "cite": "American Council on Exercise. Exercise library: triceps pressdown.",
+  "url": "https://acefitness.org/education-and-resources/lifestyle/exercise-library/3/triceps-pressdown"
+ },
+ "bb-declinepressskull": {
+  "cite": "Bodybuilding.com. Decline close-grip bench to skull crusher.",
+  "url": "https://www.bodybuilding.com/exercises/decline-close-grip-bench-to-skull-crusher"
+ },
+ "bb-pronatedtriceps": {
+  "cite": "Bodybuilding.com. One arm pronated dumbbell triceps extension.",
+  "url": "https://bodybuilding.com/exercises/one-arm-pronated-dumbbell-triceps-extension"
+ },
+ "bb-ropeoverhead": {
+  "cite": "Bodybuilding.com. Low cable overhead triceps extension.",
+  "url": "https://www.bodybuilding.com/exercises/triceps-overhead-extension-with-rope"
+ },
+ "bb-seatedkickback": {
+  "cite": "Bodybuilding.com. Seated bent-over one-arm dumbbell triceps extension.",
+  "url": "https://bodybuilding.com/exercises/seated-bent-over-one-arm-dumbbell-triceps-extension"
+ },
+ "bb-standingonearm": {
+  "cite": "Bodybuilding.com. Standing one-arm dumbbell triceps extension.",
+  "url": "https://www.bodybuilding.com/exercises/standing-one-arm-dumbbell-triceps-extension"
+ },
+ "bb-supinatedtriceps": {
+  "cite": "Bodybuilding.com. One arm supinated dumbbell triceps extension.",
+  "url": "https://www.bodybuilding.com/exercises/one-arm-supinated-dumbbell-triceps-extension"
+ },
+ "bb-tatepress": {
+  "cite": "Bodybuilding.com. Tate press.",
+  "url": "https://bodybuilding.com/exercises/tate-press"
+ },
+ "boxrox-california": {
+  "cite": "BOXROX. The California press.",
+  "url": "https://www.boxrox.com/the-california-press-the-forgotten-hybrid-exercise-for-bigger-and-stronger-triceps/"
+ },
+ "fitwill-0337": {
+  "cite": "Fitwill. Dumbbell lying extension across face.",
+  "url": "https://fitwill.app/exercise/0337/dumbbell-lying-extension-across-face"
+ },
+ "fitwill-0373": {
+  "cite": "Fitwill. Dumbbell pronate grip triceps extension.",
+  "url": "https://fitwill.app/exercise/0373/dumbbell-pronate-grip-triceps-extension"
+ },
+ "fitwill-0448": {
+  "cite": "Fitwill. Ez barbell decline close grip face press.",
+  "url": "https://fitwill.app/exercise/0448/ez-barbell-decline-close-grip-face-press"
+ },
+ "fitwill-0637": {
+  "cite": "Fitwill. Olympic barbell triceps extension.",
+  "url": "https://fitwill.app/exercise/0637/olympic-barbell-triceps-extension"
+ },
+ "fitwill-1720": {
+  "cite": "Fitwill. Barbell lying back of the head tricep extension.",
+  "url": "https://fitwill.app/exercise/1720/barbell-lying-back-of-the-head-tricep-extension"
+ },
+ "fitwill-4092": {
+  "cite": "Fitwill. Weighted seated triceps extension.",
+  "url": "https://fitwill.app/exercise/4092/weighted-seated-triceps-extension"
+ },
+ "fitwill-4130": {
+  "cite": "Fitwill. Ez bar california skullcrusher.",
+  "url": "https://fitwill.app/exercise/4130/ez-bar-california-skullcrusher"
+ },
+ "fitwill-4667": {
+  "cite": "Fitwill. Bodyweight overhead triceps extension.",
+  "url": "https://fitwill.app/exercise/4667/bodyweight-overhead-triceps-extension"
+ },
+ "hk-triceps": {
+  "cite": "Human Kinetics. Strengthen the triceps (excerpt).",
+  "url": "https://us.humankinetics.com/blogs/excerpt/strengthen-the-triceps"
+ },
+ "mns-highpulley": {
+  "cite": "Muscle & Strength. High pulley overhead tricep extension.",
+  "url": "https://www.muscleandstrength.com/exercises/high-pulley-overhead-tricep-extension.html"
+ },
+ "mns-inclinerope": {
+  "cite": "Muscle & Strength. Incline bench rope extension.",
+  "url": "https://www.muscleandstrength.com/exercises/incline-bench-rope-extension.html"
+ },
+ "mns-twoarmdb": {
+  "cite": "Muscle & Strength. Seated two arm dumbbell extension.",
+  "url": "https://www.muscleandstrength.com/exercises/two-arm-dumbbell-extension.html"
+ },
+ "ptech-armblaster": {
+  "cite": "PowerliftingTechnique. Arm blaster workout.",
+  "url": "https://powerliftingtechnique.com/arm-blaster-workout/"
+ },
+ "setforset-kbtriceps": {
+  "cite": "SET FOR SET. Kettlebell tricep exercises.",
+  "url": "https://www.setforset.com/blogs/news/kettlebell-tricep-exercises"
+ },
+ "strengthlog-crossbody": {
+  "cite": "StrengthLog. Crossbody cable triceps extension.",
+  "url": "https://www.strengthlog.com/crossbody-cable-triceps-extension/"
+ },
+ "strengthlog-overheadcable": {
+  "cite": "StrengthLog. Overhead cable triceps extension (lower position).",
+  "url": "https://www.strengthlog.com/overhead-cable-triceps-extension/"
+ },
+ "wtguide-reardrive": {
+  "cite": "Weight Training Guide. Cable rear drive.",
+  "url": "https://weighttraining.guide/exercises/cable-rear-drive"
+ },
+ "wtguide-seatedoverhead": {
+  "cite": "Weight Training Guide. Seated dumbbell overhead triceps extension.",
+  "url": "https://weighttraining.guide/exercises/seated-dumbbell-overhead-triceps-extension"
+ },
+ "ace-machinetriceps": {
+  "cite": "American Council on Exercise. Exercise library: triceps extension (machine).",
+  "url": "https://acefitness.org/education-and-resources/lifestyle/exercise-library/292/tricep-extension"
+ },
+ "ace-trxtriceps": {
+  "cite": "American Council on Exercise. Exercise library: TRX overhead triceps extension.",
+  "url": "https://www.acefitness.org/exercise-library-details/2/80/"
+ },
+ "barbend-bwskull": {
+  "cite": "BarBend. Bodyweight skull crushers.",
+  "url": "https://barbend.com/bodyweight-skull-crushers/"
+ },
+ "bb-onearmcable": {
+  "cite": "Bodybuilding.com. Single-arm cable triceps extension.",
+  "url": "https://bodybuilding.com/exercises/cable-one-arm-tricep-extension"
+ },
+ "fitwill-0152": {
+  "cite": "Fitwill. Cable concentration extension on knee.",
+  "url": "https://fitwill.app/exercise/0152/cable-concentration-extension-on-knee"
+ },
+ "fitwill-0816": {
+  "cite": "Fitwill. Triceps press.",
+  "url": "https://fitwill.app/exercise/0816/triceps-press"
+ },
+ "fitwill-11543": {
+  "cite": "Fitwill. Band skull crusher.",
+  "url": "https://fitwill.app/exercise/11543/band-skull-crusher"
+ },
+ "fitwill-1191": {
+  "cite": "Fitwill. Triceps press head below bench.",
+  "url": "https://fitwill.app/exercise/1191/triceps-press-head-below-bench"
+ },
+ "fitwill-1771": {
+  "cite": "Fitwill. Bodyweight kneeling triceps extension.",
+  "url": "https://fitwill.app/exercise/1771/bodyweight-kneeling-triceps-extension"
+ },
+ "fitwill-4803": {
+  "cite": "Fitwill. Triceps press high bar position.",
+  "url": "https://fitwill.app/exercise/4803/triceps-press-high-bar-position"
+ },
+ "fitwill-4893": {
+  "cite": "Fitwill. Kneeling half triceps extension.",
+  "url": "https://fitwill.app/exercise/4893/kneeling-half-triceps-extension"
+ },
+ "fitwill-6423": {
+  "cite": "Fitwill. Bodyweight triceps extension from plank position.",
+  "url": "https://fitwill.app/exercise/6423/bodyweight-triceps-extension-from-plank-position"
+ },
+ "fitwill-7864": {
+  "cite": "Fitwill. Lever overhead triceps extension.",
+  "url": "https://fitwill.app/exercise/7864/lever-overhead-triceps-extension"
+ },
+ "fitwill-7879": {
+  "cite": "Fitwill. Dumbbell incline triceps kickback.",
+  "url": "https://fitwill.app/exercise/7879/dumbbell-incline-triceps-kickback"
+ },
+ "gymgeek-kickback": {
+  "cite": "GymGeek. Tricep kickbacks.",
+  "url": "https://gymgeek.com/exercises/arms/tricep-kickbacks/"
+ },
+ "nfpt-suspensiontriceps": {
+  "cite": "National Federation of Professional Trainers. Suspension trainer tricep extension.",
+  "url": "https://nfpt.com/suspension-trainer-tricep-extension/"
+ },
+ "setforset-bandtriceps": {
+  "cite": "SET FOR SET. Resistance band tricep exercises.",
+  "url": "https://www.setforset.com/blogs/news/resistance-band-tricep-exercises"
+ },
+ "strengthlog-tatepress": {
+  "cite": "StrengthLog. Tate press.",
+  "url": "https://www.strengthlog.com/tate-press/"
+ },
+ "workoutlabs-bandoverhead": {
+  "cite": "WorkoutLabs. Resistance band tricep overhead extensions.",
+  "url": "https://workoutlabs.com/exercise-guide/resistance-band-tricep-overhead-extensions/"
+ },
+ "wtguide-bodyweighttriceps": {
+  "cite": "Weight Training Guide. Bodyweight triceps extension.",
+  "url": "https://weighttraining.guide/exercises/bodyweight-triceps-extension"
+ },
+ "bb-inclinecabletriceps": {
+  "cite": "Bodybuilding.com. Incline cable straight-bar triceps extension.",
+  "url": "https://bodybuilding.com/exercises/cable-incline-triceps-extension"
+ },
+ "bb-kneelingcable": {
+  "cite": "Bodybuilding.com. Kneeling cable triceps extension.",
+  "url": "https://www.bodybuilding.com/exercises/kneeling-cable-triceps-extension"
+ },
+ "fitnessvolt-concentration": {
+  "cite": "Fitness Volt. Cable concentration tricep extension.",
+  "url": "https://fitnessvolt.com/cable-concentration-tricep-extension"
+ },
+ "jefit-kneelingcable": {
+  "cite": "Jefit. Cable tricep extension, kneeling.",
+  "url": "https://www.jefit.com/my-jefit/exercises/150/cable-tricep-extension-kneeling"
+ },
+ "setforset-pushdown": {
+  "cite": "SET FOR SET. Triceps pushdown.",
+  "url": "https://www.setforset.com/blogs/news/triceps-pushdown"
+ },
+ "strengthlog-pushdown": {
+  "cite": "StrengthLog. Tricep pushdown with bar.",
+  "url": "https://www.strengthlog.com/tricep-pushdown-with-bar/"
+ },
+ "wtguide-concentration": {
+  "cite": "Weight Training Guide. Cable concentration triceps extension.",
+  "url": "https://weighttraining.guide/exercises/cable-concentration-triceps-extension"
+ },
+ "ace-legpress": {
+  "cite": "ACE. Seated leg press. Exercise library.",
+  "url": "https://www.acefitness.org/resources/everyone/exercise-library/154/seated-leg-press/"
+ },
+ "barbend-legpress": {
+  "cite": "BarBend. Leg press.",
+  "url": "https://barbend.com/Leg-Press/"
+ },
+ "bb-lyingsquat": {
+  "cite": "Bodybuilding.com. Lying machine squat.",
+  "url": "https://bodybuilding.com/exercises/lying-machine-squat"
+ },
+ "bb-smithlp": {
+  "cite": "Bodybuilding.com. Smith machine leg press.",
+  "url": "https://bodybuilding.com/exercises/detail/view/name/smith-machine-leg-press"
+ },
+ "bodysolid-gvlp": {
+  "cite": "Body-Solid. GVLP vertical leg press: product description.",
+  "url": "https://bodysolid.com/home/GVLP/Vertical_Leg_Press/Description"
+ },
+ "elitefts-eccentric": {
+  "cite": "EliteFTS. Eccentric training techniques for added strength and size (2/1 technique).",
+  "url": "https://elitefts.com/blogs/training/eccentric-training-techniques-for-added-strength-and-size"
+ },
+ "exrx-45legpress": {
+  "cite": "ExRx. Sled 45° leg press (gluteus maximus). Exercise directory.",
+  "url": "https://exrx.net/WeightExercises/GluteusMaximus/SL45LegPress"
+ },
+ "exrx-sledsquat": {
+  "cite": "ExRx. Sled squat (gluteus maximus). Exercise directory.",
+  "url": "https://exrx.net/WeightExercises/GluteusMaximus/SLSquat"
+ },
+ "fitmetrics-verticallp": {
+  "cite": "Fitmetrics. Vertical leg press.",
+  "url": "https://www.fitmetrics.ch/en/exercise/6733d71291d8b-vertical-leg-press"
+ },
+ "fitwill-0740": {
+  "cite": "Fitwill. Sled 45° leg wide press. Exercise library.",
+  "url": "https://fitwill.app/exercise/0740/sled-45-leg-wide-press/"
+ },
+ "fitwill-0744": {
+  "cite": "Fitwill. Sled lying squat. Exercise library.",
+  "url": "https://fitwill.app/exercise/0744/sled-lying-squat"
+ },
+ "fitwill-10198": {
+  "cite": "Fitwill. Sled alternating single leg negative press. Exercise library.",
+  "url": "https://fitwill.app/exercise/10198/sled-alternating-single-leg-negativ-press/"
+ },
+ "fitwill-10764": {
+  "cite": "Fitwill. Sled lying single leg squat. Exercise library.",
+  "url": "https://fitwill.app/exercise/10764/sled-lying-single-leg-squat/"
+ },
+ "fitwill-11531": {
+  "cite": "Fitwill. Lever alternate leg press (plate loaded). Exercise library.",
+  "url": "https://fitwill.app/exercise/11531/lever-alternate-leg-press-plate-loaded/"
+ },
+ "fitwill-2267": {
+  "cite": "Fitwill. Lever seated leg press. Exercise library.",
+  "url": "https://fitwill.app/exercise/2267/lever-seated-leg-press/"
+ },
+ "fitwill-2611": {
+  "cite": "Fitwill. Lever horizontal one leg press. Exercise library.",
+  "url": "https://fitwill.app/exercise/2611/lever-horizontal-one-leg-press"
+ },
+ "fitwill-2951": {
+  "cite": "Fitwill. Lever horizontal leg press. Exercise library.",
+  "url": "https://fitwill.app/exercise/2951/lever-horizontal-leg-press"
+ },
+ "fitwill-3616": {
+  "cite": "Fitwill. Sled 45 degrees narrow stance leg press. Exercise library.",
+  "url": "https://fitwill.app/exercise/3616/sled-45-degrees-narrow-stance-leg-press/"
+ },
+ "fitwill-4327": {
+  "cite": "Fitwill. Sled vertical leg press. Exercise library.",
+  "url": "https://fitwill.app/exercise/4327/sled-vertical-leg-press.md"
+ },
+ "fitwill-6734": {
+  "cite": "Fitwill. Sled angled single leg press. Exercise library.",
+  "url": "https://fitwill.app/exercise/6734/sled-angled-single-leg-press/"
+ },
+ "fitwill-7593": {
+  "cite": "Fitwill. Sled glute dominant leg press. Exercise library.",
+  "url": "https://fitwill.app/exercise/7593/sled-glute-dominant-leg-press/"
+ },
+ "fitwill-8142": {
+  "cite": "Fitwill. Resistance band lying leg press. Exercise library.",
+  "url": "https://fitwill.app/exercise/8142/resistance-band-lying-leg-press/"
+ },
+ "fitwill-8375": {
+  "cite": "Fitwill. Lever angled leg press. Exercise library.",
+  "url": "https://fitwill.app/exercise/8375/lever-angled-leg-press/"
+ },
+ "hammerstrength-isolp": {
+  "cite": "Hammer Strength. Iso-lateral owner's manual: leg press (IL-LP), page 24.",
+  "url": "https://manualslib.com/manual/1070990/Hammer-Strength-Iso-Lateral.html?page=24"
+ },
+ "lifefitness-linearlp": {
+  "cite": "Life Fitness. Hammer Strength plate loaded linear leg press: product page.",
+  "url": "https://www.lifefitness.com/en-us/catalog/strength-training/plate-loaded/plate-loaded-linear-leg-press"
+ },
+ "martinfuentes2020b": {
+  "cite": "Martín-Fuentes I, Oliva-Lozano JM, Muyor JM. Muscle activation and kinematic analysis during the inclined leg press exercise in young females. Int J Environ Res Public Health. 2020;17(22):8698.",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7700405/"
+ },
+ "nasm-legpress": {
+  "cite": "NASM. Leg press. Exercise library.",
+  "url": "https://www.nasm.org/resource-center/exercise-library/leg-press"
+ },
+ "nasm-singlelegpress": {
+  "cite": "NASM. Single-leg press. Exercise library.",
+  "url": "https://www.nasm.org/resource-center/exercise-library/single-leg-press"
+ },
+ "ontario-legpress": {
+  "cite": "eCampusOntario Pressbooks. Human movement: leg press.",
+  "url": "https://ecampusontario.pressbooks.pub/humanmovement/?p=1351"
+ },
+ "physitrack-bandlp": {
+  "cite": "Physitrack. Resisted quads in supine.",
+  "url": "https://au.physitrack.com/home-exercise-video/resisted-quads-in-supine"
+ },
+ "plt-footplacement": {
+  "cite": "PowerliftingTechnique. Leg press foot placement.",
+  "url": "https://powerliftingtechnique.com/leg-press-foot-placement/"
+ },
+ "puregym-45legpress": {
+  "cite": "PureGym. 45 degree leg press: how to do it. Exercise library.",
+  "url": "https://www.puregym.com/exercises/legs/quad-exercises/leg-presses/45-degree-leg-press/"
+ },
+ "puregym-bandlegpress": {
+  "cite": "PureGym. Resistance band leg press. Exercise library.",
+  "url": "https://www.puregym.com/exercises/legs/quad-exercises/leg-presses/resistance-band-leg-press/"
+ },
+ "puregym-singlelegpress": {
+  "cite": "PureGym. Single leg press: how to do it. Exercise library.",
+  "url": "https://www.puregym.com/exercises/legs/quad-exercises/leg-presses/single-leg-press/"
+ },
+ "ritfit-smithlp": {
+  "cite": "RitFit. Vertical leg press on the Smith machine.",
+  "url": "https://www.ritfitsports.com/blogs/article/vertical-leg-press-on-the-smith-machine"
+ },
+ "strengthlog-verticallp": {
+  "cite": "StrengthLog. How to do vertical leg press.",
+  "url": "https://www.strengthlog.com/vertical-leg-press/"
+ },
+ "sweat-negativelp": {
+  "cite": "Sweat. Negative single-leg press.",
+  "url": "https://sweat.com/exercises/negative-single-leg-press"
+ },
+ "swh-legpresstypes": {
+  "cite": "Strength Warehouse USA. 8 types of leg press machines explained.",
+  "url": "https://strengthwarehouseusa.com/blogs/resources/types-of-leg-press-machines"
+ },
+ "us5366432": {
+  "cite": "US patent 5366432. Leg press (push plate on linkage arms).",
+  "url": "https://patents.google.com/patent/US5366432"
+ },
+ "us7608022": {
+  "cite": "US patent 7608022. Leg press and abdominal crunch exercise machine (four-bar foot plate linkage).",
+  "url": "https://patents.google.com/patent/US7608022"
+ },
+ "workoutlabs-smithlp": {
+  "cite": "WorkoutLabs. Smith machine leg press.",
+  "url": "https://workoutlabs.com/exercise-guide/smith-machine-leg-press/"
+ },
+ "fitwill-9387": {
+  "cite": "Fitwill. Lever angled single leg press. Exercise library.",
+  "url": "https://fitwill.app/exercise/9387/lever-angled-single-leg-press/"
+ },
+ "fitwill-0760": {
+  "cite": "Fitwill. Smith leg press. Exercise library.",
+  "url": "https://fitwill.app/exercise/0760/smith-leg-press/"
+ },
+ "fitwill-decline-wall": {
+  "cite": "FitWill. Wall-assisted decline push-up. Accessed 2026-12-24.",
+  "url": "https://fitwill.app/exercise/3491/wall-assisted-decline-push-up/"
+ },
+ "hk-decline-wall": {
+  "cite": "Human Kinetics. Decline wall push-up. Excerpt. Accessed 2026-12-24.",
+  "url": "https://us.humankinetics.com/blogs/excerpt/decline-wall-push-up"
+ },
+ "weighttraining-decline-wall": {
+  "cite": "Weight Training Guide. Decline push-up against a wall. Accessed 2026-12-24.",
+  "url": "https://weighttraining.guide/exercises/decline-push-up-against-a-wall"
+ },
+ "boxrox-t-pushup": {
+  "cite": "BOXROX. T push-up: technique, benefits, muscles worked, variations. Accessed 2026-12-24.",
+  "url": "https://www.boxrox.com/t-push-up-technique-benefits-muscles-variations/"
+ },
+ "rs-t-pushup": {
+  "cite": "Redefining Strength. T push-ups. Accessed 2026-12-24.",
+  "url": "https://redefiningstrength.com/t-push-ups/"
+ },
+ "masterclass-t-pushup": {
+  "cite": "MasterClass. T push-up exercise guide. Accessed 2026-12-24.",
+  "url": "https://www.masterclass.com/articles/t-push-up-guide"
+ },
+ "workoutlabs-onearm-wall": {
+  "cite": "WorkoutLabs. Single arm wall push-ups. Accessed 2026-12-24.",
+  "url": "https://workoutlabs.com/exercise-guide/single-arm-wall-push-ups/"
+ },
+ "motra-ball-pike-pushup": {
+  "cite": "Motra. Stability ball pike push-up. Accessed 2026-12-24.",
+  "url": "https://motra.com/exercises/stabilityBallPikePushUp"
+ },
+ "jefit-ball-pike-pushup": {
+  "cite": "Jefit. Stability ball pike push-up. Accessed 2026-12-24.",
+  "url": "https://www.jefit.com/exercises/651/Stability-Ball-Pike-Push-Up-"
+ },
+ "fitwill-onearm-wall": {
+  "cite": "FitWill. Single arm push-up supported wall. Accessed 2026-12-24.",
+  "url": "https://fitwill.app/exercise/4617/single-arm-push-up-supported-wall/"
+ },
+ "fitnessvolt-onearm-progression": {
+  "cite": "Fitness Volt. One-arm push-up progression. Accessed 2026-12-24.",
+  "url": "https://fitnessvolt.com/ONE-ARM-PUSHUP-PROGRESSION/"
+ },
+ "masterclass-archer": {
+  "cite": "MasterClass. Archer push-up guide. Accessed 2026-12-24.",
+  "url": "https://www.masterclass.com/articles/archer-push-up-guide"
+ },
+ "motra-dome-pushup": {
+  "cite": "Motra. Balance trainer dome push-ups. Accessed 2026-12-24.",
+  "url": "https://motra.com/exercises/balanceTrainerDomePushUps"
+ },
+ "fitwill-knee-tuck": {
+  "cite": "FitWill. Knee tuck push-up. Accessed 2026-12-24.",
+  "url": "https://fitwill.app/exercise/8894/knee-tuck-push-up/"
+ },
+ "caliverse-knee-tuck": {
+  "cite": "Caliverse. Knee to chest push-up (knee tuck push-up). Accessed 2026-12-24.",
+  "url": "https://www.caliverse.app/exercises/knee-to-chest-push-up-49"
+ },
+ "fitnessvolt-archer": {
+  "cite": "Fitness Volt. Archer push-up. Accessed 2026-12-24.",
+  "url": "https://fitnessvolt.com/archer-pushup/"
+ },
+ "kassiano2023": {
+  "cite": "Kassiano W, Costa B, Kunevaliki G et al. Greater gastrocnemius muscle hypertrophy after partial range of motion training performed at long muscle lengths. J Strength Cond Res. 2023;37(9):1746-1753.",
+  "url": "https://pubmed.ncbi.nlm.nih.gov/37015016/"
+ },
+ "kinoshita2023": {
+  "cite": "Kinoshita M, Maeo S, Kobayashi Y et al. Triceps surae muscle hypertrophy is greater after standing versus seated calf-raise training. Front Physiol. 2023;14:1272106.",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10753835/"
+ },
+ "larsen2025calf": {
+  "cite": "Larsen S et al. Resistance training beyond momentary failure: the effects of past-failure partials on muscle hypertrophy in the gastrocnemius. Front Psychol. 2025;16:1494323.",
+  "url": "https://www.frontiersin.org/articles/10.3389/fpsyg.2025.1494323/full"
+ },
+ "nunes2020calf": {
+  "cite": "Nunes JP, Costa BDV, Kassiano W et al. Different foot positioning during calf training to induce portion-specific gastrocnemius muscle hypertrophy. J Strength Cond Res. 2020;34(8):2347-2351.",
+  "url": "https://pubmed.ncbi.nlm.nih.gov/32735428/"
+ },
+ "jeong2021heel": {
+  "cite": "Jeong HJ, Mueller MJ, Zellers JA, Yan Y, Hastings MK. Heel rise and non-weight-bearing ankle plantar flexion tasks to assess foot and ankle function in people with diabetes mellitus and peripheral neuropathy. Phys Ther. 2021;101(7):pzab096. (Heel heights: control group.)",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8280925"
+ },
+ "heelrise-pmc4022004": {
+  "cite": "Sman AD, Hiller CE, Imer A, Ocsing A, Burns J, Refshauge KM. Design and reliability of a novel heel rise test measuring device for plantarflexion endurance. Biomed Res Int. 2014;2014:391646.",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4022004"
+ },
+ "aaos-footankle": {
+  "cite": "American Academy of Orthopaedic Surgeons. Foot and ankle conditioning program. OrthoInfo. Accessed 2026-12-24.",
+  "url": "https://www.orthoinfo.org/bodypart/foot-ankle/foot-and-ankle-conditioning-program"
+ },
+ "hinge-calf": {
+  "cite": "Hinge Health. Calf raises: how to do them (step, one leg, seated, toes in or out). Accessed 2026-12-24.",
+  "url": "https://www.hingehealth.com/gb/en/resources/articles/calf-raises/"
+ },
+ "mayo-calf": {
+  "cite": "Mayo Clinic. Calf raise with dumbbells. Accessed 2026-12-24.",
+  "url": "https://www.mayoclinic.org/healthy-lifestyle/fitness/multimedia/calf-raise/vid-20084681"
+ },
+ "physitrack-soleus": {
+  "cite": "Physitrack. Calf raises on step with knees bent (soleus raises). Accessed 2026-12-24.",
+  "url": "https://us.physitrack.com/home-exercise-video/calf-raises-on-step-with-knees-bent---soleus-raises"
+ },
+ "cuh-achilles": {
+  "cite": "Cambridge University Hospitals NHS. Achilles tendinopathy: management advice. Accessed 2026-12-24.",
+  "url": "https://www.cuh.nhs.uk/patient-information/achilles-tendinopathy-management-advice"
+ },
+ "kinetic-isoheel": {
+  "cite": "Kinetic Revolution. Isometric heel raises. Accessed 2026-12-24.",
+  "url": "https://kinetic-revolution.com/isometric-heel-raises"
+ },
+ "jefit-cablecalf": {
+  "cite": "JEFIT. Cable calf raise. Accessed 2026-12-24.",
+  "url": "https://www.jefit.com/exercises/1228/cable-calf-raise"
+ },
+ "bb-smithcalf": {
+  "cite": "Bodybuilding.com. Smith machine calf raise. Accessed 2026-12-24.",
+  "url": "https://bodybuilding.com/exercises/smith-machine-calf-raise"
+ },
+ "fitwill-0973": {
+  "cite": "Fitwill. Band calf raise, version 2. Accessed 2026-12-24.",
+  "url": "https://fitwill.app/exercise/0973/band-calf-raise-(version-2)"
+ },
+ "fitwill-0727": {
+  "cite": "Fitwill. Single leg calf raise on a dumbbell. Accessed 2026-12-24.",
+  "url": "https://fitwill.app/exercise/0727/single-leg-calf-raise-(on-a-dumbbell)/"
+ },
+ "fitwill-1376": {
+  "cite": "Fitwill. Cable standing one leg calf raise. Accessed 2026-12-24.",
+  "url": "https://fitwill.app/exercise/1376/cable-standing-one-leg-calf-raise/"
+ },
+ "nasm-lpcalf": {
+  "cite": "NASM. Leg press calf raise. Exercise library. Accessed 2026-12-24.",
+  "url": "https://www.nasm.org/resource-center/exercise-library/leg-press-calf-raise"
+ },
+ "bb-lpcalf": {
+  "cite": "Bodybuilding.com. Calf press on the leg press machine. Accessed 2026-12-24.",
+  "url": "https://www.bodybuilding.com/exercises/calf-press-on-the-leg-press-machine"
+ },
+ "setforset-seatedcalf": {
+  "cite": "SET FOR SET. Seated calf raise: how to do it, with a machine, barbell, dumbbell or Smith machine. Accessed 2026-12-24.",
+  "url": "https://www.setforset.com/blogs/news/seated-calf-raise"
+ },
+ "ms-oneseatedcalf": {
+  "cite": "Muscle & Strength. One leg seated calf raise. Accessed 2026-12-24.",
+  "url": "https://www.muscleandstrength.com/exercises/one-leg-seated-calf-raise.html"
+ },
+ "ritfit-hackcalf": {
+  "cite": "RitFit. How to do standing calf raises on a leg press hack squat machine. Accessed 2026-12-24.",
+  "url": "https://www.ritfitsports.com/blogs/article/how-to-do-standing-calf-raises-on-leg-press-hack-squat-machine"
+ },
+ "ms-hackcalf": {
+  "cite": "Muscle & Strength. Hack calf raise. Accessed 2026-12-24.",
+  "url": "https://www.muscleandstrength.com/exercises/hack-calf-raise.html"
+ },
+ "strengthlog-donkey": {
+  "cite": "StrengthLog. Donkey calf raise. Accessed 2026-12-24.",
+  "url": "https://www.strengthlog.com/donkey-calf-raises/"
+ },
+ "gymnation-donkey": {
+  "cite": "GymNation. Weighted donkey calf raise. Accessed 2026-12-24.",
+  "url": "https://gymnation.com/exercise-library/weighted-donkey-calf-raise"
+ },
+ "cybex-vr3calf": {
+  "cite": "Cybex. 12120 VR3 calf owner's manual, page 14. Accessed 2026-12-24.",
+  "url": "https://www.manualsdir.com/manuals/762832/cybex-12120-vr3-calf.html?page=14"
+ },
+ "hinge-tibialis": {
+  "cite": "Hinge Health. Tibialis raises: how to do them. Accessed 2026-12-24.",
+  "url": "https://www.hingehealth.com/resources/articles/tibialis-raises"
+ },
+ "fitbod-trxcalf": {
+  "cite": "Fitbod. TRX calf raise. Accessed 2026-12-24.",
+  "url": "https://fitbod.me/exercises/trx-calf-raise"
+ },
+ "fitwill-1154": {
+  "cite": "Fitwill. Suspender calf raise. Accessed 2026-12-24.",
+  "url": "https://fitwill.app/exercise/1154/suspender-calf-raise/"
+ },
+ "rehabhero-splitcalf": {
+  "cite": "Rehab Hero. Split squat calf raise. Accessed 2026-12-24.",
+  "url": "https://rehabhero.ca/exercise/split-squat-calf-raise"
+ },
+ "sic-lungeheel": {
+  "cite": "Sports Injury Clinic. Heel raise in lunge. Accessed 2026-12-24.",
+  "url": "https://www.sportsinjuryclinic.net/rehabilitation-exercises/heel-raise-in-lunge"
+ },
+ "bb-smithreverse": {
+  "cite": "Bodybuilding.com. Smith machine reverse calf raises. Accessed 2026-12-24.",
+  "url": "https://www.bodybuilding.com/exercises/smith-machine-reverse-calf-raises"
+ },
+ "strengthlog-tibialis": {
+  "cite": "StrengthLog. Tibialis raise. Accessed 2026-12-24.",
+  "url": "https://www.strengthlog.com/tibialis-raise/"
+ },
+ "strengthlog-kbtibialis": {
+  "cite": "StrengthLog. Kettlebell tibialis raise. Accessed 2026-12-24.",
+  "url": "https://www.strengthlog.com/kettlebell-tibialis-raise/"
+ },
+ "hoist-rotary": {
+  "cite": "Hoist Fitness. RS-2415 rotary calf: product page. Accessed 2026-12-24.",
+  "url": "https://hoistfitness.com/pages/rs-2415-rotary-calf"
+ },
+ "cybex-vr2calf": {
+  "cite": "Cybex. VR2 owner's manual: rotary calf, page 52. Accessed 2026-12-24.",
+  "url": "https://www.manualslib.com/manual/1231311/Cybex-Vr2.html?page=52"
+ },
+ "lifefitness-tibia": {
+  "cite": "Life Fitness. Plate loaded tibia dorsi-flexion: product page. Accessed 2026-12-24.",
+  "url": "https://www.lifefitness.com/en-us/catalog/strength-training/plate-loaded/plate-loaded-tibia-dorsi-flexion"
+ },
+ "sweat-gobletcalf": {
+  "cite": "Sweat. Goblet squat to calf raise. Accessed 2026-12-24.",
+  "url": "https://sweat.com/exercises/goblet-squat-to-calf-raise"
+ },
+ "runna-walkcalf": {
+  "cite": "Runna. Loaded walking calf raise. Accessed 2026-12-24.",
+  "url": "https://support.runna.com/en/articles/7946166-loaded-walking-calf-raise-exercise-tutorial"
+ },
+ "musclewiki-walkcalf": {
+  "cite": "MuscleWiki. Walking calf raises. Accessed 2026-12-24.",
+  "url": "https://musclewiki.com/exercise/walking-calf-raises"
+ },
+ "darebee-squatcalf": {
+  "cite": "Darebee. Squat hold calf raises. Accessed 2026-12-24.",
+  "url": "https://darebee.com/exercises/squat-hold-calf-raises.html"
+ },
+ "fitwill-5880": {
+  "cite": "Fitwill. Kettlebell calf raise and front squat. Accessed 2026-12-24.",
+  "url": "https://fitwill.app/exercise/5880/kettlebell-calf-raise-and-front-squat/"
+ },
+ "fitwill-10819": {
+  "cite": "Fitwill. Split stance single leg calf raise. Accessed 2026-12-24.",
+  "url": "https://fitwill.app/exercise/10819/split-stance-single-leg-calf-raise/"
+ },
+ "fitwill-10366": {
+  "cite": "Fitwill. Resistance band sitting floor tibialis press. Accessed 2026-12-24.",
+  "url": "https://fitwill.app/exercise/10366/resistance-band-sitting-floor-tibialis-press/"
+ },
+ "bb-rocking": {
+  "cite": "Bodybuilding.com. Rocking standing calf raise. Accessed 2026-12-24.",
+  "url": "https://bodybuilding.com/exercises/rocking-standing-calf-raise"
+ },
+ "jefit-rocking": {
+  "cite": "JEFIT. Barbell rocking standing calf raise. Accessed 2026-12-24.",
+  "url": "https://www.jefit.com/exercises/297/barbell-rocking-standing-calf-raise"
+ },
+ "sic-toewalks": {
+  "cite": "Sports Injury Clinic. Toe walks. Accessed 2026-12-24.",
+  "url": "https://www.sportsinjuryclinic.net/rehabilitation-exercises/toe-walks"
+ },
+ "runna-toewalks": {
+  "cite": "Runna. Toe walks. Accessed 2026-12-24.",
+  "url": "https://support.runna.com/en/articles/7991236-toe-walks-exercise-tutorial"
+ },
+ "gymreapers-band": {
+  "cite": "Gymreapers. Calf exercises with resistance bands. Accessed 2026-12-24.",
+  "url": "https://gymreapers.com/blogs/news/best-calf-exercises-with-resistance-bands"
+ },
+ "fitwill-9509": {
+  "cite": "Fitwill. Lever sitting toe raise. Accessed 2026-12-24.",
+  "url": "https://fitwill.app/exercise/9509/lever-sitting-toe-raise/"
+ },
+ "fitbod-toewalk": {
+  "cite": "Fitbod. Dumbbell toe walks. Accessed 2026-12-24.",
+  "url": "https://fitbod.me/exercises/dumbbell-toe-walks"
+ },
+ "unmc-facepull": {
+  "cite": "University of Nebraska Medical Center, Center for Healthy Living. Cable face pulls (video transcript). Accessed 2026-12-23.",
+  "url": "https://www.unmc.edu/cfhl/_documents/cable_face_pulls_transcript.txt"
+ },
+ "nsca-facepull": {
+  "cite": "National Strength and Conditioning Association. Face pull (machine). Kinetic Select, from Exercise Technique Manual for Resistance Training, 3rd ed. Accessed 2026-12-23.",
+  "url": "https://www.nsca.com/education/articles/kinetic-select/face-pull-machine"
+ },
+ "landers-facepull": {
+  "cite": "Landers C. Cuban-style face pull. Excerpt from Building Strength and Muscle After 50. Human Kinetics. Accessed 2026-12-23.",
+  "url": "https://us.humankinetics.com/blogs/excerpt/cuban-style-face-pull"
+ },
+ "healthline-facepull": {
+  "cite": "Healthline. Face pulls: how to, muscles worked and form tips. Accessed 2026-12-23.",
+  "url": "https://www.healthline.com/health/face-pulls"
+ },
+ "aerobis-band-facepull": {
+  "cite": "Aerobis. Face pulls with resistance bands. Accessed 2026-12-23.",
+  "url": "https://aerobis.com/blogs/fitness/face-pulls-with-resistance-bands"
+ },
+ "fitnessvolt-band-facepull": {
+  "cite": "Fitness Volt. Resistance band face pulls. Accessed 2026-12-23.",
+  "url": "https://fitnessvolt.com/resistance-band-face-pulls/"
+ },
+ "physitrack-band-facepull": {
+  "cite": "Physitrack. Resisted face pull (exercise band). Accessed 2026-12-23.",
+  "url": "https://us.physitrack.com/home-exercise-video/resisted-face-pull-%2528exercise-band%2529"
+ },
+ "prehab-seated-facepull": {
+  "cite": "The Prehab Guys. Long sitting face pull, band. Accessed 2026-12-23.",
+  "url": "https://theprehabguys.com/vimeo-video/long-sitting-face-pull-band/"
+ },
+ "bodybuilding-seated-facepull": {
+  "cite": "Bodybuilding.com. Seated face pull. Accessed 2026-12-23.",
+  "url": "https://bodybuilding.com/exercises/low-pulley-row-to-neck"
+ },
+ "physitrack-onearm-facepull": {
+  "cite": "Physitrack. Cable machine single arm face pull. Accessed 2026-12-23.",
+  "url": "https://au.physitrack.com/home-exercise-video/cable-machine-single-arm-face-pull"
+ },
+ "musclewiki-onearm-facepull": {
+  "cite": "MuscleWiki. Cable single arm face pull. Accessed 2026-12-23.",
+  "url": "https://musclewiki.com/exercise/cable-single-arm-face-pull"
+ },
+ "rep-dumbbell-facepull": {
+  "cite": "REP Fitness. How to do dumbbell face pulls: proper form, muscles worked, and variations. Accessed 2026-12-23.",
+  "url": "https://repfitness.com/blogs/training/how-to-do-dumbbell-face-pulls"
+ },
+ "physitrack-strap-facepull": {
+  "cite": "Physitrack. TRX face pull. Accessed 2026-12-23.",
+  "url": "https://ca.physitrack.com/home-exercise-video/trx-%2522face-pull%2522"
+ },
+ "motra-strap-facepull": {
+  "cite": "Motra. Suspension trainer face pull. Accessed 2026-12-23.",
+  "url": "https://motra.com/exercises/trxFacePull"
+ },
+ "trainwell-strap-facepull": {
+  "cite": "Trainwell. TRX face pull. Accessed 2026-12-23.",
+  "url": "https://www.trainwell.net/exercises/trx-face-pull"
+ },
+ "calisthenics-ring-facepull": {
+  "cite": "Calisthenics.com. Ring face pull. Accessed 2026-12-23.",
+  "url": "https://calisthenics.com/exercise/ring-face-pull-2/"
+ },
+ "calixpert-ring-facepull": {
+  "cite": "Calixpert. How to do face pull in rings. Accessed 2026-12-23.",
+  "url": "https://www.calixpert.com/exercises/face-pull-in-rings"
+ },
+ "calisteniapp-ring-facepull": {
+  "cite": "Calisteniapp. Face pull on rings. Accessed 2026-12-23.",
+  "url": "https://calisteniapp.com/exercises/face_pull_on_rings/EX288"
+ },
+ "bodbot-ring-facepull": {
+  "cite": "BodBot. Face pulls on gymnastic rings. Accessed 2026-12-23.",
+  "url": "https://www.bodbot.com/Exercises/956/Face-Pulls-on-Gymnastic-Rings"
+ },
+ "gymreapers-band-facepull": {
+  "cite": "Gymreapers. Face pulls with bands. Accessed 2026-12-23.",
+  "url": "https://uk.gymreapers.com/blogs/news/face-pulls-with-bands"
+ },
+ "fitwill-underhand-facepull": {
+  "cite": "Fitwill. Cable standing supinated face pull (with rope). Accessed 2026-12-24.",
+  "url": "https://fitwill.app/exercise/7744/cable-standing-supinated-face-pull-with-rope/"
+ },
+ "fitwill-0894": {
+  "cite": "Fitwill. Band calf raise. Accessed 2026-12-24.",
+  "url": "https://fitwill.app/exercise/0894/band-calf-raise"
+ },
+ "fitwill-3534": {
+  "cite": "Fitwill. Bodyweight standing pulse calf raise. Accessed 2026-12-24.",
+  "url": "https://fitwill.app/exercise/3534/bodyweight-standing-pulse-calf-raise/"
+ },
+ "fitwill-1253": {
+  "cite": "Fitwill. Lever donkey calf raise. Accessed 2026-12-24.",
+  "url": "https://fitwill.app/exercise/1253/lever-donkey-calf-raise"
+ },
+ "fitwill-0833": {
+  "cite": "Fitwill. Weighted donkey calf raise. Accessed 2026-12-24.",
+  "url": "https://fitwill.app/exercise/0833/weighted-donkey-calf-raise/"
+ },
+ "fitwill-9411": {
+  "cite": "Fitwill. Standing bent knee alternating calf raise with a chair support. Accessed 2026-12-24.",
+  "url": "https://fitwill.app/exercise/9411/standing-bent-knee-alternating-calf-raise-with-a-c/"
+ },
+ "physitrack-onesoleus": {
+  "cite": "Physitrack. Single-leg soleus heel raise. Accessed 2026-12-24.",
+  "url": "https://us.physitrack.com/home-exercise-video/single-leg-soleus-heel-raise"
+ },
+ "fitwill-6559": {
+  "cite": "Fitwill. Weighted plate tibialis anterior curl. Accessed 2026-12-24.",
+  "url": "https://fitwill.app/exercise/6559/weighted-plate-tibialis-anterior-curl/"
+ },
+ "rehabhero-plate": {
+  "cite": "Rehab Hero. Plate loaded toe raises. Accessed 2026-12-24.",
+  "url": "https://rehabhero.ca/exercise/plate-loaded-toe-raises"
+ },
+ "fitnessvolt-band": {
+  "cite": "Fitness Volt. Band calf raise. Accessed 2026-12-24.",
+  "url": "https://fitnessvolt.com/band-calf-raise/"
+ },
+ "bb-donkey": {
+  "cite": "Bodybuilding.com. Donkey calf raises. Accessed 2026-12-24.",
+  "url": "https://bodybuilding.com/exercises/donkey-calf-raises"
+ },
+ "jefit-hackcalf": {
+  "cite": "JEFIT. Hack calf raise. Accessed 2026-12-24.",
+  "url": "https://www.jefit.com/exercises/1232/Hack-Calf-Raise"
+ },
+ "jefit-hack1calf": {
+  "cite": "JEFIT. Hack one leg calf raise. Accessed 2026-12-24.",
+  "url": "https://www.jefit.com/exercises/1233/Hack-One-Leg-Calf-Raise"
+ },
+ "soucie2011rom": {
+  "cite": "Soucie JM, Wang C, Forsyth A et al. Range of motion measurements: reference values and a database for comparison studies. Haemophilia. 2011;17(3):500-507. Table on the CDC page.",
+  "url": "https://archive.cdc.gov/www_cdc_gov/ncbddd/jointrom/index.html"
+ },
+ "bodybuilding-buttups": {
+  "cite": "Bodybuilding.com. Butt-ups. Accessed 2026-12-24.",
+  "url": "https://bodybuilding.com/exercises/butt-ups"
+ },
+ "barbend-hollow": {
+  "cite": "BarBend. The hollow body position: why it's so important for fitness athletes. Accessed 2026-12-24.",
+  "url": "https://barbend.com/hollow-body-position-fitness/"
+ },
+ "garciajaen2020": {
+  "cite": "Garcia-Jaen M, Cortell-Tormo JM, Hernandez-Sanchez S, Tortosa-Martinez J. Influence of abdominal hollowing maneuver on the core musculature activation during the prone plank exercise. Int J Environ Res Public Health. 2020;17(20):7410.",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7600276"
+ },
+ "prehab-bear-kick": {
+  "cite": "The Prehab Guys. Donkey kicks, bear position, alternating. Accessed 2026-12-24.",
+  "url": "https://theprehabguys.com/vimeo-video/donkey-kicks-bear-position-alternating/"
+ },
+ "fitwill-db-arm": {
+  "cite": "FitWill. Dumbbell front plank arm raise. Accessed 2026-12-24.",
+  "url": "https://fitwill.app/exercise/4622/dumbbell-front-plank-arm-raise/"
+ },
+ "crossfit-hollow": {
+  "cite": "CrossFit. The hollow rock. Accessed 2026-12-24.",
+  "url": "https://crossfit.com/essentials/the-hollow-rock"
+ },
+ "fitwill-hip-roll": {
+  "cite": "FitWill. Hip roll plank. Accessed 2026-12-24.",
+  "url": "https://fitwill.app/exercise/4385/hip-roll-plank/"
+ },
+ "sweat-walkout": {
+  "cite": "SWEAT. Plank walkout. Accessed 2026-12-24.",
+  "url": "https://www.sweat.com/exercises/plank-walkout"
+ },
+ "fitwill-walkout": {
+  "cite": "FitWill. Front plank walkout. Accessed 2026-12-24.",
+  "url": "https://fitwill.app/exercise/3854/front-plank-walkout/"
+ },
+ "planfit-lateral": {
+  "cite": "Planfit. Plank lateral raise. Accessed 2026-12-24.",
+  "url": "https://planfit.ai/exercise/plank-lateral-raise"
+ },
+ "illinois-wall-plank": {
+  "cite": "University of Illinois Extension. Wall plank on elbows. Eat.Move.Save. Accessed 2026-12-24.",
+  "url": "https://eat-move-save.extension.illinois.edu/move/exercise/wall-plank-elbows"
+ },
+ "lehman2005": {
+  "cite": "Lehman GJ, Hoda W, Oliver S. Trunk muscle activity during bridging exercises on and off a Swissball. Chiropr Osteopat. 2005;13:14.",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1187901"
+ },
+ "ace-single-arm-plank": {
+  "cite": "American Council on Exercise. Single arm plank, exercise library no. 321. Accessed 2026-12-24.",
+  "url": "https://acefitness.org/resources/everyone/exercise-library/321/single-arm-plank"
+ },
+ "tomsguide-dolphin": {
+  "cite": "Tom's Guide. Dolphin planks: how to do them and 3 variations to build steel core muscles. Accessed 2026-12-24.",
+  "url": "https://www.tomsguide.com/how-to/dolphin-planks-how-to-do-them-and-3-variations-to-build-steel-core-muscles"
+ },
+ "nasm-plank-blog": {
+  "cite": "National Academy of Sports Medicine. The plank: coaching, progressions and variations for every client. Accessed 2026-12-24.",
+  "url": "https://www.nasm.org/resource-center/blog/training/the-plank-coaching-progressions-and-variations-for-every-client"
+ },
+ "truman-trx": {
+  "cite": "Truman State University Recreation. TRX six procedures (PDF). Accessed 2026-12-24.",
+  "url": "https://recreation.truman.edu/files/2020/02/TRX-Six-Procedures-PDF.pdf"
+ },
+ "hinge-reverse": {
+  "cite": "Hinge Health. How to do a reverse plank: a Hinge Health guide. Accessed 2026-12-24.",
+  "url": "https://www.hingehealth.com/gb/en/resources/articles/reverse-plank/"
+ },
+ "fitnessvolt-chinese": {
+  "cite": "Fitness Volt. Chinese plank. Accessed 2026-12-24.",
+  "url": "https://fitnessvolt.com/chinese-plank/"
+ },
+ "el-vibration": {
+  "cite": "Experience Life. 6 beginner moves using vibration plate training. Accessed 2026-12-24.",
+  "url": "https://experiencelife.lifetime.life/article/6-beginner-moves-using-vibration-plate-training/"
+ },
+ "nasm-plank-walkup": {
+  "cite": "National Academy of Sports Medicine. Plank walkup, exercise library. Accessed 2026-12-24.",
+  "url": "https://www.nasm.org/resource-center/exercise-library/plank-walkup"
+ },
+ "fitwill-band-pulldown-high": {
+  "cite": "FitWill. Resistance band front plank with single arm pulldown. Accessed 2026-12-24.",
+  "url": "https://fitwill.app/exercise/3791/resistance-band-front-plank-with-single-arm-pulldown"
+ },
+ "fitnessvolt-high-birddog": {
+  "cite": "Fitness Volt. High bird dog plank: strengthen your core and glutes effectively. Accessed 2026-12-24.",
+  "url": "https://fitnessvolt.com/24525/high-bird-dog-plank"
+ },
+ "peloton-shoulder-taps": {
+  "cite": "Peloton. How to master shoulder taps. Accessed 2026-12-24.",
+  "url": "https://www.onepeloton.com/en-GB/blog/shoulder-taps"
+ },
+ "tomsguide-toe-taps": {
+  "cite": "Tom's Guide. I did 90 plank toe taps every day for a week. Accessed 2026-12-24.",
+  "url": "https://www.tomsguide.com/news/i-did-90-plank-toe-taps-every-day-for-a-week-heres-what-happened"
+ },
+ "sportplan-dish": {
+  "cite": "Sportplan. Dish shape, gymnastics body conditioning. Accessed 2026-12-24.",
+  "url": "https://www.sportplan.net/drills/Gymnastics/Key-1-Body-Conditioning/Dish-Shape-gymk9.jsp"
+ },
+ "fitwill-side-step": {
+  "cite": "FitWill. Side step front plank. Accessed 2026-12-24.",
+  "url": "https://fitwill.app/exercise/3958/side-step-front-plank/"
+ },
+ "ace-trx-planks": {
+  "cite": "Andrews E. 7 TRX plank variations for a stronger core. American Council on Exercise. Accessed 2026-12-24.",
+  "url": "https://www.acefitness.org/resources/pros/expert-articles/5693/7-trx-plank-variations-for-a-stronger-core/?topicScope=article"
+ },
+ "ace-plank": {
+  "cite": "American Council on Exercise. Front plank, exercise library no. 32. Accessed 2026-12-24.",
+  "url": "https://www.acefitness.org/resources/everyone/exercise-library/32/front-plank"
+ },
+ "loadmuscle-bear-kick": {
+  "cite": "LoadMuscle. Bear plank kickback. Accessed 2026-12-24.",
+  "url": "https://loadmuscle.com/exercises/bear-plank-kickback"
+ },
+ "prehab-leg-lift-band": {
+  "cite": "The Prehab Guys. Plank leg lift, band. Accessed 2026-12-24.",
+  "url": "https://theprehabguys.com/vimeo-video/plank-leg-lift-band/"
+ },
+ "motra-pendulum": {
+  "cite": "Motra. TRX pendulum swings. Accessed 2026-12-24.",
+  "url": "https://www.motra.com/exercises/trxPendulumSwings"
+ },
+ "fitwill-leg-extension": {
+  "cite": "FitWill. Leg extension plank. Accessed 2026-12-24.",
+  "url": "https://fitwill.app/exercise/4386/leg-extension-plank/"
+ },
+ "classpass-plank-pushup": {
+  "cite": "ClassPass. How to do a plank to push-up. Accessed 2026-12-24.",
+  "url": "https://classpass.com/movements/plank-to-push-up"
+ },
+ "prehab-psoas-march": {
+  "cite": "The Prehab Guys. Plank psoas march, band. Accessed 2026-12-24.",
+  "url": "https://theprehabguys.com/vimeo-video/plank-psoas-march-band/"
+ },
+ "bodi-spiderman": {
+  "cite": "BODi. How to do the Spiderman plank for superheroic strength. Accessed 2026-12-24.",
+  "url": "https://www.bodi.com/blog/spiderman-plank"
+ },
+ "ucla-core": {
+  "cite": "UCLA Health. Core and abs exercise technique. Accessed 2026-12-24.",
+  "url": "https://uclahealth.org/programs/sports-performance/resources/stay-home-resources/movement-series/core-and-abs-exercise-technique"
+ },
+ "darebee-step-outs": {
+  "cite": "DAREBEE. Plank step-outs. Accessed 2026-12-24.",
+  "url": "https://darebee.com/exercises/plank-step-outs.html"
+ },
+ "supineplank2017": {
+  "cite": "Calatayud J, Casana J, Martin F, Jakobsen MD, Colado JC, Gargallo P, Juesas A, Munoz V, Andersen LL. Trunk muscle activity during different variations of the supine plank exercise. Musculoskelet Sci Pract. 2017;28:54-58.",
+  "url": "https://pubmed.ncbi.nlm.nih.gov/28171779/"
+ },
+ "ucalgary-hand-taps": {
+  "cite": "University of Calgary, SHRed Injuries. Front plank with hand taps. Accessed 2026-12-24.",
+  "url": "https://ucalgary.ca/shred-injuries/all-sports/ringette/front-plank-hand-taps"
+ },
+ "exercisecom-pendulum": {
+  "cite": "Exercise.com. TRX suspended pendulum. Accessed 2026-12-24.",
+  "url": "https://exercise.com/exercises/trx-suspended-pendulum"
+ },
+ "trainwell-toe-touch": {
+  "cite": "Trainwell. Push up position toe touch. Accessed 2026-12-24.",
+  "url": "https://www.trainwell.net/exercises/push-up-position-toe-touch"
+ },
+ "peloton-bear": {
+  "cite": "Peloton. How to do a bear plank for a stronger core. Accessed 2026-12-24.",
+  "url": "https://www.onepeloton.com/blog/bear-plank"
+ },
+ "rs-shoulder-taps": {
+  "cite": "Redefining Strength. How to do a plank with shoulder taps: proper form and tips. Accessed 2026-12-24.",
+  "url": "https://redefiningstrength.com/plank-with-shoulder-taps/"
+ },
+ "fitnessdrum-chinese": {
+  "cite": "Fitness Drum. Chinese plank exercise. Accessed 2026-12-24.",
+  "url": "https://fitnessdrum.com/chinese-plank-exercise/"
+ },
+ "physitrack-lateral": {
+  "cite": "Physitrack. Straight arm plank with arm lift to side. Accessed 2026-12-24.",
+  "url": "https://au.physitrack.com/home-exercise-video/straight-arm-plank-with-arm-lift-to-side"
+ },
+ "ucalgary-arm-lifts": {
+  "cite": "University of Calgary, SHRed Injuries. Front plank: arm lifts. Accessed 2026-12-24.",
+  "url": "https://www.ucalgary.ca/shred-injuries/all-sports/volleyball/front-plank-arm-lifts"
+ },
+ "nasm-plank": {
+  "cite": "National Academy of Sports Medicine. Plank, exercise library. Accessed 2026-12-24.",
+  "url": "https://www.nasm.org/resource-center/exercise-library/plank"
+ },
+ "prehab-tall-pulldown": {
+  "cite": "The Prehab Guys. Tall plank lat pull-down. Accessed 2026-12-24.",
+  "url": "https://theprehabguys.com/vimeo-video/tall-plank-lat-pull-down-2/"
+ },
+ "tomsguide-xplank": {
+  "cite": "Tom's Guide. X planks: how to do them, and the benefits of sculpting your abs and shoulders. Accessed 2026-12-24.",
+  "url": "https://tomsguide.com/wellness/fitness/x-planks-how-to-do-the-core-exercise-and-strengthen-your-abs-and-shoulders"
+ },
+ "loadmuscle-march": {
+  "cite": "LoadMuscle. Resistance band plank march. Accessed 2026-12-24.",
+  "url": "https://loadmuscle.com/exercises/resistance-band-plank-march"
+ },
+ "t3-pass": {
+  "cite": "T3. I swapped my standard plank for a plank pass-through - here's 6 reasons why you should too. Accessed 2026-12-24.",
+  "url": "https://www.t3.com/active/workouts/i-swapped-my-standard-plank-for-a-plank-pass-through-heres-6-reasons-why-you-should-too"
+ },
+ "nike-planks": {
+  "cite": "Nike. 7 trainer-approved plank variations. Accessed 2026-12-24.",
+  "url": "https://www.nike.com/a/plank-variations"
+ },
+ "wtg-iron-cross": {
+  "cite": "Weight Training Guide. Iron cross plank exercise instructions and video. Accessed 2026-12-24.",
+  "url": "https://weighttraining.guide/exercises/iron-cross-plank"
+ },
+ "el-hollow": {
+  "cite": "Experience Life. How to do the hollow-body hold. Accessed 2026-12-24.",
+  "url": "https://experiencelife.lifetime.life/article/break-it-down-the-hollow-body-hold/"
+ },
+ "cleveland-suspension": {
+  "cite": "Cleveland Clinic. How best to use suspension trainers for your TRX workout. Accessed 2026-12-24.",
+  "url": "https://health.clevelandclinic.org/how-a-suspension-trainer-can-make-your-core-workout-more-challenging"
+ },
+ "sweat-decline-tap": {
+  "cite": "SWEAT. Decline shoulder tap. Accessed 2026-12-24.",
+  "url": "https://sweat.com/exercises/decline-shoulder-tap"
+ },
+ "fitbod-trx-reverse": {
+  "cite": "Fitbod. TRX reverse plank: form, muscles worked, target reps and variations. Accessed 2026-12-24.",
+  "url": "https://fitbod.me/exercises/trx-reverse-plank"
+ },
+ "galpottyondy2023": {
+  "cite": "Gal-Pottyondy A, Petro B, Takacs M, Negyesi J, Nagatomi R, Kiss RM. Compensatory muscle activation and spinal curve changes in response to fatigue among adolescent male athletes. BMC Sports Sci Med Rehabil. 2023;15:57.",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10103397"
+ },
+ "bodybuilding-walkout": {
+  "cite": "Bodybuilding.com. Plank walk-out. Accessed 2026-12-24.",
+  "url": "https://bodybuilding.com/exercises/fyr-plank-walk-out"
+ },
+ "masterclass-reverse": {
+  "cite": "MasterClass. Reverse plank exercise guide: how to master reverse planks. Accessed 2026-12-24.",
+  "url": "https://www.masterclass.com/articles/reverse-plank-exercise-guide"
+ },
+ "ace-trx-pushup": {
+  "cite": "American Council on Exercise. TRX suspended push-up, exercise library no. 89. Accessed 2026-12-24.",
+  "url": "https://www.acefitness.org/education-and-resources/lifestyle/exercise-library/89/trx-reg-suspended-push-up/"
+ },
+ "puregym-knee-elbow": {
+  "cite": "PureGym. How to do plank knee to elbows. Accessed 2026-12-24.",
+  "url": "https://www.puregym.com/exercises/abs/plank-knee-to-elbow/"
+ },
+ "tomsguide-one-arm-plank": {
+  "cite": "Tom's Guide. Personal trainer recommends the one arm plank as the perfect way to upgrade your core workouts - I gave it a try. Accessed 2026-12-24.",
+  "url": "https://www.tomsguide.com/wellness/workouts/personal-trainer-recommends-the-one-arm-plank-as-the-perfect-way-to-upgrade-your-core-workouts-i-gave-it-a-try"
+ },
+ "ucalgary-leg-lifts": {
+  "cite": "University of Calgary, SHRed Injuries. Front plank with leg lifts. Accessed 2026-12-24.",
+  "url": "https://ucalgary.ca/shred-injuries/all-sports/soccer/front-plank-leg-lifts"
+ },
+ "fitwill-hang-hollow": {
+  "cite": "FitWill. Hanging hollow hold. Accessed 2026-12-24.",
+  "url": "https://fitwill.app/exercise/6547/hanging-hollow-hold/"
+ },
+ "physitrack-vibration": {
+  "cite": "Physitrack. Whole body vibration platform, forearm plank. Accessed 2026-12-24.",
+  "url": "https://au.physitrack.com/home-exercise-video/whole-body-vibration-platform-%25e2%2580%2593-forearm-plank"
+ },
+ "fitwill-db-lateral": {
+  "cite": "FitWill. Dumbbell lateral raise plank. Accessed 2026-12-24.",
+  "url": "https://fitwill.app/exercise/8221/dumbbell-lateral-raise-plank/"
+ },
+ "commonspirit-wall-plank": {
+  "cite": "CommonSpirit Health. Standing plank on wall. Accessed 2026-12-24.",
+  "url": "https://commonspirit.org/conditions-treatments/standing-plank-on-wall"
+ },
+ "physitrack-high-leg-lift": {
+  "cite": "Physitrack. Plank (high) with alternate leg lift. Accessed 2026-12-24.",
+  "url": "https://uk.physitrack.com/home-exercise-video/plank-%2528high%2529-with-alternate-leg-lift"
+ },
+ "catalyst-hollow": {
+  "cite": "Catalyst Athletics. Hollow rock, exercise library. Accessed 2026-12-24.",
+  "url": "https://catalystathletics.com/exercise/470/Hollow-Rock"
+ },
+ "mbg-knee-taps": {
+  "cite": "Quadrini A. Take your plank to the next level with knee taps. mindbodygreen. 2025. Accessed 2026-12-24.",
+  "url": "https://www.mindbodygreen.com/articles/how-to-do-a-plank-with-knee-taps"
+ },
+ "workoutlabs-incline-tap": {
+  "cite": "WorkoutLabs. Incline plank shoulder taps. Accessed 2026-12-24.",
+  "url": "https://workoutlabs.com/exercise-guide/incline-plank-shoulder-taps/"
+ },
+ "bullbar-hollow": {
+  "cite": "BullBar. Why your pull-ups aren't building your core (and how to fix that). Accessed 2026-12-24.",
+  "url": "https://bullbarfit.com/blogs/updates/why-your-pull-ups-arent-building-your-core-and-how-to-fix-that"
+ },
+ "tomsguide-chinese": {
+  "cite": "Tom's Guide. Chinese plank: how to do them and 3 benefits for chiseling your core muscles. Accessed 2026-12-24.",
+  "url": "https://www.tomsguide.com/features/chinese-plank-how-to-do-it-and-3-benefits-for-chiseling-your-core"
+ },
+ "wales-dish": {
+  "cite": "Sport Wales. Dish shape. Core skill card. Accessed 2026-12-24.",
+  "url": "https://citbag.sport.wales/en/core-skill/dish-shape"
+ },
+ "prehab-lat-pulldown": {
+  "cite": "The Prehab Guys. Plank lat pull-down. Accessed 2026-12-24.",
+  "url": "https://theprehabguys.com/vimeo-video/plank-lat-pull-down/"
+ },
+ "gmb-hollow": {
+  "cite": "GMB Fitness. Hollow body holds for a strong and functional core. Accessed 2026-12-24.",
+  "url": "https://gmb.io/hollow-body/"
+ },
+ "tomsguide-twist": {
+  "cite": "Tom's Guide. Plank twist: how to do it and the benefits for sculpting a strong core. Accessed 2026-12-24.",
+  "url": "https://www.tomsguide.com/features/plank-twist-how-to-do-it-and-the-benefits-for-sculpting-a-strong-core"
+ },
+ "sweat-plank-dips": {
+  "cite": "SWEAT. Plank dips: how to do it, muscles worked and benefits. Accessed 2026-12-24.",
+  "url": "https://www.sweat.com/exercises/plank-dips"
+ },
+ "gi-pass": {
+  "cite": "Generation Iron. How to do the plank pull through exercise. Accessed 2026-12-24.",
+  "url": "https://generationiron.com/plank-pull-through-exercise-guide/"
+ },
+ "byrne2014": {
+  "cite": "Byrne JM, Bishop NS, Caines AM, Crane KA, Feaver AM, Pearcey GEP. Effect of using a suspension training system on muscle activation during the performance of a front plank exercise. J Strength Cond Res. 2014;28(11):3049-3055.",
+  "url": "https://doi.org/10.1519/JSC.0000000000000510"
+ },
+ "physitrack-knee-taps": {
+  "cite": "Physitrack. Forearm plank, alternating knee taps. Accessed 2026-12-24.",
+  "url": "https://us.physitrack.com/home-exercise-video/forearm-plank---alternating-knee-taps"
+ },
+ "loadmuscle-db-arm-leg": {
+  "cite": "LoadMuscle. Dumbbell front plank arm leg raise. Accessed 2026-12-24.",
+  "url": "https://loadmuscle.com/exercises/dumbbell-front-plank-arm-leg-raise"
+ },
+ "healthline-reverse-plank": {
+  "cite": "Healthline. Reverse planks: how to. Accessed 2026-12-24.",
+  "url": "https://www.healthline.com/healthy/reverse-planks-how-to/"
+ },
+ "marathon-weighted-plank": {
+  "cite": "Marathon Handbook. Weighted planks: how to, benefits and 7 tips to perform a weighted plank. Accessed 2026-12-24.",
+  "url": "https://marathonhandbook.com/weighted-plank/"
+ },
+ "strengthlog-weighted-plank": {
+  "cite": "StrengthLog. How to do weighted plank: muscles worked and proper form. Accessed 2026-12-24.",
+  "url": "https://www.strengthlog.com/weighted-plank/"
+ },
+ "caliverse-arm-raise": {
+  "cite": "Caliverse. Plank with arm front raise. Accessed 2026-12-24.",
+  "url": "https://www.caliverse.app/exercises/plank-with-arm-front-raise-1143"
  }
 }

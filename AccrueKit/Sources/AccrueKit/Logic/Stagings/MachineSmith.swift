@@ -22,15 +22,26 @@ struct MachineSmithStaging: LoopStaging {
     let railY: Double
     /// Each rail's distance from the middle.
     let railX: Double
+    /// A bench press: the lowest that the bar goes, on the chest. Bars brought down toward the neck with a
+    /// free bar go lower than the chest is under the rails.
+    let least: Double
     let grips: [String: HandGrip]
+    /// A stiff-leg deadlift or a standing press: moved to the rails, the hips may also ride up, so
+    /// that the knees keep the bend the free lift has instead of folding a little more.
+    let stiff: Bool
     let kinds: [PropKind] = [.smith]
     let fixed: [PropPiece]
+    /// A squat's pieces on the floor (the pegs its bands are tied to) stay on the floor when
+    /// the body drops to the rails.
+    let floorStays: Bool
 
     init?(_ guide: HowToGuide, _ body: Body3D) {
         guard guide.equipment == "smith-machine", let (inner, follow) = Self.freeBar(guide, body) else { return nil }
+        floorStays = guide.familyID == "squat"
         self.body = body
         self.inner = inner
         self.follow = follow
+        stiff = guide.familyID == "overhead-press" || guide.familyID == "deadlift" && guide.subtypeID == "stiff-leg"
 
         // Where the free bar goes through the loop.
         var path: [(y: Double, z: Double)] = []
@@ -51,15 +62,30 @@ struct MachineSmithStaging: LoopStaging {
         case .arms:
             // The rails stand where the bar meets the body: on the chest for a press, at the
             // belly for a row.
-            railY = guide.familyID == "row" ? high.y : guide.familyID == "hip-thrust-bridge" ? (high.y + low.y) / 2 : low.y
+            // A free JM press locks out over the shoulders and lowers to the throat. On rails the
+            // bench is set so the bar runs over the base of the neck: half of the way to the throat.
+            railY = guide.familyID == "row" ? high.y
+                : guide.familyID == "hip-thrust-bridge" ? (high.y + low.y) / 2
+                : BenchStagings.base(guide.subtypeID) == "jm" ? high.y + (low.y - high.y) * 0.5 : low.y
         }
+        least = guide.familyID == "bench-press" ? low.z : -.infinity
         // The rails run inside the plates.
         railX = min(max(0.56, (plates < 9 ? plates : half * 0.62) - 0.09), half - 0.2)
-        guard let r = body.grip("r", radius: radius, square: 0.5), let l = body.grip("l", radius: radius, square: 0.5) else { return nil }
+        let square = guide.familyID == "bench-press" && guide.exerciseName.contains("reverse") ? body.slant(BenchPressStaging.reverseSlant, from: 0.5)
+            : guide.familyID == "bench-press" && guide.exerciseName.contains("wide") ? body.slant(FreeWeightPressStaging.wideSlant, from: 0.5) : 0.5
+        guard let r = body.grip("r", radius: radius, square: square), let l = body.grip("l", radius: radius, square: square) else { return nil }
         grips = ["r": r, "l": l]
 
         // A free bar's rack would stand where the rails do: only what the body rests on stays.
-        fixed = inner.fixed.filter { abs($0.center[0]) < 0.42 } + Self.rails(x: railX, y: railY)
+        var stops: [PropPiece] = []
+        if guide.familyID == "deadlift", guide.deadliftForm == "rack-pull" {
+            // A rack pull starts from rest: the bar sits on a safety stop on each rail.
+            let top = low.z - radius
+            for m in [-1.0, 1.0] {
+                stops.append(Plan.box(V(m * railX, railY, top - 0.025), (0.07, 0.09, 0.05), .metal))
+            }
+        }
+        fixed = inner.fixed.filter { abs($0.center[0]) < 0.42 } + Self.rails(x: railX, y: railY) + stops
     }
 
     /// The two rails, the posts behind them and the frame that joins them.
@@ -81,11 +107,16 @@ struct MachineSmithStaging: LoopStaging {
     static let sameLift = [
         "smith chair squat": "barbell bench squat", "smith squat to bench": "barbell bench squat",
         "smith shoulder press": "barbell standing shoulder press",
+        "smith behind neck press": "barbell standing behind neck press",
         "smith narrow row v. 2": "barbell narrow row", "smith bent over narrow pronated grip row": "barbell narrow row",
         "smith calf raise (with block)": "barbell standing leg calf raise",
         "smith single leg split squat": "barbell split squat",
 
         "smith elevated split squat": "barbell bulgarian split squat", "smith curtsey lunge": "barbell curtsey lunge",
+        // Squats with a band from each end of the bar down to the floor, and a sumo squat down
+        // to a bench behind.
+        "resistance band smith squat": "barbell squat with resistance band", "smith banded full squat": "barbell banded full squat",
+        "smith sumo chair squat": "barbell sumo bench squat",
     ]
 
     /// The same lift with a free bar, as another group stages it, and how the body follows
@@ -104,10 +135,14 @@ struct MachineSmithStaging: LoopStaging {
             return (inner, .feet)
 
         case "overhead-press":
-            // Seated, the free bar is staged too near the head for a straight line to clear it.
-            return guide.subtypeID == "seated" ? nil : (inner, .feet)
-        case "bench-press", "row":
+            // Seated, the body stays on the bench and the hands carry the bar up the rails,
+            // which stand where the bar rests at the top of the chest.
+            return (inner, guide.subtypeID == "seated-smith" ? .arms : .feet)
+        case "bench-press":
             return (inner, .arms)
+        case "row":
+            // A chest-supported Smith row has its own rails where the bar meets the pad.
+            return guide.subtypeID == "chest-supported" ? nil : (inner, .arms)
         case "hip-thrust-bridge":
             // Off a bench only: on the floor the plates would have to go through it.
             return guide.subtypeID == nil ? (inner, .arms) : nil
@@ -147,7 +182,7 @@ struct MachineSmithStaging: LoopStaging {
             // stand, and the hips ride as high as the legs then reach.
             // A bar on rails cannot slide along itself either: the body keeps under its middle.
             move.x = -bar.center[0]
-            var drop = 0.0
+            var drop = stiff ? Double.infinity : 0.0
             var legs: [(s: String, ankle: V, foot: M, toes: M, pole: V)] = []
             for s in ["r", "l"] {
                 guard let hip = h["femur.\(s)"], let knee = h["shin.\(s)"], let ankle = h["foot.\(s)"] else { continue }
@@ -157,7 +192,7 @@ struct MachineSmithStaging: LoopStaging {
                 drop = min(drop, ankle.z + (hip.z >= ankle.z ? up : -up) - hip.z)
                 legs.append((s, ankle, g["foot.\(s)"] ?? .identity, g["toes.\(s)"] ?? .identity, knee - (hip + ankle) * 0.5))
             }
-            move.z = drop
+            move.z = drop.isFinite ? drop : 0
             for (key, at) in h { h[key] = at + move }
             for leg in legs {
                 let pole = leg.pole.length > 0.02 ? leg.pole : V(0, -1, 0)
@@ -165,12 +200,12 @@ struct MachineSmithStaging: LoopStaging {
                 g["toes.\(leg.s)"] = leg.toes
             }
             h = body.place(g, root: root + move)
-            props = props.map { Self.moved($0, by: move) }
+            props = props.map { floorStays && $0.center[2] < 0.06 ? Self.moved($0, by: V(move.x, move.y, 0)) : Self.moved($0, by: move) }
 
         case .arms:
             // The body stays; the hands carry the bar on the rails' line, as high as the
             // arms then reach.
-            let line = V(0, railY, bar.center[2])
+            let line = V(0, railY, max(bar.center[2], least))
             var holds: [(s: String, x: Double, across: V, pole: V)] = []
             var top = line.z
             for (s, m) in [("r", 1.0), ("l", -1.0)] {
@@ -184,10 +219,13 @@ struct MachineSmithStaging: LoopStaging {
                 let up = (max(0, reach * reach - flat.dot(flat))).squareRoot()
                 if line.z > shoulder.z { top = min(top, shoulder.z + up) } else { top = max(top, shoulder.z - up) }
             }
-            move.z = top - line.z
+            move.z = top - bar.center[2]
             for hold in holds {
                 guard let grip = grips[hold.s] else { continue }
-                let pole = hold.pole.length > 0.02 ? hold.pole : V(0, 0.3, -1)
+                var pole = hold.pole.length > 0.02 ? hold.pole : V(0, 0.3, -1)
+                // A free bar would be at the neck: on the rails only the elbows show it, out to the sides.
+                // With the hands close they go out less, or the wrists would fold.
+                if line.z > bar.center[2] + 0.02 { pole = V(pole.x < 0 ? -1 : 1, 0, abs(hold.x) < 0.25 ? -0.8 : -0.55) }
                 body.hold(hold.s, grip, at: V(hold.x, railY, top), across: hold.across, pole: pole, &g, h)
             }
             h = body.place(g, root: root)
@@ -243,7 +281,8 @@ struct MachineSmithStandStaging: BodyStaging {
 
     init?(_ guide: HowToGuide, _ body: Body3D) {
         let words = MachineStagings.words(guide)
-        guard guide.equipment == "smith-machine", guide.subtypeID == nil else { return nil }
+        guard guide.equipment == "smith-machine",
+              guide.subtypeID == nil || (guide.familyID, guide.subtypeID) == ("overhead-press", "behind-neck") else { return nil }
         below = guide.familyID == "upright-row" ? 0.1 : guide.familyID == "biceps-curl" ? 0.08 : nil
         switch guide.familyID {
         case "shrug":
@@ -262,7 +301,9 @@ struct MachineSmithStandStaging: BodyStaging {
         default:
             return nil
         }
-        guard let r = body.grip("r", radius: Self.barRadius, square: 0.5), let l = body.grip("l", radius: Self.barRadius, square: 0.5),
+        // On a wide bar behind the neck the forearms lean out, so the bar lies aslant in the palms.
+        let square = place == .neck ? body.slant(FreeWeightPressStaging.wideSlant, from: 0.5) : 0.5
+        guard let r = body.grip("r", radius: Self.barRadius, square: square), let l = body.grip("l", radius: Self.barRadius, square: square),
               let first = guide.keyframes.first?.pose else { return nil }
         self.body = body
         grips = ["r": r, "l": l]

@@ -38,6 +38,8 @@ struct CarryStaging: BodyStaging {
     let loop: CardioLoop
     let load: Load
     let grips: [String: HandGrip]
+    /// How a kettlebell overhead lies on the arm.
+    let bell: KettlebellHold?
     /// From each shoulder to the handle with the arm long.
     let reach: [String: Double]
     /// How far outside its shoulder a weight at the side hangs, so that it clears the thigh
@@ -88,6 +90,11 @@ struct CarryStaging: BodyStaging {
         guard guide.familyID == "loaded-carry", let load = Self.load(guide) else { return nil }
         self.body = body
         self.load = load
+        if case .hands(.kettlebell, let r, let l, let up) = load, r == .overhead || l == .overhead {
+            bell = KettlebellHold(body, bottomsUp: up)
+        } else {
+            bell = nil
+        }
         loop = CardioLoop(guide)
 
         let radius: Double, square: Double
@@ -172,6 +179,19 @@ struct CarryStaging: BodyStaging {
 
     // MARK: The pieces
 
+    /// How far back a trap bar with its middle at `mid` must go so that the rod behind the legs
+    /// only touches the thighs, in metres (0 when it is clear).
+    static func behindThighs(_ mid: V, _ h: [String: V]) -> Double {
+        func clear(_ back: Double) -> Bool {
+            ["l", "r"].allSatisfy { side in
+                guard let hip = h["femur.\(side)"], let knee = h["shin.\(side)"] else { return true }
+                let rod = V(hip.x, mid.y + 0.3 + back, mid.z), t = min(1, max(0, (rod - hip).dot(knee - hip) / (knee - hip).dot(knee - hip)))
+                return (V(0, rod.y, rod.z) - V(0, mix(hip, knee, t).y, mix(hip, knee, t).z)).length > 0.108 - 0.03 * t
+            }
+        }
+        return stride(from: 0.0, through: 0.12, by: 0.002).first(where: clear) ?? 0.12
+    }
+
     /// The frame of a trap bar, its middle at `mid`: the size and finish of the plain plan's.
     static func trapBar(_ mid: V) -> [PropPiece] {
         let side = V(1, 0, 0), fwd = V(0, -1, 0)
@@ -230,7 +250,7 @@ struct CarryStaging: BodyStaging {
         var props: [PropPiece] = []
 
         switch load {
-        case .hands(let tool, _, _, let bottomsUp):
+        case .hands(let tool, _, _, _):
             let rods = found.fault == nil ? [] : body.bulk(g, h, walls: false)
             for (s, m) in Self.sides {
                 let arm = s == "r" ? arms.r : arms.l
@@ -242,16 +262,22 @@ struct CarryStaging: BodyStaging {
                     if found.fault != nil { off = max(off, Self.clearance(tool, shoulder: shoulder, m, reach: reach, swing: swing, rods)) }
                     let point = Self.hanging(shoulder, m, off: off, reach: reach, swing: swing)
                     body.hold(s, grip, at: point, across: V(0, 1, 0), pole: V(-m * 0.3, 1, 0), &g, h)
-                    props += Self.weight(tool, at: point, across: V(0, 1, 0), toward: V(0, 0, -1))
+                    // Two kettlebells are the same size, wherever each one is.
+                    props += bell == nil ? Self.weight(tool, at: point, across: V(0, 1, 0), toward: V(0, 0, -1))
+                        : KettlebellHold.bell(Plan.Grip(point: point, across: V(0, 1, 0), palm: V(m, 0, 0), fingers: V(0, 0, -1)), toward: V(0, 0, -1))
+                } else if let bell {
+                    // The arm straight up from the shoulder, the bell on the back of the forearm.
+                    let a = swing * .pi / 180
+                    let wrist = shoulder + V(0, -sin(a), cos(a)) * KettlebellHold.long(body, s)
+                    guard let held = bell.hold(s, body, wrist: wrist, pole: V(-m, -0.3, 0), &g, h) else { continue }
+                    props += KettlebellHold.bell(held.grip, toward: held.toward)
                 } else {
                     // Straight up from the shoulder, palm forward, the elbow locked.
                     let a = swing * .pi / 180
                     let up = V(0, -sin(a), cos(a))
                     let point = shoulder + up * reach
                     body.hold(s, grip, at: point, across: V(-m, 0, 0), pole: V(-m, -0.3, 0), &g, h)
-                    // A kettlebell lies over the back of the wrist; bottoms up it stands on its handle.
-                    let toward = bottomsUp ? up : V(0, 0.8, -0.6)
-                    props += Self.weight(tool, at: point, across: V(1, 0, 0), toward: toward)
+                    props += Self.weight(tool, at: point, across: V(1, 0, 0), toward: up)
                 }
             }
         case .trapBar, .barbellOverhead:

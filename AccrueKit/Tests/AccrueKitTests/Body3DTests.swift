@@ -207,7 +207,7 @@ struct Body3DTests {
 
     @Test func pushUpRestsOnHandsAndToes() throws {
         let catalog = try Catalog.bundled()
-        let ex = try #require(catalog.exercises.first { catalog.family(for: $0)?.id == "push-up" })
+        let ex = try #require(catalog.exercise(StarterIDs.pushUp))
         let guide = try #require(catalog.howTo(for: ex))
         for t in stride(from: 0.0, through: 1.0, by: 0.25) {
             let f = body.frame(guide, at: t)

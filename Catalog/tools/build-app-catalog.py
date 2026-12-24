@@ -14,7 +14,7 @@ ROOT = Path(__file__).resolve().parents[2]
 FAMILIES = ROOT / "Catalog" / "families"
 OUT = ROOT / "AccrueKit" / "Sources" / "AccrueKit" / "Resources" / "catalog.json"
 SHARED = {"index.json", "exercise-map.json", "overrides.json", "muscles.json",
-          "props.json", "met.json", "references.json"}
+          "props.json", "met.json", "references.json", "demo-pending.json", "checked-families.json"}
 # Fields the app does not read. Sources stay in references.json for the research record.
 DROP = {"sources", "research"}
 # openGym repeats some exercises as camera angles ("(side pov)") or versions ("v. 2").
@@ -39,6 +39,13 @@ def main():
             if sub.get("sessionId"):
                 session_family[sub["sessionId"]] = (family["id"], sub["id"])
 
+    # Exercises whose demo is not verified yet show no demo (Body/anatomy/KEY-POSES.md).
+    # The same goes for each family that has not passed the review.
+    pending = load("demo-pending.json")
+    checked = set(load("checked-families.json")["families"])
+    unknown = checked - {f["id"] for f in families}
+    if unknown:
+        raise SystemExit(f"checked-families.json names families that do not exist: {sorted(unknown)}")
     exercises = []
     for ex_id, entry in load("exercise-map.json").items():
         item = {"id": ex_id, "name": entry["name"], "family": entry["family"]}
@@ -47,6 +54,8 @@ def main():
                 item[key] = entry[key]
         if DUPLICATE.search(entry["name"]):
             item["hidden"] = True
+        if ex_id in pending or entry["family"] not in checked:
+            item["demoPending"] = True
         exercises.append(item)
 
     sessions = json.loads((ROOT / "Catalog" / "cardio-sessions.json").read_text())
@@ -60,6 +69,8 @@ def main():
                 item["family"], item["subtype"] = s["family"], s["subtype"]
             elif s["id"] in session_family:
                 item["family"], item["subtype"] = session_family[s["id"]]
+            if item.get("family") and item["family"] not in checked:
+                item["demoPending"] = True
             if s.get("location", group.get("location")):
                 item["location"] = s.get("location", group.get("location"))
             if s.get("metrics"):

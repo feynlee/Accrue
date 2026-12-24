@@ -19,8 +19,12 @@ struct MachineLegPressStaging: BodyStaging {
         var hipHeight = 0.48
         /// How far outside its hip each foot stands, and how far the toes turn out.
         var apart = 0.05, turnout = 15.0
+        /// How much farther out than the toes the knees are pushed, in degrees: a wide stance needs it.
+        var kneesOut = 0.0
         /// How far above the line of the hips the ankles are on the plate.
         var high = 0.03
+        /// How far the pad behind the head is set back, for a head that tips back as the hips fold.
+        var headBack = 0.0
         /// A calf press: legs long, the balls of the feet on the plate's lower edge.
         var calves = false
         /// Only the right leg presses; the left is held off the plate.
@@ -31,15 +35,21 @@ struct MachineLegPressStaging: BodyStaging {
         /// Where the leg that does not press keeps its ankle, from its hip joint: along the
         /// rails and across them.
         var free = (push: 0.34, toes: -0.36)
+        /// On an upright squat machine, the leg that does not press has a step under its foot.
+        var step = false
 
         static func == (a: Setup, b: Setup) -> Bool {
             a.rise == b.rise && a.recline == b.recline && a.hipHeight == b.hipHeight && a.apart == b.apart
                 && a.turnout == b.turnout && a.high == b.high && a.calves == b.calves && a.single == b.single
                 && a.alternate == b.alternate && a.free.push == b.free.push && a.free.toes == b.free.toes
+                && a.kneesOut == b.kneesOut && a.step == b.step
         }
     }
 
     static let plate = (wide: 0.7, tall: 0.52, thick: 0.03)
+    /// On an upright squat machine, the ankle of the leg that rests, from the hip joint: the thigh
+    /// lies along the seat, and the foot is on a step a little behind the knee, clear of the plate.
+    static let step = V(0.02, -0.32, -0.55)
     static let railX = 0.42, railDrop = 0.36, gripRadius = 0.015
 
     let body: Body3D
@@ -104,7 +114,17 @@ struct MachineLegPressStaging: BodyStaging {
         let probe = Probe(body: body, setup: setup, rest: rest, range: range, push: push, toes: toes, flat: flat, balls: balls)
         far = guide.keyframes.map { probe.travel($0.pose) }.max() ?? 0.7
         near = guide.keyframes.map { probe.travel($0.pose) }.min() ?? 0.4
-        fixed = Self.frame(setup, rest: rest, push: push, toes: toes, handles: handles, far: far)
+        var fixed = Self.frame(setup, rest: rest, push: push, toes: toes, handles: handles, far: far)
+        if setup.single, setup.step {
+            // A step on a post under the foot of the leg that rests, braced to the runner on its side.
+            let ankle = hip + V(hipL.x - pelvis.x, 0, 0) + Self.step
+            let top = ankle.z - body.ankleHeight
+            let at = V(ankle.x + 0.02, ankle.y - 0.06, 0)
+            fixed.append(Plan.box(at + V(0, 0, top - 0.015), (0.14, 0.3, 0.03), .dark))
+            fixed.append(Plan.box(at + V(0, 0, (top - 0.03) / 2), (0.05, 0.05, top - 0.03), .metal))
+            fixed.append(Plan.box(V((at.x + Self.railX) / 2, at.y, 0.025), (Self.railX - at.x, 0.07, 0.05), .metal))
+        }
+        self.fixed = fixed
     }
 
     /// Which leg press the name describes, or nil for one this machine does not show honestly.
@@ -113,11 +133,6 @@ struct MachineLegPressStaging: BodyStaging {
         var setup = Setup()
         let known: Set<String>
         switch guide.familyID {
-        case "leg-press":
-            guard guide.subtypeID == nil, words.contains("press") else { return nil }
-            known = ["sled", "lever", "45", "degrees", "angled", "leg", "press", "side", "back", "pov", "seated",
-                     "horizontal", "wide", "narrow", "stance", "glute", "dominant", "v", "2",
-                     "one", "single", "alternate", "alternating", "negative", "outdoor", "vertical"]
         case "calf-raise":
             guard guide.subtypeID == nil || guide.subtypeID == "seated", words.contains("press") else { return nil }
             known = ["sled", "lever", "45", "degrees", "calf", "press", "on", "leg", "seated", "v", "2",
@@ -128,10 +143,13 @@ struct MachineLegPressStaging: BodyStaging {
         case "squat", "single-leg-squat":
             // A seated squat machine: upright against the back pad, pushing a plate that is
             // below the hips and in front of them.
-            guard guide.subtypeID == nil || guide.subtypeID == "sumo", words.isSuperset(of: ["lever", "seated", "squat"])
+            guard [nil, "lever-seated", "lever-seated-wide", "lever-seated-single"].contains(guide.subtypeID), words.isSuperset(of: ["lever", "seated", "squat"])
             else { return nil }
             known = ["lever", "seated", "squat", "wide", "one", "leg"]
-            (setup.rise, setup.recline, setup.hipHeight) = (-20, 18, 0.85)
+            (setup.rise, setup.recline, setup.hipHeight, setup.high) = (-20, 18, 0.85, 0.13)
+            if words.contains("wide") { setup.kneesOut = 12 }
+            setup.step = words.contains("one")
+            setup.headBack = 0.045
         default: return nil
         }
         guard words.isSubset(of: known) else { return nil }
@@ -228,8 +246,8 @@ struct MachineLegPressStaging: BodyStaging {
         // The back pad, a rest for the head, and the seat square to the rails, so the thighs
         // lie along it when the legs are long.
         p.append(rest.backPad(from: -0.17, to: 0.66))
-        p.append(rest.backPad(from: 0.68, to: 0.9, width: 0.26, thick: 0.07 + MachineFit.back - MachineFit.head,
-                              proud: MachineFit.back - MachineFit.head))
+        p.append(rest.backPad(from: 0.68, to: 0.9, width: 0.26, thick: 0.07 + MachineFit.back - MachineFit.head - setup.headBack,
+                              proud: MachineFit.back - MachineFit.head - setup.headBack))
         let seat = hip - toes * (MachineFit.seat + 0.035) + push * 0.06
         p.append(Plan.box(seat, (0.4, 0.34, 0.07), z: toes, .pad))
         // What holds them: a spine under the pads down to two runners on the floor.
@@ -259,11 +277,19 @@ struct MachineLegPressStaging: BodyStaging {
         if abs(push.z) < 0.1 {
             let y = (base + push * to).y - 0.12
             p.append(Plan.box(V(0, y, 0.6), (0.3, 0.14, 1.2), .dark))
-            p.append(Plan.box(V(0, y, 0.6), (0.4, 0.06, 1.24), .metal))
+            p.append(Plan.box(V(0, y, 0.6), (0.4, 0.06, 1.2), .metal))
         }
         // A post beside each hip to hold on to.
         for (s, m) in [("r", 1.0), ("l", -1.0)] {
             guard let at = handles[s] else { continue }
+            // On the seat of a squat machine or a calf press the grip is square to the back pad, so that the wrist is straight.
+            if setup.rise < 0 || setup.calves {
+                let foot = at - rest.out * ((at - rest.hip).dot(rest.out) + MachineFit.back + 0.035)
+                p.append(Plan.rod(at - rest.out * 0.065, at + rest.out * 0.065, gripRadius, .dark))
+                p.append(Plan.rod(at - rest.out * 0.065, foot, 0.012, .metal))
+                p.append(Plan.rod(foot, V(-m * 0.1, foot.y, foot.z), 0.012, .metal))
+                continue
+            }
             p.append(Plan.rod(at - toes * 0.065, at + toes * 0.065, gripRadius, .dark))
             let foot = at - toes * 0.065
             p.append(Plan.rod(foot, foot - toes * 0.06 + V(m * 0.06, 0, 0), 0.012, .metal))
@@ -280,14 +306,16 @@ struct MachineLegPressStaging: BodyStaging {
         let travel = probe.travel(pose, hips: h)
         let heel = probe.heel(pose)
         // Knees track over the toes; knees that cave in point inside them.
-        let turn = min(60, max(-25, setup.turnout + (setup.calves ? 0 : range.off("hipAbd", pose) + range.off("hipRot", pose))))
+        let turn = min(60, max(-25, setup.turnout + setup.kneesOut + (setup.calves ? 0 : range.off("hipAbd", pose) + range.off("hipRot", pose))))
         let k = turn * .pi / 180
         for (s, m) in [("r", 1.0), ("l", -1.0)] {
             guard let ball = balls[s] else { continue }
             if s == "l", setup.single, let hip = h["femur.l"] {
                 // The leg that rests: its foot on the floor in front of a seat that stands on
-                // the floor, or tucked off the plate with the knee up.
-                if abs(setup.rise) < 1 {
+                // the floor, on the step of an upright squat machine, or tucked off the plate with the knee up.
+                if setup.step {
+                    body.plant(s, ankle: hip + Self.step, foot: .identity, pole: V(0.05, -1, 0.3), &g, h)
+                } else if abs(setup.rise) < 1 {
                     let out = (body.head["femur.l"]?.x ?? 0.09) - (body.head["pelvis"]?.x ?? 0)
                     body.plant(s, ankle: V(out + 0.05, rest.hip.y - 0.36, body.ankleHeight), foot: .identity, pole: V(0, -0.3, 1), &g, h)
                 } else {
@@ -307,7 +335,7 @@ struct MachineLegPressStaging: BodyStaging {
         h = body.place(g, root: root)
         for (s, m) in [("r", 1.0), ("l", -1.0)] {
             guard let grip = grips[s], let at = handles[s] else { continue }
-            body.hold(s, grip, at: at, across: toes * -1, pole: V(-m * 0.5, 1, -0.6), &g, h)
+            body.hold(s, grip, at: at, across: setup.rise < 0 || setup.calves ? rest.out * -1 : toes * -1, pole: V(-m * 0.5, 1, -0.6), &g, h)
         }
         h = body.place(g, root: root)
         return (body.made(g, h, floor: 0), travel)
@@ -324,6 +352,8 @@ struct MachineLegPressStaging: BodyStaging {
     /// The plate and the carriage that carries it along the rails.
     func carriage(_ travel: Double) -> [PropPiece] {
         if setup.alternate { return half(1, travel) + half(-1, opposite(travel)) }
+        // A seated squat machine with a plate for each leg: the resting leg's plate stays out.
+        if setup.single, setup.rise < 0 { return half(1, travel) + half(-1, far) }
         let face = probe.plateLine(travel)
         let size = Self.plate
         var p = [Plan.box(face + push * (size.thick / 2), (size.wide, size.tall, size.thick), z: push, .dark)]

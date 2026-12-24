@@ -30,6 +30,10 @@ struct PostureStaging: BodyStaging {
     static let seatedRound = 28.0
     /// How far out the arms are held so dumbbells pass outside the thighs of someone sitting.
     static let clearAbd = 15.0
+    /// Arms raised forward past this are clear of the thighs.
+    static let clearFlex = 100.0
+    /// How far back the seat of an overhead press leans, in degrees.
+    static let pressBack = 2.0
     static let ballRadius = 0.3, ballSink = 0.03
     static let padWidth = 0.28, padThick = 0.07
     /// The hip joints' height on an incline bench lain on face down, and the top of the tall
@@ -37,9 +41,21 @@ struct PostureStaging: BodyStaging {
     static let proneHip = 0.68, proneTop = 0.92
     /// How far the heels are off the floor for someone lying face down on an incline.
     static let proneHeel = 55.0
+    /// How far below the shoulder joints, along the trunk, an incline pad's top edge is; and
+    /// where its posts meet it, along the trunk from the hips (back of the hips is negative), well
+    /// behind where the hanging arms and the bar go.
+    static let proneUnderArm = 0.05
+    static let pronePosts = (front: 0.04, back: -0.1)
     /// How high the middle of a knee is above the floor it kneels on, and the ankle of a foot
     /// that lies behind it on its instep; and how far that foot is turned over (degrees).
-    static let kneePad = 0.055, instep = 0.05, footOver = 172.0
+    /// The ankle points about 50 degrees, so the toes come down to the floor too.
+    static let kneePad = 0.076, instep = 0.071, footOver = 144.0
+    /// How much nearer to the floor the middle of the knee comes when the hips sit back behind it, for
+    /// each metre: the thigh rolls the skin of the knee off the floor.
+    static let kneeRoll = 0.026
+
+    /// How high the middle of a kneeling knee is when the hip is `back` behind it.
+    static func kneeHeight(back: Double) -> Double { kneePad - kneeRoll * max(0, back) }
 
     let body: Body3D
     /// The plain picture of the same exercise: how its hands hold, and what they hold.
@@ -49,6 +65,8 @@ struct PostureStaging: BodyStaging {
     let fixed: [PropPiece]
     /// The trunk's lean in the keyframes, which a pose is measured against.
     let baseLean: Double
+    /// How far the hips are bent where the loop starts.
+    let baseHip: Double
     /// The arms hang, and are held out to pass the thighs of someone sitting.
     let clears: Bool
     /// Where the middle of the hip joints rests.
@@ -58,6 +76,8 @@ struct PostureStaging: BodyStaging {
     /// The toes' own turn where they stay flat on the floor under a lifted heel.
     private(set) var toes: [String: M] = [:]
     let chair: MachineChair?
+    /// The lower back's curve in the clean loop of an overhead press.
+    let curve: Double?
     let recline: BenchStagings.Recline?
     /// The pad and posts a bar has to stay out of.
     let blocks: [BulkRod]
@@ -66,6 +86,9 @@ struct PostureStaging: BodyStaging {
     private(set) var trail: [(mid: V, off: V)] = []
     /// Where a bar hangs clear of the bench at the start of the loop.
     private(set) var hang: V?
+    /// A barbell press by someone sitting or kneeling: the bar and the arms are fitted as in the
+    /// standing press.
+    private(set) var press: FreeWeightPressStaging?
 
     init?(_ guide: HowToGuide, _ body: Body3D, _ support: Support) {
         guard let first = guide.keyframes.first?.pose, let rHip = body.head["femur.r"], let lHip = body.head["femur.l"],
@@ -77,6 +100,7 @@ struct PostureStaging: BodyStaging {
         self.plan = plan
         self.support = support
         baseLean = first.angles["trunk"] ?? 0
+        baseHip = first.angles["hipFlex"] ?? 0
         clears = PostureStagings.upright.contains(guide.familyID) || PostureStagings.bentOver.contains(guide.familyID)
         let thigh = (rKnee - rHip).length, shin = (rAnkle - rKnee).length
         let knee = body.ankleHeight + shin
@@ -95,7 +119,9 @@ struct PostureStaging: BodyStaging {
             let out = apart + 0.04
             ankles = ["r": V(-out, -thigh + 0.01, body.ankleHeight), "l": V(out, -thigh + 0.01, body.ankleHeight)]
             let top = hip.z - MachineFit.seat
-            if back, let upright = MachineChair(body, lean: 8) {
+            // A seat for pressing overhead stands upright (the NSCA's vertical bench); others
+            // lean back a little.
+            if back, let upright = MachineChair(body, lean: guide.familyID == "overhead-press" ? Self.pressBack : 8) {
                 chair = upright
                 pieces = upright.pieces(top: 0.6)
                 // The chair's own post stands on a foot, and its back on a leg.
@@ -147,7 +173,9 @@ struct PostureStaging: BodyStaging {
             let t = lean * .pi / 180
             // Up the trunk toward the head, and out of the chest toward the pad.
             let along = V(0, -sin(t), cos(t)), front = V(0, -cos(t), -sin(t))
-            let chest = (rShoulder.z - rHip.z) - 0.13
+            // An incline pad's top edge comes up under the top of the chest, just below the
+            // armpits, so the arms hang free past it; a flat bench stops lower, under the chest.
+            let chest = (rShoulder.z - rHip.z) - (flat ? 0.13 : Self.proneUnderArm)
             let from = flat ? -(thigh + shin * 0.55) : 0.0
             func under(_ s: Double, _ depth: Double) -> V { joint + along * s + front * (MachineFit.front + depth) }
             let thick = Self.padThick
@@ -156,7 +184,7 @@ struct PostureStaging: BodyStaging {
             blocks.append(BulkRod(a: under(from + 0.05, 0.05), b: under(chest - 0.05, 0.05), ra: 0.075, rb: 0.075))
             // Posts under the belly and the hips (or the shins), clear of where the arms hang.
             let posts = flat ? [under(chest - 0.3, thick + 0.04), under(from + 0.15, thick + 0.04)]
-                : [under(0.16, thick + 0.04), under(0.02, thick + 0.04)]
+                : [under(Self.pronePosts.front, thick + 0.04), under(Self.pronePosts.back, thick + 0.04)]
             for post in posts {
                 pieces.append(Plan.box(V(0, post.y, post.z / 2), (0.06, 0.06, post.z), .metal))
                 blocks.append(BulkRod(a: V(0, post.y, 0), b: post, ra: 0.04, rb: 0.04))
@@ -167,6 +195,7 @@ struct PostureStaging: BodyStaging {
             for y in [near, far] { pieces.append(Plan.box(V(0, y, 0.02), (0.45, 0.06, 0.04), .metal)) }
         }
         self.chair = chair
+        curve = MachineChair.curve(guide)
         self.recline = recline
         self.blocks = blocks
         fixed = pieces
@@ -200,6 +229,10 @@ struct PostureStaging: BodyStaging {
             if mids.count == offs.count { trail = Array(zip(mids, offs)).map { (mid: $0.0, off: $0.1) } }
             if !blocks.isEmpty, let first = trail.first { hang = first.mid + first.off }
         }
+        press = FreeWeightPressStaging(on: { pose in
+            let (g, h, _) = settle(pose)
+            return (g, h)
+        }, guide, body)
     }
 
     /// How far off the hands' line the bar is carried when that line's middle is at `mid`:
@@ -241,7 +274,12 @@ struct PostureStaging: BodyStaging {
 
     /// The posed body on its support with the legs planted, and where its pelvis is.
     func settle(_ pose: JointPose) -> (g: [String: M], h: [String: V], root: V) {
-        var pose = pose
+        var pose = plan.hands?.each == true ? Handhold.gripped(pose, plan.guide) : pose
+        // One arm at a time: the other arm hangs, and is then put where it rests. A cable staging
+        // has already taken it out of the work (CableKit.oneArmed).
+        if let side = plan.hands?.stance.oneArm, pose.angles["scapUpRotL"] == nil {
+            pose = PlainStance.freed(pose, working: side, tilt: PlainStance.tilt(body.rotations(pose)), sway: false)
+        }
         var g: [String: M], h: [String: V]
         func seated(_ pose: JointPose) -> ([String: M], [String: V]) {
             let g = body.rotations(pose)
@@ -261,13 +299,17 @@ struct PostureStaging: BodyStaging {
             }
         case .seat, .ball:
             if clears, plan.hands?.each == true {
-                for key in ["shoulderAbd", "shoulderAbdL"] {
-                    if let abd = pose.angles[key], abd < Self.clearAbd { pose.angles[key] = Self.clearAbd }
+                // Arms that hang or curl are held out to pass the thighs; arms raised overhead
+                // are clear of them and keep the keyframes' line.
+                for side in ["", "L"] {
+                    let flex = pose.angles["shoulderFlex" + side] ?? pose.angles["shoulderFlex"] ?? 0
+                    let key = "shoulderAbd" + side
+                    let abd = pose.angles[key] ?? pose.angles["shoulderAbd"] ?? 0
+                    if flex < Self.clearFlex, abd < Self.clearAbd { pose.angles[key] = Self.clearAbd }
                 }
-                if pose.angles["shoulderAbd"] == nil { pose.angles["shoulderAbd"] = Self.clearAbd }
             }
             if let chair {
-                let sat = chair.sit(pose)
+                let sat = chair.sit(pose, arch: (curve ?? -.infinity) - (pose.angles["lumbar"] ?? 0))
                 return (sat.g, sat.h, sat.root)
             }
             if baseLean > 30 {
@@ -285,7 +327,9 @@ struct PostureStaging: BodyStaging {
             }
         case .supine:
             guard let recline else { return (body.rotations(pose), [:], hip) }
-            (g, h) = recline.settle(pose)
+            // A bench press mistake that pushes the hips straight lifts them off the pad.
+            let rise = plan.guide.familyID == "bench-press" ? min(1, max(0, (baseHip - (pose.angles["hipFlex"] ?? baseHip)) / 25)) : 0
+            (g, h) = plan.guide.familyID == "bench-press" ? recline.settleOnSkin(pose, lift: 11 * rise) : recline.settle(pose)
             recline.plant(&g, h)
         case .prone(let lean):
             // The chest stays on the pad; a mistake that lifts it shows as the trunk coming up.
@@ -315,10 +359,16 @@ struct PostureStaging: BodyStaging {
 
     /// Closes the hands on what they hold, as the plain picture does: a bar in both hands is
     /// kept out of the body and its support, and both arms are fitted to it.
-    func fit(_ g: inout [String: M], _ h: inout [String: V], root: V) -> Held {
+    func fit(_ g: inout [String: M], _ h: inout [String: V], root: V, _ pose: JointPose) -> Held {
         var held = Held()
         guard let hands = plan.hands else { return held }
-        if hands.bar != nil, !clears {
+        let free = hands.stance.oneArm.map { $0 == "r" ? "l" : "r" }
+        if let press {
+            let bar = press.bar(pose, g, h)
+            press.arms(pose, bar: bar, &g, h)
+            h = body.place(g, root: root)
+            held.bar = (bar, V(1, 0, 0))
+        } else if hands.bar != nil, !clears {
             // Forearms that rest on the thighs keep the hands where the keyframes have them, just
             // past the knees, and the bar lies in them: fitting the arms to a bar kept clear of
             // the legs would lift them off the thighs.
@@ -348,6 +398,7 @@ struct PostureStaging: BodyStaging {
                 goal = reached
             }
             var mid = hands.settle(goal, axis: line.axis, front: line.front, rods: body.bulk(g, h, behind: bar.behind), h, bar, floor: 0)
+            mid = reaching(mid, line: line, bar: bar, hands: hands, g, h)
             for (s, m) in Handhold.sides {
                 guard let grip = hands.grips[s], let shoulder = h["humerus.\(s)"] else { continue }
                 let point = hands.target(s, m, mid: mid, axis: line.axis, bar)
@@ -369,13 +420,16 @@ struct PostureStaging: BodyStaging {
             mid = mid + miss
             held.bar = (mid, line.axis)
         } else if hands.each {
-            for (s, _) in Handhold.sides {
-                guard let grip = hands.grips[s], let hand = g["hand.\(s)"] else { continue }
-                for (bone, turn) in grip.turns { g[bone] = hand * turn }
-            }
+            for (s, _) in Handhold.sides where s != free { hands.close(s, &g, h, &held) }
+            h = body.place(g, root: root)
+        }
+        if let side = hands.stance.oneArm {
+            hands.stance.rest(side, body, &g, &h, place: rests)
             h = body.place(g, root: root)
         }
         for (s, _) in Handhold.sides {
+            // The free hand of a one-arm exercise holds nothing.
+            if s == free || held.bells[s] != nil { continue }
             if let grip = hands.grips[s], let c = hands.centre(s, g, h), let hand = g["hand.\(s)"] {
                 held.grips[s] = PropPlan.Grip(point: c, across: hand * grip.across, palm: hand * grip.palm, fingers: hand * grip.along)
             } else if let open = PropPlan.grip(g, h, s) {
@@ -385,10 +439,56 @@ struct PostureStaging: BodyStaging {
         return held
     }
 
+    /// `mid` moved on, away from the shoulders, until the arms reach as far as the keyframes
+    /// have them: a bar gripped nearer the middle than the keyframes' hands would otherwise
+    /// bend the elbows of an arm that hangs straight. It stops short of the floor, the body and
+    /// the support.
+    func reaching(_ mid: V, line: (mid: V, axis: V, front: V), bar: Handhold.Bar, hands: Handhold, _ g: [String: M], _ h: [String: V]) -> V {
+        var want = 0.0, shoulders = V(0, 0, 0)
+        for (s, _) in Handhold.sides {
+            guard let shoulder = h["humerus.\(s)"], let elbow = h["ulna.\(s)"], let wrist = h["hand.\(s)"],
+                  let grip = hands.grips[s] else { return mid }
+            // The elbow's bend in the keyframes, and how far that arm reaches holding a bar.
+            let upper = (elbow - shoulder).unit, lower = (wrist - elbow).unit
+            let bend = acos(min(1, max(-1, upper.dot(lower)))) * 180 / .pi
+            want += body.reach(s, grip, bend: max(5, bend)) / 2
+            shoulders = shoulders + shoulder * 0.5
+        }
+        func span(_ c: V) -> Double {
+            Handhold.sides.reduce(0.0) { sum, side in
+                sum + (hands.target(side.0, side.1, mid: c, axis: line.axis, bar) - (h["humerus.\(side.0)"] ?? shoulders)).length / 2
+            }
+        }
+        let away = mid - shoulders
+        guard away.length > 0.1, span(mid) < want - 0.005 else { return mid }
+        let rods = blocks + body.bulk(g, h, behind: bar.behind)
+        func fits(_ c: V) -> Bool {
+            (bar.lowest <= 0 || c.z >= bar.lowest)
+                && Body3D.wayOut(c, axis: line.axis, half: bar.length, radius: bar.radius + 0.006, of: rods, front: line.front) == nil
+        }
+        var best = mid
+        for i in 1...30 {
+            let c = mid + away.unit * (0.005 * Double(i))
+            guard span(c) <= want, fits(c) else { break }
+            best = c
+        }
+        return best
+    }
+
+    /// Where the free hand of a one-arm exercise rests on this support: on the thigh of someone
+    /// sitting, on the belly of someone lying back, and hanging otherwise.
+    var rests: PlainStance.Free {
+        switch support {
+        case .seat, .ball: return .lap
+        case .supine: return .belly
+        case .prone, .kneel: return .hang
+        }
+    }
+
     /// The body for one pose, and what its hands hold.
     func solve(_ pose: JointPose) -> (frame: BodyFrame, held: Held) {
         var (g, h, root) = settle(pose)
-        let held = fit(&g, &h, root: root)
+        let held = fit(&g, &h, root: root, pose)
         return (body.made(g, h, floor: 0), held)
     }
 

@@ -15,12 +15,41 @@ enum FreeWeightStagings {
         switch guide.familyID {
         case "deadlift":
             if let floor = FreeWeightDeadliftStaging(guide, body) { return floor }
+            if let hex = FreeWeightTrapBarStaging(guide, body) { return hex }
+            // The pull-through is a hinge of the deadlift family on a low cable.
+            if let through = CablePullThroughStaging(guide, body) { return through }
+            if let standIn = DeadliftStandInStaging(guide, body) { return standIn }
+            if let bell = DeadliftBellStaging(guide, body) { return bell }
+            if let hold = DeadliftIsometricStaging(guide, body) { return hold }
+            if let straddle = DeadliftStraddleStaging(guide, body) { return straddle }
             return FreeWeightHingeStaging(guide, body)
-        case "row": return FreeWeightRowStaging(guide, body)
-        case "overhead-press": return FreeWeightPressStaging(guide, body)
+        case "row":
+            // Both hands on a bar, one arm on a bench, a plank on two dumbbells, or standing at a
+            // band tied to a post or one arm at a cable pulley, or one arm bent over with the
+            // free hand on the thigh or a rack.
+            let rows: [(HowToGuide, Body3D) -> (any BodyStaging)?] = [
+                FreeWeightRowStaging.init, LyingRowStaging.init, OneArmRowStaging.init, RenegadeRowStaging.init,
+                StandingRowStaging.init, BentRowStaging.init, OneArmBentRowStaging.init, Self.kneelingCableRow,
+                RowCableSeats.make, SeatedBandRowStaging.init, SeatedSidesRowStaging.init, ChestCableRowStaging.init,
+                InclineRowStaging.init, RowProxyStaging.init,
+            ]
+            for row in rows { if let staging = row(guide, body) { return staging } }
+            return nil
+        case "overhead-press":
+            return FreeWeightPressStaging(guide, body) ?? FreeWeightLandmineStaging(guide, body) ?? FreeWeightBallPressStaging(guide, body)
+                ?? BandPressStaging(guide, body)
         case "kettlebell-swing": return FreeWeightSwingStaging(guide, body)
         default: return nil
         }
+    }
+
+    /// The kneeling one-arm cable row whose name says it leans forward: on both knees at a low
+    /// pulley, one hand on a stirrup, as the other kneeling one-arm cable rows, with the trunk
+    /// leaned forward as its own keyframes lean it.
+    static func kneelingCableRow(_ guide: HowToGuide, _ body: Body3D) -> (any BodyStaging)? {
+        guard guide.subtypeID == "kneeling-lean", guide.equipment == "cable-stack",
+              guide.exerciseName == "cable kneeling leaning forward one arm row" else { return nil }
+        return SeatedRowGripStaging(guide, body, handle: .single, seat: .knees)
     }
 }
 
@@ -154,9 +183,9 @@ struct FreeWeightLifter: Sendable {
     let thighBulk: BulkRod, shinBulk: BulkRod
 
     /// Feet `stance` either side of the middle with the toes turned out by `turnout` degrees,
-    /// hands `grip` either side of the middle of the weight.
-    init?(_ body: Body3D, _ tool: FreeWeightTool, stance: Double, turnout: Double, grip: Double) {
-        let square = tool == .barbell ? 0.5 : 0
+    /// hands `grip` either side of the middle of the weight. `square` is the handle's slant in the palm, as in `Body3D.grip`.
+    init?(_ body: Body3D, _ tool: FreeWeightTool, stance: Double, turnout: Double, grip: Double, square: Double? = nil) {
+        let square = square ?? (tool == .barbell ? 0.5 : 0)
         guard let r = body.grip("r", radius: tool.gripRadius, square: square),
               let l = body.grip("l", radius: tool.gripRadius, square: square),
               let right = body.footprint("r", x: -stance, y: 0, turnout: turnout),

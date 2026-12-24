@@ -94,7 +94,7 @@ struct BodyPropsTests {
 
     @Test func pulldownBringsTheBarToTheChest() throws {
         let plan = try staged(StarterIDs.pulldown)
-        let first = plan.frame(at: 0), squeeze = plan.frame(at: 0.5)
+        let first = plan.frame(at: 0), squeeze = plan.frame(at: 0.36)
         let ankle = try #require(first.body.heads["foot.r"])
         var bars: [[Double]] = []
         for i in 0...24 {
@@ -207,11 +207,16 @@ struct BodyPropsTests {
                     #expect(off(knuckle, from: handle).along < 0.03, "\(id) \(t) \(s)")
                     #expect(off(tip, from: handle).aside < 0.045, "\(id) \(t) \(s)")
                 }
-                // Closing the hand leaves the arm where the keyframes put it.
-                let own = body.frame(guide, at: t)
-                for bone in ["humerus.r", "ulna.l", "hand.r", "hand.l"] { #expect(f.local[bone] == own.local[bone]) }
-                let wrist = try #require(f.heads["hand.r"]), ownWrist = try #require(PropPlan.raise(own, by: plan.lift).heads["hand.r"])
-                #expect(zip(wrist, ownWrist).allSatisfy { abs($0 - $1) < 1e-9 })
+                // Closing the hand leaves the arm where the keyframes put it on the body (a body
+                // that stands is moved over its feet as a whole).
+                // A hammer grip turns the forearms to neutral; the rest of the arm is the keyframes'.
+                let own = body.frame(Handhold.gripped(Figure.interpolate(guide.keyframes, at: t), guide), contacts: guide.contacts)
+                for bone in ["humerus.r", "ulna.l", "hand.r", "hand.l"] { #expect(f.local[bone] == own.local[bone], "\(id) \(t) \(bone)") }
+                func fromHips(_ frame: BodyFrame) throws -> [Double] {
+                    let w = try #require(frame.heads["hand.r"]), p = try #require(frame.heads["pelvis"])
+                    return zip(w, p).map { $0 - $1 }
+                }
+                #expect(zip(try fromHips(f), try fromHips(own)).allSatisfy { abs($0 - $1) < 1e-9 }, "\(id) \(t)")
             }
         }
     }
@@ -376,8 +381,18 @@ struct BodyPropsTests {
                 seen[key] = 1
                 perFamily[fam] = seen
             }
-            guard let g = catalog.howTo(for: ex) else { continue }
-            let plan = PropPlan(guide: g, body: body)
+            guard var g = catalog.howTo(for: ex) else { continue }
+            // BODY_DUMP_NAME="cable standing overhand face pull" stages the exercise under another name.
+            if let name = ProcessInfo.processInfo.environment["BODY_DUMP_NAME"] { g.exerciseName = name }
+            // BODY_DUMP_KEYS=/path.json tries other keyframes (a JSON list, as in the catalog).
+            if let keys = ProcessInfo.processInfo.environment["BODY_DUMP_KEYS"] {
+                g.keyframes = try JSONDecoder().decode([Keyframe].self, from: Data(contentsOf: URL(fileURLWithPath: keys)))
+            }
+            // BODY_DUMP_CONTACTS="feet" (comma list) goes with other keyframes that stand elsewhere.
+            if let words = ProcessInfo.processInfo.environment["BODY_DUMP_CONTACTS"] {
+                g.contacts = words.split(separator: ",").map(String.init)
+            }
+            g = g.armsInTurn()
             var frames: [[String: Any]] = []
             // BODY_DUMP_FAULTS=1 adds one frame per common mistake after the loop's frames.
             var shots: [(Double, JointPose?)] = times.map { ($0, nil) }
@@ -385,9 +400,55 @@ struct BodyPropsTests {
                 let mistakes = g.steps.flatMap(\.mistakes)
                 shots += mistakes.compactMap { m in m.pose.map { (g.faultT, $0) } }
             }
-            for (t, fault) in shots {
-                let (f, props) = plan.frame(at: t, fault: fault)
+            // BODY_DUMP_KEYPOSES=app plays the postures as the app does (KeyPoses), a number sets
+            // the move time as a part of the loop (0 cuts). BODY_DUMP_VARIATION picks a variation.
+            if let v = ProcessInfo.processInfo.environment["BODY_DUMP_VARIATION"] { g = g.with(variation: v) }
+            let plan = PropPlan(guide: g, body: body)
+            let keyPoses = ProcessInfo.processInfo.environment["BODY_DUMP_KEYPOSES"].map { spec in
+                Double(spec).map { KeyPoses(g.keyframes, blend: $0) } ?? KeyPoses(g)
+            }
+            // BODY_DUMP_POSTURES=1 dumps one frame per posture, in the middle of its hold.
+            var kinds = [String](repeating: "posture", count: shots.count)
+            if ProcessInfo.processInfo.environment["BODY_DUMP_POSTURES"] != nil {
+                let all = KeyPoses(g)
+                shots = all.shots.indices.map { i in
+                    let end = i + 1 < all.shots.count ? all.shots[i + 1].start : 1 + all.shots[0].start
+                    return ((all.shots[i].start + end) / 2, all.shots[i].pose)
+                }
+                kinds = [String](repeating: "posture", count: shots.count)
+                // With BODY_DUMP_FAULTS, each mistake after the postures, on the posture it names.
+                if ProcessInfo.processInfo.environment["BODY_DUMP_FAULTS"] != nil {
+                    for m in g.steps.flatMap(\.mistakes) {
+                        guard let change = m.pose else { continue }
+                        // Where the app shows it: the named posture, else the middle posture's hold.
+                        let t = g.hold(of: m.phase)?.lowerBound ?? g.middleHold
+                        shots.append((t, Figure.applying(change, to: all.pose(at: t))))
+                        kinds.append("mistake")
+                    }
+                }
+                // With BODY_DUMP_MOVES=9, nine frames of the quick move into each posture (for scan_poses.py).
+                if let word = ProcessInfo.processInfo.environment["BODY_DUMP_MOVES"], all.shots.count > 1 {
+                    let count = max(3, Int(word) ?? 9)
+                    let parts = (1...count).map { Double($0) / Double(count + 1) }
+                    for i in all.shots.indices {
+                        let end = i + 1 < all.shots.count ? all.shots[i + 1].start : 1 + all.shots[0].start
+                        for into in parts {
+                            let t = all.shots[i].start + into * min(all.blend, (end - all.shots[i].start) / 2)
+                            shots.append((t, all.pose(at: t)))
+                            kinds.append("move")
+                        }
+                    }
+                }
+            }
+            let posturesOnly = ProcessInfo.processInfo.environment["BODY_DUMP_POSTURES"] != nil
+            for (n, (t, fault)) in shots.enumerated() {
+                let (f, props) = posturesOnly ? plan.frame(fault ?? JointPose(), at: t)
+                    : keyPoses.map { plan.frame($0.pose(at: t), at: t) } ?? plan.frame(at: t, fault: fault)
+                let k = KeyPoses(g).index(at: t.truncatingRemainder(dividingBy: 1)).shot
+                let all = KeyPoses(g).shots, key = all.indices.contains(k) ? all[k].keyframe : nil
                 frames.append([
+                    "phase": key?.phase ?? "", "note": key?.note ?? "",
+                    "kind": kinds.indices.contains(n) ? kinds[n] : "mistake",
                     "t": t,
                     "root": f.root,
                     "heads": f.heads,

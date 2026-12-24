@@ -84,16 +84,33 @@ extension CableKit {
     }
 
     /// The pose with the left arm taken out of the work, for an exercise done with the right
-    /// arm alone: it hangs at the side, straight down however the trunk leans.
-    static func oneArmed(_ pose: JointPose) -> JointPose {
+    /// arm alone. The arm is relaxed at the side and stays where it is on the trunk: a trunk that
+    /// sways a little takes the arm with it, and the left shoulder blade rests while the right
+    /// one works. Bent over (a lean of 30° to 45° eases into it) the arm hangs straight down.
+    /// `rest` is the lean the trunk sways about when it is not upright (see `sway`), so the arm
+    /// hangs straight down in the middle of the sway.
+    static func oneArmed(_ pose: JointPose, rest: Double = 0) -> JointPose {
         var pose = pose
-        let lean = min(60, max(-20, pose.angles["trunk"] ?? 0))
+        let trunk = pose.angles["trunk"] ?? 0
+        let x = min(1, max(0, (abs(trunk) - 30) / 15)), ease = x * x * (3 - 2 * x)
+        // A few degrees back, so that the soft elbow leaves the hand under the shoulder.
+        let lean = min(60, max(-20, trunk)) * ease + (rest - 8) * (1 - ease)
         pose.angles["shoulderFlexL"] = lean
+        pose.angles["scapProtractionL"] = 0
+        pose.angles["scapElevationL"] = 0
+        pose.angles["scapUpRotL"] = max(0, abs(lean) - 30) / 3
         pose.angles["shoulderAbdL"] = 7
         pose.angles["shoulderRotL"] = 0
         pose.angles["elbowFlexL"] = 10
         pose.angles["forearmL"] = 0
         pose.angles["wristExtL"] = 0
         return pose
+    }
+
+    /// The middle of the trunk's lean over the keyframes, no more than a lean back or forward
+    /// that a hanging arm takes up.
+    static func sway(_ keys: [Keyframe]) -> Double {
+        let leans = keys.map { $0.pose.angles["trunk"] ?? 0 }
+        return min(25, max(-25, ((leans.min() ?? 0) + (leans.max() ?? 0)) / 2))
     }
 }

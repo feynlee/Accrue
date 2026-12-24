@@ -75,30 +75,10 @@ enum FloorStagings {
         case ("dead-bug-bird-dog", "bird-dog"):
             guard only("bird dog v 2") else { return nil }
             return FloorProneStaging(guide, body, .birdDog)
-        case ("plank", nil):
-            // The forearm plank held still is the bodyweight group's; these names show what its hips do wrong.
-            guard said.contains("butt"), only("front plank butt form check") else { return nil }
-            return PlankStaging(guide, body)
-        case ("plank", "high-plank"):
-            // On straight arms, held still or with a hand tapping the other shoulder.
-            if only("plank on hands") { return FloorProneStaging(guide, body, .plank(onKnees: false, taps: false)) }
-            if only("shoulder tap") { return FloorProneStaging(guide, body, .plank(onKnees: false, taps: true)) }
-            guard said.contains("kneeling"), only("kneeling plank shoulder tap male") else { return nil }
-            return FloorProneStaging(guide, body, .plank(onKnees: true, taps: true))
-        case ("plank", "bear"):
-            guard only("bear plank") else { return nil }
-            return FloorProneStaging(guide, body, .bear)
-        case ("plank", "reverse"):
-            guard only("reverse plank v 2") else { return nil }
-            return FloorReversePlankStaging(guide, body)
         case ("mountain-climber", "standard"):
             // Feet that slide on a towel run the same way.
             guard only("mountain climber v 2 slide with towel") else { return nil }
             return FloorProneStaging(guide, body, .climber)
-        case ("plank", "hollow"):
-            // Low back pressed down, shoulders and legs just off the floor.
-            guard only("hollow dish hold") else { return nil }
-            return FloorLyingStaging(guide, body, Setup())
         case ("side-plank", nil):
             guard only("side plank bridge v 2 3 lateral with straight legs butt form check") else { return nil }
             return FloorSidePlankStaging(guide, body)
