@@ -9908,18 +9908,18 @@
           ]
         },
         {
-          "id": "lean",
-          "name": "Body pulls back",
-          "looks": "The trunk leans far back to pull the band.",
-          "fix": "Sit still. Move only the foot.",
-          "why": "The body then does the work.",
+          "id": "roll",
+          "name": "Leg rolls outward",
+          "looks": "The knee and the toes turn out to the side.",
+          "fix": "Keep the kneecap pointing straight up.",
+          "why": "The foot then goes to the side and not toward the shin.",
           "phase": "Top",
           "pose": {
-            "trunk": -24
+            "legOut": 38
           },
           "detect": {
-            "metric": "trunk",
-            "bad": "< -35"
+            "metric": "legRoll",
+            "bad": "> 20"
           },
           "refs": [
             "fitwill-10366"
@@ -9931,8 +9931,8 @@
           "t": 0,
           "phase": "Bottom",
           "ankleDorsi": -28,
-          "trunk": -20,
-          "hipFlex": 70,
+          "trunk": -28,
+          "hipFlex": 62,
           "kneeFlex": 8,
           "note": "The band pulls the toes away. The heel is on the floor and the leg is long.",
           "refs": [
@@ -9944,8 +9944,8 @@
           "t": 0.35,
           "phase": "Top",
           "ankleDorsi": 8,
-          "trunk": -20,
-          "hipFlex": 70,
+          "trunk": -28,
+          "hipFlex": 62,
           "kneeFlex": 8,
           "note": "The toes come toward the shin as far as they go. The heel and the knee stay still.",
           "refs": [
@@ -9957,8 +9957,8 @@
           "t": 0.7,
           "phase": "Lower",
           "ankleDorsi": -10,
-          "trunk": -20,
-          "hipFlex": 70,
+          "trunk": -28,
+          "hipFlex": 62,
           "kneeFlex": 8,
           "note": "Halfway back. The band pulls the foot slowly.",
           "refs": [
@@ -9969,8 +9969,8 @@
         {
           "t": 1.0,
           "ankleDorsi": -28,
-          "trunk": -20,
-          "hipFlex": 70,
+          "trunk": -28,
+          "hipFlex": 62,
           "kneeFlex": 8
         }
       ]
@@ -10755,14 +10755,15 @@
           "hipFlex": 95,
           "kneeFlex": 85,
           "toeOut": 20,
+          "kneeOut": 33,
           "heelUp": 0,
           "heelUpL": 0,
           "note": "Feet wide, toes a little out, whole feet down. Hips low and still.",
           "refs": [
             "darebee-squatcalf"
           ],
-          "ankleDorsi": 33,
-          "ankleDorsiL": 33
+          "ankleDorsi": 32,
+          "ankleDorsiL": 32
         },
         {
           "t": 0.25,
@@ -10771,14 +10772,15 @@
           "hipFlex": 95,
           "kneeFlex": 85,
           "toeOut": 20,
+          "kneeOut": 33,
           "heelUp": 30,
           "heelUpL": 0,
           "note": "The right heel goes up onto the ball of the foot. The hips stay at the same height.",
           "refs": [
             "darebee-squatcalf"
           ],
-          "ankleDorsi": 2,
-          "ankleDorsiL": 33
+          "ankleDorsi": 0,
+          "ankleDorsiL": 32
         },
         {
           "t": 0.5,
@@ -10787,14 +10789,15 @@
           "hipFlex": 95,
           "kneeFlex": 85,
           "toeOut": 20,
+          "kneeOut": 33,
           "heelUp": 0,
           "heelUpL": 0,
           "note": "The right heel is down again before the left heel starts.",
           "refs": [
             "darebee-squatcalf"
           ],
-          "ankleDorsi": 33,
-          "ankleDorsiL": 33
+          "ankleDorsi": 32,
+          "ankleDorsiL": 32
         },
         {
           "t": 0.75,
@@ -10803,14 +10806,15 @@
           "hipFlex": 95,
           "kneeFlex": 85,
           "toeOut": 20,
+          "kneeOut": 33,
           "heelUp": 0,
           "heelUpL": 30,
           "note": "The left heel goes up onto the ball of the foot. The hips stay at the same height.",
           "refs": [
             "darebee-squatcalf"
           ],
-          "ankleDorsi": 33,
-          "ankleDorsiL": 2
+          "ankleDorsi": 32,
+          "ankleDorsiL": 0
         },
         {
           "t": 1.0,
@@ -10818,10 +10822,11 @@
           "hipFlex": 95,
           "kneeFlex": 85,
           "toeOut": 20,
+          "kneeOut": 33,
           "heelUp": 0,
           "heelUpL": 0,
-          "ankleDorsi": 33,
-          "ankleDorsiL": 33
+          "ankleDorsi": 32,
+          "ankleDorsiL": 32
         }
       ]
     },
@@ -10943,14 +10948,15 @@
           "hipFlex": 95,
           "kneeFlex": 85,
           "toeOut": 20,
+          "kneeOut": 33,
           "heelUp": 0,
           "heelUpL": 0,
           "note": "Feet wide, toes a little out, whole feet down. Hips low and still.",
           "refs": [
             "darebee-squatcalf"
           ],
-          "ankleDorsi": 26,
-          "ankleDorsiL": 26
+          "ankleDorsi": 25,
+          "ankleDorsiL": 25
         },
         {
           "t": 0.25,
@@ -10959,14 +10965,15 @@
           "hipFlex": 95,
           "kneeFlex": 85,
           "toeOut": 20,
+          "kneeOut": 33,
           "heelUp": 30,
           "heelUpL": 0,
           "note": "The right heel goes up onto the ball of the foot. The hips stay at the same height.",
           "refs": [
             "darebee-squatcalf"
           ],
-          "ankleDorsi": -7,
-          "ankleDorsiL": 26
+          "ankleDorsi": -8,
+          "ankleDorsiL": 25
         },
         {
           "t": 0.5,
@@ -10975,14 +10982,15 @@
           "hipFlex": 95,
           "kneeFlex": 85,
           "toeOut": 20,
+          "kneeOut": 33,
           "heelUp": 0,
           "heelUpL": 0,
           "note": "The right heel is down again before the left heel starts.",
           "refs": [
             "darebee-squatcalf"
           ],
-          "ankleDorsi": 26,
-          "ankleDorsiL": 26
+          "ankleDorsi": 25,
+          "ankleDorsiL": 25
         },
         {
           "t": 0.75,
@@ -10991,14 +10999,15 @@
           "hipFlex": 95,
           "kneeFlex": 85,
           "toeOut": 20,
+          "kneeOut": 33,
           "heelUp": 0,
           "heelUpL": 30,
           "note": "The left heel goes up onto the ball of the foot. The hips stay at the same height.",
           "refs": [
             "darebee-squatcalf"
           ],
-          "ankleDorsi": 26,
-          "ankleDorsiL": -7
+          "ankleDorsi": 25,
+          "ankleDorsiL": -8
         },
         {
           "t": 1.0,
@@ -11006,10 +11015,11 @@
           "hipFlex": 95,
           "kneeFlex": 85,
           "toeOut": 20,
+          "kneeOut": 33,
           "heelUp": 0,
           "heelUpL": 0,
-          "ankleDorsi": 26,
-          "ankleDorsiL": 26
+          "ankleDorsi": 25,
+          "ankleDorsiL": 25
         }
       ]
     },
@@ -11939,7 +11949,7 @@
           "trunk": 2,
           "hipFlex": 0,
           "kneeFlex": 5,
-          "step": -4,
+          "step": 0,
           "lift": 0,
           "heelUp": 0,
           "stepL": 7,
@@ -11951,8 +11961,8 @@
             "runna-walkcalf",
             "musclewiki-walkcalf"
           ],
-          "ankleDorsi": 15,
-          "ankleDorsiL": 28
+          "ankleDorsi": 12,
+          "ankleDorsiL": 27
         },
         {
           "t": 0.5,
@@ -12005,7 +12015,7 @@
           "step": 7,
           "lift": 5,
           "heelUp": 0,
-          "stepL": -4,
+          "stepL": 0,
           "liftL": 0,
           "heelUpL": 0,
           "kneeFlexL": 5,
@@ -12014,8 +12024,8 @@
             "runna-walkcalf",
             "musclewiki-walkcalf"
           ],
-          "ankleDorsi": 28,
-          "ankleDorsiL": 15
+          "ankleDorsi": 27,
+          "ankleDorsiL": 12
         },
         {
           "t": 1.0,
@@ -12191,7 +12201,7 @@
           "trunk": 2,
           "hipFlex": 0,
           "kneeFlex": 5,
-          "step": -4,
+          "step": 0,
           "lift": 0,
           "heelUp": 0,
           "stepL": 7,
@@ -12203,8 +12213,8 @@
             "runna-walkcalf",
             "musclewiki-walkcalf"
           ],
-          "ankleDorsi": 15,
-          "ankleDorsiL": 28
+          "ankleDorsi": 12,
+          "ankleDorsiL": 27
         },
         {
           "t": 0.5,
@@ -12257,7 +12267,7 @@
           "step": 7,
           "lift": 5,
           "heelUp": 0,
-          "stepL": -4,
+          "stepL": 0,
           "liftL": 0,
           "heelUpL": 0,
           "kneeFlexL": 5,
@@ -12266,8 +12276,8 @@
             "runna-walkcalf",
             "musclewiki-walkcalf"
           ],
-          "ankleDorsi": 28,
-          "ankleDorsiL": 15
+          "ankleDorsi": 27,
+          "ankleDorsiL": 12
         },
         {
           "t": 1.0,

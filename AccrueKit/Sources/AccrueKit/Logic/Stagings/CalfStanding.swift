@@ -179,7 +179,7 @@ struct CalfStandStaging: BodyStaging {
         if setup.support != .none, setup.support != .straps, setup.support != .chest {
             // The hands that hold the support close to its size.
             for s in ["r", "l"] where s == "l" || setup.support == .rail || setup.support == .chair {
-                grips?[s] = body.grip(s, radius: radius, square: setup.support == .post ? 0 : 0.6)
+                grips?[s] = body.grip(s, radius: radius, square: setup.support == .post ? 1.6 : 0.6)
             }
         }
         guard let grips else { return nil }
@@ -210,7 +210,7 @@ struct CalfStandStaging: BodyStaging {
             leg.tilt = own("heelUp")
             leg.roll = own("ankleEv") ?? 0
             leg.toesUp = own("toesUp") ?? 0
-            leg.out = a["toeOut"] ?? leg.out
+            leg.out = a["kneeOut"] ?? a["toeOut"] ?? leg.out
             return leg
         }
     }
@@ -325,10 +325,10 @@ struct CalfStandStaging: BodyStaging {
         case .chest:
             // Hands together in front of the chest, palms facing, elbows down and out.
             guard let neck = h["neck"], let thorax = g["thorax"] else { return }
-            let along = thorax * V(0, 0.75, -0.66), up = thorax * V(0, -0.66, 0.75)
+            let along = thorax * V(0, -0.75, -0.66), up = thorax * V(0, -0.66, 0.75)
             for (s, m) in [("r", 1.0), ("l", -1.0)] {
                 guard let grip = grips[s] else { continue }
-                body.clasp(s, grip, at: neck + thorax * V(-m * 0.004, -0.23, -0.16), across: along, fingers: up,
+                body.clasp(s, grip, at: neck + thorax * V(-m * 0.016, -0.23, -0.16), across: along, fingers: up,
                            pole: thorax * V(-m, 0, -0.8), &g, h)
                 if let hand = g["hand.\(s)"] { for (bone, _) in grip.turns { g[bone] = hand } }
             }

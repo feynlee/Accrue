@@ -58,7 +58,7 @@ struct CalfToesStaging: BodyStaging {
             kinds = [.smith]
         case .band:
             // Sitting on the floor, the right leg long and the left knee bent.
-            place = V(0, 0, MachineFit.seat)
+            place = V(0, 0, 0.15)
             let ankle: Double = -Body3D.span(thigh, shin, bend: 8)
             guard let flat = body.footprint("r", x: -hip.x, y: ankle, turnout: 4) else { return nil }
             prints = [flat]
@@ -89,7 +89,7 @@ struct CalfToesStaging: BodyStaging {
     }
 
     /// The ankle joint over the floor when the back of the heel rests on it.
-    static let heelHigh = 0.045
+    static let heelHigh = 0.09
     /// The axle of the lever, beside the heels.
     static let pivotBack = 0.03, pivotHigh = 0.09
 
@@ -120,6 +120,16 @@ struct CalfToesStaging: BodyStaging {
             if off < 0.03 { break }
         }
         return legs
+    }
+
+    /// Open hands on the thighs of a lifter who sits.
+    private func handsOnThighs(_ g: inout [String: M], _ h: [String: V]) {
+        for (s, m) in [("r", 1.0), ("l", -1.0)] {
+            guard let grip = grips[s], let knee = h["shin.\(s)"], let hip = h["femur.\(s)"] else { continue }
+            let along = (knee - hip).unit
+            body.hold(s, grip, at: knee - along * 0.16 + V(0, along.z, -along.y).unit * 0.107, across: V(-m, 0, 0), pole: V(-m * 0.7, 0.6, -0.4), &g, h)
+            if let hand = g["hand.\(s)"] { for (bone, _) in grip.turns { g[bone] = hand } }
+        }
     }
 
     func frame(_ pose: JointPose) -> (body: BodyFrame, props: [PropPiece]) {
@@ -167,9 +177,11 @@ struct CalfToesStaging: BodyStaging {
             // The back of the heel rests on the floor, so the ankle stays in its place while the foot turns.
             if let print = feet.first {
                 var tilt = 80.0
+                // A leg that rolls outward on its heel.
+                let roll = M.axis(V(0, 1, 0), -(a["legOut"] ?? 0))
                 for _ in 0..<8 {
-                    let foot = M.axis(V(0, 0, 1).cross(print.toe), -tilt) * print.turn
-                    body.plant("r", ankle: V(print.ankle.x, print.ankle.y, Self.heelHigh), foot: foot, pole: V(0, 0, 1), &g, h)
+                    let foot = roll * M.axis(V(0, 0, 1).cross(print.toe), -tilt) * print.turn
+                    body.plant("r", ankle: V(print.ankle.x, print.ankle.y, Self.heelHigh), foot: foot, pole: roll * V(0, 0, 1), &g, h)
                     g["toes.r"] = foot
                     let miss: Double = dorsi - CalfStance.dorsi(body, "r", g, body.place(g, root: root))
                     tilt += miss
@@ -181,7 +193,7 @@ struct CalfToesStaging: BodyStaging {
             for (s, m) in [("r", 1.0), ("l", -1.0)] {
                 // The hands on the floor behind the hips.
                 guard let grip = grips[s] else { continue }
-                body.clasp(s, grip, at: V(-m * 0.24, 0.27, 0.014), across: V(m, 0, 0), fingers: V(-m * 0.35, 1, 0).unit, pole: V(-m * 0.3, 1, 0.3), &g, h)
+                body.clasp(s, grip, at: V(-m * 0.24, 0.33, -0.003), across: V(m, 0, 0), fingers: V(-m * 0.35, 1, 0).unit, pole: V(-m * 0.3, 1, 0.3), &g, h)
                 if let hand = g["hand.\(s)"] { for (bone, _) in grip.turns { g[bone] = hand } }
             }
             h = body.place(g, root: root)
@@ -208,11 +220,7 @@ struct CalfToesStaging: BodyStaging {
                 body.plant(s, ankle: ankle, foot: foot, pole: V(-m * 0.02, -0.4, 1), &g, h)
             }
             h = body.place(g, root: root)
-            for (s, m) in [("r", 1.0), ("l", -1.0)] {
-                guard let grip = grips[s] else { continue }
-                body.clasp(s, grip, at: V(-m * 0.25, 0.06, Self.seatHigh + 0.014), across: V(-m, 0, 0), fingers: V(-m * 0.2, -1, 0).unit, pole: V(-m * 0.4, 1, 0.2), &g, h)
-                if let hand = g["hand.\(s)"] { for (bone, _) in grip.turns { g[bone] = hand } }
-            }
+            handsOnThighs(&g, h)
             h = body.place(g, root: root)
             if let ball = h["toes.r"], let ankle = h["foot.r"], let turn = g["foot.r"] {
                 // The handle lies across the top of the foot, behind the toes, and the bell hangs under the sole.
@@ -229,13 +237,7 @@ struct CalfToesStaging: BodyStaging {
                 return (t, h)
             }
             (g, h) = made(toesUp(dorsi, made))
-            for (s, m) in [("r", 1.0), ("l", -1.0)] {
-                // Open hands on the thighs.
-                guard let grip = grips[s], let knee = h["shin.\(s)"], let hip = h["femur.\(s)"] else { continue }
-                let along = (knee - hip).unit
-                body.hold(s, grip, at: knee - along * 0.16 + V(0, along.z, -along.y).unit * 0.107, across: V(-m, 0, 0), pole: V(-m * 0.7, 0.6, -0.4), &g, h)
-                if let hand = g["hand.\(s)"] { for (bone, _) in grip.turns { g[bone] = hand } }
-            }
+            handsOnThighs(&g, h)
             h = body.place(g, root: root)
             if let r = h["toes.r"], let l = h["toes.l"], let turn = g["foot.r"], let first = feet.first {
                 // The padded bar lies on the top of both feet and turns with them about the axle at the heels.
@@ -291,7 +293,7 @@ struct CalfRotaryStaging: BodyStaging {
         p.append(Plan.box(V(0, high.y, 0.025), (0.5, 0.08, 0.05), .metal))
         // The posts of the plate's axle, in line with the ankles.
         for x in [-0.27, 0.27] {
-            p.append(Plan.box(V(x, ankleY, z / 2), (0.05, 0.1, z + 0.08), .metal))
+            p.append(Plan.box(V(x, ankleY, z / 2 + 0.02), (0.05, 0.1, z + 0.04), .metal))
         }
         p.append(Plan.box(V(0, ankleY, 0.025), (0.62, 0.09, 0.05), .metal))
         p += stackFrame(y: ankleY - 0.55, height: 1.35)

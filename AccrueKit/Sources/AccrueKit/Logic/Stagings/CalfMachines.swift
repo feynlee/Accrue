@@ -72,7 +72,7 @@ struct CalfHackStaging: BodyStaging {
 
     static let lean = 30.0, block = 0.08, railX = 0.36, gripRadius = 0.015
     /// How far the front of the chest is in front of the base of the neck, and the shoulder pads above it.
-    static let chest = 0.135, column = 0.09
+    static let chest = 0.165, column = 0.09
 
     let body: Body3D
     let stance: CalfStance
@@ -148,21 +148,21 @@ struct CalfHackStaging: BodyStaging {
         let front = neckY - Self.chest
         // The carriage: the long pad against the chest and belly, its spine, and a pad on each shoulder.
         var p = [Plan.box(at(V(0, front - 0.035, neck.z - 0.36)), (0.34, 0.07, 0.56), x: x, z: up, .pad),
-                 Plan.box(at(V(0, front - 0.1, neck.z - 0.3)), (2 * Self.railX + 0.08, 0.05, 0.1), x: x, z: up, .metal)]
+                 Plan.box(at(V(0, front - 0.1, neck.z - 0.44)), (2 * Self.railX + 0.08, 0.05, 0.1), x: x, z: up, .metal)]
         for (s, m) in [("r", 1.0), ("l", -1.0)] {
             let pad = V(-m * 0.15, neck.y + 0.01, shoulder)
             p.append(Plan.box(at(pad + V(0, 0, 0.035)), (0.11, 0.18, 0.07), x: x, z: up, .pad))
             let high = pad + V(0, -0.02, 0.085), hang = V(-m * 0.15, front - 0.1, shoulder + 0.085)
             p.append(Plan.rod(at(high), at(hang), 0.02, .metal))
-            p.append(Plan.rod(at(hang), at(V(hang.x, front - 0.1, neck.z - 0.3)), 0.02, .metal))
-            // The grips stand out beside the shoulder pads.
-            let grip = V(-m * 0.27, front - 0.06, shoulder - 0.06)
+            p.append(Plan.rod(at(hang), at(V(hang.x, front - 0.1, neck.z - 0.44)), 0.02, .metal))
+            // The grips hang beside the chest, level with the elbows, so the forearms come to them straight.
+            let grip = V(-m * 0.27, front - 0.06, shoulder - 0.24)
             p.append(Plan.rod(at(V(grip.x, grip.y, hang.z)), at(grip - V(0, 0, 0.07)), Self.gripRadius, .dark))
             p.append(Plan.rod(at(V(grip.x, grip.y, hang.z)), at(hang), 0.014, .metal))
             if let hand = grips[s] {
                 body.hold(s, hand, at: grip, across: V(0, 0, -1), pole: V(-m * 0.5, 0.2, -1), &g, h)
             }
-            let sleeve = V(m * Self.railX, front - 0.16, neck.z - 0.3)
+            let sleeve = V(m * Self.railX, front - 0.16, neck.z - 0.44)
             p.append(Plan.rod(at(sleeve - V(0, 0, 0.14)), at(sleeve + V(0, 0, 0.14)), 0.04, .dark))
             let horn = sleeve + V(m * 0.05, 0, 0)
             p.append(Plan.rod(at(horn), at(horn + V(m * 0.2, 0, 0)), 0.025, .metal))
@@ -270,12 +270,12 @@ struct CalfDonkeyStaging: BodyStaging {
         for (s, m) in [("r", 1.0), ("l", -1.0)] {
             guard let elbow = elbows[s] else { continue }
             // The forearms lie flat on the pad and point forward, palms down.
-            body.restForearm(s, elbow: elbow, along: V(m * 0.25, -1, 0).unit, &g, h)
+            body.restForearm(s, elbow: elbow, along: V(m * 0.25, -1, -0.07).unit, &g, h)
         }
         h = body.place(g, root: root)
         var p: [PropPiece] = []
         if weighted, let pelvis = h["pelvis"], let turn = g["pelvis"] {
-            let out = turn * V(0, 1, 0), at = pelvis + turn * V(0, 0, 0.1) + out * 0.125
+            let out = turn * V(0, 1, 0), at = pelvis + turn * V(0, 0, 0.1) + out * 0.155
             p.append(Plan.disc(at, axis: out, radius: 0.16, thickness: 0.035, .plate))
             p.append(Plan.disc(at, axis: out, radius: 0.03, thickness: 0.042, .metal))
         }

@@ -6,7 +6,7 @@ extension Body3D {
         let m = s == "r" ? 1.0 : -1.0
         guard let r = h["femur.r"], let l = h["femur.l"], let turn = g["pelvis"] else { return }
         let hip = (r + l) * 0.5
-        hold(s, grip, at: hip + turn * V(-m * 0.195, -0.02, 0.13), across: turn * V(-m * 0.45, 0.1, -1).unit, pole: turn * V(-m, 0.7, 0.1), &g, h)
+        hold(s, grip, at: hip + turn * V(-m * 0.195, -0.02, 0.13), across: turn * V(-m * 0.3, 0.55, -0.85).unit, pole: turn * V(-m, 0.7, 0.1), &g, h)
         if let hand = g["hand.\(s)"] { for (bone, _) in grip.turns { g[bone] = hand } }
     }
 }

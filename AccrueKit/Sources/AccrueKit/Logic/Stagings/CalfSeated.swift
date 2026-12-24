@@ -41,7 +41,7 @@ struct CalfSeatedStaging: BodyStaging {
     ]
 
     static let blockTop = 0.1, underHips = 0.095, overThigh = 0.095, barGrip = 0.27, railX = 0.62
-    static let plateRadius = 0.17, plateThick = 0.03
+    static let plateRadius = 0.14, plateThick = 0.03
 
     let body: Body3D
     let setup: Setup
@@ -178,7 +178,7 @@ struct CalfSeatedStaging: BodyStaging {
         case .plate:
             // The plate lies flat on both thighs (or on the working one), a hand on each side.
             let ahead = along("r"), up = V(0, ahead.z, -ahead.y).unit
-            var mid = onThigh("r", back: 0.17) + up * (Self.plateThick / 2)
+            var mid = onThigh("r", back: 0.13) + up * (Self.plateThick / 2 + 0.008)
             if !setup.single { mid.x = 0 }
             p.append(Plan.disc(mid, axis: up, radius: Self.plateRadius, thickness: Self.plateThick, .plate))
             p.append(Plan.disc(mid, axis: up, radius: 0.03, thickness: Self.plateThick + 0.006, .metal))

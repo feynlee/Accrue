@@ -274,13 +274,13 @@ struct MachineLegPressStaging: BodyStaging {
         if abs(push.z) < 0.1 {
             let y = (base + push * to).y - 0.12
             p.append(Plan.box(V(0, y, 0.6), (0.3, 0.14, 1.2), .dark))
-            p.append(Plan.box(V(0, y, 0.6), (0.4, 0.06, 1.24), .metal))
+            p.append(Plan.box(V(0, y, 0.6), (0.4, 0.06, 1.2), .metal))
         }
         // A post beside each hip to hold on to.
         for (s, m) in [("r", 1.0), ("l", -1.0)] {
             guard let at = handles[s] else { continue }
-            // On the upright seat of a squat machine the grip is square to the back pad, so that the wrist is straight.
-            if setup.rise < 0 {
+            // On the seat of a squat machine or a calf press the grip is square to the back pad, so that the wrist is straight.
+            if setup.rise < 0 || setup.calves {
                 let foot = at - rest.out * ((at - rest.hip).dot(rest.out) + MachineFit.back + 0.035)
                 p.append(Plan.rod(at - rest.out * 0.065, at + rest.out * 0.065, gripRadius, .dark))
                 p.append(Plan.rod(at - rest.out * 0.065, foot, 0.012, .metal))
@@ -332,7 +332,7 @@ struct MachineLegPressStaging: BodyStaging {
         h = body.place(g, root: root)
         for (s, m) in [("r", 1.0), ("l", -1.0)] {
             guard let grip = grips[s], let at = handles[s] else { continue }
-            body.hold(s, grip, at: at, across: setup.rise < 0 ? rest.out * -1 : toes * -1, pole: V(-m * 0.5, 1, -0.6), &g, h)
+            body.hold(s, grip, at: at, across: setup.rise < 0 || setup.calves ? rest.out * -1 : toes * -1, pole: V(-m * 0.5, 1, -0.6), &g, h)
         }
         h = body.place(g, root: root)
         return (body.made(g, h, floor: 0), travel)
