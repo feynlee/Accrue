@@ -48,7 +48,14 @@ struct PostureStaging: BodyStaging {
     static let pronePosts = (front: 0.04, back: -0.1)
     /// How high the middle of a knee is above the floor it kneels on, and the ankle of a foot
     /// that lies behind it on its instep; and how far that foot is turned over (degrees).
-    static let kneePad = 0.055, instep = 0.05, footOver = 172.0
+    /// The ankle points about 50 degrees, so the toes come down to the floor too.
+    static let kneePad = 0.076, instep = 0.071, footOver = 144.0
+    /// How much nearer to the floor the middle of the knee comes when the hips sit back behind it, for
+    /// each metre: the thigh rolls the skin of the knee off the floor.
+    static let kneeRoll = 0.026
+
+    /// How high the middle of a kneeling knee is when the hip is `back` behind it.
+    static func kneeHeight(back: Double) -> Double { kneePad - kneeRoll * max(0, back) }
 
     let body: Body3D
     /// The plain picture of the same exercise: how its hands hold, and what they hold.

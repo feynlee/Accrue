@@ -94,7 +94,7 @@ struct BodyPropsTests {
 
     @Test func pulldownBringsTheBarToTheChest() throws {
         let plan = try staged(StarterIDs.pulldown)
-        let first = plan.frame(at: 0), squeeze = plan.frame(at: 0.5)
+        let first = plan.frame(at: 0), squeeze = plan.frame(at: 0.36)
         let ankle = try #require(first.body.heads["foot.r"])
         var bars: [[Double]] = []
         for i in 0...24 {

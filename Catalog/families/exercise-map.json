@@ -34,7 +34,8 @@
   "equipment": "cable-stack",
   "mods": {
    "side": "alternating"
-  }
+  },
+  "subtype": "alternating"
  },
  "0009": {
   "family": "dip",
@@ -1038,7 +1039,8 @@
  "0153": {
   "family": "lat-pulldown",
   "name": "cable cross-over lateral pulldown",
-  "equipment": "cable-stack"
+  "equipment": "cable-stack",
+  "subtype": "crossover"
  },
  "0154": {
   "family": "rear-delt-fly",
@@ -1209,7 +1211,8 @@
  "0177": {
   "family": "lat-pulldown",
   "name": "cable lateral pulldown (with rope attachment)",
-  "equipment": "cable-stack"
+  "equipment": "cable-stack",
+  "subtype": "rope"
  },
  "0178": {
   "family": "lateral-raise",
@@ -1407,7 +1410,8 @@
  "0205": {
   "family": "lat-pulldown",
   "name": "cable rear pulldown",
-  "equipment": "cable-stack"
+  "equipment": "cable-stack",
+  "subtype": "behind-neck"
  },
  "0206": {
   "family": "biceps-curl",
@@ -1602,13 +1606,13 @@
   }
  },
  "0232": {
-  "family": "lat-pulldown",
+  "family": "pullover",
   "name": "cable standing pulldown (with rope)",
-  "subtype": "kneeling",
   "equipment": "cable-stack",
   "mods": {
    "position": "standing"
-  }
+  },
+  "subtype": "straight-arm-pulldown"
  },
  "0233": {
   "family": "rear-delt-fly",
@@ -1693,7 +1697,7 @@
   "equipment": "cable-stack"
  },
  "0244": {
-  "family": "lat-pulldown",
+  "family": "woodchop-rotation",
   "name": "cable twisting pull",
   "equipment": "cable-stack"
  },
@@ -1703,7 +1707,8 @@
   "equipment": "cable-stack",
   "mods": {
    "grip": "underhand"
-  }
+  },
+  "subtype": "underhand"
  },
  "0246": {
   "family": "upright-row",
@@ -3890,7 +3895,8 @@
  "0579": {
   "family": "lat-pulldown",
   "name": "lever front pulldown",
-  "equipment": "machine"
+  "equipment": "machine",
+  "subtype": "lever"
  },
  "0580": {
   "family": "shrug",
@@ -4476,7 +4482,8 @@
   "equipment": "machine",
   "mods": {
    "grip": "underhand"
-  }
+  },
+  "subtype": "lever-underhand"
  },
  "0674": {
   "family": "pull-up",
@@ -5276,7 +5283,8 @@
  "0818": {
   "family": "lat-pulldown",
   "name": "twin handle parallel grip lat pulldown",
-  "equipment": "cable-stack"
+  "equipment": "cable-stack",
+  "subtype": "neutral"
  },
  "0820": {
   "family": "side-plank",
@@ -5716,7 +5724,7 @@
  "0905": {
   "family": "lat-pulldown",
   "name": "band kneeling pulldown",
-  "subtype": "kneeling",
+  "subtype": "band-kneeling",
   "equipment": "band",
   "mods": {
    "position": "kneeling"
@@ -6052,7 +6060,7 @@
  "0974": {
   "family": "lat-pulldown",
   "name": "band close-grip pulldown",
-  "subtype": "kneeling",
+  "subtype": "band-close",
   "equipment": "band",
   "mods": {
    "grip": "close"
@@ -6113,7 +6121,7 @@
  "0983": {
   "family": "lat-pulldown",
   "name": "band kneeling one arm pulldown",
-  "subtype": "kneeling",
+  "subtype": "band-one-arm",
   "equipment": "band",
   "mods": {
    "position": "kneeling",
@@ -6660,7 +6668,7 @@
  "1013": {
   "family": "lat-pulldown",
   "name": "band underhand pulldown",
-  "subtype": "kneeling",
+  "subtype": "band-underhand",
   "equipment": "band",
   "mods": {
    "grip": "underhand"
@@ -7202,7 +7210,8 @@
   "equipment": "cable-stack",
   "mods": {
    "grip": "close"
-  }
+  },
+  "subtype": "close"
  },
  "1048": {
   "family": "rear-delt-fly",
@@ -7232,7 +7241,8 @@
   "equipment": "cable-stack",
   "mods": {
    "grip": "close"
-  }
+  },
+  "subtype": "underhand-close"
  },
  "1051": {
   "family": "stretch-spine",
@@ -9623,7 +9633,8 @@
   "mods": {
    "side": "single",
    "grip": "underhand"
-  }
+  },
+  "subtype": "lever-one-arm-underhand"
  },
  "1131": {
   "family": "lunge-split-squat",
@@ -10582,7 +10593,8 @@
   "equipment": "cable-stack",
   "mods": {
    "side": "single"
-  }
+  },
+  "subtype": "one-arm"
  },
  "1205": {
   "family": "row",
@@ -11444,7 +11456,8 @@
   "equipment": "cable-stack",
   "mods": {
    "grip": "wide"
-  }
+  },
+  "subtype": "behind-neck"
  },
  "1326": {
   "family": "pull-up",
@@ -11502,7 +11515,7 @@
   }
  },
  "1332": {
-  "family": "lat-pulldown",
+  "family": "back-extension",
   "name": "exercise ball alternating arm ups",
   "equipment": "stability-ball",
   "mods": {
@@ -11610,7 +11623,8 @@
   "mods": {
    "side": "single",
    "grip": "wide"
-  }
+  },
+  "subtype": "lever-one-arm"
  },
  "1348": {
   "family": "row",
@@ -11661,11 +11675,12 @@
   "equipment": "medicine-ball"
  },
  "1355": {
-  "family": "lat-pulldown",
+  "family": "stretch-chest-shoulder",
   "name": "one arm against wall",
   "mods": {
    "side": "single"
-  }
+  },
+  "subtype": "overhead"
  },
  "1356": {
   "family": "row",
@@ -13550,9 +13565,10 @@
   "equipment": "cable-stack"
  },
  "1638": {
-  "family": "lat-pulldown",
+  "family": "biceps-curl",
   "name": "cable pulldown bicep curl",
-  "equipment": "cable-stack"
+  "equipment": "cable-stack",
+  "subtype": "overhead"
  },
  "1639": {
   "family": "biceps-curl",
@@ -15077,7 +15093,8 @@
  "1863": {
   "family": "lat-pulldown",
   "name": "lever cable rear pulldown",
-  "equipment": "machine"
+  "equipment": "machine",
+  "subtype": "behind-neck"
  },
  "1864": {
   "family": "crunch-sit-up",
@@ -15129,7 +15146,8 @@
  "1870": {
   "family": "lat-pulldown",
   "name": "lever lateral pulldown (plate loaded)",
-  "equipment": "machine"
+  "equipment": "machine",
+  "subtype": "lever"
  },
  "1871": {
   "family": "dip",
@@ -16734,7 +16752,8 @@
   "equipment": "cable-stack",
   "mods": {
    "grip": "wide"
-  }
+  },
+  "subtype": "wide"
  },
  "2292": {
   "family": "rear-delt-fly",
@@ -16931,7 +16950,8 @@
  "2330": {
   "family": "lat-pulldown",
   "name": "cable lat pulldown full range of motion",
-  "equipment": "cable-stack"
+  "equipment": "cable-stack",
+  "subtype": "full-range"
  },
  "2331": {
   "family": "elliptical",
@@ -17578,7 +17598,8 @@
   "equipment": "cable-stack",
   "mods": {
    "grip": "wide"
-  }
+  },
+  "subtype": "behind-neck"
  },
  "2555": {
   "family": "hip-thrust-bridge",
@@ -17686,7 +17707,8 @@
  "2616": {
   "family": "lat-pulldown",
   "name": "cable lateral pulldown with v-bar",
-  "equipment": "cable-stack"
+  "equipment": "cable-stack",
+  "subtype": "v-bar"
  },
  "2656": {
   "family": "biceps-curl",
@@ -17752,7 +17774,8 @@
   "equipment": "machine",
   "mods": {
    "grip": "wide"
-  }
+  },
+  "subtype": "lever"
  },
  "2666": {
   "family": "calf-raise",
@@ -17999,7 +18022,8 @@
   "equipment": "machine",
   "mods": {
    "grip": "underhand"
-  }
+  },
+  "subtype": "lever-underhand"
  },
  "2737": {
   "family": "glute-kickback",
@@ -19594,7 +19618,7 @@
  "3116": {
   "family": "lat-pulldown",
   "name": "band fixed back underhand pulldown",
-  "subtype": "kneeling",
+  "subtype": "band-underhand",
   "equipment": "band",
   "mods": {
    "grip": "underhand"
@@ -19603,7 +19627,7 @@
  "3117": {
   "family": "lat-pulldown",
   "name": "band fixed back close grip pulldown",
-  "subtype": "kneeling",
+  "subtype": "band-close",
   "equipment": "band",
   "mods": {
    "grip": "close"
@@ -20557,7 +20581,7 @@
  "3326": {
   "family": "lat-pulldown",
   "name": "band alternate lat pulldown with twist",
-  "subtype": "kneeling",
+  "subtype": "band-kneeling",
   "equipment": "band",
   "mods": {
    "side": "alternating"
@@ -20758,7 +20782,8 @@
  "3358": {
   "family": "lat-pulldown",
   "name": "cable parallel grip lat pulldown on floor",
-  "equipment": "cable-stack"
+  "equipment": "cable-stack",
+  "subtype": "neutral"
  },
  "3359": {
   "family": "bench-press",
@@ -21945,7 +21970,8 @@
   "equipment": "cable-stack",
   "mods": {
    "side": "single"
-  }
+  },
+  "subtype": "one-arm"
  },
  "3564": {
   "family": "stretch-chest-shoulder",
@@ -25278,7 +25304,7 @@
  "4144": {
   "family": "lat-pulldown",
   "name": "band bent over lat pulldown",
-  "subtype": "kneeling",
+  "subtype": "band-bent-over",
   "equipment": "band",
   "mods": {
    "position": "bent-over"
@@ -25785,7 +25811,8 @@
   "equipment": "cable-stack",
   "mods": {
    "grip": "wide"
-  }
+  },
+  "subtype": "neutral-wide"
  },
  "4218": {
   "family": "squat",
@@ -26442,7 +26469,7 @@
  "4358": {
   "family": "lat-pulldown",
   "name": "band kneeling lat pulldown",
-  "subtype": "kneeling",
+  "subtype": "band-kneeling",
   "equipment": "band",
   "mods": {
    "position": "kneeling"
@@ -29769,7 +29796,7 @@
  "4948": {
   "family": "lat-pulldown",
   "name": "cable kneeling one arm lat pulldown",
-  "subtype": "kneeling",
+  "subtype": "kneeling-one-arm",
   "equipment": "cable-stack",
   "mods": {
    "position": "kneeling",
@@ -30716,7 +30743,8 @@
   "equipment": "cable-stack",
   "mods": {
    "grip": "underhand"
-  }
+  },
+  "subtype": "underhand"
  },
  "5124": {
   "family": "lateral-hop-skater",
@@ -31411,7 +31439,8 @@
  "5326": {
   "family": "lat-pulldown",
   "name": "lever multy mode rope lat pulldown",
-  "equipment": "machine"
+  "equipment": "machine",
+  "subtype": "lever"
  },
  "5327": {
   "family": "deadlift",
@@ -32153,7 +32182,7 @@
  "5581": {
   "family": "lat-pulldown",
   "name": "cable kneeling single lat pulldown",
-  "subtype": "kneeling",
+  "subtype": "kneeling-one-arm",
   "equipment": "cable-stack",
   "mods": {
    "position": "kneeling",
@@ -33256,9 +33285,8 @@
   "name": "twisting crunch v. 2"
  },
  "6017": {
-  "family": "lat-pulldown",
-  "name": "stepback pulldown",
-  "subtype": "kneeling"
+  "family": "lunge-split-squat",
+  "name": "stepback pulldown"
  },
  "6019": {
   "family": "back-extension",
@@ -34216,7 +34244,8 @@
   "equipment": "machine",
   "mods": {
    "position": "seated"
-  }
+  },
+  "subtype": "lever"
  },
  "6358": {
   "family": "wrist-forearm",
@@ -34308,7 +34337,8 @@
  "6392": {
   "family": "lat-pulldown",
   "name": "cable lateral pulldown with mag grip",
-  "equipment": "cable-stack"
+  "equipment": "cable-stack",
+  "subtype": "neutral"
  },
  "6406": {
   "family": "biceps-curl",
@@ -34358,7 +34388,7 @@
  "6437": {
   "family": "lat-pulldown",
   "name": "resistance band shoulder adduction",
-  "subtype": "kneeling",
+  "subtype": "band-one-arm",
   "equipment": "band"
  },
  "6438": {
@@ -35271,7 +35301,8 @@
  "6881": {
   "family": "lat-pulldown",
   "name": "lever cross lat pulldown",
-  "equipment": "machine"
+  "equipment": "machine",
+  "subtype": "lever"
  },
  "6890": {
   "family": "overhead-press",
@@ -36123,7 +36154,8 @@
   "equipment": "cable-stack",
   "mods": {
    "grip": "neutral"
-  }
+  },
+  "subtype": "neutral"
  },
  "7584": {
   "family": "pallof-anti-rotation",
@@ -37590,7 +37622,8 @@
   "equipment": "cable-stack",
   "mods": {
    "grip": "wide"
-  }
+  },
+  "subtype": "neutral-wide"
  },
  "9310": {
   "family": "calf-raise",

@@ -254,10 +254,11 @@ struct BenchUprightStaging: BodyStaging {
             }
         }
         if kneel {
-            // Tall kneeling: thighs upright, shins and toes on the floor.
-            for (key, value) in [("hipFlex", 0.0), ("kneeFlex", 95), ("hipFlexL", 0), ("kneeFlexL", 95), ("ankleDorsi", -30)] {
-                pose.angles[key] = value
-            }
+            // Tall kneeling: the thighs upright, the trunk only a little into the press.
+            for key in ["hipFlex", "hipFlexL"] { pose.angles[key] = 0 }
+            pose.angles["trunk"] = (pose.angles["trunk"] ?? 0) - Self.taller
+            let (g, root) = onKnees(body.rotations(pose))
+            return (g, body.place(g, root: root))
         }
         if oneLeg {
             // The left foot lifted off the floor behind.
@@ -268,7 +269,7 @@ struct BenchUprightStaging: BodyStaging {
             let (g, h, _) = chair.sit(pose)
             return (g, h)
         }
-        let contacts = kneel ? ["knees", "toes"] : load == .straps ? [oneLeg ? "right toes" : "toes"] : ["feet"]
+        let contacts = load == .straps ? [oneLeg ? "right toes" : "toes"] : ["feet"]
         let p = body.posed(pose, contacts: contacts)
         if load == .straps {
             // The toes stay in one place on the floor, and the body pivots on them as it leans.
@@ -284,6 +285,29 @@ struct BenchUprightStaging: BodyStaging {
         guard let pelvis = p.h["pelvis"] else { return (p.g, p.h) }
         let shift = V(-pelvis.x, -pelvis.y, -(p.floor ?? 0))
         return (p.g, p.h.mapValues { $0 + shift })
+    }
+
+    /// How high the middle of the knee is, and the ankle above the tucked toes; how far the foot is tipped
+    /// onto its ball (degrees). The toes lie flat, bent back under it.
+    static let kneeUp = PostureStaging.kneePad + 0.003, tuckedAnkle = 0.142, tucked = 62.0
+    /// How much less a kneeling trunk leans than one that stands in the same press (degrees).
+    static let taller = 8.0
+
+    /// Tall kneeling: the hips over the knees, the skin of the knees on the floor, the toes tucked, the heels up.
+    func onKnees(_ turns: [String: M]) -> (g: [String: M], root: V) {
+        var g = turns
+        let rel = body.place(g, root: V(0, 0, 0))
+        guard let rHip = body.head["femur.r"], let rKnee = body.head["shin.r"], let rAnkle = body.head["foot.r"],
+              let hip = rel["femur.r"] else { return (g, V(0, 0, 0)) }
+        let thigh = (rKnee - rHip).length, shin = (rAnkle - rKnee).length, rise = Self.tuckedAnkle - Self.kneeUp
+        let root = V(0, 0, Self.kneeUp + thigh - hip.z), h = rel.mapValues { $0 + root }
+        for s in ["r", "l"] {
+            guard let hip = h["femur.\(s)"] else { continue }
+            let knee = hip - V(0, 0, thigh), ankle = knee + V(0, (shin * shin - rise * rise).squareRoot(), rise)
+            body.plant(s, ankle: ankle, foot: M.x(Self.tucked), pole: (knee - (hip + ankle) * 0.5).unit, &g, h)
+            g["toes.\(s)"] = .identity
+        }
+        return (g, root)
     }
 
     /// Side `s`'s hand beside the chest and at arms' length, on the press's line.

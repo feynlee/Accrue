@@ -348,14 +348,6 @@ struct MachinePressStaging: BodyStaging {
             // A high row pulls down from above the head, a low row up from below the chest.
             if words.contains("high") { (setup.pitch, setup.near, setup.drop) = (40, 0.14, 0.1) }
             if words.contains("low") { (setup.pitch, setup.drop, setup.plateUp) = (-15, 0.22, 4) }
-        case "lat-pulldown":
-            guard guide.subtypeID == nil, words.contains("pulldown"),
-                  words.isSubset(of: ["lever", "machine", "front", "lat", "lateral", "wide", "pulldown", "reverse", "grip",
-                                      "plate", "loaded", "one", "arm", "single"]) else { return nil }
-            // Under the thigh pads, the handles come down from overhead to in front of the chin.
-            (setup.pull, setup.lean, setup.pitch, setup.near, setup.drop) = (true, 0, 80, 0.08, 0.17)
-            setup.half = words.contains("wide") ? 0.36 : 0.3
-            if words.contains("reverse") { (setup.under, setup.half) = (true, 0.22) }
         default: return nil
         }
         setup.single = !words.isDisjoint(with: ["one", "single", "unilateral", "alternating"])
