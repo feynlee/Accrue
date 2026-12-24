@@ -760,7 +760,8 @@ def judge(e):
                 continue
             flag("prop_prop", d, f, f"{a['what']}#{i} {d} cm into {b['what']}#{j}")
     moves = [m for m in e["more"] if m["kind"] == "move"]
-    of_move = {id(m): (F[i // 3], F[i // 3 - 1]) for i, m in enumerate(moves)} if len(moves) == 3 * len(F) else {}
+    per = len(moves) // len(F) if F and len(moves) % len(F) == 0 else 0      # pictures of each move
+    of_move = {id(m): (F[i // per], F[i // per - 1]) for i, m in enumerate(moves)} if per else {}
     for f in F + e["more"]:
         where = {"mistake": "mistake at ", "move": "move into "}.get(f.get("kind"), "") + (f["phase"] or "-")
         if "kind" in f:                                       # the postures have this check above
@@ -822,7 +823,7 @@ def judge(e):
                 out.append(["note", "turn", f["phase"] or "-", f"{s} hand turns {v} deg (the exercise says that it turns)", v])
             else:
                 flag("turn", v, f, f"{s} hand turns {v} deg on the same handle since the posture before")
-            for m in moves[3 * n:3 * n + 3] if len(moves) == 3 * len(F) else []:
+            for m in moves[per * n:per * n + per]:
                 h = m["hands"][s]
                 v = min(turned(a["turn"], h["turn"]) + turned(h["turn"], b["turn"]) - turned(a["turn"], b["turn"]),
                         between(a["palm"], h["palm"]) + between(h["palm"], b["palm"]) - between(a["palm"], b["palm"]))

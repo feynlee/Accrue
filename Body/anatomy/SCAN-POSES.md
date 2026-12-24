@@ -22,7 +22,7 @@ second Docker daemon. It changes nothing in the repository.
 `REUSE=1` keeps the old dump, so do not use it after a change to the poses.
 
 With a dump of your own (it needs `BODY_DUMP_POSTURES=1`; `BODY_DUMP_FAULTS=1` adds the mistake
-pictures and `BODY_DUMP_MOVES=1` three frames of each quick move, for the checks that also run on them):
+pictures and `BODY_DUMP_MOVES=9` nine frames of each quick move, for the checks that also run on them):
 
     /tmp/claude-0/body/.venv/bin/python $T/scan_poses.py Accrue/Body/Body.usdz dump.json \
         --map Catalog/families/exercise-map.json --pending Catalog/families/demo-pending.json \
@@ -182,7 +182,7 @@ A ball with unequal sides (the dome of a balance trainer) is measured as an elli
 
 ## Body below the floor (`floor`)
 
-The scan measures the lowest point of the skin in each posture, in each mistake picture and in the three pictures of each
+The scan measures the lowest point of the skin in each posture, in each mistake picture and in the nine pictures of each
 move. The limits are the same: 1 cm WARN, 3 cm FAIL. In a move a free foot goes from one place to another in 0.25 s, and it
 can go through the floor when both postures are right. The usual causes are a free foot that still counts as a support,
 a foot that moves in a straight line, and a mistake `pose` that is added to a leg in the air.
