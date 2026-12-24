@@ -578,7 +578,10 @@ extension LegLoad {
             return [V(h["pelvis"]?.x ?? 0, mid.y, mid.z)]
         case .sandbag:
             // A bear hug: both arms round the bag, one hand over the other on its far side.
-            let mid = neck + thorax * Self.bagAtChest
+            // A back that rounds folds over the bag: the bag moves forward, off the belly.
+            let hugged = neck + thorax * Self.bagAtChest
+            let along = [-1, -0.75, -0.5, 0, 0.5].map { thorax * V(0, 0, $0 * Self.bagHalf) }
+            let mid = hugged + body.offTrunk(along.map { hugged + $0 }, Self.bagRadius - 0.015, toward: thorax * V(0, -1, 0), g, h)
             for (s, m) in sides {
                 guard let grip = grips[s] else { continue }
                 let point = mid + thorax * V(-m * 0.045, -Self.bagRadius - 0.012, m * 0.035 - 0.02)
@@ -760,7 +763,13 @@ extension LegLoad {
                 let reach = body.reach(s, grip, bend: 5), dx = shoulder.x - (shoulders.x - m * half)
                 low = min(low, shoulder.z - max(0.04, reach * reach - dx * dx).squareRoot())
             }
-            let mid = V(shoulders.x, shoulders.y, low)
+            var mid = V(shoulders.x, shoulders.y, low)
+            // When the hips go up first, the back of the frame meets the thighs: the arms slope back a little.
+            let back = CarryStaging.behindThighs(mid, h)
+            if back > 0 {
+                let drop = shoulders.z - low
+                mid = V(mid.x, mid.y + back, shoulders.z - max(0.04, drop * drop - back * back).squareRoot())
+            }
             for (s, m) in sides {
                 guard let grip = grips[s] else { continue }
                 body.hold(s, grip, at: V(mid.x - m * half, mid.y, mid.z), across: V(0, 1, 0), pole: V(-m * 0.3, 1, 0), &g, h)

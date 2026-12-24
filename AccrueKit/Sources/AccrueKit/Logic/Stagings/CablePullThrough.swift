@@ -65,6 +65,9 @@ struct CablePullThroughStaging: BodyStaging {
     /// hands are nearest the pulley.
     private(set) var slack = 0.0
 
+    /// How much further down the hips press the rope when the trunk leans back on the knees.
+    static let kneelPushed = 0.025
+
     init?(_ guide: HowToGuide, _ body: Body3D) {
         let words = CableStagings.words(guide.exerciseName)
         let kneel = guide.subtypeID == "kneeling-pull-through"
@@ -201,7 +204,9 @@ struct CablePullThroughStaging: BodyStaging {
                                      thumbsIn: false, most: kneel ? Self.kneelWrist : 35, &g, h, root: root)
         h = body.place(g, root: root)
         guard kneel else { return Layout(frame: body.made(g, h, floor: 0), hands: hands, run: held.run, eye: held.eye, rim: held.rim) }
-        let eye = held.eye - V(0, 0, Self.kneelPress)
+        // Hips pushed forward (a mistake) press the rope further down.
+        let pushed = Self.kneelPushed * min(1, max(0, -(pose.angles["trunk"] ?? 0) / 10))
+        let eye = held.eye - V(0, 0, Self.kneelPress + pushed)
         return Layout(frame: body.made(g, h, floor: 0), hands: hands, run: held.run, eye: eye,
                       rim: pulley + (eye - pulley).unit * CableKit.wheel)
     }

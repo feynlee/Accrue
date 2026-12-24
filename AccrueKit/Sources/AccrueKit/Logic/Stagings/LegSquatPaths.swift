@@ -230,7 +230,8 @@ enum LegPath: Sendable, Equatable {
     /// Where a bar (or the middle between two dumbbells) held on straight arms close to the legs is
     /// for a standing body: level with the hands, just behind the backs of the thighs or calves, or
     /// just in front of the thighs or shins.
-    func besideLegs(_ body: Body3D, _ grips: [String: HandGrip], _ h: [String: V]) -> V? {
+    /// `calves`: how much further back a bar is that hangs lower than the hollow of the knee, behind the thick of the calves.
+    func besideLegs(_ body: Body3D, _ grips: [String: HandGrip], _ h: [String: V], calves: Double = 0) -> V? {
         guard let rs = h["humerus.r"], let ls = h["humerus.l"], let hip = h["femur.r"],
               let knee = h["shin.r"], let ankle = h["foot.r"] else { return nil }
         let shoulders = (rs + ls) * 0.5
@@ -270,6 +271,7 @@ enum LegPath: Sendable, Equatable {
         for _ in 0..<12 {
             let t = min(1, max(0, (knee.z - lowZ) / max(0.01, knee.z - ankle.z)))
             low = knee.y + (ankle.y - knee.y) * t + 0.075 - 0.02 * t + clear
+            low += calves
             lowZ = height(low)
         }
         y += (low - y) * k * k * (3 - 2 * k)
@@ -360,6 +362,8 @@ enum LegPath: Sendable, Equatable {
             let k = min(1, max(0, u - 1))
             let from = ((h["humerus.r"] ?? at) + (h["humerus.l"] ?? at)) * 0.5
             let bell = Self.swingBell(u, from: from, to: at)
+            // A chest that leans over the bell pushes it forward.
+            let at = u > 1 ? at + body.offTrunk([at + bell * 0.145], 0.105, toward: thorax * V(0, -1, 0), g, h) : at
             for (s, m) in sides {
                 guard let grip = grips[s] else { continue }
                 // Straight arms in the swing; elbows down at the chest; out overhead.

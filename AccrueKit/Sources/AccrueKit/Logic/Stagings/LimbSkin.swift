@@ -116,6 +116,15 @@ extension Body3D {
         return deepest
     }
 
+    /// The way along `toward` that takes `points`, each the middle of a weight `radius` thick, off the skin of the trunk.
+    func offTrunk(_ points: [V], _ radius: Double, toward: V, _ g: [String: M], _ h: [String: V]) -> V {
+        for step in 0..<60 {
+            let way = toward * (Double(step) * 0.0025)
+            if points.allSatisfy({ (depthInTrunk($0 + way, g, h) ?? -1) <= -radius }) { return way }
+        }
+        return toward * 0.15
+    }
+
     /// How deep `p` is inside the skin of the thigh of side `s`, in metres (less than 0: outside), or
     /// nil past the ends of the thigh.
     func depthInThigh(_ p: V, _ s: String, _ g: [String: M], _ h: [String: V]) -> Double? {

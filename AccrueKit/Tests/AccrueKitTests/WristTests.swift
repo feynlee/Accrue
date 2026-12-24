@@ -420,6 +420,45 @@ struct WristTests {
         }
     }
 
+    /// The weights of squats and deadlifts stay out of the body in the mistake pictures.
+    @Test func squatAndDeadliftWeightsStayOutOfTheBody() throws {
+        /// The gap from the middle line of a rod to the middle line of a bone.
+        func gap(_ piece: PropPiece, _ a: V, _ b: V) -> Double {
+            let c = V(piece.center), reach = M(piece.rotation) * V(0, 0, piece.size[2] / 2)
+            let (u, v) = Body3D.nearest(c - reach, c + reach, a, b)
+            return ((c - reach + reach * 2 * u) - (a + (b - a) * v)).length
+        }
+        // The bell and the bag come off a chest that rounds over them.
+        for id in ["5335", "7563", "10384"] {
+            for p in try mistakes(id, "Lower back rounds at the bottom") {
+                let (g, h) = parts(p.frame)
+                let weight = try #require(p.props.filter { $0.finish == .dark }.max { $0.size[0] < $1.size[0] })
+                #expect((body.depthInTrunk(V(weight.center), g, h) ?? -1) < -weight.size[0] / 2 + 0.02, "\(id)")
+            }
+        }
+        // The back of the trap bar's frame, and the bar of a hack squat, touch the legs only.
+        for (id, name, bones, least) in [("5304", "Hips shoot up first", ("femur", "shin"), 0.08), ("0046", "Lower back rounds at the bottom", ("shin", "foot"), 0.07),
+                                         ("9607", "Knees too bent", ("femur", "shin"), 0.08)] {
+            let wrong = try mistakes(id, name)
+            #expect(wrong.count == 1, "\(id)")
+            for p in wrong {
+                let h = p.frame.heads.mapValues { V($0) }
+                for piece in p.props where piece.shape == .cylinder && piece.finish == .metal && piece.size[0] < 0.031 && abs(piece.center[0]) < 0.01 {
+                    for s in ["l", "r"] {
+                        let a = try #require(h["\(bones.0).\(s)"]), b = try #require(h["\(bones.1).\(s)"])
+                        #expect(gap(piece, a, b) > least, "\(id) \(gap(piece, a, b))")
+                    }
+                }
+            }
+        }
+        // Dumbbells go out round the seat when the trunk leans back.
+        for id in ["0300", "4914"] {
+            let wrong = try mistakes(id, "Leaning back at lockout")
+            #expect(wrong.count == 1, "\(id)")
+            for p in wrong { #expect(p.props.allSatisfy { abs($0.center[0]) > 0.28 }, "\(id)") }
+        }
+    }
+
     // MARK: The tools
 
     private func arm() -> (g: [String: M], h: [String: V]) {

@@ -845,9 +845,18 @@ struct FreeWeightTrapBarStaging: BodyStaging {
         }
     }
 
+    /// Half the distance between the handles. When a mistake leans the trunk back, the heads of the
+    /// dumbbells come beside the seat, which is wider than the thighs: the hands go out.
+    func apart(_ pose: JointPose) -> Double {
+        guard look == .dumbbells else { return half }
+        return half + Self.besideSeat * min(1, max(0, -(pose.angles["trunk"] ?? 0) / 10))
+    }
+    static let besideSeat = 0.03
+
     /// The frame, and the middle of the trap bar's handles.
     func solve(_ pose: JointPose) -> (frame: BodyFrame, mid: V) {
         let body = lifter.body
+        let half = apart(pose)
         var g = body.rotations(pose)
         let trunk = lifter.trunk(g)
         // The arms hang down and out to the handles: the reach that is left in the plane the body bends in.
@@ -904,7 +913,7 @@ struct FreeWeightTrapBarStaging: BodyStaging {
             return (DeadliftDress.raised(frame, by: dress.raise),
                     Self.raisedHandles(up) + CarryStaging.trapBar(rail) + dress.pieces(rail, y: lifter.middle, out: Self.sleeve))
         case .dumbbells:
-            return (frame, [-1.0, 1.0].flatMap { Self.heavyDumbbell(mid + V($0 * half, 0, 0)) })
+            return (frame, [-1.0, 1.0].flatMap { Self.heavyDumbbell(mid + V($0 * apart(pose), 0, 0)) })
         case .suitcase:
             return (frame, PropPlan.kettlebell(handle: mid - V(half, 0, 0), across: V(0, 1, 0), half: 0.06, toward: V(0, 0, -1)))
         case .suitcaseBar:
@@ -1419,6 +1428,8 @@ struct DeadliftIsometricStaging: BodyStaging {
     let lifter: FreeWeightLifter
     /// Where the bar is fixed.
     private(set) var bar = V(0, 0, 0)
+    /// How far the bar is in front of the middle of the thighs in the first posture.
+    private(set) var ahead = 0.0
     let kinds: [PropKind] = [.barbell]
     private(set) var fixed: [PropPiece] = []
 
@@ -1432,6 +1443,7 @@ struct DeadliftIsometricStaging: BodyStaging {
         // The bar goes at mid-thigh of the first posture.
         let lean = settle(set) { $0.bar.z - $0.target }
         bar = solve(set, lean: lean).bar
+        ahead = room(solve(set, lean: lean).frame.heads.mapValues { V($0) })
         // Pins under the bar and pins on top of it: however hard the pull, it can not move
         // (miller2021imtp: a bar fixed in a rack).
         fixed = FreeWeightDeadliftStaging.rest(.pins, line: bar.y, low: bar.z, locked: true)
@@ -1445,6 +1457,13 @@ struct DeadliftIsometricStaging: BodyStaging {
             if miss(solve(pose, lean: lean)) > 0 { little = lean } else { much = lean }
         }
         return (little + much) / 2
+    }
+
+    /// How far the thighs are behind the bar, at its height.
+    func room(_ h: [String: V]) -> Double {
+        guard let hip = h["femur.l"], let knee = h["shin.l"] else { return 0 }
+        let t = min(1, max(0, (hip.z - bar.z) / max(0.01, hip.z - knee.z)))
+        return mix(hip, knee, t).y - bar.y
     }
 
     /// The frame with the hands where long arms hang, where they hang, and the mid-thigh height.
@@ -1465,6 +1484,12 @@ struct DeadliftIsometricStaging: BodyStaging {
             load = at - root
         }
         let hip = h["femur.l"]?.z ?? 0.9, knee = h["shin.l"]?.z ?? 0.45
+        if hold {
+            // Knees that bend too far can not go through the fixed bar: the lifter stands further back.
+            let back = V(0, max(0, ahead - room(h)), 0)
+            h = h.mapValues { $0 + back }
+            root = root + back
+        }
         lifter.close(&g, h, on: hold ? bar : at) { m in V(-m * 0.3, 1, 0) }
         h = body.place(g, root: root)
         return (body.made(g, h, floor: 0), at, ((hip + Self.crest) + (knee + Self.patella)) / 2)
