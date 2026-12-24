@@ -100,6 +100,38 @@ each subtype that has its own keyframes, and each variation. For each posture, c
 
 Measure as well as look. Look at every picture yourself.
 
+## Wrists and handles
+
+A hand that holds a load keeps its wrist near straight. Aim for a side bend of 20 degrees or less to the thumb and 30
+or less to the little finger. A bend back of 20 to 30 degrees is normal for a grip. Do these steps in this order:
+
+1. Find in the sources how the hand holds the handle: thumbs up, palms down, or palms up.
+2. Correct the elbow path or the hand target. Example: at the top of a dumbbell row the forearm hangs straight down, so the
+   dumbbell ends beside the lower ribs, under the elbow.
+3. Correct the width of the grip on a bar.
+4. Then use one of these tools (`BodyHold.swift`). `hold` itself did not change.
+
+| Handle | Tool |
+| --- | --- |
+| A fixed bar or machine handle | `grip(..., square:)`. 0: the bar lies along the knuckles. 1: it lies straight across the hand. Each 0.5 takes about 10 degrees off the thumb side. `slant(degrees, from: square)` gives the value for a given side bend. Use one value for the whole exercise: a hand does not turn on a bar. Do not turn a fixed handle to please the scan. |
+| A free handle (dumbbell, ring, stirrup, strap, end of a rope) | `holdFree(..., most:, side:)`. The handle turns with the hand, up to `most` degrees from `across`. It returns the line of the handle: draw the handle on that line. Under a hard pull a stirrup stays near square to its cable: `most` 20 or less. |
+| A stirrup or a ring on a cable | `CableKit.ring` draws the ring square to the grip. |
+| A plate held by its rim | `LegLoad.holdPlate`. The hands stay at the left and the right of the rim, thumbs on top. The plate turns with the forearms. |
+| Bar on the front of the shoulders | `clasp`: the wrist bends back (25 to 80 degrees), never to the palm. The elbows are in front and high. |
+
+`sideBend` measures the bend of a hand that is on its handle (more than 0: to the thumb).
+
+A handle that the body holds in several postures keeps one palm direction. Give `across` the same rule in all postures.
+A blend from the arm's own keyframes to a fixed line can turn the hand by more than 90 degrees.
+
+## Bands round the legs
+
+`roundLeg` (`LimbSkin.swift`) leads a tight band from the foot to the hand round the outside of a knee or a shin that is in
+its way. `thighLoop` draws a loop band round both thighs. Both always return the same number of points.
+
+`WristTests.swift` checks the wrists of the rows, squats and deadlifts, and these tools. When you correct another family,
+add the family to `noWristBendsFarToASide` and its kinds to `correctedKindsStayNearStraight`.
+
 ## Build and test
 
 Work in your own git worktree. The machine has 4 CPUs, shared by all agents: run one Swift
