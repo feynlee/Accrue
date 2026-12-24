@@ -1,24 +1,21 @@
 import Foundation
 
 /// Lying on a bench (or the floor) with the feet planted while the arms do the work: the
-/// dumbbell fly, the pullover and the lying triceps extension. The shoulders stay where the
-/// keyframes' shoulder blades put them; the weight travels on an arc about them, or about the
-/// elbows for the extension.
+/// dumbbell fly and the pullover. The shoulders stay where the
+/// keyframes' shoulder blades put them; the weight travels on an arc about them.
 struct BenchLyingStaging: BodyStaging {
     typealias V = Body3D.V
     typealias M = Body3D.M
     typealias Plan = PropPlan
     typealias Skin = BenchStagings.Skin
 
-    enum Move: Sendable { case fly, pullover, triceps }
+    enum Move: Sendable { case fly, pullover }
     /// `single` is one dumbbell held by both hands, as a pullover has it.
     enum Load: Sendable, Equatable { case barbell, ezBar, dumbbells, single }
     typealias Hold = (at: V, across: V, pole: V)
 
     static let barRadius = 0.014
     static let elbowRoom = 0.045
-    /// The room a hand closed on a bar needs between the bar and the head.
-    static let handRoom = 0.1
 
     let body: Body3D
     let move: Move
@@ -38,8 +35,6 @@ struct BenchLyingStaging: BodyStaging {
     let bend: Double?
     /// The share of the way a fly may open before the elbows meet the floor.
     private(set) var depth = 1.0
-    /// How far an extension may fold the elbows before the bar meets the head.
-    private(set) var fold = 150.0
     let kinds: [PropKind]
     let fixed: [PropPiece]
 
@@ -67,16 +62,6 @@ struct BenchLyingStaging: BodyStaging {
             }
             move = .pullover
             key = "shoulderFlex"
-        case ("triceps-extension", "lying"):
-            guard !has("across face", "pullover", "california", "to skull", "face press", "single", "one arm") else { return nil }
-            switch guide.equipment {
-            case "barbell": load = .barbell
-            case "ez-bar": load = .ezBar
-            case "dumbbell": load = .dumbbells
-            default: return nil
-            }
-            move = .triceps
-            key = "elbowFlex"
         default: return nil
         }
         oneArm = has("one arm", "single arm")
@@ -96,7 +81,7 @@ struct BenchLyingStaging: BodyStaging {
                                         lean: has("incline") ? 30 : has("decline") ? -15 : 0)
         reverse = has("reverse", "supinated")
         bend = move == .pullover && has("bent") ? 55 : nil
-        // A pullover and an extension take the bar about shoulder width; an EZ bar a little closer.
+        // A pullover takes the bar about shoulder width; an EZ bar a little closer.
         halfGrip = shoulder.x * (has("wide") ? 1.7 : has("close") || load == .ezBar ? 0.7 : 1.0)
         var kinds: [PropKind] = [load == .barbell ? .barbell : load == .ezBar ? .ezBar : .dumbbell]
         if !onFloor { kinds.append(.bench) }
@@ -105,27 +90,11 @@ struct BenchLyingStaging: BodyStaging {
 
         let far = guide.keyframes.max(by: { travel($0.pose) < travel($1.pose) })?.pose ?? first
         if move == .fly, onFloor { depth = reachable(far, within: 1) }
-        if move == .triceps {
-            // Fold the elbows only as far as leaves the bar clear of the head, or the dumbbells
-            // clear of the pad beside it.
-            var loose = 30.0, tight = 150.0
-            for _ in 0..<12 {
-                let mid = (loose + tight) / 2
-                var deep = far
-                deep.angles["elbowFlex"] = mid
-                fold = mid
-                if solve(deep, depth: 1).clear < 0 { tight = mid } else { loose = mid }
-            }
-            fold = loose
-        }
     }
 
     /// The body for one pose; where the weight is held (right hand then left, or the top of
-    /// the one dumbbell both hands clasp) and along which line; how low the lower elbow is; and
-    /// the room left between a bar and the head, or between dumbbells and the pad.
-    /// `limit` folds an extension's elbows less than `fold` allows, for a pose that needs it.
-    func solve(_ pose: JointPose, depth: Double, fold limit: Double? = nil)
-        -> (frame: BodyFrame, holds: [Hold], elbow: Double, clear: Double) {
+    /// the one dumbbell both hands clasp) and along which line; how low the lower elbow is.
+    func solve(_ pose: JointPose, depth: Double) -> (frame: BodyFrame, holds: [Hold], elbow: Double) {
         var (g, h) = recline.settle(pose)
         let root = h["pelvis"] ?? V(0, 0, 0)
         recline.plant(&g, h)
@@ -135,7 +104,7 @@ struct BenchLyingStaging: BodyStaging {
         let u = travel(pose) * depth
         let elbowFlex = bend ?? pose.angles["elbowFlex"] ?? 20
         var holds: [Hold] = []
-        guard let rs = h["humerus.r"], let ls = h["humerus.l"] else { return (body.made(g, h, floor: 0), [], 1, 1) }
+        guard let rs = h["humerus.r"], let ls = h["humerus.l"] else { return (body.made(g, h, floor: 0), [], 1) }
         let mid = (rs + ls) * 0.5, wide = abs(rs.x - ls.x) / 2
 
         switch move {
@@ -174,80 +143,24 @@ struct BenchLyingStaging: BodyStaging {
                     holds.append((bar + V(-m * halfGrip, 0, 0), V(reverse ? m : -m, 0, 0), thorax * V(-m, -0.3, -0.3)))
                 }
             }
-        case .triceps:
-            // The upper arms stay put, leaning a little toward the head; only the elbows fold.
-            let lean = max(0, min(50, (pose.angles["shoulderFlex"] ?? 105) - 90)) * .pi / 180
-            let flex = min(limit ?? fold, max(0, pose.angles["elbowFlex"] ?? 0)) * .pi / 180
-            let upperWay = outOfChest * cos(lean) + headward * sin(lean)
-            let foreWay = outOfChest * cos(lean + flex) + headward * sin(lean + flex)
-            var points: [V] = []
-            for (s, m, shoulder) in [("r", 1.0, rs), ("l", -1.0, ls)] {
-                guard let grip = grips[s], let upper = body.benchUpperArm(s) else { continue }
-                let elbow = shoulder + upperWay * upper
-                let fore = body.reach(s, grip, bend: 0) - upper
-                if load == .dumbbells {
-                    // Palms facing each other: the handle turns with the forearm.
-                    let across = feetward * cos(flex) + outOfChest * sin(flex)
-                    var at = elbow + foreWay * fore
-                    at.z = max(at.z, BenchStagings.dumbbellHead + 0.01)
-                    holds.append((at, across, elbow - shoulder))
-                } else {
-                    let aside = abs(shoulder.x) - halfGrip
-                    points.append(elbow + foreWay * max(0.05, fore * fore - aside * aside).squareRoot())
-                    holds.append((V(-m * halfGrip, 0, 0), V(reverse ? m : -m, 0, 0), elbow - shoulder))
-                }
-            }
-            if load != .dumbbells, points.count == 2 {
-                var bar = (points[0] + points[1]) * 0.5
-                bar = V(0, bar.y, max(bar.z, (load == .barbell ? 0.225 : 0.15) + 0.01))
-                for i in 0..<2 { holds[i].at = bar + holds[i].at }
-            }
         }
 
         if load == .single, let top = holds.first {
             clasp(top.at, fingers: top.pole, &g, h)
         } else {
-            // An extension's elbows must stay where they were put, so the hands are moved until
-            // the arms that reach them bend at those elbows.
-            var shift = V(0, 0, 0)
-            for round in 0..<(move == .triceps ? 4 : 1) {
-                var miss = V(0, 0, 0)
-                for (i, s) in ["r", "l"].enumerated() where i < holds.count {
-                    guard let grip = grips[s] else { continue }
-                    if oneArm, s == "l" {
-                        if round == 0, let idle = open["l"] { BenchStagings.rest(body, idle, &g, h) }
-                        continue
-                    }
-                    body.hold(s, grip, at: holds[i].at + shift, across: holds[i].across, pole: holds[i].pole, &g, h)
-                    if move == .triceps, let shoulder = h["humerus.\(s)"], let turn = g["humerus.\(s)"],
-                       let rShoulder = body.head["humerus.\(s)"], let rElbow = body.head["ulna.\(s)"] {
-                        miss = miss + (shoulder + holds[i].pole) - (shoulder + turn * (rElbow - rShoulder))
-                    }
+            for (i, s) in ["r", "l"].enumerated() where i < holds.count {
+                guard let grip = grips[s] else { continue }
+                if oneArm, s == "l" {
+                    if let idle = open["l"] { BenchStagings.rest(body, idle, &g, h) }
+                    continue
                 }
-                shift = shift + V(0, miss.y, miss.z) * (oneArm ? 1 : 0.5)
+                body.hold(s, grip, at: holds[i].at, across: holds[i].across, pole: holds[i].pole, &g, h)
             }
-            for i in holds.indices { holds[i].at = holds[i].at + shift }
             if oneArm { holds.removeLast(max(0, holds.count - 1)) }
         }
         h = body.place(g, root: root)
         let elbow = ["r", "l"].compactMap { h["ulna.\($0)"]?.z }.min() ?? 1
-        var clear = 1.0
-        if load == .dumbbells {
-            // The lowest point of a dumbbell's heads over the pad.
-            for hold in holds {
-                let tip = abs(hold.across.unit.dot(recline.normal))
-                let low = recline.height(hold.at) - 0.135 * tip - BenchStagings.dumbbellHead * (1 - tip * tip).squareRoot()
-                clear = min(clear, low - 0.02)
-            }
-        } else if holds.count == 2, let neck = h["neck"], let base = h["head"], let rest = body.head["head"], let turn = g["head"] {
-            let bar = (holds[0].at + holds[1].at) * 0.5
-            let head = PullUpStaging.face.map { neck + turn * V(0, -$0.0, $0.1) }
-                + (Skin.skull + [(0.02, Skin.crown)]).map { base + turn * (V(0, $0.0, $0.1) - rest) }
-            // How near the bar's line passes to the face and the skull, less the room the hands need.
-            clear = (head.map { p in ((p.y - bar.y) * (p.y - bar.y) + (p.z - bar.z) * (p.z - bar.z)).squareRoot() }.min() ?? 1)
-                - Self.barRadius - Self.handRoom
-        }
-        return (body.made(g, h, floor: 0), holds, elbow, clear)
+        return (body.made(g, h, floor: 0), holds, elbow)
     }
 
     /// Both open hands pressed to the rim of a dumbbell's head centred on `top`, one each
@@ -275,24 +188,15 @@ struct BenchLyingStaging: BodyStaging {
         return short
     }
 
-    /// The pose as it is shown: on the floor, a mistake that drops the elbows stops higher, and
-    /// an extension whose elbows have drifted folds no further than the head or the pad allows.
-    func shown(_ pose: JointPose) -> (frame: BodyFrame, holds: [Hold], elbow: Double, clear: Double) {
+    /// The pose as it is shown: on the floor, a mistake that drops the elbows stops higher.
+    func shown(_ pose: JointPose) -> (frame: BodyFrame, holds: [Hold], elbow: Double) {
         let whole = solve(pose, depth: depth)
-        if move == .triceps, whole.clear < -0.002 {
-            var loose = 0.0, tight = fold
-            for _ in 0..<10 {
-                let mid = (loose + tight) / 2
-                if solve(pose, depth: depth, fold: mid).clear < 0 { tight = mid } else { loose = mid }
-            }
-            return solve(pose, depth: depth, fold: loose)
-        }
         guard move == .fly, recline.kind == .floor, whole.elbow < Self.elbowRoom - 0.002 else { return whole }
         return solve(pose, depth: reachable(pose, within: depth))
     }
 
     func frame(_ pose: JointPose) -> (body: BodyFrame, props: [PropPiece]) {
-        let (frame, holds, _, _) = shown(pose)
+        let (frame, holds, _) = shown(pose)
         var p: [PropPiece] = []
         switch load {
         case .barbell:
