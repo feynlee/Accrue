@@ -20,6 +20,9 @@ struct CableHandlesStaging: BodyStaging {
     /// The station's height, the least distance from the middle to each wheel, and how far
     /// outside the widest reach of the hands the wheels stand.
     static let top = 2.2, spread = 0.9, margin = 0.3
+    /// The least distance from the middle to each low wheel of an overhead press: further out, so
+    /// that each cable passes outside the elbow, also when the trunk leans back.
+    static let pressSpread = 1.15
     /// A low wheel's height, and how far behind the shoulders a wheel at chest height is.
     static let low = 0.22, behind = 0.32
     /// The handle's thickness, how far from the grip the stirrup's ring is, and how near the
@@ -90,7 +93,7 @@ struct CableHandlesStaging: BodyStaging {
         }
         guard n > 0, m > 0 else { return nil }
         shoulder = shoulder * (1 / m)
-        let out = max(Self.spread, wide + Self.margin)
+        let out = max(level && !chest ? Self.pressSpread : Self.spread, wide + Self.margin)
         let wheel = pulleys == .low ? V(0, depth / n - (level && !chest ? Self.ahead : 0), Self.low)
             : V(0, shoulder.y + (chest ? Self.pressBehind : Self.behind), shoulder.z)
 
@@ -187,7 +190,7 @@ struct CableHandlesStaging: BodyStaging {
             // The elbow stays on the side of the arm's line the keyframes have it.
             let hinge = (g["humerus.\(s)"] ?? .identity) * body.hingeAxis(s)
             let pole = (elbow - (shoulder + at) * 0.5) + (at - shoulder).cross(hinge).unit * 0.05
-            if chest {
+            if level {
                 line = body.holdFree(s, grip, at: at, across: line, pole: pole, &g, h)
             } else {
                 body.hold(s, grip, at: at, across: line, pole: pole, &g, h)
@@ -200,16 +203,14 @@ struct CableHandlesStaging: BodyStaging {
                 let fore = (elbow - wrist).unit, off = at - wrist
                 let way = (c * Self.ring + (off - fore * off.dot(fore)).unit * Self.front).unit
                 ring = at + way * Self.ring
-                if chest {
-                    // The strap keeps its length: the ring slides along it.
-                    let a = line * 0.065, whole = 2 * (Self.ring * Self.ring + 0.065 * 0.065).squareRoot()
-                    var near = 0.0, far = Self.ring * 1.5
-                    for _ in 0..<20 {
-                        let mid = (near + far) / 2
-                        if (way * mid - a).length + (way * mid + a).length > whole { far = mid } else { near = mid }
-                    }
-                    ring = at + way * near
+                // The strap keeps its length: the ring slides along it.
+                let a = line * 0.065, whole = 2 * (Self.ring * Self.ring + 0.065 * 0.065).squareRoot()
+                var near = 0.0, far = Self.ring * 1.5
+                for _ in 0..<20 {
+                    let mid = (near + far) / 2
+                    if (way * mid - a).length + (way * mid + a).length > whole { far = mid } else { near = mid }
                 }
+                ring = at + way * near
             }
             rings[s] = ring
             rims[s] = CableKit.rim(wheel, axis: V(0, 1, 0), from: ring, side: rim - wheel)

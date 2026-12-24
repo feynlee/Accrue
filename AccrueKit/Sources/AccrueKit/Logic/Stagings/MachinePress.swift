@@ -182,9 +182,11 @@ struct MachinePressStaging: BodyStaging {
     let fixed: [PropPiece]
 
     init?(_ guide: HowToGuide, _ body: Body3D) {
-        guard let setup = Self.setup(for: guide), let chair = MachineChair(body, lean: setup.lean),
-              let r = body.grip("r", radius: Self.gripRadius, square: setup.neutral ? (guide.familyID == "row" ? setup.dip > 0 ? 0.6 : 0.5 : 0) : 0.5),
-              let l = body.grip("l", radius: Self.gripRadius, square: setup.neutral ? (guide.familyID == "row" ? setup.dip > 0 ? 0.6 : 0.5 : 0) : 0.5),
+        guard let setup = Self.setup(for: guide), let chair = MachineChair(body, lean: setup.lean) else { return nil }
+        var square = setup.neutral ? (guide.familyID == "row" ? setup.dip > 0 ? 0.6 : 0.5 : 0) : 0.5
+        // Overhead the forearms lean out to the wide handles.
+        if guide.familyID == "overhead-press" { square = body.slant(FreeWeightPressStaging.wideSlant, from: square) }
+        guard let r = body.grip("r", radius: Self.gripRadius, square: square), let l = body.grip("l", radius: Self.gripRadius, square: square),
               let first = guide.keyframes.first?.pose else { return nil }
         self.body = body
         self.setup = setup

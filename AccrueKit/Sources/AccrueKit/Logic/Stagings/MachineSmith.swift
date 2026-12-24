@@ -293,7 +293,9 @@ struct MachineSmithStandStaging: BodyStaging {
         default:
             return nil
         }
-        guard let r = body.grip("r", radius: Self.barRadius, square: 0.5), let l = body.grip("l", radius: Self.barRadius, square: 0.5),
+        // On a wide bar behind the neck the forearms lean out, so the bar lies aslant in the palms.
+        let square = place == .neck ? body.slant(FreeWeightPressStaging.wideSlant, from: 0.5) : 0.5
+        guard let r = body.grip("r", radius: Self.barRadius, square: square), let l = body.grip("l", radius: Self.barRadius, square: square),
               let first = guide.keyframes.first?.pose else { return nil }
         self.body = body
         grips = ["r": r, "l": l]

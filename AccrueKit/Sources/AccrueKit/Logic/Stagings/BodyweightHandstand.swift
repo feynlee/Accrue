@@ -28,6 +28,8 @@ struct HandstandStaging: BodyStaging {
     let hands: [String: HandPress]
     /// The face of the wall along the forward line (y), or nil with no wall.
     let wall: Double?
+    /// How deep the skin of the trunk is in the wall in the clean handstand.
+    let skinDeep: Double
     /// How far the keyframes' own knuckles are from the shoulders along the forward line in the
     /// handstand; a mistake that closes the shoulders changes it.
     let reach: Double
@@ -46,6 +48,7 @@ struct HandstandStaging: BodyStaging {
         reach = top.map { Self.reach(body.posed(onWall ? $0 : Self.free($0), contacts: ["hands"]).h) } ?? 0
         guard onWall, let top else {
             wall = nil
+            skinDeep = 0
             fixed = []
             return
         }
@@ -53,6 +56,7 @@ struct HandstandStaging: BodyStaging {
         let posed = body.posed(top, contacts: ["hands"])
         let face = Self.front(posed.h)
         wall = face
+        skinDeep = max(0, Self.skin(body, posed.g, posed.h) - face)
         fixed = [PropPlan.box(V(0, face + Self.wallDepth / 2, Self.wallHeight / 2),
                               (Self.wallWidth, Self.wallDepth, Self.wallHeight), .pad)]
     }
@@ -80,6 +84,11 @@ struct HandstandStaging: BodyStaging {
         return knuckle.y - shoulder.y
     }
 
+    /// The furthest skin of the trunk along the forward line.
+    static func skin(_ body: Body3D, _ g: [String: M], _ h: [String: V]) -> Double {
+        ["thorax", "lumbar", "pelvis"].flatMap { body.floorSkin($0, g, h) }.map(\.y).max() ?? 0
+    }
+
     /// The back of the feet in the plank: the heels that rest on the wall.
     static func heels(_ h: [String: V]) -> Double {
         ["foot.r", "foot.l", "toes.r", "toes.l"].compactMap { h[$0]?.y }.max().map { $0 + 0.068 } ?? 0
@@ -100,7 +109,12 @@ struct HandstandStaging: BodyStaging {
             shift = V(0, wall - feet, 0)
         }
         // A body bent out of line (a mistake) moves back off the wall rather than into it.
-        if let wall, upside { shift = V(0, min(0, wall - Self.front(h)), 0) }
+        if let wall, upside {
+            let front = Self.front(h)
+            shift = V(0, min(0, wall - front), 0)
+            // An arched back pushes the ribs and the belly forward: their skin stays on the wall.
+            if abs(front - wall) > 0.002 { shift.y = min(shift.y, wall + skinDeep - Self.skin(body, g, h)) }
+        }
         // The fingers point along the floor to the back of the body: away from the wall.
         let fingers = V(0, -1, 0)
         root = root + shift
