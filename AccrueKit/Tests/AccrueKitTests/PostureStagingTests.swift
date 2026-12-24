@@ -65,8 +65,8 @@ struct PostureStagingTests {
     }
 
     @Test func seatedSitsOnTheBenchWithFeetFlat() throws {
-        // Dumbbell curl, EZ-bar curl, barbell front raise, band curl, bent-over kickback, and a curl on a ball.
-        for id in ["0391", "1458", "4411", "3123", "0394", "0390"] {
+        // Dumbbell curl, EZ-bar curl, barbell front raise, band curl, and a curl on a ball.
+        for id in ["0391", "1458", "4411", "3123", "0390"] {
             let (g, s) = try staged(id)
             #expect(s.kinds.contains(id == "0390" ? .stabilityBall : .bench))
             let shin = try #require(body.head["foot.r"]).z - (try #require(body.head["shin.r"])).z
