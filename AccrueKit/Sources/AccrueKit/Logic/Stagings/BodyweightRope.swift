@@ -103,9 +103,9 @@ struct RopeClimbStaging: BodyStaging {
             let reach = body.reach(s, grip, bend: bends[s] ?? 0)
             let flat = hypot(x - shoulder.x, shoulder.y)
             let rise = max(0.05, reach * reach - flat * flat).squareRoot()
-            // A raised arm (flexed 90 degrees or more) holds above the shoulder.
+            // An arm raised 45 degrees or more holds above the shoulder, also on its way up from the chest.
             let flex = s == "r" ? pose.angles["shoulderFlex"] : pose.angles["shoulderFlexL"] ?? pose.angles["shoulderFlex"]
-            let up = (flex ?? 0) >= 90 || posed.z >= shoulder.z
+            let up = (flex ?? 0) >= 45 || posed.z >= shoulder.z
             let at = V(x, 0, shoulder.z + (up ? rise : -rise))
             hands[s] = at
             let m = s == "r" ? 1.0 : -1.0

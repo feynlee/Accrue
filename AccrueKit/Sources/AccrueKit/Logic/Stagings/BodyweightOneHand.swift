@@ -58,6 +58,8 @@ struct HangHoldStaging: BodyStaging {
     /// How far the body turns toward the pulling arm at the top of a one-arm pull (palm away, palm
     /// toward the face) and of a pull with the other hand on a towel, degrees.
     static let overTurn = 60.0, underTurn = 75.0, towelTurn = 30.0
+    /// How far under the hand the elbow of the towel arm is, metres.
+    static let elbowDrop = 0.15
     /// How far below the bar the hand holds the towel: eye level of the hanging body, or lower.
     static let towelDrop = 0.4
     /// The towel hangs over the bar this far to the left of the bar hand, clear of the arm.
@@ -139,7 +141,7 @@ struct HangHoldStaging: BodyStaging {
         self.sideways = sideways
         self.chest = chest
         grips = ["r": r, "l": l]
-        soft = body.grip("l", radius: hands == .towel ? 0.022 : 0.032, square: hands == .towel ? 1 : 0.3)
+        soft = body.grip("l", radius: hands == .towel ? 0.022 : 0.032, square: hands == .towel ? 0.85 : 0.3)
         end = guide.keyframes.map { key in
             let bends = BarHoldKit.bends(key.pose)
             return hands == .both || hands == .either ? max(bends["r"] ?? 0, bends["l"] ?? 0) : bends["r"] ?? 0
@@ -309,6 +311,21 @@ struct HangHoldStaging: BodyStaging {
 
     // MARK: The body
 
+    /// The elbow's way for the towel arm: out behind the hand and at most a little under it, so that
+    /// the forearm comes to the upright towel near level, as in a row, and the wrist stays straight.
+    func towelElbow(_ grip: HandGrip, from shoulder: V, to hold: V) -> V {
+        guard let top = body.head["humerus.l"], let joint = body.head["ulna.l"] else { return V(1, 0, -1) }
+        let line = (hold - shoulder).unit, d = (hold - shoulder).length
+        let upper = (joint - top).length, fore = body.reach("l", grip, bend: 0) - upper
+        // The elbow goes round a circle of radius `r`, `along` from the shoulder toward the hand.
+        let along = (upper * upper - fore * fore + d * d) / (2 * d)
+        let r = max(0.01, upper * upper - along * along).squareRoot()
+        let up = (V(0, 0, 1) - line * line.z).unit, back = up.cross(line).unit
+        let want = hold.z - Self.elbowDrop - shoulder.z - line.z * along
+        let rise = min(1, max(-1, want / max(0.01, r * up.z)))
+        return up * rise + back * (1 - rise * rise).squareRoot()
+    }
+
     func frame(_ pose: JointPose) -> (body: BodyFrame, props: [PropPiece]) {
         let lean = topLean > 0 ? frame(pose, lean: 0).share * topLean : 0
         let made = frame(pose, lean: lean)
@@ -402,7 +419,9 @@ struct HangHoldStaging: BodyStaging {
             let working = holds.filter { !loose.contains($0.side) && $0.at.z >= z - 0.01 }
             let bend = working.map { bends[$0.side] ?? 0 }.max() ?? 0
             let top = gear == .rings || gear == .handles ? z : z + Self.barRadius
-            chin = HoldFit.Chin(top: top, bend: bend, end: end)
+            // On one ring the head is beside the strap and the chin comes level with the fist: higher, the
+            // shoulder would jump up past the ring and the wrist would bend to the thumb.
+            chin = HoldFit.Chin(top: top, over: gear == .rings && working.count == 1 ? -0.03 : 0.03, bend: bend, end: end)
             face += working.map(HoldFit.fist)
             if gear == .handles {
                 // The strap above each handle.
@@ -447,8 +466,7 @@ struct HangHoldStaging: BodyStaging {
             }
             var pole = HoldFit.pole(hold.side, h, hold: hold.at, fallback: fallback)
             if hands == .towel, hold.side == "l", let shoulder = h["humerus.l"] {
-                // The elbow of the towel arm comes in, under the hand.
-                pole = M.axis((hold.at - shoulder).unit, -35) * pole
+                pole = towelElbow(hand, from: shoulder, to: hold.at)
             }
             // (On a bar from front to back the head and the arms pass it on opposite sides: the keyframe says where.)
             let clear = gear == .lengthwise ? pole : body.clearPole(hold.side, at: hold.at, pole: pole, g, h) {

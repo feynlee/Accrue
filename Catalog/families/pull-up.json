@@ -6899,7 +6899,7 @@
           "elbowFlexL": 15,
           "forearmL": 80,
           "phase": "Top",
-          "note": "Chin over the hand on the ring, head beside the strap, upper arm close to the side. Hold for a moment.",
+          "note": "Chin level with the hand on the ring, head beside the strap, upper arm close to the side. Hold for a moment.",
           "refs": [
             "fitnessvolt-onearm",
             "dummies-onearm"
@@ -6988,7 +6988,7 @@
         },
         {
           "phase": "Top",
-          "text": "Bring the chin over the ring with the upper arm close to your side."
+          "text": "Bring the chin up to the ring with the upper arm close to your side."
         },
         {
           "phase": "Lower",
@@ -7350,7 +7350,7 @@
       "id": "ring-band-one-arm",
       "name": "Band-assisted one-arm ring pull-up",
       "match": "^ring resistance band",
-      "change": "A one-arm pull-up on a ring with both feet in a band. The band lifts part of your weight, most at the bottom. The body turns toward the bar arm as you pull. Change arms each set.",
+      "change": "A one-arm pull-up on a ring with both feet in a band. The band lifts part of your weight, most at the bottom. Change arms each set.",
       "keyframes": [
         {
           "t": 0,
@@ -7430,7 +7430,7 @@
           "elbowFlexL": 15,
           "forearmL": 80,
           "phase": "Top",
-          "note": "Chin over the hand on the ring, head beside the strap. The band helps least here.",
+          "note": "Chin level with the hand on the ring, head beside the strap. The band helps least here.",
           "refs": [
             "fitnessvolt-onearm",
             "dummies-onearm"
@@ -7519,7 +7519,7 @@
         },
         {
           "phase": "Top",
-          "text": "Bring the chin over the ring with the upper arm close to your side."
+          "text": "Bring the chin up to the ring with the upper arm close to your side."
         },
         {
           "phase": "Lower",
