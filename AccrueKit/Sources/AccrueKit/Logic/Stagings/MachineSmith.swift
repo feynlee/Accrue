@@ -225,7 +225,7 @@ struct MachineSmithStaging: LoopStaging {
                 var pole = hold.pole.length > 0.02 ? hold.pole : V(0, 0.3, -1)
                 // A free bar would be at the neck: on the rails only the elbows show it, out to the sides.
                 // With the hands close they go out less, or the wrists would fold.
-                if line.z > bar.center[2] + 0.02 { pole = V(pole.x < 0 ? -1 : 1, 0, abs(hold.x) < 0.25 ? -1.3 : -0.55) }
+                if line.z > bar.center[2] + 0.02 { pole = V(pole.x < 0 ? -1 : 1, 0, abs(hold.x) < 0.25 ? -0.8 : -0.55) }
                 body.hold(hold.s, grip, at: V(hold.x, railY, top), across: hold.across, pole: pole, &g, h)
             }
             h = body.place(g, root: root)
