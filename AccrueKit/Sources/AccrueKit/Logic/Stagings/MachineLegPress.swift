@@ -33,11 +33,14 @@ struct MachineLegPressStaging: BodyStaging {
         /// Where the leg that does not press keeps its ankle, from its hip joint: along the
         /// rails and across them.
         var free = (push: 0.34, toes: -0.36)
+        /// On an upright squat machine, the leg that does not press has a step under its foot.
+        var step = false
 
         static func == (a: Setup, b: Setup) -> Bool {
             a.rise == b.rise && a.recline == b.recline && a.hipHeight == b.hipHeight && a.apart == b.apart
                 && a.turnout == b.turnout && a.high == b.high && a.calves == b.calves && a.single == b.single
                 && a.alternate == b.alternate && a.free.push == b.free.push && a.free.toes == b.free.toes
+                && a.kneesOut == b.kneesOut && a.step == b.step
         }
     }
 
@@ -110,7 +113,7 @@ struct MachineLegPressStaging: BodyStaging {
         far = guide.keyframes.map { probe.travel($0.pose) }.max() ?? 0.7
         near = guide.keyframes.map { probe.travel($0.pose) }.min() ?? 0.4
         var fixed = Self.frame(setup, rest: rest, push: push, toes: toes, handles: handles, far: far)
-        if setup.single, setup.rise < 0 {
+        if setup.single, setup.step {
             // A step on a post under the foot of the leg that rests, braced to the runner on its side.
             let ankle = hip + V(hipL.x - pelvis.x, 0, 0) + Self.step
             let top = ankle.z - body.ankleHeight
@@ -148,6 +151,7 @@ struct MachineLegPressStaging: BodyStaging {
             known = ["lever", "seated", "squat", "wide", "one", "leg"]
             (setup.rise, setup.recline, setup.hipHeight, setup.high) = (-20, 18, 0.85, 0.13)
             if words.contains("wide") { setup.kneesOut = 12 }
+            setup.step = words.contains("one")
         default: return nil
         }
         guard words.isSubset(of: known) else { return nil }
@@ -311,7 +315,7 @@ struct MachineLegPressStaging: BodyStaging {
             if s == "l", setup.single, let hip = h["femur.l"] {
                 // The leg that rests: its foot on the floor in front of a seat that stands on
                 // the floor, on the step of an upright squat machine, or tucked off the plate with the knee up.
-                if setup.rise < 0 {
+                if setup.step {
                     body.plant(s, ankle: hip + Self.step, foot: .identity, pole: V(0.05, -1, 0.3), &g, h)
                 } else if abs(setup.rise) < 1 {
                     let out = (body.head["femur.l"]?.x ?? 0.09) - (body.head["pelvis"]?.x ?? 0)
