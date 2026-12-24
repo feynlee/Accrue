@@ -8,7 +8,7 @@ enum LegStagings {
         switch guide.familyID {
         case "squat" where WallSitStaging.subtypes.contains(SquatSetup.base(guide.subtypeID) ?? ""): return WallSitStaging(guide, body)
         case "squat", "back-extension": return SquatStaging(guide, body)
-        case "calf-raise": return guide.subtypeID == "seated" ? SeatedCalfRaiseStaging(guide, body) : CalfRaiseStaging(guide, body)
+        case "calf-raise": return CalfStagings.make(guide, body)
         case "lunge-split-squat": return LungeStaging(guide, body)
         case "step-up": return guide.subtypeID == "lateral" ? SideStepUpStaging(guide, body) : StepUpStaging(guide, body)
         case "single-leg-squat": return SingleLegSquatStaging(guide, body)
