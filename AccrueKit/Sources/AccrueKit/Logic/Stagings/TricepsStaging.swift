@@ -99,7 +99,7 @@ struct TricepsStaging: BodyStaging {
     private(set) var fixed: [PropPiece] = []
     let rest: Rest
     /// The upper arm's abduction and the trunk in the first posture: a mistake is measured from them.
-    let firstAbd: Double
+    let firstAbd: Double, firstTrunk: Double
     let elbowRange: (low: Double, high: Double)
     private(set) var stations: [String: Station] = [:]
     private(set) var ties: [String: V] = [:]
@@ -117,6 +117,7 @@ struct TricepsStaging: BodyStaging {
         if setup.base == .stand, (first.angles["shoulderFlex"] ?? 0) > 120, setup.load != .none, setup.load != .band(nil) { rest.ahead = 0.04 }
         self.rest = rest
         firstAbd = first.angles["shoulderAbd"] ?? 0
+        firstTrunk = first.angles["trunk"] ?? 0
         let bends = guide.keyframes.map { $0.pose.angles["elbowFlex"] ?? 0 }
         elbowRange = (bends.min() ?? 0, max(bends.max() ?? 1, (bends.min() ?? 0) + 1))
         var radius = 0.015, square = 0.0
@@ -358,6 +359,7 @@ struct TricepsStaging: BodyStaging {
         switch setup.load {
         case .bar, .lever, .cable(.bar, _), .oneBottle:
             placeBar(pose, half: setup.load == .oneBottle ? Gear.bottleHalf : setup.half, slope: 0, back: back, &g, &h, &out)
+            if setup.pads { leanOver(pose, &g, h, &out) }
         case .ezBar, .cable(.ezBar, _):
             placeBar(pose, half: setup.half, slope: Self.ezSlope, back: back, &g, &h, &out)
         case .cable(.vBar, _):
@@ -403,6 +405,21 @@ struct TricepsStaging: BodyStaging {
         }
     }
 
+    /// A body that leans over a lever machine. The bar stays on its way round the axle, so the elbows
+    /// bend, come off the pads and point out, and the shoulders come over the bar.
+    private func leanOver(_ pose: JointPose, _ g: inout [String: M], _ h: [String: V], _ out: inout Posed) {
+        guard (pose.angles["trunk"] ?? 0) - firstTrunk > 5 else { return }
+        var tall = pose
+        tall.angles["trunk"] = firstTrunk
+        let bar = self.pose(tall).fists
+        for s in ["r", "l"] {
+            let m = s == "r" ? 1.0 : -1.0
+            guard let at = bar[s], let grip = grips[s] else { continue }
+            body.hold(s, grip, at: at, across: V(-m, 0, 0), pole: V(-m, 0.1, 0.35), &g, h)
+            out.fists[s] = at
+        }
+    }
+
     /// Half the distance between the fists on a rope, with the elbows straight and bent.
     static let ropeHalves = (straight: 0.19, bent: 0.09)
 
@@ -432,9 +449,13 @@ struct TricepsStaging: BodyStaging {
             for s in ["r", "l"] {
                 guard let line = lines[s], let at = fists[s] else { continue }
                 // The fist holds the rope as nearly along it as the wrist allows.
-                let along = CableKit.keep((at - eye).unit, from: line.fore, within: 74...110)
+                let rope = (at - eye).unit, along = CableKit.keep(rope, from: line.fore, within: 88...110)
                 // A cable almost in line with the forearm must not turn the palm out: the thumb stays on the side of the bend.
-                out.across[s] = along.dot(line.fold) > 0 ? line.fold * -1 : along
+                // Between both the hand turns little by little, so that it does not roll over and back in a move.
+                let turned = min(1, max(0, (rope.dot(line.fold) * -1 - 0.05) / 0.35)), on = turned * turned * (3 - 2 * turned)
+                let tilt = along.dot(line.fore) * on, square = (along - line.fore * along.dot(line.fore)).unit
+                let thumb = mix(line.fold * -1, square, on).unit
+                out.across[s] = line.fore * tilt + thumb * (1 - tilt * tilt).squareRoot()
                 (out.fore[s], out.fold[s]) = (line.fore, line.fold)
             }
         }
@@ -454,14 +475,23 @@ struct TricepsStaging: BodyStaging {
             let m = s == "r" ? 1.0 : -1.0
             guard let shoulder = h["humerus.\(s)"], let open = body.grip(s, radius: BenchStagings.openHand) else { continue }
             let flat = setup.load == .oneDumbbell ? nil : body.flatHand(s, curl: Gear.claspCurl(setup.load))
-            let line = self.line(pose, s, shoulder: shoulder, half: half + (flat == nil ? 0.012 : 0.022))
-            let fold = V(0, line.fold.y, line.fold.z).unit
-            var across = fold * -1
-            if setup.load == .oneDumbbell { across = (across * cos(0.5) + V(-m, 0, 0) * sin(0.5)).unit }
-            _ = Self.lay(body, s, open, line, across: across, flat: flat, &g, &h)
-            // The middle of the palm.
-            if let wrist = h["hand.\(s)"], let hand = g["hand.\(s)"] {
-                out.fists[s] = wrist + hand * (open.along * 0.075 + open.palm * (flat == nil ? 0.012 : 0.022))
+            let first = half + (flat == nil ? 0.012 : 0.022)
+            var line = self.line(pose, s, shoulder: shoulder, half: first)
+            var fold = V(0, line.fold.y, line.fold.z).unit, across = fold * -1, off = 0.0
+            for _ in 0..<5 {
+                line = self.line(pose, s, shoulder: shoulder, half: first + off, straight: first)
+                fold = V(0, line.fold.y, line.fold.z).unit
+                across = fold * -1
+                if setup.load == .oneDumbbell { across = (across * cos(0.5) + V(-m, 0, 0) * sin(0.5)).unit }
+                _ = Self.lay(body, s, open, line, across: across, flat: flat, &g, &h)
+                // The middle of the palm.
+                guard let wrist = h["hand.\(s)"], let hand = g["hand.\(s)"] else { break }
+                let palm = wrist + hand * (open.along * 0.075 + open.palm * (flat == nil ? 0.012 : 0.022))
+                out.fists[s] = palm
+                // Where the elbows open wide, the wrist is further out than the palm: both palms still lie on the ball.
+                let miss = half - palm.x * -m
+                guard flat != nil, abs(miss) > 0.003, abs(Self.angle(pose, "shoulderAbd", s) - firstAbd) > 1 else { break }
+                off += miss
             }
             (out.across[s], out.fore[s], out.fold[s]) = (across, line.fore, fold)
         }

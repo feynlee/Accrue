@@ -13091,10 +13091,10 @@
         {
           "t": 0.0,
           "phase": "Start",
-          "trunk": 78,
+          "trunk": 84,
           "lumbar": -4,
           "neck": -12,
-          "hipFlex": 80,
+          "hipFlex": 86,
           "kneeFlex": 20,
           "shoulderFlex": -10,
           "shoulderAbd": 9,
@@ -13115,10 +13115,10 @@
         {
           "t": 0.5,
           "phase": "Straight",
-          "trunk": 78,
+          "trunk": 84,
           "lumbar": -4,
           "neck": -12,
-          "hipFlex": 80,
+          "hipFlex": 86,
           "kneeFlex": 20,
           "shoulderFlex": -10,
           "shoulderAbd": 9,
@@ -13138,10 +13138,10 @@
         },
         {
           "t": 1.0,
-          "trunk": 78,
+          "trunk": 84,
           "lumbar": -4,
           "neck": -12,
-          "hipFlex": 80,
+          "hipFlex": 86,
           "kneeFlex": 20,
           "shoulderFlex": -10,
           "shoulderAbd": 9,
@@ -19368,11 +19368,11 @@
         {
           "id": "lean",
           "name": "Body pushes the weight",
-          "looks": "You lean over the pad and push with your body.",
+          "looks": "You lean over the pad and push with your body. Your elbows come off the pad.",
           "fix": "Sit tall. Use less weight.",
           "why": "Your body weight moves the load and not the triceps.",
           "pose": {
-            "trunk": 18
+            "trunk": 13
           },
           "phase": "Straight",
           "detect": {
