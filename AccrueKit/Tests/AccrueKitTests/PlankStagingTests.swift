@@ -176,6 +176,45 @@ struct PlankStagingTests {
         }
     }
 
+    /// In the set-up the knees rest on the floor; in the hold they are off it.
+    @Test func theKneesRestOnTheFloorBeforeTheHold() throws {
+        for id in ["0463", "2135", "2526", "5159", "4170"] {
+            for (phase, down) in [("Set up", true), ("Hold", false)] {
+                let (f, _) = try posture(id, phase)
+                for s in ["r", "l"] {
+                    let up = try point(f, "shin.\(s)").z - PushUpStaging.kneePad
+                    #expect(down ? abs(up) < 0.012 : up > 0.02, "\(id) \(phase): \(up)")
+                }
+            }
+        }
+        for id in ["0867", "5045"] {
+            let (f, _) = try posture(id, "Set up"), (hold, _) = try posture(id, "Hold")
+            #expect(try point(f, "pelvis").z < 0.16, "\(id)")
+            #expect(try point(hold, "pelvis").z > (try point(f, "pelvis").z) + 0.08, "\(id)")
+        }
+    }
+
+    /// The walkout: one hand steps, the other one stays.
+    @Test func theWalkoutMovesOneHandAtATime() throws {
+        let g = try guide("3854"), keys = g.keyframes.filter { ($0.pose.angles["free"] ?? 0) < 0.01 }
+        #expect(keys.count >= 9)
+        let hands = try keys.map { k in try ["r", "l"].map { try point(PropPlan(guide: g, body: body).frame(k.pose, at: k.t).body, "f3a.\($0)") } }
+        for (a, b) in zip(hands, hands.dropFirst()) {
+            #expect(min((a[0] - b[0]).length, (a[1] - b[1]).length) < 0.02)
+        }
+    }
+
+    /// A step to the side: both legs stay straight.
+    @Test func theSideStepKeepsBothLegsStraight() throws {
+        for phase in ["Plank", "Step right", "Step left"] {
+            let (f, _) = try posture("3958", phase)
+            for s in ["r", "l"] {
+                let hip = try point(f, "femur.\(s)"), knee = try point(f, "shin.\(s)"), ankle = try point(f, "foot.\(s)")
+                #expect(angle(knee - hip, ankle - knee) < 8, "\(phase) \(s)")
+            }
+        }
+    }
+
     /// Only one hand is off the floor at a time, and it goes up, not along the floor.
     @Test func theTapsLiftOneHandAtATime() throws {
         for id in ["3699", "4506", "3348", "3823"] {

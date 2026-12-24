@@ -248,6 +248,9 @@ struct PlankLineStaging: BodyStaging {
         // The feet stay on the floor when only the hips turn over.
         var level = pose
         level.angles["roll"] = 0
+        // One foot out to the side: the heels come over the toes a little, so both legs stay straight (any
+        // `sway` that is not 0 asks for this).
+        if value(pose, "footX", "r") != value(pose, "footX", "l"), pose.angles["sway"] ?? 0 == 0 { level.angles["sway"] = 0.001 }
         if flat > 0 { stand(pose, flat, at.z, &g, h) } else { inner.legs(level, planted, yaw, &g, h) }
         knees(pose, &g, h)
         lift(planted, &g, h)

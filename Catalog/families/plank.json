@@ -154,25 +154,6 @@
         "nasm-plank",
         "galpottyondy2023"
       ]
-    },
-    {
-      "id": "elbows-far",
-      "name": "Elbows too far forward",
-      "looks": "The elbows are in front of the shoulders, not under them.",
-      "fix": "Move your elbows back until they are under your shoulders.",
-      "why": "A longer reach is a harder exercise. The lower back often arches when you are not ready for it.",
-      "phase": "Hold",
-      "pose": {
-        "elbowAhead": 17
-      },
-      "detect": {
-        "metric": "elbowAhead",
-        "bad": "> 8"
-      },
-      "refs": [
-        "nasm-plank",
-        "schoenfeld2014"
-      ]
     }
   ],
   "safety": [
@@ -692,7 +673,7 @@
             "physitrack-vibration"
           ],
           "trunk": 79,
-          "hipFlex": 5,
+          "hipFlex": 0,
           "lumbar": 4,
           "neck": 3,
           "shoulderFlex": 85,
@@ -750,7 +731,7 @@
         {
           "t": 1.0,
           "trunk": 79,
-          "hipFlex": 5,
+          "hipFlex": 0,
           "lumbar": 4,
           "neck": 3,
           "shoulderFlex": 85,
@@ -5002,7 +4983,7 @@
             "ucla-core"
           ],
           "trunk": 75,
-          "hipFlex": 5,
+          "hipFlex": -6,
           "lumbar": 4,
           "neck": 3,
           "shoulderFlex": 72,
@@ -5053,7 +5034,7 @@
         {
           "t": 1.0,
           "trunk": 75,
-          "hipFlex": 5,
+          "hipFlex": -6,
           "lumbar": 4,
           "neck": 3,
           "shoulderFlex": 72,
@@ -12257,7 +12238,7 @@
             "ucla-core"
           ],
           "trunk": 92,
-          "hipFlex": 92,
+          "hipFlex": 85,
           "lumbar": 0,
           "neck": 3,
           "shoulderFlex": 72,
@@ -12274,7 +12255,7 @@
             "upRot": 14
           },
           "ref": 0,
-          "kneeFlex": 92,
+          "kneeFlex": 99,
           "kneeDown": 1
         },
         {
@@ -12286,7 +12267,7 @@
             "ucla-core"
           ],
           "trunk": 92,
-          "hipFlex": 92,
+          "hipFlex": 91,
           "lumbar": 0,
           "neck": 3,
           "shoulderFlex": 72,
@@ -12303,13 +12284,13 @@
             "upRot": 14
           },
           "ref": 1,
-          "kneeFlex": 92,
+          "kneeFlex": 93,
           "kneeDown": 0
         },
         {
           "t": 1.0,
           "trunk": 92,
-          "hipFlex": 92,
+          "hipFlex": 85,
           "lumbar": 0,
           "neck": 3,
           "shoulderFlex": 72,
@@ -12326,7 +12307,7 @@
             "upRot": 14
           },
           "ref": 0,
-          "kneeFlex": 92,
+          "kneeFlex": 99,
           "kneeDown": 1
         }
       ],
@@ -12462,7 +12443,7 @@
             "peloton-bear"
           ],
           "trunk": 92,
-          "hipFlex": 92,
+          "hipFlex": 91,
           "lumbar": 0,
           "neck": 3,
           "shoulderFlex": 72,
@@ -12479,13 +12460,13 @@
             "upRot": 14
           },
           "ref": 1,
-          "kneeFlex": 92,
+          "kneeFlex": 93,
           "ankleDorsi": -25,
           "ankleDorsiL": -25,
           "footUp": 0,
           "footUpL": 0,
-          "hipFlexL": 92,
-          "kneeFlexL": 92
+          "hipFlexL": 91,
+          "kneeFlexL": 93
         },
         {
           "t": 0.2,
@@ -12516,8 +12497,8 @@
           "kneeFlex": 80,
           "footUp": 1,
           "footUpL": 0,
-          "hipFlexL": 92,
-          "kneeFlexL": 92,
+          "hipFlexL": 91,
+          "kneeFlexL": 93,
           "ankleDorsi": 0,
           "ankleDorsiL": 0
         },
@@ -12531,7 +12512,7 @@
             "peloton-bear"
           ],
           "trunk": 92,
-          "hipFlex": 92,
+          "hipFlex": 91,
           "lumbar": 0,
           "neck": 3,
           "shoulderFlex": 72,
@@ -12548,13 +12529,13 @@
             "upRot": 14
           },
           "ref": 0,
-          "kneeFlex": 92,
+          "kneeFlex": 93,
           "ankleDorsi": -25,
           "ankleDorsiL": -25,
           "footUp": 0,
           "footUpL": 0,
-          "hipFlexL": 92,
-          "kneeFlexL": 92
+          "hipFlexL": 91,
+          "kneeFlexL": 93
         },
         {
           "t": 0.7,
@@ -12565,7 +12546,7 @@
             "loadmuscle-bear-kick"
           ],
           "trunk": 92,
-          "hipFlex": 92,
+          "hipFlex": 91,
           "lumbar": 0,
           "neck": 3,
           "shoulderFlex": 72,
@@ -12582,7 +12563,7 @@
             "upRot": 14
           },
           "ref": 0,
-          "kneeFlex": 92,
+          "kneeFlex": 93,
           "footUp": 0,
           "footUpL": 1,
           "hipFlexL": 2,
@@ -12593,7 +12574,7 @@
         {
           "t": 1.0,
           "trunk": 92,
-          "hipFlex": 92,
+          "hipFlex": 91,
           "lumbar": 0,
           "neck": 3,
           "shoulderFlex": 72,
@@ -12610,13 +12591,13 @@
             "upRot": 14
           },
           "ref": 1,
-          "kneeFlex": 92,
+          "kneeFlex": 93,
           "ankleDorsi": -25,
           "ankleDorsiL": -25,
           "footUp": 0,
           "footUpL": 0,
-          "hipFlexL": 92,
-          "kneeFlexL": 92
+          "hipFlexL": 91,
+          "kneeFlexL": 93
         }
       ],
       "variations": [],
