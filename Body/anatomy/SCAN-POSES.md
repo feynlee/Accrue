@@ -1,9 +1,9 @@
 # Pose scan
 
 Measures every held posture of the 3D demos before a review: the app's own skinned body and
-equipment, checked against fixed limits. It reads one frame dump. With mistakes and moves in the dump, a family of
-27-149 exercises took 32-118 s with 3 processes, and the largest ones (182-239 exercises) took about 4 minutes. A second
-program used half of the 4 CPUs at that time. The dump itself is extra.
+equipment, checked against fixed limits. It reads one frame dump. With mistakes and moves in the dump and 3
+processes, the pull-up family (103 exercises) took 71 s, and the squat family (233 exercises, 955 postures) took 161 s.
+Other programs kept the 4 CPUs busy at that time. The dump itself is extra.
 It finds geometry faults. It does not replace looking at the renders or reading the text.
 
 ## Run

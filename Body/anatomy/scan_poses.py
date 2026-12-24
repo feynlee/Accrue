@@ -359,7 +359,7 @@ def measure():
             found = {}
             for q in Q:
                 if tree is None:
-                    tree, skin_now = BVHTree.FromPolygons(X.tolist(), faces, epsilon=0), X[tris]
+                    tree, skin_now = BVHTree.FromPolygons(X.tolist(), faces, epsilon=0), shell(X[tris])
                 c, nrm, fi, dist = tree.find_nearest(Vector(q), 0.25)
                 if c is not None and dist > 0.001 and (Vector(q) - c).dot(nrm) < 0 and inside(skin_now, q):
                     found.setdefault(str(label[fv0[fi]]), []).append((dist, min((np.linalg.norm(q - e) for e in loose), default=9)))
@@ -393,7 +393,7 @@ def measure():
                     if where not in trees:
                         used, T, faces_ = region[where]
                         P = X[used]
-                        trees[where] = [None, P, P[T].astype(np.float32), faces_, P.min(0) - 0.06, P.max(0) + 0.06]
+                        trees[where] = [None, P, shell(P[T]), faces_, P.min(0) - 0.06, P.max(0) + 0.06]
                     tree, P, skin_now, faces_, lo, hi = trees[where]
                     worst = None
                     for q in Q:
@@ -402,6 +402,8 @@ def measure():
                         if tree is None:
                             tree = trees[where][0] = BVHTree.FromPolygons(P.tolist(), faces_)
                         c, _, _, dist = tree.find_nearest(Vector(q), 0.25)
+                        if c is not None and worst is not None and dist <= worst:
+                            continue                          # no deeper, in or out
                         if c is not None and inside(skin_now, q):
                             worst = max(dist, -9 if worst is None else worst)
                         elif c is not None and dist < 0.06:
@@ -525,7 +527,7 @@ def measure():
                     r["load_pct"] = pct(load)
                     r["balance_pct"] = pct((body * BODY_KG + load * kg) / (BODY_KG + kg))
             # Props: into the body, distance to the hands, into each other, below the floor
-            tree, skin_now, lo, hi, P = None, X[tris], X.min(0), X.max(0), []
+            tree, skin_now, lo, hi, P = None, shell(X[tris]), X.min(0), X.max(0), []
             for i, p in enumerate(props):
                 deep, tied = {}, False
                 ins = D[i] > 0.002
@@ -580,11 +582,15 @@ def measure():
     json.dump(res, open(A.json, "w"))
 
 
+def shell(tri):
+    """Triangles as nine rows (a, b and c, each x y z) for `inside`: one row in one piece of memory is fast."""
+    return tri.reshape(-1, 9).T.astype("float32", order="C")
+
+
 def inside(tri, p):
-    """Winding number of the skin round a point: 1 inside, 0 outside, also where shells overlap."""
+    """Winding number of the skin (from `shell`) round a point: 1 inside, 0 outside, also where shells overlap."""
     import numpy as np
-    p = np.asarray(p, dtype=tri.dtype)
-    ax, ay, az, bx, by, bz, cx, cy, cz = (tri.reshape(-1, 9) - np.tile(p, 3)).T
+    ax, ay, az, bx, by, bz, cx, cy, cz = tri - np.tile(np.asarray(p, tri.dtype), 3)[:, None]
     la, lb, lc = np.sqrt(ax * ax + ay * ay + az * az), np.sqrt(bx * bx + by * by + bz * bz), np.sqrt(cx * cx + cy * cy + cz * cz)
     num = ax * (by * cz - bz * cy) + ay * (bz * cx - bx * cz) + az * (bx * cy - by * cx)
     den = la * lb * lc + (ax * bx + ay * by + az * bz) * lc + (bx * cx + by * cy + bz * cz) * la + (cx * ax + cy * ay + cz * az) * lb
