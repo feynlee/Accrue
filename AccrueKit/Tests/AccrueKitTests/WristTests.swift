@@ -394,6 +394,32 @@ struct WristTests {
         }
     }
 
+    /// A row's weight goes round the front of the legs, also in the mistake pictures.
+    @Test func rowWeightsStayOutOfTheLegs() throws {
+        for id in ["10389", "3017", "4145", "7230", "7276"] {
+            let shown = try postures(id)
+            let wrong = try ["Body heaves", "Arms-only pull"].flatMap { try mistakes(id, $0) }
+            #expect(!wrong.isEmpty, "\(id)")
+            for p in shown + wrong {
+                let h = p.frame.heads.mapValues { V($0) }
+                for piece in p.props where piece.finish != .plate && piece.finish != .pad && [.sphere, .cylinder].contains(piece.shape) {
+                    // The band itself runs down beside the shin to the foot.
+                    if id == "4145", piece.finish == .accent { continue }
+                    let radius = piece.size[0] / 2, c = V(piece.center)
+                    let reach = piece.shape == .sphere ? V(0, 0, 0) : M(piece.rotation) * V(0, 0, piece.size[2] / 2)
+                    for s in ["l", "r"] {
+                        let bones = [h["femur.\(s)"], h["shin.\(s)"], h["foot.\(s)"]].compactMap { $0 }
+                        for (p0, p1) in zip(bones, bones.dropFirst()) {
+                            let (u, v) = Body3D.nearest(c - reach, c + reach + V(0.0001, 0, 0), p0, p1)
+                            let gap = ((c - reach + reach * 2 * u) - (p0 + (p1 - p0) * v)).length
+                            #expect(gap > radius + 0.044, "\(id) \(p.phase) \(gap - radius)")
+                        }
+                    }
+                }
+            }
+        }
+    }
+
     // MARK: The tools
 
     private func arm() -> (g: [String: M], h: [String: V]) {
