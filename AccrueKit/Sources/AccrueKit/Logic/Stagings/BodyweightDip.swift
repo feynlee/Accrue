@@ -325,7 +325,7 @@ struct BenchDipStaging: BodyStaging {
             // A chest that leans over the thighs (the "lean" picture) pushes it toward the knees.
             if let low = h["pelvis"], let high = h["thorax"] {
                 let c = (high - low).unit.dot(line), s = max(0.3, (1 - c * c).squareRoot())
-                let (clear, lift) = load == .plate ? (0.29, 0.105) : (0.225, 0.15)
+                let (clear, lift) = load == .plate ? (0.29, 0.105) : (0.245, 0.15)
                 along = max(along, min(0.5, (clear + lift * c) / s))
             }
             let lap = V(0, hip.y, hip.z) + line * along
