@@ -426,11 +426,13 @@ struct BodyPropsTests {
                         kinds.append("mistake")
                     }
                 }
-                // With BODY_DUMP_MOVES, three frames of the quick move into each posture (for scan_poses.py).
-                if ProcessInfo.processInfo.environment["BODY_DUMP_MOVES"] != nil, all.shots.count > 1 {
+                // With BODY_DUMP_MOVES=9, nine frames of the quick move into each posture (for scan_poses.py).
+                if let word = ProcessInfo.processInfo.environment["BODY_DUMP_MOVES"], all.shots.count > 1 {
+                    let count = max(3, Int(word) ?? 9)
+                    let parts = (1...count).map { Double($0) / Double(count + 1) }
                     for i in all.shots.indices {
                         let end = i + 1 < all.shots.count ? all.shots[i + 1].start : 1 + all.shots[0].start
-                        for into in [0.3, 0.5, 0.7] {
+                        for into in parts {
                             let t = all.shots[i].start + into * min(all.blend, (end - all.shots[i].start) / 2)
                             shots.append((t, all.pose(at: t)))
                             kinds.append("move")

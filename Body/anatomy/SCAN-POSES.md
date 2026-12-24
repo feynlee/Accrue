@@ -22,7 +22,7 @@ second Docker daemon. It changes nothing in the repository.
 `REUSE=1` keeps the old dump, so do not use it after a change to the poses.
 
 With a dump of your own (it needs `BODY_DUMP_POSTURES=1`; `BODY_DUMP_FAULTS=1` adds the mistake
-pictures and `BODY_DUMP_MOVES=1` three frames of each quick move, for the checks that also run on them):
+pictures and `BODY_DUMP_MOVES=9` nine frames of each quick move, for the checks that also run on them):
 
     /tmp/claude-0/body/.venv/bin/python $T/scan_poses.py Accrue/Body/Body.usdz dump.json \
         --map Catalog/families/exercise-map.json --pending Catalog/families/demo-pending.json \
@@ -176,6 +176,16 @@ A mistake or a move gives a WARN from the FAIL value, and a FAIL 20 deg above it
 A palm that faces a floor, bench or ball at 5 cm or less, and holds nothing, leans on it. It must touch it.
 
 A dark ball or a plate is a held weight, not a support.
+A move that takes the hand to its support or away from it has no finding: the hand is in the air on its way. A move has a
+finding only when the hand is on the same place in the postures before and after it.
+A ball with unequal sides (the dome of a balance trainer) is measured as an ellipsoid.
+
+## Body below the floor (`floor`)
+
+The scan measures the lowest point of the skin in each posture, in each mistake picture and in the nine pictures of each
+move. The limits are the same: 1 cm WARN, 3 cm FAIL. In a move a free foot goes from one place to another in 0.25 s, and it
+can go through the floor when both postures are right. The usual causes are a free foot that still counts as a support,
+a foot that moves in a straight line, and a mistake `pose` that is added to a leg in the air.
 
 ## Hand off its handle (`let_go`)
 
@@ -208,8 +218,8 @@ turns that plate level in its calculation, and then measures the foot as it meas
 - `test_scan_poses.py` also runs seven saved cases: three correct ones, and heels that lift (two), knees
   that fall in and a foot that slides on the plate.
 
-`test_scan_poses.py` also runs 20 saved cases of `pad`, `turn`, `wrist`, `palm`, `line`, `let_go` and `off_plate`: 9 real faults and
-11 correct holds. A new limit must keep them all right.
+`test_scan_poses.py` also runs 26 saved cases of `floor`, `pad`, `turn`, `wrist`, `palm`, `line`, `let_go` and `off_plate`: 11 real faults and
+15 correct holds. A new limit must keep them all right.
 
 ## What to check by eye
 
@@ -225,4 +235,4 @@ turns that plate level in its calculation, and then measures the foot as it meas
   drawn between the thighs often does too. Look before you change a pose.
 - **A step** under 8 cm looks like a slide.
 - **Not covered**: depth against the text, the side the rack stands on, whether name and
-  motion match. In mistake poses and in the moves between postures only these are checked: limb, pad, line, wrist, palm, and for moves spin.
+  motion match. In mistake poses and in the moves between postures only these are checked: floor, limb, pad, line, wrist, palm, and for moves spin.

@@ -3,9 +3,10 @@
 #   OUT=/dir     where dump-<name>.json, scan-<name>.json and .txt go (default: a new temp folder)
 #   REUSE=1      keep an existing dump in OUT, only measure again
 #   VARIATION=v  dump this variation of the exercises (as BODY_DUMP_VARIATION)
+#   MOVES=9      pictures of each quick move (3 is faster, but it can miss a hand that goes through the body)
 #   PY=python    a Python with bpy and numpy
 set -euo pipefail
-[ $# -ge 2 ] || { sed -n 2,7p "$0"; exit 2; }
+[ $# -ge 2 ] || { sed -n 2,8p "$0"; exit 2; }
 wt=$(cd "$1" && pwd); what=$2; shift 2
 here=$(cd "$(dirname "$0")" && pwd)
 PY=${PY:-/tmp/claude-0/body/.venv/bin/python}
@@ -26,7 +27,7 @@ dump=$OUT/dump-$name.json
 if [ -z "${REUSE:-}" ] || [ ! -s "$dump" ]; then
   in=$wt/AccrueKit/.build/scan-$$.json
   docker run --rm -e BODY_DUMP=/pkg/.build/scan-$$.json -e BODY_DUMP_IDS="$ids" -e BODY_DUMP_POSTURES=1 \
-    -e BODY_DUMP_FAULTS=1 -e BODY_DUMP_MOVES=1 \
+    -e BODY_DUMP_FAULTS=1 -e BODY_DUMP_MOVES="${MOVES:-9}" \
     ${VARIATION:+-e BODY_DUMP_VARIATION="$VARIATION"} -v "$wt/AccrueKit":/pkg -w /pkg swift:6.1-noble \
     swift test --filter BodyPropsTests/dumpForRenderer > "$OUT/swift-$name.log" 2>&1 || { tail -20 "$OUT/swift-$name.log"; exit 3; }
   [ -s "$in" ] || { echo "the dump is empty, see $OUT/swift-$name.log"; exit 3; }
