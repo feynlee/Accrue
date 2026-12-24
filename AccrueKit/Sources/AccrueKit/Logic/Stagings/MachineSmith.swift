@@ -67,7 +67,8 @@ struct MachineSmithStaging: LoopStaging {
         }
         // The rails run inside the plates.
         railX = min(max(0.56, (plates < 9 ? plates : half * 0.62) - 0.09), half - 0.2)
-        guard let r = body.grip("r", radius: radius, square: 0.5), let l = body.grip("l", radius: radius, square: 0.5) else { return nil }
+        let square = guide.familyID == "bench-press" && guide.exerciseName.contains("reverse") ? body.slant(BenchPressStaging.reverseSlant, from: 0.5) : 0.5
+        guard let r = body.grip("r", radius: radius, square: square), let l = body.grip("l", radius: radius, square: square) else { return nil }
         grips = ["r": r, "l": l]
 
         // A free bar's rack would stand where the rails do: only what the body rests on stays.

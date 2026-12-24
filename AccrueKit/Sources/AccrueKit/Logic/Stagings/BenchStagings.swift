@@ -232,8 +232,11 @@ enum BenchStagings {
             if restsHead { restHead(&g, &h, most: 20 + max(0, lift + bridge)) }
             if kind == .floor, bridge > 0 {
                 // The upper back and shoulders rest on the floor, not through it.
-                let low = body.floorLow(["thorax", "humerus.r", "humerus.l"], g, h)
-                if low < -sink { for (k, p) in h { h[k] = p + V(0, 0, -sink - low) } }
+                let low = body.floorLow(["thorax", "neck", "humerus.r", "humerus.l"], g, h)
+                if low < -sink {
+                    for (k, p) in h { h[k] = p + V(0, 0, -sink - low) }
+                    if restsHead { restHead(&g, &h, most: 20 + bridge) }
+                }
             }
             return (g, h)
         }

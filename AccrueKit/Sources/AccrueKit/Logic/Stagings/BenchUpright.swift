@@ -29,6 +29,8 @@ struct BenchUprightStaging: BodyStaging {
     /// Where the toes stay on the floor in a suspension press, behind the middle: the body
     /// pivots on them as it leans.
     static let strapToes = 0.5
+    /// How far outside the shoulder joint a hand held palm up is beside the chest.
+    static let underOut = 0.12
 
     let body: Body3D
     let load: Load
@@ -327,7 +329,9 @@ struct BenchUprightStaging: BodyStaging {
         // A high-to-low band press starts at mid-chest height, so the hands travel down a little.
         let z = high ? shoulder.z - 0.06 : shoulder.z - 0.1 + sin(t) * 0.08
         let front = CableKit.front(h, at: z)
-        let inside = V(close || load == .landmine ? x : shoulder.x * (load == .straps ? 2.2 : 1.15), min(front, shoulder.y) - (close ? 0.1 : load == .landmine ? Self.mineOut : 0.07), z)
+        // Palm up, the hand comes back over its elbow, a little outside the shoulder.
+        let wide = under ? shoulder.x - m * Self.underOut : shoulder.x * (load == .straps ? 2.2 : 1.15)
+        let inside = V(close || load == .landmine ? x : wide, min(front, shoulder.y) - (close ? 0.1 : load == .landmine ? Self.mineOut : 0.07), z)
         return (inside, outside)
     }
 
@@ -440,11 +444,28 @@ struct BenchUprightStaging: BodyStaging {
                 held.wristBack = 0
                 for bone in ["f1a", "f1b", "f1c"] { held.turns["\(bone).\(s)"] = .identity }
             }
+            if under {
+                holds.append((at, body.holdFree(s, held, at: at, across: across, pole: pole, &g, h)))
+                continue
+            }
             body.hold(s, held, at: at, across: across, pole: pole, &g, h)
             holds.append((at, across))
         }
         h = body.place(g, root: h["pelvis"] ?? V(0, 0, 0))
         return (body.made(g, h, floor: 0), holds)
+    }
+
+    /// How deep in the arm a straight cable must be before it is drawn round the arm.
+    static let inArm = 0.01
+
+    /// A cable, a band or a strap from a hand to its anchor. It runs straight, but round an arm that a
+    /// lifted elbow puts in its way.
+    func line(from a: V, to b: V, _ s: String, _ f: BodyFrame, _ radius: Double, _ finish: PropPiece.Finish) -> [PropPiece] {
+        let h = f.heads.mapValues { V($0) }, rods = BandKit.arm(s, h)
+        guard let elbow = h["ulna.\(s)"], BandKit.room(a, b, rods) < -Self.inArm else { return [Plan.rod(a, b, radius, finish)] }
+        let share = Body3D.nearest(elbow, elbow, a, b).1, under = mix(a, b, share).z < elbow.z
+        let way = BandKit.route(from: a, to: b, round: rods, out: V(0, 0, under ? -1 : 1))
+        return zip(way, way.dropFirst()).map { Plan.rod($0, $1, radius, finish) }
     }
 
     func frame(_ pose: JointPose) -> (body: BodyFrame, props: [PropPiece]) {
@@ -457,7 +478,7 @@ struct BenchUprightStaging: BodyStaging {
                 // A stirrup's grip across the palm, its cable back to the wheel.
                 let rim = CableKit.rim(wheel, axis: V(0, 1, 0), from: hold.at, side: V(wheel.x > 0 ? -1 : 1, 0, 0))
                 p.append(Plan.rod(hold.at - hold.across * 0.06, hold.at + hold.across * 0.06, CableHandlesStaging.gripRadius, .dark))
-                p.append(Plan.rod(hold.at, rim, CableKit.cable, .cable))
+                p += line(from: hold.at, to: rim, i == 0 ? "r" : "l", frame, CableKit.cable, .cable)
             }
         case .lever:
             guard let pivot else { break }
@@ -485,7 +506,7 @@ struct BenchUprightStaging: BodyStaging {
                 guard let tie = wheels[i == 0 ? "r" : "l"] else { continue }
                 // A handle across the palm, the band (or strap) back to its anchor.
                 p.append(Plan.rod(hold.at - hold.across * 0.06, hold.at + hold.across * 0.06, CableHandlesStaging.gripRadius, .dark))
-                p.append(Plan.rod(hold.at, tie, load == .band ? 0.008 : 0.012, load == .band ? .accent : .dark))
+                p += line(from: hold.at, to: tie, i == 0 ? "r" : "l", frame, load == .band ? 0.008 : 0.012, load == .band ? .accent : .dark)
             }
         case .dumbbells:
             for hold in holds { p += BenchStagings.dumbbell(hold.at, axis: hold.across) }

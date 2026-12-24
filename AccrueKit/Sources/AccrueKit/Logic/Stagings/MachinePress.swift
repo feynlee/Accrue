@@ -320,6 +320,8 @@ struct MachinePressStaging: BodyStaging {
             if words.contains("hammer"), setup.headRest { (setup.neutral, setup.half, setup.flare) = (true, 0.25, 5) }
             // An inner chest press brings the handles close in front of the breastbone.
             if words.contains("inner") { (setup.neutral, setup.half, setup.flare) = (true, 0.12, 5) }
+            // Handles that stand on the arms: tipped so that the wrists stay near straight at both ends.
+            if setup.neutral { setup.dip = 24 }
             setup.banded = words.contains("banded")
             // A one-arm chest press: the idle handle rests a little in front of the chest, so
             // its elbow stays clear of the back pad.
@@ -482,7 +484,8 @@ struct MachinePressStaging: BodyStaging {
             // Each band runs from the middle of its lever arm down to the frame's foot.
             for m in [-1.0, 1.0] {
                 let handle = handle(m, own(m, angle))
-                let on = (pivot + V(-m * armX, 0, 0) + handle.at + V(-m * 0.1, 0, 0)) * 0.5
+                // It hangs on the outside of the arm, clear of an elbow that comes up.
+                let on = mix(pivot + V(-m * (armX + 0.03), 0, 0), handle.at + V(-m * 0.13, 0, 0), 0.4)
                 p.append(Plan.rod(on, V(-m * (armX + 0.05), column, 0.05), 0.008, .accent))
             }
         }

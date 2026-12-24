@@ -75,7 +75,9 @@ struct HangHoldStaging: BodyStaging {
     /// A neck bent forward this far (degrees) takes the head in front of the bar.
     static let headForward = 15.0
     /// In a side-to-side pull the body goes this far toward the pulling hand, metres.
-    static let sideShift = 0.2
+    static let sideShift = 0.16
+    /// The band of a one-arm pull hitches round the bar this far beside the middle of the hand, metres.
+    static let bandBeside = 0.09
     /// The arms' bends differ by this much (degrees) when it is all the way there.
     static let sideBend = 60.0
     /// The bottom of the breastbone on the skin, at rest: what a sternum pull brings to the bar.
@@ -126,7 +128,7 @@ struct HangHoldStaging: BodyStaging {
         case (.rings, _, _): square = 0.9
         case (.bar, .towel, _): square = -0.3
         case (.bar, .right, .under), (_, _, .neutral): square = 1
-        case (_, _, .under): square = 0.3
+        case (_, _, .under): square = chest ? 0.9 : 0.3
         default: square = halfGrip > 0.15 ? 0.6 : 0.3
         }
         guard let r = body.grip("r", radius: radius, square: square),
@@ -500,7 +502,9 @@ struct HangHoldStaging: BodyStaging {
         }
         var props = loaded ? BarHoldKit.beltPlate(body, g, h) : []
         if let band {
-            let at: V? = gear == .rings ? barHold("r") + V(0, 0, 2 * BarHangStaging.ringRadius + 0.05) : nil
+            // Beside the one hand on a bar, on the side of the free arm.
+            let at: V? = gear == .rings ? barHold("r") + V(0, 0, 2 * BarHangStaging.ringRadius + 0.05)
+                : hands == .right ? barHold("r") + V(Self.bandBeside, 0, 0) : nil
             props += BarHangStaging.bandPieces(band, body: body, barHeight: barHeight, g, h, at: at,
                                                axis: gear == .rings ? V(0, 1, 0) : V(1, 0, 0))
         }

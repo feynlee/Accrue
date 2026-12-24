@@ -27,6 +27,8 @@ struct BenchPressStaging: BodyStaging {
     static let pinGap = 0.16
     /// How far the hips tip up off the floor in a glute bridge; how far the body slopes down
     /// from the ball under the upper back to the hips, in line with the thighs.
+    /// How much more a bar held with the palms to the face slants in the palm, in degrees.
+    static let reverseSlant = 14.0
     static let bridgeLift = 38.0, ballSlope = -6.0
 
     let body: Body3D
@@ -70,6 +72,8 @@ struct BenchPressStaging: BodyStaging {
     let sprinter: Bool
     /// The share of the way down to the chest the weight may go before the elbows meet the floor.
     private(set) var depth = 1.0
+    /// Where the middle between the shoulder joints is from the chest's joint at the bottom of the movement.
+    let shoulders: V?
     let kinds: [PropKind]
     private(set) var fixed: [PropPiece] = []
     /// A lever press's axle (its middle) and the arms' length, which put the handles on an arc.
@@ -133,8 +137,10 @@ struct BenchPressStaging: BodyStaging {
         let onFloor = subtype == "floor" && stop == 0 || bridged
         let free = load == .dumbbells || bells || load == .band || load == .cable || load == .bottles
         let radius = free ? BenchStagings.dumbbellHandle : Self.barRadius
-        guard let r = body.grip("r", radius: radius, square: free ? 0 : 0.5),
-              let l = body.grip("l", radius: radius, square: free ? 0 : 0.5),
+        // With the palms to the face and the elbows wider than the hands, a bar lies at more of a
+        // slant in the palm, or the wrist bends to the thumb.
+        let square = free ? (has("reverse") && has("squeeze") ? body.slant(Self.reverseSlant, from: 0) : 0) : has("reverse") ? body.slant(Self.reverseSlant, from: 0.5) : 0.5
+        guard let r = body.grip("r", radius: radius, square: square), let l = body.grip("l", radius: radius, square: square),
               let shoulder = body.head["humerus.l"] else { return nil }
         self.body = body
         grips = ["r": r, "l": l]
@@ -143,6 +149,12 @@ struct BenchPressStaging: BodyStaging {
         travel = BenchStagings.Travel("elbowFlex", guide.keyframes)
         flare = BenchStagings.Expected("shoulderAbd", guide.keyframes, along: travel)
         hipFlex = first.angles["hipFlex"] ?? 0
+        if let deep = guide.keyframes.max(by: { [travel] in travel($0.pose) < travel($1.pose) })?.pose {
+            let g = body.rotations(deep)
+            shoulders = Self.shoulders(g, body.place(g, root: V(0, 0, 0)))
+        } else {
+            shoulders = nil
+        }
         let lying = Self.flatBack(first, legsUp || ball || bridged), larsen = has("larsen"), up = legsUp, onBall = ball
         let knees = onFloor ? (bridged ? 90.0 : 95) : onBall ? 90 : 85
         // On a ball the body slopes down to the hips; on an incline ball the slope is the incline.
@@ -255,6 +267,12 @@ struct BenchPressStaging: BodyStaging {
             }
         }
         fixed = pieces
+    }
+
+    /// The middle between the shoulder joints, from the chest's joint and as the chest turns.
+    static func shoulders(_ g: [String: M], _ h: [String: V]) -> V? {
+        guard let r = h["humerus.r"], let l = h["humerus.l"], let chest = h["thorax"], let turn = g["thorax"] else { return nil }
+        return turn.t * ((r + l) * 0.5 - chest)
     }
 
     /// The pose with the lower back flat, as it lies with the legs held up, on a ball or in a bridge.
@@ -417,6 +435,8 @@ struct BenchPressStaging: BodyStaging {
                 // over the throat with the forearms folded in a JM press), its plates clear of
                 // the floor.
                 var low = onChest(Self.barRadius + 0.006 + stop + (jm ? 0.12 * (1 - wide) : 0))
+                // In a JM press the forearms stop on the biceps: shoulders that roll forward take the bar along.
+                if jm, let shoulders, let now = Self.shoulders(g, h) { low = low + thorax * (now - shoulders) }
                 low = V(0, low.y, max(low.z, Self.plate + 0.01))
                 if stop > 0, !pins {
                     // The boards stay on one place of the chest, and move with it.
@@ -486,7 +506,11 @@ struct BenchPressStaging: BodyStaging {
             // A JM press keeps the elbows up, pointing toward the feet, instead of under the bar.
             // They flare about 45 deg from the middle line, seen from above.
             // Dropped elbows go down under the bar and to the sides, as in a close-grip press.
-            var pole = jm ? thorax * mix(V(-m * 0.85, -1.4, -0.6), V(-m, 1, 0), wide) : thorax * V(-m * (0.6 + 0.8 * wide), 1, -tuck * (1 - wide))
+            // With the hands close on a bar the elbows do not go out as far, or the wrists fold.
+            let out = jm ? min(1, 2.5 * wide) : closeGrip ? 0.45 * wide : wide
+            var pole = jm ? thorax * mix(V(-m * 0.85, -1.4, -0.6), V(-m * 0.7, 1, 0), out) : thorax * V(-m * (0.6 + 0.8 * out), 1, -tuck * (1 - out))
+            // Dumbbells pressed together with the palms to the face: the elbows stay by the ribs.
+            if squeeze, reverse { pole = thorax * V(-m * (0.25 + 0.5 * wide), 1, -tuck) }
             if stacks, wide < 1, let best = stacked(s, m, grip, holds[i], thorax, g, h) { pole = mix(best, pole, wide) }
             if let bell, let held = bell.hold(s, body, at: holds[i].at, pole: pole, &g, h) {
                 // The wrist is straight and the bell lies on the back of the forearm; bottoms up
@@ -495,7 +519,12 @@ struct BenchPressStaging: BodyStaging {
                 bells += KettlebellHold.bell(held.grip, toward: held.toward)
                 continue
             }
-            body.hold(s, grip, at: holds[i].at, across: holds[i].across, pole: pole, &g, h)
+            if free, reverse || neutral {
+                // A dumbbell or a handle turns a little with the hand, so the wrist stays straight.
+                holds[i].across = body.holdFree(s, grip, at: holds[i].at, across: holds[i].across, pole: pole, most: squeeze ? 6 : 20, &g, h)
+            } else {
+                body.hold(s, grip, at: holds[i].at, across: holds[i].across, pole: pole, &g, h)
+            }
         }
         if oneArm { holds.removeLast(max(0, holds.count - 1)) }
         h = body.place(g, root: root)
@@ -542,10 +571,13 @@ struct BenchPressStaging: BodyStaging {
     /// The elbows of dumbbells, handles and bands are set right under the weight, as far as the
     /// angle between the upper arm and the trunk allows. A bar's grip is fixed, and its elbows
     /// already follow it.
-    var stacks: Bool {
+    var stacks: Bool { free && !squeeze }
+
+    /// Held in each hand on its own, so it can turn with the hand.
+    var free: Bool {
         switch load {
         case .barbell, .ezBar, .lever: return false
-        default: return !squeeze
+        default: return true
         }
     }
 
