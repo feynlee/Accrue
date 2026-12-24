@@ -4081,11 +4081,11 @@
   "url": "https://pubmed.ncbi.nlm.nih.gov/32735428/"
  },
  "jeong2021heel": {
-  "cite": "Jeong J et al. Heel height and ankle movement in one-leg and two-leg heel raises. Phys Ther. 2021. PMC8280925.",
+  "cite": "Jeong HJ, Mueller MJ, Zellers JA, Yan Y, Hastings MK. Heel rise and non-weight-bearing ankle plantar flexion tasks to assess foot and ankle function in people with diabetes mellitus and peripheral neuropathy. Phys Ther. 2021;101(7):pzab096. (Heel heights: control group.)",
   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8280925"
  },
  "heelrise-pmc4022004": {
-  "cite": "Single-leg heel-rise test protocol: knee straight, other leg bent, one hand on the wall for balance. PMC4022004.",
+  "cite": "Sman AD, Hiller CE, Imer A, Ocsing A, Burns J, Refshauge KM. Design and reliability of a novel heel rise test measuring device for plantarflexion endurance. Biomed Res Int. 2014;2014:391646.",
   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4022004"
  },
  "aaos-footankle": {
@@ -4099,10 +4099,6 @@
  "mayo-calf": {
   "cite": "Mayo Clinic. Calf raise with dumbbells. Accessed 2026-12-24.",
   "url": "https://www.mayoclinic.org/healthy-lifestyle/fitness/multimedia/calf-raise/vid-20084681"
- },
- "bodylastics-calf": {
-  "cite": "Bodylastics. Standing calf raise with bands. Accessed 2026-12-24.",
-  "url": "https://bodylastics.com/standing-calf-raise-with-bands"
  },
  "physitrack-soleus": {
   "cite": "Physitrack. Calf raises on step with knees bent (soleus raises). Accessed 2026-12-24.",
@@ -4355,5 +4351,57 @@
  "fitwill-underhand-facepull": {
   "cite": "Fitwill. Cable standing supinated face pull (with rope). Accessed 2026-12-24.",
   "url": "https://fitwill.app/exercise/7744/cable-standing-supinated-face-pull-with-rope/"
+ },
+ "fitwill-0894": {
+  "cite": "Fitwill. Band calf raise. Accessed 2026-12-24.",
+  "url": "https://fitwill.app/exercise/0894/band-calf-raise"
+ },
+ "fitwill-3534": {
+  "cite": "Fitwill. Bodyweight standing pulse calf raise. Accessed 2026-12-24.",
+  "url": "https://fitwill.app/exercise/3534/bodyweight-standing-pulse-calf-raise/"
+ },
+ "fitwill-1253": {
+  "cite": "Fitwill. Lever donkey calf raise. Accessed 2026-12-24.",
+  "url": "https://fitwill.app/exercise/1253/lever-donkey-calf-raise"
+ },
+ "fitwill-0833": {
+  "cite": "Fitwill. Weighted donkey calf raise. Accessed 2026-12-24.",
+  "url": "https://fitwill.app/exercise/0833/weighted-donkey-calf-raise/"
+ },
+ "fitwill-9411": {
+  "cite": "Fitwill. Standing bent knee alternating calf raise with a chair support. Accessed 2026-12-24.",
+  "url": "https://fitwill.app/exercise/9411/standing-bent-knee-alternating-calf-raise-with-a-c/"
+ },
+ "physitrack-onesoleus": {
+  "cite": "Physitrack. Single-leg soleus heel raise. Accessed 2026-12-24.",
+  "url": "https://us.physitrack.com/home-exercise-video/single-leg-soleus-heel-raise"
+ },
+ "fitwill-6559": {
+  "cite": "Fitwill. Weighted plate tibialis anterior curl. Accessed 2026-12-24.",
+  "url": "https://fitwill.app/exercise/6559/weighted-plate-tibialis-anterior-curl/"
+ },
+ "rehabhero-plate": {
+  "cite": "Rehab Hero. Plate loaded toe raises. Accessed 2026-12-24.",
+  "url": "https://rehabhero.ca/exercise/plate-loaded-toe-raises"
+ },
+ "fitnessvolt-band": {
+  "cite": "Fitness Volt. Band calf raise. Accessed 2026-12-24.",
+  "url": "https://fitnessvolt.com/band-calf-raise/"
+ },
+ "bb-donkey": {
+  "cite": "Bodybuilding.com. Donkey calf raises. Accessed 2026-12-24.",
+  "url": "https://bodybuilding.com/exercises/donkey-calf-raises"
+ },
+ "jefit-hackcalf": {
+  "cite": "JEFIT. Hack calf raise. Accessed 2026-12-24.",
+  "url": "https://www.jefit.com/exercises/1232/Hack-Calf-Raise"
+ },
+ "jefit-hack1calf": {
+  "cite": "JEFIT. Hack one leg calf raise. Accessed 2026-12-24.",
+  "url": "https://www.jefit.com/exercises/1233/Hack-One-Leg-Calf-Raise"
+ },
+ "soucie2011rom": {
+  "cite": "Soucie JM, Wang C, Forsyth A et al. Range of motion measurements: reference values and a database for comparison studies. Haemophilia. 2011;17(3):500-507. Table on the CDC page.",
+  "url": "https://archive.cdc.gov/www_cdc_gov/ncbddd/jointrom/index.html"
  }
 }

@@ -184,6 +184,8 @@ struct CalfDonkeyStaging: BodyStaging {
 
     /// How far the middle of the forearm is above the pad under it.
     static let underArm = 0.045
+    /// The middle of the plate from the pelvis joint, and how far its front edge dips toward the back.
+    static let plateAt = V(0, 0.132, 0.17), plateLean = 5.0
 
     let body: Body3D
     let stance: CalfStance
@@ -275,7 +277,8 @@ struct CalfDonkeyStaging: BodyStaging {
         h = body.place(g, root: root)
         var p: [PropPiece] = []
         if weighted, let pelvis = h["pelvis"], let turn = g["pelvis"] {
-            let out = turn * V(0, 1, 0), at = pelvis + turn * V(0, 0, 0.1) + out * 0.155
+            // The plate leans on the back of the hips and on the low ribs, over the hollow of the back.
+            let out = turn * (M.x(Self.plateLean) * V(0, 1, 0)), at = pelvis + turn * V(0, Self.plateAt.y, Self.plateAt.z)
             p.append(Plan.disc(at, axis: out, radius: 0.16, thickness: 0.035, .plate))
             p.append(Plan.disc(at, axis: out, radius: 0.03, thickness: 0.042, .metal))
         }
@@ -300,6 +303,11 @@ extension Body3D {
         g["ulna.\(s)"] = ulna
         turnForearm(s, ulna: ulna, pronation: pronation, into: &g)
         // At rest the palm faces forward and the fingers point down.
-        g["hand.\(s)"] = Self.frameMap(middle - rWrist, V(0, -1, 0), to: line, V(0, 0, -1))
+        let hand = Self.frameMap(middle - rWrist, V(0, -1, 0), to: line, V(0, 0, -1))
+        g["hand.\(s)"] = hand
+        // The open fingers go with the hand.
+        for bone in head.keys where bone.hasSuffix(".\(s)") && bone.first == "f" && bone.dropFirst().first?.isNumber == true {
+            g[bone] = hand
+        }
     }
 }

@@ -7,14 +7,16 @@ struct CalfToesStaging: BodyStaging {
     typealias M = Body3D.M
     typealias Plan = PropPlan
 
-    enum Form: Sendable { case wall, smith, band, kettlebell, lever }
-    static let all: [String: Form] = ["tibialis": .wall, "tibialis-smith": .smith, "tibialis-band": .band,
+    enum Form: Sendable { case wall, smith, band, plate, kettlebell, lever }
+    static let all: [String: Form] = ["tibialis": .wall, "tibialis-smith": .smith, "tibialis-band": .band, "tibialis-plate": .plate,
                                       "tibialis-kettlebell": .kettlebell, "tibialis-machine": .lever]
 
     /// Wall: how far the heels are in front of it.
     static let fromWall = 0.3
     static let block = 0.1, railX = 0.62, barY = 0.075, lowFoot = 0.09, seatHigh = 0.72
     static let handleRadius = 0.012
+    /// Sitting on a flat bench with long legs and a weight plate on the front of the feet.
+    static let bench = 0.45, plateRadius = 0.13, plateThick = 0.03, feetApart = 0.05, instep = 22.0
 
     let body: Body3D
     let form: Form
@@ -64,6 +66,15 @@ struct CalfToesStaging: BodyStaging {
             prints = [flat]
             pieces = [Plan.box(V(-hip.x, ankle - 0.75, 0.3), (0.07, 0.07, 0.6), .metal), Plan.box(V(-hip.x, ankle - 0.75, 0.015), (0.5, 0.4, 0.03), .dark)]
             kinds = [.band]
+        case .plate:
+            // The bench lies across. The heels are on the floor as far in front as the legs reach.
+            place = V(0, 0, Self.bench + MachineFit.seat + 0.004)
+            let long = Body3D.span(thigh, shin, bend: guide.keyframes.first?.pose.angles["kneeFlex"] ?? 12)
+            let drop: Double = place.z - Self.heelHigh, aside: Double = hip.x - Self.feetApart
+            prints = two(-(long * long - drop * drop - aside * aside).squareRoot(), half: Self.feetApart)
+            pieces = [Plan.box(V(0, 0.02, Self.bench - 0.04), (1.1, 0.3, 0.08), .pad)]
+            for x in [-0.4, 0.4] { pieces.append(Plan.box(V(x, 0.02, (Self.bench - 0.08) / 2), (0.05, 0.24, Self.bench - 0.08), .metal)) }
+            kinds = [.plate, .bench]
         case .kettlebell:
             place = V(0, 0, Self.seatHigh + MachineFit.seat)
             pieces = [Plan.box(V(0, 0.0, Self.seatHigh - 0.04), (0.6, 0.44, 0.08), .pad), Plan.box(V(0, 0.02, 0.02), (0.6, 0.44, 0.04), .metal)]
@@ -122,6 +133,23 @@ struct CalfToesStaging: BodyStaging {
         return legs
     }
 
+    /// Long legs with the back of each heel on the floor: the ankle stays in its place while the foot turns.
+    private func onHeels(_ dorsi: Double, roll: Double = 0, _ root: V, _ g: inout [String: M], _ h: [String: V]) {
+        let roll = M.axis(V(0, 1, 0), -roll)
+        for print in feet {
+            let s = print.side
+            var tilt = 80.0
+            for _ in 0..<8 {
+                let foot = roll * M.axis(V(0, 0, 1).cross(print.toe), -tilt) * print.turn
+                body.plant(s, ankle: V(print.ankle.x, print.ankle.y, Self.heelHigh), foot: foot, pole: roll * V(0, 0, 1), &g, h)
+                g["toes.\(s)"] = foot
+                let miss: Double = dorsi - CalfStance.dorsi(body, s, g, body.place(g, root: root))
+                tilt += miss
+                if abs(miss) < 0.03 { break }
+            }
+        }
+    }
+
     /// Open hands on the thighs of a lifter who sits.
     private func handsOnThighs(_ g: inout [String: M], _ h: [String: V]) {
         for (s, m) in [("r", 1.0), ("l", -1.0)] {
@@ -136,6 +164,8 @@ struct CalfToesStaging: BodyStaging {
         let a = pose.angles, dorsi = a["ankleDorsi"] ?? 0, knee = a["kneeFlex"] ?? 4
         var pose = pose
         if form == .smith { LegLoad.back.ready(&pose) } else { pose.scapula = nil }
+        // The shoulders push down so that the palms reach the bench.
+        if form == .plate { pose.scapula = Scapula(elevation: -1) }
         let start = body.rotations(pose)
         var g = start, h: [String: V] = [:], p: [PropPiece] = []
         switch form {
@@ -174,20 +204,8 @@ struct CalfToesStaging: BodyStaging {
         case .band:
             let root = sat(start)
             h = body.place(g, root: root)
-            // The back of the heel rests on the floor, so the ankle stays in its place while the foot turns.
-            if let print = feet.first {
-                var tilt = 80.0
-                // A leg that rolls outward on its heel.
-                let roll = M.axis(V(0, 1, 0), -(a["legOut"] ?? 0))
-                for _ in 0..<8 {
-                    let foot = roll * M.axis(V(0, 0, 1).cross(print.toe), -tilt) * print.turn
-                    body.plant("r", ankle: V(print.ankle.x, print.ankle.y, Self.heelHigh), foot: foot, pole: roll * V(0, 0, 1), &g, h)
-                    g["toes.r"] = foot
-                    let miss: Double = dorsi - CalfStance.dorsi(body, "r", g, body.place(g, root: root))
-                    tilt += miss
-                    if abs(miss) < 0.03 { break }
-                }
-            }
+            // A leg that rolls outward on its heel.
+            onHeels(dorsi, roll: a["legOut"] ?? 0, root, &g, h)
             h = body.place(g, root: root)
             body.plant("l", ankle: V(0.14, -0.42, body.ankleHeight), foot: .identity, pole: V(0.1, -0.2, 1), &g, h)
             for (s, m) in [("r", 1.0), ("l", -1.0)] {
@@ -206,6 +224,27 @@ struct CalfToesStaging: BodyStaging {
                     p.append(Plan.ball(over + V(x, 0, 0), 0.007, .accent))
                 }
                 p.append(Plan.rod(over - V(0.05, 0, 0), over + V(0.05, 0, 0), 0.007, .accent))
+            }
+
+        case .plate:
+            let root = sat(start)
+            h = body.place(g, root: root)
+            onHeels(dorsi, root, &g, h)
+            for (s, m) in [("r", 1.0), ("l", -1.0)] {
+                // The open hands on the bench beside the hips.
+                guard let grip = grips[s] else { continue }
+                body.clasp(s, grip, at: V(-m * 0.25, 0.07, Self.bench - 0.003), across: V(-m, 0, 0), fingers: V(-m * 0.3, -1, 0).unit, pole: V(-m * 0.4, 1, 0.2), &g, h)
+                if let hand = g["hand.\(s)"] { for (bone, _) in grip.turns { g[bone] = hand } }
+            }
+            h = body.place(g, root: root)
+            if let r = h["toes.r"], let l = h["toes.l"], let ankle = h["foot.r"], let turn = g["foot.r"] {
+                // The plate lies on the front of both feet and turns with them.
+                let ball = (r + l) * 0.5, sole = turn * V(0, 0, 1)
+                // The top of the foot slopes down to the toes.
+                let up = M.x(Self.instep) * V(0, sole.y, sole.z).unit
+                let at = ball + up * (0.035 + Self.plateThick / 2)
+                p.append(Plan.disc(at, axis: up, radius: Self.plateRadius, thickness: Self.plateThick, .plate))
+                p.append(Plan.disc(at, axis: up, radius: 0.028, thickness: Self.plateThick + 0.006, .metal))
             }
 
         case .kettlebell:
@@ -296,7 +335,9 @@ struct CalfRotaryStaging: BodyStaging {
             p.append(Plan.box(V(x, ankleY, z / 2 + 0.02), (0.05, 0.1, z + 0.04), .metal))
         }
         p.append(Plan.box(V(0, ankleY, 0.025), (0.62, 0.09, 0.05), .metal))
-        p += stackFrame(y: ankleY - 0.55, height: 1.35)
+        // The frame of the weight stack. The plates move with the foot plate, so `frame` draws them.
+        p += stackFrame(y: ankleY - 0.55, height: 1.35).filter { $0.finish != .plate }
+        p.append(Plan.rod(V(0.23, ankleY, z), V(Self.crankX, ankleY, z), 0.02, .metal))
         for m in [-1.0, 1.0] {
             let at = Self.handle(m)
             p.append(Plan.rod(at - V(0, 0.07, 0), at + V(0, 0.07, 0), Self.gripRadius, .dark))
@@ -306,6 +347,21 @@ struct CalfRotaryStaging: BodyStaging {
     }
 
     static func handle(_ side: Double) -> V { V(side * 0.31, 0.0, hipHigh - 0.05) }
+
+    /// The crank on the axle outside the left post, and the farthest tilt of the foot plate toward the shins.
+    static let crankX = 0.33, crank = 0.14, fullTilt = 120.0
+
+    /// The crank, its cable over the pulley, and the weights that it lifts when the toes push away.
+    func stack(_ tilt: Double) -> [PropPiece] {
+        let axle = V(Self.crankX, ankleY, Self.hipHigh), y: Double = ankleY - 0.55, pulley = V(0, y + 0.055, 1.35 - 0.075)
+        func end(_ tilt: Double) -> V { axle + M.x(80 - tilt) * V(0, -1, 0) * Self.crank }
+        let at = end(tilt)
+        let rise: Double = max(0, (pulley - at).length - (pulley - end(Self.fullTilt)).length)
+        let low: Double = 0.05 + rise
+        return [Plan.rod(axle, at, 0.014, .metal), Plan.rod(at, pulley, 0.004, .cable),
+                Plan.box(V(0, y, low + 0.16), (0.26, 0.1, 0.32), .plate),
+                Plan.rod(V(0, y, low + 0.32), V(0, y, 1.29), 0.004, .cable)]
+    }
 
     func frame(_ pose: JointPose) -> (body: BodyFrame, props: [PropPiece]) {
         let dorsi = pose.angles["ankleDorsi"] ?? 0
@@ -342,7 +398,7 @@ struct CalfRotaryStaging: BodyStaging {
         h = body.place(g, root: root)
         // The plate under the balls of the feet, on two arms from the axle.
         let plate = V(0, sole.y, sole.z) + face * (0.018 + 0.015) + along * 0.045
-        var p = [Plan.box(plate, (0.42, 0.16, 0.03), z: face, .dark)]
+        var p = [Plan.box(plate, (0.42, 0.16, 0.03), z: face, .dark)] + stack(tilt)
         for m in [-1.0, 1.0] {
             let axle = V(m * 0.23, ankleY, Self.hipHigh)
             p.append(Plan.rod(axle, V(m * 0.23, plate.y, plate.z), 0.018, .metal))

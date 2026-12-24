@@ -81,12 +81,13 @@ struct CalfSeatedStaging: BodyStaging {
         let seat = hip.z - Self.underHips
         var pieces: [PropPiece] = [], kinds: [PropKind] = []
         if setup.chair {
-            pieces.append(Plan.box(V(0, 0.02, seat - 0.02), (0.44, 0.42, 0.04), .wood))
+            // The lifter sits away from the chair back, so there is room behind the shoulders.
+            pieces.append(Plan.box(V(0, 0.06, seat - 0.02), (0.44, 0.5, 0.04), .wood))
             for x in [-0.2, 0.2] {
-                pieces.append(Plan.rod(V(x, 0.21, 0), V(x, 0.25, seat + 0.45), 0.016, .wood))
+                pieces.append(Plan.rod(V(x, 0.29, 0), V(x, 0.33, seat + 0.45), 0.016, .wood))
                 pieces.append(Plan.rod(V(x, -0.17, 0), V(x, -0.17, seat - 0.03), 0.016, .wood))
             }
-            for z in [0.2, 0.42] { pieces.append(Plan.box(V(0, 0.23, seat + z), (0.42, 0.02, 0.06), .wood)) }
+            for z in [0.2, 0.42] { pieces.append(Plan.box(V(0, 0.31, seat + z), (0.42, 0.02, 0.06), .wood)) }
         } else {
             pieces.append(Plan.box(V(0, 0.05, seat - 0.04), (1.1, 0.3, 0.08), .pad))
             for x in [-0.4, 0.4] { pieces.append(Plan.box(V(x, 0.05, (seat - 0.08) / 2), (0.05, 0.24, seat - 0.08), .metal)) }

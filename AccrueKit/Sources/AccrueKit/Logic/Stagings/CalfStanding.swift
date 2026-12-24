@@ -51,7 +51,7 @@ struct CalfSetup: Sendable {
         "smith": CalfSetup(load: .squat(.back), smith: true),
         "smith-single": CalfSetup(surface: .floor, load: .squat(.back), single: true, smith: true),
         "bent-knee": CalfSetup(support: .chair, away: 0.1),
-        "bent-knee-alternate": CalfSetup(support: .chair, away: 0.1),
+        "bent-knee-alternate": CalfSetup(surface: .floor, support: .chair, single: true, away: 0.1),
         "bent-knee-barbell": CalfSetup(load: .squat(.back)),
         "hold": CalfSetup(support: .rail),
         "pulse": CalfSetup(surface: .floor),
