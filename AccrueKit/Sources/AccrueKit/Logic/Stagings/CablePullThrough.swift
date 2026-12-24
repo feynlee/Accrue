@@ -39,6 +39,9 @@ struct CablePullThroughStaging: BodyStaging {
     static let lead = 0.08
     /// How much the groin presses the kneeling lifter's rope down, at its swivel.
     static let kneelPress = 0.04
+    /// How much lower than the shared kneeling posture the knees and the insteps lie (metres): the hips turn out
+    /// here, which rolls the skin of the knee a little off the floor.
+    static let kneelDown = 0.003
     /// How far under the hip joints the band passes the groin, and how far from the middle each strand is there.
     static let crotch = 0.135, strand = 0.012
 
@@ -121,14 +124,14 @@ struct CablePullThroughStaging: BodyStaging {
               let rAnkle = body.head["foot.r"] else { return footing.settle(body, pose) }
         let knees = (kr + kl) * 0.5
         let sat = ((rel["femur.r"] ?? knees) + (rel["femur.l"] ?? knees)) * 0.5 - knees
-        let pad = PostureStaging.kneeHeight(back: sat.y)
+        let pad: Double = PostureStaging.kneeHeight(back: sat.y) - Self.kneelDown, instep: Double = PostureStaging.instep - Self.kneelDown
         let root = V(0, 0, pad) - knees
         let h = body.place(g, root: root)
         let shin = (rAnkle - rKnee).length
-        let reach: Double = max(0.05, shin * shin - pow(pad - PostureStaging.instep, 2)).squareRoot()
+        let reach: Double = max(0.05, shin * shin - pow(pad - instep, 2)).squareRoot()
         for s in ["r", "l"] {
             guard let knee = h["shin.\(s)"] else { continue }
-            let ankle = V(knee.x, knee.y + reach, PostureStaging.instep)
+            let ankle = V(knee.x, knee.y + reach, instep)
             // The knee stays on its place while the hips sit back: it does not slide in or sink.
             let hip = h["femur.\(s)"] ?? knee
             body.plant(s, ankle: ankle, foot: M.x(PostureStaging.footOver), pole: (knee - (hip + ankle) * 0.5).unit, &g, h)
