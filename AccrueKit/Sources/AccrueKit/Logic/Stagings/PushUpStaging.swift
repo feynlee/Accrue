@@ -612,7 +612,7 @@ struct PushUpStaging: BodyStaging {
               let ea = hWas["ulna.\(s)"], let eb = hFree["ulna.\(s)"] else { return }
         if value(pose, "touch", s, 0) > 1.5 {
             // To the lower back: each joint turns, so the hand goes round the side of the body.
-            var up = thorax * M.axis(V(0, 1, 0), m * 40 * sin(.pi * free)), upHeld = thorax, upLoose = thorax
+            var up = thorax * M.axis(V(0, 1, 0), m * 60 * sin(.pi * free * free)), upHeld = thorax, upLoose = thorax
             func turn(_ bone: String, _ parent: M, _ a: M, _ b: M) {
                 guard let x = held[bone], let y = loose[bone] else { return }
                 g[bone] = parent * body.part(from: a.t * x, to: b.t * y, share: free)

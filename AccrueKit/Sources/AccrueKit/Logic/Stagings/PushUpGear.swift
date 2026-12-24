@@ -5,10 +5,10 @@ extension PushUpStaging {
     static let ballRadius = 0.12, rollingRadius = 0.1, footBallRadius = 0.275, handBallRadius = 0.3
     static let handleHeight = 0.12, dumbbellHeight = 0.075, bellHeight = 0.245, lowBarHeight = 0.3, strapHeight = 0.12
     static let barHeight = 0.85, chairHeight = 0.45
-    /// How far the straps lean forward from the hands to the beam, and out to the side (metres).
-    static let strapLean = 0.8, strapOut = 0.2
-    /// The same when the body faces away from the beam. The straps then run along the outer side of the arms.
-    static let strapBack = 0.35, strapBackOut = 0.2
+    /// The straps hang almost straight down: how far they lean to the head and out to the side (metres).
+    static let strapLean = 0.1, strapOut = 0.15
+    /// A steep body faces away from the beam. The beam is behind the hands, so the straps stay in line with the arms.
+    static let strapBack = 0.65, strapBackOut = 0.05
 
     /// Equipment that never moves.
     func gearFixed(_ first: JointPose) -> [PropPiece] {
@@ -146,7 +146,9 @@ extension PushUpStaging {
                 p += Plan.ring(centre, axis: axis.cross(up), radius: radius, .wood)
                 p.append(Plan.rod(one.at + up * (2 * radius), anchor, 0.009, .dark))
             } else {
-                let top = one.at + up * 0.22
+                // The webbing leaves the handle a little toward the head, so the strap goes over the arm.
+                let off = V(m * 0.03, -0.08, 0)
+                let top = one.at + up * 0.22 + (off - up * off.dot(up))
                 let a = one.at - axis * 0.07, b = one.at + axis * 0.07
                 p.append(Plan.rod(a, b, Self.gripRadius, .dark))
                 for end in [a, b] {
