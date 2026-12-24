@@ -217,6 +217,11 @@ struct FacePullTests {
         }
         // A hand holds the rope at every moment, also while the arms change as the app plays it.
         let app = KeyPoses(g)
+        // Each posture shows long enough for a full move and a hold after it.
+        for (i, shot) in app.shots.enumerated() {
+            let end = i + 1 < app.shots.count ? app.shots[i + 1].start : app.shots[0].start + 1
+            #expect((end - shot.start) * g.seconds > 2 * KeyPoses.moveSeconds - 0.001, "\(i)")
+        }
         for i in 0..<240 { #expect(!made.layout(app.pose(at: Double(i) / 240)).hands.isEmpty, "\(i)") }
     }
 }

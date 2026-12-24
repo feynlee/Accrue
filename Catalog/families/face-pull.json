@@ -1755,7 +1755,7 @@
           ]
         },
         {
-          "t": 0.0705,
+          "t": 0.07,
           "phase": "Pull",
           "trunk": 0,
           "hipFlex": 5,
@@ -1785,7 +1785,7 @@
           ]
         },
         {
-          "t": 0.1645,
+          "t": 0.15,
           "phase": "Rotate",
           "trunk": 0,
           "hipFlex": 5,
@@ -1815,7 +1815,7 @@
           ]
         },
         {
-          "t": 0.282,
+          "t": 0.25,
           "trunk": 0,
           "hipFlex": 5,
           "kneeFlex": 10,
@@ -1839,7 +1839,7 @@
           "scapUpRotL": 0
         },
         {
-          "t": 0.376,
+          "t": 0.33,
           "phase": "Return",
           "trunk": 0,
           "hipFlex": 5,
@@ -1868,7 +1868,7 @@
           ]
         },
         {
-          "t": 0.47,
+          "t": 0.42,
           "trunk": 0,
           "hipFlex": 5,
           "kneeFlex": 10,
@@ -1922,7 +1922,7 @@
           ]
         },
         {
-          "t": 0.5705,
+          "t": 0.57,
           "phase": "Pull (left arm)",
           "trunk": 0,
           "hipFlex": 5,
@@ -1952,7 +1952,7 @@
           ]
         },
         {
-          "t": 0.6645,
+          "t": 0.65,
           "phase": "Rotate (left arm)",
           "trunk": 0,
           "hipFlex": 5,
@@ -1982,7 +1982,7 @@
           ]
         },
         {
-          "t": 0.782,
+          "t": 0.75,
           "trunk": 0,
           "hipFlex": 5,
           "kneeFlex": 10,
@@ -2006,7 +2006,7 @@
           "scapUpRotL": 20
         },
         {
-          "t": 0.876,
+          "t": 0.83,
           "phase": "Return (left arm)",
           "trunk": 0,
           "hipFlex": 5,
@@ -2035,7 +2035,7 @@
           ]
         },
         {
-          "t": 0.97,
+          "t": 0.92,
           "trunk": 0,
           "hipFlex": 5,
           "kneeFlex": 10,
