@@ -23,6 +23,8 @@ struct DipStaging: BodyStaging {
     static let lowest = 0.1
     /// Where the band is tied: behind the hands for the shins, in front of them for the foot.
     static let tie = (shins: 0.13, foot: -0.1)
+    /// How far from the middle of the shin the middle of a band lies that carries it, a hand below the knee.
+    static let onShin = 0.074
 
     let body: Body3D
     let grips: [String: HandGrip]
@@ -36,7 +38,9 @@ struct DipStaging: BodyStaging {
     let height: Double
 
     init?(_ guide: HowToGuide, _ body: Body3D, band: Band? = nil) {
-        guard let r = body.grip("r", radius: Self.barRadius), let l = body.grip("l", radius: Self.barRadius) else { return nil }
+        // The bars run front to back and the forearms lean out to them: the bar lies at a slant in the palm.
+        let square = body.slant(12, from: 0)
+        guard let r = body.grip("r", radius: Self.barRadius, square: square), let l = body.grip("l", radius: Self.barRadius, square: square) else { return nil }
         self.body = body
         self.band = band
         kinds = band == nil ? [.dipBars] : [.dipBars, .band]
@@ -113,8 +117,11 @@ struct DipStaging: BodyStaging {
                 let under = line.cross(V(1, 0, 0)).unit
                 let down = under.z < 0 ? under : under * -1
                 let c = knee + line * 0.1
-                low.append(c + V(-m * 0.062, 0, 0))
-                low.append(c + down * 0.062)
+                // On the skin all the way round, not straight through the corner.
+                for a in [0.0, 30, 60, 90] {
+                    let out: Double = cos(a * .pi / 180) * Self.onShin, under: Double = sin(a * .pi / 180) * Self.onShin
+                    low.append(c + V(-m * out, 0, 0) + down * under)
+                }
             case .foot:
                 let foot = g["foot.\(s)"] ?? .identity
                 let sole = ankle + foot * V(0, -0.06, -(body.ankleHeight + BandKit.radius))
@@ -122,10 +129,15 @@ struct DipStaging: BodyStaging {
                 low = [sole + foot * V(-0.055, 0, 0.012), sole + foot * V(-0.045, 0, 0), sole + foot * V(0.055, 0, 0.012), sole + foot * V(0.045, 0, 0)]
             }
         }
-        guard low.count == 4 else { return [] }
+        guard low.count >= 4 else { return [] }
         let tie = band == .shins ? Self.tie.shins : Self.tie.foot
         let r = hold("r") + V(0, tie, 0), l = hold("l") + V(0, tie, 0)
-        var p = BandKit.pieces([r + V(0, 0, -Self.barRadius), low[0], low[1], low[3], low[2], l + V(0, 0, -Self.barRadius)])
+        let half = low.count / 2, bar = V(0, 0, -Self.barRadius)
+        var way: [V] = [r + bar]
+        way += low[..<half]
+        way += low[half...].reversed()
+        way.append(l + bar)
+        var p = BandKit.pieces(way)
         for at in [r, l] { p.append(Plan.disc(at, axis: V(0, 1, 0), radius: Self.barRadius + 0.006, thickness: 0.035, .accent)) }
         return p
     }
@@ -183,7 +195,7 @@ struct BenchDipStaging: BodyStaging {
     }
 
     init?(_ guide: HowToGuide, _ body: Body3D, feet: Feet, apart: Bool = false, chairs: Bool = false) {
-        guard let r = body.flatHand("r", curl: [72, 25, 10]), let l = body.flatHand("l", curl: [72, 25, 10]),
+        guard let r = body.flatHand("r", curl: [78, 38, 15]), let l = body.flatHand("l", curl: [78, 38, 15]),
               let rHip = body.head["femur.r"] else { return nil }
         self.body = body
         self.feet = feet
@@ -254,10 +266,17 @@ struct BenchDipStaging: BodyStaging {
         return 0.046 - heel.z
     }
 
-    /// Where the middle knuckle of each hand rests: on the edge, so the fingers hang over it.
-    static func knuckle(_ s: String, apart: Bool) -> V {
+    /// The heel of the hand is on the bench, and the palm slopes down over the edge by `over` degrees: a wrist
+    /// does not bend back much more than 90 degrees, and the arm leans over the hand at the top.
+    /// `heel` is how far behind the edge the wrist joint is, and `sink` how far the edge gives way under the palm.
+    static let over = 18.0, heel = 0.04, sink = 0.008
+    static let fingers = V(0, -cos(over * .pi / 180), -sin(over * .pi / 180))
+    static let normal = V(0, -sin(over * .pi / 180), cos(over * .pi / 180))
+
+    /// Where the middle knuckle of each hand is: in front of the edge, so the fingers hang over it.
+    static func knuckle(_ s: String, _ hand: HandPress, apart: Bool) -> V {
         let x = apart ? halfApart : halfHands
-        return V(s == "r" ? -x : x, -0.012, top)
+        return V(s == "r" ? -x : x, 0, top - sink) + fingers * (hand.knuckle.length - heel)
     }
 
     /// The pelvis for one pose with the elbows bent by `bend`: `out` in front of the edge, as
@@ -269,7 +288,7 @@ struct BenchDipStaging: BodyStaging {
         var sum = 0.0, n = 0.0
         for s in ["r", "l"] {
             guard let shoulder = rel["humerus.\(s)"], let hand = hands[s] else { continue }
-            let wrist = body.pressWrist(hand, at: knuckle(s, apart: apart), fingers: Body3D.forward, normal: Body3D.up)
+            let wrist = body.pressWrist(hand, at: knuckle(s, hand, apart: apart), fingers: fingers, normal: normal)
             let reach = body.armSpan(s, bend: bend)
             let dx = wrist.x - shoulder.x, dy = wrist.y - (shoulder.y + y)
             sum += wrist.z + max(0, reach * reach - dx * dx - dy * dy).squareRoot() - shoulder.z
@@ -291,7 +310,7 @@ struct BenchDipStaging: BodyStaging {
         let flare = tan(min(60, max(0, (pose.angles["shoulderAbd"] ?? 15) - 15)) * .pi / 180)
         for (s, m) in [("r", 1.0), ("l", -1.0)] {
             guard let hand = hands[s] else { continue }
-            body.press(s, hand, at: Self.knuckle(s, apart: apart), fingers: Body3D.forward, pole: V(-m * flare, 1, 0.1), &g, h)
+            body.press(s, hand, at: Self.knuckle(s, hand, apart: apart), fingers: Self.fingers, normal: Self.normal, pole: V(-m * flare, 1, 0.1), &g, h)
         }
         h = body.place(g, root: root)
 
