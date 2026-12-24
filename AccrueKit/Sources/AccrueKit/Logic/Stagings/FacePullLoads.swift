@@ -35,6 +35,9 @@ struct FacePullDumbbells: BodyStaging {
 
     let body: Body3D
     let arms: FacePullArms
+    /// How far the hips go back so that the body, its raised arms and the dumbbells stay over the middle of the feet.
+    static let back = 0.055
+
     let stance: CableKit.Stance
     let kinds: [PropKind] = [.dumbbell]
     let fixed: [PropPiece] = []
@@ -52,6 +55,14 @@ struct FacePullDumbbells: BodyStaging {
     func layout(_ pose: JointPose) -> Layout {
         var g = body.rotations(pose)
         var (root, h) = stance.stand(body, &g)
+        // The raised arms and the dumbbells pull forward: the hips go further back.
+        root = root + V(0, Self.back, -0.025)
+        h = body.place(g, root: root)
+        for s in ["r", "l"] {
+            guard let ankle = stance.ankles[s], let foot = stance.feet[s] else { continue }
+            body.plant(s, ankle: ankle, foot: foot, pole: V(0, -1, 0.3), &g, h)
+        }
+        h = body.place(g, root: root)
         let neck = h["neck"] ?? V(0, 0, 1), thorax = g["thorax"] ?? .identity
         var hands: [String: V] = [:], across: [String: V] = [:]
         for s in ["r", "l"] {

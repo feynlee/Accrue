@@ -1190,9 +1190,10 @@
           "name": "Palms facing",
           "stage": "neutral grip",
           "note": "Palms facing each other all the way. At the head the thumbs point back.",
-          "why": "The strap guides that we read start with palms down. Palms facing is the usual rope grip; in a rear-delt study it gave more rear delt work than palms down.",
+          "why": "The strap guides that we read start with palms down. Palms facing is the usual rope grip. Studies of similar moves disagree about which grip works the rear delts more.",
           "refs": [
             "gravitus-facepull",
+            "fukunaga2022",
             "schoenfeld2013",
             "physitrack-strap-facepull",
             "trainwell-strap-facepull"
@@ -1482,7 +1483,7 @@
         },
         {
           "joint": "hands",
-          "cue": "Finish with the forearms up and the hands level with your face.",
+          "cue": "Finish with the forearms upright and the fists beside your head.",
           "why": "The forearms end near vertical and the elbows near 90 degrees. Guides differ about the last turn of the palms: one turns them forward, one back. The demo keeps them facing.",
           "refs": [
             "calisthenics-ring-facepull",
@@ -2158,8 +2159,8 @@
           "id": "norotate",
           "name": "No turn-out at the end",
           "phase": "Rotate",
-          "looks": "The hands stop in front of the face with the forearms level.",
-          "fix": "Part the hands and turn the forearms up until the fists are beside your temples.",
+          "looks": "The hand stops in front of the face with the forearm low.",
+          "fix": "Turn the forearm up until the fist is beside your temple.",
           "why": "Without the turn, the muscles that turn the arm out do much less.",
           "pose": {
             "shoulderRot": -60
@@ -2197,7 +2198,7 @@
           "id": "lean",
           "name": "Leaning back",
           "phase": "Rotate",
-          "looks": "The trunk tips back to bring the hands to the face.",
+          "looks": "The trunk tips back to bring the hand to the face.",
           "fix": "Use less load and keep the trunk still.",
           "why": "The body weight moves the load, and the rear shoulders do less.",
           "pose": {
@@ -2240,7 +2241,8 @@
           },
           "note": "Arms long toward the pulley at eye height, palms up, thumbs out; shoulder blades slightly forward.",
           "refs": [
-            "fukunaga2022"
+            "fitwill-underhand-facepull",
+            "gymshark-facepull"
           ]
         },
         {
@@ -2261,7 +2263,8 @@
           },
           "note": "Rope comes straight toward the forehead, palms toward the face; elbows out, level with the shoulders.",
           "refs": [
-            "fukunaga2022",
+            "fitwill-underhand-facepull",
+            "gymshark-facepull",
             "gravitus-facepull"
           ]
         },
@@ -2283,7 +2286,8 @@
           },
           "note": "Forearms turned up, palms facing back, thumbs out; fists beside the temples, elbows level with the shoulders.",
           "refs": [
-            "fukunaga2022",
+            "fitwill-underhand-facepull",
+            "gymshark-facepull",
             "gravitus-facepull"
           ]
         },
@@ -2321,7 +2325,8 @@
           },
           "note": "On the way back, the same halfway position: elbows still high and wide.",
           "refs": [
-            "fukunaga2022"
+            "fitwill-underhand-facepull",
+            "gymshark-facepull"
           ]
         },
         {
@@ -4132,8 +4137,9 @@
           "name": "Underhand grip",
           "stage": "underhand",
           "note": "Palms up, thumbs out toward the knobs. At the face the palms point back.",
-          "why": "In a band pull-apart study, palms up gave the most work for the infraspinatus and the lower traps. Palms down gave the most for the rear delts.",
+          "why": "Gymshark allows an underhand grip. In a band pull-apart study, palms up gave the most work for the infraspinatus and the lower traps. Palms down gave the most for the rear delts.",
           "refs": [
+            "gymshark-facepull",
             "fukunaga2022"
           ],
           "keyframes": [
@@ -4155,7 +4161,8 @@
               },
               "note": "Sitting tall, feet flat; arms long toward the pulley at eye height, palms up, thumbs out.",
               "refs": [
-                "fukunaga2022"
+                "fitwill-underhand-facepull",
+                "gymshark-facepull"
               ]
             },
             {
@@ -4176,7 +4183,8 @@
               },
               "note": "Rope comes straight toward the forehead, palms toward the face; elbows out, level with the shoulders.",
               "refs": [
-                "fukunaga2022",
+                "fitwill-underhand-facepull",
+                "gymshark-facepull",
                 "gravitus-facepull"
               ]
             },
@@ -4198,7 +4206,8 @@
               },
               "note": "Forearms turned up, palms facing back, thumbs out; fists beside the temples, elbows level with the shoulders.",
               "refs": [
-                "fukunaga2022",
+                "fitwill-underhand-facepull",
+                "gymshark-facepull",
                 "gravitus-facepull"
               ]
             },
@@ -4236,7 +4245,8 @@
               },
               "note": "On the way back, the same halfway position: elbows still high and wide.",
               "refs": [
-                "fukunaga2022"
+                "fitwill-underhand-facepull",
+                "gymshark-facepull"
               ]
             },
             {
@@ -4673,8 +4683,9 @@
           "name": "Underhand grip",
           "stage": "underhand",
           "note": "Palms up, thumbs out toward the knobs. At the face the palms point back.",
-          "why": "In a band pull-apart study, palms up gave the most work for the infraspinatus and the lower traps. Palms down gave the most for the rear delts.",
+          "why": "Gymshark allows an underhand grip. In a band pull-apart study, palms up gave the most work for the infraspinatus and the lower traps. Palms down gave the most for the rear delts.",
           "refs": [
+            "gymshark-facepull",
             "fukunaga2022"
           ],
           "keyframes": [
@@ -4696,7 +4707,8 @@
               },
               "note": "One knee down, trunk upright; arms long toward the pulley at eye height, palms up, thumbs out.",
               "refs": [
-                "fukunaga2022"
+                "fitwill-underhand-facepull",
+                "gymshark-facepull"
               ]
             },
             {
@@ -4717,7 +4729,8 @@
               },
               "note": "Rope comes straight toward the forehead, palms toward the face; elbows out, level with the shoulders.",
               "refs": [
-                "fukunaga2022",
+                "fitwill-underhand-facepull",
+                "gymshark-facepull",
                 "gravitus-facepull"
               ]
             },
@@ -4739,7 +4752,8 @@
               },
               "note": "Forearms turned up, palms facing back, thumbs out; fists beside the temples, elbows level with the shoulders.",
               "refs": [
-                "fukunaga2022",
+                "fitwill-underhand-facepull",
+                "gymshark-facepull",
                 "gravitus-facepull"
               ]
             },
@@ -4777,7 +4791,8 @@
               },
               "note": "On the way back, the same halfway position: elbows still high and wide.",
               "refs": [
-                "fukunaga2022"
+                "fitwill-underhand-facepull",
+                "gymshark-facepull"
               ]
             },
             {
@@ -5106,8 +5121,9 @@
         "name": "Underhand grip",
         "stage": "underhand",
         "note": "Palms up, thumbs out toward the knobs. At the face the palms point back.",
-        "why": "In a band pull-apart study, palms up gave the most work for the infraspinatus and the lower traps. Palms down gave the most for the rear delts.",
+        "why": "Gymshark allows an underhand grip. In a band pull-apart study, palms up gave the most work for the infraspinatus and the lower traps. Palms down gave the most for the rear delts.",
         "refs": [
+          "gymshark-facepull",
           "fukunaga2022"
         ],
         "keyframes": [
@@ -5129,7 +5145,8 @@
             },
             "note": "Arms long toward the pulley at eye height, palms up, thumbs out; shoulder blades slightly forward.",
             "refs": [
-              "fukunaga2022"
+              "fitwill-underhand-facepull",
+              "gymshark-facepull"
             ]
           },
           {
@@ -5150,7 +5167,8 @@
             },
             "note": "Rope comes straight toward the forehead, palms toward the face; elbows out, level with the shoulders.",
             "refs": [
-              "fukunaga2022",
+              "fitwill-underhand-facepull",
+              "gymshark-facepull",
               "gravitus-facepull"
             ]
           },
@@ -5172,7 +5190,8 @@
             },
             "note": "Forearms turned up, palms facing back, thumbs out; fists beside the temples, elbows level with the shoulders.",
             "refs": [
-              "fukunaga2022",
+              "fitwill-underhand-facepull",
+              "gymshark-facepull",
               "gravitus-facepull"
             ]
           },
@@ -5210,7 +5229,8 @@
             },
             "note": "On the way back, the same halfway position: elbows still high and wide.",
             "refs": [
-              "fukunaga2022"
+              "fitwill-underhand-facepull",
+              "gymshark-facepull"
             ]
           },
           {
