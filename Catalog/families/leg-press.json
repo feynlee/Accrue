@@ -4480,7 +4480,7 @@
       "seconds": 4,
       "setup": [
         "Lie on your back with your head and back flat on the pad and your shoulders under the shoulder pads.",
-        "Put one foot flat on the plate, about hip width from the middle. Rest the other foot flat on the floor, out of the path of the sled.",
+        "Put one foot flat on the plate, about in line with its hip. Rest the other foot flat on the floor, out of the path of the sled.",
         "Hold the handles. Push up a little and open the safety stop."
       ],
       "steps": [
@@ -4615,7 +4615,7 @@
           "ankleDorsi": -15,
           "shoulderFlex": -10,
           "elbowFlex": 25,
-          "note": "Flat on your back, one foot on the plate about hip width from the middle. The other foot rests flat on the floor.",
+          "note": "Flat on your back, one foot flat on the plate, about in line with its hip. The other foot rests flat on the floor.",
           "refs": [
             "fitwill-10764"
           ]

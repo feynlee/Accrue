@@ -326,4 +326,14 @@ struct LegPressStagingTests {
             }
         }
     }
+
+    /// The seat is 12 cm under the hip joints: the buttocks of the posed skin then sink 0.3 to 3.9 cm into its pad.
+    @Test func theSeatIsAsFarUnderTheHipsAsTheButtocksAreThick() throws {
+        for id in Self.sleds + Self.levers where id != "4327" {
+            let plan = try plan(id), staging = try press(plan)
+            let seat = try #require(plan.fixed.first { $0.shape == .box && $0.finish == .pad && $0.size[0] == 0.4 }, "\(id)")
+            let face: Double = (staging.rest.hip - V(seat.center)).dot(staging.toes) - seat.size[2] / 2
+            #expect(abs(face - 0.12) < 0.005, "\(id): \(face)")
+        }
+    }
 }

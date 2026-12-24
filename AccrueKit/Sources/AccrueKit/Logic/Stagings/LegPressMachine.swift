@@ -512,7 +512,8 @@ struct LegPressStaging: BodyStaging {
         p.append(rest.backPad(from: 0.66, to: 0.88, width: 0.26, thick: 0.07 + MachineFit.back - MachineFit.head,
                               proud: MachineFit.back - MachineFit.head))
         let lying = setup.rise > 80
-        let seat = hip - toes * (MachineFit.seat + 0.035) + push * 0.05
+        // The buttocks sink about 2 cm into the seat.
+        let seat = hip - toes * (MachineFit.seat + 0.025 + 0.035) + push * 0.05
         if !lying { p.append(Plan.box(seat, (0.4, 0.3, 0.07), z: toes, .pad)) }
         // A spine under the pads, on posts that stand on two runners.
         let low = rest.behind(-0.06, 0.1), high = rest.behind(0.6, 0.1)
