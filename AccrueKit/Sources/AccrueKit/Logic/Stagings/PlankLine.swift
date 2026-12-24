@@ -151,7 +151,8 @@ struct PlankLineStaging: BodyStaging {
     /// The handle of that weight, from its head end to its feet end. The head end points out a little, so
     /// the wrist of the arm that crosses under the chest stays straight.
     func loadAxis(_ pose: JointPose) -> V {
-        let a = max(-1, min(1, (pose.angles["loadX"] ?? 0) / 32)) * 26 * .pi / 180
+        let aside: Double = (pose.angles["loadX"] ?? 0) / 32
+        let a: Double = max(-1.0, min(1.0, aside)) * 26.0 * Double.pi / 180.0
         return V(-sin(a), cos(a), 0)
     }
 
