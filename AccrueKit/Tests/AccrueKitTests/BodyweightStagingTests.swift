@@ -236,7 +236,9 @@ struct BodyweightStagingTests {
                     #expect(wrist[1] < elbow[1] - 0.2)
                     #expect(try point(f, "f3c.\(s)")[2] < 0.03)
                     let rest = try point(f, knees ? "shin.\(s)" : "toes.\(s)")
-                    #expect(rest[2] < 0.06 && rest[2] > 0.01)
+                    // A knee rests at the kneeling height that all stagings share.
+                    if knees { #expect(abs(rest[2] - PostureStaging.kneePad) < 0.012, "\(id) knee \(rest)") }
+                    else { #expect(rest[2] < 0.06 && rest[2] > 0.01, "\(id) toes \(rest)") }
                 }
                 #expect(f.heads.allSatisfy { $0.value[2] > 0.005 })
             }
