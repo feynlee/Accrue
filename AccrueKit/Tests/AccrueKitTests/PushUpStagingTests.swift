@@ -112,7 +112,9 @@ struct PushUpStagingTests {
             for i in 0...48 {
                 let f = plan.frame(at: Double(i) / 48).body
                 for s in ["r", "l"] {
-                    let hand = (try point(f, "f3a.\(s)") - (try point(first, "f3a.\(s)"))).length
+                    // The hands of the archer push-up turn in their place, so the wrist is measured.
+                    let part = id == "3294" ? "hand.\(s)" : "f3a.\(s)"
+                    let hand = (try point(f, part) - (try point(first, part))).length
                     #expect(hand < 0.02, "\(id) hand \(s) moves \(hand) at \(i)/48")
                     guard staging.setup.base == .toes || staging.setup.base == .wallSoles else { continue }
                     let toe = (try point(f, "toes.\(s)") - (try point(first, "toes.\(s)"))).length
@@ -195,6 +197,70 @@ struct PushUpStagingTests {
                 let toe = try point(f, "toes.\(s)"), ankle = try point(f, "foot.\(s)")
                 #expect(face - toe.y > 0 && face - toe.y < 0.05)
                 #expect(ankle.z > toe.z + 0.08 && face - ankle.y > 0.04 && face - ankle.y < 0.12)
+            }
+        }
+    }
+
+    // MARK: On the way from one posture to the next
+
+    /// The foot that carries the body stays in its place while the other leg moves, and no part goes under the floor.
+    @Test func theSupportFootStaysAndNothingGoesUnderTheFloor() throws {
+        for id in ["0778", "4860", "8894", "0667", "4060", "3553", "0681", "0725", "3002", "5278", "4121"] {
+            let g = try guide(id), (plan, staging) = try plan(g)
+            // The lowest height of each joint in a posture where the skin touches the floor.
+            let least = ["toes": 0.02, "foot": 0.05, "shin": 0.055, "hand": 0.02, "f3a": 0.012, "ulna": 0.04]
+            for (a, b) in zip(g.keyframes, g.keyframes.dropFirst()) {
+                for i in 0...8 {
+                    let f = plan.frame(at: a.t + (b.t - a.t) * Double(i) / 8).body
+                    for (bone, low) in least {
+                        for s in ["r", "l"] {
+                            let z = try point(f, "\(bone).\(s)").z
+                            #expect(z > low, "\(id) \(bone).\(s) is at \(z) after \(a.phase ?? "")")
+                        }
+                    }
+                    guard staging.setup.base == .toes, id != "3553" else { continue }
+                    for (s, suffix) in [("r", ""), ("l", "L")] {
+                        func up(_ k: Keyframe) -> Double { k.pose.angles["footUp" + suffix] ?? k.pose.angles["footUp"] ?? 0 }
+                        guard up(a) == 0, up(b) == 0 else { continue }
+                        let toe = (try point(f, "toes.\(s)") - (try point(plan.frame(a.pose, at: a.t).body, "toes.\(s)"))).length
+                        #expect(toe < 0.02, "\(id) toes \(s) move \(toe) after \(a.phase ?? "")")
+                    }
+                }
+            }
+        }
+    }
+
+    /// A rep on one side goes down and up before the body changes to the other side. Then both hands or both feet are down.
+    @Test func aRepEndsWithThePressBeforeTheSideChanges() throws {
+        for id in ["0725", "3002", "4617", "0667", "4121", "5278"] {
+            let keys = try guide(id).keyframes
+            var presses = 0
+            for (i, k) in keys.enumerated() where (k.phase ?? "").lowercased().contains("bottom") {
+                let top = keys[i - 1].pose.angles, up = keys[i + 1]
+                presses += 1
+                #expect((up.phase ?? "").hasPrefix("Up"), "\(id) after \(k.phase ?? "")")
+                #expect(up.pose.angles == top, "\(id) \(up.phase ?? "") is not the start of the rep")
+                let next = keys[i + 2].pose.angles
+                for key in ["free", "freeL", "footUp", "footUpL"] { #expect((next[key] ?? 0) == 0, "\(id) \(key)") }
+            }
+            #expect(presses == 2, "\(id)")
+        }
+    }
+
+    /// A flat hand under load does not bend far to the thumb side.
+    @Test func theFlatHandDoesNotBendToTheThumb() throws {
+        for ex in Self.shown {
+            let g = try guide(ex.id), (plan, _) = try plan(g)
+            for k in g.keyframes {
+                let f = plan.frame(k.pose, at: k.t).body
+                for (s, suffix) in [("r", ""), ("l", "L")] where (k.pose.angles["free" + suffix] ?? k.pose.angles["free"] ?? 0) == 0 {
+                    let wrist = try point(f, "hand.\(s)"), long = (try point(f, "f3a.\(s)") - wrist).unit
+                    var thumb = try point(f, "f2a.\(s)") - (try point(f, "f5a.\(s)"))
+                    thumb = (thumb - long * thumb.dot(long)).unit
+                    let fore = (wrist - (try point(f, "ulna.\(s)"))).unit
+                    let side = -asin(max(-1, min(1, fore.dot(thumb)))) * 180 / .pi
+                    #expect(side < 23 && side > -36, "\(ex.id) \(k.phase ?? "") \(s): \(side)")
+                }
             }
         }
     }

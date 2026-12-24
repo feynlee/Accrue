@@ -77,7 +77,7 @@ enum PushUpStagings {
             (s.base, s.hand, s.gear) = (.flat, .wall, [.wall])
             return (s, guide.subtypeID == "one-arm-wall" ? ["single", "arm", "wall", "supported"] : ["wall", "wide"])
         case "scapular", "archer", "archer-one-side", "one-arm", "clap", "plyo", "rotation", "shoulder-tap", "one-leg",
-             "arm-raise", "bird-dog", "spiderman", "knee-drive", "superman", "dive-bomber", "pseudo-planche",
+             "arm-raise", "bird-dog", "spiderman", "knee-drive", "knee-tuck", "superman", "dive-bomber", "pseudo-planche",
              "hand-release", "forearm", "pike", "lateral-walk":
             guard plain else { return nil }
             return (s, ["scapula", "archer", "one", "side", "single", "arm", "clap", "plyo", "explosive", "rotational", "shoulder",
@@ -87,7 +87,7 @@ enum PushUpStagings {
         case "one-arm-ball":
             guard gear == "medicine-ball" else { return nil }
             // The ball rolls from hand to hand, so `handUp` gives the height of each hand.
-            (s.gear, s.kinds) = ([.rollingBall(PushUpStaging.ballRadius)], [.medicineBall])
+            (s.gear, s.kinds) = ([.rollingBall(PushUpStaging.rollingRadius)], [.medicineBall])
             return (s, ["single", "arm", "on", "medicine", "ball"])
         case "medicine-ball":
             guard gear == "medicine-ball" else { return nil }
@@ -162,6 +162,7 @@ enum PushUpStagings {
             guard plain || gear == "suspension" else { return nil }
             s.hand = .across
             s.handHeight = guide.subtypeID == "suspension-incline" ? 0.7 : PushUpStaging.strapHeight
+            s.strapsBehind = guide.subtypeID == "suspension-incline"
             (s.gear, s.kinds) = ([.straps], [.suspension])
             return (s, ["suspended", "suspender", "incline"])
         default:

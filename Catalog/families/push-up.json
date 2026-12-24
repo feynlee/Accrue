@@ -513,12 +513,13 @@
           "shoulderAbd": 55,
           "elbowFlex": 90,
           "wristExt": 88,
-          "handX": 40,
+          "handX": 37,
           "handAhead": -6,
           "scapula": {
             "protraction": -0.6,
             "upRot": 20
-          }
+          },
+          "fingersIn": -30
         },
         {
           "t": 1.0,
@@ -529,12 +530,13 @@
           "shoulderAbd": 55,
           "elbowFlex": 90,
           "wristExt": 88,
-          "handX": 40,
+          "handX": 37,
           "handAhead": -6,
           "scapula": {
             "protraction": -0.6,
             "upRot": 20
-          }
+          },
+          "fingersIn": -30
         }
       ],
       "variations": [],
@@ -1099,12 +1101,13 @@
           "shoulderAbd": 55,
           "elbowFlex": 0,
           "wristExt": 90,
-          "handX": 40,
+          "handX": 37,
           "handAhead": -6,
           "scapula": {
             "protraction": 0.3,
             "upRot": 14
-          }
+          },
+          "fingersIn": -30
         },
         {
           "t": 0.45,
@@ -1121,12 +1124,13 @@
           "shoulderAbd": 55,
           "elbowFlex": 95,
           "wristExt": 88,
-          "handX": 40,
+          "handX": 37,
           "handAhead": -6,
           "scapula": {
             "protraction": -0.6,
             "upRot": 20
-          }
+          },
+          "fingersIn": -30
         },
         {
           "t": 1.0,
@@ -1137,12 +1141,13 @@
           "shoulderAbd": 55,
           "elbowFlex": 0,
           "wristExt": 90,
-          "handX": 40,
+          "handX": 37,
           "handAhead": -6,
           "scapula": {
             "protraction": 0.3,
             "upRot": 14
-          }
+          },
+          "fingersIn": -30
         }
       ],
       "variations": [],
@@ -1731,7 +1736,7 @@
         },
         {
           "joint": "height",
-          "cue": "Start with your feet 15-30 cm high.",
+          "cue": "Start on a low step, 15-30 cm. A bench is harder.",
           "why": "The higher the feet, the more weight is on your arms.",
           "refs": [
             "nasm-decline-pushup"
@@ -1826,7 +1831,7 @@
           "elbowFlex": 0,
           "wristExt": 90,
           "handX": 7.5,
-          "handAhead": -9,
+          "handAhead": -24,
           "scapula": {
             "protraction": 0.3,
             "upRot": 14
@@ -1849,7 +1854,7 @@
           "elbowFlex": 112,
           "wristExt": 88,
           "handX": 7.5,
-          "handAhead": -9,
+          "handAhead": -24,
           "scapula": {
             "protraction": -0.6,
             "upRot": 20
@@ -1866,7 +1871,7 @@
           "elbowFlex": 0,
           "wristExt": 90,
           "handX": 7.5,
-          "handAhead": -9,
+          "handAhead": -24,
           "scapula": {
             "protraction": 0.3,
             "upRot": 14
@@ -1914,7 +1919,7 @@
         },
         {
           "joint": "height",
-          "cue": "Start with your feet 15-30 cm high.",
+          "cue": "Start on a low step, 15-30 cm. A bench is harder.",
           "why": "The higher the feet, the more weight is on your arms.",
           "refs": [
             "nasm-decline-pushup"
@@ -1968,7 +1973,7 @@
           "why": "The head must stay in line with the spine.",
           "phase": "Bottom",
           "pose": {
-            "neck": 45
+            "neck": 19
           },
           "detect": {
             "metric": "neck",
@@ -2008,13 +2013,14 @@
           "shoulderAbd": 55,
           "elbowFlex": 0,
           "wristExt": 90,
-          "handX": 40,
+          "handX": 37,
           "handAhead": -3,
           "scapula": {
             "protraction": 0.3,
             "upRot": 14
           },
-          "kneeFlex": 70
+          "kneeFlex": 70,
+          "fingersIn": -30
         },
         {
           "t": 0.45,
@@ -2031,13 +2037,14 @@
           "shoulderAbd": 55,
           "elbowFlex": 90,
           "wristExt": 88,
-          "handX": 40,
+          "handX": 37,
           "handAhead": -3,
           "scapula": {
             "protraction": -0.6,
             "upRot": 20
           },
-          "kneeFlex": 70
+          "kneeFlex": 70,
+          "fingersIn": -30
         },
         {
           "t": 1.0,
@@ -2048,13 +2055,14 @@
           "shoulderAbd": 55,
           "elbowFlex": 0,
           "wristExt": 90,
-          "handX": 40,
+          "handX": 37,
           "handAhead": -3,
           "scapula": {
             "protraction": 0.3,
             "upRot": 14
           },
-          "kneeFlex": 70
+          "kneeFlex": 70,
+          "fingersIn": -30
         }
       ],
       "variations": [],
@@ -2072,7 +2080,7 @@
         ]
       },
       "setup": [
-        "Hands clearly wider than your shoulders, fingers forward.",
+        "Hands clearly wider than your shoulders, fingers a little out.",
         "Kneel, then walk your hands forward until your hips are open. Feet off the floor or relaxed behind you.",
         "Brace: head, hips and knees in one line."
       ],
@@ -3318,7 +3326,7 @@
         {
           "t": 0,
           "phase": "Top",
-          "note": "Hands on the fixed bar, a little wider than the shoulders; arms straight, body in one line.",
+          "note": "Hands on the fixed bar at shoulder width; arms straight, body in one line.",
           "refs": [
             "nasm-incline-pushup",
             "peloton-pushups"
@@ -3330,7 +3338,7 @@
           "shoulderAbd": 45,
           "elbowFlex": 3,
           "wristExt": 90,
-          "handX": 28,
+          "handX": 18,
           "handAhead": 36,
           "scapula": {
             "protraction": 0.3,
@@ -3352,7 +3360,7 @@
           "shoulderAbd": 45,
           "elbowFlex": 114,
           "wristExt": 88,
-          "handX": 28,
+          "handX": 18,
           "handAhead": 36,
           "scapula": {
             "protraction": -0.6,
@@ -3368,7 +3376,7 @@
           "shoulderAbd": 45,
           "elbowFlex": 3,
           "wristExt": 90,
-          "handX": 28,
+          "handX": 18,
           "handAhead": 36,
           "scapula": {
             "protraction": 0.3,
@@ -3391,7 +3399,7 @@
         ]
       },
       "setup": [
-        "Lock the bar at about waist height. Grip it a little wider than your shoulders.",
+        "Lock the bar at about waist height. Grip it at shoulder width.",
         "Walk your feet back until your body is one straight line, on your toes.",
         "Brace: head, hips and heels in one line."
       ],
@@ -3402,7 +3410,7 @@
         },
         {
           "phase": "Bottom",
-          "text": "Lower your chest to the edge, then press back up."
+          "text": "Lower your chest to the bar, then press back up."
         }
       ],
       "cues": [
@@ -3897,13 +3905,14 @@
           "shoulderAbd": 55,
           "elbowFlex": 2,
           "wristExt": 90,
-          "handX": 38,
+          "handX": 35,
           "handAhead": -10,
           "footX": 10,
           "scapula": {
             "protraction": 0.3,
             "upRot": 14
-          }
+          },
+          "fingersIn": -22
         },
         {
           "t": 0.45,
@@ -3920,13 +3929,14 @@
           "shoulderAbd": 35,
           "elbowFlex": 92,
           "wristExt": 90,
-          "handX": 38,
+          "handX": 35,
           "handAhead": -10,
           "footX": 10,
           "scapula": {
             "protraction": -0.5,
             "upRot": 18
-          }
+          },
+          "fingersIn": -22
         },
         {
           "t": 1.0,
@@ -3937,13 +3947,14 @@
           "shoulderAbd": 55,
           "elbowFlex": 2,
           "wristExt": 90,
-          "handX": 38,
+          "handX": 35,
           "handAhead": -10,
           "footX": 10,
           "scapula": {
             "protraction": 0.3,
             "upRot": 14
-          }
+          },
+          "fingersIn": -22
         }
       ],
       "variations": [],
@@ -4222,7 +4233,9 @@
           "note": "Hands very wide, arms straight, body in one line.",
           "refs": [
             "nasm-archer-pushup",
-            "sfs-pushups"
+            "sfs-pushups",
+            "masterclass-archer",
+            "fitnessvolt-archer"
           ],
           "trunk": 75,
           "hipFlex": 2,
@@ -4231,16 +4244,17 @@
           "shoulderAbd": 60,
           "elbowFlex": 2,
           "wristExt": 90,
-          "handX": 46,
+          "handX": 44,
           "handAhead": -3,
           "scapula": {
             "protraction": 0.3,
             "upRot": 14
           },
-          "handXL": 46,
-          "fingersIn": -25,
+          "handXL": 44,
+          "fingersIn": -50,
           "footX": 14,
           "elbowFlexL": 2,
+          "fingersInL": -85,
           "shoulderAbdL": 60,
           "sway": 0
         },
@@ -4250,7 +4264,9 @@
           "note": "Chest over the right hand, right elbow bent about 90-100°; the left arm stays long.",
           "refs": [
             "nasm-archer-pushup",
-            "sfs-pushups"
+            "sfs-pushups",
+            "masterclass-archer",
+            "fitnessvolt-archer"
           ],
           "trunk": 86,
           "hipFlex": 2,
@@ -4259,18 +4275,19 @@
           "shoulderAbd": 50,
           "elbowFlex": 100,
           "wristExt": 88,
-          "handX": 46,
+          "handX": 44,
           "handAhead": -3,
           "scapula": {
             "protraction": -0.4,
             "upRot": 20
           },
-          "handXL": 46,
-          "fingersIn": -25,
+          "handXL": 44,
+          "fingersIn": -50,
           "footX": 14,
           "elbowFlexL": 8,
           "shoulderAbdL": 80,
-          "sway": 15
+          "sway": 15,
+          "fingersInL": -85
         },
         {
           "t": 1.0,
@@ -4281,16 +4298,17 @@
           "shoulderAbd": 60,
           "elbowFlex": 2,
           "wristExt": 90,
-          "handX": 46,
+          "handX": 44,
           "handAhead": -3,
           "scapula": {
             "protraction": 0.3,
             "upRot": 14
           },
-          "handXL": 46,
-          "fingersIn": -25,
+          "handXL": 44,
+          "fingersIn": -50,
           "footX": 14,
           "elbowFlexL": 2,
+          "fingersInL": -85,
           "shoulderAbdL": 60,
           "sway": 0
         }
@@ -4311,7 +4329,7 @@
         ]
       },
       "setup": [
-        "Hands much wider than your shoulders, fingers turned a little out.",
+        "Hands much wider than your shoulders, fingers turned out.",
         "Legs straight, feet a little apart, on your toes.",
         "Brace: head, hips and heels in one line."
       ],
@@ -4406,7 +4424,9 @@
           "note": "Hands very wide, arms straight, body in one line.",
           "refs": [
             "nasm-archer-pushup",
-            "sfs-pushups"
+            "sfs-pushups",
+            "masterclass-archer",
+            "fitnessvolt-archer"
           ],
           "trunk": 75,
           "hipFlex": 2,
@@ -4415,16 +4435,17 @@
           "shoulderAbd": 60,
           "elbowFlex": 2,
           "wristExt": 90,
-          "handX": 46,
+          "handX": 44,
           "handAhead": -3,
           "scapula": {
             "protraction": 0.3,
             "upRot": 14
           },
-          "handXL": 46,
-          "fingersIn": -25,
+          "handXL": 44,
+          "fingersIn": -65,
           "footX": 14,
           "elbowFlexL": 2,
+          "fingersInL": -65,
           "shoulderAbdL": 60,
           "sway": 0
         },
@@ -4434,7 +4455,9 @@
           "note": "Chest over the right hand, right elbow bent about 90-100°; the left arm stays long.",
           "refs": [
             "nasm-archer-pushup",
-            "sfs-pushups"
+            "sfs-pushups",
+            "masterclass-archer",
+            "fitnessvolt-archer"
           ],
           "trunk": 86,
           "hipFlex": 2,
@@ -4443,18 +4466,19 @@
           "shoulderAbd": 50,
           "elbowFlex": 100,
           "wristExt": 88,
-          "handX": 46,
+          "handX": 44,
           "handAhead": -3,
           "scapula": {
             "protraction": -0.4,
             "upRot": 20
           },
-          "handXL": 46,
-          "fingersIn": -25,
+          "handXL": 44,
+          "fingersIn": -45,
           "footX": 14,
           "elbowFlexL": 8,
           "shoulderAbdL": 80,
-          "sway": 15
+          "sway": 15,
+          "fingersInL": -85
         },
         {
           "t": 0.5,
@@ -4471,16 +4495,17 @@
           "shoulderAbd": 60,
           "elbowFlex": 2,
           "wristExt": 90,
-          "handX": 46,
+          "handX": 44,
           "handAhead": -3,
           "scapula": {
             "protraction": 0.3,
             "upRot": 14
           },
-          "handXL": 46,
-          "fingersIn": -25,
+          "handXL": 44,
+          "fingersIn": -65,
           "footX": 14,
           "elbowFlexL": 2,
+          "fingersInL": -65,
           "shoulderAbdL": 60,
           "sway": 0
         },
@@ -4490,7 +4515,9 @@
           "note": "Chest over the left hand, left elbow bent about 90-100°; the right arm stays long.",
           "refs": [
             "nasm-archer-pushup",
-            "sfs-pushups"
+            "sfs-pushups",
+            "masterclass-archer",
+            "fitnessvolt-archer"
           ],
           "trunk": 86,
           "hipFlex": 2,
@@ -4499,18 +4526,19 @@
           "shoulderAbd": 80,
           "elbowFlex": 8,
           "wristExt": 88,
-          "handX": 46,
+          "handX": 44,
           "handAhead": -3,
           "scapula": {
             "protraction": -0.4,
             "upRot": 20
           },
-          "handXL": 46,
-          "fingersIn": -25,
+          "handXL": 44,
+          "fingersIn": -85,
           "footX": 14,
           "elbowFlexL": 100,
           "shoulderAbdL": 50,
-          "sway": -15
+          "sway": -15,
+          "fingersInL": -45
         },
         {
           "t": 1.0,
@@ -4521,16 +4549,17 @@
           "shoulderAbd": 60,
           "elbowFlex": 2,
           "wristExt": 90,
-          "handX": 46,
+          "handX": 44,
           "handAhead": -3,
           "scapula": {
             "protraction": 0.3,
             "upRot": 14
           },
-          "handXL": 46,
-          "fingersIn": -25,
+          "handXL": 44,
+          "fingersIn": -65,
           "footX": 14,
           "elbowFlexL": 2,
+          "fingersInL": -65,
           "shoulderAbdL": 60,
           "sway": 0
         }
@@ -4551,7 +4580,7 @@
         ]
       },
       "setup": [
-        "Hands much wider than your shoulders, fingers turned a little out.",
+        "Hands much wider than your shoulders, fingers turned out.",
         "Legs straight, feet a little apart, on your toes.",
         "Brace: head, hips and heels in one line."
       ],
@@ -4679,11 +4708,11 @@
           "elbowFlexL": -10,
           "forearmL": 0,
           "wristExtL": 0,
-          "sway": -6,
+          "sway": -4,
           "forearm": 0
         },
         {
-          "t": 0.2,
+          "t": 0.15,
           "phase": "Right bottom",
           "note": "Upper arm about level with the back, elbow close to the ribs; shoulders level with the floor.",
           "refs": [
@@ -4712,7 +4741,73 @@
           "elbowFlexL": -10,
           "forearmL": 0,
           "wristExtL": 0,
-          "sway": -6,
+          "sway": -4,
+          "forearm": 0
+        },
+        {
+          "t": 0.31,
+          "phase": "Up",
+          "note": "Pressed up on the same arm: arm straight, body in one line.",
+          "refs": [
+            "masterclass-onearm-pushup",
+            "sfs-pushups"
+          ],
+          "trunk": 70,
+          "hipFlex": 2,
+          "neck": 3,
+          "shoulderFlex": 72,
+          "shoulderAbd": 25,
+          "elbowFlex": 0,
+          "wristExt": 90,
+          "handX": 10,
+          "handAhead": -7,
+          "scapula": {
+            "protraction": 0.3,
+            "upRot": 14
+          },
+          "kneeFlex": 70,
+          "handXL": 10,
+          "freeL": 1,
+          "free": 0,
+          "shoulderFlexL": -8,
+          "shoulderAbdL": 14,
+          "elbowFlexL": -10,
+          "forearmL": 0,
+          "wristExtL": 0,
+          "sway": -4,
+          "forearm": 0
+        },
+        {
+          "t": 0.42,
+          "phase": "Both hands down",
+          "note": "The free hand comes to the floor before the other hand leaves it.",
+          "refs": [
+            "masterclass-onearm-pushup",
+            "sfs-pushups"
+          ],
+          "trunk": 70,
+          "hipFlex": 2,
+          "neck": 3,
+          "shoulderFlex": 72,
+          "shoulderAbd": 25,
+          "elbowFlex": 0,
+          "wristExt": 90,
+          "handX": 10,
+          "handAhead": -7,
+          "scapula": {
+            "protraction": 0.3,
+            "upRot": 14
+          },
+          "kneeFlex": 70,
+          "handXL": 10,
+          "freeL": 0,
+          "free": 0,
+          "shoulderFlexL": 72,
+          "shoulderAbdL": 25,
+          "elbowFlexL": 0,
+          "forearmL": 0,
+          "wristExtL": 90,
+          "sway": 0,
           "forearm": 0
         },
         {
@@ -4745,11 +4840,11 @@
           "elbowFlexL": 0,
           "forearmL": 0,
           "wristExtL": 90,
-          "sway": 6,
+          "sway": 4,
           "forearm": 0
         },
         {
-          "t": 0.7,
+          "t": 0.65,
           "phase": "Left bottom",
           "note": "The same depth on the left: elbow close to the ribs, shoulders level.",
           "refs": [
@@ -4778,7 +4873,73 @@
           "elbowFlexL": 100,
           "forearmL": 0,
           "wristExtL": 90,
-          "sway": 6,
+          "sway": 4,
+          "forearm": 0
+        },
+        {
+          "t": 0.81,
+          "phase": "Up again",
+          "note": "Pressed up on the left arm, body in one line.",
+          "refs": [
+            "masterclass-onearm-pushup",
+            "sfs-pushups"
+          ],
+          "trunk": 70,
+          "hipFlex": 2,
+          "neck": 3,
+          "shoulderFlex": -8,
+          "shoulderAbd": 14,
+          "elbowFlex": -10,
+          "wristExt": 0,
+          "handX": 10,
+          "handAhead": -7,
+          "scapula": {
+            "protraction": 0.3,
+            "upRot": 14
+          },
+          "kneeFlex": 70,
+          "handXL": 10,
+          "freeL": 0,
+          "free": 1,
+          "shoulderFlexL": 72,
+          "shoulderAbdL": 25,
+          "elbowFlexL": 0,
+          "forearmL": 0,
+          "wristExtL": 90,
+          "sway": 4,
+          "forearm": 0
+        },
+        {
+          "t": 0.92,
+          "phase": "Both hands down again",
+          "note": "Both hands on the floor before you change sides.",
+          "refs": [
+            "masterclass-onearm-pushup",
+            "sfs-pushups"
+          ],
+          "trunk": 70,
+          "hipFlex": 2,
+          "neck": 3,
+          "shoulderFlex": 72,
+          "shoulderAbd": 25,
+          "elbowFlex": 0,
+          "wristExt": 90,
+          "handX": 10,
+          "handAhead": -7,
+          "scapula": {
+            "protraction": 0.3,
+            "upRot": 14
+          },
+          "kneeFlex": 70,
+          "handXL": 10,
+          "freeL": 0,
+          "free": 0,
+          "shoulderFlexL": 72,
+          "shoulderAbdL": 25,
+          "elbowFlexL": 0,
+          "forearmL": 0,
+          "wristExtL": 90,
+          "sway": 0,
           "forearm": 0
         },
         {
@@ -4805,7 +4966,7 @@
           "elbowFlexL": -10,
           "forearmL": 0,
           "wristExtL": 0,
-          "sway": -6,
+          "sway": -4,
           "forearm": 0
         }
       ],
@@ -4941,7 +5102,7 @@
         "up": 1,
         "note": "Lower for about 2 seconds, press in 1 to 2."
       },
-      "seconds": 6.0
+      "seconds": 8.0
     },
     {
       "id": "one-arm",
@@ -4978,12 +5139,12 @@
           "elbowFlexL": -10,
           "forearmL": 0,
           "wristExtL": 0,
-          "sway": -6,
-          "footX": 30,
+          "sway": -4,
+          "footX": 26,
           "forearm": 0
         },
         {
-          "t": 0.2,
+          "t": 0.15,
           "phase": "Right bottom",
           "note": "Upper arm about level with the back, elbow close to the ribs; shoulders level with the floor.",
           "refs": [
@@ -5011,8 +5172,74 @@
           "elbowFlexL": -10,
           "forearmL": 0,
           "wristExtL": 0,
-          "sway": -6,
-          "footX": 30,
+          "sway": -4,
+          "footX": 26,
+          "forearm": 0
+        },
+        {
+          "t": 0.31,
+          "phase": "Up",
+          "note": "Pressed up on the same arm: arm straight, body in one line.",
+          "refs": [
+            "masterclass-onearm-pushup",
+            "sfs-pushups"
+          ],
+          "trunk": 75,
+          "hipFlex": 2,
+          "neck": 3,
+          "shoulderFlex": 72,
+          "shoulderAbd": 25,
+          "elbowFlex": 0,
+          "wristExt": 90,
+          "handX": 10,
+          "handAhead": -7,
+          "scapula": {
+            "protraction": 0.3,
+            "upRot": 14
+          },
+          "handXL": 10,
+          "freeL": 1,
+          "free": 0,
+          "shoulderFlexL": -8,
+          "shoulderAbdL": 14,
+          "elbowFlexL": -10,
+          "forearmL": 0,
+          "wristExtL": 0,
+          "sway": -4,
+          "footX": 26,
+          "forearm": 0
+        },
+        {
+          "t": 0.42,
+          "phase": "Both hands down",
+          "note": "The free hand comes to the floor before the other hand leaves it.",
+          "refs": [
+            "masterclass-onearm-pushup",
+            "sfs-pushups"
+          ],
+          "trunk": 75,
+          "hipFlex": 2,
+          "neck": 3,
+          "shoulderFlex": 72,
+          "shoulderAbd": 25,
+          "elbowFlex": 0,
+          "wristExt": 90,
+          "handX": 10,
+          "handAhead": -7,
+          "scapula": {
+            "protraction": 0.3,
+            "upRot": 14
+          },
+          "handXL": 10,
+          "freeL": 0,
+          "free": 0,
+          "shoulderFlexL": 72,
+          "shoulderAbdL": 25,
+          "elbowFlexL": 0,
+          "forearmL": 0,
+          "wristExtL": 90,
+          "sway": 0,
+          "footX": 26,
           "forearm": 0
         },
         {
@@ -5044,12 +5271,12 @@
           "elbowFlexL": 0,
           "forearmL": 0,
           "wristExtL": 90,
-          "sway": 6,
-          "footX": 30,
+          "sway": 4,
+          "footX": 26,
           "forearm": 0
         },
         {
-          "t": 0.7,
+          "t": 0.65,
           "phase": "Left bottom",
           "note": "The same depth on the left: elbow close to the ribs, shoulders level.",
           "refs": [
@@ -5077,8 +5304,74 @@
           "elbowFlexL": 100,
           "forearmL": 0,
           "wristExtL": 90,
-          "sway": 6,
-          "footX": 30,
+          "sway": 4,
+          "footX": 26,
+          "forearm": 0
+        },
+        {
+          "t": 0.81,
+          "phase": "Up again",
+          "note": "Pressed up on the left arm, body in one line.",
+          "refs": [
+            "masterclass-onearm-pushup",
+            "sfs-pushups"
+          ],
+          "trunk": 75,
+          "hipFlex": 2,
+          "neck": 3,
+          "shoulderFlex": -8,
+          "shoulderAbd": 14,
+          "elbowFlex": -10,
+          "wristExt": 0,
+          "handX": 10,
+          "handAhead": -7,
+          "scapula": {
+            "protraction": 0.3,
+            "upRot": 14
+          },
+          "handXL": 10,
+          "freeL": 0,
+          "free": 1,
+          "shoulderFlexL": 72,
+          "shoulderAbdL": 25,
+          "elbowFlexL": 0,
+          "forearmL": 0,
+          "wristExtL": 90,
+          "sway": 4,
+          "footX": 26,
+          "forearm": 0
+        },
+        {
+          "t": 0.92,
+          "phase": "Both hands down again",
+          "note": "Both hands on the floor before you change sides.",
+          "refs": [
+            "masterclass-onearm-pushup",
+            "sfs-pushups"
+          ],
+          "trunk": 75,
+          "hipFlex": 2,
+          "neck": 3,
+          "shoulderFlex": 72,
+          "shoulderAbd": 25,
+          "elbowFlex": 0,
+          "wristExt": 90,
+          "handX": 10,
+          "handAhead": -7,
+          "scapula": {
+            "protraction": 0.3,
+            "upRot": 14
+          },
+          "handXL": 10,
+          "freeL": 0,
+          "free": 0,
+          "shoulderFlexL": 72,
+          "shoulderAbdL": 25,
+          "elbowFlexL": 0,
+          "forearmL": 0,
+          "wristExtL": 90,
+          "sway": 0,
+          "footX": 26,
           "forearm": 0
         },
         {
@@ -5104,8 +5397,8 @@
           "elbowFlexL": -10,
           "forearmL": 0,
           "wristExtL": 0,
-          "sway": -6,
-          "footX": 30,
+          "sway": -4,
+          "footX": 26,
           "forearm": 0
         }
       ],
@@ -5240,7 +5533,7 @@
         "up": 1,
         "note": "Lower for about 2 seconds, press in 1 to 2."
       },
-      "seconds": 6.0
+      "seconds": 8.0
     },
     {
       "id": "staggered-knee",
@@ -5273,10 +5566,12 @@
           "kneeFlex": 70,
           "handXL": 25,
           "handAheadL": -10,
-          "elbowFlexL": 6
+          "elbowFlexL": 6,
+          "step": 0,
+          "stepL": 0
         },
         {
-          "t": 0.2,
+          "t": 0.15,
           "phase": "Bottom right",
           "note": "Chest just above the floor between the two hands.",
           "refs": [
@@ -5300,12 +5595,72 @@
           "kneeFlex": 70,
           "handXL": 25,
           "handAheadL": -10,
-          "elbowFlexL": 100
+          "elbowFlexL": 100,
+          "step": 0,
+          "stepL": 0
+        },
+        {
+          "t": 0.3,
+          "phase": "Up",
+          "note": "Pressed up, right hand still ahead.",
+          "refs": [
+            "sfs-pushups",
+            "yahoo-82",
+            "nasm-knee-pushup"
+          ],
+          "trunk": 70,
+          "hipFlex": 2,
+          "neck": 3,
+          "shoulderFlex": 72,
+          "shoulderAbd": 45,
+          "elbowFlex": 6,
+          "wristExt": 90,
+          "handX": 25,
+          "handAhead": 12,
+          "scapula": {
+            "protraction": 0.3,
+            "upRot": 14
+          },
+          "kneeFlex": 70,
+          "handXL": 25,
+          "handAheadL": -10,
+          "elbowFlexL": 6,
+          "step": 0,
+          "stepL": 0
+        },
+        {
+          "t": 0.39,
+          "phase": "Hands level",
+          "note": "The right hand steps back beside the left hand.",
+          "refs": [
+            "sfs-pushups",
+            "yahoo-82",
+            "nasm-knee-pushup"
+          ],
+          "trunk": 70,
+          "hipFlex": 2,
+          "neck": 3,
+          "shoulderFlex": 72,
+          "shoulderAbd": 45,
+          "elbowFlex": 6,
+          "wristExt": 90,
+          "handX": 25,
+          "handAhead": -10,
+          "scapula": {
+            "protraction": 0.3,
+            "upRot": 14
+          },
+          "kneeFlex": 70,
+          "handXL": 25,
+          "handAheadL": -10,
+          "elbowFlexL": 6,
+          "step": 1,
+          "stepL": 0
         },
         {
           "t": 0.5,
           "phase": "Left hand ahead",
-          "note": "Change the hands: left hand a hand-length ahead of the right.",
+          "note": "The left hand steps ahead: a hand-length ahead of the right.",
           "refs": [
             "sfs-pushups",
             "yahoo-82",
@@ -5327,10 +5682,12 @@
           "kneeFlex": 70,
           "handXL": 25,
           "handAheadL": 12,
-          "elbowFlexL": 6
+          "elbowFlexL": 6,
+          "step": 1,
+          "stepL": 1
         },
         {
-          "t": 0.7,
+          "t": 0.65,
           "phase": "Bottom left",
           "note": "The same depth with the left hand ahead.",
           "refs": [
@@ -5354,7 +5711,67 @@
           "kneeFlex": 70,
           "handXL": 25,
           "handAheadL": 12,
-          "elbowFlexL": 100
+          "elbowFlexL": 100,
+          "step": 1,
+          "stepL": 1
+        },
+        {
+          "t": 0.8,
+          "phase": "Up again",
+          "note": "Pressed up, left hand still ahead.",
+          "refs": [
+            "sfs-pushups",
+            "yahoo-82",
+            "nasm-knee-pushup"
+          ],
+          "trunk": 70,
+          "hipFlex": 2,
+          "neck": 3,
+          "shoulderFlex": 72,
+          "shoulderAbd": 45,
+          "elbowFlex": 6,
+          "wristExt": 90,
+          "handX": 25,
+          "handAhead": -10,
+          "scapula": {
+            "protraction": 0.3,
+            "upRot": 14
+          },
+          "kneeFlex": 70,
+          "handXL": 25,
+          "handAheadL": 12,
+          "elbowFlexL": 6,
+          "step": 1,
+          "stepL": 1
+        },
+        {
+          "t": 0.89,
+          "phase": "Hands level again",
+          "note": "The left hand steps back beside the right hand.",
+          "refs": [
+            "sfs-pushups",
+            "yahoo-82",
+            "nasm-knee-pushup"
+          ],
+          "trunk": 70,
+          "hipFlex": 2,
+          "neck": 3,
+          "shoulderFlex": 72,
+          "shoulderAbd": 45,
+          "elbowFlex": 6,
+          "wristExt": 90,
+          "handX": 25,
+          "handAhead": -10,
+          "scapula": {
+            "protraction": 0.3,
+            "upRot": 14
+          },
+          "kneeFlex": 70,
+          "handXL": 25,
+          "handAheadL": -10,
+          "elbowFlexL": 6,
+          "step": 1,
+          "stepL": 0
         },
         {
           "t": 1.0,
@@ -5374,7 +5791,9 @@
           "kneeFlex": 70,
           "handXL": 25,
           "handAheadL": -10,
-          "elbowFlexL": 6
+          "elbowFlexL": 6,
+          "step": 0,
+          "stepL": 0
         }
       ],
       "variations": [],
@@ -5482,7 +5901,8 @@
         "pause": 0,
         "up": 1,
         "note": "Lower for about 2 seconds, press in 1 to 2."
-      }
+      },
+      "seconds": 8.0
     },
     {
       "id": "shoulder-tap-knee",
@@ -6268,6 +6688,7 @@
           },
           "kneeFlex": 70,
           "clap": 0,
+          "fingersDown": 0,
           "handUp": 0
         },
         {
@@ -6294,6 +6715,7 @@
           },
           "kneeFlex": 70,
           "clap": 0,
+          "fingersDown": 0,
           "handUp": 0
         },
         {
@@ -6320,6 +6742,7 @@
           },
           "kneeFlex": 70,
           "handUp": 7,
+          "fingersDown": 20,
           "clap": 0
         },
         {
@@ -6346,6 +6769,7 @@
           },
           "kneeFlex": 70,
           "clap": 0,
+          "fingersDown": 0,
           "handUp": 0
         },
         {
@@ -6365,6 +6789,7 @@
           },
           "kneeFlex": 70,
           "clap": 0,
+          "fingersDown": 0,
           "handUp": 0
         }
       ],
@@ -6530,6 +6955,7 @@
             "upRot": 14
           },
           "clap": 0,
+          "fingersDown": 0,
           "fingersIn": 0,
           "handUp": 0
         },
@@ -6555,6 +6981,7 @@
             "upRot": 20
           },
           "clap": 0,
+          "fingersDown": 0,
           "fingersIn": 0,
           "handUp": 0
         },
@@ -6573,13 +7000,14 @@
           "shoulderAbd": 45,
           "elbowFlex": 14,
           "wristExt": 90,
-          "handX": 2,
+          "handX": 0,
           "handAhead": -6,
           "scapula": {
             "protraction": 0.3,
             "upRot": 14
           },
-          "handUp": 17,
+          "handUp": 20,
+          "fingersDown": 0,
           "clap": 1,
           "fingersIn": 0
         },
@@ -6605,6 +7033,7 @@
             "upRot": 17
           },
           "clap": 0,
+          "fingersDown": 0,
           "fingersIn": 0,
           "handUp": 0
         },
@@ -6624,6 +7053,7 @@
             "upRot": 14
           },
           "clap": 0,
+          "fingersDown": 0,
           "fingersIn": 0,
           "handUp": 0
         }
@@ -6789,6 +7219,7 @@
             "upRot": 14
           },
           "clap": 0,
+          "fingersDown": 0,
           "handUp": 0
         },
         {
@@ -6813,6 +7244,7 @@
             "upRot": 20
           },
           "clap": 0,
+          "fingersDown": 0,
           "handUp": 0
         },
         {
@@ -6837,6 +7269,7 @@
             "upRot": 14
           },
           "handUp": 12,
+          "fingersDown": 45,
           "clap": 0
         },
         {
@@ -6861,6 +7294,7 @@
             "upRot": 17
           },
           "clap": 0,
+          "fingersDown": 0,
           "handUp": 0
         },
         {
@@ -6879,6 +7313,7 @@
             "upRot": 14
           },
           "clap": 0,
+          "fingersDown": 0,
           "handUp": 0
         }
       ],
@@ -7044,6 +7479,7 @@
             "upRot": 14
           },
           "clap": 0,
+          "fingersDown": 0,
           "handUp": 0
         },
         {
@@ -7069,6 +7505,7 @@
             "upRot": 20
           },
           "clap": 0,
+          "fingersDown": 0,
           "handUp": 0
         },
         {
@@ -7094,6 +7531,7 @@
             "upRot": 14
           },
           "handUp": 12,
+          "fingersDown": 45,
           "clap": 0
         },
         {
@@ -7119,6 +7557,7 @@
             "upRot": 17
           },
           "clap": 0,
+          "fingersDown": 0,
           "handUp": 0
         },
         {
@@ -7137,6 +7576,7 @@
             "upRot": 14
           },
           "clap": 0,
+          "fingersDown": 0,
           "handUp": 0
         }
       ],
@@ -7939,7 +8379,7 @@
           "ankleDorsiL": -25
         },
         {
-          "t": 0.2,
+          "t": 0.15,
           "phase": "Bottom right",
           "note": "A normal push-up; the leg stays up and the hips stay level.",
           "refs": [
@@ -7962,6 +8402,64 @@
           "footUp": 1,
           "kneeFlex": 3,
           "ankleDorsi": -30,
+          "footUpL": 0,
+          "hipFlexL": 2,
+          "kneeFlexL": 0,
+          "ankleDorsiL": -25
+        },
+        {
+          "t": 0.31,
+          "phase": "Up",
+          "note": "Pressed up with the right leg still in the air.",
+          "refs": [
+            "sfs-pushups",
+            "yahoo-82"
+          ],
+          "trunk": 75,
+          "hipFlex": -14,
+          "neck": 3,
+          "shoulderFlex": 72,
+          "shoulderAbd": 45,
+          "elbowFlex": 0,
+          "wristExt": 90,
+          "handX": 27,
+          "handAhead": -6,
+          "scapula": {
+            "protraction": 0.3,
+            "upRot": 14
+          },
+          "footUp": 1,
+          "kneeFlex": 3,
+          "ankleDorsi": -30,
+          "footUpL": 0,
+          "hipFlexL": 2,
+          "kneeFlexL": 0,
+          "ankleDorsiL": -25
+        },
+        {
+          "t": 0.42,
+          "phase": "Both feet down",
+          "note": "The right foot is back on the floor before the left foot leaves it.",
+          "refs": [
+            "sfs-pushups",
+            "yahoo-82"
+          ],
+          "trunk": 75,
+          "hipFlex": 2,
+          "neck": 3,
+          "shoulderFlex": 72,
+          "shoulderAbd": 45,
+          "elbowFlex": 0,
+          "wristExt": 90,
+          "handX": 27,
+          "handAhead": -6,
+          "scapula": {
+            "protraction": 0.3,
+            "upRot": 14
+          },
+          "footUp": 0,
+          "kneeFlex": 0,
+          "ankleDorsi": -25,
           "footUpL": 0,
           "hipFlexL": 2,
           "kneeFlexL": 0,
@@ -7997,7 +8495,7 @@
           "ankleDorsi": -25
         },
         {
-          "t": 0.7,
+          "t": 0.65,
           "phase": "Bottom left",
           "note": "The same push-up with the left leg up.",
           "refs": [
@@ -8024,6 +8522,64 @@
           "hipFlex": 2,
           "kneeFlex": 0,
           "ankleDorsi": -25
+        },
+        {
+          "t": 0.81,
+          "phase": "Up again",
+          "note": "Pressed up with the left leg still in the air.",
+          "refs": [
+            "sfs-pushups",
+            "yahoo-82"
+          ],
+          "trunk": 75,
+          "hipFlexL": -14,
+          "neck": 3,
+          "shoulderFlex": 72,
+          "shoulderAbd": 45,
+          "elbowFlex": 0,
+          "wristExt": 90,
+          "handX": 27,
+          "handAhead": -6,
+          "scapula": {
+            "protraction": 0.3,
+            "upRot": 14
+          },
+          "footUpL": 1,
+          "kneeFlexL": 3,
+          "ankleDorsiL": -30,
+          "footUp": 0,
+          "hipFlex": 2,
+          "kneeFlex": 0,
+          "ankleDorsi": -25
+        },
+        {
+          "t": 0.92,
+          "phase": "Both feet down again",
+          "note": "Both feet on the floor before you change legs.",
+          "refs": [
+            "sfs-pushups",
+            "yahoo-82"
+          ],
+          "trunk": 75,
+          "hipFlex": 2,
+          "neck": 3,
+          "shoulderFlex": 72,
+          "shoulderAbd": 45,
+          "elbowFlex": 0,
+          "wristExt": 90,
+          "handX": 27,
+          "handAhead": -6,
+          "scapula": {
+            "protraction": 0.3,
+            "upRot": 14
+          },
+          "footUp": 0,
+          "kneeFlex": 0,
+          "ankleDorsi": -25,
+          "footUpL": 0,
+          "hipFlexL": 2,
+          "kneeFlexL": 0,
+          "ankleDorsiL": -25
         },
         {
           "t": 1.0,
@@ -8116,7 +8672,7 @@
           "phase": "Right leg up",
           "pose": {
             "hipFlexL": -16,
-            "hipFlex": 8,
+            "hipFlex": -30,
             "lumbar": -18
           },
           "detect": {
@@ -8155,7 +8711,7 @@
         "up": 1,
         "note": "Lower for about 2 seconds, press in 1 to 2."
       },
-      "seconds": 6.0
+      "seconds": 8.0
     },
     {
       "id": "arm-raise",
@@ -9298,7 +9854,7 @@
     {
       "id": "knee-drive",
       "name": "Knee-drive push-up",
-      "match": "^(push up with knee drive|knee tuck push up)$",
+      "match": "^(push up with knee drive)$",
       "change": "Do a push-up, then pull one knee to the chest. Change legs after each push-up.",
       "keyframes": [
         {
@@ -9715,6 +10271,289 @@
       "seconds": 8.0
     },
     {
+      "id": "knee-tuck",
+      "name": "Knee-tuck push-up",
+      "match": "^(knee tuck push up)$",
+      "change": "Do a push-up, then pull both knees to the chest at the same time. The hands stay on the floor.",
+      "keyframes": [
+        {
+          "t": 0,
+          "phase": "Top",
+          "note": "Straight arms, hands under the shoulders; body in one line.",
+          "refs": [
+            "fitwill-knee-tuck",
+            "caliverse-knee-tuck"
+          ],
+          "trunk": 75,
+          "hipFlex": 2,
+          "neck": 3,
+          "shoulderFlex": 72,
+          "shoulderAbd": 45,
+          "elbowFlex": 0,
+          "wristExt": 90,
+          "handX": 27,
+          "handAhead": -6,
+          "scapula": {
+            "protraction": 0.3,
+            "upRot": 14
+          },
+          "forearm": 0,
+          "footX": 16,
+          "hipAbd": 0,
+          "sway": 0,
+          "lumbar": 0,
+          "footUpL": 0,
+          "hipFlexL": 2,
+          "kneeFlex": 0,
+          "kneeFlexL": 0,
+          "ankleDorsi": -25,
+          "ankleDorsiL": -25,
+          "footUp": 0,
+          "hipsUp": 0
+        },
+        {
+          "t": 0.3,
+          "phase": "Bottom",
+          "note": "A normal push-up: chest just above the floor.",
+          "refs": [
+            "fitwill-knee-tuck",
+            "caliverse-knee-tuck"
+          ],
+          "trunk": 86,
+          "hipFlex": 2,
+          "neck": 3,
+          "shoulderFlex": -20,
+          "shoulderAbd": 45,
+          "elbowFlex": 105,
+          "wristExt": 88,
+          "handX": 27,
+          "handAhead": -6,
+          "scapula": {
+            "protraction": -0.6,
+            "upRot": 20
+          },
+          "forearm": 0,
+          "footX": 16,
+          "hipAbd": 0,
+          "lumbar": 0,
+          "sway": 0,
+          "footUpL": 0,
+          "hipFlexL": 2,
+          "kneeFlex": 0,
+          "kneeFlexL": 0,
+          "ankleDorsi": -25,
+          "ankleDorsiL": -25,
+          "footUp": 0,
+          "hipsUp": 0
+        },
+        {
+          "t": 0.58,
+          "phase": "Up",
+          "note": "Back on straight arms, both feet on the floor.",
+          "refs": [
+            "fitwill-knee-tuck",
+            "caliverse-knee-tuck"
+          ],
+          "trunk": 75,
+          "hipFlex": 2,
+          "neck": 3,
+          "shoulderFlex": 72,
+          "shoulderAbd": 45,
+          "elbowFlex": 0,
+          "wristExt": 90,
+          "handX": 27,
+          "handAhead": -6,
+          "scapula": {
+            "protraction": 0.3,
+            "upRot": 14
+          },
+          "forearm": 0,
+          "footX": 16,
+          "hipAbd": 0,
+          "sway": 0,
+          "lumbar": 0,
+          "footUpL": 0,
+          "hipFlexL": 2,
+          "kneeFlex": 0,
+          "kneeFlexL": 0,
+          "ankleDorsi": -25,
+          "ankleDorsiL": -25,
+          "footUp": 0,
+          "hipsUp": 0
+        },
+        {
+          "t": 0.72,
+          "phase": "Knees in",
+          "note": "Both feet leave the floor and both knees come to the chest; hips low, shoulders over the hands.",
+          "refs": [
+            "fitwill-knee-tuck",
+            "caliverse-knee-tuck"
+          ],
+          "trunk": 75,
+          "hipFlex": 112,
+          "neck": 3,
+          "shoulderFlex": 72,
+          "shoulderAbd": 45,
+          "elbowFlex": 0,
+          "wristExt": 90,
+          "handX": 27,
+          "handAhead": -6,
+          "scapula": {
+            "protraction": 0.3,
+            "upRot": 14
+          },
+          "forearm": 0,
+          "footX": 16,
+          "hipAbd": 0,
+          "sway": 0,
+          "lumbar": 14,
+          "footUp": 1,
+          "footUpL": 1,
+          "hipFlexL": 112,
+          "kneeFlex": 146,
+          "kneeFlexL": 146,
+          "ankleDorsi": -20,
+          "ankleDorsiL": -20,
+          "hipsUp": 0
+        },
+        {
+          "t": 1.0,
+          "trunk": 75,
+          "hipFlex": 2,
+          "neck": 3,
+          "shoulderFlex": 72,
+          "shoulderAbd": 45,
+          "elbowFlex": 0,
+          "wristExt": 90,
+          "handX": 27,
+          "handAhead": -6,
+          "scapula": {
+            "protraction": 0.3,
+            "upRot": 14
+          },
+          "forearm": 0,
+          "footX": 16,
+          "hipAbd": 0,
+          "sway": 0,
+          "lumbar": 0,
+          "footUpL": 0,
+          "hipFlexL": 2,
+          "kneeFlex": 0,
+          "kneeFlexL": 0,
+          "ankleDorsi": -25,
+          "ankleDorsiL": -25,
+          "footUp": 0,
+          "hipsUp": 0
+        }
+      ],
+      "variations": [],
+      "muscles": {
+        "primary": [
+          "chest",
+          "triceps",
+          "abs"
+        ],
+        "secondary": [
+          "front-delts",
+          "serratus-anterior",
+          "hip-flexors",
+          "obliques",
+          "deep-core"
+        ]
+      },
+      "setup": [
+        "Hands a little wider than your shoulders, fingers forward.",
+        "Legs straight, on your toes.",
+        "Brace: head, hips and heels in one line."
+      ],
+      "steps": [
+        {
+          "phase": "Top",
+          "text": "Start on straight arms."
+        },
+        {
+          "phase": "Bottom",
+          "text": "Do one push-up."
+        },
+        {
+          "phase": "Up",
+          "text": "Press up until your arms are straight."
+        },
+        {
+          "phase": "Knees in",
+          "text": "Pull both knees to your chest at the same time, then put your feet back softly."
+        }
+      ],
+      "cues": [
+        {
+          "joint": "hips",
+          "cue": "Keep your hips low when the knees come in.",
+          "why": "The abdominals then pull the knees in, not a bend that lifts the hips.",
+          "refs": [
+            "fitwill-knee-tuck"
+          ]
+        },
+        {
+          "joint": "hands",
+          "cue": "Keep your shoulders over your hands.",
+          "why": "The arms carry the body while both feet are in the air.",
+          "refs": [
+            "fitwill-knee-tuck",
+            "caliverse-knee-tuck"
+          ]
+        }
+      ],
+      "mistakes": [
+        {
+          "id": "hips-high",
+          "name": "Hips go up",
+          "looks": "The hips rise high when the knees come in.",
+          "fix": "Keep your hips low and pull only the knees.",
+          "why": "High hips take the work away from the abdominals.",
+          "phase": "Knees in",
+          "pose": {
+            "hipsUp": 28
+          },
+          "detect": {
+            "metric": "hipLine",
+            "bad": "> 10"
+          },
+          "refs": [
+            "fitwill-knee-tuck"
+          ]
+        },
+        {
+          "id": "sag",
+          "name": "Hips sag",
+          "looks": "The lower back arches and the hips drop below the line.",
+          "fix": "Squeeze your glutes and brace, body like a plank.",
+          "why": "The trunk no longer holds the spine straight. Choose an easier version until you can hold the line.",
+          "phase": "Top",
+          "pose": {
+            "hipFlex": -16,
+            "lumbar": -18,
+            "hipFlexL": -16
+          },
+          "detect": {
+            "metric": "hipLine",
+            "bad": "< -8"
+          },
+          "refs": [
+            "nasm-pushup",
+            "ace-pushup"
+          ]
+        }
+      ],
+      "breathing": "Breathe in on the way down, out as you push up.",
+      "tempo": {
+        "down": 2,
+        "pause": 0,
+        "up": 1,
+        "note": "Lower for about 2 seconds, press in 1 to 2."
+      },
+      "seconds": 5.0
+    },
+    {
       "id": "weighted",
       "name": "Weighted push-up",
       "match": "^(weighted plate push up)$",
@@ -9973,12 +10812,12 @@
           "elbowFlex": 0,
           "wristExt": 90,
           "handX": 27,
-          "handAhead": 5,
+          "handAhead": -3,
           "scapula": {
             "protraction": 0.3,
             "upRot": 14
           },
-          "fingersIn": 10
+          "fingersIn": -75
         },
         {
           "t": 0.45,
@@ -9996,12 +10835,12 @@
           "elbowFlex": 102,
           "wristExt": 88,
           "handX": 27,
-          "handAhead": 5,
+          "handAhead": -3,
           "scapula": {
             "protraction": -0.6,
             "upRot": 20
           },
-          "fingersIn": 10
+          "fingersIn": -75
         },
         {
           "t": 1.0,
@@ -10013,12 +10852,12 @@
           "elbowFlex": 0,
           "wristExt": 90,
           "handX": 27,
-          "handAhead": 5,
+          "handAhead": -3,
           "scapula": {
             "protraction": 0.3,
             "upRot": 14
           },
-          "fingersIn": 10
+          "fingersIn": -75
         }
       ],
       "variations": [],
@@ -10035,7 +10874,7 @@
         ]
       },
       "setup": [
-        "Put your palms on the two sides of the ball, fingers down and forward.",
+        "Put your palms on the two sides of the ball, fingers down.",
         "Step back until your legs are straight, on your toes.",
         "Brace: head, hips and heels in one line."
       ],
@@ -10350,7 +11189,8 @@
           "scapula": {
             "protraction": 0.3,
             "upRot": 14
-          }
+          },
+          "fingersIn": -36
         },
         {
           "t": 0.45,
@@ -10372,7 +11212,8 @@
           "scapula": {
             "protraction": -0.6,
             "upRot": 20
-          }
+          },
+          "fingersIn": -36
         },
         {
           "t": 1.0,
@@ -10388,7 +11229,8 @@
           "scapula": {
             "protraction": 0.3,
             "upRot": 14
-          }
+          },
+          "fingersIn": -36
         }
       ],
       "variations": [],
@@ -10406,7 +11248,7 @@
         ]
       },
       "setup": [
-        "Hands at shoulder width on the ball, fingers forward.",
+        "Hands at shoulder width on the ball, fingers a little out.",
         "Walk your feet back until your body is straight, on your toes.",
         "Brace: head, hips and heels in one line."
       ],
@@ -10699,7 +11541,7 @@
           "note": "Hands on the dome, a shoulder width apart, arms straight; body in one line.",
           "refs": [
             "fitbod-dome-pushup",
-            "ace-bosu-core"
+            "motra-dome-pushup"
           ],
           "trunk": 75,
           "hipFlex": 2,
@@ -10708,12 +11550,13 @@
           "shoulderAbd": 45,
           "elbowFlex": 0,
           "wristExt": 90,
-          "handX": 24,
+          "handX": 21,
           "handAhead": 3,
           "scapula": {
             "protraction": 0.3,
             "upRot": 14
-          }
+          },
+          "fingersIn": -50
         },
         {
           "t": 0.45,
@@ -10730,12 +11573,13 @@
           "shoulderAbd": 45,
           "elbowFlex": 105,
           "wristExt": 88,
-          "handX": 24,
+          "handX": 21,
           "handAhead": 3,
           "scapula": {
             "protraction": -0.6,
             "upRot": 20
-          }
+          },
+          "fingersIn": -50
         },
         {
           "t": 1.0,
@@ -10746,12 +11590,13 @@
           "shoulderAbd": 45,
           "elbowFlex": 0,
           "wristExt": 90,
-          "handX": 24,
+          "handX": 21,
           "handAhead": 3,
           "scapula": {
             "protraction": 0.3,
             "upRot": 14
-          }
+          },
+          "fingersIn": -50
         }
       ],
       "variations": [],
@@ -10789,7 +11634,7 @@
           "cue": "Press both hands down with the same force.",
           "why": "The dome then stays level.",
           "refs": [
-            "ace-bosu-core"
+            "motra-dome-pushup"
           ]
         },
         {
@@ -10904,7 +11749,7 @@
             "protraction": 0.3,
             "upRot": 14
           },
-          "handUp": 24,
+          "handUp": 20,
           "handUpL": 0,
           "drive": 0,
           "driveL": 1,
@@ -10913,7 +11758,7 @@
           "shoulderAbdL": 45
         },
         {
-          "t": 0.2,
+          "t": 0.15,
           "phase": "Bottom right",
           "note": "The chest comes down between the hands; the trunk stays level.",
           "refs": [
@@ -10933,12 +11778,70 @@
             "protraction": -0.6,
             "upRot": 20
           },
-          "handUp": 24,
+          "handUp": 20,
           "handUpL": 0,
           "drive": 0,
           "driveL": 1,
           "ballX": -23,
-          "elbowFlexL": 98,
+          "elbowFlexL": 80,
+          "shoulderAbdL": 45
+        },
+        {
+          "t": 0.31,
+          "phase": "Up",
+          "note": "Pressed up, right hand still on the ball.",
+          "refs": [
+            "ace-onearm-ball",
+            "sfs-pushups"
+          ],
+          "trunk": 75,
+          "hipFlex": 2,
+          "neck": 3,
+          "shoulderFlex": 72,
+          "shoulderAbd": 45,
+          "elbowFlex": 60,
+          "wristExt": 90,
+          "handX": 23,
+          "handAhead": 0,
+          "scapula": {
+            "protraction": 0.3,
+            "upRot": 14
+          },
+          "handUp": 20,
+          "handUpL": 0,
+          "drive": 0,
+          "driveL": 1,
+          "ballX": -23,
+          "elbowFlexL": 0,
+          "shoulderAbdL": 45
+        },
+        {
+          "t": 0.42,
+          "phase": "Ball in the middle",
+          "note": "Both hands on the floor; the ball rolls to the other side.",
+          "refs": [
+            "ace-onearm-ball",
+            "sfs-pushups"
+          ],
+          "trunk": 75,
+          "hipFlex": 2,
+          "neck": 3,
+          "shoulderFlex": 72,
+          "shoulderAbd": 45,
+          "elbowFlex": 0,
+          "wristExt": 90,
+          "handX": 23,
+          "handAhead": 0,
+          "scapula": {
+            "protraction": 0.3,
+            "upRot": 14
+          },
+          "handUp": 0,
+          "handUpL": 0,
+          "drive": 0.05,
+          "driveL": 0.05,
+          "ballX": 0,
+          "elbowFlexL": 0,
           "shoulderAbdL": 45
         },
         {
@@ -10962,7 +11865,7 @@
             "protraction": 0.3,
             "upRot": 14
           },
-          "handUpL": 24,
+          "handUpL": 20,
           "handUp": 0,
           "driveL": 0,
           "drive": 1,
@@ -10971,7 +11874,7 @@
           "shoulderAbd": 45
         },
         {
-          "t": 0.7,
+          "t": 0.65,
           "phase": "Bottom left",
           "note": "The same depth with the left hand on the ball.",
           "refs": [
@@ -10991,13 +11894,71 @@
             "protraction": -0.6,
             "upRot": 20
           },
-          "handUpL": 24,
+          "handUpL": 20,
           "handUp": 0,
           "driveL": 0,
           "drive": 1,
           "ballX": 23,
-          "elbowFlex": 98,
+          "elbowFlex": 80,
           "shoulderAbd": 45
+        },
+        {
+          "t": 0.81,
+          "phase": "Up again",
+          "note": "Pressed up, left hand still on the ball.",
+          "refs": [
+            "ace-onearm-ball",
+            "sfs-pushups"
+          ],
+          "trunk": 75,
+          "hipFlex": 2,
+          "neck": 3,
+          "shoulderFlex": 72,
+          "shoulderAbdL": 45,
+          "elbowFlexL": 60,
+          "wristExt": 90,
+          "handX": 23,
+          "handAhead": 0,
+          "scapula": {
+            "protraction": 0.3,
+            "upRot": 14
+          },
+          "handUpL": 20,
+          "handUp": 0,
+          "driveL": 0,
+          "drive": 1,
+          "ballX": 23,
+          "elbowFlex": 0,
+          "shoulderAbd": 45
+        },
+        {
+          "t": 0.92,
+          "phase": "Ball in the middle again",
+          "note": "Both hands on the floor; the ball rolls back.",
+          "refs": [
+            "ace-onearm-ball",
+            "sfs-pushups"
+          ],
+          "trunk": 75,
+          "hipFlex": 2,
+          "neck": 3,
+          "shoulderFlex": 72,
+          "shoulderAbd": 45,
+          "elbowFlex": 0,
+          "wristExt": 90,
+          "handX": 23,
+          "handAhead": 0,
+          "scapula": {
+            "protraction": 0.3,
+            "upRot": 14
+          },
+          "handUp": 0,
+          "handUpL": 0,
+          "drive": 0.05,
+          "driveL": 0.05,
+          "ballX": 0,
+          "elbowFlexL": 0,
+          "shoulderAbdL": 45
         },
         {
           "t": 1.0,
@@ -11014,7 +11975,7 @@
             "protraction": 0.3,
             "upRot": 14
           },
-          "handUp": 24,
+          "handUp": 20,
           "handUpL": 0,
           "drive": 0,
           "driveL": 1,
@@ -11125,7 +12086,7 @@
         "up": 1,
         "note": "Lower for about 2 seconds, press in 1 to 2."
       },
-      "seconds": 6.0
+      "seconds": 8.0
     },
     {
       "id": "handles",
@@ -11728,7 +12689,7 @@
           "elbowFlex": 0,
           "wristExt": 0,
           "handX": 27,
-          "handAhead": 3,
+          "handAhead": 9,
           "scapula": {
             "protraction": 0.3,
             "upRot": 14
@@ -11751,7 +12712,7 @@
           "elbowFlex": 122,
           "wristExt": 0,
           "handX": 27,
-          "handAhead": 3,
+          "handAhead": 9,
           "scapula": {
             "protraction": -0.6,
             "upRot": 20
@@ -11768,7 +12729,7 @@
           "elbowFlex": 0,
           "wristExt": 0,
           "handX": 27,
-          "handAhead": 3,
+          "handAhead": 9,
           "scapula": {
             "protraction": 0.3,
             "upRot": 14
@@ -11921,7 +12882,7 @@
           "elbowFlex": 0,
           "wristExt": 0,
           "handX": 22,
-          "handAhead": -6,
+          "handAhead": 3,
           "scapula": {
             "protraction": 0.3,
             "upRot": 14
@@ -11951,7 +12912,7 @@
           "elbowFlex": 110,
           "wristExt": 0,
           "handX": 22,
-          "handAhead": -6,
+          "handAhead": 3,
           "scapula": {
             "protraction": -0.6,
             "upRot": 20
@@ -11981,7 +12942,7 @@
           "elbowFlex": 0,
           "wristExt": 0,
           "handX": 22,
-          "handAhead": -6,
+          "handAhead": 3,
           "scapula": {
             "protraction": 0.3,
             "upRot": 14
@@ -12011,7 +12972,7 @@
           "elbowFlex": 78,
           "wristExt": 0,
           "handX": 22,
-          "handAhead": -6,
+          "handAhead": 3,
           "scapula": {
             "protraction": 0.3,
             "upRot": 14
@@ -12041,7 +13002,7 @@
           "elbowFlex": 0,
           "wristExt": 0,
           "handX": 22,
-          "handAhead": -6,
+          "handAhead": 3,
           "scapula": {
             "protraction": 0.3,
             "upRot": 14
@@ -12071,7 +13032,7 @@
           "elbowFlex": 110,
           "wristExt": 0,
           "handX": 22,
-          "handAhead": -6,
+          "handAhead": 3,
           "scapula": {
             "protraction": -0.6,
             "upRot": 20
@@ -12101,7 +13062,7 @@
           "elbowFlex": 0,
           "wristExt": 0,
           "handX": 22,
-          "handAhead": -6,
+          "handAhead": 3,
           "scapula": {
             "protraction": 0.3,
             "upRot": 14
@@ -12131,7 +13092,7 @@
           "elbowFlexL": 78,
           "wristExt": 0,
           "handX": 22,
-          "handAhead": -6,
+          "handAhead": 3,
           "scapula": {
             "protraction": 0.3,
             "upRot": 14
@@ -12155,7 +13116,7 @@
           "elbowFlex": 0,
           "wristExt": 0,
           "handX": 22,
-          "handAhead": -6,
+          "handAhead": 3,
           "scapula": {
             "protraction": 0.3,
             "upRot": 14
@@ -13267,6 +14228,7 @@
             "upRot": 14
           },
           "handUp": 0,
+          "fingersDown": 0,
           "lie": 0
         },
         {
@@ -13291,7 +14253,8 @@
             "upRot": 20
           },
           "lie": 1,
-          "handUp": 0
+          "handUp": 0,
+          "fingersDown": 0
         },
         {
           "t": 0.42,
@@ -13315,7 +14278,8 @@
             "upRot": 20
           },
           "lie": 1,
-          "handUp": 9
+          "handUp": 10,
+          "fingersDown": 15
         },
         {
           "t": 0.6,
@@ -13339,7 +14303,8 @@
             "upRot": 20
           },
           "lie": 1,
-          "handUp": 0
+          "handUp": 0,
+          "fingersDown": 0
         },
         {
           "t": 1.0,
@@ -13357,6 +14322,7 @@
             "upRot": 14
           },
           "handUp": 0,
+          "fingersDown": 0,
           "lie": 0
         }
       ],
@@ -13444,7 +14410,8 @@
           "why": "The rep does not start from a full stop.",
           "phase": "Release",
           "pose": {
-            "handUp": -9
+            "handUp": -10,
+            "fingersDown": -15
           },
           "detect": {
             "metric": "handUp",
@@ -14444,7 +15411,7 @@
         ]
       },
       "setup": [
-        "Handles at about hip height.",
+        "Handles at about hip height. Face away from the anchor.",
         "Hold the handles a little wider than your shoulders, knuckles forward.",
         "Walk your feet back until your body is one straight, sloped line."
       ],
@@ -14524,22 +15491,22 @@
           ]
         },
         {
-          "id": "flare",
-          "name": "Elbows flare out",
-          "looks": "The upper arms point straight out to the sides, like a T.",
-          "fix": "Keep your elbows about 45° from your sides.",
-          "why": "Above about 60° from the body, the shoulder blade cannot turn as well, and there is less room in the shoulder.",
+          "id": "half",
+          "name": "Half reps",
+          "looks": "The chest stays far from the floor and the elbows stay open.",
+          "fix": "Lower until your elbows bend to about 90° or more.",
+          "why": "A short range leaves out the hardest part of the rep.",
           "phase": "Bottom",
           "pose": {
-            "shoulderAbd": 34
+            "elbowFlex": -55
           },
           "detect": {
-            "metric": "elbowFlare",
-            "bad": "> 70"
+            "metric": "elbowFlex",
+            "bad": "< 70"
           },
           "refs": [
             "calatayud2014",
-            "suprak2013"
+            "trx-pushup"
           ]
         }
       ],
@@ -15604,7 +16571,7 @@
         {
           "t": 0,
           "phase": "Right top",
-          "note": "Right palm on the wall at shoulder height, arm straight; body in one line, shoulders square to the wall.",
+          "note": "Right palm on the wall at shoulder height, arm straight; left hand on the lower back; body in one line, shoulders square to the wall.",
           "refs": [
             "fitnessvolt-onearm-progression",
             "fitwill-onearm-wall"
@@ -15630,10 +16597,11 @@
           "elbowFlexL": 12,
           "forearmL": 0,
           "wristExtL": 0,
+          "touch": 2,
           "forearm": 0
         },
         {
-          "t": 0.2,
+          "t": 0.15,
           "phase": "Right bottom",
           "note": "Elbow bent about 90°, close to the side; chest near the wall and shoulders still square to it.",
           "refs": [
@@ -15662,6 +16630,71 @@
           "elbowFlexL": 12,
           "forearmL": 0,
           "wristExtL": 0,
+          "touch": 2,
+          "forearm": 0
+        },
+        {
+          "t": 0.31,
+          "phase": "Up",
+          "note": "Pushed back on the same arm: arm straight, body in one line.",
+          "refs": [
+            "fitnessvolt-onearm-progression",
+            "fitwill-onearm-wall"
+          ],
+          "trunk": 13,
+          "hipFlex": 0,
+          "neck": 3,
+          "shoulderFlex": 75,
+          "shoulderAbd": 20,
+          "elbowFlex": 2,
+          "wristExt": 90,
+          "handX": 16,
+          "handAhead": -10,
+          "footX": 16,
+          "scapula": {
+            "protraction": 0.3,
+            "upRot": 14
+          },
+          "free": 0,
+          "freeL": 1,
+          "shoulderFlexL": -8,
+          "shoulderAbdL": 14,
+          "elbowFlexL": 12,
+          "forearmL": 0,
+          "wristExtL": 0,
+          "touch": 2,
+          "forearm": 0
+        },
+        {
+          "t": 0.42,
+          "phase": "Both hands on the wall",
+          "note": "The free hand comes to the wall before the other hand leaves it.",
+          "refs": [
+            "fitnessvolt-onearm-progression",
+            "fitwill-onearm-wall"
+          ],
+          "trunk": 13,
+          "hipFlex": 0,
+          "neck": 3,
+          "shoulderFlex": 75,
+          "shoulderAbd": 20,
+          "elbowFlex": 2,
+          "wristExt": 90,
+          "handX": 16,
+          "handAhead": -10,
+          "footX": 16,
+          "scapula": {
+            "protraction": 0.3,
+            "upRot": 14
+          },
+          "free": 0,
+          "freeL": 0,
+          "shoulderFlexL": 75,
+          "shoulderAbdL": 20,
+          "elbowFlexL": 2,
+          "forearmL": 0,
+          "wristExtL": 90,
+          "touch": 2,
           "forearm": 0
         },
         {
@@ -15693,10 +16726,11 @@
           "elbowFlex": 12,
           "forearm": 0,
           "wristExt": 0,
+          "touch": 2,
           "forearmL": 0
         },
         {
-          "t": 0.7,
+          "t": 0.65,
           "phase": "Left bottom",
           "note": "The same depth on the left: elbow bent about 90°, shoulders square to the wall.",
           "refs": [
@@ -15725,7 +16759,72 @@
           "elbowFlex": 12,
           "forearm": 0,
           "wristExt": 0,
+          "touch": 2,
           "forearmL": 0
+        },
+        {
+          "t": 0.81,
+          "phase": "Up again",
+          "note": "Pushed back on the left arm, body in one line.",
+          "refs": [
+            "fitnessvolt-onearm-progression",
+            "fitwill-onearm-wall"
+          ],
+          "trunk": 13,
+          "hipFlex": 0,
+          "neck": 3,
+          "shoulderFlexL": 75,
+          "shoulderAbdL": 20,
+          "elbowFlexL": 2,
+          "wristExtL": 90,
+          "handX": 16,
+          "handAhead": -10,
+          "footX": 16,
+          "scapula": {
+            "protraction": 0.3,
+            "upRot": 14
+          },
+          "freeL": 0,
+          "free": 1,
+          "shoulderFlex": -8,
+          "shoulderAbd": 14,
+          "elbowFlex": 12,
+          "forearm": 0,
+          "wristExt": 0,
+          "touch": 2,
+          "forearmL": 0
+        },
+        {
+          "t": 0.92,
+          "phase": "Both hands on the wall again",
+          "note": "Both hands on the wall before you change sides.",
+          "refs": [
+            "fitnessvolt-onearm-progression",
+            "fitwill-onearm-wall"
+          ],
+          "trunk": 13,
+          "hipFlex": 0,
+          "neck": 3,
+          "shoulderFlex": 75,
+          "shoulderAbd": 20,
+          "elbowFlex": 2,
+          "wristExt": 90,
+          "handX": 16,
+          "handAhead": -10,
+          "footX": 16,
+          "scapula": {
+            "protraction": 0.3,
+            "upRot": 14
+          },
+          "free": 0,
+          "freeL": 0,
+          "shoulderFlexL": 75,
+          "shoulderAbdL": 20,
+          "elbowFlexL": 2,
+          "forearmL": 0,
+          "wristExtL": 90,
+          "touch": 2,
+          "forearm": 0
         },
         {
           "t": 1.0,
@@ -15750,6 +16849,7 @@
           "elbowFlexL": 12,
           "forearmL": 0,
           "wristExtL": 0,
+          "touch": 2,
           "forearm": 0
         }
       ],
@@ -15770,7 +16870,7 @@
       },
       "setup": [
         "Stand in front of a wall, about an arm's length away, feet wide.",
-        "Put one palm on the wall at shoulder height, fingers up. The other arm is by your side.",
+        "Put one palm on the wall at shoulder height, fingers up. The back of the other hand is on your lower back.",
         "Lean in with your whole body straight."
       ],
       "steps": [
@@ -15856,7 +16956,7 @@
         "up": 1,
         "note": "Lower for about 2 seconds, press in 1 to 2."
       },
-      "seconds": 6.0
+      "seconds": 8.0
     }
   ],
   "easier": [
@@ -16037,12 +17137,13 @@
             "shoulderAbd": 55,
             "elbowFlex": 0,
             "wristExt": 90,
-            "handX": 40,
+            "handX": 37,
             "handAhead": -6,
             "scapula": {
               "protraction": 0.3,
               "upRot": 14
-            }
+            },
+            "fingersIn": -30
           },
           {
             "t": 0.45,
@@ -16059,12 +17160,13 @@
             "shoulderAbd": 55,
             "elbowFlex": 95,
             "wristExt": 88,
-            "handX": 40,
+            "handX": 37,
             "handAhead": -6,
             "scapula": {
               "protraction": -0.6,
               "upRot": 20
-            }
+            },
+            "fingersIn": -30
           },
           {
             "t": 1.0,
@@ -16075,12 +17177,13 @@
             "shoulderAbd": 55,
             "elbowFlex": 0,
             "wristExt": 90,
-            "handX": 40,
+            "handX": 37,
             "handAhead": -6,
             "scapula": {
               "protraction": 0.3,
               "upRot": 14
-            }
+            },
+            "fingersIn": -30
           }
         ],
         "stage": "wide hand"
@@ -16322,7 +17425,7 @@
       {
         "id": "push-decline",
         "name": "Feet on a bench",
-        "note": "Put your feet on a bench. Start with a height of 15-30 cm.",
+        "note": "Put your feet on a bench. If it is too hard, start on a step of 15-30 cm.",
         "why": "It puts more body weight on the arms and works the upper chest more.",
         "refs": [
           "nasm-decline-pushup",
@@ -16748,6 +17851,31 @@
       "key": "workoutlabs-onearm-wall",
       "cite": "WorkoutLabs. Single arm wall push-ups. Accessed 2026-12-24.",
       "url": "https://workoutlabs.com/exercise-guide/single-arm-wall-push-ups/"
+    },
+    {
+      "key": "caliverse-knee-tuck",
+      "cite": "Caliverse. Knee to chest push-up (knee tuck push-up). Accessed 2026-12-24.",
+      "url": "https://www.caliverse.app/exercises/knee-to-chest-push-up-49"
+    },
+    {
+      "key": "fitnessvolt-archer",
+      "cite": "Fitness Volt. Archer push-up. Accessed 2026-12-24.",
+      "url": "https://fitnessvolt.com/archer-pushup/"
+    },
+    {
+      "key": "fitwill-knee-tuck",
+      "cite": "FitWill. Knee tuck push-up. Accessed 2026-12-24.",
+      "url": "https://fitwill.app/exercise/8894/knee-tuck-push-up/"
+    },
+    {
+      "key": "masterclass-archer",
+      "cite": "MasterClass. Archer push-up guide. Accessed 2026-12-24.",
+      "url": "https://www.masterclass.com/articles/archer-push-up-guide"
+    },
+    {
+      "key": "motra-dome-pushup",
+      "cite": "Motra. Balance trainer dome push-ups. Accessed 2026-12-24.",
+      "url": "https://motra.com/exercises/balanceTrainerDomePushUps"
     }
   ],
   "confidence": "high"

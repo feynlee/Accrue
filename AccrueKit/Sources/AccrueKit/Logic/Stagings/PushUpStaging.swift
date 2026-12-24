@@ -11,10 +11,13 @@ import Foundation
 ///   moves the hand by the difference. `handUp`: the hand is this high above its place.
 /// - `clap`: 1 when the palms are turned to each other. `ballX`: how far a rolling ball is to the left.
 /// - `free`: 1 when the hand has left its place. The arm then takes the angles of the keyframe.
-///   `touch`: 1 when the free hand lies on the front of the other shoulder.
+///   `touch`: 1 when the free hand lies on the front of the other shoulder, 2 when it lies on the lower back.
 /// - `drive`: how much this arm counts when the body is set to the elbow bend (1 when missing).
 /// - `fingersIn`: the fingers turn toward the other hand; less than 0 turns them out.
 /// - `elbowUp`: how much the elbow points out of the back (35 when missing), against 100 toward the feet.
+/// - `fingersDown`: how far a hand in the air points down (a hand that hangs has a straighter wrist).
+/// - `step`: the hand is lifted and put down again while this goes from one whole number to the next.
+/// - `hipsUp`: how far the hips are bent up while both feet are in the air.
 /// - `footX`: how far the foot is from the middle line. `footUp`: 1 when the leg is free.
 /// - `sway`: how far the shoulders move to the right. `lie`: 1 when the chest is on the floor.
 /// - `lean`: how far the shoulders are in front of the wrists when only the hands carry the body.
@@ -68,6 +71,8 @@ struct PushUpStaging: BodyStaging {
         var leftHeight: Double?
         var gear: [Gear] = []
         var kinds: [PropKind] = []
+        /// The straps come from behind the body. It then faces away from the beam, as on a slope.
+        var strapsBehind = false
     }
 
     static let benchTop = 0.44, benchDepth = 0.3
@@ -119,7 +124,7 @@ struct PushUpStaging: BodyStaging {
         case .toes: up = ball
         case .knees: up = Self.kneePad
         case .flat: up = body.ankleHeight
-        case .insteps: up = 0.045
+        case .insteps: up = 0.041
         case .wallSoles: up = 0
         case .hands, .wallHeels: up = 0
         }
@@ -197,7 +202,9 @@ struct PushUpStaging: BodyStaging {
                     // Lower legs up behind, or long on the floor for a knee that stays bent.
                     if pose.angles["kneeFlex" + side] == nil { pose.angles["kneeFlex" + side] = pose.angles["kneeFlex"] ?? 65 }
                     pose.angles["ankleDorsi" + side] = -25
-                case .insteps: pose.angles["ankleDorsi" + side] = -50
+                case .insteps:
+                    // The tops of the feet stay on the ball when the legs come down.
+                    pose.angles["ankleDorsi" + side] = -50 - 0.6 * max(0, trunk - 95)
                 case .wallSoles:
                     // The sole is upright on the wall, whatever the slope of the leg is.
                     let hip = pose.angles["hipFlex" + side] ?? pose.angles["hipFlex"] ?? 0
@@ -209,7 +216,21 @@ struct PushUpStaging: BodyStaging {
             g = body.rotations(pose)
             h = body.heads(g)
             let hinge = setup.base == .knees ? "shin" : setup.base == .toes || setup.base == .wallSoles ? "toes" : "foot"
-            let r = 1 - up(""), l = 1 - up("L"), sum = max(1e-6, r + l)
+            var r = 1 - up(""), l = 1 - up("L")
+            if up("") > 0, up("L") > 0 {
+                // Both feet are in the air: the body turns about the place where the feet of straight legs are.
+                var line = pose
+                for side in ["", "L"] {
+                    line.angles["hipFlex" + side] = 2 + (pose.angles["hipsUp"] ?? 0)
+                    for key in ["kneeFlex", "hipAbd", "hipRot"] { line.angles[key + side] = 0 }
+                    line.angles["ankleDorsi" + side] = -ProneLine.ankleOut + (trunk - 78)
+                }
+                let all = body.heads(body.rotations(line))
+                pivot = ((all["\(hinge).r"] ?? V(0, 0, 0)) + (all["\(hinge).l"] ?? V(0, 0, 0))) * 0.5
+                return
+            }
+            if up("") > 0, up("L") == 0 { r = 0 } else if up("L") > 0, up("") == 0 { l = 0 }
+            let sum = max(1e-6, r + l)
             let a = h["\(hinge).r"] ?? V(0, 0, 0), b = h["\(hinge).l"] ?? V(0, 0, 0)
             pivot = (a * r + b * l) * (1 / sum)
         }
@@ -263,6 +284,12 @@ struct PushUpStaging: BodyStaging {
     /// The line of a fist on the floor. The first two knuckles carry the load, and the wrist is straight.
     static let fistLine = V(0, 0.17, -1).unit
 
+    static let stepHeight = 0.08
+    /// From the joint of the lower back to the palm of a hand that lies behind it.
+    static let backOfLoin = 0.12
+    /// How far a hand that goes to another place is up: 0 on the floor, 1 in the middle of the way.
+    func stepping(_ pose: JointPose, _ s: String) -> Double { abs(sin(.pi * value(pose, "step", s, 0))) }
+
     func value(_ pose: JointPose, _ key: String, _ s: String, _ other: Double) -> Double {
         (s == "l" ? pose.angles[key + "L"] : nil) ?? pose.angles[key] ?? other
     }
@@ -274,9 +301,10 @@ struct PushUpStaging: BodyStaging {
         let x = -m * value(pose, "handX", s, 24) / 100
         let y = handsAt - (value(pose, "handAhead", s, ahead * 100) / 100 - ahead)
         let base = (s == "l" ? setup.leftHeight : nil) ?? setup.handHeight
-        let z = base + value(pose, "handUp", s, 0) / 100
+        let z = base + value(pose, "handUp", s, 0) / 100 + Self.stepHeight * stepping(pose, s)
         let turned = value(pose, "fingersIn", s, 0) * .pi / 180
-        let fingers = V(m * sin(turned), -cos(turned), 0), up = V(0, 0, 1)
+        let level = V(m * sin(turned), -cos(turned), 0), drop = value(pose, "fingersDown", s, 0) * .pi / 180
+        let fingers = level * cos(drop) - V(0, 0, sin(drop)), up = V(0, 0, cos(drop)) + level * sin(drop)
         guard let press = presses[s], let grip = grips[s] else {
             return Spot(hand: hand, at: V(x, y, z), fingers: fingers, normal: up, target: V(x, y, z))
         }
@@ -289,6 +317,7 @@ struct PushUpStaging: BodyStaging {
         switch hand {
         case .palm, .tips:
             let clap = min(1, max(0, value(pose, "clap", s, 0)))
+            let fingers = clap > 0 ? (fingers * (1 - clap) + V(0, -0.45, -0.9) * clap).unit : fingers
             return flat(V(x, y, z), fingers, clap > 0 ? (up * (1 - clap) + V(-m, 0, 0) * clap).unit : up)
         case .fist:
             let turn = Self.frameMap(grip, along: Self.fistLine, across: V(0, 1, 0))
@@ -372,10 +401,11 @@ struct PushUpStaging: BodyStaging {
             return V(-m * key("footX", s, Self.stance * 100) / 100, 0, pivot.z)
         }
         let planted = ["r": 1 - min(1, max(0, key("footUp"))), "l": 1 - min(1, max(0, key("footUp", "l")))]
-        let sum = max(1e-6, planted["r"]! + planted["l"]!)
         var at = pivot
         if [.toes, .flat, .knees, .wallSoles].contains(setup.base) {
-            at = (foot("r") * planted["r"]! + foot("l") * planted["l"]!) * (1 / sum)
+            var r = planted["r"]!, l = planted["l"]!
+            if r < 1, l < 1 { (r, l) = (1, 1) } else if r < 1 { r = 0 } else if l < 1 { l = 0 }
+            at = (foot("r") * r + foot("l") * l) * (1 / max(1e-6, r + l))
             // A body that has rolled to its side stands on the edge of its foot.
             at.z += 0.035 * abs(sin((pose.angles["roll"] ?? 0) * .pi / 180))
         }
@@ -387,7 +417,7 @@ struct PushUpStaging: BodyStaging {
             return (s, closed && grips[s] != nil ? body.reach(s, grips[s]!, bend: max(3, bend)) : body.armSpan(s, bend: bend))
         })
         let weight = Dictionary(uniqueKeysWithValues: sides.map { (s: String) -> (String, Double) in
-            (s, (1 - min(1, max(0, key("free", s)))) * key("drive", s, 1))
+            (s, (1 - min(1, max(0, key("free", s)))) * key("drive", s, 1) * (1 - 0.99 * stepping(pose, s)))
         })
         let sway = key("sway") / 100
         let long = max(0.3, (shape.shoulder("r") - shape.pivot).length)
@@ -507,12 +537,22 @@ struct PushUpStaging: BodyStaging {
                 }
             }
             want = mix(ankle, want, share)
+            if share < 1 { want.z = max(want.z + 0.12 * sin(.pi * share), pivot.z - (turn * (rToe - rAnkle)).z + 0.03 * sin(.pi * share)) }
             let line = (ankle - hip).unit
             var out = knee - hip
             out = out - line * out.dot(line)
             let front = (g["femur.\(s)"] ?? .identity) * Body3D.forward
             let old = g["toes.\(s)"] ?? turn
-            body.plant(s, ankle: want, foot: turn, pole: out.length > 0.02 ? out.unit + front * 0.2 : front, &g, h)
+            let pole = out.length > 0.02 ? out.unit + front * 0.2 : front
+            body.plant(s, ankle: want, foot: turn, pole: pole, &g, h)
+            if share < 1, let pelvis = h["pelvis"] {
+                // A moving knee that would touch the floor goes out to the side.
+                for i in 1...10 {
+                    guard let k = body.place(g, root: pelvis)["shin.\(s)"], k.z < 0.065 else { break }
+                    let t = Double(i) / 10
+                    body.plant(s, ankle: want, foot: turn, pole: pole.unit * (1 - t) + V(-m, 0, 0.5) * t, &g, h)
+                }
+            }
             if setup.base == .wallSoles { g["toes.\(s)"] = Self.onWall }
             if setup.base == .toes {
                 g["toes.\(s)"] = body.part(from: old, to: M.x(ProneLine.toesTip), share: share)
@@ -552,7 +592,12 @@ struct PushUpStaging: BodyStaging {
 
         // The free hand: on the other shoulder, or as the keyframe has the arm.
         var loose = before
-        if value(pose, "touch", s, 0) > 0.5 {
+        if value(pose, "touch", s, 0) > 1.5, let loin = h["lumbar"], let pelvis = g["pelvis"] {
+            // The back of the hand lies on the lower back.
+            let at = loin + pelvis * V(-m * 0.06, Self.backOfLoin, 0.03)
+            body.press(s, press, at: at, fingers: pelvis * V(m, 0, -0.35), normal: pelvis * V(0, -1, 0),
+                       pole: thorax * V(-m, 0.5, -0.5), &loose, h)
+        } else if value(pose, "touch", s, 0) > 0.5 {
             let other = h["humerus.\(s == "r" ? "l" : "r")"] ?? shoulder
             let at = other + thorax * V(-m * 0.05, -0.115, -0.03)
             body.press(s, press, at: at, fingers: thorax * V(m, 0, 0.35), normal: thorax * V(0, -1, 0),
@@ -565,6 +610,24 @@ struct PushUpStaging: BodyStaging {
         let hFree = body.place(loose, root: h["pelvis"] ?? shoulder)
         guard let a = hWas["hand.\(s)"], let b = hFree["hand.\(s)"], let ta = held["hand.\(s)"], let tb = loose["hand.\(s)"],
               let ea = hWas["ulna.\(s)"], let eb = hFree["ulna.\(s)"] else { return }
+        if value(pose, "touch", s, 0) > 1.5 {
+            // To the lower back: each joint turns, so the hand goes round the side of the body.
+            var up = thorax * M.axis(V(0, 1, 0), m * 40 * sin(.pi * free)), upHeld = thorax, upLoose = thorax
+            func turn(_ bone: String, _ parent: M, _ a: M, _ b: M) {
+                guard let x = held[bone], let y = loose[bone] else { return }
+                g[bone] = parent * body.part(from: a.t * x, to: b.t * y, share: free)
+            }
+            for bone in ["humerus", "ulna", "radius", "hand"].map({ "\($0).\(s)" }) {
+                turn(bone, up, upHeld, upLoose)
+                guard let x = held[bone], let y = loose[bone], let now = g[bone] else { return }
+                if bone.hasPrefix("ulna") { for i in 1...3 { turn("fore\(i).\(s)", now, x, y) } }
+                if bone.hasPrefix("hand") {
+                    for f in 1...5 { for seg in ["a", "b", "c"] { turn("f\(f)\(seg).\(s)", now, x, y) } }
+                }
+                (up, upHeld, upLoose) = (now, x, y)
+            }
+            return
+        }
         // Off the floor first, then across.
         let lift = spot.normal * (0.05 * sin(.pi * free))
         let turn = body.part(from: ta, to: tb, share: free)

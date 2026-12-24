@@ -2,11 +2,13 @@ import Foundation
 
 /// The equipment of the push-ups: what the hands and the feet rest on, and what the body carries.
 extension PushUpStaging {
-    static let ballRadius = 0.12, footBallRadius = 0.275, handBallRadius = 0.3
+    static let ballRadius = 0.12, rollingRadius = 0.1, footBallRadius = 0.275, handBallRadius = 0.3
     static let handleHeight = 0.12, dumbbellHeight = 0.075, bellHeight = 0.245, lowBarHeight = 0.3, strapHeight = 0.12
     static let barHeight = 0.85, chairHeight = 0.45
     /// How far the straps lean forward from the hands to the beam, and out to the side (metres).
-    static let strapLean = 0.32, strapOut = 0.2
+    static let strapLean = 0.8, strapOut = 0.2
+    /// The same when the body faces away from the beam. The straps then run along the outer side of the arms.
+    static let strapBack = 0.35, strapBackOut = 0.2
 
     /// Equipment that never moves.
     func gearFixed(_ first: JointPose) -> [PropPiece] {
@@ -125,18 +127,18 @@ extension PushUpStaging {
         return p
     }
 
-    /// Two straps from a beam. They lean forward and out, so they stay clear of the arms.
+    /// Two straps from a beam. They lean out, and forward or back, so they stay clear of the arms.
     func straps(_ spots: [Spot], rings: Bool) -> [PropPiece] {
         guard let first = spots.first else { return [] }
-        let y = first.at.y - Self.strapLean
-        var p = [Plan.rod(V(-0.95, y, Self.beam), V(0.95, y, Self.beam), 0.025, .metal)]
-        for x in [-0.92, 0.92] {
-            p.append(Plan.box(V(x, y, Self.beam / 2), (0.06, 0.06, Self.beam), .metal))
-            p.append(Plan.box(V(x, y, 0.02), (0.08, 1.0, 0.04), .metal))
-        }
+        let y = first.at.y + (setup.strapsBehind ? Self.strapBack : -Self.strapLean)
+        let out = setup.strapsBehind ? Self.strapBackOut : Self.strapOut
+        // One post, on the left of the body: the camera of the app looks from the right.
+        var p = [Plan.rod(V(-0.6, y, Self.beam), V(0.95, y, Self.beam), 0.03, .metal),
+                 Plan.box(V(0.92, y, Self.beam / 2), (0.08, 0.08, Self.beam), .metal),
+                 Plan.box(V(0.92, y, 0.02), (0.1, 1.0, 0.04), .metal)]
         for one in spots {
             let m = one.at.x < 0 ? -1.0 : 1.0
-            let anchor = V(one.at.x + m * Self.strapOut, y, Self.beam)
+            let anchor = V(one.at.x + m * out, y, Self.beam)
             let up = (anchor - one.at).unit, axis = one.axis
             if rings {
                 let radius = 0.104
@@ -167,7 +169,7 @@ extension PushUpStaging {
             switch gear {
             case .plate:
                 // On the upper back, between the shoulder blades.
-                p.append(Plan.disc(chest + turn * V(0, 0.11, 0.12), axis: turn * V(0, 1, 0.1), radius: 0.19, thickness: 0.035, .plate))
+                p.append(Plan.disc(chest + turn * V(0, 0.123, 0.12), axis: turn * V(0, 1, 0.1), radius: 0.19, thickness: 0.035, .plate))
             case .dumbbells:
                 for s in ["r", "l"] {
                     let one = spot(s, pose)
@@ -198,8 +200,8 @@ extension PushUpStaging {
             let palm = mix(wrist, knuckle, 0.55) + V(-m * 0.035, 0, 0)
             let start = V(palm.x, palm.y, max(0.008, palm.z - 0.02))
             let behind = turn * V(0, 1, 0), aside = turn * V(-m, 0, 0)
-            let end = shoulder + behind * 0.098 + aside * -0.02 + turn * V(0, 0, -0.045)
-            let rods = [BulkRod(a: wrist, b: elbow, ra: 0.03, rb: 0.047), BulkRod(a: elbow, b: shoulder, ra: 0.05, rb: 0.06)]
+            let end = shoulder + behind * 0.1 + aside * 0.03 + turn * V(0, 0, -0.045)
+            let rods = [BulkRod(a: wrist, b: elbow, ra: 0.03, rb: 0.047), BulkRod(a: elbow, b: shoulder, ra: 0.064, rb: 0.085)]
             return BandKit.route(from: start, to: end, round: rods, out: aside + behind)
         }
         let r = half("r"), l = half("l")
