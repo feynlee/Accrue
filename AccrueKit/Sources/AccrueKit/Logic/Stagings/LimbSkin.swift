@@ -169,23 +169,15 @@ extension Body3D {
         return bone.first == "f" && bone.dropFirst().first?.isNumber == true
     }
 
-    /// 1 for a hand at `p` beside or on the thigh of side `s`, 0 for one well inside its line (between the legs),
-    /// as seen from the front.
-    func besideThigh(_ p: V, _ s: String, _ h: [String: V]) -> Double {
-        guard let hip = h["femur.\(s)"], let knee = h["shin.\(s)"] else { return 1 }
-        let line = knee - hip, k = min(1, max(0, (p - hip).dot(line) / line.dot(line)))
-        return min(1, max(0, (abs(p.x) - abs((hip + line * k).x) + 0.08) / 0.06))
-    }
-
     /// Lifts the arm of side `s` that holds nothing out to the side, from the shoulder, only as far as takes it
     /// out of the trunk and the thigh: beside the body, an arm hangs outside the thigh.
     func clearArm(_ s: String, _ g: inout [String: M], _ h: [String: V]) {
         guard let shoulder = h["humerus.\(s)"], let fist = forearmLine(s, g, h).last else { return }
         // From where the arm points toward the side, so an arm that reaches forward swings out and does not roll.
-        // An arm that hangs between the legs stays there.
-        let beside: Double = besideThigh(fist, s, h)
+        let line: V = fist - shoulder, side: V = (g["thorax"] ?? .identity) * V(s == "r" ? -1 : 1, 0, 0), axis: V = line.cross(side)
+        // An arm that the keyframes point well inward (more than 6 degrees) hangs between the legs and stays there.
+        let beside: Double = min(1, max(0, 1 + (line.unit.dot(side) + 0.06) / 0.05))
         guard beside > 0 else { return }
-        let side: V = (g["thorax"] ?? .identity) * V(s == "r" ? -1 : 1, 0, 0), axis: V = (fist - shoulder).cross(side)
         guard axis.length > 0.05 else { return }
         let arm = g.keys.filter { Self.isArm($0, s) }
         let start = g

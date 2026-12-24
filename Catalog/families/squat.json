@@ -3542,7 +3542,8 @@
           "pose": {
             "lumbar": 50,
             "trunk": -8,
-            "neck": -10
+            "neck": -10,
+            "shoulderFlex": 28
           },
           "detect": {
             "metric": "lumbar",
@@ -3847,7 +3848,8 @@
           "pose": {
             "lumbar": 50,
             "trunk": -8,
-            "neck": -10
+            "neck": -10,
+            "shoulderFlex": 28
           },
           "detect": {
             "metric": "lumbar",
