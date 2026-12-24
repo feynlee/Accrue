@@ -47,6 +47,7 @@ LIMITS = {
     "pad_head": (1.0, 2.0),                 # head or neck inside a pad, bench, box or wall
     "pad_trunk": (2.2, 3.5),
     "pad_hips": (7.2, 9.0),                 # the buttocks are soft
+    "let_go": (1.0, 2.0),                   # a hand off the handle that it holds in the postures
     "line": (0.5, 1.5),                     # middle line of a cable, band or strap inside the skin
     "turn": (40, 70),                       # forearm and palm turn between two postures on the same handle
     "spin": (35, 60),                       # the same, extra turn during the quick move
@@ -77,8 +78,9 @@ LIMBS = {"upper arm": ("humerus", "ulna", 1 / 3), "forearm": ("ulna", "hand", 0.
 FOOT_PLATE = {"thick": 0.06, "side": 0.12, "tilt": 10}
 MACHINE = {"machine", "smith", "cable", "band", "suspension", "landmine", "sled", "lever"}
 HELD = {"barbell", "ezBar", "trapBar", "dumbbell", "kettlebell", "plate", "medicineBall", "sandbag"}
-HEEL_UP = re.compile(r"tip ?toe|heels? (\w+ ){0,2}(up|lifted|raised|high|off)|balls? of|on (the|your) toes", re.I)
+HEEL_UP = re.compile(r"tip ?toe|heels? (\w+ ){0,2}(up|lifted|raised|high|off)|balls? of|on (the|your) toes|toes (\w+ ){0,4}(still )?on", re.I)
 STRAIGHT = re.compile(r"(?<!not )(arms?|elbows?) (\w+ ){0,2}(straight|long|locked)|(straight|long) arms?\b|lock(ed)? ?out", re.I)
+PLURAL = re.compile(r"\b(arms|elbows)\b", re.I)
 BENT = re.compile(r"slight|soft|nearly|almost|without lock|bend|bent|until", re.I)
 # Words that say that the hand turns between two postures. A kettlebell always may: the palm turns out on the way up.
 TURNS = re.compile(r"arnold|zottman|corkscrew|supinat|pronat|rotat|twist|(palm|hand|thumb|grip|handle|forearm|wrist)s? (\w+ ){0,3}turn|"
@@ -87,6 +89,7 @@ ROPE = re.compile(r"rope|towel|strap|suspen", re.I)     # the hands divide a rop
 BIG_BALL = 30                               # cm: an accent sphere to lean on. Smaller ones are joints of a band.
 PALM_NEAR = 0.05                            # m: a palm this near to a surface that it faces rests on it, or floats
 HUG = 0.18                                  # m: arms go round a bag or ball this thick
+STAGGER = 25                                  # cm from foot to foot: the heel of the back foot may be up
 RACK, CUP = 24, 22                          # cm: wrist to its shoulder joint, wrist to wrist
 BARBELL_KG, OTHER_KG, BODY_KG = 60, 20, 75
 
@@ -298,17 +301,19 @@ def measure():
         out = {}
         for s in "rl":
             bend, palm = wrist(h, s)
-            V_, holds, off = X[side[s]], [], 9.0              # off: distance of the palm to the surface under it
+            V_, holds, off, gap = X[side[s]], [], 9.0, 9.0              # off: distance of the palm to the surface under it
             if palm[2] < -0.6:
                 off = max(0.0, float(V_[:, 2].min()))
             for i, p in enumerate(props):
                 d = -float(depth(p, V_).max())
+                gap = min(gap, max(0.0, d))
                 if d > PALM_NEAR:
                     continue
                 size = sorted(p["size"])
                 if p["shape"] == "cylinder" and p["finish"] in SOFT and p["finish"] not in STRETCHY | {"wood", "rubber"} and size[0] > 0.06:
                     continue                                  # a roller pad: the hand is beside it
-                if size[1] > 0.12 and p["finish"] != "plate" and p["shape"] != "cylinder" or p["shape"] == "cylinder" and size[0] > 0.12 and p["finish"] not in ("plate", "dark"):
+                weight = p["finish"] == "plate" or p["finish"] == "dark" and p["shape"] != "box"
+                if not weight and size[0 if p["shape"] == "cylinder" else 1] > 0.12:   # a bench, box or ball to lean on
                     c, R, half = frame_of(p)
                     L = (h["hand." + s] - c) @ R
                     if p["shape"] == "box":
@@ -321,7 +326,7 @@ def measure():
                 elif d < 0.01:
                     holds.append(i)
             flat = off < (0.01 if holds else PALM_NEAR)
-            out[s] = {"turn": arm_turn(s), "bend": bend, "palm": [round(float(x), 2) for x in palm], "holds": holds, "flat": flat, "off": r1(off),
+            out[s] = {"turn": arm_turn(s), "bend": bend, "palm": [round(float(x), 2) for x in palm], "holds": holds, "flat": flat, "off": r1(off), "gap": r1(gap),
                       "round": any(sorted(props[i]["size"])[1] > HUG and props[i]["finish"] != "plate" for i in holds),
                       "to_shoulder": r1(np.linalg.norm(h["hand." + s] - h["humerus." + s]))}
         out["apart"] = r1(np.linalg.norm(h["hand.r"] - h["hand.l"]))
@@ -650,12 +655,17 @@ def judge(e):
             joined.setdefault((i, j), []).append(d)
     for n, f in enumerate(F):
         lo, hi = LIMITS["load_pct"]
-        if f["load_pct"] is not None and {"barbell", "ezBar"} & held:
+        plates = [p["center"][2] for p in f["props"] if p["what"] == "cylinder:plate"]
+        hinged = "landmine" in e["kinds"] or re.search(r"land ?mine|t[- ]bar", e["name"], re.I) or len(plates) == 1   # one end stays on the floor
+        behind_head = plates and min(plates) > 140 and f["balance_pct"] is not None and 10 <= f["balance_pct"] <= 90
+        if f["load_pct"] is not None and {"barbell", "ezBar"} & held and not hinged and not behind_head:
             v = f["load_pct"]
             if not lo[0] <= v <= lo[1]:
                 out.append(["WARN" if hi[0] <= v <= hi[1] else "FAIL", "load_pct", f["phase"] or "-", f"bar at {v}% of the feet (0 heel, 100 toe)", abs(v - 50)])
         lo, hi = LIMITS["balance_pct"]
         v = f["balance_pct"]
+        if v is not None and not -50 <= v <= 150:             # hands on the floor or on a strap carry the body
+            v = None
         if v is not None and not lo[0] <= v <= lo[1] and not MACHINE & set(e["kinds"]):
             out.append(["WARN" if hi[0] <= v <= hi[1] else "FAIL", "balance_pct", f["phase"] or "-", f"body and load at {v}% of the feet", abs(v - 50)])
         if not f["touches"] and not any(min(p["hand"].values()) < 1 for p in f["props"]):
@@ -663,7 +673,8 @@ def judge(e):
         flag("floor", -f["lowest"], f, f"{f['lowest_part']} {-f['lowest']} cm below the floor")
         for s in "rl":
             if f["planted." + s]:
-                if not any(HEEL_UP.search(g["note"]) for g in F):
+                back = f["foot." + s][1] - f["foot." + ("l" if s == "r" else "r")][1] > STAGGER
+                if not back and not any(HEEL_UP.search(g["note"]) for g in F):
                     flag("heel", f["heel_gap." + s], f, f"{s} heel {f['heel_gap.' + s]} cm up, toes down")
                 if f["knee." + s] > 40:
                     k = f["knee_side." + s]
@@ -690,10 +701,14 @@ def judge(e):
             said = STRAIGHT.search(f["note"])
             holds = {t: any(p["hand"][t] <= 1.0 for p in f["props"]) for t in "rl"}
             if said and (holds[s] or not any(holds.values())) and not BENT.search(f["note"]):
-                flag("elbow", f["elbow." + s], f, f"{s} elbow bent {f['elbow.' + s]}, the note says straight")
+                # "arms straight" means both arms. "The left arm stays long" means one of them: the straighter one.
+                arms = [f["elbow." + t] for t in "rl"]
+                if PLURAL.search(said.group(0)) or min(arms) == f["elbow." + s]:
+                    flag("elbow", f["elbow." + s], f, f"{s} elbow bent {f['elbow.' + s]}, the note says straight")
             if grip[s] is not None and held:
                 best = min((p["hand"][s] for p in f["props"] if p["what"].split(":")[1] not in ("pad", "wood")), default=0)
-                flag("hand", best, f, f"{s} hand {best} cm from any handle, held in other postures")
+                if not f["hands"][s]["flat"] and not any(p["hand"][s] <= 1.0 for p in f["props"]):   # it leans on a pad or box
+                    flag("hand", best, f, f"{s} hand {best} cm from any handle, held in other postures")
         if held and grip["r"] is None and grip["l"] is None and f["props"]:
             best = min(p["arm"] for p in f["props"])
             flag("hand", best, f, f"neither hands nor arms hold the equipment ({best} cm away)")
@@ -764,8 +779,21 @@ def judge(e):
                 if "kind" in f:                               # a mistake or a move: the hand is not held up as an example
                     l = (l[1], l[1] + 20)
                 flag("wrist", v, {"phase": where}, f"{s} wrist bent {v} deg {way} ({words})", l)
-    says = "kettlebell" in e["kinds"] or e.get("turns") or TURNS.search(e["name"]) or any(TURNS.search(f["note"]) for f in F)
+    # A hand that holds a handle in the posture must not leave it in the mistake or on the way.
     moves = [m for m in e["more"] if m["kind"] == "move"]
+    for m in e["more"]:
+        if m["kind"] == "mistake":
+            ends = [f for f in F if f["phase"] == m["phase"]]  # a phase name can come back, with the other hand
+        else:
+            n = moves.index(m) // 3
+            ends = [F[n], F[n - 1]] if len(moves) == 3 * len(F) else []
+        for s in "rl" if ends else "":
+            H = m["hands"][s]
+            on = set.intersection(*(set(f["hands"][s]["holds"]) for f in ends))
+            if on and not H["holds"] and not H["flat"]:
+                flag("let_go", H.get("gap", 0), {"phase": {"mistake": "mistake at ", "move": "move into "}[m["kind"]] + (m["phase"] or "-")},
+                     f"{s} hand leaves its handle by {H.get('gap', 0)} cm")
+    says = "kettlebell" in e["kinds"] or e.get("turns") or TURNS.search(e["name"]) or any(TURNS.search(f["note"]) for f in F)
     for n, f in enumerate(F if len(F) > 1 else []):
         g = F[n - 1]
         for s in "rl":
