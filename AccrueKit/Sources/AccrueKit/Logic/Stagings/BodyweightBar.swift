@@ -65,10 +65,21 @@ struct BarHangStaging: BodyStaging {
     private(set) var barHeight = PullUpStaging.barHeight
     private(set) var fixed: [PropPiece] = []
 
+    /// How much farther behind the bar a close chin-up ends, metres.
+    static let closeBack = 0.08
+
     init?(_ guide: HowToGuide, _ body: Body3D, grip: Grip, halfGrip: Double, left: Grip? = nil,
           gear: Gear = .bar, band: Band? = nil, resisted: Bool = false) {
-        // A wide hand lies squarer across a straight bar than a narrow one.
-        func square(_ grip: Grip) -> Double { grip == .neutral ? 0.0 : grip == .under ? 0.3 : halfGrip > 0.15 ? 0.6 : 0.3 }
+        // A wide hand lies squarer across a straight bar than a narrow one. A handle or a ring
+        // (neutral) and the bar of a close chin-up lie square across the palm: the forearm is
+        // near upright below them, so any slant is a side bend of the wrist.
+        func square(_ grip: Grip) -> Double {
+            switch grip {
+            case .neutral: return 1
+            case .under: return halfGrip < 0.15 ? 1 : 0.3
+            case .over: return halfGrip > 0.15 ? 0.6 : 0.3
+            }
+        }
         let leftGrip = left ?? grip
         guard let r = body.grip("r", radius: Self.barRadius, square: square(grip)),
               let l = body.grip("l", radius: Self.barRadius, square: square(leftGrip)) else { return nil }
@@ -230,6 +241,14 @@ struct BarHangStaging: BodyStaging {
             z = hang + (min(want, hips(bend: deepest, y: y)) - hang) * u
         }
 
+        let closeChin = gear == .bar && grip == .under && leftGrip == .under && halfGrip < 0.15
+        if closeChin {
+            // The elbows pass in front of the ribs and come down beside them, so the body stays a
+            // hand's breadth farther behind the bar.
+            y += Self.closeBack * u * u
+            z = hang + (min(want, hips(bend: deepest, y: y)) - hang) * u
+        }
+
         if held == nil, progress.low >= Self.halfStart {
             // A pull that never straightens the arms (a top-half rep): each posture keeps its
             // own elbow bend, and the top still brings the chin over the bar.
@@ -249,7 +268,7 @@ struct BarHangStaging: BodyStaging {
             let across: V, pole: V
             switch s == "r" ? grip : leftGrip {
             case .over: (across, pole) = (V(-m, 0, 0), thorax * V(-m * 0.5, -0.15, -1))
-            case .under: (across, pole) = (V(m, 0, 0), thorax * V(-m * 0.12, -0.7, -1))
+            case .under: (across, pole) = (V(m, 0, 0), thorax * V(closeChin ? 0 : -m * 0.12, -0.7, -1))
             case .neutral: (across, pole) = (V(0, -1, 0), thorax * V(-m * 0.2, -0.5, -1))
             }
             let clear = body.clearPole(s, at: hold(s), pole: pole, from: -0.003, g, h) { body.hold(s, hand, at: hold(s), across: across, pole: $0, &$1, h) }

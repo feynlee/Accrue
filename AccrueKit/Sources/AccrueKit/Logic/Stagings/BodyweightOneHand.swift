@@ -55,6 +55,9 @@ struct HangHoldStaging: BodyStaging {
     }
 
     static let barRadius = PullUpStaging.barRadius
+    /// How far the body turns toward the pulling arm at the top of a one-arm pull (palm away, palm
+    /// toward the face) and of a pull with the other hand on a towel, degrees.
+    static let overTurn = 60.0, underTurn = 75.0, towelTurn = 30.0
     /// How far below the bar the hand holds the towel: eye level of the hanging body, or lower.
     static let towelDrop = 0.4
     /// The towel hangs over the bar this far to the left of the bar hand, clear of the arm.
@@ -113,9 +116,19 @@ struct HangHoldStaging: BodyStaging {
         case .rope: radius = Self.ropeRadius
         default: radius = Self.barRadius
         }
-        let square = grip == .neutral || gear == .rope ? 0.0 : grip == .under ? 0.3 : halfGrip > 0.15 ? 0.6 : 0.3
+        // How square the bar lies across the palm (1), or slanted from the first finger to the
+        // heel of the hand (less). The value keeps the wrist near straight on its forearm.
+        let square: Double
+        switch (gear, hands, grip) {
+        case (.rope, _, _): square = -1.45  // the top hand; the lower one below
+        case (.rings, _, _): square = 0.9
+        case (.bar, .towel, _): square = -0.3
+        case (.bar, .right, .under), (_, _, .neutral): square = 1
+        case (_, _, .under): square = 0.3
+        default: square = halfGrip > 0.15 ? 0.6 : 0.3
+        }
         guard let r = body.grip("r", radius: radius, square: square),
-              let l = body.grip("l", radius: radius, square: square) else { return nil }
+              let l = body.grip("l", radius: radius, square: gear == .rope ? -1 : square) else { return nil }
         self.body = body
         self.gear = gear
         self.hands = hands
@@ -126,7 +139,7 @@ struct HangHoldStaging: BodyStaging {
         self.sideways = sideways
         self.chest = chest
         grips = ["r": r, "l": l]
-        soft = body.grip("l", radius: hands == .towel ? 0.022 : 0.032, square: 0.3)
+        soft = body.grip("l", radius: hands == .towel ? 0.022 : 0.032, square: hands == .towel ? 1 : 0.3)
         end = guide.keyframes.map { key in
             let bends = BarHoldKit.bends(key.pose)
             return hands == .both || hands == .either ? max(bends["r"] ?? 0, bends["l"] ?? 0) : bends["r"] ?? 0
@@ -309,6 +322,13 @@ struct HangHoldStaging: BodyStaging {
         var g = body.rotations(pose)
         let holds = holds(pose)
         let bends = BarHoldKit.bends(pose)
+        if gear == .bar, holds.count == 1 || hands == .towel {
+            // The body turns to the arm that pulls as that arm bends. The elbow then comes down in
+            // front of the ribs with the forearm near upright, not across the chest.
+            let most = hands == .towel ? Self.towelTurn : grip == .under ? Self.underTurn : Self.overTurn
+            let turn = M.z(most * min(1, max(0, ((bends["r"] ?? 0) - 10) / 110)))
+            for (bone, m) in g { g[bone] = turn * m }
+        }
         var grips = self.grips
         if hands == .towel, let soft { grips["l"] = soft }
         // The weight hangs straight under one hand; under two, it lies under the line between them.
@@ -423,9 +443,13 @@ struct HangHoldStaging: BodyStaging {
             case .lengthwise: fallback = thorax * V(-m, -0.3, -0.7)
             case .rings, .handles: fallback = thorax * V(-m * 0.3, -0.5, -1)
             case .rope: fallback = thorax * V(-m * 0.6, -0.4, -1)
-            default: fallback = grip == .under ? thorax * V(-m * 0.12, -0.7, -1) : thorax * V(-m * 0.5, -0.15, -1)
+            default: fallback = grip == .under ? thorax * V(holds.count == 1 ? m * 0.4 : -m * 0.12, -0.7, -1) : thorax * V(-m * 0.5, -0.15, -1)
             }
-            let pole = HoldFit.pole(hold.side, h, hold: hold.at, fallback: fallback)
+            var pole = HoldFit.pole(hold.side, h, hold: hold.at, fallback: fallback)
+            if hands == .towel, hold.side == "l", let shoulder = h["humerus.l"] {
+                // The elbow of the towel arm comes in, under the hand.
+                pole = M.axis((hold.at - shoulder).unit, -35) * pole
+            }
             // (On a bar from front to back the head and the arms pass it on opposite sides: the keyframe says where.)
             let clear = gear == .lengthwise ? pole : body.clearPole(hold.side, at: hold.at, pole: pole, g, h) {
                 body.hold(hold.side, hand, at: hold.at, across: hold.across, pole: $0, &$1, h)

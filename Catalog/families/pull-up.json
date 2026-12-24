@@ -1972,7 +1972,7 @@
       "id": "chin-up-close",
       "name": "Close-grip chin-up",
       "match": "biceps narrow|close grip chin|supinated narrow",
-      "change": "Palms toward you, hands about 20 cm apart. A narrow grip uses the biceps more.",
+      "change": "Palms toward you, hands about 25 cm apart. A narrow grip uses the biceps more.",
       "keyframes": [
         {
           "t": 0.0,
@@ -1992,7 +1992,7 @@
             "elevation": 0.8,
             "upRot": 50
           },
-          "note": "Hang with straight arms, palms toward you, hands about 20 cm apart; feet off the floor, legs together.",
+          "note": "Hang with straight arms, palms toward you, hands about 25 cm apart; feet off the floor, legs together.",
           "refs": [
             "ace-chinup",
             "nasm-pullup"
@@ -2152,14 +2152,14 @@
         }
       ],
       "setup": [
-        "Hands on the bar about 20 cm apart, palms toward you.",
+        "Hands on the bar about 25 cm apart, palms toward you.",
         "Hang with straight arms, legs straight and together.",
         "Pull your shoulders down before you bend your arms."
       ],
       "steps": [
         {
           "phase": "Hang",
-          "text": "Hang with straight arms, palms toward you, hands about 20 cm apart."
+          "text": "Hang with straight arms, palms toward you, hands about 25 cm apart."
         },
         {
           "phase": "Set",
@@ -2181,7 +2181,7 @@
       "cues": [
         {
           "joint": "grip",
-          "cue": "Hands about 20 cm apart. Move them apart if the wrists or elbows hurt.",
+          "cue": "Hands about 25 cm apart. Move them apart if the wrists or elbows hurt.",
           "why": "A narrower grip brings the biceps in more.",
           "refs": [
             "nasm-pullup"
@@ -5233,7 +5233,7 @@
       "id": "weighted-chin-up-close",
       "name": "Weighted close-grip chin-up",
       "match": "^weighted close grip chin",
-      "change": "A close-grip chin-up with a plate on a dip belt: palms toward you, hands about 20 cm apart.",
+      "change": "A close-grip chin-up with a plate on a dip belt: palms toward you, hands about 25 cm apart.",
       "variations": [],
       "keyframes": [
         {
@@ -5415,7 +5415,7 @@
       ],
       "setup": [
         "Put a dip belt round your hips and hang the plate in front of your thighs.",
-        "Hands about 20 cm apart, palms toward you.",
+        "Hands about 25 cm apart, palms toward you.",
         "Step off a box into the hang, so that the plate does not swing."
       ],
       "steps": [
@@ -7086,7 +7086,7 @@
       "id": "band-one-arm",
       "name": "Band-assisted one-arm pull-up",
       "match": "^resistance band assisted single",
-      "change": "A one-arm pull-up with both feet in a band that is looped over the bar. The band lifts part of your weight, most at the bottom. Change arms each set.",
+      "change": "A one-arm pull-up with both feet in a band that is looped over the bar. The band lifts part of your weight, most at the bottom. The body turns toward the bar arm as you pull. Change arms each set.",
       "keyframes": [
         {
           "t": 0,
@@ -7350,7 +7350,7 @@
       "id": "ring-band-one-arm",
       "name": "Band-assisted one-arm ring pull-up",
       "match": "^ring resistance band",
-      "change": "A one-arm pull-up on a ring with both feet in a band. The band lifts part of your weight, most at the bottom. Change arms each set.",
+      "change": "A one-arm pull-up on a ring with both feet in a band. The band lifts part of your weight, most at the bottom. The body turns toward the bar arm as you pull. Change arms each set.",
       "keyframes": [
         {
           "t": 0,
@@ -7617,7 +7617,7 @@
       "id": "weighted-one-arm",
       "name": "Weighted one-arm pull-up",
       "match": "weighted one hand",
-      "change": "A one-arm pull-up with a plate on a dip belt, for athletes who already do strict one-arm reps. Change arms each set.",
+      "change": "A one-arm pull-up with a plate on a dip belt, for athletes who already do strict one-arm reps. The body turns toward the bar arm as you pull. Change arms each set.",
       "keyframes": [
         {
           "t": 0,
@@ -13796,7 +13796,7 @@
       "id": "one-arm-negative",
       "name": "One-arm negative pull-up",
       "match": "eccentric single arm|single arm negative|one arm negative",
-      "change": "Start at the top with the chin over the bar (both hands or a step), let go with one hand, and lower slowly on the other arm. About 10 seconds down.",
+      "change": "Start at the top with the chin over the bar (both hands or a step), let go with one hand, and lower slowly on the other arm. The body starts turned toward the bar arm. About 10 seconds down.",
       "seconds": 10.0,
       "keyframes": [
         {
@@ -14026,7 +14026,7 @@
       "id": "one-arm",
       "name": "One-arm chin-up",
       "match": "one arm|one-arm|one hand pull|single arm pull",
-      "change": "One hand on the bar over the middle of the body, palm toward you in the chin-up; the free arm stays out to the side. The body may turn a little toward the bar. Change arms each set.",
+      "change": "One hand on the bar over the middle of the body, palm toward you in the chin-up; the free arm stays out to the side. The body turns toward the bar arm as you pull, so that the elbow comes down in front of the ribs. Change arms each set.",
       "keyframes": [
         {
           "t": 0,
@@ -15910,7 +15910,7 @@
       "id": "uneven",
       "name": "Uneven pull-up",
       "match": "uneven",
-      "change": "One hand on the bar, the other on a towel over the bar, at eye level or lower. The bar arm does most of the work. Switch sides halfway through the set.",
+      "change": "One hand on the bar, the other on a towel over the bar, at eye level or lower. The bar arm does most of the work, and the body turns a little toward it. Switch sides halfway through the set.",
       "keyframes": [
         {
           "t": 0,
