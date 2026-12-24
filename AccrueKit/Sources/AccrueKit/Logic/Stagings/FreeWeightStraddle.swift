@@ -21,17 +21,17 @@ struct DeadliftStraddleStaging: BodyStaging {
     typealias M = Body3D.M
 
     /// How far the left (front) foot is ahead of the right, and how far out each ankle is past the hip.
-    static let stagger = 0.38, wide = 0.14
+    static let stagger = 0.1, wide = 0.12
     /// How far each foot turns out: the back foot more (masterclass-jefferson).
-    static let frontTurn = 10.0, backTurn = 40.0
+    static let frontTurn = 25.0, backTurn = 40.0
     /// How far each hand is from the middle of the bar, along it.
-    static let hand = 0.28
+    static let hand = 0.16
     /// The bar's weight next to the body's, for the balance.
     static let mass = 0.6
     /// The furthest the trunk leans to bring the hands to a bar on the floor.
     static let flat = 70.0
     /// The reach the back hand loses by closing on the bar the other way round.
-    static let turned = 0.045
+    static let turned = 0.03
     /// How far below the hip joints the bar stays, under the crotch.
     static let crotch = 0.11
 
@@ -170,7 +170,7 @@ struct DeadliftStraddleStaging: BodyStaging {
         // closing over the bar from its own side; the elbows point back and out.
         for (s, m) in FreeWeightLifter.sides {
             guard let grip = grips[s] else { continue }
-            body.hold(s, grip, at: bar + along * (-m * Self.hand), across: along * m, pole: V(-m, m > 0 ? 0.6 : 0.0, 0), &g, h)
+            body.hold(s, grip, at: bar + along * (-m * Self.hand), across: along * m, pole: V(-m, 0.6, 0), &g, h)
         }
         h = body.place(g, root: root)
         return (body.made(g, h, floor: 0), bar, reach)

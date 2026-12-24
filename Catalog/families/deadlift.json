@@ -456,11 +456,11 @@
           "fix": "Brace and keep the chest facing forward, hips square.",
           "why": "The lift trains the trunk to resist the turn; twisting loses that.",
           "pose": {
-            "trunkRot": 25
+            "trunkRot": -25
           },
           "detect": {
             "metric": "trunkRot",
-            "bad": "> 10"
+            "bad": "< -10"
           },
           "refs": [
             "barbend-jefferson",

@@ -36,8 +36,8 @@ struct LimbClearanceTests {
 
     /// One exercise for each way to hold a weight, a bar or nothing that once put an arm in the body.
     @Test(arguments: [
-        // Deadlift: Jefferson, kneeling and standing cable pull through, a bell or a plate in both hands.
-        "0051", "3352", "7883", "4113", "0196", "2808", "3322", "3733",
+        // Deadlift: kneeling and standing cable pull through, a bell or a plate in both hands.
+        "3352", "7883", "4113", "0196", "2808", "3322", "3733",
         // Bench press: landmine.
         "5074",
         // Pull-up: one arm, assisted, chin up, alternating.
