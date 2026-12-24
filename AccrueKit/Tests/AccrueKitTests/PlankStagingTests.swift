@@ -188,9 +188,13 @@ struct PlankStagingTests {
             }
         }
         for id in ["0867", "5045"] {
-            let (f, _) = try posture(id, "Set up"), (hold, _) = try posture(id, "Hold")
-            #expect(try point(f, "pelvis").z < 0.16, "\(id)")
-            #expect(try point(hold, "pelvis").z > (try point(f, "pelvis").z) + 0.08, "\(id)")
+            let g = try guide(id), staging = try #require(PlankStagings.make(g, body) as? PlankSupineStaging)
+            func low(_ phase: String) throws -> Double {
+                let (turns, heads) = staging.place(try #require(g.keyframes.first { $0.phase == phase }).pose)
+                return body.floorLow(["pelvis"], turns, heads)
+            }
+            #expect(abs(try low("Set up")) < 0.015, "\(id)")
+            #expect(try low("Hold") > 0.08, "\(id)")
         }
     }
 
