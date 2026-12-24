@@ -92,6 +92,8 @@ struct BentRowStaging: BodyStaging {
     let drawn: Double
     let wide: Bool
     let progress: [String: FreeWeightRange]
+    /// The weight that must go round the legs (the rows whose weight comes close to them).
+    let gear: Gear?
     /// How much further the trunk is bowed than in the keyframes, in degrees.
     let lean: Double?
     /// The gorilla row's weights stand on the floor (dumbbells on low blocks) at each reach:
@@ -212,6 +214,7 @@ struct BentRowStaging: BodyStaging {
         lean = words.contains("pendlay") ? 87 - (guide.keyframes.first?.pose.angles["trunk"] ?? 72) : nil
         // Each bell stands on the floor under its handle; dumbbells stand on blocks as high.
         rest = gorilla ? RenegadeRowStaging.bellHandle : nil
+        gear = gorilla || load == .sandbag || words.contains("pendlay") || (close && load == .band) ? Gear(load) : nil
         planted = guide.keyframes.first?.pose.scapula?.protraction ?? 0
 
         var kinds: [PropKind]
@@ -339,6 +342,46 @@ struct BentRowStaging: BodyStaging {
         return pose
     }
 
+    /// The part of a weight that can come against the legs: a rod or a ball, measured from the
+    /// hand (or from the middle of a bar).
+    struct Gear {
+        var from: V, to: V, radius: Double
+
+        init?(_ load: Load) {
+            switch load {
+            case .barbell: (from, to, radius) = (V(-0.4, 0, 0), V(0.4, 0, 0), LegWeights.barRadius)
+            case .sandbag: (from, to, radius) = (V(-0.32, 0, -0.13), V(0.32, 0, -0.13), 0.13)
+            case .kettlebells: (from, to, radius) = (V(0, 0, -0.14), V(0, 0, -0.14), 0.1)
+            case .bottles: (from, to, radius) = (V(0, -0.1, 0), V(0, 0.17, 0), 0.038)
+            case .band: (from, to, radius) = (V(0, -0.065, 0), V(0, 0.065, 0), 0.015)
+            default: return nil
+            }
+        }
+
+        /// How far forward the weight at `at` must go so that it only touches the legs, in metres.
+        func ahead(_ at: V, legs h: [String: V]) -> Double {
+            func clear(_ move: Double) -> Bool {
+                let a = at + from - V(0, move, 0), b = at + to - V(0, move, 0) + V(0.0001, 0, 0)
+                for side in ["l", "r"] {
+                    guard let hip = h["femur.\(side)"], let knee = h["shin.\(side)"], let ankle = h["foot.\(side)"] else { continue }
+                    // Half the thickness of the leg at the two ends of the thigh and of the shin.
+                    for (p, q, thick, thin) in [(hip, knee, 0.085, 0.07), (knee, ankle, 0.07, 0.045)] {
+                        let (u, v) = Body3D.nearest(a, b, p, q)
+                        if ((a + (b - a) * u) - (p + (q - p) * v)).length < radius + thick + (thin - thick) * v { return false }
+                    }
+                }
+                return true
+            }
+            if clear(0) { return 0 }
+            var least = 0.0, most = 0.3
+            for _ in 0..<14 {
+                let mid = (least + most) / 2
+                if clear(mid) { most = mid } else { least = mid }
+            }
+            return most
+        }
+    }
+
     struct Solved {
         var frame: BodyFrame
         var hands: [String: V]
@@ -357,7 +400,7 @@ struct BentRowStaging: BodyStaging {
                       progress: [String: FreeWeightRange], beside: V = besideRibs, drawn: Double = FreeWeightRowStaging.drawnIn,
                       sandbag: Bool = false, plate: Bool = false, tBar: Bool = false, tBarPivot: V? = nil,
                       hand: Hand = .over, flare: Double = 0.3, rest: Double? = nil, stands: [String: V] = [:],
-                      pulley: V? = nil) -> Solved {
+                      pulley: V? = nil, gear: Gear? = nil) -> Solved {
         let body = lifter.body
         var g = body.rotations(pose)
         let rel = body.place(g, root: V(0, 0, 0))
@@ -415,6 +458,15 @@ struct BentRowStaging: BodyStaging {
                 hands[s] = mix(start, high, pow(progress[s]?(pose) ?? 0, way))
             }
         }
+        if let gear {
+            // The weight goes round the front of the legs, not through them.
+            if together {
+                centre.y -= gear.ahead(centre, legs: h)
+                for (s, m) in FreeWeightLifter.sides { hands[s] = centre + V(-m * half, 0, 0) }
+            } else {
+                for (s, at) in hands { hands[s] = at - V(0, gear.ahead(at, legs: h), 0) }
+            }
+        }
         if let pulley {
             // Both fists on a rope, palms facing. It runs through each fist to its knob on the little finger's side,
             // toward the hips, as near square to the forearm as the wrist needs.
@@ -469,7 +521,7 @@ struct BentRowStaging: BodyStaging {
         }
         let half = lifter.half
         let s = Self.solve(lifter, pose, together: together, half: half, progress: progress, beside: beside, drawn: drawn,
-                           sandbag: load == .sandbag, plate: load == .plate, tBar: load == .tBar, tBarPivot: load == .tBar ? anchor : nil, hand: hand, flare: wide ? 0.9 : load == .tBar ? 0.7 : 0.3, rest: rest, stands: stands, pulley: twoEnds ? anchor : nil)
+                           sandbag: load == .sandbag, plate: load == .plate, tBar: load == .tBar, tBarPivot: load == .tBar ? anchor : nil, hand: hand, flare: wide ? 0.9 : load == .tBar ? 0.7 : 0.3, rest: rest, stands: stands, pulley: twoEnds ? anchor : nil, gear: gear)
         return (s.frame, props(s))
     }
 

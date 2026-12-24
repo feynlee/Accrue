@@ -1622,7 +1622,8 @@
           "why": "Limited ankle bend; it tips you and any weight forward and lets the knees cave in.",
           "pose": {
             "ankleDorsi": -18,
-            "kneeFlex": 5
+            "kneeFlex": 5,
+            "barBack": 5
           },
           "detect": {
             "metric": "heelLift",
@@ -1642,7 +1643,8 @@
           "pose": {
             "lumbar": 50,
             "trunk": -8,
-            "neck": -10
+            "neck": -10,
+            "barBack": 5
           },
           "detect": {
             "metric": "lumbar",

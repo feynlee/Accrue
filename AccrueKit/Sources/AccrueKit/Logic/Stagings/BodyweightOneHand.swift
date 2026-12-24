@@ -75,7 +75,9 @@ struct HangHoldStaging: BodyStaging {
     /// A neck bent forward this far (degrees) takes the head in front of the bar.
     static let headForward = 15.0
     /// In a side-to-side pull the body goes this far toward the pulling hand, metres.
-    static let sideShift = 0.2
+    static let sideShift = 0.13
+    /// The band of a one-arm pull hitches round the bar this far beside the middle of the hand, metres.
+    static let bandBeside = 0.09
     /// The arms' bends differ by this much (degrees) when it is all the way there.
     static let sideBend = 60.0
     /// The bottom of the breastbone on the skin, at rest: what a sternum pull brings to the bar.
@@ -124,10 +126,12 @@ struct HangHoldStaging: BodyStaging {
         switch (gear, hands, grip) {
         case (.rope, _, _): square = -1.45  // the top hand; the lower one below
         case (.rings, _, _): square = 0.9
+        case (.bar, .towel, .under): square = 1
         case (.bar, .towel, _): square = -0.3
-        case (.bar, .right, .under), (_, _, .neutral): square = 1
-        case (_, _, .under): square = 0.3
-        default: square = halfGrip > 0.15 ? 0.6 : 0.3
+        case (.bar, .right, .under), (.bar, .wrist, .under), (_, _, .neutral): square = 1
+        case (_, _, .under): square = chest ? 0.9 : 0.3
+        default: square = sideways ? body.slant(3, from: 0.6)
+            : neck != .front && halfGrip > 0.35 ? body.slant(FreeWeightPressStaging.wideSlant, from: 0.6) : halfGrip > 0.15 ? 0.6 : 0.3
         }
         guard let r = body.grip("r", radius: radius, square: square),
               let l = body.grip("l", radius: radius, square: gear == .rope ? -1 : square) else { return nil }
@@ -492,15 +496,17 @@ struct HangHoldStaging: BodyStaging {
         }
         h = body.place(g, root: root)
         if hands == .wrist, let soft, let wrist = h["hand.r"], let elbow = h["ulna.r"] {
-            // The free hand round the working forearm, just below the wrist, thumb up.
+            // The free hand round the working wrist, thumb up. Lower, its forearm would go through the chest.
             let along = (elbow - wrist).unit
-            let at = wrist + along * 0.07
-            body.hold("l", soft, at: at, across: along * -1, pole: thorax * V(0.6, -0.4, -1), &g, h)
+            let at = wrist + along * 0.04
+            body.hold("l", soft, at: at, across: along, pole: thorax * V(0.8, -1, -0.7), &g, h)
             h = body.place(g, root: root)
         }
         var props = loaded ? BarHoldKit.beltPlate(body, g, h) : []
         if let band {
-            let at: V? = gear == .rings ? barHold("r") + V(0, 0, 2 * BarHangStaging.ringRadius + 0.05) : nil
+            // Beside the one hand on a bar, on the side of the free arm.
+            let at: V? = gear == .rings ? barHold("r") + V(0, 0, 2 * BarHangStaging.ringRadius + 0.05)
+                : hands == .right ? barHold("r") + V(Self.bandBeside, 0, 0) : nil
             props += BarHangStaging.bandPieces(band, body: body, barHeight: barHeight, g, h, at: at,
                                                axis: gear == .rings ? V(0, 1, 0) : V(1, 0, 0))
         }

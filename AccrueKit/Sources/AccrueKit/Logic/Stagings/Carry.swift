@@ -179,6 +179,19 @@ struct CarryStaging: BodyStaging {
 
     // MARK: The pieces
 
+    /// How far back a trap bar with its middle at `mid` must go so that the rod behind the legs
+    /// only touches the thighs, in metres (0 when it is clear).
+    static func behindThighs(_ mid: V, _ h: [String: V]) -> Double {
+        func clear(_ back: Double) -> Bool {
+            ["l", "r"].allSatisfy { side in
+                guard let hip = h["femur.\(side)"], let knee = h["shin.\(side)"] else { return true }
+                let rod = V(hip.x, mid.y + 0.3 + back, mid.z), t = min(1, max(0, (rod - hip).dot(knee - hip) / (knee - hip).dot(knee - hip)))
+                return (V(0, rod.y, rod.z) - V(0, mix(hip, knee, t).y, mix(hip, knee, t).z)).length > 0.108 - 0.03 * t
+            }
+        }
+        return stride(from: 0.0, through: 0.12, by: 0.002).first(where: clear) ?? 0.12
+    }
+
     /// The frame of a trap bar, its middle at `mid`: the size and finish of the plain plan's.
     static func trapBar(_ mid: V) -> [PropPiece] {
         let side = V(1, 0, 0), fwd = V(0, -1, 0)

@@ -329,7 +329,7 @@ struct PostureStaging: BodyStaging {
             guard let recline else { return (body.rotations(pose), [:], hip) }
             // A bench press mistake that pushes the hips straight lifts them off the pad.
             let rise = plan.guide.familyID == "bench-press" ? min(1, max(0, (baseHip - (pose.angles["hipFlex"] ?? baseHip)) / 25)) : 0
-            (g, h) = recline.settle(pose, lift: 11 * rise)
+            (g, h) = plan.guide.familyID == "bench-press" ? recline.settleOnSkin(pose, lift: 11 * rise) : recline.settle(pose)
             recline.plant(&g, h)
         case .prone(let lean):
             // The chest stays on the pad; a mistake that lifts it shows as the trunk coming up.

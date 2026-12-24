@@ -34,6 +34,9 @@ struct FreeWeightPressStaging: BodyStaging {
     let lifter: FreeWeightLifter
     /// Pressed from behind the neck: the bar starts on the upper back and passes behind the head.
     let behind: Bool
+    /// With wide hands the forearms lean out at the top and on the shoulders: the bar lies this much more
+    /// aslant in the palms (degrees), so that the wrists stay straight.
+    static let wideSlant = 9.0
     /// An EZ bar: each hand on the slope it holds, turned in a little.
     let ez: Bool
     /// Someone standing. On a seat or on the knees the trunk leans a little on its support, and
@@ -83,7 +86,8 @@ struct FreeWeightPressStaging: BodyStaging {
         kinds = ez ? [.ezBar] : [.barbell]
         let grip = ez ? Self.ezGrip : behind ? Self.neckGrip : words.contains("wide") ? Self.wideGrip
             : words.contains("close") ? Self.closeGrip : Self.normalGrip
-        guard let lifter = FreeWeightLifter(body, .barbell, stance: hip.x + 0.03, turnout: 12, grip: grip) else { return nil }
+        guard let lifter = FreeWeightLifter(body, .barbell, stance: hip.x + 0.03, turnout: 12, grip: grip,
+                                              square: behind || words.contains("wide") ? body.slant(Self.wideSlant, from: 0.5) : nil) else { return nil }
         self.lifter = lifter
         progress = PullProgress(guide.keyframes)
         course = FreeWeightCourse(guide.keyframes, drivers: ["elbowFlex"])
@@ -96,7 +100,8 @@ struct FreeWeightPressStaging: BodyStaging {
         guard guide.familyID == "overhead-press", guide.equipment == "barbell", ["seated", "kneeling", "behind-neck-seated"].contains(guide.subtypeID),
               let hip = body.head["femur.l"] else { return nil }
         behind = guide.subtypeID == "behind-neck-seated"
-        guard let lifter = FreeWeightLifter(body, .barbell, stance: hip.x + 0.03, turnout: 12, grip: behind ? Self.neckGrip : Self.normalGrip)
+        guard let lifter = FreeWeightLifter(body, .barbell, stance: hip.x + 0.03, turnout: 12, grip: behind ? Self.neckGrip : Self.normalGrip,
+                                              square: behind ? body.slant(Self.wideSlant, from: 0.5) : nil)
         else { return nil }
         self.lifter = lifter
         (ez, stands, kinds) = (false, false, [.barbell])

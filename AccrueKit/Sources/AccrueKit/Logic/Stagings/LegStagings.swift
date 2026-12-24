@@ -710,7 +710,7 @@ struct SquatStaging: BodyStaging {
                 for i in 0..<5 {
                     var t = g
                     let h = body.stand(&t, on: feet, knee: knee, kneeTurn: turnout, heel: heel, load: i == 0 ? nil : carried, over: over, sitBack: sitBack)
-                    guard let root = h["pelvis"], let at = path.besideLegs(body, grips, h) else { break }
+                    guard let root = h["pelvis"], let at = path.besideLegs(body, grips, h, calves: LegMoves.value(pose, "barBack") / 100) else { break }
                     let low = at - root
                     // Between the two it passes in front of the belly.
                     let round = V(0, -LegPath.round * 4 * share * (1 - share), 0)

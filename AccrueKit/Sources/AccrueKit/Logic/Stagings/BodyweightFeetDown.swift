@@ -59,6 +59,8 @@ struct FeetDownStaging: BodyStaging {
     /// On a box: the balls of the feet are this far in front of the hands, metres; the feet are
     /// flat with the knees bent, and the heels come up this far with the legs long, degrees.
     static let boxAhead = 0.36, heelUp = (low: 2.0, top: 50.0)
+    /// The skin of a sole that stands flat is this far under the floor's level, metres.
+    static let soleSink = 0.008
     /// The box is a plyo box on its middle side (24 inches); the bar is at the height that fits it.
     static let boxHeight = 0.61
 
@@ -85,7 +87,10 @@ struct FeetDownStaging: BodyStaging {
 
     init?(_ guide: HowToGuide, _ body: Body3D, feet: Feet, grip: Grip = .over, halfGrip: Double = 0.3,
           lengthwise: Bool = false, rig: Rig = .bar) {
-        let square = grip == .neutral ? 0.0 : grip == .under ? 0.3 : halfGrip > 0.15 ? 0.6 : 0.3
+        // A close grip with the palms to the face lies square across the palm, as in a close chin-up,
+        // and so does a ring: the forearm leans out from the hand.
+        let square = grip == .neutral ? (rig == .rings ? 0.6 : 0.0) : grip == .under ? (halfGrip < 0.15 ? body.slant(FreeWeightPressStaging.wideSlant, from: 1) : 0.3)
+            : halfGrip > 0.33 ? body.slant(FreeWeightPressStaging.wideSlant, from: 0.6) : halfGrip > 0.15 ? 0.6 : 0.3
         guard let r = body.grip("r", radius: Self.barRadius, square: square),
               let l = body.grip("l", radius: Self.barRadius, square: square),
               let first = guide.keyframes.min(by: { ($0.pose.angles["elbowFlex"] ?? 0) < ($1.pose.angles["elbowFlex"] ?? 0) })
@@ -365,6 +370,7 @@ struct FeetDownStaging: BodyStaging {
             }
         }
         var h = body.place(g, root: root)
+        if feet == .jump { clearFloor(&g, h) }
         let thorax = g["thorax"] ?? .identity
         for s in ["r", "l"] {
             guard let hand = grips[s] else { continue }
@@ -377,6 +383,19 @@ struct FeetDownStaging: BodyStaging {
         }
         h = body.place(g, root: root)
         return (body.made(g, h, floor: 0), [])
+    }
+
+    /// Near the ground of a jump the knees bend as far as keeps the pointed toes out of the floor.
+    private func clearFloor(_ g: inout [String: M], _ h: [String: V]) {
+        for s in ["r", "l"] {
+            let low = body.floorLow(["foot.\(s)", "toes.\(s)"], g, h)
+            guard low < -Self.soleSink, let ankle = h["foot.\(s)"], let foot = g["foot.\(s)"], let toes = g["toes.\(s)"],
+                  let hip = h["femur.\(s)"], let knee = h["shin.\(s)"] else { continue }
+            let up = ankle + V(0, 0, -Self.soleSink - low)
+            let ahead = knee - (hip + ankle) * 0.5
+            body.plant(s, ankle: up, foot: foot, pole: ahead + V(0, -0.05, 0), &g, h)
+            g["toes.\(s)"] = toes
+        }
     }
 
     /// The chin target of a posture.

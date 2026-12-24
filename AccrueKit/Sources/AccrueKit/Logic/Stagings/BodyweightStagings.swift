@@ -71,11 +71,11 @@ enum BodyweightStagings {
             let shoulder = said.contains("shoulder")
             // Half the hand spacing, metres. This body is about 37 cm across the shoulder bones
             // (biacromial) and 45 cm across the deltoids. Plain: a little wider than the shoulders
-            // (60 cm, about 1.6x biacromial). Wide: about 1.5x the deltoids, 2x biacromial (72 cm).
+            // (60 cm, about 1.6x biacromial). Wide: about 1.5x the deltoids, 1.8x biacromial (68 cm).
             // Chin-up and "shoulder width": 40 cm. Close: 20 cm; a close chin-up 25 cm, because the
             // elbows go down beside the ribs and the forearms stay near upright. Neutral handles: 52 cm, close 24.
             let half = neutral ? (narrow ? 0.12 : shoulder ? 0.2 : 0.26)
-                : said.contains("wide") ? 0.36 : narrow ? (under ? 0.125 : 0.1) : under || shoulder || said.contains("mixed") ? 0.2 : 0.3
+                : said.contains("wide") ? 0.34 : narrow ? (under ? 0.125 : 0.1) : under || shoulder || said.contains("mixed") ? 0.2 : 0.3
             if rings {
                 // Rings let the hands turn: palms face each other.
                 return BarHangStaging(guide, body, grip: .neutral, halfGrip: said.contains("wide") ? 0.36 : under ? 0.2 : 0.25,
@@ -135,7 +135,7 @@ enum BodyweightStagings {
             return HangHoldStaging(guide, body, gear: ring ? .rings : .bar, hands: .both, halfGrip: ring ? 0.45 : 0.5)
         case "side-to-side":
             guard plain, only(["side", "to"]) else { return nil }
-            return HangHoldStaging(guide, body, hands: .both, halfGrip: 0.36, sideways: true)
+            return HangHoldStaging(guide, body, hands: .both, halfGrip: 0.33, sideways: true)
         case "uneven":
             guard plain, only(["uneven"]) else { return nil }
             return HangHoldStaging(guide, body, hands: .towel)

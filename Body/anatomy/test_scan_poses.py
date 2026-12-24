@@ -4,7 +4,8 @@ Feet on a tilted plate of a machine: correct feet have no finding. A heel that l
 that slides on the plate are found.
 Holds: each new check has a real fault that a review found, or that the scan found first (id-old: the pose before its
 correction), and a correct pose that must have no finding: a head in a pad, a palm that turns on its handle, a bent
-wrist, fingers that are turned against their hand, a palm that floats over its support, a foot under the floor in a move or a mistake, a hand that leaves its handle in a mistake, a band through the body, a foot off its plate.
+wrist, fingers that are turned against their hand, a palm that floats over its support, a foot under the floor in a move or a mistake, a hand that leaves its handle in a mistake, a band through the body, a foot off its plate,
+a bar inside the chest in a mistake.
 
     /tmp/claude-0/body/.venv/bin/python Body/anatomy/test_scan_poses.py      (needs bpy and numpy)
 """
@@ -44,7 +45,7 @@ def main():
         ok = found == ({fault} if fault else set()) and on
         wrong += not ok
         print("ok  " if ok else "BAD ", e["id"], e["name"], "| on a plate", on, "| fault", fault, "| found", sorted(found))
-    checks = ("floor", "pad", "turn", "spin", "wrist", "fingers", "palm", "line", "off_plate", "over_edge", "let_go", "gap", "length")
+    checks = ("floor", "pad", "turn", "spin", "wrist", "fingers", "palm", "line", "off_plate", "over_edge", "let_go", "gap", "length", "into_body")
     text = {e["id"]: e["text"] for e in json.load(open(os.path.join(HERE, "scan-hold-cases.json")))}
     for e, fault in scan("scan-hold-cases.json"):
         found = {(level, check): tx for level, check, _, tx in e["flags"] if check in checks and level != "note"}

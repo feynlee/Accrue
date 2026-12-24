@@ -13392,8 +13392,9 @@
           "why": "It becomes a normal push-up and the shoulders do less work.",
           "phase": "Top",
           "pose": {
-            "hipFlex": -45,
-            "trunk": -22
+            "hipFlex": -66,
+            "trunk": -22,
+            "handAhead": 32
           },
           "detect": {
             "metric": "hipFlex",
@@ -13573,8 +13574,9 @@
           "why": "It becomes a normal push-up and the shoulders do less work.",
           "phase": "Top",
           "pose": {
-            "hipFlex": -45,
-            "trunk": -22
+            "hipFlex": -76,
+            "trunk": -22,
+            "handAhead": 44
           },
           "detect": {
             "metric": "hipFlex",
@@ -13592,7 +13594,8 @@
           "why": "Wide elbows leave less room in the shoulder.",
           "phase": "Bottom",
           "pose": {
-            "shoulderAbd": 38
+            "shoulderAbd": 38,
+            "handAhead": 8
           },
           "detect": {
             "metric": "elbowFlare",
@@ -16524,8 +16527,9 @@
           "why": "It becomes a normal push-up and the shoulders do less work.",
           "phase": "Top",
           "pose": {
-            "hipFlex": -45,
-            "trunk": -22
+            "hipFlex": -76,
+            "trunk": -22,
+            "handAhead": 38
           },
           "detect": {
             "metric": "hipFlex",

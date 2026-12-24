@@ -414,6 +414,42 @@ def measure():
                 out.append([i, part, r1(max(v)[0]), len(v), r1(max(x for _, x in v))])
         return out
 
+    def into(props, X, D):
+        """For each prop: how deep it is inside each part of the body, cm, and whether it is a band that is tied round it."""
+        tree, skin_now, lo, hi, out = None, shell(X[tris]), X.min(0), X.max(0), []
+        for i, p in enumerate(props):
+            deep, tied = {}, False
+            ins = D[i] > 0.002
+            for b in set(label[ins]):
+                deep[b] = max(deep.get(b, 0), r1(D[i][ins & (label == b)].max()))
+            if min(p["size"]) < 0.06 and (D[i] > -0.05).any():       # thin: ask the body how deep it is
+                Q = lattice(p)
+                if p["finish"] in STRETCHY:               # a band or strap that ends in the body is tied round it there
+                    c, R, h = frame_of(p)
+                    for end in (c + R[:, 2] * h[2], c - R[:, 2] * h[2]):
+                        tied |= bool(np.linalg.norm(X - end, axis=1).min() < 0.09 and inside(skin_now, end))
+                Q = Q[((Q > lo) & (Q < hi)).all(1)]
+                if len(Q):
+                    tree = tree or BVHTree.FromPolygons(X.tolist(), faces, epsilon=0)
+                    maybe = {}
+                    for q in Q:
+                        c, nrm, fi, dist = tree.find_nearest(Vector(q), 0.25)
+                        if c is not None and dist > 0.01 and (Vector(q) - c).dot(nrm) < 0:
+                            maybe.setdefault(str(label[fv0[fi]]), []).append((dist, tuple(q)))
+                    for b, found in maybe.items():
+                        for dist, q in sorted(found, reverse=True):
+                            if r1(dist) <= deep.get(b, 0):
+                                break
+                            if inside(skin_now, q):
+                                deep[b] = r1(dist)
+                                break
+            out.append((deep, tied))
+        return out
+
+    def what_is(i, p):
+        return {"i": i, "what": p["shape"] + ":" + p["finish"], "center": [r1(x) for x in p["center"]], "size": [r1(x) for x in p["size"]],
+                "line": p["shape"] == "cylinder" and p["finish"] in STRETCHY and max(p["size"][:2]) <= LINE}
+
     of = lambda rx, s="": np.array([bool(rx.match(b)) and b.endswith(s) for b in label])
     region = {"trunk": of(TRUNK), "r leg": of(LEG, ".r"), "l leg": of(LEG, ".l"), "r arm": of(ARM, ".r"), "l arm": of(ARM, ".l")}
     region = {k: np.unique(tris[m[tris].all(1)], return_inverse=True) for k, m in region.items()}
@@ -469,8 +505,11 @@ def measure():
         for f in e["frames"]:                                 # mistakes and moves: the floor, limbs, hands, lines and pads
             if f.get("kind", "posture") != "posture":
                 X, h = skin(f), {b: np.array(v) for b, v in f["heads"].items()}
+                deep = into(f["props"], X, [depth(p, X) for p in f["props"]]) if f["kind"] == "mistake" else []
                 E["more"].append({"kind": f["kind"], "phase": f["phase"], "t": round(f["t"], 3), "limbs": limbs(X, h),
                                   "hands": hands(f["props"], X, h), "lines": lines(f["props"], X, h), "pads": pads(f["props"], X),
+                                  "into": [{**what_is(i, p), "tied": tied, "into_body": {str(b): v for b, v in d.items()}}
+                                           for i, (p, (d, tied)) in enumerate(zip(f["props"], deep))],
                                   "lowest": r1(X[:, 2].min()), "lowest_part": str(label[X[:, 2].argmin()])})
         same = len({tuple((p["shape"], p["finish"]) for p in f["props"]) for f in F}) == 1
         E["same_props"] = same
@@ -575,36 +614,9 @@ def measure():
                     r["load_pct"] = pct(load)
                     r["balance_pct"] = pct((body * BODY_KG + load * kg) / (BODY_KG + kg))
             # Props: into the body, distance to the hands, into each other, below the floor
-            tree, skin_now, lo, hi, P = None, shell(X[tris]), X.min(0), X.max(0), []
-            for i, p in enumerate(props):
-                deep, tied = {}, False
-                ins = D[i] > 0.002
-                for b in set(label[ins]):
-                    deep[b] = max(deep.get(b, 0), r1(D[i][ins & (label == b)].max()))
-                if min(p["size"]) < 0.06 and (D[i] > -0.05).any():       # thin: ask the body how deep it is
-                    Q = lattice(p)
-                    if p["finish"] in STRETCHY:               # a band or strap that ends in the body is tied round it there
-                        c, R, h = frame_of(p)
-                        for end in (c + R[:, 2] * h[2], c - R[:, 2] * h[2]):
-                            tied |= bool(np.linalg.norm(X - end, axis=1).min() < 0.09 and inside(skin_now, end))
-                    Q = Q[((Q > lo) & (Q < hi)).all(1)]
-                    if len(Q):
-                        tree = tree or BVHTree.FromPolygons(X.tolist(), faces, epsilon=0)
-                        maybe = {}
-                        for q in Q:
-                            c, nrm, fi, dist = tree.find_nearest(Vector(q), 0.25)
-                            if c is not None and dist > 0.01 and (Vector(q) - c).dot(nrm) < 0:
-                                maybe.setdefault(str(label[fv0[fi]]), []).append((dist, tuple(q)))
-                        for b, found in maybe.items():
-                            for dist, q in sorted(found, reverse=True):
-                                if r1(dist) <= deep.get(b, 0):
-                                    break
-                                if inside(skin_now, q):
-                                    deep[b] = r1(dist)
-                                    break
-                P.append({"i": i, "what": p["shape"] + ":" + p["finish"], "center": [r1(x) for x in p["center"]],
-                          "size": [r1(x) for x in p["size"]], "fixed": fixed[i] if same else None,
-                          "tied": tied, "line": p["shape"] == "cylinder" and p["finish"] in STRETCHY and max(p["size"][:2]) <= LINE, "below_floor": max(0.0, r1(extent_z(p) - p["center"][2])), "body": max(0.0, r1(-D[i].max())), "into_body": {str(b): v for b, v in deep.items()},
+            P = []
+            for i, (p, (deep, tied)) in enumerate(zip(props, into(props, X, D))):
+                P.append({**what_is(i, p), "fixed": fixed[i] if same else None, "tied": tied, "below_floor": max(0.0, r1(extent_z(p) - p["center"][2])), "body": max(0.0, r1(-D[i].max())), "into_body": {str(b): v for b, v in deep.items()},
                           "arm": max(0.0, r1(-D[i][upper].max())),
                           "hand": {s: max(0.0, r1(-D[i][side[s]].max())) for s in "rl"}})
             r["props"] = P
@@ -694,6 +706,29 @@ def judge(e):
         if value > warn:
             out.append(["FAIL" if value > fail else "WARN", check, f["phase"] or "-", text, value])
 
+    def sinks(p, f):
+        """A prop inside the body, in a posture or in a mistake picture."""
+        kind = p["what"].split(":")[1]
+        worst = {}
+        for b, v in p["into_body"].items():
+            c = "into_hand" if HAND.match(b) else "into_foot" if FOOT.match(b) and kind not in STRETCHY else "into_seat" if kind in SOFT and kind != "accent" and SEAT.match(b) else "into_body"
+            if p["what"] == "sphere:accent" and max(p["size"]) >= BIG_BALL and SEAT.match(b):
+                c = "into_seat"
+            if p["what"].startswith("box:") and any(rx.match(b) for rx in PARTS.values()):
+                continue                                  # the check "pad" measures these
+            if p["line"]:
+                continue                                  # the check "line" measures these
+            if v > worst.get(c, (0,))[0]:
+                worst[c] = (v, b)
+        for c, (v, b) in worst.items():
+            if kind in STRETCHY and FOOT.match(b):        # stood on: runs under the sole
+                continue
+            if p["tied"]:
+                if v > LIMITS[c][0]:
+                    out.append(["note", c, f["phase"] or "-", f"{p['what']}#{p['i']} ends {v} cm inside {b} (tied round it?)", v])
+                continue
+            flag(c, v, f, f"{p['what']}#{p['i']} {v} cm into {b}")
+
     held = HELD & set(e["kinds"])
     grip = {}
     for s in "rl":                                            # the prop each hand holds most often
@@ -770,26 +805,7 @@ def judge(e):
             if p["what"] == "sphere:accent" and max(p["size"]) >= BIG_BALL and LIMITS["gap"][0] < p["body"] < 12:
                 flag("gap", p["body"], f, f"the body stops {p['body']} cm short of the ball #{p['i']}")
         for p in f["props"]:
-            kind = p["what"].split(":")[1]
-            worst = {}
-            for b, v in p["into_body"].items():
-                c = "into_hand" if HAND.match(b) else "into_foot" if FOOT.match(b) and kind not in STRETCHY else "into_seat" if kind in SOFT and kind != "accent" and SEAT.match(b) else "into_body"
-                if p["what"] == "sphere:accent" and max(p["size"]) >= BIG_BALL and SEAT.match(b):
-                    c = "into_seat"
-                if p["what"].startswith("box:") and any(rx.match(b) for rx in PARTS.values()):
-                    continue                                  # the check "pad" measures these
-                if p["line"]:
-                    continue                                  # the check "line" measures these
-                if v > worst.get(c, (0,))[0]:
-                    worst[c] = (v, b)
-            for c, (v, b) in worst.items():
-                if kind in STRETCHY and FOOT.match(b):        # stood on: runs under the sole
-                    continue
-                if p["tied"]:
-                    if v > LIMITS[c][0]:
-                        out.append(["note", c, f["phase"] or "-", f"{p['what']}#{p['i']} ends {v} cm inside {b} (tied round it?)", v])
-                    continue
-                flag(c, v, f, f"{p['what']}#{p['i']} {v} cm into {b}")
+            sinks(p, f)
             if p["what"].startswith("sphere") and p["center"][2] < 3:   # a dome (bosu) is drawn as a whole ball
                 continue
             flag("prop_floor", p["below_floor"], f, f"{p['what']}#{p['i']} {p['below_floor']} cm below the floor")
@@ -808,6 +824,8 @@ def judge(e):
         where = {"mistake": "mistake at ", "move": "move into "}.get(f.get("kind"), "") + (f["phase"] or "-")
         if "kind" in f:                                       # the postures have this check above
             flag("floor", -f["lowest"], {"phase": where}, f"{f['lowest_part']} {-f['lowest']} cm below the floor")
+            for p in f["into"]:                               # mistakes only: bars, handles, bells and plates
+                sinks(p, {"phase": where})
         for what, v in f["limbs"].items():
             kind = "limb_upper" if "upper" in what else "limb_fist" if "fist" in what else "limb"
             flag("limb", v, {"phase": where}, f"middle line of {what}: {v} cm", LIMITS[kind])

@@ -182,9 +182,11 @@ struct MachinePressStaging: BodyStaging {
     let fixed: [PropPiece]
 
     init?(_ guide: HowToGuide, _ body: Body3D) {
-        guard let setup = Self.setup(for: guide), let chair = MachineChair(body, lean: setup.lean),
-              let r = body.grip("r", radius: Self.gripRadius, square: setup.neutral ? (guide.familyID == "row" ? setup.dip > 0 ? 0.6 : 0.5 : 0) : 0.5),
-              let l = body.grip("l", radius: Self.gripRadius, square: setup.neutral ? (guide.familyID == "row" ? setup.dip > 0 ? 0.6 : 0.5 : 0) : 0.5),
+        guard let setup = Self.setup(for: guide), let chair = MachineChair(body, lean: setup.lean) else { return nil }
+        var square = setup.neutral ? (guide.familyID == "row" ? setup.dip > 0 ? 0.6 : 0.5 : 0) : 0.5
+        // Overhead the forearms lean out to the wide handles.
+        if guide.familyID == "overhead-press" { square = body.slant(FreeWeightPressStaging.wideSlant, from: square) }
+        guard let r = body.grip("r", radius: Self.gripRadius, square: square), let l = body.grip("l", radius: Self.gripRadius, square: square),
               let first = guide.keyframes.first?.pose else { return nil }
         self.body = body
         self.setup = setup
@@ -320,6 +322,8 @@ struct MachinePressStaging: BodyStaging {
             if words.contains("hammer"), setup.headRest { (setup.neutral, setup.half, setup.flare) = (true, 0.25, 5) }
             // An inner chest press brings the handles close in front of the breastbone.
             if words.contains("inner") { (setup.neutral, setup.half, setup.flare) = (true, 0.12, 5) }
+            // Handles that stand on the arms: tipped so that the wrists stay near straight at both ends.
+            if setup.neutral { setup.dip = 24 }
             setup.banded = words.contains("banded")
             // A one-arm chest press: the idle handle rests a little in front of the chest, so
             // its elbow stays clear of the back pad.
@@ -424,6 +428,17 @@ struct MachinePressStaging: BodyStaging {
             let waits = apart ? max(0, 1 - (work.l - swing.far) / (swing.near - swing.far) * 5) : 1
             angle.l = min(work.l, lo) * (1 - waits) + lo * waits
         }
+        // At arms' length, shoulders that go forward (a mistake) take the handles further on their arc: the
+        // elbows stay straight.
+        if !setup.pull, !apart, !setup.single, abs(angle.r - swing.far) < 1e-6, let grip = grips["r"], let shoulder = h["humerus.r"],
+           (handle(1, angle.r).at - shoulder).length < body.reach("r", grip, bend: 12) {
+            let long = body.reach("r", grip, bend: 4)
+            for k in 1...80 {
+                let a = swing.far - Double(k) * 0.005 * (swing.near > swing.far ? 1 : -1)
+                angle = ArmSwing(r: a, l: a)
+                if (handle(1, a).at - shoulder).length >= long { break }
+            }
+        }
         // Elbows out as far as the keyframes flare them: under the hands for an overhead
         // press, behind them for a chest press.
         let flare = min(85, max(15, (pose.angles["shoulderAbd"] ?? 40) + (setup.flare ?? (setup.neutral ? -15 : 10)))) * .pi / 180
@@ -482,7 +497,8 @@ struct MachinePressStaging: BodyStaging {
             // Each band runs from the middle of its lever arm down to the frame's foot.
             for m in [-1.0, 1.0] {
                 let handle = handle(m, own(m, angle))
-                let on = (pivot + V(-m * armX, 0, 0) + handle.at + V(-m * 0.1, 0, 0)) * 0.5
+                // It hangs on the outside of the arm, clear of an elbow that comes up.
+                let on = mix(pivot + V(-m * (armX + 0.03), 0, 0), handle.at + V(-m * 0.13, 0, 0), 0.4)
                 p.append(Plan.rod(on, V(-m * (armX + 0.05), column, 0.05), 0.008, .accent))
             }
         }

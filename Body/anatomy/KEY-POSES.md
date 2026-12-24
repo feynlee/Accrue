@@ -133,7 +133,26 @@ long arm kinks its wrist: turn it when the elbow bends. Empty forearms that rise
 `roundLeg` (`LimbSkin.swift`) leads a tight band from the foot to the hand round the outside of a knee or a shin that is in
 its way. `thighLoop` draws a loop band round both thighs. Both always return the same number of points.
 
-`WristTests.swift` checks the wrists of the rows, squats and deadlifts, and these tools. When you correct another family,
+## Mistakes on a bench or a machine
+
+A mistake pose adds its angles to the correct posture, so the body can go into its support. Solve the contact again:
+
+- Lying on a pad: `Recline.settleOnSkin` lifts the body until no skin of the back, the neck and the head is deeper in the pad
+  than at rest. The head stays on the pad.
+- Boards or bands that lie on the chest move with the chest.
+- A machine bar stays on its way round the axle. When the trunk leans, the arms bend (`TricepsStaging.leanOver`).
+- A weight between two hands stays between them: solve the palms, not the wrists (`placeClasp`).
+- A wrist that is bent too far back stays below 65 degrees.
+- A bar on rails stops on the chest, also when the free bar would go to the neck. The elbows alone show the mistake then.
+- Shoulders that shrug do not bend the elbows: move the handles as far as the shoulders go.
+- Legs that are hooked over a roller hold the body in place when the hips lift.
+- A pad or a plate that the arms leave stays where it was on the trunk.
+- Look at each mistake picture next to its correct posture, and read its text. A lean of 6 degrees or an elbow of 30 degrees is hard to
+  see. An arch on a seat needs about 34 degrees in `lumbar` and the chest off the pad, a bent arm about 50 degrees.
+
+## Tests of the wrists
+
+`WristTests.swift` checks the wrists of the rows, squats, deadlifts, presses, dips, pull-ups and triceps extensions, and these tools. When you correct another family,
 add the family to `noWristBendsFarToASide` and its kinds to `correctedKindsStayNearStraight`.
 
 ## Build and test

@@ -27,6 +27,8 @@ struct BenchPressStaging: BodyStaging {
     static let pinGap = 0.16
     /// How far the hips tip up off the floor in a glute bridge; how far the body slopes down
     /// from the ball under the upper back to the hips, in line with the thighs.
+    /// How much more a bar held with the palms to the face slants in the palm, in degrees.
+    static let reverseSlant = 14.0
     static let bridgeLift = 38.0, ballSlope = -6.0
 
     let body: Body3D
@@ -70,6 +72,8 @@ struct BenchPressStaging: BodyStaging {
     let sprinter: Bool
     /// The share of the way down to the chest the weight may go before the elbows meet the floor.
     private(set) var depth = 1.0
+    /// Where the middle between the shoulder joints is from the chest's joint at the bottom of the movement.
+    let shoulders: V?
     let kinds: [PropKind]
     private(set) var fixed: [PropPiece] = []
     /// A lever press's axle (its middle) and the arms' length, which put the handles on an arc.
@@ -133,8 +137,11 @@ struct BenchPressStaging: BodyStaging {
         let onFloor = subtype == "floor" && stop == 0 || bridged
         let free = load == .dumbbells || bells || load == .band || load == .cable || load == .bottles
         let radius = free ? BenchStagings.dumbbellHandle : Self.barRadius
-        guard let r = body.grip("r", radius: radius, square: free ? 0 : 0.5),
-              let l = body.grip("l", radius: radius, square: free ? 0 : 0.5),
+        // With the palms to the face and the elbows wider than the hands, a bar lies at more of a
+        // slant in the palm, or the wrist bends to the thumb.
+        let square = free ? (has("reverse") && has("squeeze") ? body.slant(Self.reverseSlant, from: 0) : 0) : has("reverse") ? body.slant(Self.reverseSlant, from: 0.5)
+            : has("wide") || has("guillotine") ? body.slant(FreeWeightPressStaging.wideSlant, from: 0.5) : 0.5
+        guard let r = body.grip("r", radius: radius, square: square), let l = body.grip("l", radius: radius, square: square),
               let shoulder = body.head["humerus.l"] else { return nil }
         self.body = body
         grips = ["r": r, "l": l]
@@ -143,6 +150,12 @@ struct BenchPressStaging: BodyStaging {
         travel = BenchStagings.Travel("elbowFlex", guide.keyframes)
         flare = BenchStagings.Expected("shoulderAbd", guide.keyframes, along: travel)
         hipFlex = first.angles["hipFlex"] ?? 0
+        if let deep = guide.keyframes.max(by: { [travel] in travel($0.pose) < travel($1.pose) })?.pose {
+            let g = body.rotations(deep)
+            shoulders = Self.shoulders(g, body.place(g, root: V(0, 0, 0)))
+        } else {
+            shoulders = nil
+        }
         let lying = Self.flatBack(first, legsUp || ball || bridged), larsen = has("larsen"), up = legsUp, onBall = ball
         let knees = onFloor ? (bridged ? 90.0 : 95) : onBall ? 90 : 85
         // On a ball the body slopes down to the hips; on an incline ball the slope is the incline.
@@ -254,11 +267,13 @@ struct BenchPressStaging: BodyStaging {
                 pieces += CableKit.moved(station.pieces, turn: turn, by: base)
             }
         }
-        if boards > 0, let board = low.board {
-            // The boards stand on the chest under the bar, along the breastbone.
-            pieces.append(Plan.box(board.at, (0.14, 0.38, stop), x: V(1, 0, 0), z: board.up, .wood))
-        }
         fixed = pieces
+    }
+
+    /// The middle between the shoulder joints, from the chest's joint and as the chest turns.
+    static func shoulders(_ g: [String: M], _ h: [String: V]) -> V? {
+        guard let r = h["humerus.r"], let l = h["humerus.l"], let chest = h["thorax"], let turn = g["thorax"] else { return nil }
+        return turn.t * ((r + l) * 0.5 - chest)
     }
 
     /// The pose with the lower back flat, as it lies with the legs held up, on a ball or in a bridge.
@@ -367,6 +382,9 @@ struct BenchPressStaging: BodyStaging {
         recline.restHead(&g, &h)
     }
 
+    /// How far hips that lift on a decline would pull the knees off their roller, in metres.
+    static let hookedShift = 0.035
+
     /// How far down the left arm is in an alternating press: its own elbow bend when the
     /// posture gives one, else it holds its weight up.
     func leftTravel(_ pose: JointPose) -> Double {
@@ -389,9 +407,14 @@ struct BenchPressStaging: BodyStaging {
         // On a ball or in a bridge the hips have nothing under them: hips folded more than the
         // keyframes have them sag toward the floor.
         let fold = max(0, min(1, ((pose.angles["hipFlex"] ?? hipFlex) - hipFlex) / 25))
-        var (g, h) = recline.settle(pose, lift: ball || bridge ? -14 * fold : 11 * rise)
+        var (g, h) = ball || bridge ? recline.settle(pose, lift: -14 * fold)
+            : roll != 0 ? recline.settle(pose, lift: 11 * rise) : recline.settleOnSkin(pose, lift: 11 * rise)
         if roll != 0 { rollOver(&g, &h, by: roll * Self.hipShare) }
         if let ballCentre { restHeadOnBall(&g, &h, centre: ballCentre) }
+        if recline.kind == .decline, rise > 0 {
+            // The knees stay hooked over the roller: the body goes with them when the hips lift.
+            for (bone, p) in h { h[bone] = p - recline.along * (Self.hookedShift * rise) }
+        }
         let root = h["pelvis"] ?? V(0, 0, 0)
         recline.plant(&g, h)
         let thorax = g["thorax"] ?? .identity
@@ -420,8 +443,14 @@ struct BenchPressStaging: BodyStaging {
                 // over the throat with the forearms folded in a JM press), its plates clear of
                 // the floor.
                 var low = onChest(Self.barRadius + 0.006 + stop + (jm ? 0.12 * (1 - wide) : 0))
+                // In a JM press the forearms stop on the biceps: shoulders that roll forward take the bar along.
+                if jm, let shoulders, let now = Self.shoulders(g, h) { low = low + thorax * (now - shoulders) }
                 low = V(0, low.y, max(low.z, Self.plate + 0.01))
-                if stop > 0, !pins { board = (onChest(stop / 2), outOfChest) }
+                if stop > 0, !pins {
+                    // The boards stay on one place of the chest, and move with it.
+                    let place = V(0, -(Skin.front(touch) + stop / 2), touch)
+                    board = (chest + thorax * (place - rChest), outOfChest)
+                }
                 var bar = mix(top, mix(top, low, depth), u)
                 if closeGrip { bar = bar - V(0, underway(u, 0.045), 0) }
                 if let lever {
@@ -429,6 +458,8 @@ struct BenchPressStaging: BodyStaging {
                     let from = V(0, bar.y, bar.z) - lever.pivot
                     bar = lever.pivot + from.unit * lever.radius
                 }
+                // Hips that lift bring the chin to the chest: the bar stays clear of the face.
+                if rise > 0, lever == nil { bar.z += faceRoom(bar, g, h) }
                 for m in [1.0, -1.0] {
                     holds.append((bar + V(-m * halfGrip, 0, 0), V(reverse ? m : -m, 0, 0)))
                 }
@@ -485,7 +516,11 @@ struct BenchPressStaging: BodyStaging {
             // A JM press keeps the elbows up, pointing toward the feet, instead of under the bar.
             // They flare about 45 deg from the middle line, seen from above.
             // Dropped elbows go down under the bar and to the sides, as in a close-grip press.
-            var pole = jm ? thorax * mix(V(-m * 0.85, -1.4, -0.6), V(-m, 1, 0), wide) : thorax * V(-m * (0.6 + 0.8 * wide), 1, -tuck * (1 - wide))
+            // With the hands close on a bar the elbows do not go out as far, or the wrists fold.
+            let out = jm ? min(1, 2.5 * wide) : closeGrip ? 0.45 * wide : wide
+            var pole = jm ? thorax * mix(V(-m * 0.85, -1.4, -0.6), V(-m * 0.7, 1, 0), out) : thorax * V(-m * (0.6 + 0.8 * out), 1, -tuck * (1 - out))
+            // Dumbbells pressed together with the palms to the face: the elbows stay by the ribs.
+            if squeeze, reverse { pole = thorax * V(-m * (0.25 + 0.5 * wide), 1, -tuck) }
             if stacks, wide < 1, let best = stacked(s, m, grip, holds[i], thorax, g, h) { pole = mix(best, pole, wide) }
             if let bell, let held = bell.hold(s, body, at: holds[i].at, pole: pole, &g, h) {
                 // The wrist is straight and the bell lies on the back of the forearm; bottoms up
@@ -494,27 +529,46 @@ struct BenchPressStaging: BodyStaging {
                 bells += KettlebellHold.bell(held.grip, toward: held.toward)
                 continue
             }
-            body.hold(s, grip, at: holds[i].at, across: holds[i].across, pole: pole, &g, h)
+            if free {
+                // A dumbbell or a handle turns a little with the hand, so the wrist stays straight.
+                holds[i].across = body.holdFree(s, grip, at: holds[i].at, across: holds[i].across, pole: pole, most: squeeze ? 6 : 20, &g, h)
+            } else {
+                body.hold(s, grip, at: holds[i].at, across: holds[i].across, pole: pole, &g, h)
+            }
         }
         if oneArm { holds.removeLast(max(0, holds.count - 1)) }
         h = body.place(g, root: root)
         let elbow = ["r", "l"].compactMap { h["ulna.\($0)"]?.z }.min() ?? 1
         var band: [PropPiece] = []
         if load == .band {
-            // The band runs from each hand under the arm and round the upper back.
-            var corners: [V] = []
-            for (i, (s, m)) in [("r", 1.0), ("l", -1.0)].enumerated() where i < holds.count {
-                guard let joint = h["humerus.\(s)"] else { continue }
-                let hand = holds[i].at
-                let pit = joint + thorax * V(m * 0.03, 0.06, -0.09)
-                let corner = joint + thorax * V(m * 0.1, 0.14, -0.1)
-                band += [Plan.rod(hand, pit, 0.008, .accent), Plan.rod(pit, corner, 0.008, .accent),
-                         Plan.rod(hand - holds[i].across * 0.06, hand + holds[i].across * 0.06, 0.016, .dark)]
-                corners.append(corner)
+            for hold in holds {
+                band.append(Plan.rod(hold.at - hold.across * 0.06, hold.at + hold.across * 0.06, 0.016, .dark))
             }
-            if corners.count == 2 { band.append(Plan.rod(corners[0], corners[1], 0.008, .accent)) }
+            if holds.count == 2 { band += BandKit.pieces(bandWay(holds.map(\.at), g, h)) }
         }
         return (body.made(g, h, floor: 0), holds, elbow, board, band, bells)
+    }
+
+    /// The height on the back (standing, at rest) where the band lies: across the shoulder blades,
+    /// just under the armpits.
+    static let bandHeight = 1.22
+
+    /// The way of the band from the right hand to the left: down past the arm on the side of the
+    /// feet, under the armpit, and round the back on the skin, between the back and the bench.
+    func bandWay(_ hands: [V], _ g: [String: M], _ h: [String: V]) -> [V] {
+        guard hands.count == 2, let chest = h["thorax"], let rChest = body.head["thorax"], let turn = g["thorax"] else { return [] }
+        func onBack(_ m: Double, _ angle: Double) -> V {
+            let row = (Self.bandHeight - LimbSkin.low) / LimbSkin.step
+            let far: Double = LimbSkin.between(LimbSkin.trunk, row, angle / 15, round: false) + BandKit.air
+            let a = angle * .pi / 180
+            return chest + turn * (V(-m * far * sin(a), -far * cos(a), Self.bandHeight) - rChest)
+        }
+        func half(_ s: String, _ m: Double, _ hand: V) -> [V] {
+            let round = [105.0, 120, 135, 150, 165].map { onBack(m, $0) }
+            let way = BandKit.route(from: hand, to: round[0], round: BandKit.arm(s, h), out: turn * V(-m * 0.5, 0, -1))
+            return way + round.dropFirst()
+        }
+        return half("r", 1, hands[0]) + [onBack(1, 180)] + half("l", -1, hands[1]).reversed()
     }
 
     /// How far toward the feet the hands go on their way down an incline, `most` in the middle and
@@ -527,10 +581,13 @@ struct BenchPressStaging: BodyStaging {
     /// The elbows of dumbbells, handles and bands are set right under the weight, as far as the
     /// angle between the upper arm and the trunk allows. A bar's grip is fixed, and its elbows
     /// already follow it.
-    var stacks: Bool {
+    var stacks: Bool { free && !squeeze }
+
+    /// Held in each hand on its own, so it can turn with the hand.
+    var free: Bool {
         switch load {
         case .barbell, .ezBar, .lever: return false
-        default: return !squeeze
+        default: return true
         }
     }
 
@@ -568,6 +625,19 @@ struct BenchPressStaging: BodyStaging {
         return short
     }
 
+    /// How far a bar at `bar` must go up to be 3.6 cm clear of the face and the skull.
+    private func faceRoom(_ bar: V, _ g: [String: M], _ h: [String: V]) -> Double {
+        guard let neck = h["neck"], let base = h["head"], let turn = g["head"], let rest = body.head["head"] else { return 0 }
+        var points: [V] = PullUpStaging.face.map { neck + turn * V(0, -$0.0, $0.1) }
+        points += BenchStagings.Skin.skull.map { base + turn * (V(0, $0.0, $0.1) - rest) }
+        let clear = 0.036
+        return points.map { p -> Double in
+            let aside = p.y - bar.y
+            guard abs(aside) < clear, p.z > bar.z - clear else { return 0 }
+            return max(0, p.z + (clear * clear - aside * aside).squareRoot() - bar.z)
+        }.max() ?? 0
+    }
+
     /// The pose as it is shown: on the floor, a mistake that drops the elbows stops higher.
     func shown(_ pose: JointPose) -> (frame: BodyFrame, holds: [(at: V, across: V)], elbow: Double) {
         let all = staged(pose)
@@ -582,8 +652,10 @@ struct BenchPressStaging: BodyStaging {
     }
 
     func frame(_ pose: JointPose) -> (body: BodyFrame, props: [PropPiece]) {
-        let (frame, holds, _, _, band, bells) = staged(pose)
+        let (frame, holds, _, board, band, bells) = staged(pose)
         var p: [PropPiece] = []
+        // The boards stand on the chest under the bar, along the breastbone.
+        if let board { p.append(Plan.box(board.at, (0.14, 0.38, stop), x: V(1, 0, 0), z: board.up, .wood)) }
         switch load {
         case .barbell:
             // One hand holds the bar at its middle.

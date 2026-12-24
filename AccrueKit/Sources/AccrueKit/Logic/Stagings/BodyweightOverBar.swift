@@ -30,6 +30,18 @@ struct OverBarStaging: BodyStaging {
     private(set) var barHeight = PullUpStaging.barHeight
     private(set) var fixed: [PropPiece] = []
 
+    /// A move that takes the shoulders from under the bar to over it, or back: its two postures, and
+    /// where the pelvis is in them, from the bar.
+    struct Rise: Sendable {
+        var low: JointPose, high: JointPose
+        var from: V, to: V
+    }
+    private(set) var rises: [Rise] = []
+    /// A pose is on the way of a `Rise` when no angle is further than this from it, degrees.
+    static let onWay = 6.0
+    /// The postures of the mistakes. A pull that stops too low hangs under the bar: it is not on the way over.
+    private(set) var stops: [JointPose] = []
+
     init?(_ guide: HowToGuide, _ body: Body3D, band: BarHangStaging.Band? = nil) {
         guard let r = body.grip("r", radius: Self.barRadius, square: 0.6),
               let l = body.grip("l", radius: Self.barRadius, square: 0.6) else { return nil }
@@ -45,12 +57,43 @@ struct OverBarStaging: BodyStaging {
         }
         if low < BarHangStaging.toesClear { barHeight += BarHangStaging.toesClear - low }
         fixed = BarHoldKit.bar(z: barHeight)
+        let faults = guide.steps.flatMap(\.mistakes).compactMap(\.pose)
+        stops = guide.keyframes.flatMap { key in faults.map { Figure.applying($0, to: key.pose) } }
+        for (one, two) in zip(guide.keyframes, guide.keyframes.dropFirst()) {
+            let a = frame(one.pose).body, b = frame(two.pose).body
+            guard let sa = a.heads["humerus.r"], let sb = b.heads["humerus.r"], let pa = a.heads["pelvis"], let pb = b.heads["pelvis"],
+                  (sa[2] < barHeight) != (sb[2] < barHeight) else { continue }
+            let bar = V(0, 0, barHeight), up = sa[2] < sb[2]
+            rises.append(up ? Rise(low: one.pose, high: two.pose, from: V(pa) - bar, to: V(pb) - bar)
+                : Rise(low: two.pose, high: one.pose, from: V(pb) - bar, to: V(pa) - bar))
+        }
     }
 
     func hold(_ s: String) -> V { V(s == "r" ? -Self.halfGrip : Self.halfGrip, 0, barHeight) }
 
+    /// Where the pelvis is on the way from under the bar to over it, and how far on that way the pose is (0 to
+    /// 1). The arms' angles alone would leave the body under the bar and then throw it over in one step.
+    func onTheWay(_ pose: JointPose) -> (root: V, share: Double)? {
+        func angle(_ p: JointPose, _ key: String) -> Double { p.angles[key] ?? 0 }
+        let arms = ["shoulderFlex", "elbowFlex", "trunk", "hipFlex", "shoulderAbd"]
+        if stops.contains(where: { stop in arms.allSatisfy { abs(angle(stop, $0) - angle(pose, $0)) < 1e-6 } }) { return nil }
+        for rise in rises {
+            let a = angle(rise.low, "shoulderFlex"), b = angle(rise.high, "shoulderFlex")
+            guard abs(a - b) > 20 else { continue }
+            let share = (angle(pose, "shoulderFlex") - a) / (b - a)
+            guard share > 0.001, share < 0.999 else { continue }
+            let near = ["elbowFlex", "trunk", "hipFlex", "shoulderAbd"].allSatisfy { key in
+                let from = angle(rise.low, key), to = angle(rise.high, key)
+                return abs(angle(pose, key) - (from + (to - from) * share)) < Self.onWay
+            }
+            if near { return (V(0, 0, barHeight) + mix(rise.from, rise.to, share), share) }
+        }
+        return nil
+    }
+
     func frame(_ pose: JointPose) -> (body: BodyFrame, props: [PropPiece]) {
         var g = body.rotations(pose)
+        let way = onTheWay(pose)
         let holds = ["r", "l"].map { HoldFit.Hold(side: $0, at: hold($0), across: V($0 == "r" ? -1 : 1, 0, 0)) }
         let bends = BarHoldKit.bends(pose)
         var bar = HoldFit.Rod(a: V(-0.66, 0, barHeight), b: V(0.66, 0, barHeight), radius: Self.barRadius)
@@ -60,8 +103,17 @@ struct OverBarStaging: BodyStaging {
             HoldFit.place(body, g, holds: holds, grips: grips, bends: bends,
                           balance: [V(0, 1, 0)], rods: [bar], away: V(0, 1, 0), give: Self.give)
         }
-        var root = placed()
-        if loaded {
+        var root = way?.root ?? placed()
+        if way != nil {
+            // The body goes round the bar behind it, not through it.
+            for _ in 0..<16 {
+                let h = body.place(g, root: root)
+                let deep = max(HoldFit.depth([bar], in: body.bulk(g, h, walls: false), clear: 0.004),
+                               HoldFit.faceDepth([bar], g, h, clear: 0.012))
+                if deep <= 0 { break }
+                root = root + V(0, deep + 0.002, 0)
+            }
+        } else if loaded {
             // Where the bar is level with the dip belt, the belt lies between it and the skin.
             let level = body.place(g, root: root)["pelvis"].map { $0.z + BarHoldKit.beltUp } ?? 0
             let near = min(1, max(0, (0.16 - abs(level - barHeight)) / 0.1))
@@ -76,7 +128,8 @@ struct OverBarStaging: BodyStaging {
             guard let grip = grips[hold.side], let shoulder = h["humerus.\(hold.side)"] else { continue }
             let m = hold.side == "r" ? 1.0 : -1.0
             // Under the bar the elbows point down and out; over it they point back.
-            let fallback = hold.at.z > shoulder.z ? thorax * V(-m * 0.5, -0.15, -1) : thorax * V(-m * 0.2, 1, 0)
+            let under = thorax * V(-m * 0.5, -0.15, -1), over = thorax * V(-m * 0.2, 1, 0)
+            let fallback = way.map { mix(under, over, $0.share) } ?? (hold.at.z > shoulder.z ? under : over)
             let pole = HoldFit.pole(hold.side, h, hold: hold.at, fallback: fallback)
             body.hold(hold.side, grip, at: hold.at, across: hold.across, pole: pole, &g, h)
         }

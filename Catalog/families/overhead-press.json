@@ -177,7 +177,7 @@
       "fix": "Bar low in the palm over the forearm.",
       "why": "The bar's weight bends the wrist instead of stacking on the forearm.",
       "pose": {
-        "wristExt": 52
+        "wristExt": 42
       },
       "detect": {
         "metric": "wristExt",
@@ -379,7 +379,7 @@
           "fix": "Bar low in the palm over the forearm.",
           "why": "The bar's weight bends the wrist instead of stacking on the forearm.",
           "pose": {
-            "wristExt": 52
+            "wristExt": 42
           },
           "detect": {
             "metric": "wristExt",
@@ -629,7 +629,7 @@
           "fix": "Bar low in the palm over the forearm.",
           "why": "The bar's weight bends the wrist instead of stacking on the forearm.",
           "pose": {
-            "wristExt": 52
+            "wristExt": 42
           },
           "detect": {
             "metric": "wristExt",
@@ -878,7 +878,7 @@
           "fix": "Bar low in the palm over the forearm.",
           "why": "The bar's weight bends the wrist instead of stacking on the forearm.",
           "pose": {
-            "wristExt": 52
+            "wristExt": 42
           },
           "detect": {
             "metric": "wristExt",
@@ -1128,7 +1128,7 @@
           "fix": "Bar low in the palm over the forearm.",
           "why": "The bar's weight bends the wrist instead of stacking on the forearm.",
           "pose": {
-            "wristExt": 52
+            "wristExt": 42
           },
           "detect": {
             "metric": "wristExt",
