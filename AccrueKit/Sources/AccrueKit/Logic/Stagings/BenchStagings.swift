@@ -238,9 +238,53 @@ enum BenchStagings {
             return (g, h)
         }
 
+        /// `settle` for a mistake that tips the body up (`lift`) or twists the trunk. The skin of
+        /// the back, the neck and the hips goes no deeper into the pad than it does in the same
+        /// pose without the mistake: the body rises onto the shoulder blade or the upper back
+        /// that carries it, and the head lies down again from there.
+        func settleOnSkin(_ pose: JointPose, lift: Double = 0) -> (g: [String: M], h: [String: V]) {
+            let twist = pose.angles["trunkRot"] ?? 0
+            var (g, h) = settle(pose, lift: lift)
+            guard lift != 0 || twist != 0 else { return (g, h) }
+            var plain = pose
+            plain.angles["trunkRot"] = 0
+            let flat = settle(plain)
+            /// The skin of `bones` that is deepest in the pad, over the pad's own width.
+            func deepest(_ bones: [String], _ g: [String: M], _ h: [String: V]) -> V? {
+                let half = kind == .floor ? 1.0 : Self.padWidth / 2 + 0.01
+                let skin = bones.flatMap { body.floorSkin($0, g, h) }.filter { abs($0.x) < half }
+                return skin.min { height($0) < height($1) }
+            }
+            let upper = ["thorax", "neck"]
+            guard let backAtRest = deepest(upper, flat.g, flat.h), let hipsAtRest = deepest(["pelvis"], flat.g, flat.h) else { return (g, h) }
+            // The shoulder blade of the lower arm stands out of the back further than the ribs do.
+            let blade = 0.02 * min(1, abs(twist) / 15)
+            for _ in 0..<6 {
+                guard let root = h["pelvis"], let back = deepest(upper, g, h), let seat = deepest(["pelvis"], g, h) else { break }
+                let backRise = height(backAtRest) + blade - height(back), hipRise = height(hipsAtRest) - height(seat)
+                if lift == 0 {
+                    // The hips stay down: the body tips about them until the lower shoulder blade is on the pad.
+                    let arm = max(0.2, (back - seat).dot(along))
+                    let up = M.x(atan2(backRise - hipRise, arm) * 180 / .pi)
+                    for (bone, own) in g { g[bone] = up * own }
+                    h = body.place(g, root: root + normal * hipRise)
+                } else {
+                    h = body.place(g, root: root + normal * backRise)
+                }
+            }
+            // The upper back slopes down to the neck when the hips lift: the chin comes to the chest.
+            // A twisted trunk does not take the head with it: the face still looks straight up.
+            let chest = g["thorax"]
+            if twist != 0 { g["thorax"] = flat.g["thorax"] }
+            restHead(&g, &h, most: 20 + 2.5 * max(0, lift), least: twist != 0 ? -12 : -30)
+            g["thorax"] = chest
+            return (g, h)
+        }
+
         /// Lays the head back until the skull rests on the pad, as far as the neck allows.
         /// `most` is how far the chin may come toward the chest to keep it there.
-        func restHead(_ g: inout [String: M], _ h: inout [String: V], most: Double = 20) {
+        /// `least` is how far it may go back.
+        func restHead(_ g: inout [String: M], _ h: inout [String: V], most: Double = 20, least: Double = -30) {
             guard let thorax = g["thorax"], let neck = h["neck"], let rNeck = body.head["neck"],
                   let rHead = body.head["head"] else { return }
             func gap(_ nod: Double) -> Double {
@@ -248,7 +292,7 @@ enum BenchStagings {
                 let turn = thorax * M.x(nod)
                 return Skin.skull.map { height(base + turn * (V(0, $0.0, $0.1) - rHead)) }.min() ?? 0
             }
-            var back = -30.0, forward = most
+            var back = least, forward = most
             if gap(back) > 0 {
                 forward = back
             } else if gap(forward) < 0 {

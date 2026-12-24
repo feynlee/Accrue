@@ -254,10 +254,6 @@ struct BenchPressStaging: BodyStaging {
                 pieces += CableKit.moved(station.pieces, turn: turn, by: base)
             }
         }
-        if boards > 0, let board = low.board {
-            // The boards stand on the chest under the bar, along the breastbone.
-            pieces.append(Plan.box(board.at, (0.14, 0.38, stop), x: V(1, 0, 0), z: board.up, .wood))
-        }
         fixed = pieces
     }
 
@@ -389,7 +385,8 @@ struct BenchPressStaging: BodyStaging {
         // On a ball or in a bridge the hips have nothing under them: hips folded more than the
         // keyframes have them sag toward the floor.
         let fold = max(0, min(1, ((pose.angles["hipFlex"] ?? hipFlex) - hipFlex) / 25))
-        var (g, h) = recline.settle(pose, lift: ball || bridge ? -14 * fold : 11 * rise)
+        var (g, h) = ball || bridge ? recline.settle(pose, lift: -14 * fold)
+            : roll != 0 ? recline.settle(pose, lift: 11 * rise) : recline.settleOnSkin(pose, lift: 11 * rise)
         if roll != 0 { rollOver(&g, &h, by: roll * Self.hipShare) }
         if let ballCentre { restHeadOnBall(&g, &h, centre: ballCentre) }
         let root = h["pelvis"] ?? V(0, 0, 0)
@@ -421,7 +418,11 @@ struct BenchPressStaging: BodyStaging {
                 // the floor.
                 var low = onChest(Self.barRadius + 0.006 + stop + (jm ? 0.12 * (1 - wide) : 0))
                 low = V(0, low.y, max(low.z, Self.plate + 0.01))
-                if stop > 0, !pins { board = (onChest(stop / 2), outOfChest) }
+                if stop > 0, !pins {
+                    // The boards stay on one place of the chest, and move with it.
+                    let place = V(0, -(Skin.front(touch) + stop / 2), touch)
+                    board = (chest + thorax * (place - rChest), outOfChest)
+                }
                 var bar = mix(top, mix(top, low, depth), u)
                 if closeGrip { bar = bar - V(0, underway(u, 0.045), 0) }
                 if let lever {
@@ -501,20 +502,34 @@ struct BenchPressStaging: BodyStaging {
         let elbow = ["r", "l"].compactMap { h["ulna.\($0)"]?.z }.min() ?? 1
         var band: [PropPiece] = []
         if load == .band {
-            // The band runs from each hand under the arm and round the upper back.
-            var corners: [V] = []
-            for (i, (s, m)) in [("r", 1.0), ("l", -1.0)].enumerated() where i < holds.count {
-                guard let joint = h["humerus.\(s)"] else { continue }
-                let hand = holds[i].at
-                let pit = joint + thorax * V(m * 0.03, 0.06, -0.09)
-                let corner = joint + thorax * V(m * 0.1, 0.14, -0.1)
-                band += [Plan.rod(hand, pit, 0.008, .accent), Plan.rod(pit, corner, 0.008, .accent),
-                         Plan.rod(hand - holds[i].across * 0.06, hand + holds[i].across * 0.06, 0.016, .dark)]
-                corners.append(corner)
+            for hold in holds {
+                band.append(Plan.rod(hold.at - hold.across * 0.06, hold.at + hold.across * 0.06, 0.016, .dark))
             }
-            if corners.count == 2 { band.append(Plan.rod(corners[0], corners[1], 0.008, .accent)) }
+            if holds.count == 2 { band += BandKit.pieces(bandWay(holds.map(\.at), g, h)) }
         }
         return (body.made(g, h, floor: 0), holds, elbow, board, band, bells)
+    }
+
+    /// The height on the back (standing, at rest) where the band lies: across the shoulder blades,
+    /// just under the armpits.
+    static let bandHeight = 1.22
+
+    /// The way of the band from the right hand to the left: down past the arm on the side of the
+    /// feet, under the armpit, and round the back on the skin, between the back and the bench.
+    func bandWay(_ hands: [V], _ g: [String: M], _ h: [String: V]) -> [V] {
+        guard hands.count == 2, let chest = h["thorax"], let rChest = body.head["thorax"], let turn = g["thorax"] else { return [] }
+        func onBack(_ m: Double, _ angle: Double) -> V {
+            let row = (Self.bandHeight - LimbSkin.low) / LimbSkin.step
+            let far: Double = LimbSkin.between(LimbSkin.trunk, row, angle / 15, round: false) + BandKit.air
+            let a = angle * .pi / 180
+            return chest + turn * (V(-m * far * sin(a), -far * cos(a), Self.bandHeight) - rChest)
+        }
+        func half(_ s: String, _ m: Double, _ hand: V) -> [V] {
+            let round = [105.0, 120, 135, 150, 165].map { onBack(m, $0) }
+            let way = BandKit.route(from: hand, to: round[0], round: BandKit.arm(s, h), out: turn * V(-m * 0.5, 0, -1))
+            return way + round.dropFirst()
+        }
+        return half("r", 1, hands[0]) + [onBack(1, 180)] + half("l", -1, hands[1]).reversed()
     }
 
     /// How far toward the feet the hands go on their way down an incline, `most` in the middle and
@@ -582,8 +597,10 @@ struct BenchPressStaging: BodyStaging {
     }
 
     func frame(_ pose: JointPose) -> (body: BodyFrame, props: [PropPiece]) {
-        let (frame, holds, _, _, band, bells) = staged(pose)
+        let (frame, holds, _, board, band, bells) = staged(pose)
         var p: [PropPiece] = []
+        // The boards stand on the chest under the bar, along the breastbone.
+        if let board { p.append(Plan.box(board.at, (0.14, 0.38, stop), x: V(1, 0, 0), z: board.up, .wood)) }
         switch load {
         case .barbell:
             // One hand holds the bar at its middle.
