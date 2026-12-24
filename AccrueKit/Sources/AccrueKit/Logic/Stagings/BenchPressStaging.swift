@@ -412,7 +412,8 @@ struct BenchPressStaging: BodyStaging {
             case .barbell, .ezBar, .lever:
                 // Arms straight: the bar over the shoulders.
                 let mid = (rs + ls) * 0.5
-                let reach = ["r", "l"].compactMap { s in grips[s].map { body.reach(s, $0, bend: 8) } }.reduce(0, +) / 2
+                let reaches: [Double] = ["r", "l"].compactMap { s in grips[s].map { body.reach(s, $0, bend: 8) } }
+                let reach: Double = reaches.reduce(0, +) / 2
                 let aside = halfGrip - abs(rs.x - ls.x) / 2
                 let top = V(0, mid.y, mid.z + max(0.01, reach * reach - aside * aside).squareRoot())
                 // The bottom: the bar just on the chest (or on the boards or pins above it, or

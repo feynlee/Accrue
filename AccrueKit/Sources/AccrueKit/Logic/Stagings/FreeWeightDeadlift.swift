@@ -857,7 +857,8 @@ struct FreeWeightTrapBarStaging: BodyStaging {
         // little in front of them (the arms `ahead` degrees from straight down at a 70° lean), so
         // the hips can sit above the knees. A trunk that leans back past upright (a mistake)
         // takes the shoulders only half as far behind it: the hips go forward the other half.
-        let bow = min(1, max(0, (pose.angles["trunk"] ?? 0) / 70)) * lead * .pi / 180
+        let leaning: Double = min(1, max(0, (pose.angles["trunk"] ?? 0) / 70))
+        let bow: Double = leaning * lead * .pi / 180
         let over = lifter.middle + max(0, trunk.mid.y) / 2 - down * sin(bow)
         // A mistake that lets the weight drift swings the handles forward of the shoulders; the
         // body stays where it was.
