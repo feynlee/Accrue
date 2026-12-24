@@ -208,6 +208,10 @@ a foot that moves in a straight line, and a mistake `pose` that is added to a le
 
 ## Hand off its handle (`let_go`)
 
+A mistake can also push the body or the weight into the equipment. The scan therefore uses the limits of `into_body`,
+`into_hand`, `into_foot` and `into_seat` in each mistake picture too (`mistake at Bottom`). It found the bar of nine Smith
+presses 5 to 8 cm inside the chest in "Elbows flare out". The self-test holds the pose before and after the correction (0748).
+
 A mistake picture bends the body, and the equipment can stay behind. The scan compares the mistake with the posture of
 the same name, and a move with the postures before and after it. A hand that holds the same piece there must also hold it here.
 
@@ -254,4 +258,5 @@ turns that plate level in its calculation, and then measures the foot as it meas
   drawn between the thighs often does too. Look before you change a pose.
 - **A step** under 8 cm looks like a slide.
 - **Not covered**: depth against the text, the side the rack stands on, whether name and
-  motion match. In mistake poses and in the moves between postures only these are checked: floor, limb, pad, line, wrist, fingers, palm, and for moves spin.
+  motion match. In mistake poses and in the moves between postures only these are checked: floor, limb, pad, line, wrist, fingers, palm, for mistakes also `into_body`,
+  `into_hand`, `into_foot` and `into_seat`, and for moves spin.
