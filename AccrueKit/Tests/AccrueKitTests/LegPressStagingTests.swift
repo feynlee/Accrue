@@ -300,4 +300,30 @@ struct LegPressStagingTests {
             }
         }
     }
+
+    /// The hands hold the grips and the band with an almost straight wrist: 45 degrees at most in all, and 25 to a side.
+    /// The palms face the body, and they do not turn while the legs work.
+    @Test func theWristsAreAlmostStraightAndTheHandsDoNotTurn() throws {
+        for id in Self.sleds + Self.levers + Self.lying + ["0760", "8142"] {
+            let frames = loop(try plan(id))
+            for s in ["r", "l"] {
+                var first: V?
+                for f in frames {
+                    let wrist = try joint(f.body, "hand.\(s)")
+                    let forearm = (wrist - (try joint(f.body, "ulna.\(s)"))).unit
+                    let index = try joint(f.body, "f2a.\(s)"), little = try joint(f.body, "f5a.\(s)")
+                    let hand = ((index + little) * 0.5 - wrist).unit, knuckles = (index - little).unit
+                    let bend: Double = acos(min(1, max(-1, forearm.dot(hand)))) * 180 / .pi
+                    let side: Double = asin(min(1, max(-1, forearm.dot(knuckles)))) * 180 / .pi
+                    #expect(bend < 45, "\(id) \(s) wrist \(bend) at \(f.t)")
+                    #expect(abs(side) < 25, "\(id) \(s) wrist to the side \(side) at \(f.t)")
+                    var palm = knuckles.cross(hand).unit
+                    if s == "l" { palm = palm * -1 }
+                    if id != "0760" { #expect(palm.x * (s == "r" ? 1 : -1) > 0.5, "\(id) \(s) palm away from the body") }
+                    #expect(palm.dot(first ?? palm) > 0.999, "\(id) \(s) hand turns at \(f.t)")
+                    if first == nil { first = palm }
+                }
+            }
+        }
+    }
 }

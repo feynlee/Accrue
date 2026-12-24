@@ -100,7 +100,7 @@ struct LegPressStaging: BodyStaging {
             let heading: Double = atan2(-m * (tip.x - ankle.x), -(tip.y - ankle.y)) * 180 / .pi
             flat[s] = M.x(-(90 + setup.rise)) * M.z(-m * (setup.turnout - heading))
             ankles[s] = hip + V(-m * setup.stance, 0, 0) + toes * setup.high
-            // A post beside each hip, square to the seat.
+            // A grip beside each hip, square to the back pad: the arm lies along the trunk, so the wrist is straight.
             handles[s] = hip + V(-m * 0.29, 0, 0) + push * 0.03 - toes * 0.02
         }
         self.flat = flat
@@ -297,7 +297,7 @@ struct LegPressStaging: BodyStaging {
         for (s, m) in Self.sides {
             guard let grip = grips[s], let at = handles[s] else { continue }
             if setup.drive == .smith { continue }
-            body.hold(s, grip, at: at, across: toes * -1, pole: V(-m * 0.5, 1, -0.6), &g, h)
+            body.hold(s, grip, at: at, across: rest.out * -1, pole: V(-m * 0.5, 1, -0.6), &g, h)
         }
         h = body.place(g, root: root)
         if setup.drive == .smith { FloorSupine(body).layHead(&g, &h, nod: 0, held: 0) }
@@ -316,7 +316,7 @@ struct LegPressStaging: BodyStaging {
             // The fists stay beside the upper chest; the elbows stay on the floor.
             let at = shoulder + V(-m * 0.06, -0.13, 0.2)
             hands[s] = at
-            body.hold(s, grip, at: at, across: V(0, -0.5, -1).unit, pole: V(-m * 1.0, -0.3, -0.7 + arch * 0.03), &g, h)
+            body.hold(s, grip, at: at, across: V(0, -1, -0.25).unit, pole: V(-m * 1.0, -0.3, -0.52 + arch * 0.02), &g, h)
         }
         h = body.place(g, root: root)
         FloorSupine(body).layHead(&g, &h, nod: 0, held: 0)
@@ -571,14 +571,14 @@ struct LegPressStaging: BodyStaging {
             }
         }
 
-        // A post beside each hip to hold on to.
+        // A grip beside each hip to hold on to, on a rod from the side of the back pad.
         for (s, m) in sides {
             guard let at = handles[s] else { continue }
-            p.append(Plan.rod(at - toes * 0.065, at + toes * 0.065, gripRadius, .dark))
-            let foot = at - toes * 0.065
-            let knee = foot - toes * 0.06 + V(m * 0.06, 0, 0)
-            p.append(Plan.rod(foot, knee, 0.012, .metal))
-            p.append(Plan.rod(knee, seat - toes * 0.02 + V(-m * 0.18, 0, 0), 0.012, .metal))
+            p.append(Plan.rod(at - rest.out * 0.065, at + rest.out * 0.065, gripRadius, .dark))
+            let depth: Double = (at - rest.hip).dot(rest.out) + MachineFit.back + 0.035
+            let foot = at - rest.out * depth
+            p.append(Plan.rod(at - rest.out * 0.065, foot, 0.012, .metal))
+            p.append(Plan.rod(foot, V(-m * 0.1, foot.y, foot.z), 0.012, .metal))
         }
         return p
     }

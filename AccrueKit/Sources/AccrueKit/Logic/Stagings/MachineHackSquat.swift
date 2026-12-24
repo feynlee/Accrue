@@ -109,9 +109,12 @@ struct MachineHackSquatStaging: BodyStaging {
     }
 
     /// Where each hand's grip is on the carriage, in the solved press: in front of the
-    /// shoulder pad, outside the shoulder.
+    /// shoulder pad, outside the shoulder. Lying down it is higher, beside the head.
     func grip(_ s: String, _ m: Double) -> V {
-        (shoulders[s] ?? press.rest.hip) + V(-m * 0.13, 0, 0) + press.rest.out * 0.2 + press.rest.up * 0.05
+        if padUp > 0.1 {
+            return (shoulders[s] ?? press.rest.hip) + V(-m * 0.13, 0, 0) + press.rest.out * 0.14 + press.rest.up * 0.17
+        }
+        return (shoulders[s] ?? press.rest.hip) + V(-m * 0.13, 0, 0) + press.rest.out * 0.2 + press.rest.up * 0.05
     }
 
     func frame(_ pose: JointPose) -> (body: BodyFrame, props: [PropPiece]) {
@@ -129,7 +132,8 @@ struct MachineHackSquatStaging: BodyStaging {
             body.plant("l", ankle: V(0.17, low.y - 0.20, body.ankleHeight), foot: .identity, pole: V(0.15, -0.3, 1), &g, h)
             h = body.place(g, root: root + move)
         }
-        var p = [rest.backPad(from: padUp > 0.1 ? -0.12 : 0.02, to: 0.6),
+        let raised = padUp > 0.1
+        var p = [rest.backPad(from: raised ? -0.12 : 0.02, to: 0.6),
                  rest.backPad(from: 0.62, to: 0.84, width: 0.26, thick: 0.07 + MachineFit.back - MachineFit.head,
                               proud: MachineFit.back - MachineFit.head)]
         let spineLow = rest.behind(0.05, 0.12), spineHigh = rest.behind(0.8, 0.12)
@@ -145,7 +149,10 @@ struct MachineHackSquatStaging: BodyStaging {
             p.append(Plan.rod(pad + rest.up * 0.04 + rest.out * 0.08 + V(-m * 0.06, 0, 0), at - rest.out * 0.07, 0.012, .metal))
             p.append(Plan.rod(at - rest.out * 0.07, at + rest.out * 0.07, Self.gripRadius, .dark))
             if let hand = grips[s] {
-                body.hold(s, hand, at: at + move, across: rest.out * -1, pole: V(-m * 0.6, 0.2, -1), &g, h)
+                // Lying down the elbows point to the feet, beside the ribs, so that the forearm is square to the
+                // grip. The palms face each other.
+                let elbow: V = raised ? rest.up * -1 + V(-m * 0.5, 0, 0) : V(-m * 0.6, 0.2, -1)
+                body.hold(s, hand, at: at + move, across: rest.out * (raised ? 1 : -1), pole: elbow, &g, h)
             }
             // The carriage's sleeve on its rail, and the plates it carries behind the pad.
             let sleeve = rest.behind(0.45, 0.12, x: m * Self.railX)
