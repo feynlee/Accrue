@@ -233,9 +233,10 @@ struct PlankLineStaging: BodyStaging {
 
         var whole = turned(turn)
         if swing != 0 {
-            // The feet go round, the shoulders stay.
+            // The feet go round, the shoulders stay over the hands.
             let middle = (shape.shoulder("r") + shape.shoulder("l")) * 0.5 - shape.pivot
-            let was = at + whole * middle
+            var was = at + whole * middle
+            was.x = 0
             whole = M.z(swing) * whole
             let shift = was - (at + whole * middle)
             at = at + V(shift.x, shift.y, 0)
@@ -371,7 +372,7 @@ struct PlankLineStaging: BodyStaging {
         if tap > 0, let other = h["humerus.\(o)"] {
             // The palm lies on the front of the other shoulder, beside the arm that carries the body.
             var out = start
-            body.press(s, press, at: other + thorax * V(-m * 0.02, -0.105, 0.045), fingers: thorax * V(m, 0, 0.5),
+            body.press(s, press, at: other + thorax * V(-m * 0.07, -0.105, 0.03), fingers: thorax * V(m, 0, 0.5),
                        normal: thorax * V(-m * 0.15, -1, 0.1), pole: thorax * V(-m * 0.5, -1.4, -0.9), &out, h)
             now = between(s, now, out, tap, 0.05, start, h, quick: true)
         }
@@ -397,7 +398,7 @@ struct PlankLineStaging: BodyStaging {
             body.hold(s, grip, at: self.load(pose), across: loadAxis(pose), pole: thorax * V(-m * 0.4, -0.3, -1), &out, h)
             now = between(s, now, out, load, 0.05, start, h, quick: true)
             if load < 1 { clear(s, &now, h) }
-        } else if free + toe + hip + tap > 0, !onWall {
+        } else if free + hip + tap > 0 || (toe > 0 && toe < 1), !onWall {
             clear(s, &now, h)
         }
         g = now

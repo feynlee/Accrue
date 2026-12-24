@@ -103,6 +103,7 @@ import Testing
             "lat-pulldown",
             "leg-press",
             "overhead-press",
+            "plank",
             "pull-up",
             "push-up",
             "row",

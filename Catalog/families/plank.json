@@ -10115,8 +10115,8 @@
           "elbowFlex": 2,
           "wristExt": 88,
           "handX": 20,
-          "handAhead": 0,
-          "footX": 12,
+          "handAhead": -6,
+          "footX": 10,
           "elbowUp": 60,
           "elbowDown": 100,
           "scapula": {
@@ -10127,37 +10127,41 @@
           "kneeFlex": 0,
           "sway": 0,
           "toFoot": 0,
-          "toFootL": 0
+          "toFootL": 0,
+          "trunkRot": 0,
+          "trunkSide": 0
         },
         {
           "t": 0.2,
           "phase": "Tap right",
-          "note": "The hips are high; the right hand touches the left foot; back straight, the left arm carries the body.",
+          "note": "The hips are high; the right hand touches the left foot; the chest turns a little; the left arm carries the body.",
           "refs": [
             "tomsguide-toe-taps",
             "trainwell-toe-touch"
           ],
-          "trunk": 128,
-          "hipFlex": 86,
-          "lumbar": 10,
-          "neck": 10,
+          "trunk": 137,
+          "hipFlex": 115,
+          "lumbar": 16,
+          "neck": 34,
           "shoulderFlex": 72,
           "shoulderAbd": 20,
           "elbowFlex": 2,
           "wristExt": 88,
           "handX": 20,
-          "handAhead": 0,
-          "footX": 12,
+          "handAhead": -6,
+          "footX": 10,
           "elbowUp": 60,
           "elbowDown": 100,
           "scapula": {
             "protraction": 0.35,
             "upRot": 14
           },
-          "kneeFlex": 4,
+          "kneeFlex": 13,
           "sway": 0,
           "toFoot": 1,
           "toFootL": 0,
+          "trunkRot": -26,
+          "trunkSide": 18,
           "ref": 0
         },
         {
@@ -10177,8 +10181,8 @@
           "elbowFlex": 2,
           "wristExt": 88,
           "handX": 20,
-          "handAhead": 0,
-          "footX": 12,
+          "handAhead": -6,
+          "footX": 10,
           "elbowUp": 60,
           "elbowDown": 100,
           "scapula": {
@@ -10189,37 +10193,41 @@
           "ref": 0,
           "sway": 0,
           "toFoot": 0,
-          "toFootL": 0
+          "toFootL": 0,
+          "trunkRot": 0,
+          "trunkSide": 0
         },
         {
           "t": 0.7,
           "phase": "Tap left",
-          "note": "The hips are high; the left hand touches the right foot; back straight, the right arm carries the body.",
+          "note": "The hips are high; the left hand touches the right foot; the chest turns a little; the right arm carries the body.",
           "refs": [
             "tomsguide-toe-taps",
             "trainwell-toe-touch"
           ],
-          "trunk": 128,
-          "hipFlex": 86,
-          "lumbar": 10,
-          "neck": 10,
+          "trunk": 137,
+          "hipFlex": 115,
+          "lumbar": 16,
+          "neck": 34,
           "shoulderFlex": 72,
           "shoulderAbd": 20,
           "elbowFlex": 2,
           "wristExt": 88,
           "handX": 20,
-          "handAhead": 0,
-          "footX": 12,
+          "handAhead": -6,
+          "footX": 10,
           "elbowUp": 60,
           "elbowDown": 100,
           "scapula": {
             "protraction": 0.35,
             "upRot": 14
           },
-          "kneeFlex": 4,
+          "kneeFlex": 13,
           "sway": 0,
           "toFoot": 0,
           "toFootL": 1,
+          "trunkRot": 26,
+          "trunkSide": -18,
           "ref": 0
         },
         {
@@ -10233,8 +10241,8 @@
           "elbowFlex": 2,
           "wristExt": 88,
           "handX": 20,
-          "handAhead": 0,
-          "footX": 12,
+          "handAhead": -6,
+          "footX": 10,
           "elbowUp": 60,
           "elbowDown": 100,
           "scapula": {
@@ -10245,7 +10253,9 @@
           "kneeFlex": 0,
           "sway": 0,
           "toFoot": 0,
-          "toFootL": 0
+          "toFootL": 0,
+          "trunkRot": 0,
+          "trunkSide": 0
         }
       ],
       "variations": [],
@@ -10338,8 +10348,8 @@
           "why": "Then you can only reach the knee.",
           "phase": "Tap right",
           "pose": {
-            "hipFlex": -34,
-            "trunk": -22
+            "hipFlex": -59,
+            "trunk": -28
           },
           "detect": {
             "metric": "hipFlex",
@@ -10358,8 +10368,8 @@
           "why": "The stretch and the lift of the hips go away.",
           "phase": "Tap right",
           "pose": {
-            "kneeFlex": 45,
-            "hipFlex": 18
+            "kneeFlex": 42,
+            "hipFlex": 8
           },
           "detect": {
             "metric": "kneeFlex",
@@ -13478,9 +13488,9 @@
           "neck": 4,
           "lumbar": 0,
           "ankleDorsi": 2,
-          "shoulderFlex": 12,
-          "shoulderAbd": 4,
-          "elbowFlex": 20,
+          "shoulderFlex": -12,
+          "shoulderAbd": 14,
+          "elbowFlex": 6,
           "wristExt": 0,
           "handX": 22,
           "elbowX": 20,
@@ -13507,9 +13517,9 @@
           "neck": 4,
           "lumbar": 0,
           "ankleDorsi": 2,
-          "shoulderFlex": 12,
-          "shoulderAbd": 4,
-          "elbowFlex": 20,
+          "shoulderFlex": -12,
+          "shoulderAbd": 14,
+          "elbowFlex": 6,
           "wristExt": 0,
           "handX": 22,
           "elbowX": 20,
@@ -13529,9 +13539,9 @@
           "neck": 4,
           "lumbar": 0,
           "ankleDorsi": 2,
-          "shoulderFlex": 12,
-          "shoulderAbd": 4,
-          "elbowFlex": 20,
+          "shoulderFlex": -12,
+          "shoulderAbd": 14,
+          "elbowFlex": 6,
           "wristExt": 0,
           "handX": 22,
           "elbowX": 20,
@@ -13637,9 +13647,9 @@
           "why": "The lower back carries too much load.",
           "phase": "Hold",
           "pose": {
-            "hipFlex": -11,
-            "lumbar": -16,
-            "trunk": -8
+            "hipFlex": -9,
+            "lumbar": -10,
+            "trunk": -2
           },
           "detect": {
             "metric": "hipLine",
