@@ -288,6 +288,24 @@ struct LegPressStagingTests {
         }
     }
 
+    /// In the alternate press the picture of a knee that falls in shows the leg that presses: the knee of the leg
+    /// that waits stays over its foot. A locked knee is straight, and it does not bend backward.
+    @Test func aMistakeShowsTheLegAndTheJointThatItNames() throws {
+        func picture(_ id: String, _ mistake: String) throws -> (fault: BodyFrame, right: BodyFrame) {
+            let plan = try plan(id)
+            let m = try #require(plan.guide.steps.flatMap(\.mistakes).first { $0.id == mistake }, "\(id) \(mistake)")
+            let t = try #require(plan.guide.keyframes.first { $0.phase == m.phase }).t
+            return (plan.frame(at: t, fault: try #require(m.pose)).body, plan.frame(at: t).body)
+        }
+        let cave = try picture("2287", "valgus")
+        #expect((try joint(cave.fault, "shin.l") - joint(cave.right, "shin.l")).length < 0.01)
+        #expect((try joint(cave.fault, "shin.r") - joint(cave.right, "shin.r")).length > 0.06)
+        for id in ["0739", "2267", "2287", "8142"] {
+            let k = try knee(try picture(id, "lockout").fault, "r")
+            #expect(k < 5, "\(id): \(k)")
+        }
+    }
+
     @Test func noMistakeGoesUnderTheFloor() throws {
         for id in ["8142", "0760"] {
             let plan = try plan(id)

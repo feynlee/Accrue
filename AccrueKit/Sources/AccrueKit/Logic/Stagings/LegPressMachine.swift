@@ -250,9 +250,15 @@ struct LegPressStaging: BodyStaging {
         let most = form.last?.angles["kneeFlex"] ?? 90
         let tilt: Double = setup.drive == .smith ? setup.tilt * min(1, max(0, bend / max(1, most))) : 0
         let heel: Double = setup.drive == .smith ? 0 : min(30, max(0, -off("ankleDorsi", pose) - 3))
-        // Knees go over the toes; knees that fall in point inside them.
-        let turn: Double = min(60, max(-30, setup.turnout + setup.kneesOut + off("hipAbd", pose) + off("hipRot", pose)))
-        let k: Double = turn * .pi / 180
+        // Knees go over the toes; knees that fall in point inside them. In an alternate press only the leg that
+        // presses can fall in: the other one waits, with its knee over its foot.
+        let caved: Double = off("hipAbd", pose) + off("hipRot", pose)
+        let least: Double = min(bend, pose.angles["kneeFlexL"] ?? bend)
+        func turn(_ s: String) -> Double {
+            let own: Double = s == "l" ? pose.angles["kneeFlexL"] ?? bend : bend
+            let waits = setup.split && own > least + 1
+            return min(60, max(-30, setup.turnout + setup.kneesOut + (waits ? 0 : caved))) * .pi / 180
+        }
         var travel: [String: Double] = [:]
         let offRight: Double = setup.single ? 0 : pose.angles["footOff"] ?? 0
         let offLeft: Double = setup.single ? 1 : pose.angles["footOffL"] ?? 0
@@ -276,6 +282,7 @@ struct LegPressStaging: BodyStaging {
             guard let from = ankles[s], let hip = h["femur.\(s)"] else { continue }
             let t = travel[s] ?? 0, up = away[s] ?? 0
             let f = foot(s, heel: heel, tilt: tilt)
+            let k = turn(s)
             var ankle = from + f.move + push * t - toes * drop(t)
             var turned = f.turn
             var pole = toes * cos(k) + V(-m * sin(k), 0, 0)

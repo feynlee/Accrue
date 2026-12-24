@@ -193,7 +193,8 @@
         "bad": "< 60"
       },
       "refs": [
-        "barbend-legpress"
+        "nasm-legpress",
+        "martinfuentes2020"
       ]
     }
   ],
@@ -428,7 +429,8 @@
             "bad": "< 60"
           },
           "refs": [
-            "barbend-legpress"
+            "nasm-legpress",
+            "martinfuentes2020"
           ]
         }
       ],
@@ -2041,7 +2043,7 @@
       "id": "seated",
       "name": "Seated leg press",
       "match": "^lever (seated( horizontal)?|horizontal) leg press( v\\. 2)?$",
-      "change": "You sit upright and press the plate straight ahead. The plate hangs on a lever with two equal arms, so it keeps its angle.",
+      "change": "You sit upright and press the plate straight ahead. The plate moves on a lever with two arms.",
       "refs": [
         "ace-legpress",
         "puregym-seatedlegpress",
@@ -3223,7 +3225,7 @@
           "ankleDorsi": 16,
           "shoulderFlex": -10,
           "elbowFlex": 25,
-          "note": "Push through the whole foot. The plate moves on a small arc and keeps its angle.",
+          "note": "Push through the whole foot. The plate moves on a small arc.",
           "refs": [
             "fitwill-8375",
             "nasm-legpress"
@@ -4124,7 +4126,7 @@
           "why": "A locked knee takes strain on the joint.",
           "phase": "Legs long",
           "pose": {
-            "kneeFlex": -18
+            "kneeFlex": -10
           },
           "detect": {
             "metric": "kneeFlex",
