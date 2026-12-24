@@ -416,8 +416,12 @@ struct PushUpStaging: BodyStaging {
             let closed = hand == .across || hand == .along
             return (s, closed && grips[s] != nil ? body.reach(s, grips[s]!, bend: max(3, bend)) : body.armSpan(s, bend: bend))
         })
+        let rolls = abs(pose.angles["roll"] ?? 0) > 0.01
         let weight = Dictionary(uniqueKeysWithValues: sides.map { (s: String) -> (String, Double) in
-            (s, (1 - min(1, max(0, key("free", s)))) * key("drive", s, 1) * (1 - 0.99 * stepping(pose, s)))
+            // A body that rolls to its side leaves the hand that comes up at once. If that arm still carried, the
+            // shoulders would go down and forward past the other hand.
+            let free = min(1, max(0, key("free", s))) * (rolls ? 4 : 1)
+            return (s, (1 - min(1, free)) * key("drive", s, 1) * (1 - 0.99 * stepping(pose, s)))
         })
         let sway = key("sway") / 100
         let long = max(0.3, (shape.shoulder("r") - shape.pivot).length)
