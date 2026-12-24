@@ -2346,8 +2346,8 @@
           "fix": "Tighten your abs and keep your ribs down.",
           "why": "The lower back takes load that your trunk muscles must hold.",
           "pose": {
-            "lumbar": -22,
-            "trunk": -6
+            "lumbar": -34,
+            "trunk": 8
           },
           "phase": "Top",
           "detect": {
@@ -2754,8 +2754,8 @@
           "fix": "Tighten your abs and keep your ribs down.",
           "why": "The lower back takes load that your trunk muscles must hold.",
           "pose": {
-            "lumbar": -22,
-            "trunk": -6
+            "lumbar": -34,
+            "trunk": 8
           },
           "phase": "Top",
           "detect": {
@@ -3351,8 +3351,8 @@
           "fix": "Tighten your abs and keep your ribs down.",
           "why": "The lower back takes load that your trunk muscles must hold.",
           "pose": {
-            "lumbar": -22,
-            "trunk": -6
+            "lumbar": -34,
+            "trunk": 8
           },
           "phase": "Top",
           "detect": {
@@ -3548,8 +3548,8 @@
           "fix": "Tighten your abs and keep your ribs down.",
           "why": "The lower back takes load that your trunk muscles must hold.",
           "pose": {
-            "lumbar": -22,
-            "trunk": -6
+            "lumbar": -34,
+            "trunk": 8
           },
           "phase": "Top",
           "detect": {
@@ -3745,8 +3745,8 @@
           "fix": "Tighten your abs and keep your ribs down.",
           "why": "The lower back takes load that your trunk muscles must hold.",
           "pose": {
-            "lumbar": -22,
-            "trunk": -6
+            "lumbar": -34,
+            "trunk": 8
           },
           "phase": "Top",
           "detect": {
@@ -4346,8 +4346,8 @@
           "fix": "Tighten your abs and keep your ribs down.",
           "why": "The lower back takes load that your trunk muscles must hold.",
           "pose": {
-            "lumbar": -22,
-            "trunk": -6
+            "lumbar": -34,
+            "trunk": 8
           },
           "phase": "Top",
           "detect": {
@@ -4551,8 +4551,8 @@
           "fix": "Tighten your abs and keep your ribs down.",
           "why": "The lower back takes load that your trunk muscles must hold.",
           "pose": {
-            "lumbar": -22,
-            "trunk": -6
+            "lumbar": -34,
+            "trunk": 8
           },
           "phase": "Top",
           "detect": {
@@ -5158,8 +5158,8 @@
           "fix": "Tighten your abs and keep your ribs down.",
           "why": "The lower back takes load that your trunk muscles must hold.",
           "pose": {
-            "lumbar": -22,
-            "trunk": -6
+            "lumbar": -34,
+            "trunk": 8
           },
           "phase": "Top",
           "detect": {
@@ -5958,8 +5958,8 @@
           "fix": "Tighten your abs and keep your ribs down.",
           "why": "The lower back takes load that your trunk muscles must hold.",
           "pose": {
-            "lumbar": -22,
-            "trunk": -6
+            "lumbar": -34,
+            "trunk": 8
           },
           "phase": "Top",
           "detect": {
@@ -15756,8 +15756,8 @@
           "fix": "Tighten your abs and keep your ribs down.",
           "why": "The lower back takes load that your trunk muscles must hold.",
           "pose": {
-            "lumbar": -22,
-            "trunk": -6
+            "lumbar": -34,
+            "trunk": 8
           },
           "phase": "Top",
           "detect": {
@@ -18441,8 +18441,9 @@
           "fix": "Tighten your abs and your glutes. Keep one straight line.",
           "why": "The lower back takes the load that your trunk muscles must hold.",
           "pose": {
-            "hipFlex": -14,
-            "lumbar": -10
+            "hipFlex": -20,
+            "lumbar": -14,
+            "trunk": -16
           },
           "phase": "Straight",
           "detect": {
@@ -19549,8 +19550,8 @@
           "fix": "Tighten your abs and keep your ribs down.",
           "why": "The lower back takes load that your trunk muscles must hold.",
           "pose": {
-            "lumbar": -22,
-            "trunk": -6
+            "lumbar": -34,
+            "trunk": 8
           },
           "phase": "Top",
           "detect": {
