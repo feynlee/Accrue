@@ -30,8 +30,6 @@ struct CablePullThroughStaging: BodyStaging {
     /// Kneeling, the groin is only some 45 cm up: the pulley is at the bottom of its mast and a
     /// little nearer, and the hands a little further forward, so the rope passes under the groin.
     static let kneelBehind = 0.85, kneelPulley = 0.09, kneelGroin = 0.21, kneelDrawn = 32.0
-    /// How much higher than the shared kneeling posture the shins lie, so their skin is on the floor.
-    static let shinUp = 0.034
     /// How much the groin presses the kneeling lifter's rope down, at its swivel.
     static let kneelPress = 0.04
     /// How far under the hip joints the band passes the groin, and how far from the middle each strand is there.
@@ -115,14 +113,18 @@ struct CablePullThroughStaging: BodyStaging {
         guard let kr = rel["shin.r"], let kl = rel["shin.l"], let rKnee = body.head["shin.r"],
               let rAnkle = body.head["foot.r"] else { return footing.settle(body, pose) }
         let knees = (kr + kl) * 0.5
-        let root = V(0, 0, PostureStaging.kneePad + Self.shinUp) - knees
+        let sat = ((rel["femur.r"] ?? knees) + (rel["femur.l"] ?? knees)) * 0.5 - knees
+        let pad = PostureStaging.kneeHeight(back: sat.y)
+        let root = V(0, 0, pad) - knees
         let h = body.place(g, root: root)
         let shin = (rAnkle - rKnee).length
-        let back = max(0.05, shin * shin - pow(PostureStaging.kneePad - PostureStaging.instep, 2)).squareRoot()
+        let reach: Double = max(0.05, shin * shin - pow(pad - PostureStaging.instep, 2)).squareRoot()
         for s in ["r", "l"] {
             guard let knee = h["shin.\(s)"] else { continue }
-            let ankle = V(knee.x, knee.y + back, PostureStaging.instep + Self.shinUp)
-            body.plant(s, ankle: ankle, foot: M.x(PostureStaging.footOver), pole: V(0, -1, -1), &g, h)
+            let ankle = V(knee.x, knee.y + reach, PostureStaging.instep)
+            // The knee stays on its place while the hips sit back: it does not slide in or sink.
+            let hip = h["femur.\(s)"] ?? knee
+            body.plant(s, ankle: ankle, foot: M.x(PostureStaging.footOver), pole: (knee - (hip + ankle) * 0.5).unit, &g, h)
         }
         return (g, body.place(g, root: root), root)
     }

@@ -73,7 +73,7 @@ They are in `LIMITS` at the top of `scan_poses.py`. They are working limits, not
 | balance_pct: body and load along the feet | outside 25-75 % | outside 10-90 % |
 | slide: planted foot moves between postures (8 cm and more is noted as a step) | 1 cm | 2.5 cm |
 | float: nothing touches floor or equipment | 1.5 | 3 |
-| heel: heel up, toes down (off when a note says so) | 1.5 | 3 |
+| heel: heel up, toes down (off when a note says so, and for a kneeling foot that lies on its instep) | 1.5 | 3 |
 | cave: knee inside its foot, knee bent over 40 | 4 | 8 |
 | knee_out: knee outside its foot | 10 | 20 |
 | ankle: shin forward over a planted sole | 45 deg | 50 deg |

@@ -277,7 +277,10 @@ def measure():
                             g = min(g, max(0.0, float(-depth(p, part).max())))
                     gap[nm] = g
                 r["heel_gap." + s], r["ball_gap." + s] = r1(gap["heel"]), r1(gap["ball"])
-                planted = flat and r1(gap["heel"]) < 10 and r1(gap["ball"]) <= LIMITS["planted"] and abs(toe[2] - at[2]) < 0.12 and at[2] - fv[:, 2].min() > 0.04
+                # Kneeling, the foot lies on its instep: the toes point away from the knee, as the shin does. It
+                # does not stand, so the checks of a planted foot do not apply. The floor check still does.
+                lies = r["shin." + s] > 60 and float((toe - at)[:2] @ shin[:2]) > 0
+                planted = not lies and flat and r1(gap["heel"]) < 10 and r1(gap["ball"]) <= LIMITS["planted"] and abs(toe[2] - at[2]) < 0.12 and at[2] - fv[:, 2].min() > 0.04
                 r["planted." + s] = bool(planted)
                 mid = at + ax * (along.max() + along.min()) / 2
                 r["foot." + s] = [r1(mid[0]), r1(mid[1]), r1(fv[:, 2].min())]

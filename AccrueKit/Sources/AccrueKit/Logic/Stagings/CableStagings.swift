@@ -4,6 +4,8 @@ import Foundation
 /// Each exercise is staged as BodyStaging describes: the equipment first, the body fitted to it.
 enum CableStagings {
     static func make(_ guide: HowToGuide, _ body: Body3D) -> (any BodyStaging)? {
+        // Cable, band and lever pulldowns share one station.
+        if guide.familyID == "lat-pulldown" { return PulldownStations.make(guide, body) }
         guard guide.equipment == "cable-stack" else { return nil }
         let name = guide.exerciseName
         let said = words(name)
@@ -39,30 +41,6 @@ enum CableStagings {
             }
             return StandingCableStaging(guide, body, handle: said.contains("sz") || said.contains("ez") ? .ezBar : .bar,
                                         underhand: !said.contains("reverse"), close: said.contains("close"), on: seat)
-        case "lat-pulldown" where guide.subtypeID == "kneeling":
-            // On both knees under a high wheel, one arm pulling a stirrup down beside the shoulder.
-            guard ["cable kneeling one arm lat pulldown", "cable kneeling single lat pulldown"].contains(name) else { return nil }
-            return SeatedRowGripStaging(guide, body, handle: .single, seat: .knees, from: .overhead)
-        case "lat-pulldown":
-            // Seated at the pulldown machine with both hands on one handle, pulling it down in
-            // front of the face: only the names that say no more than the grip. Behind the neck,
-            // one arm, ropes, twists, kneeling and the floor are other pictures.
-            guard guide.subtypeID == nil,
-                  said.isSubset(of: ["cable", "bar", "lateral", "lat", "pulldown", "pro", "wide", "grip", "close", "front",
-                                     "underhand", "reverse", "narrow", "twin", "handle", "parallel", "neutral", "with",
-                                     "v", "full", "range", "of", "motion"]) else { return nil }
-            let narrow = said.contains("narrow") || said.contains("close"), wide = said.contains("wide")
-            if said.contains("v") {
-                return PulldownGripStaging(guide, body, grip: .neutral, handle: .vHandle, halfGrip: 0)
-            }
-            if said.contains("neutral") || said.contains("parallel") {
-                return PulldownGripStaging(guide, body, grip: .neutral, handle: .parallelBar, halfGrip: wide ? 0.32 : narrow ? 0.14 : 0.22)
-            }
-            if said.contains("underhand") || said.contains("reverse") {
-                return PulldownGripStaging(guide, body, grip: .under, handle: .latBar, halfGrip: narrow ? 0.1 : wide ? 0.3 : 0.19)
-            }
-            return PulldownGripStaging(guide, body, grip: .over, handle: .latBar,
-                                       halfGrip: narrow ? 0.12 : wide ? 0.41 : PulldownStaging.halfGrip)
         case "row":
             // Seated on the row bench with the feet on the plates and both hands on one handle
             // from the low pulley. High pulleys, the floor, one arm, twists, standing and

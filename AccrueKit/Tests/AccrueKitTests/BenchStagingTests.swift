@@ -268,6 +268,22 @@ struct BenchStagingTests {
         }
     }
 
+    /// The kneeling press kneels tall: the knees on the floor under the hips, the toes tucked, the heels up.
+    @Test func kneelingPressTucksItsToes() throws {
+        let g = try guide("4684")
+        let staging = try #require(BenchUprightStaging(g, body))
+        for pose in poses(g, steps: 8) {
+            let f = staging.solve(pose).0
+            for s in ["r", "l"] {
+                let hip = try at(f, "femur.\(s)"), knee = try at(f, "shin.\(s)")
+                let ankle = try at(f, "foot.\(s)"), toes = try at(f, "toes.\(s)")
+                #expect(abs(knee.z - PostureStaging.kneePad) < 0.005, "\(s) knee \(knee.z)")
+                #expect(abs(knee.y - hip.y) < 0.02, "\(s) hips not over the knees")
+                #expect(ankle.z > 0.12 && toes.z < 0.03, "\(s) heel \(ankle.z), toes \(toes.z)")
+            }
+        }
+    }
+
     /// A suspension press pivots on fixed toes, each strap keeps its length, and each strap runs
     /// clear of the shoulders, the neck and the head (the close-grip press, 1111, is pending).
     @Test func suspensionPressPivotsOnItsToesWithTheStrapsClear() throws {

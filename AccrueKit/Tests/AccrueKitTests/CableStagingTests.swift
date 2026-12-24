@@ -90,7 +90,6 @@ struct CableStagingTests {
         #expect(try (kind("cable one arm curl") as? StandingCableStaging)?.handle == .stirrup)
         #expect(try (kind("cable reverse one arm curl") as? StandingCableStaging)?.underhand == false)
         #expect(try (kind("cable kneeling one arm row") as? SeatedRowGripStaging)?.handle == .single)
-        #expect(try (kind("cable kneeling one arm lat pulldown") as? SeatedRowGripStaging)?.from == .overhead)
         #expect(try (kind("cable standing single arm fly") as? CableFlyStaging)?.oneArm == true)
         // Lying and incline curls.
         #expect(try (kind("cable lying bicep curl") as? StandingCableStaging)?.footing.lies == true)
@@ -107,23 +106,18 @@ struct CableStagingTests {
         #expect(try (kind("cable seated face pull (with rope)") as? FacePullStaging)?.footing.support == .seat(back: false))
         #expect(try (kind("cable half kneeling face pull") as? FacePullStaging)?.footing.support == .kneel(half: true))
         #expect(try kind("cable standing fly") is CableFlyStaging)
-        #expect(try (kind("cable wide grip lat pulldown") as? PulldownGripStaging)?.grip == .over)
-        #expect(try (kind("cable underhand pulldown") as? PulldownGripStaging)?.grip == .under)
-        #expect(try (kind("cable lateral pulldown with v-bar") as? PulldownGripStaging)?.handle == .vHandle)
-        #expect(try (kind("cable wide neutral grip pulldown") as? PulldownGripStaging)?.handle == .parallelBar)
         #expect(try (kind("cable seated wide-grip row") as? SeatedRowGripStaging)?.handle == .barOver)
         #expect(try (kind("cable rope seated row") as? SeatedRowGripStaging)?.handle == .rope)
         #expect(try (kind("cable rope crossover seated row") as? SeatedRowGripStaging)?.handle == .rope)
         #expect(try kind("cable low seated row") is SeatedRowStaging)
         // The starters keep their own stagings.
-        #expect(try kind("cable pulldown") is PulldownStaging)
         #expect(try kind("cable seated row") is SeatedRowStaging)
         // One arm, lying, kneeling, behind the neck, other pulleys and other equipment are other pictures.
         for name in ["cable one arm side triceps pushdown", "cable incline pushdown", "cable kneeling triceps extension",
                      "cable overhead triceps extension (rope attachment)", "cable kickback", "cable one arm inner biceps curl",
                      "cable preacher curl", "cable drag curl", "cable seated unilateral bicep curl", "cable lying face pull",
-                     "cable standing one arm face pull", "band face pull", "cable rear pulldown", "cable one arm lat pulldown",
-                     "cable lateral pulldown (with rope attachment)", "band kneeling pulldown", "cable front seated row", "cable decline seated wide-grip row",
+                     "cable standing one arm face pull", "band face pull",
+                     "cable front seated row", "cable decline seated wide-grip row",
                      "cable standing row (v-bar)", "cable seated one arm alternate row", "cable kneeling leaning forward one arm row",
                      "cable low fly", "cable upper chest crossovers", "cable decline fly", "cable single arm bear fly", "cable one arm incline press",
                      "cable press on exercise ball", "cable shoulder press", "cable seated crunch", "cable incline close grip curl", "cable seated overhead curl", "cable incline skull crusher",
@@ -296,8 +290,8 @@ struct CableStagingTests {
     // MARK: One arm
 
     /// Curls 0190, 4838 and 1413, seated rows 10112, 1205 and 9875, kneeling rows 5369,
-    /// 10667 and 0193, kneeling pulldowns 4948 and 5581.
-    @Test(arguments: ["0190", "4838", "1413", "10112", "1205", "9875", "5369", "10667", "0193", "4948", "5581"])
+    /// 10667 and 0193.
+    @Test(arguments: ["0190", "4838", "1413", "10112", "1205", "9875", "5369", "10667", "0193"])
     func oneArmWorksWhileTheOtherHangs(_ id: String) throws {
         let g = try guide(id)
         let made = try #require(Stagings.make(g, body))
@@ -490,37 +484,7 @@ struct CableStagingTests {
         #expect(plates(plan.frame(at: 0.4).props) > plates(plan.frame(at: 0).props) + 0.4)
     }
 
-    // MARK: Pulldown and seated row, the other grips
-
-    /// 2291 wide, 1047 close, 0245 palms up, 10503 palms up and narrow, 7583 and 4217 palms
-    /// facing on the parallel bar, 2616 the close V handle.
-    @Test(arguments: ["2291", "1047", "0245", "10503", "7583", "4217", "2616"])
-    func pulldownGripsBringTheHandleToTheChest(_ id: String) throws {
-        let (g, staging): (HowToGuide, PulldownGripStaging) = try staging(id)
-        let first = staging.solve(Figure.smooth(g.keyframes, at: 0))
-        var bars: [V] = []
-        for (i, pose) in poses(g).enumerated() {
-            let (f, bar) = staging.solve(pose)
-            var hands: [String: V] = [:], across: [String: V] = [:]
-            for (s, m) in [("r", 1.0), ("l", -1.0)] {
-                hands[s] = bar + V(-m * staging.halfGrip, 0, 0)
-                across[s] = staging.line(m, thorax: .identity).across
-            }
-            for d in try knuckles(f, hands: hands, across: across) { #expect(d < 0.06, "\(id) frame \(i): \(d)") }
-            // Seated: the hips and the feet never move.
-            #expect(f.heads["pelvis"] == first.frame.heads["pelvis"])
-            let ankle = try point(f, "foot.r"), was = try point(first.frame, "foot.r")
-            #expect(abs(ankle.z - was.z) < 0.005)
-            if i <= 24 { bars.append(bar) }
-        }
-        // Down by more than half a metre, to below the chin and in front of the chest.
-        let squeeze = staging.solve(Figure.smooth(g.keyframes, at: 0.5))
-        let neck = try point(squeeze.frame, "neck")
-        #expect(bars[0].z - squeeze.bar.z > 0.5)
-        #expect(squeeze.bar.z < neck.z && squeeze.bar.y < neck.y)
-        let plan = PropPlan(guide: g, body: body)
-        #expect(plates(plan.frame(at: 0.5).props) > plates(plan.frame(at: 0).props) + 0.4)
-    }
+    // MARK: Seated row, the other grips
 
     /// 0218 wide bar, 3233 palms up, 1323 rope.
     /// Then the high rows 0213, 0208, 1321 and on the knees 0167, the floor rows 0160, 3357, the bent bar 1238.
