@@ -35,11 +35,16 @@ struct CalfStance: Sendable {
         var tilt: Double? = nil
         /// How far the sole turns to face outward (+) or inward (-), about the ball of the foot.
         var roll = 0.0
+        /// How far the front of the foot is up, with the heel on the ground.
+        var toesUp = 0.0
         /// How far the knee points outward.
         var out = 8.0
         /// Which way the knee points, when it is not forward.
         var pole: V? = nil
     }
+
+    /// How far behind the ankle joint the heel rests on the ground when the toes come up.
+    static let heel = 0.03
 
     let body: Body3D
 
@@ -53,8 +58,15 @@ struct CalfStance: Sendable {
     }
 
     /// The ankle and the foot for a heel that is `tilt` degrees up on the ball of the foot.
-    private func footing(_ leg: Leg, _ tilt: Double) -> (ankle: V, foot: M) {
-        let f = leg.print, up = body.lifted(f, heel: tilt)
+    func footing(_ leg: Leg, _ tilt: Double) -> (ankle: V, foot: M) {
+        let f = leg.print
+        if leg.toesUp != 0 {
+            // The foot turns on the back of the heel, which rests on the ground behind the ankle.
+            let heel = V(f.ankle.x, f.ankle.y, f.ankle.z - body.ankleHeight) - f.toe * Self.heel
+            let turn = M.axis(V(0, 0, 1).cross(f.toe), -leg.toesUp)
+            return (heel + turn * (f.ankle - heel), turn * f.turn)
+        }
+        let up = body.lifted(f, heel: tilt)
         guard leg.roll != 0 else { return up }
         let turn = M.axis(f.toe, (f.side == "r" ? -1 : 1) * leg.roll)
         return (f.ball + turn * (up.ankle - f.ball), turn * up.foot)
@@ -67,7 +79,7 @@ struct CalfStance: Sendable {
             let s = leg.print.side, m = s == "r" ? 1.0 : -1.0, a = leg.out * .pi / 180
             let at = footing(leg, tilt)
             body.plant(s, ankle: at.ankle, foot: at.foot, pole: leg.pole ?? V(-m * sin(a), -cos(a), 0), &g, h)
-            g["toes.\(s)"] = leg.print.turn
+            g["toes.\(s)"] = leg.toesUp != 0 ? at.foot : leg.print.turn
         }
         return body.place(g, root: root)
     }

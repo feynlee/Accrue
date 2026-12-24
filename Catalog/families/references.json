@@ -4073,7 +4073,7 @@
   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10753835/"
  },
  "larsen2025calf": {
-  "cite": "Larsen S et al. Past-failure lengthened partials in the standing single-leg calf raise. Front Psychol. 2025;16:1494323.",
+  "cite": "Larsen S et al. Resistance training beyond momentary failure: the effects of past-failure partials on muscle hypertrophy in the gastrocnemius. Front Psychol. 2025;16:1494323.",
   "url": "https://www.frontiersin.org/articles/10.3389/fpsyg.2025.1494323/full"
  },
  "nunes2020calf": {
@@ -4081,7 +4081,7 @@
   "url": "https://pubmed.ncbi.nlm.nih.gov/32735428/"
  },
  "jeong2021heel": {
-  "cite": "Heel height and ankle movement in one-leg and two-leg heel raises: controls and patients. PMC8280925.",
+  "cite": "Jeong J et al. Heel height and ankle movement in one-leg and two-leg heel raises. Phys Ther. 2021. PMC8280925.",
   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8280925"
  },
  "heelrise-pmc4022004": {
@@ -4171,5 +4171,105 @@
  "cybex-vr3calf": {
   "cite": "Cybex. 12120 VR3 calf owner's manual, page 14. Accessed 2026-12-24.",
   "url": "https://www.manualsdir.com/manuals/762832/cybex-12120-vr3-calf.html?page=14"
+ },
+ "hinge-tibialis": {
+  "cite": "Hinge Health. Tibialis raises: how to do them. Accessed 2026-12-24.",
+  "url": "https://www.hingehealth.com/resources/articles/tibialis-raises"
+ },
+ "fitbod-trxcalf": {
+  "cite": "Fitbod. TRX calf raise. Accessed 2026-12-24.",
+  "url": "https://fitbod.me/exercises/trx-calf-raise"
+ },
+ "fitwill-1154": {
+  "cite": "Fitwill. Suspender calf raise. Accessed 2026-12-24.",
+  "url": "https://fitwill.app/exercise/1154/suspender-calf-raise/"
+ },
+ "rehabhero-splitcalf": {
+  "cite": "Rehab Hero. Split squat calf raise. Accessed 2026-12-24.",
+  "url": "https://rehabhero.ca/exercise/split-squat-calf-raise"
+ },
+ "sic-lungeheel": {
+  "cite": "Sports Injury Clinic. Heel raise in lunge. Accessed 2026-12-24.",
+  "url": "https://www.sportsinjuryclinic.net/rehabilitation-exercises/heel-raise-in-lunge"
+ },
+ "bb-smithreverse": {
+  "cite": "Bodybuilding.com. Smith machine reverse calf raises. Accessed 2026-12-24.",
+  "url": "https://www.bodybuilding.com/exercises/smith-machine-reverse-calf-raises"
+ },
+ "strengthlog-tibialis": {
+  "cite": "StrengthLog. Tibialis raise. Accessed 2026-12-24.",
+  "url": "https://www.strengthlog.com/tibialis-raise/"
+ },
+ "strengthlog-kbtibialis": {
+  "cite": "StrengthLog. Kettlebell tibialis raise. Accessed 2026-12-24.",
+  "url": "https://www.strengthlog.com/kettlebell-tibialis-raise/"
+ },
+ "hoist-rotary": {
+  "cite": "Hoist Fitness. RS-2415 rotary calf: product page. Accessed 2026-12-24.",
+  "url": "https://hoistfitness.com/pages/rs-2415-rotary-calf"
+ },
+ "cybex-vr2calf": {
+  "cite": "Cybex. VR2 owner's manual: rotary calf, page 52. Accessed 2026-12-24.",
+  "url": "https://www.manualslib.com/manual/1231311/Cybex-Vr2.html?page=52"
+ },
+ "lifefitness-tibia": {
+  "cite": "Life Fitness. Plate loaded tibia dorsi-flexion: product page. Accessed 2026-12-24.",
+  "url": "https://www.lifefitness.com/en-us/catalog/strength-training/plate-loaded/plate-loaded-tibia-dorsi-flexion"
+ },
+ "sweat-gobletcalf": {
+  "cite": "Sweat. Goblet squat to calf raise. Accessed 2026-12-24.",
+  "url": "https://sweat.com/exercises/goblet-squat-to-calf-raise"
+ },
+ "runna-walkcalf": {
+  "cite": "Runna. Loaded walking calf raise. Accessed 2026-12-24.",
+  "url": "https://support.runna.com/en/articles/7946166-loaded-walking-calf-raise-exercise-tutorial"
+ },
+ "musclewiki-walkcalf": {
+  "cite": "MuscleWiki. Walking calf raises. Accessed 2026-12-24.",
+  "url": "https://musclewiki.com/exercise/walking-calf-raises"
+ },
+ "darebee-squatcalf": {
+  "cite": "Darebee. Squat hold calf raises. Accessed 2026-12-24.",
+  "url": "https://darebee.com/exercises/squat-hold-calf-raises.html"
+ },
+ "fitwill-5880": {
+  "cite": "Fitwill. Kettlebell calf raise and front squat. Accessed 2026-12-24.",
+  "url": "https://fitwill.app/exercise/5880/kettlebell-calf-raise-and-front-squat/"
+ },
+ "fitwill-10819": {
+  "cite": "Fitwill. Split stance single leg calf raise. Accessed 2026-12-24.",
+  "url": "https://fitwill.app/exercise/10819/split-stance-single-leg-calf-raise/"
+ },
+ "fitwill-10366": {
+  "cite": "Fitwill. Resistance band sitting floor tibialis press. Accessed 2026-12-24.",
+  "url": "https://fitwill.app/exercise/10366/resistance-band-sitting-floor-tibialis-press/"
+ },
+ "bb-rocking": {
+  "cite": "Bodybuilding.com. Rocking standing calf raise. Accessed 2026-12-24.",
+  "url": "https://bodybuilding.com/exercises/rocking-standing-calf-raise"
+ },
+ "jefit-rocking": {
+  "cite": "JEFIT. Barbell rocking standing calf raise. Accessed 2026-12-24.",
+  "url": "https://www.jefit.com/exercises/297/barbell-rocking-standing-calf-raise"
+ },
+ "sic-toewalks": {
+  "cite": "Sports Injury Clinic. Toe walks. Accessed 2026-12-24.",
+  "url": "https://www.sportsinjuryclinic.net/rehabilitation-exercises/toe-walks"
+ },
+ "runna-toewalks": {
+  "cite": "Runna. Toe walks. Accessed 2026-12-24.",
+  "url": "https://support.runna.com/en/articles/7991236-toe-walks-exercise-tutorial"
+ },
+ "gymreapers-band": {
+  "cite": "Gymreapers. Calf exercises with resistance bands. Accessed 2026-12-24.",
+  "url": "https://gymreapers.com/blogs/news/best-calf-exercises-with-resistance-bands"
+ },
+ "fitwill-9509": {
+  "cite": "Fitwill. Lever sitting toe raise. Accessed 2026-12-24.",
+  "url": "https://fitwill.app/exercise/9509/lever-sitting-toe-raise/"
+ },
+ "fitbod-toewalk": {
+  "cite": "Fitbod. Dumbbell toe walks. Accessed 2026-12-24.",
+  "url": "https://fitbod.me/exercises/dumbbell-toe-walks"
  }
 }

@@ -9671,6 +9671,2877 @@
           "elbowFlex": 90
         }
       ]
+    },
+    {
+      "id": "tibialis",
+      "name": "Tibialis raise on a wall",
+      "match": "^(bodyweight tibialis raise wall supported|standing floor tibialis raise wall supported|standing tibialis raise wall supported)$",
+      "change": "The back rests on a wall. The toes come up and the heels stay down.",
+      "refs": [
+        "strengthlog-tibialis",
+        "hinge-tibialis"
+      ],
+      "seconds": 4,
+      "muscles": {
+        "primary": [
+          "shins"
+        ],
+        "secondary": [
+          "foot"
+        ]
+      },
+      "setup": [
+        "Stand with your back on a wall and your heels about 30 cm in front of it.",
+        "Legs straight, feet hip width apart, feet flat."
+      ],
+      "steps": [
+        {
+          "phase": "Bottom",
+          "text": "Start with the front of the feet low."
+        },
+        {
+          "phase": "Top",
+          "text": "Pull your toes up toward your shins as high as you can and pause."
+        },
+        {
+          "phase": "Lower",
+          "text": "Lower your toes slowly."
+        }
+      ],
+      "cues": [
+        {
+          "joint": "toes",
+          "cue": "Pull the toes toward the shins as high as you can.",
+          "why": "This is the work of the muscle on the front of the shin.",
+          "refs": [
+            "strengthlog-tibialis",
+            "hinge-tibialis"
+          ]
+        },
+        {
+          "joint": "heels",
+          "cue": "The heels stay in one place.",
+          "why": "Only the ankles move.",
+          "refs": [
+            "strengthlog-tibialis"
+          ]
+        },
+        {
+          "joint": "knees",
+          "cue": "Keep the legs straight.",
+          "why": "The knees and hips do not help.",
+          "refs": [
+            "strengthlog-tibialis"
+          ]
+        },
+        {
+          "joint": "lowering",
+          "cue": "Lower the toes slowly.",
+          "why": "The shin muscle also works on the way down.",
+          "refs": [
+            "strengthlog-tibialis"
+          ]
+        }
+      ],
+      "mistakes": [
+        {
+          "id": "short",
+          "name": "Toes not high enough",
+          "looks": "The toes come up only a little.",
+          "fix": "Use less resistance, and pull until the toes cannot come higher.",
+          "why": "A small move leaves out most of the work.",
+          "phase": "Top",
+          "pose": {
+            "ankleDorsi": -17
+          },
+          "detect": {
+            "metric": "ankleDorsi",
+            "bad": "< -5 at the top"
+          },
+          "refs": [
+            "strengthlog-tibialis",
+            "hinge-tibialis"
+          ]
+        },
+        {
+          "id": "kneebend",
+          "name": "Knees bend",
+          "looks": "The knees bend and the body slides down the wall.",
+          "fix": "Keep the legs straight.",
+          "why": "The source asks for straight legs, so only the ankles move.",
+          "phase": "Top",
+          "pose": {
+            "kneeFlex": 32
+          },
+          "detect": {
+            "metric": "kneeFlex",
+            "bad": "> 15"
+          },
+          "refs": [
+            "strengthlog-tibialis"
+          ]
+        },
+        {
+          "id": "off",
+          "name": "Hips leave the wall",
+          "looks": "The hips push forward, away from the wall.",
+          "fix": "Rest your back and hips on the wall.",
+          "why": "The body then swings to lift the toes.",
+          "phase": "Top",
+          "pose": {
+            "hipsOff": 14
+          },
+          "detect": {
+            "metric": "hipsOff",
+            "bad": "> 5 cm"
+          },
+          "refs": [
+            "hinge-tibialis"
+          ]
+        }
+      ],
+      "keyframes": [
+        {
+          "t": 0,
+          "phase": "Bottom",
+          "ankleDorsi": -14,
+          "trunk": 0,
+          "hipFlex": 0,
+          "kneeFlex": 2,
+          "note": "Back on the wall, legs straight, feet flat.",
+          "refs": [
+            "strengthlog-tibialis",
+            "hinge-tibialis"
+          ]
+        },
+        {
+          "t": 0.35,
+          "phase": "Top",
+          "ankleDorsi": 8,
+          "trunk": 0,
+          "hipFlex": 0,
+          "kneeFlex": 2,
+          "note": "The toes and the balls of the feet are as high as they go. You stand on your heels, legs straight.",
+          "refs": [
+            "strengthlog-tibialis",
+            "hinge-tibialis"
+          ]
+        },
+        {
+          "t": 0.7,
+          "phase": "Lower",
+          "ankleDorsi": -6,
+          "trunk": 0,
+          "hipFlex": 0,
+          "kneeFlex": 2,
+          "note": "Halfway down. The front of the feet comes down slowly.",
+          "refs": [
+            "strengthlog-tibialis",
+            "hinge-tibialis"
+          ]
+        },
+        {
+          "t": 1.0,
+          "ankleDorsi": -14,
+          "trunk": 0,
+          "hipFlex": 0,
+          "kneeFlex": 2
+        }
+      ]
+    },
+    {
+      "id": "tibialis-smith",
+      "name": "Smith machine reverse calf raise",
+      "match": "^(smith reverse calf raises)$",
+      "change": "The heels stand on a block and the front of the feet is free. The bar is for balance.",
+      "refs": [
+        "bb-smithreverse"
+      ],
+      "seconds": 4,
+      "muscles": {
+        "primary": [
+          "shins"
+        ],
+        "secondary": [
+          "foot"
+        ]
+      },
+      "setup": [
+        "Put a block under the bar. Set the safety stops just below the bar.",
+        "Rest the bar on your upper back. Use it for balance, not as a load.",
+        "Put your heels on the block. The balls of your feet are over its edge. Knees a little bent."
+      ],
+      "steps": [
+        {
+          "phase": "Bottom",
+          "text": "Start with the front of the feet low."
+        },
+        {
+          "phase": "Top",
+          "text": "Pull your toes up toward your shins as high as you can and pause."
+        },
+        {
+          "phase": "Lower",
+          "text": "Lower your toes slowly."
+        }
+      ],
+      "cues": [
+        {
+          "joint": "toes",
+          "cue": "Pull the toes toward the shins as high as you can.",
+          "why": "This is the work of the muscle on the front of the shin.",
+          "refs": [
+            "bb-smithreverse"
+          ]
+        },
+        {
+          "joint": "heels",
+          "cue": "The heels stay in one place.",
+          "why": "Only the ankles move.",
+          "refs": [
+            "bb-smithreverse"
+          ]
+        },
+        {
+          "joint": "bar",
+          "cue": "Use the bar for balance only.",
+          "why": "The load on the shin muscle is the front of your own feet and body.",
+          "refs": [
+            "bb-smithreverse"
+          ]
+        },
+        {
+          "joint": "lowering",
+          "cue": "Lower the toes slowly.",
+          "why": "The shin muscle also works on the way down.",
+          "refs": [
+            "bb-smithreverse"
+          ]
+        }
+      ],
+      "mistakes": [
+        {
+          "id": "short",
+          "name": "Toes not high enough",
+          "looks": "The toes come up only a little.",
+          "fix": "Use less resistance, and pull until the toes cannot come higher.",
+          "why": "A small move leaves out most of the work.",
+          "phase": "Top",
+          "pose": {
+            "ankleDorsi": -20
+          },
+          "detect": {
+            "metric": "ankleDorsi",
+            "bad": "< -5 at the top"
+          },
+          "refs": [
+            "bb-smithreverse"
+          ]
+        },
+        {
+          "id": "kneebend",
+          "name": "Knees bend",
+          "looks": "The knees bend when the toes come up.",
+          "fix": "Keep the same small bend all the time.",
+          "why": "The source asks for still knees, so only the ankles move.",
+          "phase": "Top",
+          "pose": {
+            "kneeFlex": 30
+          },
+          "detect": {
+            "metric": "kneeFlex",
+            "bad": "> 25"
+          },
+          "refs": [
+            "bb-smithreverse"
+          ]
+        }
+      ],
+      "keyframes": [
+        {
+          "t": 0,
+          "phase": "Bottom",
+          "ankleDorsi": -20,
+          "trunk": 2,
+          "hipFlex": 0,
+          "kneeFlex": 10,
+          "note": "Heels on the block, toes below its edge. Knees a little bent, body tall.",
+          "refs": [
+            "bb-smithreverse"
+          ]
+        },
+        {
+          "t": 0.35,
+          "phase": "Top",
+          "ankleDorsi": 9,
+          "trunk": 2,
+          "hipFlex": 0,
+          "kneeFlex": 10,
+          "note": "The toes are as high as they go. The heels stay on the block and the knees do not move.",
+          "refs": [
+            "bb-smithreverse"
+          ]
+        },
+        {
+          "t": 0.7,
+          "phase": "Lower",
+          "ankleDorsi": -5,
+          "trunk": 2,
+          "hipFlex": 0,
+          "kneeFlex": 10,
+          "note": "Halfway down. The toes come down slowly.",
+          "refs": [
+            "bb-smithreverse"
+          ]
+        },
+        {
+          "t": 1.0,
+          "ankleDorsi": -20,
+          "trunk": 2,
+          "hipFlex": 0,
+          "kneeFlex": 10
+        }
+      ]
+    },
+    {
+      "id": "tibialis-band",
+      "name": "Band tibialis raise on the floor",
+      "match": "^(resistance band sitting floor tibialis press)$",
+      "change": "You sit with one leg long and pull the toes toward you against a band.",
+      "refs": [
+        "aaos-footankle",
+        "gymreapers-band",
+        "fitwill-10366"
+      ],
+      "seconds": 4,
+      "muscles": {
+        "primary": [
+          "shins"
+        ],
+        "secondary": [
+          "foot"
+        ]
+      },
+      "setup": [
+        "Fix the band low to something solid, 15 to 30 cm above the floor, in front of you.",
+        "Sit on the floor with one leg long. Put the band round the top of that foot, near the toes.",
+        "Bend the other knee. Put your hands on the floor behind your hips."
+      ],
+      "steps": [
+        {
+          "phase": "Bottom",
+          "text": "Start with the front of the feet low."
+        },
+        {
+          "phase": "Top",
+          "text": "Pull your toes up toward your shins as high as you can and pause."
+        },
+        {
+          "phase": "Lower",
+          "text": "Lower your toes slowly."
+        }
+      ],
+      "cues": [
+        {
+          "joint": "toes",
+          "cue": "Pull the toes toward the shins as high as you can.",
+          "why": "This is the work of the muscle on the front of the shin.",
+          "refs": [
+            "aaos-footankle",
+            "gymreapers-band"
+          ]
+        },
+        {
+          "joint": "heels",
+          "cue": "The heels stay in one place.",
+          "why": "Only the ankles move.",
+          "refs": [
+            "aaos-footankle",
+            "fitwill-10366"
+          ]
+        },
+        {
+          "joint": "band",
+          "cue": "The band is tight before you start.",
+          "why": "The muscle then works through the whole movement.",
+          "refs": [
+            "fitwill-10366"
+          ]
+        },
+        {
+          "joint": "lowering",
+          "cue": "Lower the toes slowly.",
+          "why": "The shin muscle also works on the way down.",
+          "refs": [
+            "aaos-footankle",
+            "fitwill-10366"
+          ]
+        }
+      ],
+      "mistakes": [
+        {
+          "id": "short",
+          "name": "Toes not high enough",
+          "looks": "The toes come up only a little.",
+          "fix": "Use less resistance, and pull until the toes cannot come higher.",
+          "why": "A small move leaves out most of the work.",
+          "phase": "Top",
+          "pose": {
+            "ankleDorsi": -26
+          },
+          "detect": {
+            "metric": "ankleDorsi",
+            "bad": "< -5 at the top"
+          },
+          "refs": [
+            "aaos-footankle",
+            "fitwill-10366"
+          ]
+        },
+        {
+          "id": "lean",
+          "name": "Body pulls back",
+          "looks": "The trunk leans far back to pull the band.",
+          "fix": "Sit still. Move only the foot.",
+          "why": "The body then does the work.",
+          "phase": "Top",
+          "pose": {
+            "trunk": -24
+          },
+          "detect": {
+            "metric": "trunk",
+            "bad": "< -35"
+          },
+          "refs": [
+            "fitwill-10366"
+          ]
+        }
+      ],
+      "keyframes": [
+        {
+          "t": 0,
+          "phase": "Bottom",
+          "ankleDorsi": -28,
+          "trunk": -20,
+          "hipFlex": 70,
+          "kneeFlex": 8,
+          "note": "The band pulls the toes away. The heel is on the floor and the leg is long.",
+          "refs": [
+            "aaos-footankle",
+            "fitwill-10366"
+          ]
+        },
+        {
+          "t": 0.35,
+          "phase": "Top",
+          "ankleDorsi": 8,
+          "trunk": -20,
+          "hipFlex": 70,
+          "kneeFlex": 8,
+          "note": "The toes come toward the shin as far as they go. The heel and the knee stay still.",
+          "refs": [
+            "aaos-footankle",
+            "fitwill-10366"
+          ]
+        },
+        {
+          "t": 0.7,
+          "phase": "Lower",
+          "ankleDorsi": -10,
+          "trunk": -20,
+          "hipFlex": 70,
+          "kneeFlex": 8,
+          "note": "Halfway back. The band pulls the foot slowly.",
+          "refs": [
+            "aaos-footankle",
+            "fitwill-10366"
+          ]
+        },
+        {
+          "t": 1.0,
+          "ankleDorsi": -28,
+          "trunk": -20,
+          "hipFlex": 70,
+          "kneeFlex": 8
+        }
+      ]
+    },
+    {
+      "id": "tibialis-kettlebell",
+      "name": "Kettlebell tibialis raise",
+      "match": "^(kettlebell sitting tibialis press)$",
+      "change": "You sit high with free feet. A kettlebell hangs from the top of one foot.",
+      "refs": [
+        "strengthlog-kbtibialis"
+      ],
+      "seconds": 4,
+      "muscles": {
+        "primary": [
+          "shins"
+        ],
+        "secondary": [
+          "foot"
+        ]
+      },
+      "setup": [
+        "Sit on a high bench or box, so that your feet do not touch the floor.",
+        "Hook the handle of a light kettlebell over the top of one foot, near the toes.",
+        "Do all reps on one foot, then change."
+      ],
+      "steps": [
+        {
+          "phase": "Bottom",
+          "text": "Start with the front of the feet low."
+        },
+        {
+          "phase": "Top",
+          "text": "Pull your toes up toward your shins as high as you can and pause."
+        },
+        {
+          "phase": "Lower",
+          "text": "Lower your toes slowly."
+        }
+      ],
+      "cues": [
+        {
+          "joint": "toes",
+          "cue": "Pull the toes toward the shins as high as you can.",
+          "why": "This is the work of the muscle on the front of the shin.",
+          "refs": [
+            "strengthlog-kbtibialis"
+          ]
+        },
+        {
+          "joint": "shin",
+          "cue": "The shin hangs still.",
+          "why": "Only the ankle moves.",
+          "refs": [
+            "strengthlog-kbtibialis"
+          ]
+        },
+        {
+          "joint": "lowering",
+          "cue": "Lower the toes slowly.",
+          "why": "The shin muscle also works on the way down.",
+          "refs": [
+            "strengthlog-kbtibialis"
+          ]
+        },
+        {
+          "joint": "safety",
+          "cue": "Keep the front of the foot up enough to hold the handle.",
+          "why": "The kettlebell can slide off a foot that points down.",
+          "refs": [
+            "strengthlog-kbtibialis"
+          ]
+        }
+      ],
+      "mistakes": [
+        {
+          "id": "short",
+          "name": "Toes not high enough",
+          "looks": "The toes come up only a little.",
+          "fix": "Use less resistance, and pull until the toes cannot come higher.",
+          "why": "A small move leaves out most of the work.",
+          "phase": "Top",
+          "pose": {
+            "ankleDorsi": -24
+          },
+          "detect": {
+            "metric": "ankleDorsi",
+            "bad": "< -5 at the top"
+          },
+          "refs": [
+            "strengthlog-kbtibialis"
+          ]
+        }
+      ],
+      "keyframes": [
+        {
+          "t": 0,
+          "phase": "Bottom",
+          "ankleDorsi": -26,
+          "trunk": 4,
+          "hipFlex": 85,
+          "kneeFlex": 90,
+          "note": "The foot hangs down under the kettlebell. The shin is upright and still.",
+          "refs": [
+            "strengthlog-kbtibialis"
+          ]
+        },
+        {
+          "t": 0.35,
+          "phase": "Top",
+          "ankleDorsi": 5,
+          "trunk": 4,
+          "hipFlex": 85,
+          "kneeFlex": 90,
+          "note": "The toes pull the kettlebell up as high as they can. Only the ankle moves.",
+          "refs": [
+            "strengthlog-kbtibialis"
+          ]
+        },
+        {
+          "t": 0.7,
+          "phase": "Lower",
+          "ankleDorsi": -10,
+          "trunk": 4,
+          "hipFlex": 85,
+          "kneeFlex": 90,
+          "note": "Halfway down. The kettlebell comes down slowly.",
+          "refs": [
+            "strengthlog-kbtibialis"
+          ]
+        },
+        {
+          "t": 1.0,
+          "ankleDorsi": -26,
+          "trunk": 4,
+          "hipFlex": 85,
+          "kneeFlex": 90
+        }
+      ]
+    },
+    {
+      "id": "tibialis-machine",
+      "name": "Seated tibialis raise machine",
+      "match": "^(lever sitting toe raise)$",
+      "change": "You sit with your heels on a plate. A padded bar rests on the top of the feet.",
+      "refs": [
+        "lifefitness-tibia",
+        "fitwill-9509"
+      ],
+      "seconds": 4,
+      "muscles": {
+        "primary": [
+          "shins"
+        ],
+        "secondary": [
+          "foot"
+        ]
+      },
+      "setup": [
+        "Sit on a bench with your knees bent about 90 degrees.",
+        "Put your heels on the plate and the tops of your feet under the pad, near the toes."
+      ],
+      "steps": [
+        {
+          "phase": "Bottom",
+          "text": "Start with the front of the feet low."
+        },
+        {
+          "phase": "Top",
+          "text": "Pull your toes up toward your shins as high as you can and pause."
+        },
+        {
+          "phase": "Lower",
+          "text": "Lower your toes slowly."
+        }
+      ],
+      "cues": [
+        {
+          "joint": "toes",
+          "cue": "Pull the toes toward the shins as high as you can.",
+          "why": "This is the work of the muscle on the front of the shin.",
+          "refs": [
+            "lifefitness-tibia"
+          ]
+        },
+        {
+          "joint": "heels",
+          "cue": "The heels stay in one place.",
+          "why": "Only the ankles move.",
+          "refs": [
+            "fitwill-9509"
+          ]
+        },
+        {
+          "joint": "lowering",
+          "cue": "Lower the toes slowly.",
+          "why": "The shin muscle also works on the way down.",
+          "refs": [
+            "fitwill-9509"
+          ]
+        }
+      ],
+      "mistakes": [
+        {
+          "id": "short",
+          "name": "Toes not high enough",
+          "looks": "The toes come up only a little.",
+          "fix": "Use less resistance, and pull until the toes cannot come higher.",
+          "why": "A small move leaves out most of the work.",
+          "phase": "Top",
+          "pose": {
+            "ankleDorsi": -20
+          },
+          "detect": {
+            "metric": "ankleDorsi",
+            "bad": "< -5 at the top"
+          },
+          "refs": [
+            "lifefitness-tibia",
+            "fitwill-9509"
+          ]
+        },
+        {
+          "id": "lean",
+          "name": "Body pulls back",
+          "looks": "The trunk swings back to lift the pad.",
+          "fix": "Sit still. Move only the ankles.",
+          "why": "The swing lifts the weight and not the shins.",
+          "phase": "Top",
+          "pose": {
+            "trunk": -26
+          },
+          "detect": {
+            "metric": "trunk",
+            "bad": "< -15"
+          },
+          "refs": [
+            "fitwill-9509"
+          ]
+        }
+      ],
+      "keyframes": [
+        {
+          "t": 0,
+          "phase": "Bottom",
+          "ankleDorsi": -12,
+          "trunk": 4,
+          "hipFlex": 85,
+          "kneeFlex": 90,
+          "note": "Heels on the plate, toes low under the pad. Knees over the ankles.",
+          "refs": [
+            "lifefitness-tibia",
+            "fitwill-9509"
+          ]
+        },
+        {
+          "t": 0.35,
+          "phase": "Top",
+          "ankleDorsi": 14,
+          "trunk": 4,
+          "hipFlex": 85,
+          "kneeFlex": 90,
+          "note": "The tops of the feet push the pad up. The heels stay on the plate.",
+          "refs": [
+            "lifefitness-tibia",
+            "fitwill-9509"
+          ]
+        },
+        {
+          "t": 0.7,
+          "phase": "Lower",
+          "ankleDorsi": 0,
+          "trunk": 4,
+          "hipFlex": 85,
+          "kneeFlex": 90,
+          "note": "Halfway down. The pad pushes the feet down slowly.",
+          "refs": [
+            "lifefitness-tibia",
+            "fitwill-9509"
+          ]
+        },
+        {
+          "t": 1.0,
+          "ankleDorsi": -12,
+          "trunk": 4,
+          "hipFlex": 85,
+          "kneeFlex": 90
+        }
+      ]
+    },
+    {
+      "id": "suspension",
+      "name": "Suspension trainer calf raise",
+      "match": "^(suspender calf raise)$",
+      "change": "The hands hold strap handles in front for balance. The straps come from behind.",
+      "refs": [
+        "fitbod-trxcalf",
+        "fitwill-1154"
+      ],
+      "seconds": 4,
+      "setup": [
+        "Set the handles at the height of your lower ribs. Face away from the anchor.",
+        "Hold one handle in each hand, elbows bent, until the straps are tight.",
+        "Lean forward a little from the ankles. Body straight, feet hip width apart."
+      ],
+      "steps": [
+        {
+          "phase": "Bottom",
+          "text": "Stand with your feet flat and your knees straight."
+        },
+        {
+          "phase": "Top",
+          "text": "Push through the big toes. Rise as high as you can and pause for a moment."
+        },
+        {
+          "phase": "Lower",
+          "text": "Lower your heels slowly until they touch the floor."
+        }
+      ],
+      "cues": [
+        {
+          "joint": "range",
+          "cue": "Heels as high as you can on each rep.",
+          "why": "The floor stops the heels, so the top is the part of the range that you can win.",
+          "refs": [
+            "hinge-calf",
+            "jeong2021heel"
+          ]
+        },
+        {
+          "joint": "hands",
+          "cue": "Use the hands for balance only. Do not pull yourself up.",
+          "why": "In the heel-rise test the fingers touch the wall for balance only, so the calf does all the work.",
+          "refs": [
+            "heelrise-pmc4022004",
+            "mayo-calf"
+          ]
+        },
+        {
+          "joint": "knees",
+          "cue": "Keep the knees straight, but do not lock them back.",
+          "why": "In a 12-week study, raises with straight knees grew the big two-headed calf muscle much more than raises with bent knees.",
+          "refs": [
+            "kinoshita2023"
+          ]
+        },
+        {
+          "joint": "big toe",
+          "cue": "Push through the big toe. Keep the ankles straight above the feet.",
+          "why": "The push goes through the ball of the foot and the ankle does not tip outward.",
+          "refs": [
+            "bodylastics-calf"
+          ]
+        }
+      ],
+      "mistakes": [
+        {
+          "id": "short",
+          "name": "Heels not high enough",
+          "looks": "The heels stop halfway up.",
+          "fix": "Go up until the heels cannot rise more. Do fewer reps.",
+          "why": "A small rise leaves out most of the movement.",
+          "phase": "Top",
+          "pose": {
+            "heelUp": -20,
+            "ankleDorsi": 20
+          },
+          "detect": {
+            "metric": "heelRise",
+            "bad": "< 6 cm at the top"
+          },
+          "refs": [
+            "hinge-calf",
+            "jeong2021heel"
+          ]
+        },
+        {
+          "id": "kneebend",
+          "name": "Knees bend to help",
+          "looks": "The knees bend and push the body up.",
+          "fix": "Keep the knees straight and still. Only the ankles move.",
+          "why": "A bent knee takes work away from the big calf muscle.",
+          "phase": "Top",
+          "pose": {
+            "kneeFlex": 32
+          },
+          "detect": {
+            "metric": "kneeFlex",
+            "bad": "> 15"
+          },
+          "refs": [
+            "kinoshita2023",
+            "heelrise-pmc4022004"
+          ]
+        },
+        {
+          "id": "rollout",
+          "name": "Ankles roll outward",
+          "looks": "The weight goes to the little toes and the soles turn to face each other.",
+          "fix": "Push through the big toe. Keep the heel straight above the ball of the foot.",
+          "why": "The push must go through the big toe side of the foot.",
+          "phase": "Top",
+          "pose": {
+            "ankleEv": -22
+          },
+          "detect": {
+            "metric": "ankleRoll",
+            "bad": "> 10"
+          },
+          "refs": [
+            "bodylastics-calf"
+          ]
+        }
+      ],
+      "keyframes": [
+        {
+          "t": 0.0,
+          "phase": "Bottom",
+          "ankleDorsi": 3,
+          "heelUp": 0,
+          "trunk": 2,
+          "hipFlex": 0,
+          "kneeFlex": 3,
+          "note": "Straps tight, body straight and a little forward from the ankles. Feet flat.",
+          "refs": [
+            "fitwill-1154",
+            "fitbod-trxcalf"
+          ]
+        },
+        {
+          "t": 0.35,
+          "phase": "Top",
+          "ankleDorsi": -39,
+          "heelUp": 43,
+          "trunk": 2,
+          "hipFlex": 0,
+          "kneeFlex": 3,
+          "note": "Heels as high as they go. The straps are only for balance. Legs and body straight.",
+          "refs": [
+            "jeong2021heel",
+            "fitwill-1154",
+            "fitbod-trxcalf"
+          ]
+        },
+        {
+          "t": 0.7,
+          "phase": "Lower",
+          "ankleDorsi": -12,
+          "heelUp": 16,
+          "trunk": 2,
+          "hipFlex": 0,
+          "kneeFlex": 3,
+          "note": "Halfway down. The heels come down slowly and touch the floor softly.",
+          "refs": [
+            "fitwill-1154",
+            "fitbod-trxcalf"
+          ]
+        },
+        {
+          "t": 1.0,
+          "ankleDorsi": 3,
+          "heelUp": 0,
+          "trunk": 2,
+          "hipFlex": 0,
+          "kneeFlex": 3
+        }
+      ]
+    },
+    {
+      "id": "rocking",
+      "name": "Barbell rocking calf raise",
+      "match": "^(barbell standing rocking leg calf raise)$",
+      "change": "The feet rock: first onto the balls of the feet, then onto the heels. A bar is on the upper back.",
+      "refs": [
+        "bb-rocking",
+        "jefit-rocking"
+      ],
+      "seconds": 4,
+      "muscles": {
+        "primary": [
+          "calves",
+          "soleus"
+        ],
+        "secondary": [
+          "shins",
+          "foot"
+        ]
+      },
+      "setup": [
+        "Take the bar from a rack on your upper back. Use a light weight; balance is hard here.",
+        "Stand on the floor with your feet hip width apart."
+      ],
+      "steps": [
+        {
+          "phase": "Flat",
+          "text": "Stand tall with your feet flat."
+        },
+        {
+          "phase": "Heels up",
+          "text": "Rise onto the balls of your feet."
+        },
+        {
+          "phase": "Flat again",
+          "text": "Lower your heels softly."
+        },
+        {
+          "phase": "Toes up",
+          "text": "Lift your toes and stand on your heels for a moment."
+        }
+      ],
+      "cues": [
+        {
+          "joint": "weight",
+          "cue": "Use a light weight, or the bar of a Smith machine.",
+          "why": "Balance is hard when you stand on the heels with a bar on the back.",
+          "refs": [
+            "bb-rocking"
+          ]
+        },
+        {
+          "joint": "knees",
+          "cue": "Keep the knees straight, but do not lock them back.",
+          "why": "In a 12-week study, raises with straight knees grew the big two-headed calf muscle much more than raises with bent knees.",
+          "refs": [
+            "kinoshita2023"
+          ]
+        },
+        {
+          "joint": "big toe",
+          "cue": "Push through the big toe. Keep the ankles straight above the feet.",
+          "why": "The push goes through the ball of the foot and the ankle does not tip outward.",
+          "refs": [
+            "bodylastics-calf"
+          ]
+        }
+      ],
+      "mistakes": [
+        {
+          "id": "short",
+          "name": "Heels not high enough",
+          "looks": "The heels stop halfway up.",
+          "fix": "Use less weight and go higher.",
+          "why": "A small rise leaves out most of the movement.",
+          "phase": "Heels up",
+          "pose": {
+            "heelUp": -22
+          },
+          "detect": {
+            "metric": "heelRise",
+            "bad": "< 6 cm at the top"
+          },
+          "refs": [
+            "bb-rocking",
+            "jefit-rocking"
+          ]
+        },
+        {
+          "id": "kneebend",
+          "name": "Knees bend to help",
+          "looks": "The knees bend and push the body up.",
+          "fix": "Keep the knees straight and still. Only the ankles move.",
+          "why": "A bent knee takes work away from the big calf muscle.",
+          "phase": "Heels up",
+          "pose": {
+            "kneeFlex": 32
+          },
+          "detect": {
+            "metric": "kneeFlex",
+            "bad": "> 15"
+          },
+          "refs": [
+            "kinoshita2023",
+            "heelrise-pmc4022004"
+          ]
+        },
+        {
+          "id": "lean",
+          "name": "Body bends forward on the heels",
+          "looks": "The hips go back and the chest drops when the toes come up.",
+          "fix": "Lift the toes less and stand tall.",
+          "why": "The bar must stay over the feet.",
+          "phase": "Toes up",
+          "pose": {
+            "trunk": 26
+          },
+          "detect": {
+            "metric": "trunk",
+            "bad": "> 15"
+          },
+          "refs": [
+            "bb-rocking",
+            "jefit-rocking"
+          ]
+        }
+      ],
+      "keyframes": [
+        {
+          "t": 0,
+          "phase": "Flat",
+          "trunk": 2,
+          "hipFlex": 0,
+          "kneeFlex": 3,
+          "heelUp": 0,
+          "toesUp": 0,
+          "note": "Bar on the upper back. Whole feet on the floor, knees straight but not locked.",
+          "refs": [
+            "bb-rocking",
+            "jefit-rocking"
+          ]
+        },
+        {
+          "t": 0.25,
+          "phase": "Heels up",
+          "trunk": 2,
+          "hipFlex": 0,
+          "kneeFlex": 3,
+          "heelUp": 43,
+          "toesUp": 0,
+          "note": "Up onto the balls of the feet, heels as high as they go.",
+          "refs": [
+            "bb-rocking",
+            "jefit-rocking",
+            "jeong2021heel"
+          ]
+        },
+        {
+          "t": 0.5,
+          "phase": "Flat again",
+          "trunk": 2,
+          "hipFlex": 0,
+          "kneeFlex": 3,
+          "heelUp": 0,
+          "toesUp": 0,
+          "note": "The heels come down softly. The weight moves back through the feet.",
+          "refs": [
+            "bb-rocking",
+            "jefit-rocking"
+          ]
+        },
+        {
+          "t": 0.75,
+          "phase": "Toes up",
+          "trunk": 2,
+          "hipFlex": 0,
+          "kneeFlex": 3,
+          "heelUp": 0,
+          "toesUp": 16,
+          "note": "The toes come up and the weight is on the heels. The body stays tall.",
+          "refs": [
+            "bb-rocking",
+            "jefit-rocking"
+          ]
+        },
+        {
+          "t": 1.0,
+          "trunk": 2,
+          "hipFlex": 0,
+          "kneeFlex": 3,
+          "heelUp": 0,
+          "toesUp": 0
+        }
+      ]
+    },
+    {
+      "id": "squat-hold",
+      "name": "Squat hold with calf raises",
+      "match": "^(squat hold calf raise)$",
+      "change": "You stay in a squat and lift one heel at a time.",
+      "refs": [
+        "darebee-squatcalf"
+      ],
+      "seconds": 4,
+      "muscles": {
+        "primary": [
+          "soleus",
+          "quads"
+        ],
+        "secondary": [
+          "calves",
+          "glutes",
+          "foot"
+        ]
+      },
+      "setup": [
+        "Stand with your feet wide and your toes a little out.",
+        "Put your hands together in front of your chest and squat down."
+      ],
+      "steps": [
+        {
+          "phase": "Squat",
+          "text": "Squat down and stay there. Both feet flat."
+        },
+        {
+          "phase": "Right heel up",
+          "text": "Raise your right heel."
+        },
+        {
+          "phase": "Change",
+          "text": "Lower the right heel with control."
+        },
+        {
+          "phase": "Left heel up",
+          "text": "Raise your left heel, then lower it."
+        }
+      ],
+      "cues": [
+        {
+          "joint": "hips",
+          "cue": "Keep the hips at one height.",
+          "why": "The squat is a hold. Only the heels move.",
+          "refs": [
+            "darebee-squatcalf"
+          ]
+        },
+        {
+          "joint": "knees",
+          "cue": "Knees in line with the toes.",
+          "why": "A bent knee makes the big calf muscle short, so the soleus does more of the work.",
+          "refs": [
+            "kinoshita2023"
+          ]
+        },
+        {
+          "joint": "big toe",
+          "cue": "Push through the big toe. Keep the ankles straight above the feet.",
+          "why": "The push goes through the ball of the foot and the ankle does not tip outward.",
+          "refs": [
+            "bodylastics-calf"
+          ]
+        }
+      ],
+      "mistakes": [
+        {
+          "id": "rise",
+          "name": "Hips rise with the heel",
+          "looks": "The body stands up out of the squat when the heel goes up.",
+          "fix": "Stay low. Move only the ankle.",
+          "why": "The exercise is then no longer a hold for the thighs.",
+          "phase": "Right heel up",
+          "pose": {
+            "kneeFlex": -40,
+            "kneeFlexL": -40,
+            "trunk": -12
+          },
+          "detect": {
+            "metric": "kneeFlex",
+            "bad": "< 60"
+          },
+          "refs": [
+            "darebee-squatcalf"
+          ]
+        },
+        {
+          "id": "short",
+          "name": "Heel not high enough",
+          "looks": "The heel leaves the floor only a little.",
+          "fix": "Rise onto the ball of the foot.",
+          "why": "A small rise leaves out most of the movement.",
+          "phase": "Right heel up",
+          "pose": {
+            "heelUp": -20
+          },
+          "detect": {
+            "metric": "heelRise",
+            "bad": "< 5 cm"
+          },
+          "refs": [
+            "darebee-squatcalf"
+          ]
+        }
+      ],
+      "keyframes": [
+        {
+          "t": 0,
+          "phase": "Squat",
+          "trunk": 26,
+          "hipFlex": 95,
+          "kneeFlex": 85,
+          "toeOut": 20,
+          "heelUp": 0,
+          "heelUpL": 0,
+          "note": "Feet wide, toes a little out, whole feet down. Hips low and still.",
+          "refs": [
+            "darebee-squatcalf"
+          ]
+        },
+        {
+          "t": 0.25,
+          "phase": "Right heel up",
+          "trunk": 26,
+          "hipFlex": 95,
+          "kneeFlex": 85,
+          "toeOut": 20,
+          "heelUp": 30,
+          "heelUpL": 0,
+          "note": "The right heel goes up onto the ball of the foot. The hips stay at the same height.",
+          "refs": [
+            "darebee-squatcalf"
+          ]
+        },
+        {
+          "t": 0.5,
+          "phase": "Change",
+          "trunk": 26,
+          "hipFlex": 95,
+          "kneeFlex": 85,
+          "toeOut": 20,
+          "heelUp": 0,
+          "heelUpL": 0,
+          "note": "The right heel is down again before the left heel starts.",
+          "refs": [
+            "darebee-squatcalf"
+          ]
+        },
+        {
+          "t": 0.75,
+          "phase": "Left heel up",
+          "trunk": 26,
+          "hipFlex": 95,
+          "kneeFlex": 85,
+          "toeOut": 20,
+          "heelUp": 0,
+          "heelUpL": 30,
+          "note": "The left heel goes up onto the ball of the foot. The hips stay at the same height.",
+          "refs": [
+            "darebee-squatcalf"
+          ]
+        },
+        {
+          "t": 1.0,
+          "trunk": 26,
+          "hipFlex": 95,
+          "kneeFlex": 85,
+          "toeOut": 20,
+          "heelUp": 0,
+          "heelUpL": 0
+        }
+      ]
+    },
+    {
+      "id": "squat-hold-dumbbell",
+      "name": "Dumbbell squat hold with calf raises",
+      "match": "^(dumbbell squat hold calf raise)$",
+      "change": "You hold a dumbbell at the chest, stay in a squat and lift one heel at a time.",
+      "refs": [
+        "darebee-squatcalf",
+        "sweat-gobletcalf"
+      ],
+      "seconds": 4,
+      "muscles": {
+        "primary": [
+          "soleus",
+          "quads"
+        ],
+        "secondary": [
+          "calves",
+          "glutes",
+          "foot"
+        ]
+      },
+      "setup": [
+        "Hold a dumbbell upright at your chest with both hands.",
+        "Feet wide, toes a little out. Squat down and stay there."
+      ],
+      "steps": [
+        {
+          "phase": "Squat",
+          "text": "Squat down and stay there. Both feet flat."
+        },
+        {
+          "phase": "Right heel up",
+          "text": "Raise your right heel."
+        },
+        {
+          "phase": "Change",
+          "text": "Lower the right heel with control."
+        },
+        {
+          "phase": "Left heel up",
+          "text": "Raise your left heel, then lower it."
+        }
+      ],
+      "cues": [
+        {
+          "joint": "hips",
+          "cue": "Keep the hips at one height.",
+          "why": "The squat is a hold. Only the heels move.",
+          "refs": [
+            "darebee-squatcalf"
+          ]
+        },
+        {
+          "joint": "knees",
+          "cue": "Knees in line with the toes.",
+          "why": "A bent knee makes the big calf muscle short, so the soleus does more of the work.",
+          "refs": [
+            "kinoshita2023"
+          ]
+        },
+        {
+          "joint": "chest",
+          "cue": "Chest up, weight close to the body.",
+          "why": "A weight that goes forward pulls the back round.",
+          "refs": [
+            "sweat-gobletcalf",
+            "fitwill-5880"
+          ]
+        }
+      ],
+      "mistakes": [
+        {
+          "id": "rise",
+          "name": "Hips rise with the heel",
+          "looks": "The body stands up out of the squat when the heel goes up.",
+          "fix": "Stay low. Move only the ankle.",
+          "why": "The exercise is then no longer a hold for the thighs.",
+          "phase": "Right heel up",
+          "pose": {
+            "kneeFlex": -40,
+            "kneeFlexL": -40,
+            "trunk": -12
+          },
+          "detect": {
+            "metric": "kneeFlex",
+            "bad": "< 60"
+          },
+          "refs": [
+            "darebee-squatcalf"
+          ]
+        },
+        {
+          "id": "short",
+          "name": "Heel not high enough",
+          "looks": "The heel leaves the floor only a little.",
+          "fix": "Rise onto the ball of the foot.",
+          "why": "A small rise leaves out most of the movement.",
+          "phase": "Right heel up",
+          "pose": {
+            "heelUp": -20
+          },
+          "detect": {
+            "metric": "heelRise",
+            "bad": "< 5 cm"
+          },
+          "refs": [
+            "darebee-squatcalf"
+          ]
+        }
+      ],
+      "keyframes": [
+        {
+          "t": 0,
+          "phase": "Squat",
+          "trunk": 26,
+          "hipFlex": 95,
+          "kneeFlex": 85,
+          "toeOut": 20,
+          "heelUp": 0,
+          "heelUpL": 0,
+          "note": "Feet wide, toes a little out, whole feet down. Hips low and still.",
+          "refs": [
+            "darebee-squatcalf"
+          ]
+        },
+        {
+          "t": 0.25,
+          "phase": "Right heel up",
+          "trunk": 26,
+          "hipFlex": 95,
+          "kneeFlex": 85,
+          "toeOut": 20,
+          "heelUp": 30,
+          "heelUpL": 0,
+          "note": "The right heel goes up onto the ball of the foot. The hips stay at the same height.",
+          "refs": [
+            "darebee-squatcalf"
+          ]
+        },
+        {
+          "t": 0.5,
+          "phase": "Change",
+          "trunk": 26,
+          "hipFlex": 95,
+          "kneeFlex": 85,
+          "toeOut": 20,
+          "heelUp": 0,
+          "heelUpL": 0,
+          "note": "The right heel is down again before the left heel starts.",
+          "refs": [
+            "darebee-squatcalf"
+          ]
+        },
+        {
+          "t": 0.75,
+          "phase": "Left heel up",
+          "trunk": 26,
+          "hipFlex": 95,
+          "kneeFlex": 85,
+          "toeOut": 20,
+          "heelUp": 0,
+          "heelUpL": 30,
+          "note": "The left heel goes up onto the ball of the foot. The hips stay at the same height.",
+          "refs": [
+            "darebee-squatcalf"
+          ]
+        },
+        {
+          "t": 1.0,
+          "trunk": 26,
+          "hipFlex": 95,
+          "kneeFlex": 85,
+          "toeOut": 20,
+          "heelUp": 0,
+          "heelUpL": 0
+        }
+      ]
+    },
+    {
+      "id": "goblet-squat",
+      "name": "Goblet squat to calf raise",
+      "match": "^(dumbbell goblet squat with calf raise)$",
+      "change": "A squat, then a calf raise at the top. A dumbbell is at the chest.",
+      "refs": [
+        "sweat-gobletcalf"
+      ],
+      "seconds": 4,
+      "muscles": {
+        "primary": [
+          "quads",
+          "glutes",
+          "calves"
+        ],
+        "secondary": [
+          "soleus",
+          "adductors"
+        ]
+      },
+      "setup": [
+        "Hold a dumbbell upright at your chest with both hands.",
+        "Feet about shoulder width, toes a little out."
+      ],
+      "steps": [
+        {
+          "phase": "Stand",
+          "text": "Stand tall and brace."
+        },
+        {
+          "phase": "Squat",
+          "text": "Bend hips and knees until your thighs are about level."
+        },
+        {
+          "phase": "Drive",
+          "text": "Stand up through the whole foot."
+        },
+        {
+          "phase": "Rise",
+          "text": "Rise onto the balls of your feet and pause."
+        }
+      ],
+      "cues": [
+        {
+          "joint": "heels",
+          "cue": "Heels on the floor in the squat. Heels up only when the legs are straight.",
+          "why": "The squat and the calf raise are two separate parts.",
+          "refs": [
+            "sweat-gobletcalf",
+            "fitwill-5880"
+          ]
+        },
+        {
+          "joint": "chest",
+          "cue": "Chest up, weight close to the body.",
+          "why": "A weight that goes forward pulls the back round.",
+          "refs": [
+            "sweat-gobletcalf",
+            "fitwill-5880"
+          ]
+        },
+        {
+          "joint": "big toe",
+          "cue": "Push through the big toe. Keep the ankles straight above the feet.",
+          "why": "The push goes through the ball of the foot and the ankle does not tip outward.",
+          "refs": [
+            "bodylastics-calf"
+          ]
+        }
+      ],
+      "mistakes": [
+        {
+          "id": "heelsup",
+          "name": "Heels up in the squat",
+          "looks": "The heels leave the floor at the bottom.",
+          "fix": "Keep the whole foot down until you stand tall.",
+          "why": "The body then tips forward onto the toes.",
+          "phase": "Squat",
+          "pose": {
+            "heelUp": 24
+          },
+          "detect": {
+            "metric": "heelRise",
+            "bad": "> 2 cm in the squat"
+          },
+          "refs": [
+            "sweat-gobletcalf"
+          ]
+        },
+        {
+          "id": "shallow",
+          "name": "Squat too high",
+          "looks": "The thighs stay far above level.",
+          "fix": "Go down until the thighs are about level, with control.",
+          "why": "The legs work through less of the movement.",
+          "phase": "Squat",
+          "pose": {
+            "kneeFlex": -52,
+            "trunk": -8
+          },
+          "detect": {
+            "metric": "kneeFlex",
+            "bad": "< 80"
+          },
+          "refs": [
+            "sweat-gobletcalf"
+          ]
+        },
+        {
+          "id": "lean",
+          "name": "Rise with bent legs",
+          "looks": "The knees and hips are still bent when the heels go up.",
+          "fix": "Stand up fully first, then rise.",
+          "why": "The thighs then lift the body and not the calves.",
+          "phase": "Rise",
+          "pose": {
+            "kneeFlex": 42,
+            "trunk": 18
+          },
+          "detect": {
+            "metric": "kneeFlex",
+            "bad": "> 15"
+          },
+          "refs": [
+            "sweat-gobletcalf"
+          ]
+        }
+      ],
+      "keyframes": [
+        {
+          "t": 0,
+          "phase": "Stand",
+          "trunk": 2,
+          "hipFlex": 0,
+          "kneeFlex": 3,
+          "heelUp": 0,
+          "toeOut": 15,
+          "note": "Dumbbell upright at the chest, feet about shoulder width, whole feet down.",
+          "refs": [
+            "sweat-gobletcalf"
+          ]
+        },
+        {
+          "t": 0.3,
+          "phase": "Squat",
+          "trunk": 20,
+          "hipFlex": 110,
+          "kneeFlex": 112,
+          "heelUp": 0,
+          "toeOut": 15,
+          "note": "Thighs about level with the floor. Chest up, knees over the toes, heels down.",
+          "refs": [
+            "sweat-gobletcalf"
+          ]
+        },
+        {
+          "t": 0.52,
+          "phase": "Drive",
+          "trunk": 13,
+          "hipFlex": 60,
+          "kneeFlex": 62,
+          "heelUp": 0,
+          "toeOut": 15,
+          "note": "Push through the whole foot. Hips and knees straighten together.",
+          "refs": [
+            "sweat-gobletcalf"
+          ]
+        },
+        {
+          "t": 0.75,
+          "phase": "Rise",
+          "trunk": 2,
+          "hipFlex": 0,
+          "kneeFlex": 3,
+          "heelUp": 27,
+          "toeOut": 15,
+          "note": "Stand up fully, then rise onto the balls of the feet. The heels are about 7 cm up.",
+          "refs": [
+            "sweat-gobletcalf"
+          ]
+        },
+        {
+          "t": 1.0,
+          "trunk": 2,
+          "hipFlex": 0,
+          "kneeFlex": 3,
+          "heelUp": 0,
+          "toeOut": 15
+        }
+      ]
+    },
+    {
+      "id": "kettlebell-squat",
+      "name": "Kettlebell calf raise and front squat",
+      "match": "^(kettlebell calf raise and front squat)$",
+      "change": "A calf raise first, then a front squat. The kettlebells are at the shoulders.",
+      "refs": [
+        "fitwill-5880",
+        "sweat-gobletcalf"
+      ],
+      "seconds": 4,
+      "muscles": {
+        "primary": [
+          "quads",
+          "glutes",
+          "calves"
+        ],
+        "secondary": [
+          "soleus",
+          "adductors"
+        ]
+      },
+      "setup": [
+        "Hold a kettlebell at the front of each shoulder, elbows close.",
+        "Feet about shoulder width, toes a little out."
+      ],
+      "steps": [
+        {
+          "phase": "Stand",
+          "text": "Stand tall and brace."
+        },
+        {
+          "phase": "Rise",
+          "text": "Rise onto the balls of your feet."
+        },
+        {
+          "phase": "Heels down",
+          "text": "Lower your heels to the floor."
+        },
+        {
+          "phase": "Squat",
+          "text": "Bend hips and knees, then stand up."
+        }
+      ],
+      "cues": [
+        {
+          "joint": "heels",
+          "cue": "Heels on the floor in the squat. Heels up only when the legs are straight.",
+          "why": "The squat and the calf raise are two separate parts.",
+          "refs": [
+            "sweat-gobletcalf",
+            "fitwill-5880"
+          ]
+        },
+        {
+          "joint": "chest",
+          "cue": "Chest up, weight close to the body.",
+          "why": "A weight that goes forward pulls the back round.",
+          "refs": [
+            "sweat-gobletcalf",
+            "fitwill-5880"
+          ]
+        },
+        {
+          "joint": "big toe",
+          "cue": "Push through the big toe. Keep the ankles straight above the feet.",
+          "why": "The push goes through the ball of the foot and the ankle does not tip outward.",
+          "refs": [
+            "bodylastics-calf"
+          ]
+        }
+      ],
+      "mistakes": [
+        {
+          "id": "heelsup",
+          "name": "Heels up in the squat",
+          "looks": "The heels leave the floor at the bottom.",
+          "fix": "Keep the whole foot down until you stand tall.",
+          "why": "The body then tips forward onto the toes.",
+          "phase": "Squat",
+          "pose": {
+            "heelUp": 24
+          },
+          "detect": {
+            "metric": "heelRise",
+            "bad": "> 2 cm in the squat"
+          },
+          "refs": [
+            "fitwill-5880"
+          ]
+        },
+        {
+          "id": "shallow",
+          "name": "Squat too high",
+          "looks": "The thighs stay far above level.",
+          "fix": "Go down until the thighs are about level, with control.",
+          "why": "The legs work through less of the movement.",
+          "phase": "Squat",
+          "pose": {
+            "kneeFlex": -52,
+            "trunk": -8
+          },
+          "detect": {
+            "metric": "kneeFlex",
+            "bad": "< 80"
+          },
+          "refs": [
+            "fitwill-5880"
+          ]
+        },
+        {
+          "id": "lean",
+          "name": "Rise with bent legs",
+          "looks": "The knees and hips are still bent when the heels go up.",
+          "fix": "Stand up fully first, then rise.",
+          "why": "The thighs then lift the body and not the calves.",
+          "phase": "Rise",
+          "pose": {
+            "kneeFlex": 42,
+            "trunk": 18
+          },
+          "detect": {
+            "metric": "kneeFlex",
+            "bad": "> 15"
+          },
+          "refs": [
+            "fitwill-5880"
+          ]
+        }
+      ],
+      "keyframes": [
+        {
+          "t": 0,
+          "phase": "Stand",
+          "trunk": 2,
+          "hipFlex": 0,
+          "kneeFlex": 3,
+          "heelUp": 0,
+          "toeOut": 15,
+          "note": "Kettlebells at the front of the shoulders, toes a little out, whole feet down.",
+          "refs": [
+            "fitwill-5880"
+          ]
+        },
+        {
+          "t": 0.2,
+          "phase": "Rise",
+          "trunk": 2,
+          "hipFlex": 0,
+          "kneeFlex": 3,
+          "heelUp": 40,
+          "toeOut": 15,
+          "note": "First the calf raise: up onto the balls of the feet, heels high, body straight.",
+          "refs": [
+            "fitwill-5880"
+          ]
+        },
+        {
+          "t": 0.4,
+          "phase": "Heels down",
+          "trunk": 2,
+          "hipFlex": 0,
+          "kneeFlex": 3,
+          "heelUp": 0,
+          "toeOut": 15,
+          "note": "The heels are back on the floor before the knees bend.",
+          "refs": [
+            "fitwill-5880"
+          ]
+        },
+        {
+          "t": 0.7,
+          "phase": "Squat",
+          "trunk": 20,
+          "hipFlex": 110,
+          "kneeFlex": 112,
+          "heelUp": 0,
+          "toeOut": 15,
+          "note": "Hips and knees bend together. Knees over the toes, heels down, chest up.",
+          "refs": [
+            "fitwill-5880"
+          ]
+        },
+        {
+          "t": 1.0,
+          "trunk": 2,
+          "hipFlex": 0,
+          "kneeFlex": 3,
+          "heelUp": 0,
+          "toeOut": 15
+        }
+      ]
+    },
+    {
+      "id": "split-stance",
+      "name": "Split stance calf raise",
+      "match": "^(split stance single leg calf raise)$",
+      "change": "You stay low in a split stance and lift the heel of the front foot.",
+      "refs": [
+        "fitwill-10819",
+        "rehabhero-splitcalf"
+      ],
+      "seconds": 4,
+      "muscles": {
+        "primary": [
+          "soleus"
+        ],
+        "secondary": [
+          "calves",
+          "quads",
+          "glutes"
+        ]
+      },
+      "setup": [
+        "Stand with one foot 60 to 90 cm in front of the other, hands on your hips.",
+        "Bend both knees until the back knee is just above the floor.",
+        "Do all reps on one leg, then change legs."
+      ],
+      "steps": [
+        {
+          "phase": "Bottom",
+          "text": "Stay low, front foot flat."
+        },
+        {
+          "phase": "Top",
+          "text": "Raise the front heel as high as you can and pause."
+        },
+        {
+          "phase": "Lower",
+          "text": "Lower the heel slowly."
+        }
+      ],
+      "cues": [
+        {
+          "joint": "hips",
+          "cue": "Stay low. The hips do not go up and down.",
+          "why": "Only the ankle of the front foot moves.",
+          "refs": [
+            "fitwill-10819"
+          ]
+        },
+        {
+          "joint": "knee",
+          "cue": "Front knee bent and over the toes.",
+          "why": "With a bent knee the big calf muscle does less, and the soleus works.",
+          "refs": [
+            "sic-lungeheel"
+          ]
+        },
+        {
+          "joint": "big toe",
+          "cue": "Push through the big toe. Keep the ankles straight above the feet.",
+          "why": "The push goes through the ball of the foot and the ankle does not tip outward.",
+          "refs": [
+            "bodylastics-calf"
+          ]
+        }
+      ],
+      "mistakes": [
+        {
+          "id": "short",
+          "name": "Heel not high enough",
+          "looks": "The front heel stops halfway.",
+          "fix": "Rise higher, or stand up a little.",
+          "why": "A small rise leaves out most of the movement.",
+          "phase": "Top",
+          "pose": {
+            "heelUp": -20
+          },
+          "detect": {
+            "metric": "heelRise",
+            "bad": "< 5 cm"
+          },
+          "refs": [
+            "fitwill-10819",
+            "rehabhero-splitcalf"
+          ]
+        },
+        {
+          "id": "lean",
+          "name": "Body leans over the front leg",
+          "looks": "The chest drops toward the front thigh.",
+          "fix": "Lift your chest. Body upright.",
+          "why": "The body then rests on the thigh.",
+          "phase": "Top",
+          "pose": {
+            "trunk": 28
+          },
+          "detect": {
+            "metric": "trunk",
+            "bad": "> 15"
+          },
+          "refs": [
+            "fitwill-10819"
+          ]
+        },
+        {
+          "id": "stand",
+          "name": "You stand up",
+          "looks": "The hips go up and both knees open.",
+          "fix": "Stay low and move only the heel.",
+          "why": "The thighs then lift the body.",
+          "phase": "Top",
+          "pose": {
+            "hipsUp": 14
+          },
+          "detect": {
+            "metric": "hipHeight",
+            "bad": "> 5 cm higher"
+          },
+          "refs": [
+            "fitwill-10819"
+          ]
+        }
+      ],
+      "keyframes": [
+        {
+          "t": 0,
+          "phase": "Bottom",
+          "trunk": 3,
+          "hipFlex": 80,
+          "kneeFlex": 90,
+          "heelUp": 0,
+          "note": "Front foot flat, front knee over the ankle. Back knee just above the floor. Body upright.",
+          "refs": [
+            "fitwill-10819",
+            "sic-lungeheel"
+          ]
+        },
+        {
+          "t": 0.35,
+          "phase": "Top",
+          "trunk": 3,
+          "hipFlex": 80,
+          "kneeFlex": 90,
+          "heelUp": 34,
+          "note": "The front heel goes as high as it can. Weight on the ball of the foot. The hips stay low.",
+          "refs": [
+            "fitwill-10819",
+            "rehabhero-splitcalf"
+          ]
+        },
+        {
+          "t": 0.7,
+          "phase": "Lower",
+          "trunk": 3,
+          "hipFlex": 80,
+          "kneeFlex": 90,
+          "heelUp": 15,
+          "note": "Halfway down. The heel comes down slowly and touches the floor softly.",
+          "refs": [
+            "fitwill-10819",
+            "rehabhero-splitcalf"
+          ]
+        },
+        {
+          "t": 1.0,
+          "trunk": 3,
+          "hipFlex": 80,
+          "kneeFlex": 90,
+          "heelUp": 0
+        }
+      ]
+    },
+    {
+      "id": "toe-walk",
+      "name": "Toe walk",
+      "match": "^(toe walk)$",
+      "change": "You walk with small steps on the balls of your feet. The heels do not touch the floor.",
+      "refs": [
+        "runna-toewalks",
+        "fitbod-toewalk"
+      ],
+      "seconds": 3,
+      "setup": [
+        "Stand tall and rise onto the balls of your feet.",
+        "Find a clear, flat path."
+      ],
+      "steps": [
+        {
+          "phase": "Step right",
+          "text": "Take a small step onto the ball of your right foot."
+        },
+        {
+          "phase": "Left foot passes",
+          "text": "Bring the left foot forward, heel high."
+        },
+        {
+          "phase": "Step left",
+          "text": "Step onto the ball of your left foot."
+        },
+        {
+          "phase": "Right foot passes",
+          "text": "Bring the right foot forward, heel high."
+        }
+      ],
+      "cues": [
+        {
+          "joint": "heels",
+          "cue": "Keep both heels high all the time.",
+          "why": "The calves then work in each step.",
+          "refs": [
+            "runna-toewalks",
+            "fitbod-toewalk"
+          ]
+        },
+        {
+          "joint": "steps",
+          "cue": "Take small steps.",
+          "why": "The source asks for small steps on the balls of the feet.",
+          "refs": [
+            "runna-toewalks"
+          ]
+        },
+        {
+          "joint": "big toe",
+          "cue": "Push through the big toe. Keep the ankles straight above the feet.",
+          "why": "The push goes through the ball of the foot and the ankle does not tip outward.",
+          "refs": [
+            "bodylastics-calf"
+          ]
+        }
+      ],
+      "mistakes": [
+        {
+          "id": "heels",
+          "name": "Heels sink",
+          "looks": "The heels go down almost to the floor.",
+          "fix": "Rise again, or stop the set.",
+          "why": "The calves then rest.",
+          "phase": "Left foot passes",
+          "pose": {
+            "heelUp": -28,
+            "heelUpL": -24
+          },
+          "detect": {
+            "metric": "heelRise",
+            "bad": "< 5 cm"
+          },
+          "refs": [
+            "runna-toewalks",
+            "fitbod-toewalk"
+          ]
+        },
+        {
+          "id": "lean",
+          "name": "Body bends forward",
+          "looks": "The chest drops and the eyes look at the floor.",
+          "fix": "Stand tall and look ahead.",
+          "why": "The body must stay over the feet.",
+          "phase": "Left foot passes",
+          "pose": {
+            "trunk": 26
+          },
+          "detect": {
+            "metric": "trunk",
+            "bad": "> 15"
+          },
+          "refs": [
+            "runna-toewalks",
+            "fitbod-toewalk"
+          ]
+        }
+      ],
+      "keyframes": [
+        {
+          "t": 0,
+          "phase": "Step right",
+          "trunk": 2,
+          "hipFlex": 0,
+          "kneeFlex": 8,
+          "step": 11,
+          "lift": 0,
+          "heelUp": 36,
+          "stepL": -11,
+          "liftL": 0,
+          "heelUpL": 40,
+          "kneeFlexL": 8,
+          "note": "The right foot lands on its ball in front. Both heels are high.",
+          "refs": [
+            "runna-toewalks",
+            "fitbod-toewalk"
+          ]
+        },
+        {
+          "t": 0.25,
+          "phase": "Left foot passes",
+          "trunk": 2,
+          "hipFlex": 0,
+          "kneeFlex": 8,
+          "step": 0,
+          "lift": 0,
+          "heelUp": 36,
+          "stepL": 2,
+          "liftL": 5,
+          "heelUpL": 32,
+          "kneeFlexL": 8,
+          "note": "The right leg carries the body, heel high. The left foot moves forward close to the floor.",
+          "refs": [
+            "runna-toewalks",
+            "fitbod-toewalk"
+          ]
+        },
+        {
+          "t": 0.5,
+          "phase": "Step left",
+          "trunk": 2,
+          "hipFlex": 0,
+          "kneeFlex": 8,
+          "step": -11,
+          "lift": 0,
+          "heelUp": 40,
+          "stepL": 11,
+          "liftL": 0,
+          "heelUpL": 36,
+          "kneeFlexL": 8,
+          "note": "The left foot lands on its ball in front. Both heels are high.",
+          "refs": [
+            "runna-toewalks",
+            "fitbod-toewalk"
+          ]
+        },
+        {
+          "t": 0.75,
+          "phase": "Right foot passes",
+          "trunk": 2,
+          "hipFlex": 0,
+          "kneeFlex": 8,
+          "step": 2,
+          "lift": 5,
+          "heelUp": 32,
+          "stepL": 0,
+          "liftL": 0,
+          "heelUpL": 36,
+          "kneeFlexL": 8,
+          "note": "The left leg carries the body, heel high. The right foot moves forward close to the floor.",
+          "refs": [
+            "runna-toewalks",
+            "fitbod-toewalk"
+          ]
+        },
+        {
+          "t": 1.0,
+          "trunk": 2,
+          "hipFlex": 0,
+          "kneeFlex": 8,
+          "step": 11,
+          "lift": 0,
+          "heelUp": 36,
+          "stepL": -11,
+          "liftL": 0,
+          "heelUpL": 40,
+          "kneeFlexL": 8
+        }
+      ]
+    },
+    {
+      "id": "walking",
+      "name": "Walking calf raise",
+      "match": "^(bodyweight walking calf raise)$",
+      "change": "One calf raise on each slow step.",
+      "refs": [
+        "runna-walkcalf",
+        "musclewiki-walkcalf"
+      ],
+      "seconds": 5,
+      "setup": [
+        "Stand tall in a clear, flat path."
+      ],
+      "steps": [
+        {
+          "phase": "Step right",
+          "text": "Take a small, slow step."
+        },
+        {
+          "phase": "Rise right",
+          "text": "Rise onto the ball of that foot as high as you can."
+        },
+        {
+          "phase": "Lower right",
+          "text": "Lower the heel with control."
+        },
+        {
+          "phase": "Step left",
+          "text": "Step with the other foot."
+        },
+        {
+          "phase": "Rise left",
+          "text": "Rise again on that side."
+        },
+        {
+          "phase": "Lower left",
+          "text": "Lower the heel, then step on."
+        }
+      ],
+      "cues": [
+        {
+          "joint": "range",
+          "cue": "Heels as high as you can on each rep.",
+          "why": "The floor stops the heels, so the top is the part of the range that you can win.",
+          "refs": [
+            "hinge-calf",
+            "jeong2021heel"
+          ]
+        },
+        {
+          "joint": "steps",
+          "cue": "Slow, small steps.",
+          "why": "The heel has time to go up and down in each step.",
+          "refs": [
+            "runna-walkcalf",
+            "musclewiki-walkcalf"
+          ]
+        },
+        {
+          "joint": "big toe",
+          "cue": "Push through the big toe. Keep the ankles straight above the feet.",
+          "why": "The push goes through the ball of the foot and the ankle does not tip outward.",
+          "refs": [
+            "bodylastics-calf"
+          ]
+        }
+      ],
+      "mistakes": [
+        {
+          "id": "short",
+          "name": "Heel not high enough",
+          "looks": "The heel leaves the floor only a little.",
+          "fix": "Slow down. Rise as high as you can on each step.",
+          "why": "It is then only a normal walk.",
+          "phase": "Rise right",
+          "pose": {
+            "heelUp": -26
+          },
+          "detect": {
+            "metric": "heelRise",
+            "bad": "< 5 cm"
+          },
+          "refs": [
+            "runna-walkcalf",
+            "musclewiki-walkcalf"
+          ]
+        },
+        {
+          "id": "lean",
+          "name": "Body bends forward",
+          "looks": "The chest drops and the eyes look at the floor.",
+          "fix": "Stand tall and look ahead.",
+          "why": "The body must go straight up over the foot.",
+          "phase": "Rise right",
+          "pose": {
+            "trunk": 26
+          },
+          "detect": {
+            "metric": "trunk",
+            "bad": "> 15"
+          },
+          "refs": [
+            "runna-walkcalf",
+            "musclewiki-walkcalf"
+          ]
+        }
+      ],
+      "keyframes": [
+        {
+          "t": 0,
+          "phase": "Step right",
+          "trunk": 2,
+          "hipFlex": 0,
+          "kneeFlex": 5,
+          "step": 12,
+          "lift": 0,
+          "heelUp": 0,
+          "stepL": -12,
+          "liftL": 0,
+          "heelUpL": 30,
+          "kneeFlexL": 5,
+          "note": "A small step. The right foot is flat in front and the left foot pushes off.",
+          "refs": [
+            "runna-walkcalf",
+            "musclewiki-walkcalf"
+          ]
+        },
+        {
+          "t": 0.17,
+          "phase": "Rise right",
+          "trunk": 2,
+          "hipFlex": 0,
+          "kneeFlex": 5,
+          "step": 0,
+          "lift": 0,
+          "heelUp": 38,
+          "stepL": -6,
+          "liftL": 9,
+          "heelUpL": 30,
+          "kneeFlexL": 5,
+          "note": "Push the right toes into the floor and lift the right heel high. The body goes up.",
+          "refs": [
+            "runna-walkcalf",
+            "musclewiki-walkcalf"
+          ]
+        },
+        {
+          "t": 0.34,
+          "phase": "Lower right",
+          "trunk": 2,
+          "hipFlex": 0,
+          "kneeFlex": 5,
+          "step": -4,
+          "lift": 0,
+          "heelUp": 0,
+          "stepL": 7,
+          "liftL": 5,
+          "heelUpL": 0,
+          "kneeFlexL": 5,
+          "note": "The right heel comes down with control before the next step.",
+          "refs": [
+            "runna-walkcalf",
+            "musclewiki-walkcalf"
+          ]
+        },
+        {
+          "t": 0.5,
+          "phase": "Step left",
+          "trunk": 2,
+          "hipFlex": 0,
+          "kneeFlex": 5,
+          "step": -12,
+          "lift": 0,
+          "heelUp": 30,
+          "stepL": 12,
+          "liftL": 0,
+          "heelUpL": 0,
+          "kneeFlexL": 5,
+          "note": "A small step. The left foot is flat in front and the right foot pushes off.",
+          "refs": [
+            "runna-walkcalf",
+            "musclewiki-walkcalf"
+          ]
+        },
+        {
+          "t": 0.67,
+          "phase": "Rise left",
+          "trunk": 2,
+          "hipFlex": 0,
+          "kneeFlex": 5,
+          "step": -6,
+          "lift": 9,
+          "heelUp": 30,
+          "stepL": 0,
+          "liftL": 0,
+          "heelUpL": 38,
+          "kneeFlexL": 5,
+          "note": "Push the left toes into the floor and lift the left heel high. The body goes up.",
+          "refs": [
+            "runna-walkcalf",
+            "musclewiki-walkcalf"
+          ]
+        },
+        {
+          "t": 0.84,
+          "phase": "Lower left",
+          "trunk": 2,
+          "hipFlex": 0,
+          "kneeFlex": 5,
+          "step": 7,
+          "lift": 5,
+          "heelUp": 0,
+          "stepL": -4,
+          "liftL": 0,
+          "heelUpL": 0,
+          "kneeFlexL": 5,
+          "note": "The left heel comes down with control before the next step.",
+          "refs": [
+            "runna-walkcalf",
+            "musclewiki-walkcalf"
+          ]
+        },
+        {
+          "t": 1.0,
+          "trunk": 2,
+          "hipFlex": 0,
+          "kneeFlex": 5,
+          "step": 12,
+          "lift": 0,
+          "heelUp": 0,
+          "stepL": -12,
+          "liftL": 0,
+          "heelUpL": 30,
+          "kneeFlexL": 5
+        }
+      ]
+    },
+    {
+      "id": "walking-dumbbell",
+      "name": "Dumbbell walking calf raise",
+      "match": "^(dumbbell walking calf raise)$",
+      "change": "One calf raise on each slow step, with a dumbbell in each hand.",
+      "refs": [
+        "runna-walkcalf",
+        "musclewiki-walkcalf"
+      ],
+      "seconds": 5,
+      "setup": [
+        "Hold a light dumbbell in each hand at your sides.",
+        "Stand tall in a clear, flat path."
+      ],
+      "steps": [
+        {
+          "phase": "Step right",
+          "text": "Take a small, slow step."
+        },
+        {
+          "phase": "Rise right",
+          "text": "Rise onto the ball of that foot as high as you can."
+        },
+        {
+          "phase": "Lower right",
+          "text": "Lower the heel with control."
+        },
+        {
+          "phase": "Step left",
+          "text": "Step with the other foot."
+        },
+        {
+          "phase": "Rise left",
+          "text": "Rise again on that side."
+        },
+        {
+          "phase": "Lower left",
+          "text": "Lower the heel, then step on."
+        }
+      ],
+      "cues": [
+        {
+          "joint": "range",
+          "cue": "Heels as high as you can on each rep.",
+          "why": "The floor stops the heels, so the top is the part of the range that you can win.",
+          "refs": [
+            "hinge-calf",
+            "jeong2021heel"
+          ]
+        },
+        {
+          "joint": "steps",
+          "cue": "Slow, small steps.",
+          "why": "The heel has time to go up and down in each step.",
+          "refs": [
+            "runna-walkcalf",
+            "musclewiki-walkcalf"
+          ]
+        },
+        {
+          "joint": "big toe",
+          "cue": "Push through the big toe. Keep the ankles straight above the feet.",
+          "why": "The push goes through the ball of the foot and the ankle does not tip outward.",
+          "refs": [
+            "bodylastics-calf"
+          ]
+        }
+      ],
+      "mistakes": [
+        {
+          "id": "short",
+          "name": "Heel not high enough",
+          "looks": "The heel leaves the floor only a little.",
+          "fix": "Slow down. Rise as high as you can on each step.",
+          "why": "It is then only a normal walk.",
+          "phase": "Rise right",
+          "pose": {
+            "heelUp": -26
+          },
+          "detect": {
+            "metric": "heelRise",
+            "bad": "< 5 cm"
+          },
+          "refs": [
+            "runna-walkcalf",
+            "musclewiki-walkcalf"
+          ]
+        },
+        {
+          "id": "lean",
+          "name": "Body bends forward",
+          "looks": "The chest drops and the eyes look at the floor.",
+          "fix": "Stand tall and look ahead.",
+          "why": "The body must go straight up over the foot.",
+          "phase": "Rise right",
+          "pose": {
+            "trunk": 26
+          },
+          "detect": {
+            "metric": "trunk",
+            "bad": "> 15"
+          },
+          "refs": [
+            "runna-walkcalf",
+            "musclewiki-walkcalf"
+          ]
+        }
+      ],
+      "keyframes": [
+        {
+          "t": 0,
+          "phase": "Step right",
+          "trunk": 2,
+          "hipFlex": 0,
+          "kneeFlex": 5,
+          "step": 12,
+          "lift": 0,
+          "heelUp": 0,
+          "stepL": -12,
+          "liftL": 0,
+          "heelUpL": 30,
+          "kneeFlexL": 5,
+          "note": "A small step. The right foot is flat in front and the left foot pushes off.",
+          "refs": [
+            "runna-walkcalf",
+            "musclewiki-walkcalf"
+          ]
+        },
+        {
+          "t": 0.17,
+          "phase": "Rise right",
+          "trunk": 2,
+          "hipFlex": 0,
+          "kneeFlex": 5,
+          "step": 0,
+          "lift": 0,
+          "heelUp": 38,
+          "stepL": -6,
+          "liftL": 9,
+          "heelUpL": 30,
+          "kneeFlexL": 5,
+          "note": "Push the right toes into the floor and lift the right heel high. The body goes up.",
+          "refs": [
+            "runna-walkcalf",
+            "musclewiki-walkcalf"
+          ]
+        },
+        {
+          "t": 0.34,
+          "phase": "Lower right",
+          "trunk": 2,
+          "hipFlex": 0,
+          "kneeFlex": 5,
+          "step": -4,
+          "lift": 0,
+          "heelUp": 0,
+          "stepL": 7,
+          "liftL": 5,
+          "heelUpL": 0,
+          "kneeFlexL": 5,
+          "note": "The right heel comes down with control before the next step.",
+          "refs": [
+            "runna-walkcalf",
+            "musclewiki-walkcalf"
+          ]
+        },
+        {
+          "t": 0.5,
+          "phase": "Step left",
+          "trunk": 2,
+          "hipFlex": 0,
+          "kneeFlex": 5,
+          "step": -12,
+          "lift": 0,
+          "heelUp": 30,
+          "stepL": 12,
+          "liftL": 0,
+          "heelUpL": 0,
+          "kneeFlexL": 5,
+          "note": "A small step. The left foot is flat in front and the right foot pushes off.",
+          "refs": [
+            "runna-walkcalf",
+            "musclewiki-walkcalf"
+          ]
+        },
+        {
+          "t": 0.67,
+          "phase": "Rise left",
+          "trunk": 2,
+          "hipFlex": 0,
+          "kneeFlex": 5,
+          "step": -6,
+          "lift": 9,
+          "heelUp": 30,
+          "stepL": 0,
+          "liftL": 0,
+          "heelUpL": 38,
+          "kneeFlexL": 5,
+          "note": "Push the left toes into the floor and lift the left heel high. The body goes up.",
+          "refs": [
+            "runna-walkcalf",
+            "musclewiki-walkcalf"
+          ]
+        },
+        {
+          "t": 0.84,
+          "phase": "Lower left",
+          "trunk": 2,
+          "hipFlex": 0,
+          "kneeFlex": 5,
+          "step": 7,
+          "lift": 5,
+          "heelUp": 0,
+          "stepL": -4,
+          "liftL": 0,
+          "heelUpL": 0,
+          "kneeFlexL": 5,
+          "note": "The left heel comes down with control before the next step.",
+          "refs": [
+            "runna-walkcalf",
+            "musclewiki-walkcalf"
+          ]
+        },
+        {
+          "t": 1.0,
+          "trunk": 2,
+          "hipFlex": 0,
+          "kneeFlex": 5,
+          "step": 12,
+          "lift": 0,
+          "heelUp": 0,
+          "stepL": -12,
+          "liftL": 0,
+          "heelUpL": 30,
+          "kneeFlexL": 5
+        }
+      ]
+    },
+    {
+      "id": "rotary",
+      "name": "Rotary calf machine",
+      "match": "^(lever rotary calf)$",
+      "change": "You sit, and a plate turns about an axle in line with your ankles.",
+      "refs": [
+        "hoist-rotary",
+        "cybex-vr2calf"
+      ],
+      "seconds": 4,
+      "setup": [
+        "Set the seat so that your knees are a little bent.",
+        "Put your ankles in line with the axle of the plate. Balls of the feet on the plate.",
+        "Take hold of both handles, palms in."
+      ],
+      "steps": [
+        {
+          "phase": "Bottom",
+          "text": "Let the plate turn your toes toward you until your calves stretch."
+        },
+        {
+          "phase": "Top",
+          "text": "Push your toes away as far as you can and pause."
+        },
+        {
+          "phase": "Lower",
+          "text": "Let the plate come back slowly."
+        }
+      ],
+      "cues": [
+        {
+          "joint": "ankles",
+          "cue": "Ankles in line with the axle.",
+          "why": "The plate and the feet then turn together, and the balls of the feet keep full contact.",
+          "refs": [
+            "cybex-vr2calf"
+          ]
+        },
+        {
+          "joint": "knees",
+          "cue": "Knees a little bent and still.",
+          "why": "Only the ankles turn.",
+          "refs": [
+            "hoist-rotary"
+          ]
+        },
+        {
+          "joint": "tempo",
+          "cue": "Up in 2 seconds, down in 2 seconds. No bounce at the bottom.",
+          "why": "This is the pace of the study in which the calf grew.",
+          "refs": [
+            "kinoshita2023"
+          ]
+        }
+      ],
+      "mistakes": [
+        {
+          "id": "short",
+          "name": "Feet not pushed all the way",
+          "looks": "The toes stop halfway.",
+          "fix": "Use less weight and push further.",
+          "why": "A small move leaves out the top of the movement.",
+          "phase": "Top",
+          "pose": {
+            "ankleDorsi": 26
+          },
+          "detect": {
+            "metric": "ankleDorsi",
+            "bad": "> -20 at the top"
+          },
+          "refs": [
+            "hoist-rotary",
+            "cybex-vr2calf"
+          ]
+        },
+        {
+          "id": "nostretch",
+          "name": "No stretch at the bottom",
+          "looks": "The feet stop when they are square to the shins.",
+          "fix": "Let the plate come back until you feel the calf stretch.",
+          "why": "The lower half of the range, with the calf stretched, gave the most calf growth in a study.",
+          "phase": "Bottom",
+          "pose": {
+            "ankleDorsi": -20
+          },
+          "detect": {
+            "metric": "ankleDorsi",
+            "bad": "< 10 at the bottom"
+          },
+          "refs": [
+            "kassiano2023"
+          ]
+        }
+      ],
+      "keyframes": [
+        {
+          "t": 0,
+          "phase": "Bottom",
+          "ankleDorsi": 18,
+          "trunk": -25,
+          "hipFlex": 85,
+          "kneeFlex": 20,
+          "note": "The plate turns the toes toward the shins. Calves stretched, knees a little bent.",
+          "refs": [
+            "hoist-rotary",
+            "cybex-vr2calf"
+          ]
+        },
+        {
+          "t": 0.35,
+          "phase": "Top",
+          "ankleDorsi": -34,
+          "trunk": -25,
+          "hipFlex": 85,
+          "kneeFlex": 20,
+          "note": "The toes push the plate away. The feet turn about the ankles. The knees do not move.",
+          "refs": [
+            "hoist-rotary",
+            "cybex-vr2calf"
+          ]
+        },
+        {
+          "t": 0.7,
+          "phase": "Lower",
+          "ankleDorsi": -4,
+          "trunk": -25,
+          "hipFlex": 85,
+          "kneeFlex": 20,
+          "note": "Halfway back. Let the plate come back slowly.",
+          "refs": [
+            "hoist-rotary",
+            "cybex-vr2calf"
+          ]
+        },
+        {
+          "t": 1.0,
+          "ankleDorsi": 18,
+          "trunk": -25,
+          "hipFlex": 85,
+          "kneeFlex": 20
+        }
+      ]
     }
   ],
   "motion": {
@@ -10002,9 +12873,19 @@
       "url": "https://www.bodybuilding.com/exercises/calf-press-on-the-leg-press-machine"
     },
     {
+      "key": "bb-rocking",
+      "cite": "Bodybuilding.com. Rocking standing calf raise. Accessed 2026-12-24.",
+      "url": "https://bodybuilding.com/exercises/rocking-standing-calf-raise"
+    },
+    {
       "key": "bb-smithcalf",
       "cite": "Bodybuilding.com. Smith machine calf raise. Accessed 2026-12-24.",
       "url": "https://bodybuilding.com/exercises/smith-machine-calf-raise"
+    },
+    {
+      "key": "bb-smithreverse",
+      "cite": "Bodybuilding.com. Smith machine reverse calf raises. Accessed 2026-12-24.",
+      "url": "https://www.bodybuilding.com/exercises/smith-machine-reverse-calf-raises"
     },
     {
       "key": "bodylastics-calf",
@@ -10017,9 +12898,29 @@
       "url": "https://www.cuh.nhs.uk/patient-information/achilles-tendinopathy-management-advice"
     },
     {
+      "key": "cybex-vr2calf",
+      "cite": "Cybex. VR2 owner's manual: rotary calf, page 52. Accessed 2026-12-24.",
+      "url": "https://www.manualslib.com/manual/1231311/Cybex-Vr2.html?page=52"
+    },
+    {
       "key": "cybex-vr3calf",
       "cite": "Cybex. 12120 VR3 calf owner's manual, page 14. Accessed 2026-12-24.",
       "url": "https://www.manualsdir.com/manuals/762832/cybex-12120-vr3-calf.html?page=14"
+    },
+    {
+      "key": "darebee-squatcalf",
+      "cite": "Darebee. Squat hold calf raises. Accessed 2026-12-24.",
+      "url": "https://darebee.com/exercises/squat-hold-calf-raises.html"
+    },
+    {
+      "key": "fitbod-toewalk",
+      "cite": "Fitbod. Dumbbell toe walks. Accessed 2026-12-24.",
+      "url": "https://fitbod.me/exercises/dumbbell-toe-walks"
+    },
+    {
+      "key": "fitbod-trxcalf",
+      "cite": "Fitbod. TRX calf raise. Accessed 2026-12-24.",
+      "url": "https://fitbod.me/exercises/trx-calf-raise"
     },
     {
       "key": "fitwill-0727",
@@ -10032,14 +12933,44 @@
       "url": "https://fitwill.app/exercise/0973/band-calf-raise-(version-2)"
     },
     {
+      "key": "fitwill-10366",
+      "cite": "Fitwill. Resistance band sitting floor tibialis press. Accessed 2026-12-24.",
+      "url": "https://fitwill.app/exercise/10366/resistance-band-sitting-floor-tibialis-press/"
+    },
+    {
+      "key": "fitwill-10819",
+      "cite": "Fitwill. Split stance single leg calf raise. Accessed 2026-12-24.",
+      "url": "https://fitwill.app/exercise/10819/split-stance-single-leg-calf-raise/"
+    },
+    {
+      "key": "fitwill-1154",
+      "cite": "Fitwill. Suspender calf raise. Accessed 2026-12-24.",
+      "url": "https://fitwill.app/exercise/1154/suspender-calf-raise/"
+    },
+    {
       "key": "fitwill-1376",
       "cite": "Fitwill. Cable standing one leg calf raise. Accessed 2026-12-24.",
       "url": "https://fitwill.app/exercise/1376/cable-standing-one-leg-calf-raise/"
     },
     {
+      "key": "fitwill-5880",
+      "cite": "Fitwill. Kettlebell calf raise and front squat. Accessed 2026-12-24.",
+      "url": "https://fitwill.app/exercise/5880/kettlebell-calf-raise-and-front-squat/"
+    },
+    {
+      "key": "fitwill-9509",
+      "cite": "Fitwill. Lever sitting toe raise. Accessed 2026-12-24.",
+      "url": "https://fitwill.app/exercise/9509/lever-sitting-toe-raise/"
+    },
+    {
       "key": "gymnation-donkey",
       "cite": "GymNation. Weighted donkey calf raise. Accessed 2026-12-24.",
       "url": "https://gymnation.com/exercise-library/weighted-donkey-calf-raise"
+    },
+    {
+      "key": "gymreapers-band",
+      "cite": "Gymreapers. Calf exercises with resistance bands. Accessed 2026-12-24.",
+      "url": "https://gymreapers.com/blogs/news/best-calf-exercises-with-resistance-bands"
     },
     {
       "key": "heberlosier2012",
@@ -10057,13 +12988,28 @@
       "url": "https://www.hingehealth.com/gb/en/resources/articles/calf-raises/"
     },
     {
+      "key": "hinge-tibialis",
+      "cite": "Hinge Health. Tibialis raises: how to do them. Accessed 2026-12-24.",
+      "url": "https://www.hingehealth.com/resources/articles/tibialis-raises"
+    },
+    {
+      "key": "hoist-rotary",
+      "cite": "Hoist Fitness. RS-2415 rotary calf: product page. Accessed 2026-12-24.",
+      "url": "https://hoistfitness.com/pages/rs-2415-rotary-calf"
+    },
+    {
       "key": "jefit-cablecalf",
       "cite": "JEFIT. Cable calf raise. Accessed 2026-12-24.",
       "url": "https://www.jefit.com/exercises/1228/cable-calf-raise"
     },
     {
+      "key": "jefit-rocking",
+      "cite": "JEFIT. Barbell rocking standing calf raise. Accessed 2026-12-24.",
+      "url": "https://www.jefit.com/exercises/297/barbell-rocking-standing-calf-raise"
+    },
+    {
       "key": "jeong2021heel",
-      "cite": "Heel height and ankle movement in one-leg and two-leg heel raises: controls and patients. PMC8280925.",
+      "cite": "Jeong J et al. Heel height and ankle movement in one-leg and two-leg heel raises. Phys Ther. 2021. PMC8280925.",
       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8280925"
     },
     {
@@ -10083,8 +13029,13 @@
     },
     {
       "key": "larsen2025calf",
-      "cite": "Larsen S et al. Past-failure lengthened partials in the standing single-leg calf raise. Front Psychol. 2025;16:1494323.",
+      "cite": "Larsen S et al. Resistance training beyond momentary failure: the effects of past-failure partials on muscle hypertrophy in the gastrocnemius. Front Psychol. 2025;16:1494323.",
       "url": "https://www.frontiersin.org/articles/10.3389/fpsyg.2025.1494323/full"
+    },
+    {
+      "key": "lifefitness-tibia",
+      "cite": "Life Fitness. Plate loaded tibia dorsi-flexion: product page. Accessed 2026-12-24.",
+      "url": "https://www.lifefitness.com/en-us/catalog/strength-training/plate-loaded/plate-loaded-tibia-dorsi-flexion"
     },
     {
       "key": "mayo-calf",
@@ -10102,6 +13053,11 @@
       "url": "https://www.muscleandstrength.com/exercises/one-leg-seated-calf-raise.html"
     },
     {
+      "key": "musclewiki-walkcalf",
+      "cite": "MuscleWiki. Walking calf raises. Accessed 2026-12-24.",
+      "url": "https://musclewiki.com/exercise/walking-calf-raises"
+    },
+    {
       "key": "nasm-lpcalf",
       "cite": "NASM. Leg press calf raise. Exercise library. Accessed 2026-12-24.",
       "url": "https://www.nasm.org/resource-center/exercise-library/leg-press-calf-raise"
@@ -10117,6 +13073,11 @@
       "url": "https://us.physitrack.com/home-exercise-video/calf-raises-on-step-with-knees-bent---soleus-raises"
     },
     {
+      "key": "rehabhero-splitcalf",
+      "cite": "Rehab Hero. Split squat calf raise. Accessed 2026-12-24.",
+      "url": "https://rehabhero.ca/exercise/split-squat-calf-raise"
+    },
+    {
       "key": "riemann2011",
       "cite": "Riemann BL, Limbaugh GK, Eitner JD, LeFavi RG. Medial and lateral gastrocnemius activation differences during heel-raise exercise with three different foot positions. J Strength Cond Res. 2011;25(3):634-639.",
       "url": "https://scholars.georgiasouthern.edu/en/publications/medial-and-lateral-gastrocnemius-activation-differences-during-he/"
@@ -10127,14 +13088,44 @@
       "url": "https://www.ritfitsports.com/blogs/article/how-to-do-standing-calf-raises-on-leg-press-hack-squat-machine"
     },
     {
+      "key": "runna-toewalks",
+      "cite": "Runna. Toe walks. Accessed 2026-12-24.",
+      "url": "https://support.runna.com/en/articles/7991236-toe-walks-exercise-tutorial"
+    },
+    {
+      "key": "runna-walkcalf",
+      "cite": "Runna. Loaded walking calf raise. Accessed 2026-12-24.",
+      "url": "https://support.runna.com/en/articles/7946166-loaded-walking-calf-raise-exercise-tutorial"
+    },
+    {
       "key": "setforset-seatedcalf",
       "cite": "SET FOR SET. Seated calf raise: how to do it, with a machine, barbell, dumbbell or Smith machine. Accessed 2026-12-24.",
       "url": "https://www.setforset.com/blogs/news/seated-calf-raise"
     },
     {
+      "key": "sic-lungeheel",
+      "cite": "Sports Injury Clinic. Heel raise in lunge. Accessed 2026-12-24.",
+      "url": "https://www.sportsinjuryclinic.net/rehabilitation-exercises/heel-raise-in-lunge"
+    },
+    {
       "key": "strengthlog-donkey",
       "cite": "StrengthLog. Donkey calf raise. Accessed 2026-12-24.",
       "url": "https://www.strengthlog.com/donkey-calf-raises/"
+    },
+    {
+      "key": "strengthlog-kbtibialis",
+      "cite": "StrengthLog. Kettlebell tibialis raise. Accessed 2026-12-24.",
+      "url": "https://www.strengthlog.com/kettlebell-tibialis-raise/"
+    },
+    {
+      "key": "strengthlog-tibialis",
+      "cite": "StrengthLog. Tibialis raise. Accessed 2026-12-24.",
+      "url": "https://www.strengthlog.com/tibialis-raise/"
+    },
+    {
+      "key": "sweat-gobletcalf",
+      "cite": "Sweat. Goblet squat to calf raise. Accessed 2026-12-24.",
+      "url": "https://sweat.com/exercises/goblet-squat-to-calf-raise"
     }
   ],
   "confidence": "medium"

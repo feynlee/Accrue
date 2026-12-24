@@ -5,7 +5,7 @@ import Foundation
 struct CalfSetup: Sendable {
     enum Surface: Sendable { case floor, step, stairs, dumbbell }
     /// What the hands hold that does not move.
-    enum Support: Sendable { case none, rail, chair, handRail, post }
+    enum Support: Sendable { case none, rail, chair, handRail, post, straps, chest }
     enum Load: Sendable, Equatable {
         case squat(LegLoad)
         /// A dumbbell in the hand on the side of the leg that works.
@@ -22,6 +22,8 @@ struct CalfSetup: Sendable {
     var load = Load.squat(.free)
     var single = false
     var smith = false
+    /// How much wider than the hips each foot stands.
+    var wide = 0.0
 
     static let all: [String: CalfSetup] = [
         "step": CalfSetup(),
@@ -51,6 +53,12 @@ struct CalfSetup: Sendable {
         "bent-knee-barbell": CalfSetup(load: .squat(.back)),
         "hold": CalfSetup(support: .rail),
         "pulse": CalfSetup(surface: .floor),
+        "suspension": CalfSetup(surface: .floor, support: .straps),
+        "rocking": CalfSetup(surface: .floor, load: .squat(.back)),
+        "squat-hold": CalfSetup(surface: .floor, support: .chest, wide: 0.12),
+        "squat-hold-dumbbell": CalfSetup(surface: .floor, load: .squat(.goblet(kettlebell: false)), wide: 0.12),
+        "goblet-squat": CalfSetup(surface: .floor, load: .squat(.goblet(kettlebell: false)), wide: 0.07),
+        "kettlebell-squat": CalfSetup(surface: .floor, load: .squat(.racked(kettlebell: true, single: false)), wide: 0.07),
         "heel-drop": CalfSetup(support: .rail),
     ]
 }
@@ -85,7 +93,9 @@ struct CalfStandStaging: BodyStaging {
     let fixed: [PropPiece]
 
     init?(_ guide: HowToGuide, _ body: Body3D) {
-        guard let setup = CalfSetup.all[guide.subtypeID ?? "step"], let hip = body.head["femur.l"] else { return nil }
+        // The plain raise stands on a step. Keyframes that give the heel height stand on the floor.
+        let plain = guide.keyframes.first?.pose.angles["heelUp"] == nil ? "step" : "floor"
+        guard let setup = CalfSetup.all[guide.subtypeID ?? plain], let hip = body.head["femur.l"] else { return nil }
         self.body = body
         self.setup = setup
         stance = CalfStance(body: body)
@@ -96,7 +106,7 @@ struct CalfStandStaging: BodyStaging {
         case .dumbbell: top = 0.06 + LegWeights.dumbbellGrip
         }
         let out = guide.keyframes.first?.pose.angles["toeOut"] ?? 6
-        let sides = setup.single ? [("r", -0.02)] : [("r", -(hip.x + 0.01)), ("l", hip.x + 0.01)]
+        let sides = setup.single ? [("r", -0.02)] : [("r", -(hip.x + 0.01 + setup.wide)), ("l", hip.x + 0.01 + setup.wide)]
         var prints: [LegFootprint] = []
         for (s, x) in sides {
             // The ball of the foot is at y = 0 whichever way the toes point.
@@ -136,6 +146,10 @@ struct CalfStandStaging: BodyStaging {
         case .post:
             pieces += CalfGear.post(V(Self.postAt.x, Self.postAt.y, 0))
             radius = 0.022
+        case .straps:
+            pieces += Self.strapFrame()
+            kinds.append(.suspension)
+        case .chest: break
         }
         if setup.smith { pieces += MachineSmithStaging.rails(x: Self.railX, y: Self.barY) }
         if setup.load == .cable { pieces += SquatGear.tower(Self.pulleyAt, band: false) }
@@ -159,7 +173,7 @@ struct CalfStandStaging: BodyStaging {
             default: kinds.append(.band)
             }
         }
-        if setup.support != .none {
+        if setup.support != .none, setup.support != .straps, setup.support != .chest {
             // The hands that hold the support close to its size.
             for s in ["r", "l"] where s == "l" || setup.support == .rail || setup.support == .chair {
                 grips?[s] = body.grip(s, radius: radius, square: setup.support == .post ? 0 : 0.6)
@@ -174,6 +188,16 @@ struct CalfStandStaging: BodyStaging {
     /// Where the bar of a Smith machine runs, behind the balls of the feet.
     static let barY = 0.03
 
+    /// How far in front of the balls of the feet the straps let the weight go, where they hang
+    /// from behind the lifter, and the handles from the middle of the shoulders.
+    static let strapLean = 0.09, strapAnchor = V(0.42, 1.25, 2.3), strapHandle = V(0.27, -0.24, -0.27)
+    static func strapFrame() -> [PropPiece] {
+        let a = strapAnchor
+        var p = [Plan.rod(V(-0.6, a.y, a.z + 0.03), V(0.6, a.y, a.z + 0.03), 0.025, .metal)]
+        for x in [-0.6, 0.6] { p.append(Plan.rod(V(x, a.y, 0), V(x, a.y, a.z + 0.05), 0.03, .metal)) }
+        return p
+    }
+
     /// The legs that the pose asks for.
     func legs(_ pose: JointPose) -> [CalfStance.Leg] {
         let a = pose.angles
@@ -182,6 +206,7 @@ struct CalfStandStaging: BodyStaging {
             var leg = CalfStance.Leg(print: print, dorsi: own("ankleDorsi") ?? 0, knee: own("kneeFlex") ?? 0, floor: top == 0)
             leg.tilt = own("heelUp")
             leg.roll = own("ankleEv") ?? 0
+            leg.toesUp = own("toesUp") ?? 0
             leg.out = a["toeOut"] ?? leg.out
             return leg
         }
@@ -210,11 +235,19 @@ struct CalfStandStaging: BodyStaging {
         if setup.smith {
             place = .rail(point: LegLoad.onBack, y: Self.barY)
         } else {
+            // With one heel up and the other foot flat, the flat foot keeps the weight back.
             // On the floor the weight goes from the middle of the feet to the balls as the heels
             // leave the floor. At the top it is a little in front of the joint, toward the toes.
-            let up = legs.map { $0.tilt ?? -$0.dorsi }.reduce(0, +) / Double(max(1, legs.count))
-            let flat = top == 0 ? 1 - min(1, max(0, up / 14)) : 0
-            place = .balanced(Self.midFoot * flat - 0.012 * min(1, max(0, up / 30)))
+            let rise: [Double] = legs.map { (leg: CalfStance.Leg) -> Double in leg.tilt ?? -leg.dorsi }
+            let up: Double = top == 0 ? rise.min() ?? 0 : rise.reduce(0, +) / Double(max(1, legs.count))
+            let flat: Double = top == 0 ? 1 - min(1, max(0, up / 14)) : 0
+            // With the toes up the weight goes back toward the heels. Straps let the body lean forward.
+            let toes: Double = legs.map(\.toesUp).min() ?? 0
+            let back: Double = 0.075 * min(1, toes / 14)
+            let lean: Double = setup.support == .straps ? Self.strapLean : 0
+            let ahead: Double = 0.012 * min(1, max(0, up / 30))
+            let point: Double = Self.midFoot * flat - ahead + back - lean
+            place = .balanced(point)
         }
         var h = stance.stand(&g, on: legs, place: place, load: carried).h
         let root = h["pelvis"] ?? V(0, 0, 0)
@@ -278,6 +311,24 @@ struct CalfStandStaging: BodyStaging {
             guard let grip = grips["l"] else { return }
             body.hold("l", grip, at: Self.postAt + base, across: V(0, 0, -1), pole: V(0.6, 0.4, -1), &g, h)
             if setup.load == .squat(.free) { body.clearArm("r", &g, h) }
+        case .straps:
+            guard let r = h["humerus.r"], let l = h["humerus.l"] else { return }
+            let mid = (r + l) * 0.5
+            for (s, m) in [("r", 1.0), ("l", -1.0)] {
+                guard let grip = grips[s] else { continue }
+                body.hold(s, grip, at: mid + V(-m * Self.strapHandle.x, Self.strapHandle.y, Self.strapHandle.z), across: V(-m, 0, 0),
+                          pole: V(-m * 0.15, 0.6, -1), &g, h)
+            }
+        case .chest:
+            // Hands together in front of the chest, palms facing, elbows down and out.
+            guard let neck = h["neck"], let thorax = g["thorax"] else { return }
+            let along = thorax * V(0, 0.75, -0.66), up = thorax * V(0, -0.66, 0.75)
+            for (s, m) in [("r", 1.0), ("l", -1.0)] {
+                guard let grip = grips[s] else { continue }
+                body.clasp(s, grip, at: neck + thorax * V(-m * 0.004, -0.23, -0.16), across: along, fingers: up,
+                           pole: thorax * V(-m, 0, -0.8), &g, h)
+                if let hand = g["hand.\(s)"] { for (bone, _) in grip.turns { g[bone] = hand } }
+            }
         }
     }
 
@@ -293,6 +344,18 @@ struct CalfStandStaging: BodyStaging {
                 }
             }
             if load == .band { p += band(to: held) }
+            if setup.support == .straps {
+                for m in [1.0, -1.0] {
+                    guard let r = frame.heads["humerus.r"], let l = frame.heads["humerus.l"] else { continue }
+                    let hand = (V(r) + V(l)) * 0.5 + V(-m * Self.strapHandle.x, Self.strapHandle.y, Self.strapHandle.z)
+                    let end = V(-m * Self.strapAnchor.x, Self.strapAnchor.y, Self.strapAnchor.z)
+                    let eye = hand + (end - hand).unit * 0.1
+                    p.append(Plan.rod(hand - V(0.065, 0, 0), hand + V(0.065, 0, 0), 0.016, .dark))
+                    p.append(Plan.rod(hand - V(0.065, 0, 0), eye, 0.006, .dark))
+                    p.append(Plan.rod(hand + V(0.065, 0, 0), eye, 0.006, .dark))
+                    p.append(Plan.rod(eye, end, 0.01, .dark))
+                }
+            }
         case .oneDumbbell: p = held.flatMap { LegWeights.dumbbell($0, along: V(0, 1, 0)) }
         case .kettlebells:
             p = held.flatMap { Plan.kettlebell(handle: $0, across: V(0, 1, 0), half: 0.06, toward: V(0, 0, -1)) }

@@ -6,6 +6,11 @@ enum CalfStagings {
         if let made = CalfStandStaging(guide, body) { return made }
         if let made = CalfSeatedStaging(guide, body) { return made }
         if let made = CalfMachineStaging(guide, body) { return made }
-        return CalfHackStaging(guide, body) ?? CalfDonkeyStaging(guide, body)
+        if let made = CalfHackStaging(guide, body) { return made }
+        if let made = CalfDonkeyStaging(guide, body) { return made }
+        if let made = CalfToesStaging(guide, body) { return made }
+        if let made = CalfRotaryStaging(guide, body) { return made }
+        if let made = CalfSplitStaging(guide, body) { return made }
+        return CalfWalkStaging(guide, body)
     }
 }
