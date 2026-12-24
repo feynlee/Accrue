@@ -100,6 +100,8 @@ struct TricepsStaging: BodyStaging {
     let rest: Rest
     /// The upper arm's abduction and the trunk in the first posture: a mistake is measured from them.
     let firstAbd: Double, firstTrunk: Double
+    /// Where the elbows rest on the plate of an arm blaster.
+    private(set) var rests: Gear.BlasterRest?
     let elbowRange: (low: Double, high: Double)
     private(set) var stations: [String: Station] = [:]
     private(set) var ties: [String: V] = [:]
@@ -141,6 +143,7 @@ struct TricepsStaging: BodyStaging {
         // The cable's station and the band's tie are placed from the body, and the stack rests where
         // the cable is shortest through the loop.
         let start = pose(first)
+        if setup.blaster { rests = Gear.blasterRest(start.g, start.h) }
         let shoulders = ((start.h["humerus.r"] ?? V(0, 0, 1.4)) + (start.h["humerus.l"] ?? V(0, 0, 1.4))) * 0.5
         func at(_ source: Source, _ s: String) -> V {
             let m = s == "r" ? 1.0 : -1.0
@@ -638,7 +641,7 @@ struct TricepsStaging: BodyStaging {
             if let r = p.fists["r"], let l = p.fists["l"], let axle { pieces += Gear.lever((r + l) * 0.5, axle: axle, down: setup.pads) }
         case .none: break
         }
-        if setup.blaster { pieces += Gear.blaster(body, p.g, p.h) }
+        if let rests { pieces += Gear.blaster(body, p.g, p.h, at: rests) }
         return (body.made(p.g, p.h, floor: 0), pieces)
     }
 

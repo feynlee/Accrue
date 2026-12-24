@@ -1322,7 +1322,7 @@
       "setup": [
         "Hang the arm blaster from your neck, the plate below your chest. Hold the V bar on the high pulley.",
         "Stand with your feet hip width apart, your knees soft and your back straight. Lean forward a little.",
-        "Hold your upper arms beside your body. Your forearms point forward and up a little."
+        "Press your upper arms back on the ends of the plate, a little in front of your body. Your forearms point forward and up a little."
       ],
       "steps": [
         {
@@ -1431,7 +1431,7 @@
           "kneeFlex": 16,
           "ankleDorsi": 8,
           "hipAbd": 4,
-          "shoulderFlex": 32,
+          "shoulderFlex": 50,
           "shoulderAbd": 0,
           "shoulderRot": 0,
           "elbowFlex": 100,
@@ -1457,7 +1457,7 @@
           "kneeFlex": 16,
           "ankleDorsi": 8,
           "hipAbd": 4,
-          "shoulderFlex": 32,
+          "shoulderFlex": 50,
           "shoulderAbd": 0,
           "shoulderRot": 0,
           "elbowFlex": 4,
@@ -1482,7 +1482,7 @@
           "kneeFlex": 16,
           "ankleDorsi": 8,
           "hipAbd": 4,
-          "shoulderFlex": 32,
+          "shoulderFlex": 50,
           "shoulderAbd": 0,
           "shoulderRot": 0,
           "elbowFlex": 100,
@@ -1504,7 +1504,7 @@
       "setup": [
         "Hang the arm blaster from your neck, the plate below your chest. Hold the EZ bar on the high pulley, palms up.",
         "Stand with your feet hip width apart, your knees soft and your back straight. Lean forward a little.",
-        "Hold your upper arms beside your body. Your forearms point forward and up a little."
+        "Press your upper arms back on the ends of the plate, a little in front of your body. Your forearms point forward and up a little."
       ],
       "steps": [
         {
@@ -1613,7 +1613,7 @@
           "kneeFlex": 16,
           "ankleDorsi": 8,
           "hipAbd": 4,
-          "shoulderFlex": 32,
+          "shoulderFlex": 50,
           "shoulderAbd": 0,
           "shoulderRot": 0,
           "elbowFlex": 100,
@@ -1639,7 +1639,7 @@
           "kneeFlex": 16,
           "ankleDorsi": 8,
           "hipAbd": 4,
-          "shoulderFlex": 32,
+          "shoulderFlex": 50,
           "shoulderAbd": 0,
           "shoulderRot": 0,
           "elbowFlex": 4,
@@ -1664,7 +1664,7 @@
           "kneeFlex": 16,
           "ankleDorsi": 8,
           "hipAbd": 4,
-          "shoulderFlex": 32,
+          "shoulderFlex": 50,
           "shoulderAbd": 0,
           "shoulderRot": 0,
           "elbowFlex": 100,
@@ -19368,7 +19368,7 @@
         {
           "id": "lean",
           "name": "Body pushes the weight",
-          "looks": "You lean over the pad and push with your body. Your elbows come off the pad.",
+          "looks": "Your elbows bend and lift off the pad, and your shoulders push over the bar.",
           "fix": "Sit tall. Use less weight.",
           "why": "Your body weight moves the load and not the triceps.",
           "pose": {

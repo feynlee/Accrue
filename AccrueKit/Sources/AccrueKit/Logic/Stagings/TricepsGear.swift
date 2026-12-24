@@ -194,13 +194,13 @@ extension TricepsStaging {
             return p
         }
 
-        /// A pad under the lower half of each upper arm, on a post between the knees.
+        /// A pad under the lower half of each upper arm, on a post between the knees, in front of the belly.
         static func armPads(_ h: [String: V]) -> [PropPiece] {
             var p: [PropPiece] = [], mid = V(0, 0, 0)
             for s in ["r", "l"] {
                 guard let shoulder = h["humerus.\(s)"], let elbow = h["ulna.\(s)"] else { return [] }
                 let along = (elbow - shoulder).unit, under = (V(0, 0, -1) + along * along.z).unit
-                let pad = mix(shoulder, elbow, 0.88) + under * 0.1 + V(s == "r" ? -0.02 : 0.02, 0, 0), beam = elbow + along * 0.02 + under * 0.17
+                let pad = mix(shoulder, elbow, 0.88) + under * 0.1 + V(s == "r" ? -0.02 : 0.02, 0, 0), beam = elbow + along * 0.02 + under * 0.17 + V(0, -0.08, 0)
                 p.append(Plan.box(pad, (0.12, 0.12, 0.05), z: under, .pad))
                 p.append(Plan.rod(pad + along * 0.03 + under * 0.03, beam, 0.015, .metal))
                 mid = mid + beam * 0.5
@@ -221,24 +221,37 @@ extension TricepsStaging {
             return p
         }
 
-        /// An arm blaster: a curved plate across the belly that hangs from the neck, the elbows against its ends.
-        static func blaster(_ body: Body3D, _ g: [String: M], _ h: [String: V]) -> [PropPiece] {
-            guard let r = h["ulna.r"], let l = h["ulna.l"], let chest = h["thorax"], let turn = g["thorax"], let rest = body.head["thorax"] else { return [] }
+        /// Where the elbows of the correct posture rest on the plate of an arm blaster: the left elbow and the way
+        /// up its upper arm, from the joint of the rib cage in the rib cage's own axes.
+        struct BlasterRest: Sendable { var elbow, up: V }
+
+        static func blasterRest(_ g: [String: M], _ h: [String: V]) -> BlasterRest? {
+            guard let elbow = h["ulna.l"], let shoulder = h["humerus.l"], let chest = h["thorax"], let turn = g["thorax"] else { return nil }
+            let up: V = turn.t * (shoulder - elbow)
+            return BlasterRest(elbow: turn.t * (elbow - chest), up: V(0, up.y, up.z).unit)
+        }
+
+        /// An arm blaster: a curved plate across the belly that hangs from the neck. Each end lies behind an elbow,
+        /// along the upper arm, which presses back on it. It stays on the trunk when a mistake takes the elbows off it.
+        static func blaster(_ body: Body3D, _ g: [String: M], _ h: [String: V], at place: BlasterRest) -> [PropPiece] {
+            guard let chest = h["thorax"], let turn = g["thorax"], let rest = body.head["thorax"] else { return [] }
             // The body's own places, carried by the rib cage.
             func at(_ x: Double, _ y: Double, _ z: Double) -> V { chest + turn * (V(x, y, z) - rest) }
-            let low = turn.t * ((r + l) * 0.5 - chest) + rest
-            let z = low.z + 0.05, front = -0.165, back = low.y + 0.075
-            let half: Double = (back + front) / 2
-            let points: [V] = [at(-0.27, back, z), at(-0.2, half, z), at(-0.1, front, z), at(0.1, front, z), at(0.2, half, z), at(0.27, back, z)]
-            let up: V = turn * V(0, 0, 1)
-            var p: [PropPiece] = []
-            for (a, b) in zip(points, points.dropFirst()) {
-                let way: V = b - a, long: Double = way.length + 0.01
-                p.append(Plan.box((a + b) * 0.5, (long, 0.008, 0.1), x: way.unit, z: up, .metal))
+            let up: V = turn * V(0, 0, 1), arm: V = turn * place.up
+            let back: V = (V(0, 1, 0) - place.up * place.up.y).unit
+            // The middle of the end's surface: just above the elbow, as far behind the bone as the arm is thick.
+            let end: V = place.elbow + place.up * 0.01 + back * 0.062 + rest
+            let front = -0.135, z = end.z - 0.01, half = 0.0375
+            var p: [PropPiece] = [Plan.box(at(0, front, z), (0.13, 0.008, 2 * half), z: up, .metal)]
+            for m in [-1.0, 1.0] {
+                let inner = m * (end.x - 0.04), outer = m * (end.x + 0.08)
+                p.append(Plan.box(at((inner + outer) / 2, end.y, end.z), (0.12, 0.008, 2 * half), x: turn * V(1, 0, 0), z: arm, .metal))
+                let a: V = at(m * 0.062, front, z), b: V = at(inner, end.y, end.z), way: V = b - a
+                p.append(Plan.box((a + b) * 0.5, (way.length + 0.006, 0.008, 2 * half), x: way.unit, z: (up + arm).unit, .metal))
             }
             // The strap goes up the chest and round the back of the neck.
             for m in [-1.0, 1.0] {
-                let path: [V] = [at(m * 0.11, front - 0.002, z + 0.05), at(m * 0.11, -0.158, 1.29), at(m * 0.1, -0.098, 1.41), at(m * 0.092, -0.02, 1.475),
+                let path: [V] = [at(m * 0.06, front - 0.004, z + half), at(m * 0.1, -0.155, 1.23), at(m * 0.11, -0.158, 1.29), at(m * 0.1, -0.098, 1.41), at(m * 0.092, -0.02, 1.475),
                             at(m * 0.08, 0.055, 1.49), at(m * 0.045, 0.1, 1.475), at(0, 0.112, 1.47)]
                 for (a, b) in zip(path, path.dropFirst()) { p.append(Plan.rod(a, b, 0.007, .dark)) }
             }
