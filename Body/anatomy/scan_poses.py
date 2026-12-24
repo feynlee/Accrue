@@ -186,6 +186,9 @@ def measure():
         if p["shape"] == "cylinder":
             q = np.stack([np.hypot(L[:, 0], L[:, 1]) - min(h[0], h[1]), np.abs(L[:, 2]) - h[2]], 1)
             return -(np.linalg.norm(np.maximum(q, 0), axis=1) + np.minimum(q.max(1), 0))
+        if h.max() - h.min() > 0.005:                         # a squashed ball: the dome of a balance trainer
+            k = np.linalg.norm(L / h, axis=1)
+            return -k * (k - 1) / np.maximum(np.linalg.norm(L / h ** 2, axis=1), 1e-6)
         return h.min() - np.linalg.norm(L, axis=1)
 
     def foot_plate(props, D, X_, foot, ankle):
@@ -320,7 +323,8 @@ def measure():
                         a = int((np.abs(L) - half).argmax())
                         n = R[:, a] * np.sign(L[a])
                     else:
-                        n = (h["hand." + s] - c) / np.linalg.norm(h["hand." + s] - c)
+                        n = R @ (L / half ** 2) if p["shape"] == "sphere" else h["hand." + s] - c
+                        n = n / np.linalg.norm(n)
                     if -n @ palm > 0.6:
                         off = min(off, max(0.0, d))
                 elif d < 0.01:
@@ -328,6 +332,7 @@ def measure():
             flat = off < (0.01 if holds else PALM_NEAR)
             out[s] = {"turn": arm_turn(s), "bend": bend, "palm": [round(float(x), 2) for x in palm], "holds": holds, "flat": flat, "off": r1(off), "gap": r1(gap),
                       "round": any(sorted(props[i]["size"])[1] > HUG and props[i]["finish"] != "plate" for i in holds),
+                      "at": [r1(float(x)) for x in h["hand." + s]],
                       "to_shoulder": r1(np.linalg.norm(h["hand." + s] - h["humerus." + s]))}
         out["apart"] = r1(np.linalg.norm(h["hand.r"] - h["hand.l"]))
         return out
@@ -419,11 +424,12 @@ def measure():
         E = {"id": e["id"], "name": e["name"], "family": e["family"], "kinds": e["kinds"], "frames": [], "more": []}
         seen.clear()
         F = [f for f in e["frames"] if f.get("kind", "posture") == "posture"]
-        for f in e["frames"]:                                 # mistakes and moves: only the limbs
+        for f in e["frames"]:                                 # mistakes and moves: the floor, limbs, hands, lines and pads
             if f.get("kind", "posture") != "posture":
                 X, h = skin(f), {b: np.array(v) for b, v in f["heads"].items()}
                 E["more"].append({"kind": f["kind"], "phase": f["phase"], "t": round(f["t"], 3), "limbs": limbs(X, h),
-                                  "hands": hands(f["props"], X, h), "lines": lines(f["props"], X, h), "pads": pads(f["props"], X)})
+                                  "hands": hands(f["props"], X, h), "lines": lines(f["props"], X, h), "pads": pads(f["props"], X),
+                                  "lowest": r1(X[:, 2].min()), "lowest_part": str(label[X[:, 2].argmin()])})
         same = len({tuple((p["shape"], p["finish"]) for p in f["props"]) for f in F}) == 1
         E["same_props"] = same
         fixed = []                                            # which props stand still in every posture
@@ -753,8 +759,13 @@ def judge(e):
             if len(F) == 1 and not {a["what"].split(":")[1], b["what"].split(":")[1]} & SOFT:
                 continue
             flag("prop_prop", d, f, f"{a['what']}#{i} {d} cm into {b['what']}#{j}")
+    moves = [m for m in e["more"] if m["kind"] == "move"]
+    per = len(moves) // len(F) if F and len(moves) % len(F) == 0 else 0      # pictures of each move
+    of_move = {id(m): (F[i // per], F[i // per - 1]) for i, m in enumerate(moves)} if per else {}
     for f in F + e["more"]:
         where = {"mistake": "mistake at ", "move": "move into "}.get(f.get("kind"), "") + (f["phase"] or "-")
+        if "kind" in f:                                       # the postures have this check above
+            flag("floor", -f["lowest"], {"phase": where}, f"{f['lowest_part']} {-f['lowest']} cm below the floor")
         for what, v in f["limbs"].items():
             kind = "limb_upper" if "upper" in what else "limb_fist" if "fist" in what else "limb"
             flag("limb", v, {"phase": where}, f"middle line of {what}: {v} cm", LIMITS[kind])
@@ -777,7 +788,10 @@ def judge(e):
             kind = hand_job(f, s, held)
             lim = LIMITS["wrist_" + kind]
             words = {"free": "free hand", "load": "hand with load", "flat": "flat hand", "rack": "front rack", "cup": "both hands round it"}[kind]
-            if H["flat"]:
+            # A hand on its way to or from its support is off it. Only a hand that stays in its place must not lift.
+            two = [g["hands"][s] for g in of_move.get(id(f), ())]
+            stays = not two or all(g["flat"] and g["off"] <= LIMITS["palm"][0] for g in two) and math.dist(two[0]["at"], two[1]["at"]) < 2.5
+            if H["flat"] and stays:
                 flag("palm", H["off"], {"phase": where}, f"{s} palm floats {H['off']} cm over the surface that it leans on")
             for v, way, l in ((back, "back", lim[0]), (-back, "to the palm", lim[1]), (thumb, "to the thumb", lim[2]), (-thumb, "to the little finger", lim[3])):
                 if abs(thumb) > 60 and "thumb" not in way and "little" not in way:
@@ -786,13 +800,11 @@ def judge(e):
                     l = (l[1], l[1] + 20)
                 flag("wrist", v, {"phase": where}, f"{s} wrist bent {v} deg {way} ({words})", l)
     # A hand that holds a handle in the posture must not leave it in the mistake or on the way.
-    moves = [m for m in e["more"] if m["kind"] == "move"]
     for m in e["more"]:
         if m["kind"] == "mistake":
             ends = [f for f in F if f["phase"] == m["phase"]]  # a phase name can come back, with the other hand
         else:
-            n = moves.index(m) // 3
-            ends = [F[n], F[n - 1]] if len(moves) == 3 * len(F) else []
+            ends = of_move.get(id(m), [])
         for s in "rl" if ends else "":
             H = m["hands"][s]
             on = set.intersection(*(set(f["hands"][s]["holds"]) for f in ends))
@@ -811,7 +823,7 @@ def judge(e):
                 out.append(["note", "turn", f["phase"] or "-", f"{s} hand turns {v} deg (the exercise says that it turns)", v])
             else:
                 flag("turn", v, f, f"{s} hand turns {v} deg on the same handle since the posture before")
-            for m in moves[3 * n:3 * n + 3] if len(moves) == 3 * len(F) else []:
+            for m in moves[per * n:per * n + per]:
                 h = m["hands"][s]
                 v = min(turned(a["turn"], h["turn"]) + turned(h["turn"], b["turn"]) - turned(a["turn"], b["turn"]),
                         between(a["palm"], h["palm"]) + between(h["palm"], b["palm"]) - between(a["palm"], b["palm"]))

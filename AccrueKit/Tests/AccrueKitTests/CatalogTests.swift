@@ -103,6 +103,7 @@ import Testing
             "leg-press",
             "overhead-press",
             "pull-up",
+            "push-up",
             "row",
             "squat",
             "triceps-extension",
