@@ -197,9 +197,9 @@ struct CalfSeatedStaging: BodyStaging {
             guard let grip = grips["r"] else { break }
             let ahead = along("r"), up = V(0, ahead.z, -ahead.y).unit, down = setup.weight == .overhand
             let mid = onThigh("r", back: down ? 0.1 : 0.07) + up * 0.06
-            // With the palm up the dumbbell lies a little at a slant, so that the wrist is straight.
-            let line = down ? V(1, 0, 0) : V(1, 0.36, 0).unit
-            body.hold("r", grip, at: mid, across: line * (down ? -1 : 1), pole: down ? V(-0.7, 0.6, -0.4) : V(-0.25, 0.8, -0.6), &g, h)
+            // The dumbbell turns a little with the hand, so that the wrist stays near straight.
+            let line = body.holdFree("r", grip, at: mid, across: V(down ? -1 : 1, 0, 0),
+                                     pole: down ? V(-0.7, 0.6, -0.4) : V(-0.25, 0.8, -0.6), &g, h)
             p += LegWeights.dumbbell(mid, along: line)
         }
         if setup.single, setup.weight == .hammer || setup.weight == .overhand || setup.weight == .palmUp { rest("l", -1) }

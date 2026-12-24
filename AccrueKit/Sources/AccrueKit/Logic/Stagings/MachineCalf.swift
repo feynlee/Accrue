@@ -261,7 +261,7 @@ struct MachineStandingCalfStaging: BodyStaging {
         var g = body.rotations(pose)
         var h = Self.stand(body, toes, pose, &g)
         let root = h["pelvis"] ?? V(0, 0, 1)
-        let p = Self.yoke(body, grips, hinge: hinge, &g, h)
+        let p = Self.yoke(body, grips, hinge: hinge, drop: V(0, -0.06, -0.12), &g, h)
         h = body.place(g, root: root)
         return (body.made(g, h, floor: 0), p)
     }
