@@ -1259,18 +1259,26 @@ struct DeadliftBellStaging: BodyStaging {
         // far forward as that takes, the elbows a little bent and pointing out to the sides.
         if !pair {
             let first = handle
-            func carried(_ out: Double) -> V {
+            func carried(_ out: Double, arc: Bool = true) -> V {
                 // A landmine's end goes round its pivot: further forward is further up.
-                if length > 0 { return onArc(first.z + out) }
+                if length > 0, arc { return onArc(first.z + out) }
                 let y = first.y - out
                 return V(0, y, max(rest, min(first.z + out, straight(y, h, bend: Self.soft))))
             }
-            let out = LimbSkin.least(Self.mostOut, limit: -Self.onSkin, from: 0.003) { out in
-                var t = g
-                lifter.close(&t, h, on: carried(out)) { m in V(-m, 0.3, 0) }
-                return body.forearmInTrunk("r", t, h)
+            func needed(arc: Bool) -> Double {
+                LimbSkin.least(Self.mostOut, limit: -Self.onSkin, from: 0.003) { out in
+                    var t = g
+                    lifter.close(&t, h, on: carried(out, arc: arc)) { m in V(-m, 0.3, 0) }
+                    return body.forearmInTrunk("r", t, h)
+                }
             }
+            let out = needed(arc: true)
             if out > 0 { handle = carried(out) }
+            if length > 0, out > 0, (handle - lifter.shoulders(h).mid).length < lifter.shoulders(h).reach - 0.03 {
+                // A lean back brings the shoulders behind the arc: long arms do not reach the skin's
+                // front on it. That lifter stands a little further from the pivot.
+                handle = carried(needed(arc: false), arc: false)
+            }
         }
         if pair {
             for (s, m) in FreeWeightLifter.sides {
@@ -1301,8 +1309,9 @@ struct DeadliftBellStaging: BodyStaging {
     }
 
     /// The bend of the arms that carry the weight in front of the hips, how far outside the skin the middle line
-    /// of each forearm stays, and the furthest the hands go forward for it (degrees, metres).
-    static let soft = 9.0, onSkin = 0.012, mostOut = 0.16
+    /// of each forearm stays (less than 0: the soft tissue gives way, and the forearm lies on the front of the
+    /// hips), and the furthest the hands go forward for it (degrees, metres).
+    static let soft = 12.0, onSkin = -0.035, mostOut = 0.16
 
     /// The parts of the weight, as balls (offset from the handle, radius) that must not go into the legs.
     var parts: [(V, Double)] {
@@ -1357,6 +1366,8 @@ struct DeadliftBellStaging: BodyStaging {
     func frame(_ pose: JointPose) -> (body: BodyFrame, props: [PropPiece]) {
         let (frame, handle) = solve(pose)
         if landmine {
+            let rise = handle.z - Self.pivotHeight
+            let pivot = V(0, handle.y - max(0, length * length - rise * rise).squareRoot(), Self.pivotHeight)
             // The bar from the pivot to the hands, a thicker sleeve with a plate on it just in front of them.
             let along = (handle - pivot).unit, sleeve = handle - along * (Self.plateIn + 0.15)
             return (frame, [PropPlan.box(pivot - V(0, 0, Self.pivotHeight / 2), (0.25, 0.25, Self.pivotHeight), .metal),
