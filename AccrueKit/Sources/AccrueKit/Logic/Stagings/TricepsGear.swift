@@ -228,16 +228,19 @@ extension TricepsStaging {
             func at(_ x: Double, _ y: Double, _ z: Double) -> V { chest + turn * (V(x, y, z) - rest) }
             let low = turn.t * ((r + l) * 0.5 - chest) + rest
             let z = low.z + 0.05, front = -0.165, back = low.y + 0.075
-            let points = [at(-0.27, back, z), at(-0.2, (back + front) / 2, z), at(-0.1, front, z), at(0.1, front, z), at(0.2, (back + front) / 2, z), at(0.27, back, z)]
-            let up = turn * V(0, 0, 1)
-            var p = zip(points, points.dropFirst()).map { a, b in
-                Plan.box((a + b) * 0.5, ((b - a).length + 0.01, 0.008, 0.1), x: (b - a).unit, z: up, .metal)
+            let half: Double = (back + front) / 2
+            let points: [V] = [at(-0.27, back, z), at(-0.2, half, z), at(-0.1, front, z), at(0.1, front, z), at(0.2, half, z), at(0.27, back, z)]
+            let up: V = turn * V(0, 0, 1)
+            var p: [PropPiece] = []
+            for (a, b) in zip(points, points.dropFirst()) {
+                let way: V = b - a, long: Double = way.length + 0.01
+                p.append(Plan.box((a + b) * 0.5, (long, 0.008, 0.1), x: way.unit, z: up, .metal))
             }
             // The strap goes up the chest and round the back of the neck.
             for m in [-1.0, 1.0] {
-                let path = [at(m * 0.11, front - 0.002, z + 0.05), at(m * 0.11, -0.158, 1.29), at(m * 0.1, -0.098, 1.41), at(m * 0.092, -0.02, 1.475),
+                let path: [V] = [at(m * 0.11, front - 0.002, z + 0.05), at(m * 0.11, -0.158, 1.29), at(m * 0.1, -0.098, 1.41), at(m * 0.092, -0.02, 1.475),
                             at(m * 0.08, 0.055, 1.49), at(m * 0.045, 0.1, 1.475), at(0, 0.112, 1.47)]
-                p += zip(path, path.dropFirst()).map { Plan.rod($0, $1, 0.007, .dark) }
+                for (a, b) in zip(path, path.dropFirst()) { p.append(Plan.rod(a, b, 0.007, .dark)) }
             }
             return p
         }
