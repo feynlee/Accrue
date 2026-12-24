@@ -183,9 +183,9 @@ struct FreeWeightLifter: Sendable {
     let thighBulk: BulkRod, shinBulk: BulkRod
 
     /// Feet `stance` either side of the middle with the toes turned out by `turnout` degrees,
-    /// hands `grip` either side of the middle of the weight.
-    init?(_ body: Body3D, _ tool: FreeWeightTool, stance: Double, turnout: Double, grip: Double) {
-        let square = tool == .barbell ? 0.5 : 0
+    /// hands `grip` either side of the middle of the weight. `square` is the handle's slant in the palm, as in `Body3D.grip`.
+    init?(_ body: Body3D, _ tool: FreeWeightTool, stance: Double, turnout: Double, grip: Double, square: Double? = nil) {
+        let square = square ?? (tool == .barbell ? 0.5 : 0)
         guard let r = body.grip("r", radius: tool.gripRadius, square: square),
               let l = body.grip("l", radius: tool.gripRadius, square: square),
               let right = body.footprint("r", x: -stance, y: 0, turnout: turnout),

@@ -10931,7 +10931,7 @@
       "id": "kayak",
       "name": "Kayak row",
       "match": "kayak",
-      "change": "Standing at a high pulley with a straight bar: one side of the bar is pulled down to beside the chest while the other arm stays long, then the other side, the trunk turning a little toward the pull, like a kayak paddle.",
+      "change": "Standing at a high pulley with a straight bar: one side of the bar is pulled down to beside the lower ribs while the other arm stays long with a soft elbow, then the other side, the trunk turning a little toward the pull, like a kayak paddle.",
       "keyframes": [
         {
           "t": 0,
@@ -10978,7 +10978,7 @@
             "upRot": 10
           },
           "phase": "Right",
-          "note": "Bar pulled down on a slant: right hand beside the chest, elbow down and just behind the body; left arm long; trunk turned a little right.",
+          "note": "Bar pulled down on a slant: right hand beside the lower ribs, elbow down and just behind the body; left arm long, its elbow soft; trunk turned a little right.",
           "refs": [
             "fitnessvolt-kayakrow"
           ]
@@ -11028,7 +11028,7 @@
             "upRot": 10
           },
           "phase": "Left",
-          "note": "The other slant: left hand beside the chest, elbow down and just behind the body; right arm long; trunk turned a little left.",
+          "note": "The other slant: left hand beside the lower ribs, elbow down and just behind the body; right arm long, its elbow soft; trunk turned a little left.",
           "refs": [
             "fitnessvolt-kayakrow"
           ]
@@ -11061,7 +11061,7 @@
         },
         {
           "phase": "Right",
-          "text": "Pull the right side of the bar down to beside your chest, elbow leading, the left arm staying long, turning a little to the right like a paddle stroke."
+          "text": "Pull the right side of the bar down to beside your lower ribs, elbow leading, the left arm staying long, turning a little to the right like a paddle stroke."
         },
         {
           "phase": "Reset",

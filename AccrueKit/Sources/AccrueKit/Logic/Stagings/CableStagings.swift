@@ -464,6 +464,13 @@ enum CableKit {
         return d.length > most ? shoulder + d.unit * most : point
     }
 
+    /// The ring of a stirrup whose grip at `at` lies along `across`, for a cable that pulls along `line`: `far` out, square
+    /// to the grip, so that the stirrup's two sides keep their length when the grip turns with the hand.
+    static func ring(_ at: V, across: V, line: V, _ far: Double) -> V {
+        let a = across.unit
+        return at + (line - a * line.dot(a)).unit * far
+    }
+
     /// The swivel a handle hangs from, at `eye`, on a short stem from `from`.
     static func swivel(from: V, eye: V) -> [PropPiece] {
         [Plan.rod(from, eye, 0.007, .metal), Plan.ball(eye, 0.014, .metal)]

@@ -555,7 +555,7 @@ struct SharedStagingTests {
             let bottom = s.frame(g.keyframes[0].pose).body, top = s.frame(g.keyframes[1].pose).body
             #expect(try bend(bottom, "humerus.r", "ulna.r", "hand.r") < 10, "\(name)")
             let hand = try #require(PropPlan.grip(top, "r")).point, ribs = try at(top, "thorax")
-            #expect(abs(hand.y - ribs.y) < 0.06, "\(name) hand \(hand.y - ribs.y) from the lower ribs")
+            #expect(abs(hand.y - ribs.y) < 0.1, "\(name) hand \(hand.y - ribs.y) from the lower ribs")
             #expect(hand.z > ribs.z - 0.2, "\(name) hand \(ribs.z - hand.z) below the lower ribs")
             // The elbow comes level with the back but not past what a shoulder can do.
             let behind = OneArmLandmineRowStaging.extension(top.rotations.mapValues { Body3D.M($0) }, top.heads.mapValues { V($0) })

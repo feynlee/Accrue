@@ -102,7 +102,7 @@ struct OneArmLandmineRowStaging: BodyStaging {
     static let onThigh = 0.75, thighSkin = 0.085
     /// The hand's place beside the lower ribs, from the joint at the bottom of the rib cage in
     /// the rib cage's axes, and the most the upper arm goes behind the trunk's line.
-    static let ribs = V(-0.2, -0.04, -0.08), behind = 58.0
+    static let ribs = V(-0.2, -0.1, 0.05), behind = 58.0
     /// The elbow's bend with the arm hanging long.
     static let long = 4.0
     static let pole = V(-0.15, 1, -0.25)
@@ -126,7 +126,7 @@ struct OneArmLandmineRowStaging: BodyStaging {
               guide.equipment == "landmine" || guide.exerciseName == "lever one arm bent over row",
               let first = guide.keyframes.first?.pose,
               let last = guide.keyframes.max(by: { ($0.pose.angles["elbowFlex"] ?? 0) < ($1.pose.angles["elbowFlex"] ?? 0) })?.pose,
-              let grip = body.grip("r", radius: LandmineArc.shaft), let palm = body.flatHand("l", spread: 1.0),
+              let grip = body.grip("r", radius: LandmineArc.shaft, square: 1.3), let palm = body.flatHand("l", spread: 1.0),
               let ar = body.head["foot.r"], let al = body.head["foot.l"] else { return nil }
         self.body = body
         self.grip = grip
