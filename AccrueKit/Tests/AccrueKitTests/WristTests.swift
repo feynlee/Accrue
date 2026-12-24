@@ -1,0 +1,263 @@
+import Foundation
+import Testing
+@testable import AccrueKit
+
+/// The wrists of the row, squat and deadlift demos: near straight under a load (KEY-POSES.md, "Wrists and handles"),
+/// and the tools that keep them so.
+struct WristTests {
+    typealias V = Body3D.V
+    typealias M = Body3D.M
+
+    let body = Body3D(rig: try! BodyRig.bundled())
+    let catalog = try! Catalog.bundled()
+
+    /// One hand of one posture: the bend back (less than 0: to the palm), the bend to the thumb (less than 0:
+    /// to the little finger), in degrees, and the heads of the arm.
+    private struct Hand {
+        var back: Double, thumb: Double
+        var shoulder: V, elbow: V, hand: V, palm: V
+    }
+
+    private func hand(_ f: BodyFrame, _ s: String) throws -> Hand {
+        func at(_ bone: String) throws -> V { V(try #require(f.heads["\(bone).\(s)"])) }
+        let wrist = try at("hand"), elbow = try at("ulna")
+        let along: V = (try at("f3a") - wrist).unit, knuckles: V = try at("f2a") - (try at("f5a"))
+        let thumb: V = (knuckles - along * knuckles.dot(along)).unit
+        let palm: V = thumb.cross(along) * (s == "r" ? 1 : -1), forearm: V = (wrist - elbow).unit
+        let back: Double = atan2(forearm.dot(palm), forearm.dot(along)) * 180 / .pi
+        let side: Double = -asin(min(1, max(-1, forearm.dot(thumb)))) * 180 / .pi
+        return Hand(back: back, thumb: side, shoulder: try at("humerus"), elbow: elbow, hand: wrist, palm: palm)
+    }
+
+    private func postures(_ id: String) throws -> [(phase: String, frame: BodyFrame, props: [PropPiece])] {
+        let ex = try #require(catalog.exercises.first { $0.id == id }, "\(id)")
+        let guide = try #require(catalog.howTo(for: ex)).armsInTurn(), plan = PropPlan(guide: guide, body: body)
+        return KeyPoses(guide).shots.map { shot in
+            let made = plan.frame(shot.pose, at: shot.start)
+            return (shot.keyframe.phase ?? "", made.body, made.props)
+        }
+    }
+
+    /// Nine pictures of the quick move into each posture with one of these names.
+    private func moves(_ id: String, into names: Set<String>) throws -> [(phase: String, frame: BodyFrame, props: [PropPiece])] {
+        let ex = try #require(catalog.exercises.first { $0.id == id }, "\(id)")
+        let guide = try #require(catalog.howTo(for: ex)).armsInTurn(), plan = PropPlan(guide: guide, body: body), all = KeyPoses(guide)
+        return all.shots.filter { names.contains($0.keyframe.phase ?? "") }.flatMap { shot in
+            (1...9).map { i in
+                let t: Double = shot.start + Double(i) / 10 * all.blend, made = plan.frame(all.pose(at: t), at: t)
+                return (shot.keyframe.phase ?? "", made.body, made.props)
+            }
+        }
+    }
+
+    /// No shown row, squat or deadlift bends a wrist far to a side. The empty hand on the thigh of a one-arm row,
+    /// and the hands cupped round a dumbbell's head or a landmine, may bend more to the little finger.
+    @Test func noWristBendsFarToASide() throws {
+        for ex in catalog.exercises where !ex.hidden && !ex.demoPending && ["row", "squat", "deadlift"].contains(ex.familyID ?? "") {
+            for (i, p) in try postures(ex.id).enumerated() {
+                for s in ["r", "l"] {
+                    let h = try hand(p.frame, s)
+                    #expect(h.thumb < 40, "\(ex.id) \(ex.name) posture \(i) \(s): \(h.thumb) to the thumb")
+                    #expect(h.thumb > -46, "\(ex.id) \(ex.name) posture \(i) \(s): \(h.thumb) to the little finger")
+                }
+            }
+        }
+    }
+
+    /// The most bend to the thumb and to the little finger of each corrected kind.
+    @Test(arguments: [
+        ("dumbbell and cable rows", ["0292", "1236", "0541", "0214", "10668", "7564", "4147", "1212", "1080", "1071", "0808", "4379", "1318"], 24.0, 33.0),
+        // A little more to the thumb, so that the elbow ends above the back and the hand at the lower ribs.
+        ("low cable rows", ["0189"], 28, 33),
+        ("lever rows", ["0571", "0588", "1235", "1313", "1350"], 35, 33),
+        ("low bar", ["1434", "1435", "1868"], 33, 20),
+        ("high bar", ["0043", "0026", "3593", "0102"], 23, 20),
+        ("overhead", ["0069"], 29, 20),
+        ("Zercher", ["0127", "1446", "1545", "1598", "9878"], 20, 20),
+        ("plate", ["1603", "2728", "2720", "7411", "5529", "10097"], 22, 25),
+        ("safety bar", ["4219"], 28, 20),
+        ("supported", ["4797", "6600", "3132"], 34, 33),
+        ("dumbbell front rack", ["2966", "9690"], 20, 20),
+        ("lever squat", ["1039", "1875"], 22, 33),
+        ("handles on a line", ["1003", "1717", "3770", "3786"], 27, 33),
+        ("deadlift handles", ["0300", "0811", "4105", "4842", "1459", "3652", "4403", "1535", "1544"], 34, 25),
+    ] as [(String, [String], Double, Double)])
+    func correctedKindsStayNearStraight(_ kind: String, _ ids: [String], _ thumb: Double, _ little: Double) throws {
+        for id in ids {
+            for p in try postures(id) {
+                // The left hand of a one-arm row lies flat on the thigh or the bench.
+                for s in kind.hasSuffix(" rows") ? ["r"] : ["r", "l"] {
+                    let h = try hand(p.frame, s)
+                    #expect(h.thumb < thumb && h.thumb > -little, "\(kind) \(id) \(p.phase) \(s): \(h.thumb)")
+                }
+            }
+        }
+    }
+
+    /// The front rack: the wrist bent back, never to the palm, and the elbows well in front and high.
+    @Test func frontRackBendsTheWristBackWithHighElbows() throws {
+        for id in ["0024", "0029", "0039", "0042", "10092", "1433", "1595", "3309", "3311", "3727", "3871", "4848", "9516"] {
+            for (i, p) in try postures(id).enumerated() {
+                for s in ["r", "l"] {
+                    let h = try hand(p.frame, s)
+                    #expect(h.back > 0 && h.back < 60, "\(id) \(p.phase) back \(h.back)")
+                    #expect(h.thumb < 30, "\(id) \(p.phase) side \(h.thumb)")
+                    #expect(h.shoulder.y - h.elbow.y > 0.17, "\(id) \(p.phase) elbow ahead \(h.shoulder.y - h.elbow.y)")
+                    // Level with the shoulder at the top, little lower at the bottom.
+                    let drop = h.shoulder.z - h.elbow.z
+                    #expect(drop < (i == 0 && p.phase == "Top" ? 0.03 : 0.1), "\(id) \(p.phase) elbow drop \(drop)")
+                }
+            }
+        }
+    }
+
+    /// The bell swings on straight arms between the hike and the front, and no wrist bends far on the way to the chest.
+    @Test func swingKeepsTheArmsStraight() throws {
+        for id in ["5335", "7563"] {
+            for p in try moves(id, into: ["Hike", "Swing", "Clean"]) {
+                for s in ["r", "l"] {
+                    let h = try hand(p.frame, s), bend = acos(min(1, (h.elbow - h.shoulder).unit.dot((h.hand - h.elbow).unit))) * 180 / .pi
+                    #expect(abs(h.thumb) < 30, "\(id) \(p.phase) wrist \(h.thumb)")
+                    if p.phase != "Clean" { #expect(bend < 20, "\(id) \(p.phase) elbow \(bend)") }
+                }
+            }
+        }
+    }
+
+    /// The hands of the rotational cable row turn late: no kink on the way.
+    @Test func rotationalRowTurnsWithoutAKink() throws {
+        for p in try moves("1319", into: ["Pull", "Squeeze"]) {
+            for s in ["r", "l"] { #expect(abs(try hand(p.frame, s).thumb) < 32, "\(p.phase)") }
+        }
+    }
+
+    /// Empty hands pressed overhead stay on their own side.
+    @Test func emptyHandsDoNotCrossInAPress() throws {
+        for id in ["4499", "4703"] {
+            for p in try moves(id, into: ["Press", "Top"]) { #expect(try hand(p.frame, "r").hand.x < -0.1, "\(id) \(p.phase)") }
+        }
+    }
+
+    /// The feet and the hips of the deck squat stay over the floor as the body rolls.
+    @Test func deckSquatRollsOnTheFloor() throws {
+        for p in try moves("3579", into: ["Roll back", "Roll forward"]) {
+            #expect(try #require(p.frame.heads["femur.r"])[2] > 0.145, "\(p.phase)")
+            #expect(try #require(p.frame.heads["foot.r"])[2] > body.ankleHeight - 0.001, "\(p.phase)")
+        }
+    }
+
+    /// Between the thighs the strands of a pull-through's band stay near the middle.
+    @Test func pullThroughBandStaysBetweenTheThighs() throws {
+        for p in try moves("0991", into: ["Top", "Bottom"]) {
+            let g = p.frame.rotations.mapValues { M($0) }, h = p.frame.heads.mapValues { V($0) }
+            for piece in p.props where piece.finish == .accent && piece.shape == .cylinder && piece.size[0] < 0.02 {
+                let along: V = M(piece.rotation) * V(0, 0, 1), half: Double = piece.size[2] / 2
+                for k in stride(from: -1.0, through: 1, by: 0.1) {
+                    let at = V(piece.center) + along * (half * k)
+                    for s in ["r", "l"] { #expect((body.depthInThigh(at, s, g, h) ?? -1) < 0.01, "\(p.phase) \(s)") }
+                }
+            }
+        }
+    }
+
+    /// A hand on a handle, a rope or a plate's rim keeps its palm facing in: it does not turn between two postures.
+    @Test func handsDoNotTurnOnTheirHandles() throws {
+        for id in ["1003", "1717", "3770", "3786", "5529", "10097", "2720"] {
+            for p in try postures(id) {
+                #expect(try hand(p.frame, "r").palm.x > 0.5, "\(id) \(p.phase)")
+            }
+        }
+    }
+
+    /// The hips stop on the box in a mistake that goes too deep.
+    @Test func hipsStopOnTheBoxInAMistake() throws {
+        for id in ["4962", "4963", "10168", "1593", "2835"] {
+            let ex = try #require(catalog.exercises.first { $0.id == id })
+            let guide = try #require(catalog.howTo(for: ex)), plan = PropPlan(guide: guide, body: body)
+            let deepest = try #require(guide.keyframes.max { ($0.pose.angles["kneeFlex"] ?? 0) < ($1.pose.angles["kneeFlex"] ?? 0) })
+            let seat = try #require(plan.frame(deepest.pose, at: deepest.t).body.heads["pelvis"])[2]
+            for m in guide.steps.flatMap(\.mistakes) {
+                guard let change = m.pose else { continue }
+                var pose = deepest.pose
+                for (key, value) in change.angles { pose.angles[key] = value }
+                let hips = try #require(plan.frame(pose, at: deepest.t).body.heads["pelvis"])[2]
+                #expect(hips > seat - 0.01, "\(id) hips \(hips), seat \(seat)")
+            }
+        }
+    }
+
+    // MARK: The tools
+
+    private func arm() -> (g: [String: M], h: [String: V]) {
+        let g = body.rotations(JointPose())
+        return (g, body.place(g, root: V(0, 0, 1)))
+    }
+
+    /// `holdFree` with no room to turn is `hold`. With room, it takes the side bend into its range, no further than `most`.
+    @Test func aFreeHandleTurnsOnlyAsFarAsTheWristNeeds() throws {
+        let grip = try #require(body.grip("r", radius: 0.016)), start = arm()
+        let shoulder = try #require(start.h["humerus.r"]), point = shoulder + V(0, -0.3, -0.3), pole = V(-0.2, 1, -0.5)
+        for across in [V(0, 0, -1), V(0, 1, 0), V(0, 0.7, -0.7)] {
+            var fixed = start.g, still = start.g, free = start.g
+            body.hold("r", grip, at: point, across: across, pole: pole, &fixed, start.h)
+            let same = body.holdFree("r", grip, at: point, across: across, pole: pole, most: 0, &still, start.h)
+            #expect((same - across.unit).length < 1e-9)
+            #expect(((still["hand.r"] ?? .identity) * V(1, 2, 3) - (fixed["hand.r"] ?? .identity) * V(1, 2, 3)).length < 1e-9)
+            let line = body.holdFree("r", grip, at: point, across: across, pole: pole, most: 90, &free, start.h)
+            let bend = body.sideBend("r", grip, at: point, free, start.h).degrees
+            #expect(bend > -15 && bend < 15, "\(bend)")
+            // The handle lies on the line that comes back, in the hand.
+            #expect(((free["hand.r"] ?? .identity) * grip.across - line).length < 1e-6)
+            let little = body.holdFree("r", grip, at: point, across: across, pole: pole, most: 10, &free, start.h)
+            #expect(acos(min(1, little.dot(across.unit))) * 180 / .pi < 10.01)
+        }
+    }
+
+    /// `slant` takes the side bend it names off the thumb side of a fixed bar.
+    @Test func aSlantedGripTakesOffSideBend() throws {
+        let start = arm(), shoulder = try #require(start.h["humerus.r"])
+        let point = shoulder + V(0, -0.3, -0.3), pole = V(-0.2, 1, -0.5), across = V(0, 0, -1)
+        func bend(_ square: Double) throws -> Double {
+            var g = start.g
+            let grip = try #require(body.grip("r", radius: 0.016, square: square))
+            body.hold("r", grip, at: point, across: across, pole: pole, &g, start.h)
+            return body.sideBend("r", grip, at: point, g, start.h).degrees
+        }
+        let less = try bend(0.5) - bend(body.slant(10, from: 0.5))
+        #expect(less > 6 && less < 14, "\(less)")
+        #expect(body.slant(90, from: 0) < 3)
+    }
+
+    /// A band round a leg stays out of it and keeps its number of points; a clear one is straight.
+    @Test func aTightBandGoesRoundTheLeg() throws {
+        var pose = JointPose()
+        pose.angles = ["kneeFlex": 90, "hipFlex": 90]
+        let g = body.rotations(pose), h = body.place(g, root: V(0, 0, 0.6))
+        let hip = try #require(h["femur.r"]), knee = try #require(h["shin.r"]), mid = mix(hip, knee, 0.6)
+        let path = body.roundLeg("r", from: mid - V(0, 0, 0.4), to: mid + V(0, 0, 0.4), out: V(-1, 0, 0), g, h)
+        #expect(path.count == 13)
+        for p in path { #expect((body.depthInThigh(p, "r", g, h) ?? -1) < 0.001) }
+        let clear = body.roundLeg("r", from: V(-0.6, 0, 0), to: V(-0.6, 0, 1), out: V(-1, 0, 0), g, h)
+        #expect(clear.count == 13 && clear.allSatisfy { abs($0.x + 0.6) < 1e-9 })
+        #expect(LimbSkin.tight([0, 0, 0.3, 0, 0]) == [0, 0.15, 0.3, 0.15, 0])
+        // A loop round both thighs has its corners on the skin.
+        let loop = body.thighLoop(g, h)
+        #expect(loop.count == 20)
+        for p in loop { for s in ["r", "l"] { #expect((body.depthInThigh(p, s, g, h) ?? -1) < 0.001) } }
+    }
+
+    /// The band of the band squats and deadlifts is clear of the thigh in every posture.
+    @Test func bandsStayOutOfTheThighs() throws {
+        for id in ["0784", "1004", "4186", "7203", "6558", "4618", "3771"] {
+            for p in try postures(id) {
+                let g = p.frame.rotations.mapValues { M($0) }, h = p.frame.heads.mapValues { V($0) }
+                for piece in p.props where piece.finish == .accent && piece.shape == .cylinder && piece.size[0] < 0.02 {
+                    for s in ["r", "l"] {
+                        let deep = body.depthInThigh(V(piece.center), s, g, h) ?? -1
+                        #expect(deep < 0.012, "\(id) \(p.phase) \(s) \(deep)")
+                    }
+                }
+            }
+        }
+    }
+}

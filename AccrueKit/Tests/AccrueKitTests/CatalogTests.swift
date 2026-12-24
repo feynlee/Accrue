@@ -99,6 +99,7 @@ import Testing
             "calf-raise",
             "deadlift",
             "dip",
+            "face-pull",
             "lat-pulldown",
             "leg-press",
             "overhead-press",

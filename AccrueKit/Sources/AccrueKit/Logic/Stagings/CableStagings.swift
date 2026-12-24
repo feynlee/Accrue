@@ -4,6 +4,8 @@ import Foundation
 /// Each exercise is staged as BodyStaging describes: the equipment first, the body fitted to it.
 enum CableStagings {
     static func make(_ guide: HowToGuide, _ body: Body3D) -> (any BodyStaging)? {
+        // Every face pull, also with a band, dumbbells, straps or rings (FacePullLoads.swift).
+        if guide.familyID == "face-pull" { return FacePullStagings.make(guide, body) }
         // Cable, band and lever pulldowns share one station.
         if guide.familyID == "lat-pulldown" { return PulldownStations.make(guide, body) }
         guard guide.equipment == "cable-stack" else { return nil }
@@ -157,20 +159,6 @@ enum CableStagings {
             guard said.isSubset(of: ["cable", "standing", "fly", "crossover", "crossovers", "cross", "over", "variation",
                                      "neutral", "grip", "up", "straight"]) else { return nil }
             return CableFlyStaging(guide, body)
-        case "face-pull":
-            // Square to a pulley at face height with both hands on the rope: standing, sitting
-            // on the end of a bench, or on the knees.
-            guard guide.subtypeID == nil, !has("one arm", "single arm", "lying") else { return nil }
-            // Palms up (supinated) or palms down (overhand, pronated); else palms facing.
-            let grip: FacePullStaging.Grip = has("supinated", "underhand") ? .underhand : has("overhand", "pronated") ? .overhand : .neutral
-            let rest = said.subtracting(["cable", "face", "pull", "with", "rope", "external", "rotation", "supinated",
-                                         "underhand", "overhand", "pronated"])
-            if rest == ["seated"] { return FacePullStaging(guide, body, on: .seat(back: false), grip: grip) }
-            if rest == ["kneeling"] || rest == ["half", "kneeling"] {
-                return FacePullStaging(guide, body, on: .kneel(half: rest.contains("half")), grip: grip)
-            }
-            guard has("standing") || rest.isEmpty, !has("seated", "kneeling") else { return nil }
-            return FacePullStaging(guide, body, grip: grip)
         default:
             return nil
         }
@@ -462,6 +450,13 @@ enum CableKit {
         let most = body.reach(s, grip, bend: bend)
         let d = point - shoulder
         return d.length > most ? shoulder + d.unit * most : point
+    }
+
+    /// The ring of a stirrup whose grip at `at` lies along `across`, for a cable that pulls along `line`: `far` out, square
+    /// to the grip, so that the stirrup's two sides keep their length when the grip turns with the hand.
+    static func ring(_ at: V, across: V, line: V, _ far: Double) -> V {
+        let a = across.unit
+        return at + (line - a * line.dot(a)).unit * far
     }
 
     /// The swivel a handle hangs from, at `eye`, on a short stem from `from`.

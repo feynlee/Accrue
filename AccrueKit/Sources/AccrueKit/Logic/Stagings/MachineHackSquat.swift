@@ -25,6 +25,8 @@ struct MachineHackSquatStaging: BodyStaging {
     let far: Double
     /// How far the shoulder pads are above the shoulder joints, along the back.
     let padUp: Double
+    /// How far the pad behind the head is set back: in a hack squat the head tips back as the hips fold.
+    let headBack: Double
     let kinds: [PropKind] = [.machine]
     let fixed: [PropPiece]
 
@@ -48,6 +50,7 @@ struct MachineHackSquatStaging: BodyStaging {
         // The sled of the lying squat is high enough that its weights stay clear of the floor.
         let raised = guide.familyID == "leg-press"
         padUp = raised ? 0.105 : 0.085
+        headBack = guide.familyID == "squat" ? 0.045 : 0
         // A pendulum squat swings its carriage on arms instead of sliding it on rails; the
         // body, the pads and the plate are the same.
         guard words.isSubset(of: ["sled", "lever", "leverage", "hack", "squat", "closer", "full", "legs", "form", "check", "wide",
@@ -134,8 +137,8 @@ struct MachineHackSquatStaging: BodyStaging {
         }
         let raised = padUp > 0.1
         var p = [rest.backPad(from: raised ? -0.12 : 0.02, to: 0.6),
-                 rest.backPad(from: 0.62, to: 0.84, width: 0.26, thick: 0.07 + MachineFit.back - MachineFit.head,
-                              proud: MachineFit.back - MachineFit.head)]
+                 rest.backPad(from: 0.62, to: 0.84, width: 0.26, thick: 0.07 + MachineFit.back - MachineFit.head - headBack,
+                              proud: MachineFit.back - MachineFit.head - headBack)]
         let spineLow = rest.behind(0.05, 0.12), spineHigh = rest.behind(0.8, 0.12)
         p.append(Plan.box((spineLow + spineHigh) * 0.5, (2 * Self.railX + 0.08, (spineHigh - spineLow).length, 0.05), z: rest.out, .metal))
         for (s, m) in [("r", 1.0), ("l", -1.0)] {

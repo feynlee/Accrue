@@ -7245,7 +7245,7 @@
       "id": "standing-twist",
       "name": "Standing twisting row",
       "match": "twist(ing)? .*standing|standing .*twist",
-      "change": "Standing, one arm rows toward the side of the waist while the trunk turns from the reach toward the working side.",
+      "change": "Standing, one arm rows to beside the lower ribs while the trunk turns from the reach toward the working side.",
       "keyframes": [
         {
           "t": 0.0,
@@ -7324,7 +7324,7 @@
           "elbowFlexL": 8,
           "forearmL": 0,
           "trunkRot": 25,
-          "note": "Handle at the side of the waist, elbow behind the body; the chest turned a little past square toward the working side.",
+          "note": "Handle beside the lower ribs, elbow behind the body; the chest turned a little past square toward the working side.",
           "refs": [
             "weighttraining-twistrow",
             "fitnessvolt-twisthighrow",
@@ -7435,7 +7435,7 @@
         },
         {
           "phase": "Squeeze",
-          "text": "Handle at the side of the waist, chest turned a little past square; hold for a moment."
+          "text": "Handle beside the lower ribs, chest turned a little past square; hold for a moment."
         },
         {
           "phase": "Lower",
@@ -7534,7 +7534,7 @@
       "id": "standing-twist-both",
       "name": "Standing twisting V-bar row",
       "match": "standing twist row \\(v",
-      "change": "Standing square to a pulley at about waist height, both hands on a V-bar; the trunk turns to one side as both arms row the bar to that side of the waist.",
+      "change": "Standing square to a pulley at about waist height, both hands on a V-bar; the trunk turns to one side as both arms row the bar to beside the lower ribs on that side.",
       "keyframes": [
         {
           "t": 0.0,
@@ -7609,7 +7609,7 @@
           "elbowFlexL": 8,
           "forearmL": 0,
           "trunkRot": 25,
-          "note": "Bar at the right side of the waist, elbows close to the body; chest turned about 25 degrees to the right, hips square.",
+          "note": "Bar beside the lower ribs on the right, elbows close to the body; chest turned about 25 degrees to the right, hips square.",
           "refs": [
             "loadmuscle-vbartwistrow"
           ]
@@ -7715,7 +7715,7 @@
         },
         {
           "phase": "Squeeze",
-          "text": "Bring the bar to that side of your waist and hold for a moment; the next set or rep goes to the other side."
+          "text": "Bring the bar to beside your lower ribs on that side and hold for a moment; the next set or rep goes to the other side."
         },
         {
           "phase": "Lower",
@@ -7886,7 +7886,7 @@
           "shoulderAbdL": 6,
           "elbowFlexL": 8,
           "forearmL": 0,
-          "note": "Handle beside the waist, elbow just behind the body; no twist toward the working side.",
+          "note": "Handle beside the lower ribs, elbow just behind the body; no twist toward the working side.",
           "refs": [
             "ace-singlerow",
             "unmc-cablerow"
@@ -8187,7 +8187,7 @@
           "shoulderAbdL": 12,
           "elbowFlexL": 8,
           "forearmL": 0,
-          "note": "Handle beside the waist, elbow just behind the body; no twist toward the working side.",
+          "note": "Handle beside the lower ribs, elbow just behind the body; no twist toward the working side.",
           "refs": [
             "ace-singlerow",
             "unmc-cablerow"
@@ -8963,7 +8963,7 @@
       "id": "seated-alternating",
       "name": "Seated alternating one-arm row",
       "match": "seated one arm alternate row",
-      "change": "Sitting tall with a handle in each hand: one arm rows to the side of the waist while the other stays long, then the other.",
+      "change": "Sitting tall with a handle in each hand: one arm rows to beside the lower ribs while the other stays long, then the other.",
       "keyframes": [
         {
           "t": 0,
@@ -9037,7 +9037,7 @@
           "elbowFlexL": 5,
           "forearmL": 0,
           "phase": "Squeeze",
-          "note": "Right handle at the side of the waist, elbow behind the body; chest square.",
+          "note": "Right handle beside the lower ribs, elbow behind the body; chest square.",
           "refs": [
             "ace-singlerow",
             "ace-seatedrow"
@@ -9129,7 +9129,7 @@
           "elbowFlexL": 105,
           "forearmL": 0,
           "phase": "Other side",
-          "note": "Left handle at the side of the waist, the right arm long.",
+          "note": "Left handle beside the lower ribs, the right arm long.",
           "refs": [
             "ace-singlerow",
             "ace-seatedrow"
@@ -9183,11 +9183,11 @@
         },
         {
           "phase": "Pull",
-          "text": "Row the right handle to the side of your waist, elbow close to your side; keep the left arm long."
+          "text": "Row the right handle to beside your lower ribs, elbow close to your side; keep the left arm long."
         },
         {
           "phase": "Squeeze",
-          "text": "Hold the right handle at the side of your waist for a moment, chest square."
+          "text": "Hold the right handle beside your lower ribs for a moment, chest square."
         },
         {
           "phase": "Switch",
@@ -9386,7 +9386,7 @@
           "forearmL": 0,
           "trunkRot": 25,
           "phase": "Squeeze",
-          "note": "Right handle at the side of the waist, elbow behind the body, chest turned past square.",
+          "note": "Right handle beside the lower ribs, elbow behind the body, chest turned past square.",
           "refs": [
             "weighttraining-twistrow",
             "ace-seatedrow"
@@ -9482,7 +9482,7 @@
           "forearmL": 0,
           "trunkRot": -25,
           "phase": "Other side",
-          "note": "Left handle at the side of the waist, the right arm long, chest turned the other way.",
+          "note": "Left handle beside the lower ribs, the right arm long, chest turned the other way.",
           "refs": [
             "weighttraining-twistrow",
             "ace-seatedrow"
@@ -9538,11 +9538,11 @@
         },
         {
           "phase": "Pull",
-          "text": "Row the right handle to your waist and turn your chest to the right; keep the left arm long."
+          "text": "Row the right handle to beside your lower ribs and turn your chest to the right; keep the left arm long."
         },
         {
           "phase": "Squeeze",
-          "text": "Hold the right handle at the side of your waist for a moment, chest turned toward it."
+          "text": "Hold the right handle beside your lower ribs for a moment, chest turned toward it."
         },
         {
           "phase": "Switch",
@@ -9665,7 +9665,7 @@
       "id": "seated-twist",
       "name": "Seated twisting one-arm row",
       "match": "twisting (seated )?row|sitting bench single arm twisting|row with twist",
-      "change": "Sitting tall, one arm rows a single handle to the side of the waist while the trunk turns from the reach toward the working side.",
+      "change": "Sitting tall, one arm rows a single handle to beside the lower ribs while the trunk turns from the reach toward the working side.",
       "keyframes": [
         {
           "t": 0.0,
@@ -9742,7 +9742,7 @@
           "elbowFlexL": 10,
           "forearmL": 0,
           "trunkRot": 25,
-          "note": "Handle at the side of the waist, elbow behind the body, chest turned a little past square.",
+          "note": "Handle beside the lower ribs, elbow behind the body, chest turned a little past square.",
           "refs": [
             "weighttraining-twistrow",
             "ace-seatedrow"
@@ -9855,7 +9855,7 @@
         },
         {
           "phase": "Squeeze",
-          "text": "Handle at the side of the waist, chest a little past square; hold for a moment."
+          "text": "Handle beside the lower ribs, chest a little past square; hold for a moment."
         },
         {
           "phase": "Lower",
@@ -9898,7 +9898,7 @@
         },
         {
           "joint": "range",
-          "cue": "Arm fully long at the reach, handle to the side of the waist at the squeeze.",
+          "cue": "Arm fully long at the reach, handle beside the lower ribs at the squeeze.",
           "why": "Letting the shoulder blades move through their range trains both the pull and the reach; fixing them only changes where the muscles work.",
           "refs": [
             "padovan2025"
@@ -9976,7 +9976,7 @@
       "id": "kneeling-lean",
       "name": "Kneeling one-arm row, leaning forward",
       "match": "kneeling leaning forward",
-      "change": "On both knees with the hips back and the trunk leaning forward about 35 degrees, flat back; one arm rows a stirrup from a low pulley to the side of the waist.",
+      "change": "On both knees with the hips back and the trunk leaning forward about 35 degrees, flat back; one arm rows a stirrup from a low pulley to beside the lower ribs.",
       "keyframes": [
         {
           "t": 0.0,
@@ -10050,7 +10050,7 @@
           "shoulderAbdL": 8,
           "elbowFlexL": 10,
           "forearmL": 0,
-          "note": "Handle at the side of the waist, elbow behind the body; the trunk still leaned forward, no twist.",
+          "note": "Handle beside the lower ribs, elbow behind the body; the trunk still leaned forward, no twist.",
           "refs": [
             "ace-singlerow",
             "ace-seatedrow"
@@ -10159,7 +10159,7 @@
         },
         {
           "phase": "Squeeze",
-          "text": "Bring the handle to the side of your waist and hold for a moment, back still flat and leaned forward."
+          "text": "Bring the handle to beside your lower ribs and hold for a moment, back still flat and leaned forward."
         },
         {
           "phase": "Lower",
@@ -10203,7 +10203,7 @@
         },
         {
           "joint": "range",
-          "cue": "Arm fully long at the reach, handle to the side of the waist at the squeeze.",
+          "cue": "Arm fully long at the reach, handle beside the lower ribs at the squeeze.",
           "why": "Letting the shoulder blades move through their range trains both the pull and the reach; fixing them only changes where the muscles work.",
           "refs": [
             "padovan2025"
@@ -10605,7 +10605,7 @@
       "id": "seated-one-arm",
       "name": "Seated or kneeling one-arm row",
       "match": "^(?!.*\\b(bent|lever|alternat|chest support)).*(one arm|single arm).*(seated|sitting|kneeling|low row|high row|horizontal row)|^(?!.*\\b(bent|lever|alternat|chest support)).*(seated|sitting|kneeling).*(one arm|single arm)",
-      "change": "Sitting or kneeling tall, one arm rows a single handle to the side of the waist; the free arm rests at the side and the chest stays square.",
+      "change": "Sitting or kneeling tall, one arm rows a single handle to beside the lower ribs; the free arm rests at the side and the chest stays square.",
       "keyframes": [
         {
           "t": 0.0,
@@ -10679,7 +10679,7 @@
           "shoulderAbdL": 8,
           "elbowFlexL": 10,
           "forearmL": 0,
-          "note": "Handle at the side of the waist; elbow slightly behind the body, close to the ribs; no twist, no lean back.",
+          "note": "Handle beside the lower ribs; elbow slightly behind the body, close to the ribs; no twist, no lean back.",
           "refs": [
             "ace-singlerow",
             "ace-seatedrow"
@@ -10788,7 +10788,7 @@
         },
         {
           "phase": "Squeeze",
-          "text": "Bring the handle to the side of your waist with your chest square, and hold for a moment."
+          "text": "Bring the handle to beside your lower ribs with your chest square, and hold for a moment."
         },
         {
           "phase": "Lower",
@@ -10833,7 +10833,7 @@
         },
         {
           "joint": "range",
-          "cue": "Arm fully long at the reach, handle to the side of the waist at the squeeze.",
+          "cue": "Arm fully long at the reach, handle beside the lower ribs at the squeeze.",
           "why": "Letting the shoulder blades move through their range trains both the pull and the reach; fixing them only changes where the muscles work.",
           "refs": [
             "padovan2025"
@@ -10931,7 +10931,7 @@
       "id": "kayak",
       "name": "Kayak row",
       "match": "kayak",
-      "change": "Standing at a high pulley with a straight bar: one side of the bar is pulled down to beside the chest while the other arm stays long, then the other side, the trunk turning a little toward the pull, like a kayak paddle.",
+      "change": "Standing at a high pulley with a straight bar: one side of the bar is pulled down to beside the lower ribs while the other arm stays long with a soft elbow, then the other side, the trunk turning a little toward the pull, like a kayak paddle.",
       "keyframes": [
         {
           "t": 0,
@@ -10978,7 +10978,7 @@
             "upRot": 10
           },
           "phase": "Right",
-          "note": "Bar pulled down on a slant: right hand beside the chest, elbow down and just behind the body; left arm long; trunk turned a little right.",
+          "note": "Bar pulled down on a slant: right hand beside the lower ribs, elbow down and just behind the body; left arm long, its elbow soft; trunk turned a little right.",
           "refs": [
             "fitnessvolt-kayakrow"
           ]
@@ -11028,7 +11028,7 @@
             "upRot": 10
           },
           "phase": "Left",
-          "note": "The other slant: left hand beside the chest, elbow down and just behind the body; right arm long; trunk turned a little left.",
+          "note": "The other slant: left hand beside the lower ribs, elbow down and just behind the body; right arm long, its elbow soft; trunk turned a little left.",
           "refs": [
             "fitnessvolt-kayakrow"
           ]
@@ -11061,7 +11061,7 @@
         },
         {
           "phase": "Right",
-          "text": "Pull the right side of the bar down to beside your chest, elbow leading, the left arm staying long, turning a little to the right like a paddle stroke."
+          "text": "Pull the right side of the bar down to beside your lower ribs, elbow leading, the left arm staying long, turning a little to the right like a paddle stroke."
         },
         {
           "phase": "Reset",

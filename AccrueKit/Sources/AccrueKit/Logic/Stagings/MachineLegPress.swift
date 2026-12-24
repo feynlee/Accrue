@@ -23,6 +23,8 @@ struct MachineLegPressStaging: BodyStaging {
         var kneesOut = 0.0
         /// How far above the line of the hips the ankles are on the plate.
         var high = 0.03
+        /// How far the pad behind the head is set back, for a head that tips back as the hips fold.
+        var headBack = 0.0
         /// A calf press: legs long, the balls of the feet on the plate's lower edge.
         var calves = false
         /// Only the right leg presses; the left is held off the plate.
@@ -147,6 +149,7 @@ struct MachineLegPressStaging: BodyStaging {
             (setup.rise, setup.recline, setup.hipHeight, setup.high) = (-20, 18, 0.85, 0.13)
             if words.contains("wide") { setup.kneesOut = 12 }
             setup.step = words.contains("one")
+            setup.headBack = 0.045
         default: return nil
         }
         guard words.isSubset(of: known) else { return nil }
@@ -243,8 +246,8 @@ struct MachineLegPressStaging: BodyStaging {
         // The back pad, a rest for the head, and the seat square to the rails, so the thighs
         // lie along it when the legs are long.
         p.append(rest.backPad(from: -0.17, to: 0.66))
-        p.append(rest.backPad(from: 0.68, to: 0.9, width: 0.26, thick: 0.07 + MachineFit.back - MachineFit.head,
-                              proud: MachineFit.back - MachineFit.head))
+        p.append(rest.backPad(from: 0.68, to: 0.9, width: 0.26, thick: 0.07 + MachineFit.back - MachineFit.head - setup.headBack,
+                              proud: MachineFit.back - MachineFit.head - setup.headBack))
         let seat = hip - toes * (MachineFit.seat + 0.035) + push * 0.06
         p.append(Plan.box(seat, (0.4, 0.34, 0.07), z: toes, .pad))
         // What holds them: a spine under the pads down to two runners on the floor.

@@ -112,8 +112,10 @@ struct OneArmRowStaging: BodyStaging {
     /// The knee on the bench is as high above the pad as a kneeling knee above the floor.
     static let kneePad = PostureStaging.kneePad + 0.002, padThick = 0.07
     /// Where the dumbbell's handle ends at the squeeze, from the joint at the bottom of the rib
-    /// cage in the rib cage's axes: beside the lower ribs, a little toward the hip.
-    static let besideRibs = V(-0.2, -0.04, -0.08)
+    /// cage in the rib cage's axes: beside the ribs, so that the forearm stands near upright (NFPT).
+    static let besideRibs = V(-0.2, -0.11, 0.05)
+    /// The handle lies at a slant in the palm.
+    static let square = 0.5
 
     let body: Body3D
     let grip: HandGrip
@@ -140,7 +142,7 @@ struct OneArmRowStaging: BodyStaging {
         guard words.contains("row"), !words.isDisjoint(with: ["one", "single"]),
               words.isSubset(of: ["dumbbell", "one", "single", "arm", "bent", "over", "row"]),
               let first = guide.keyframes.first?.pose,
-              let grip = body.grip("r", radius: LegWeights.dumbbellGrip), let hand = body.flatHand("l", spread: 1.2),
+              let grip = body.grip("r", radius: LegWeights.dumbbellGrip, square: Self.square), let hand = body.flatHand("l", spread: 1.2),
               let rHip = body.head["femur.l"], let rKnee = body.head["shin.l"], let rAnkle = body.head["foot.l"],
               let rToe = body.tail["toes.l"], let footprint = body.footprint("r", x: 0, y: 0, turnout: 10) else { return nil }
         self.body = body
@@ -210,8 +212,17 @@ struct OneArmRowStaging: BodyStaging {
         pose.angles["trunk"] = (pose.angles["trunk"] ?? 0) + lean
         var g = body.rotations(pose)
         let rel = body.place(g, root: V(0, 0, 0))
-        let root = knee + V(0, 0, thigh) - (rel["femur.l"] ?? V(0, 0, 0))
+        var root = knee + V(0, 0, thigh) - (rel["femur.l"] ?? V(0, 0, 0))
         var h = body.place(g, root: root)
+        // A trunk that turns lifts the left shoulder: it leans a little further, so that the hand stays on the bench.
+        let wrist = palm + V(0, 0, hand.wristLift), most = body.armSpan("l", bend: 6)
+        for _ in 0..<8 {
+            guard let shoulder = h["humerus.l"], (shoulder - wrist).length > most else { break }
+            pose.angles["trunk"] = (pose.angles["trunk"] ?? 0) + 1
+            g = body.rotations(pose)
+            root = knee + V(0, 0, thigh) - (body.place(g, root: V(0, 0, 0))["femur.l"] ?? V(0, 0, 0))
+            h = body.place(g, root: root)
+        }
         // The left shin along the bench, the right foot flat on the floor.
         body.plant("l", ankle: knee + V(0, shin * 0.995, -0.007), foot: kneelFoot, pole: V(0, -1, -1), &g, h)
         body.plant("r", ankle: ankle, foot: footTurn, pole: V(-0.3, -1, 0.2), &g, h)
@@ -253,7 +264,7 @@ struct RenegadeRowStaging: BodyStaging {
     static let bellHandle = 0.24
     /// Where the rowed dumbbell's handle ends, from the joint at the bottom of the rib cage in
     /// the rib cage's axes: beside the lower ribs.
-    static let besideRibs = V(-0.2, -0.06, -0.06)
+    static let besideRibs = V(-0.22, -0.1, 0.04), bellBesideRibs = V(-0.2, -0.06, -0.06)
     /// The ball under the shins, how far they press into it, and how far in front of the balls of
     /// the feet its middle is.
     static let ballRadius = 0.28, ballSink = 0.095, ballAhead = 0.3
@@ -290,7 +301,8 @@ struct RenegadeRowStaging: BodyStaging {
         default: return nil
         }
         let radius = load == .dumbbells ? LegWeights.dumbbellGrip : 0.014
-        guard let r = body.grip("r", radius: radius), let l = body.grip("l", radius: radius) else { return nil }
+        let square = load == .dumbbells ? OneArmRowStaging.square : 0
+        guard let r = body.grip("r", radius: radius, square: square), let l = body.grip("l", radius: radius, square: square) else { return nil }
         self.body = body
         grips = ["r": r, "l": l]
         guard let pr = body.flatHand("r"), let pl = body.flatHand("l") else { return nil }
@@ -360,7 +372,7 @@ struct RenegadeRowStaging: BodyStaging {
             let u = both ? 0 : progress[s]?(pose) ?? 0
             rowing[s] = u
             guard u > 0, let ribs = h["thorax"], let floor = spots[s] else { continue }
-            var beside = Self.besideRibs
+            var beside = load == .dumbbells ? Self.besideRibs : Self.bellBesideRibs
             beside.x *= m
             // The hand of the band row stays in front of the ribs, so the band passes under the chest.
             if load == .band { beside.y = -0.17 }
@@ -442,7 +454,7 @@ struct LyingRowStaging: BodyStaging {
 
     static let padThick = 0.07, padWidth = 0.26
     /// Where the chest rests on the pad: down the trunk from the base of the neck, and out in front.
-    static let chestDown = 0.55, chestFront = 0.13
+    static let chestDown = 0.55, chestFront = 0.16
 
     let body: Body3D
     let barbell: Bool
@@ -468,8 +480,8 @@ struct LyingRowStaging: BodyStaging {
             : (words.contains("close") ? 0.16 : words.contains("wide") ? 0.3 : 0.2)
         let camber = words.contains("cambered") ? Self.cambered : 0
         let radius = barbell ? LegWeights.barRadius : LegWeights.dumbbellGrip
-        guard let r = body.grip("r", radius: radius, square: palmsUp ? 0.3 : 0.5),
-              let l = body.grip("l", radius: radius, square: palmsUp ? 0.3 : 0.5) else { return nil }
+        guard let r = body.grip("r", radius: radius, square: palmsUp ? 1 : 0.5),
+              let l = body.grip("l", radius: radius, square: palmsUp ? 1 : 0.5) else { return nil }
         self.body = body
         grips = ["r": r, "l": l]
         progress = PullProgress(guide.keyframes)
@@ -648,6 +660,8 @@ struct InvertedRowStaging: BodyStaging {
         static func slant(_ anchor: V, _ to: V) -> Double { atan2(to.y - anchor.y, anchor.z - to.z) }
     }
     let swing: Swing?
+    /// The anchor of straps that hang still.
+    let still: V?
     /// The anchors' distance apart, as a part of the hands' distance.
     let gather: Double
     /// How far in front of the ankles the anchor of a suspension trainer is, and how high.
@@ -668,6 +682,7 @@ struct InvertedRowStaging: BodyStaging {
     /// flat when standing, and how high the heels are.
     struct Lie: Sendable {
         var knees = false, flat = false, heel = 0.0
+        var down = InvertedRowStaging.chestDown
     }
 
     init?(_ guide: HowToGuide, _ body: Body3D) {
@@ -699,6 +714,7 @@ struct InvertedRowStaging: BodyStaging {
         weighted = guide.equipment == "weighted" || (strapped && words.contains("weighted"))
         palmsUp = !words.isDisjoint(with: ["underhand", "supinated"])
         var lie = Lie()
+        if [.suspension, .rings, .straps, .bands, .bars, .sheet].contains(support) { lie.down = support == .bars ? 0.4 : 0.6 }
         lie.knees = !words.isDisjoint(with: ["bent", "knee", "knees"])
         // Under a high bar the body is steep enough for the feet to stand flat.
         lie.flat = standing || guide.subtypeID == "inverted-high-bar"
@@ -716,7 +732,7 @@ struct InvertedRowStaging: BodyStaging {
         }
         self.half = half
         let radius = support == .doorway ? 0.022 : support == .towel || support == .sheet ? 0.018 : Self.barRadius
-        let square = palmsUp ? 0.3 : 0.5
+        let square = palmsUp ? 0.3 : support == .bars ? 1 : 0.5
         guard let r = body.grip("r", radius: radius, square: square),
               let l = body.grip("l", radius: radius, square: square),
               let first = guide.keyframes.first?.pose else { return nil }
@@ -759,6 +775,8 @@ struct InvertedRowStaging: BodyStaging {
             switch support {
             case .chairs: height = 0.88
             case .table: height = 0.76
+            // Low bars, so that the long arms hang near upright even with bent knees.
+            case .bars: height = 0.95
             // With bent knees, or the heels on a bench, the body starts higher under the bar.
             default: height = lie.knees || lie.heel > 0 ? 1.05 : words.contains("floor") ? 0.8 : words.contains("high") ? 1.1 : 0.95
             }
@@ -856,6 +874,7 @@ struct InvertedRowStaging: BodyStaging {
 
         // The hold itself, standing on the floor.
         var p: [PropPiece] = []
+        var hung: V?
         let toes = -0.3
         switch support {
         case .rack:
@@ -921,10 +940,7 @@ struct InvertedRowStaging: BodyStaging {
                 var dir = (bar - chestAt).unit
                 if dir.z < 0.5 { dir = (dir + V(0, 0, 1)).unit }
                 anchor = bar + dir * ((2.4 - bar.z) / dir.z)
-                for s in oneArm ? ["r"] : ["r", "l"] {
-                    guard let hand = hands[s], let line = across[s] else { continue }
-                    p += Self.strand(support, hand, across: line, to: anchor)
-                }
+                hung = anchor
             }
             p.append(Plan.box(anchor + V(0, 0, 0.03), (0.08, 0.08, 0.06), .metal))
             p.append(Plan.rod(anchor + V(0, 0, 0.06), V(anchor.x, anchor.y, 2.9), 0.012, .dark))
@@ -964,6 +980,7 @@ struct InvertedRowStaging: BodyStaging {
             }
         }
         fixed = p
+        still = hung
         self.rope = words.contains("rope")
     }
 
@@ -996,7 +1013,7 @@ struct InvertedRowStaging: BodyStaging {
             p.append(Plan.rod(hand - across * 0.05, hand + across * 0.05, 0.012, .accent))
         default:
             // A handle on two short straps, or a loop of webbing.
-            let eye = hand + up * 0.13
+            let eye = CableKit.ring(hand, across: across, line: up, 0.13)
             p.append(Plan.rod(hand - across * 0.065, hand + across * 0.065, support == .straps ? 0.012 : 0.017,
                               support == .straps ? .dark : .rubber))
             for e in [-0.065, 0.065] { p.append(Plan.rod(hand + across * e, eye, support == .straps ? 0.009 : 0.006, .dark)) }
@@ -1065,7 +1082,7 @@ struct InvertedRowStaging: BodyStaging {
     static func chest(_ body: Body3D, _ pose: JointPose, tilt: Double, lie l: Lie = Lie()) -> V {
         let (g, h) = lie(body, pose, tilt: tilt, lie: l)
         let neck = h["neck"] ?? V(0, 0, 0), ribs = h["thorax"] ?? neck
-        return neck + (ribs - neck) * chestDown + (g["thorax"] ?? .identity) * Body3D.forward * chestFront
+        return neck + (ribs - neck) * l.down + (g["thorax"] ?? .identity) * Body3D.forward * chestFront
     }
 
     /// How far the bar is out in front of the line down the middle of the trunk.
@@ -1153,12 +1170,6 @@ struct InvertedRowStaging: BodyStaging {
         for (s, m) in [("r", 1.0), ("l", -1.0)] {
             if oneArm && s == "l" { continue }
             guard let grip = grips[s], let at = held[s], var line = across[s] else { continue }
-            if let swing {
-                // The handle lies square across its strap.
-                let anchor = swing.anchor + V(at.x * gather, 0, 0), pull = (anchor - at).unit
-                line = (line - pull * line.dot(pull)).unit
-                props += Self.strand(support, rope: rope, at, across: line, to: anchor)
-            }
             let pole: V
             switch support {
             case .rack, .chairs, .table:
@@ -1172,7 +1183,15 @@ struct InvertedRowStaging: BodyStaging {
             default:
                 pole = thorax * V(-m * 0.45, 1, -0.6)
             }
-            body.hold(s, grip, at: at, across: line, pole: pole, &g, h)
+            if let tied = swing?.anchor ?? still {
+                // The handle lies square across its strap, as near as the wrist lets it.
+                let anchor = tied + V(at.x * gather, 0, 0), pull = (anchor - at).unit
+                line = (line - pull * line.dot(pull)).unit
+                line = body.holdFree(s, grip, at: at, across: line, pole: pole, most: 20, &g, h)
+                props += Self.strand(support, rope: rope, at, across: line, to: anchor)
+            } else {
+                body.hold(s, grip, at: at, across: line, pole: pole, &g, h)
+            }
         }
         h = body.place(g, root: h["pelvis"] ?? V(0, 0, 0))
         if weighted, let pelvis = h["pelvis"] {
@@ -1245,14 +1264,14 @@ struct StandingRowStaging: BodyStaging {
     /// The two-hand band row from a high anchor: how far above level the long arms point, half the
     /// distance between the band's two ends at the anchor, and where the hands end, from the joint at
     /// the bottom of the rib cage: in front of the upper ribs, close together.
-    static let highBandRise = 40.0, highBandHalf = 0.03, highBandTop = V(-0.12, -0.245, 0.13)
+    static let highBandRise = 40.0, highBandHalf = 0.03, highBandTop = V(-0.12, -0.245, 0.16)
     let highBand: Bool
     /// The twisting rows. The long arm points straight at the anchor in front while the chest is
     /// turned the other way (one arm) or square (both hands on a V-bar). The hand then comes back
     /// in a straight line to the side of the waist, and the chest turns toward the working arm.
     /// How far above level the anchor is from the shoulder, in degrees, and where the hand ends,
     /// from the joint at the bottom of the rib cage in the waist's axes.
-    static let twistRise = (level: -6.0, high: 23.0, waist: -13.0), twistSide = V(-0.215, -0.1, -0.04), twistBoth = V(-0.05, -0.295, -0.03)
+    static let twistRise = (level: -6.0, high: 23.0, waist: -13.0), twistSide = V(-0.215, -0.1, 0.04), twistBoth = V(-0.05, -0.295, -0.03)
     let twist: Bool
     let kinds: [PropKind]
     let fixed: [PropPiece]
@@ -1293,7 +1312,8 @@ struct StandingRowStaging: BodyStaging {
                                   "arm", "low", "high", "wide", "grip", "twist", "close", "neutral", "delt", "scapular",
                                   "kneeling", "horizontal", "v", "bar", "twisting", "narrow", "2"]),
               let first = guide.keyframes.first?.pose,
-              let r = body.grip("r", radius: Self.gripRadius), let l = body.grip("l", radius: Self.gripRadius),
+              let r = body.grip("r", radius: Self.gripRadius, square: OneArmRowStaging.square),
+              let l = body.grip("l", radius: Self.gripRadius, square: OneArmRowStaging.square),
               let ar = body.head["foot.r"], let al = body.head["foot.l"] else { return nil }
         self.body = body
         self.cable = cable
@@ -1466,8 +1486,12 @@ struct StandingRowStaging: BodyStaging {
             // From a high anchor the straight way passes near the shoulder, so the hand leaves that part soon.
             let long = from + (tie - from).unit * (arm * arm - aside * aside).squareRoot()
             let at = mix(long, ribs + (g["lumbar"] ?? .identity) * (vBar ? Self.twistBoth : Self.twistSide),
-                         pow(progress(pose), swing > 0 ? 0.7 : 1))
+                         pow(progress(pose), swing > 0 ? 0.7 : 1)) + V(0, 0, swing > 0 ? 0.05 * pow(progress(pose), 4) : 0)
             for (s, _) in sides { ats[s] = at }
+        }
+        if !delt, !highBand, !twist, !scapular {
+            // The hand ends at the elbow's height, so that the forearm lies along the cable (ACE seated row).
+            for (s, _) in sides { ats[s] = ats[s].map { $0 + V(0, 0, 0.09 * progress(pose)) } }
         }
         if vBar, !twist {
             // The bar stops a little in front of the belly, so that the forearms pass beside it.
@@ -1492,16 +1516,20 @@ struct StandingRowStaging: BodyStaging {
             guard let grip = grips[s], let tie = ties[s], let at = ats[s] else { continue }
             // Palms facing, thumbs up: the handle stands upright across the band's or cable's line.
             let line = (tie - at).unit
-            let across = (V(0, 0, -1) + line * line.z).unit
+            var across = (V(0, 0, -1) + line * line.z).unit
             let pole = delt ? thorax * V(-m, 0.3, -0.05) : twist && vBar && s == "l" ? thorax * V(0.9, -0.2, -1)
                 : twist && vBar ? thorax * V(-m * 0.85, 0.6, -1)
                 : highBand ? thorax * V(-m * 0.4, 0.6, -1) : twist ? thorax * V(-m * 0.15, 0.6, -1)
                 : vBar ? thorax * V(-m * 0.75, 1, -0.6) : thorax * V(-m * 0.3, 1, -0.6)
-            body.hold(s, grip, at: at, across: across, pole: pole, &g, h)
+            if vBar {
+                body.hold(s, grip, at: at, across: across, pole: pole, &g, h)
+            } else {
+                across = body.holdFree(s, grip, at: at, across: across, pole: pole, most: 15, &g, h)
+            }
             let a = at - across * Self.halfHandle, b = at + across * Self.halfHandle
             p.append(Plan.rod(a, b, Self.gripRadius, .dark))
             if vBar { continue }
-            let eye = at + line * 0.1
+            let eye = CableKit.ring(at, across: across, line: line, 0.1)
             for end in [a, b] { p.append(Plan.rod(end, eye, 0.005, cable ? .metal : .accent)) }
             if cable {
                 p.append(Plan.ball(eye, 0.014, .metal))
@@ -1552,6 +1580,10 @@ struct OneArmBentRowStaging: BodyStaging {
     /// How far the straight arm slants back with a barbell, in degrees, so that the bar hangs over
     /// the front foot.
     static let drawnIn = 10.0
+    /// Where the hand ends, from the joint at the bottom of the rib cage: the forearm then stands near upright under
+    /// the elbow (NFPT one-arm row), or points along the cable at its low pulley.
+    static let beside = V(-0.2, -0.1, 0.03)
+    static let besideCable = V(-0.2, -0.15, 0.12), cablePole = V(-0.15, 0.6, -1)
 
     let body: Body3D
     let load: Load
@@ -1594,7 +1626,7 @@ struct OneArmBentRowStaging: BodyStaging {
         let radius = load == .kettlebell ? 0.012 : load == .dumbbell ? LegWeights.dumbbellGrip
             : load == .landmine || load == .smith || load == .barbell ? 0.014 : load == .lever ? 0.017 : 0.015
         guard words.contains("row"), let first = guide.keyframes.first?.pose,
-              let grip = body.grip("r", radius: radius), let free = body.grip("l", radius: 0.02),
+              let grip = body.grip("r", radius: radius, square: OneArmRowStaging.square), let free = body.grip("l", radius: 0.02),
               let hand = body.flatHand("l", spread: 1.0),
               let ar = body.head["foot.r"], let al = body.head["foot.l"] else { return nil }
         self.body = body
@@ -1664,7 +1696,7 @@ struct OneArmBentRowStaging: BodyStaging {
             // from the hand beside the ribs; the hand moves on the arc about it.
             let low = V(shoulder.x - 0.01, shoulder.y, shoulder.z - body.reach("r", grip, bend: 4))
             let up = Self.stand(top.pose, body: body, ankles: ankles)
-            let high = (up.h["thorax"] ?? low) + (up.g["thorax"] ?? .identity) * OneArmRowStaging.besideRibs
+            let high = (up.h["thorax"] ?? low) + (up.g["thorax"] ?? .identity) * Self.beside
             let z = InclineRowStaging.axleHeight
             let dy = high.y - low.y
             let y = abs(dy) < 1e-6 ? high.y + 0.8
@@ -1686,7 +1718,7 @@ struct OneArmBentRowStaging: BodyStaging {
             // Standing side-on in the Smith machine, so the bar runs front to back under the
             // right hand. The rails stand on the line just behind the shoulder: the hand goes
             // straight up that line to beside the ribs.
-            var top = ribs + (stood.g["thorax"] ?? .identity) * OneArmRowStaging.besideRibs
+            var top = ribs + (stood.g["thorax"] ?? .identity) * Self.beside
             top.y = shoulder.y + Self.smithBehind
             pulleyAt = top
             mineLength = 0
@@ -1764,10 +1796,10 @@ struct OneArmBentRowStaging: BodyStaging {
             low = V(shoulder.x - out, shoulder.y + drop * sin(back), shoulder.z - drop * cos(back))
         }
         var high = low
-        if let ribs = h["thorax"] { high = ribs + thorax * OneArmRowStaging.besideRibs }
+        if let ribs = h["thorax"] { high = ribs + thorax * (load == .cable ? Self.besideCable : Self.beside) }
         if load == .barbell { high.x -= 0.03 }
         // On a cable the hand passes near the shoulder: the elbow bends most in the first part.
-        var at = mix(low, high, pow(progress(pose), load == .cable ? 1.5 : 1))
+        var at = mix(low, high, pow(progress(pose), load == .cable ? 1.2 : 1))
         if load == .band {
             let u = progress(pose)
             at.x -= Self.bandOut * 4 * u * (1 - u)
@@ -1843,7 +1875,9 @@ struct OneArmBentRowStaging: BodyStaging {
             // The handle square across its line, front to back.
             let line = (anchor - at).unit
             across = (V(0, 1, 0) - line * line.dot(V(0, 1, 0))).unit
-            let a = at - across * 0.065, b = at + across * 0.065, eye = at + line * 0.1
+            let pole = load == .cable ? Self.cablePole : V(-0.15, 1, -0.25)
+            across = body.holdFree("r", grip, at: at, across: across, pole: thorax * pole, most: 18, &g, h)
+            let a = at - across * 0.065, b = at + across * 0.065, eye = CableKit.ring(at, across: across, line: line, 0.1)
             p.append(Plan.rod(a, b, 0.015, .dark))
             for end in [a, b] { p.append(Plan.rod(end, eye, 0.005, load == .cable ? .metal : .accent)) }
             p.append(Plan.rod(eye, anchor, load == .cable ? CableKit.cable : 0.008, load == .cable ? .cable : .accent))
@@ -1852,7 +1886,7 @@ struct OneArmBentRowStaging: BodyStaging {
         // The elbow goes up past the back; with a landmine, whose bar keeps the hand forward,
         // it also points toward the hip so it stays close to the side.
         // On a cable the hand passes near the shoulder, so the elbow points down toward the hip.
-        let pole = load == .cable ? V(-0.15, 0.6, -1) : V(-0.15, 1, -0.25)
+        let pole = load == .cable ? Self.cablePole : V(-0.15, 1, -0.25)
         body.hold("r", grip, at: at, across: across, pole: thorax * pole, &g, h)
         h = body.place(g, root: root)
         switch load {

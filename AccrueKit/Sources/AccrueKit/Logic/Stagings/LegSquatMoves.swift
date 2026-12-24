@@ -50,6 +50,8 @@ enum LegMoves {
     static let sitUp = 1.4
     /// How far the bone heads of the back are above the floor when lying on it.
     static let backDepth = 0.11
+    /// The least height of the hip joints as the body rolls over its seat and lower back.
+    static let rollHip = 0.15
 }
 
 extension LegFootprint {
@@ -185,6 +187,8 @@ extension SquatStaging.Lifter {
             let placed = body.place(g, root: root)
             let back = ["thorax", "scapula.r", "scapula.l", "pelvis"].compactMap { placed[$0]?.z }.min() ?? 0
             root = root + V(0, 0, (LegMoves.backDepth - back) * roll)
+            // Between the seat and the upper back it rolls over the back of the pelvis, not through the floor.
+            if let hip = rel["femur.r"] { root.z = max(root.z, LegMoves.rollHip - hip.z) }
         }
         var h = body.place(g, root: root)
         // A front knee that caves in points inside its toes.
@@ -198,13 +202,20 @@ extension SquatStaging.Lifter {
             let kneel = V(f.ankle.x, f.ankle.y + back, instep)
             // On its way the foot comes up off the floor, clear of it.
             var ankle = stand + (kneel - stand) * k + V(0, 0, 4 * k * (1 - k) * 0.2)
-            if roll > 0, let free = h["foot.\(f.side)"] { ankle = ankle + (free - ankle) * roll }
-            let foot = M.x(PostureStaging.footOver * k) * f.turn
+            var foot = M.x(PostureStaging.footOver * k) * f.turn
+            // Rolling back, the feet leave the floor late and come back to it early, and never go into it.
+            let off = roll * roll
+            if roll > 0, let free = h["foot.\(f.side)"], let hung = g["foot.\(f.side)"] {
+                ankle = ankle + (free - ankle) * off
+                ankle.z = max(ankle.z, stand.z)
+                foot = body.part(from: foot, to: hung, share: off)
+            }
             // Sitting with the feet flat and close, the knees point up more than out.
             let swing = V(-m * sin(a) * (1 - k), -cos(a) * (1 - k) - k, LegMoves.sitUp * sit - k).unit
             // A knee that kneels stays on its place while the hips sit back: it does not slide in or sink.
             let down = ((h["shin.\(f.side)"] ?? ankle) - ((h["femur.\(f.side)"] ?? ankle) + ankle) * 0.5).unit
-            let pole = (swing * (1 - k * k) + down * (k * k)).unit
+            let bent = max(k * k, off)
+            let pole = (swing * (1 - bent) + down * bent).unit
             body.plant(f.side, ankle: ankle, foot: foot, pole: pole, &g, h)
             g["toes.\(f.side)"] = foot
         }

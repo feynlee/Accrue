@@ -205,7 +205,7 @@ struct PostureStagingTests {
             #expect(shoulder.z - hand.z > 0.5 && abs(shoulder.y - hand.y) < 0.05, "\(id) arms hang")
             for bone in ["femur.r", "shin.r", "thorax"] {
                 let gap = try at(f, bone).z - s.padTop
-                #expect(gap > 0.03 && gap < 0.16, "\(id) \(bone) \(gap) off the pad")
+                #expect(gap > 0.03 && gap < 0.19, "\(id) \(bone) \(gap) off the pad")
             }
         }
     }

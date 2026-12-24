@@ -38,6 +38,8 @@ struct InclineRowStaging: BodyStaging {
 
     /// How far the lever's handles stand off its beam, away from the pad.
     static let stem = 0.12
+    /// How far in front of the pad's top end the post of a lever machine stands.
+    static let postAhead = 0.2
     /// The lever's axle height.
     static let axleHeight = 0.12
     /// Half the Smith machine's rail spacing.
@@ -103,8 +105,8 @@ struct InclineRowStaging: BodyStaging {
         pad.equipment = nil
         guard let posture = PostureStaging(pad, body, .prone(lean: lean)),
               let first = guide.keyframes.first?.pose,
-              let r = body.grip("r", radius: radius, square: load == .dumbbells || load == .cable ? 0 : palmsUp ? 0.3 : 0.5),
-              let l = body.grip("l", radius: radius, square: load == .dumbbells || load == .cable ? 0 : palmsUp ? 0.3 : 0.5) else { return nil }
+              let r = body.grip("r", radius: radius, square: palmsUp && load != .dumbbells ? 0.3 : 0.5),
+              let l = body.grip("l", radius: radius, square: palmsUp && load != .dumbbells ? 0.3 : 0.5) else { return nil }
         self.body = body
         self.posture = posture
         grips = ["r": r, "l": l]
@@ -152,10 +154,25 @@ struct InclineRowStaging: BodyStaging {
                 : ((top.y * top.y - low.y * low.y) + (top.z - z) * (top.z - z) - (low.z - z) * (low.z - z)) / (2 * dy)
             pivot = V(0, y, z)
             self.radius = (top - pivot).length
-            for x in [-0.12, 0.12] {
+            // The beam runs in the middle under the pad, so the pad has no legs there: a post in front of the
+            // weights holds it by its top end.
+            let legs = p.filter { $0.shape == .box && $0.size[0] < 0.065 && $0.size[1] < 0.065 }
+            p.removeAll { $0.shape == .box && $0.size[0] < 0.065 && $0.size[1] < 0.065 }
+            if let pad = p.first, p.count > 1, !legs.isEmpty {
+                // The rail under the pad ends before the beam comes up to it.
+                let long = p[1].size[1]
+                p[1].size[1] = long * 0.4
+                p[1].center = (V(p[1].center) + along * (long * 0.3)).array
+                let end = V(pad.center) + along * (pad.size[1] / 2 - 0.05) + out * 0.06, post = V(0, end.y - Self.postAhead, 0)
+                p.append(Plan.rod(end, V(0, post.y, end.z - 0.06), 0.028, .metal))
+                p.append(Plan.box(V(0, post.y, (end.z - 0.03) / 2), (0.06, 0.06, end.z - 0.03), .metal))
+                p.append(Plan.box(V(0, post.y / 2, 0.025), (0.06, abs(post.y) + 0.1, 0.05), .metal))
+                p.append(Plan.box(V(0, post.y, 0.02), (0.45, 0.06, 0.04), .metal))
+            }
+            for x in [-0.15, 0.15] {
                 p.append(Plan.box(V(x, y, (z + 0.04) / 2), (0.06, 0.08, z + 0.04), .metal))
             }
-            p.append(Plan.rod(V(-0.15, y, z), V(0.15, y, z), 0.025, .metal))
+            p.append(Plan.rod(V(-0.18, y, z), V(0.18, y, z), 0.025, .metal))
             p.append(Plan.box(V(0, y, 0.02), (0.4, 0.12, 0.04), .metal))
         }
         self.kinds = kinds
@@ -210,6 +227,8 @@ struct InclineRowStaging: BodyStaging {
             var beside = Self.beside
             if load == .dumbbells && palmsUp { beside.x = -0.31 }
             beside.x *= m
+            // On the cable the hand ends further forward, so that the forearm points along the cable.
+            if load == .cable { (beside.y, beside.z) = (-0.12, 0.12) }
             let at = mix(low, ribs + thorax * beside, u)
             hands[s] = at
             var across = V(0, 1, 0)
@@ -218,7 +237,12 @@ struct InclineRowStaging: BodyStaging {
                 let line = (pivot - at).unit
                 across = (V(0, 0, -1) + line * line.z).unit
             }
-            body.hold(s, grip, at: at, across: across, pole: thorax * V(-m * 0.3, 1, -0.2), &g, h)
+            let pole = thorax * V(-m * 0.3, 1, -0.2)
+            if load == .cable {
+                across = body.holdFree(s, grip, at: at, across: across, pole: pole, most: 20, &g, h)
+            } else {
+                body.hold(s, grip, at: at, across: across, pole: pole, &g, h)
+            }
             if load == .dumbbells {
                 p += LegWeights.dumbbell(at, along: across)
             } else {

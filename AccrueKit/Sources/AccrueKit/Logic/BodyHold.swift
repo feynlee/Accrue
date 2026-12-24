@@ -232,6 +232,63 @@ extension Body3D {
         return acos(min(1, max(-1, a.dot(b)))) * 180 / .pi
     }
 
+    /// The side bend that a loaded hand has without a kink, in degrees: to the thumb (more than 0) and to the
+    /// little finger (less than 0). A hand that holds a handle square to its forearm has about 20.
+    static let easySide: ClosedRange<Double> = -14...14
+
+    /// How far the wrist of side `s` bends to the thumb (more than 0) or to the little finger (less than 0), in
+    /// degrees, for a hand that `hold` has closed on a handle at `point`.
+    func sideBend(_ s: String, _ grip: HandGrip, at point: V, _ g: [String: M], _ h: [String: V]) -> (degrees: Double, forearm: V) {
+        guard let shoulder = h["humerus.\(s)"], let a = head["humerus.\(s)"], let b = head["ulna.\(s)"], let w = head["hand.\(s)"],
+              let k2 = head["f2a.\(s)"], let k3 = head["f3a.\(s)"], let k5 = head["f5a.\(s)"],
+              let arm = g["humerus.\(s)"], let hand = g["hand.\(s)"] else { return (0, Self.down) }
+        let elbow: V = shoulder + arm * (b - a), wrist: V = point - hand * grip.centre
+        let forearm: V = (wrist - elbow).unit
+        let along: V = (k3 - w).unit, across: V = k2 - k5
+        let thumb: V = hand * (across - along * across.dot(along)).unit
+        return (-asin(min(1, max(-1, forearm.dot(thumb)))) * 180 / .pi, forearm)
+    }
+
+    /// As `hold`, for a handle that is free to turn: a dumbbell, a stirrup, a ring, a strap or the end of a rope.
+    /// `hold` keeps the handle on `across`, and the wrist takes up all of the difference with the forearm. Here
+    /// the handle turns with the hand, up to `most` degrees from `across`, until the side bend is in `side`.
+    /// Returns the way the handle then lies: draw the handle on it. Correct the elbow and the hand target first;
+    /// a stirrup or a strap that pulls hard stays near square to its cable (`most` 20 or less). Not for a bar or
+    /// a machine handle: see `slant`.
+    @discardableResult
+    func holdFree(_ s: String, _ grip: HandGrip, at point: V, across: V, pole: V, most: Double = 20,
+                  side: ClosedRange<Double> = Body3D.easySide, _ g: inout [String: M], _ h: [String: V]) -> V {
+        var line = across.unit, turned = 0.0
+        hold(s, grip, at: point, across: line, pole: pole, &g, h)
+        let first = sideBend(s, grip, at: point, g, h)
+        let axis = first.forearm.cross(line)
+        guard axis.length > 1e-3 else { return line }
+        var bend = first.degrees
+        for _ in 0..<5 {
+            let off = bend - min(side.upperBound, max(side.lowerBound, bend))
+            let next = min(most, max(-most, turned + off))
+            guard abs(next - turned) > 0.05 else { break }
+            turned = next
+            line = M.axis(axis.unit, turned) * across.unit
+            hold(s, grip, at: point, across: line, pole: pole, &g, h)
+            bend = sideBend(s, grip, at: point, g, h).degrees
+        }
+        return line
+    }
+
+    /// The `square` of a `grip` on a fixed bar that takes `degrees` of side bend away from the thumb side (less than 0:
+    /// from the little finger's side). `square` 1 is a bar straight across the hand. A real hand lets the bar lie at
+    /// a slant in the palm, 15 to 20 degrees at most. Use one value for the whole exercise: the hand does not
+    /// turn on the bar.
+    func slant(_ degrees: Double, from square: Double) -> Double {
+        guard let w = head["hand.r"], let k2 = head["f2a.r"], let k3 = head["f3a.r"], let k5 = head["f5a.r"] else { return square }
+        let reach: V = (k3 - w).unit, knuckles: V = (k5 - k2).unit
+        // How far the line of the knuckles is from square, in degrees.
+        let whole = asin(min(1, max(-1, abs(knuckles.dot(reach))))) * 180 / .pi
+        guard whole > 1 else { return square }
+        return min(1 + 20 / whole, max(1 - 20 / whole, square + degrees / whole))
+    }
+
     /// The straight-line distance from the shoulder to the bar when the elbow is bent `degrees`,
     /// for an arm that hangs from or pulls on the bar.
     func reach(_ s: String, _ grip: HandGrip, bend degrees: Double) -> Double {
@@ -736,7 +793,7 @@ struct Handhold: Sendable {
             let at = neck + thorax * LegLoad.onFront
             for (s, m) in Self.sides {
                 guard let grip = seatGrips[s] else { continue }
-                body.clasp(s, grip, at: at + V(-m * LegLoad.frontGrip, 0, 0), across: V(-m, 0, 0),
+                body.clasp(s, grip, at: at + V(-m * 0.3, 0, 0), across: V(-m, 0, 0),
                            fingers: thorax * V(0, 0.5, 0.866), pole: thorax * Self.highElbow(m), &g, h)
             }
             h = body.place(g, root: root)

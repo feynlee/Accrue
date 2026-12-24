@@ -183,8 +183,8 @@ struct MachinePressStaging: BodyStaging {
 
     init?(_ guide: HowToGuide, _ body: Body3D) {
         guard let setup = Self.setup(for: guide), let chair = MachineChair(body, lean: setup.lean),
-              let r = body.grip("r", radius: Self.gripRadius, square: setup.neutral ? 0 : 0.5),
-              let l = body.grip("l", radius: Self.gripRadius, square: setup.neutral ? 0 : 0.5),
+              let r = body.grip("r", radius: Self.gripRadius, square: setup.neutral ? (guide.familyID == "row" ? setup.dip > 0 ? 0.6 : 0.5 : 0) : 0.5),
+              let l = body.grip("l", radius: Self.gripRadius, square: setup.neutral ? (guide.familyID == "row" ? setup.dip > 0 ? 0.6 : 0.5 : 0) : 0.5),
               let first = guide.keyframes.first?.pose else { return nil }
         self.body = body
         self.setup = setup
@@ -341,6 +341,7 @@ struct MachinePressStaging: BodyStaging {
             // Facing the chest pad, the handles come back to the sides of the ribs, palms in.
             (setup.pull, setup.lean, setup.near, setup.drop, setup.axle) = (true, 0, 0.12, 0.2, 0.32)
             setup.chestPad = true
+            setup.dip = words.contains("high") || words.contains("plate") ? 0 : 9
             setup.plates = words.isSuperset(of: ["plate", "loaded"]) && !words.contains("high")
             (setup.neutral, setup.half) = (true, words.contains("narrow") ? 0.19 : 0.25)
             if words.contains("pronated") { (setup.neutral, setup.half) = (false, 0.3) }

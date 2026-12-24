@@ -268,7 +268,7 @@ struct MachineStandingCalfStaging: BodyStaging {
 
     /// The two shoulder pads on their arms from the column's hinge, each with a grip in front
     /// that its hand closes on.
-    static func yoke(_ body: Body3D, _ grips: [String: HandGrip], hinge: Double, column: Double = MachineStandingCalfStaging.column,
+    static func yoke(_ body: Body3D, _ grips: [String: HandGrip], hinge: Double, column: Double = MachineStandingCalfStaging.column, drop: V = V(0, 0, 0),
                      _ g: inout [String: M], _ h: [String: V]) -> [PropPiece] {
         let pads = Self.pads(body, g, h)
         var p: [PropPiece] = []
@@ -277,7 +277,7 @@ struct MachineStandingCalfStaging: BodyStaging {
             // Each pad on its own arm from the hinge, with a grip out in front.
             let top = pad + V(0, 0, 0.085)
             p.append(Plan.rod(top + V(0, -0.2, 0), V(pad.x, column, hinge + 0.085), 0.02, .metal))
-            let grip = top + V(-m * 0.09, -0.2, -0.085)
+            let grip = top + V(-m * (0.09 + drop.x), -0.2 + drop.y, -0.085 + drop.z)
             p.append(Plan.rod(top + V(0, -0.2, 0), grip + V(0, 0, 0.07), 0.012, .metal))
             p.append(Plan.rod(grip + V(0, 0, 0.07), grip - V(0, 0, 0.07), Self.gripRadius, .dark))
             if let hand = grips[s] {
@@ -361,7 +361,9 @@ struct MachineLeverSquatStaging: BodyStaging {
         var g = made.body.rotations.mapValues { M($0) }
         var h = made.body.heads.mapValues { V($0) }
         guard let root = h["pelvis"] else { return made }
-        let p = MachineStandingCalfStaging.yoke(body, grips, hinge: hinge, column: column, &g, h)
+        // The grips hang lower than on a calf machine, at the front of the chest, so the forearms come to them near level.
+        let drop = V(0, -0.06, -0.12)
+        let p = MachineStandingCalfStaging.yoke(body, grips, hinge: hinge, column: column, drop: drop, &g, h)
         h = body.place(g, root: root)
         return (body.made(g, h, floor: made.body.floor), made.props + p)
     }

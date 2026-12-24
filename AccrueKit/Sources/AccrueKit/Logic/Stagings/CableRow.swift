@@ -47,6 +47,8 @@ struct SeatedRowGripStaging: BodyStaging {
     /// The lean the trunk sways about, for the arm that rests.
     let sway: Double
     let handle: Handle
+    /// A row: the handles lie at a slant in the palm, and a stirrup turns a little with the hand.
+    let row: Bool
     let halfGrip: Double
     let grips: [String: HandGrip]
     let seat: Seat
@@ -81,7 +83,8 @@ struct SeatedRowGripStaging: BodyStaging {
         // The bench, the foot plates and the stack are the starter row's.
         guard let machine = SeatedRowStaging(guide, body) else { return nil }
         let radius = handle == .rope ? CableKit.rope : handle == .close || handle == .single ? SeatedRowStaging.gripRadius : Self.barRadius
-        let square = handle == .barOver ? 0.5 : handle == .barUnder ? 0.3 : 0.0
+        row = guide.familyID == "row"
+        let square = handle == .barOver || row && (handle == .single || handle == .close) ? 0.5 : handle == .barUnder ? 0.3 : 0.0
         guard let r = body.grip("r", radius: radius, square: square),
               let l = body.grip("l", radius: radius, square: square),
               let rHip = body.head["femur.r"], let rKnee = body.head["shin.r"], let rAnkle = body.head["foot.r"],
@@ -225,7 +228,8 @@ struct SeatedRowGripStaging: BodyStaging {
         case (.rope, .high): near = waist + thorax * V(0, -0.22, Self.highTop)
         case (.close, .high): near = waist + thorax * V(0, -0.25, 0.13)
         // One hand comes back beside the ribs, or down beside the chest.
-        case (.single, .low): near = waist + lumbar * V(-Self.beside, -0.07, -0.04)
+        case (.single, .low) where !row: near = waist + lumbar * V(-Self.beside, -0.07, -0.04)
+        case (.single, .low): near = waist + lumbar * V(-Self.beside, -0.13, 0.02)
         case (.single, .high): near = waist + thorax * V(-Self.beside, -0.2, Self.highTop)
         // Pulled down from overhead, the hand finishes beside the shoulder.
         case (_, .overhead): near = waist + thorax * V(handle == .single ? -Self.beside - 0.03 : 0, -0.12, 0.2)
@@ -289,8 +293,16 @@ struct SeatedRowGripStaging: BodyStaging {
         } else {
             for s in ["r", "l"] {
                 guard let grip = grips[s], let at = hands[s], let line = across[s], let pole = poles[s] else { continue }
-                body.hold(s, grip, at: at, across: line, pole: pole, &g, h)
+                if row, handle == .single || (handle == .close && ties != nil) {
+                    across[s] = body.holdFree(s, grip, at: at, across: line, pole: pole, most: 15, &g, h)
+                } else {
+                    body.hold(s, grip, at: at, across: line, pole: pole, &g, h)
+                }
             }
+        }
+        if row, handle == .single, let line = across["r"] {
+            eye = CableKit.ring(centre, across: line, line: c, Self.ring)
+            rim = CableKit.rim(wheel, from: eye, side: top)
         }
         h = body.place(g, root: root)
         return Layout(frame: body.made(g, h, floor: 0), hands: hands, across: across, run: run, centre: centre, eye: eye, rim: rim)
