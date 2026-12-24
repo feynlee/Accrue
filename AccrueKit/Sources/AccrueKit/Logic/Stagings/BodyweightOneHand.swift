@@ -126,6 +126,7 @@ struct HangHoldStaging: BodyStaging {
         switch (gear, hands, grip) {
         case (.rope, _, _): square = -1.45  // the top hand; the lower one below
         case (.rings, _, _): square = 0.9
+        case (.bar, .towel, .under): square = 1
         case (.bar, .towel, _): square = -0.3
         case (.bar, .right, .under), (.bar, .wrist, .under), (_, _, .neutral): square = 1
         case (_, _, .under): square = chest ? 0.9 : 0.3

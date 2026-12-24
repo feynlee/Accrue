@@ -29,9 +29,9 @@ struct WristTests {
         return Hand(back: back, thumb: side, shoulder: try at("humerus"), elbow: elbow, hand: wrist, palm: palm)
     }
 
-    private func postures(_ id: String) throws -> [(phase: String, frame: BodyFrame, props: [PropPiece])] {
+    private func postures(_ id: String, variation: String? = nil) throws -> [(phase: String, frame: BodyFrame, props: [PropPiece])] {
         let ex = try #require(catalog.exercises.first { $0.id == id }, "\(id)")
-        let guide = try #require(catalog.howTo(for: ex)).armsInTurn(), plan = PropPlan(guide: guide, body: body)
+        let guide = try #require(catalog.howTo(for: ex)).with(variation: variation).armsInTurn(), plan = PropPlan(guide: guide, body: body)
         return KeyPoses(guide).shots.map { shot in
             let made = plan.frame(shot.pose, at: shot.start)
             return (shot.keyframe.phase ?? "", made.body, made.props)
@@ -391,6 +391,15 @@ struct WristTests {
                     #expect((body.depthInTrunk(V(piece.center), g, h) ?? -1) < 0.012, "\(id) \(p.phase)")
                 }
             }
+        }
+    }
+
+    /// The pulling hand of a one-arm chin-up also stays near straight when the free hand helps.
+    @Test(arguments: ["wrist-assist", "towel-assist"])
+    func aHelpedOneArmPullKeepsItsWrist(_ variation: String) throws {
+        for p in try postures("0638", variation: variation) {
+            let bend = try hand(p.frame, "r").thumb
+            #expect(abs(bend) < 40, "\(variation) \(p.phase) \(bend)")
         }
     }
 
