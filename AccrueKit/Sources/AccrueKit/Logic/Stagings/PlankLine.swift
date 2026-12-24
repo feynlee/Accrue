@@ -220,11 +220,12 @@ struct PlankLineStaging: BodyStaging {
             return out
         }
         var turn = PushUpStaging.root(near: trunk, miss)
-        if sway != 0, setup.hand == .palm {
-            // Shoulders over one hand: the body goes down until the other arm also reaches the floor.
+        let uneven = sides.contains { share(pose, "toFoot", $0) > 0 || value(pose, "step", $0) != 0 }
+        if sway != 0 || uneven, setup.hand == .palm {
+            // Shoulders over one hand: the body goes down until each arm on the floor reaches it.
             func short(_ deg: Double) -> Double {
                 let t = turned(deg)
-                return sides.filter { asks[$0]![1].weight > 0.99 }.map { (s: String) -> Double in
+                return sides.filter { asks[$0]![1].weight > 0.99 && inner.stepping(pose, $0) < 0.02 }.map { (s: String) -> Double in
                     (at + t * (shape.shoulder(s) - shape.pivot) - spots[s]!.target).length - body.armSpan(s, bend: 2)
                 }.max() ?? 0
             }

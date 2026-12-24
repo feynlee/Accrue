@@ -10426,7 +10426,8 @@
           "step": 0,
           "handAheadL": -92,
           "kneeFlex": 0,
-          "ref": 0
+          "ref": 0,
+          "stepL": 0
         },
         {
           "t": 0.12,
@@ -10458,18 +10459,52 @@
           "step": 0,
           "kneeFlex": 14,
           "handAheadL": -92,
+          "ref": 0,
+          "stepL": 0
+        },
+        {
+          "t": 0.21,
+          "phase": "Walk out",
+          "note": "The right hand steps forward; the hips are high, the legs almost straight.",
+          "refs": [
+            "bodybuilding-walkout",
+            "fitwill-walkout"
+          ],
+          "trunk": 128,
+          "hipFlex": 114,
+          "lumbar": 17,
+          "neck": 9,
+          "shoulderFlex": 72,
+          "shoulderAbd": 20,
+          "elbowFlex": 2,
+          "wristExt": 88,
+          "handX": 20,
+          "handAhead": -62,
+          "footX": 11,
+          "elbowUp": 60,
+          "elbowDown": 100,
+          "scapula": {
+            "protraction": 0.35,
+            "upRot": 14
+          },
+          "free": 0,
+          "flat": 0.8,
+          "step": 1,
+          "kneeFlex": 14,
+          "handAheadL": -92,
+          "stepL": 0,
           "ref": 0
         },
         {
-          "t": 0.26,
+          "t": 0.28,
           "phase": "Walk out",
-          "note": "The hands walk forward one at a time; the hips are high and the heels come up.",
+          "note": "The left hand steps past it; the heels come up.",
           "refs": [
             "bodybuilding-walkout",
             "fitwill-walkout"
           ],
           "trunk": 122,
-          "hipFlex": 78,
+          "hipFlex": 92,
           "lumbar": 8,
           "neck": 8,
           "shoulderFlex": 72,
@@ -10477,7 +10512,7 @@
           "elbowFlex": 2,
           "wristExt": 88,
           "handX": 20,
-          "handAhead": -52,
+          "handAhead": -62,
           "footX": 11,
           "elbowUp": 60,
           "elbowDown": 100,
@@ -10487,13 +10522,47 @@
           },
           "free": 0,
           "flat": 0.5,
-          "step": 0,
+          "step": 1,
           "kneeFlex": 6,
-          "handAheadL": -40,
+          "handAheadL": -31,
+          "stepL": 1,
           "ref": 0
         },
         {
-          "t": 0.4,
+          "t": 0.35,
+          "phase": "Walk out",
+          "note": "The right hand steps to its place in the plank; the hips come down.",
+          "refs": [
+            "bodybuilding-walkout",
+            "fitwill-walkout"
+          ],
+          "trunk": 106,
+          "hipFlex": 62,
+          "lumbar": 5,
+          "neck": 5,
+          "shoulderFlex": 72,
+          "shoulderAbd": 20,
+          "elbowFlex": 2,
+          "wristExt": 88,
+          "handX": 20,
+          "handAhead": 0,
+          "footX": 11,
+          "elbowUp": 60,
+          "elbowDown": 100,
+          "scapula": {
+            "protraction": 0.35,
+            "upRot": 14
+          },
+          "free": 0,
+          "flat": 0.2,
+          "step": 0,
+          "kneeFlex": 3,
+          "handAheadL": -31,
+          "stepL": 1,
+          "ref": 0
+        },
+        {
+          "t": 0.42,
           "phase": "Plank",
           "note": "High plank: hands under the shoulders; head, hips and heels in one line.",
           "refs": [
@@ -10522,18 +10591,52 @@
           "step": 0,
           "ref": 1,
           "handAheadL": 0,
-          "kneeFlex": 0
+          "kneeFlex": 0,
+          "stepL": 0
         },
         {
-          "t": 0.62,
+          "t": 0.6,
           "phase": "Walk back",
-          "note": "The hands walk back one at a time; the hips go up again.",
+          "note": "The right hand steps back; the hips start to go up.",
+          "refs": [
+            "bodybuilding-walkout",
+            "fitwill-walkout"
+          ],
+          "trunk": 106,
+          "hipFlex": 62,
+          "lumbar": 5,
+          "neck": 5,
+          "shoulderFlex": 72,
+          "shoulderAbd": 20,
+          "elbowFlex": 2,
+          "wristExt": 88,
+          "handX": 20,
+          "handAhead": -31,
+          "footX": 11,
+          "elbowUp": 60,
+          "elbowDown": 100,
+          "scapula": {
+            "protraction": 0.35,
+            "upRot": 14
+          },
+          "free": 0,
+          "flat": 0.2,
+          "step": 1,
+          "kneeFlex": 3,
+          "handAheadL": 0,
+          "stepL": 0,
+          "ref": 0
+        },
+        {
+          "t": 0.67,
+          "phase": "Walk back",
+          "note": "The left hand steps back past it; the hips are high.",
           "refs": [
             "bodybuilding-walkout",
             "fitwill-walkout"
           ],
           "trunk": 122,
-          "hipFlex": 78,
+          "hipFlex": 92,
           "lumbar": 8,
           "neck": 8,
           "shoulderFlex": 72,
@@ -10541,7 +10644,7 @@
           "elbowFlex": 2,
           "wristExt": 88,
           "handX": 20,
-          "handAhead": -40,
+          "handAhead": -31,
           "footX": 11,
           "elbowUp": 60,
           "elbowDown": 100,
@@ -10551,13 +10654,47 @@
           },
           "free": 0,
           "flat": 0.5,
-          "step": 0,
+          "step": 1,
           "kneeFlex": 6,
-          "handAheadL": -52,
+          "handAheadL": -62,
+          "stepL": 1,
           "ref": 0
         },
         {
-          "t": 0.78,
+          "t": 0.74,
+          "phase": "Walk back",
+          "note": "The right hand steps to the front of the feet; the heels go down.",
+          "refs": [
+            "bodybuilding-walkout",
+            "fitwill-walkout"
+          ],
+          "trunk": 128,
+          "hipFlex": 114,
+          "lumbar": 17,
+          "neck": 9,
+          "shoulderFlex": 72,
+          "shoulderAbd": 20,
+          "elbowFlex": 2,
+          "wristExt": 88,
+          "handX": 20,
+          "handAhead": -92,
+          "footX": 11,
+          "elbowUp": 60,
+          "elbowDown": 100,
+          "scapula": {
+            "protraction": 0.35,
+            "upRot": 14
+          },
+          "free": 0,
+          "flat": 0.8,
+          "step": 0,
+          "kneeFlex": 14,
+          "handAheadL": -62,
+          "stepL": 1,
+          "ref": 0
+        },
+        {
+          "t": 0.81,
           "phase": "Hands down",
           "note": "Both hands are in front of the feet; then stand up.",
           "refs": [
@@ -10586,7 +10723,8 @@
           "step": 0,
           "kneeFlex": 14,
           "handAheadL": -92,
-          "ref": 0
+          "ref": 0,
+          "stepL": 0
         },
         {
           "t": 1.0,
@@ -10612,7 +10750,8 @@
           "step": 0,
           "handAheadL": -92,
           "kneeFlex": 0,
-          "ref": 0
+          "ref": 0,
+          "stepL": 0
         }
       ],
       "variations": [],
@@ -10739,7 +10878,7 @@
         "up": 3,
         "note": "Small steps with the hands, about 3 seconds each way."
       },
-      "seconds": 9,
+      "seconds": 12,
       "loop": "rep"
     },
     {
@@ -10750,34 +10889,6 @@
       "keyframes": [
         {
           "t": 0,
-          "phase": "Set up",
-          "note": "High plank: hands under the shoulders, one straight line. From here the hands walk out.",
-          "refs": [
-            "wtg-iron-cross",
-            "tomsguide-xplank"
-          ],
-          "trunk": 75,
-          "hipFlex": 2,
-          "lumbar": 4,
-          "neck": 3,
-          "shoulderFlex": 72,
-          "shoulderAbd": 20,
-          "elbowFlex": 2,
-          "wristExt": 88,
-          "handX": 20,
-          "handAhead": 0,
-          "footX": 9,
-          "elbowUp": 60,
-          "elbowDown": 100,
-          "scapula": {
-            "protraction": 0.35,
-            "upRot": 14
-          },
-          "fingersIn": 0,
-          "ref": 0
-        },
-        {
-          "t": 0.22,
           "phase": "Hold",
           "note": "The hands are far out to the sides, arms almost straight, the chest is just above the floor; one straight line.",
           "refs": [
@@ -10805,16 +10916,22 @@
           "fingersIn": -68
         },
         {
-          "t": 1.0,
-          "trunk": 75,
+          "t": 0.5,
+          "phase": "Hold",
+          "note": "The hands are far out to the sides, arms almost straight, the chest is just above the floor; one straight line.",
+          "refs": [
+            "wtg-iron-cross",
+            "tomsguide-xplank"
+          ],
+          "trunk": 84,
           "hipFlex": 2,
           "lumbar": 4,
           "neck": 3,
           "shoulderFlex": 72,
-          "shoulderAbd": 20,
-          "elbowFlex": 2,
+          "shoulderAbd": 60,
+          "elbowFlex": 4,
           "wristExt": 88,
-          "handX": 20,
+          "handX": 62,
           "handAhead": 0,
           "footX": 9,
           "elbowUp": 60,
@@ -10823,8 +10940,30 @@
             "protraction": 0.35,
             "upRot": 14
           },
-          "fingersIn": 0,
-          "ref": 0
+          "ref": 0,
+          "fingersIn": -68
+        },
+        {
+          "t": 1.0,
+          "trunk": 84,
+          "hipFlex": 2,
+          "lumbar": 4,
+          "neck": 3,
+          "shoulderFlex": 72,
+          "shoulderAbd": 60,
+          "elbowFlex": 4,
+          "wristExt": 88,
+          "handX": 62,
+          "handAhead": 0,
+          "footX": 9,
+          "elbowUp": 60,
+          "elbowDown": 100,
+          "scapula": {
+            "protraction": 0.35,
+            "upRot": 14
+          },
+          "ref": 1,
+          "fingersIn": -68
         }
       ],
       "variations": [],
@@ -10848,12 +10987,8 @@
       ],
       "steps": [
         {
-          "phase": "Set up",
-          "text": "Start in the high plank."
-        },
-        {
           "phase": "Hold",
-          "text": "Walk your hands out to the sides. Hold with your chest just above the floor."
+          "text": "From the high plank, walk your hands out to the sides. Hold with your chest just above the floor."
         }
       ],
       "cues": [
