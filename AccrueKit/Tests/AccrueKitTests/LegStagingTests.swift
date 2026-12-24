@@ -184,8 +184,8 @@ struct LegStagingTests {
             let top = seat.center[2] + seat.size[2] / 2
             let frames = loop(plan)
             let low = try frames.map { try at($0.body, "pelvis")[2] }.min() ?? 9
-            // The hips come down to rest on the box, no lower.
-            #expect(abs(low - 0.105 - top) < 0.01)
+            // The hips come down to rest on the box: the skin is 17.5 cm under the hip joints and presses 2.5 cm flat.
+            #expect(abs(low - 0.15 - top) < 0.01)
             // The box is behind the heels.
             let ankle = try #require(frames[0].body.heads["foot.r"])
             #expect(seat.center[1] - seat.size[1] / 2 > ankle[1] + 0.08)
@@ -239,8 +239,10 @@ struct LegStagingTests {
                     // steps, in a smooth run of steps of about that size, never a single break.
                     if Self.armsMove.contains(id), bone.hasPrefix("hand") { jump = 0.34 }
                     // A kettlebell swing is thrown: the hips snap through and the bell flies up
-                    // in about half a second, and the side reach throws the arm overhead.
-                    if ["5335", "7563", "7751", "6006"].contains(id) { jump = bone.hasPrefix("hand") ? 0.3 : 0.21 }
+                    // in about half a second, and the side reach throws the arm overhead. The straight arms swing
+                    // the bell through a long arc (about 1.6 m in 5 of 96 steps on the way back to the hike).
+                    if id == "6006" { jump = 0.21 }
+                    if ["5335", "7563", "7751"].contains(id) { jump = bone.hasPrefix("hand") ? 0.44 : 0.24 }
                     // The side reach lifts the straight arm from the side to overhead (about 155
                     // degrees) in one quick move: the hand covers a little more in one step.
                     if id == "6006", bone.hasPrefix("hand") { jump = 0.36 }

@@ -185,6 +185,12 @@ enum LegPath: Sendable, Equatable {
             let hips = ((h["femur.r"] ?? shoulders) + (h["femur.l"] ?? shoulders)) * 0.5
             let hike = shoulders + (hips + V(0, 0.02, -0.28) - shoulders).unit * r * 0.99
             let swing = shoulders + V(0, -r * 0.97, -0.08)
+            // The bell swings round the shoulders on straight arms.
+            if u > 0, u < 1 {
+                let e = u * u * (3 - 2 * u)
+                let a: V = hike - shoulders, b: V = swing - shoulders
+                return shoulders + (a + (b - a) * e).unit * (r * (0.99 - 0.02 * e))
+            }
             let chest = neck + thorax * V(0, -0.26, -0.17)
             var pts = [hike, swing, chest]
             if press { pts.append(shoulders + V(0, 0.03, up)) }
@@ -358,9 +364,11 @@ enum LegPath: Sendable, Equatable {
                 guard let grip = grips[s] else { continue }
                 // Straight arms in the swing; elbows down at the chest; out overhead.
                 let swing = V(-m * 0.4, 0.3, -1), chest = thorax * V(-m * 0.45, -0.2, -1), top = V(-m, 0.5, -0.3)
-                let pole = u < 1.5 ? swing : u < 2 ? mixV(swing, chest, (u - 1.5) * 2) : mixV(chest, top, over)
+                let held = u < 1.5 ? swing : u < 2 ? mixV(swing, chest, (u - 1.5) * 2) : mixV(chest, top, over)
+                // In the clean the elbows go up and out, then under the bell, and the hands turn once the arms bend.
+                let pole = mixV(held, V(-m, 0.2, 0.7), 4 * k * (1 - k)), turn = max(0, (k - 0.3) / 0.7)
                 let half = Self.bellHalf + (LegLoad.halfHorns - Self.bellHalf) * k
-                body.hold(s, grip, at: at + V(-m * half, 0, 0) + bell * (0.04 * k), across: mixV(V(-m, 0, 0), bell * -1, k).unit, pole: pole, &g, h)
+                body.hold(s, grip, at: at + V(-m * half, 0, 0) + bell * (0.04 * k), across: mixV(V(-m, 0, 0), bell * -1, turn).unit, pole: pole, &g, h)
             }
             return [at, at + bell]
         case .deck:

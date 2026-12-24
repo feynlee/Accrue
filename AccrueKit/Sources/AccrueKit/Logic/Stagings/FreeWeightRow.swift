@@ -1583,7 +1583,7 @@ struct OneArmBentRowStaging: BodyStaging {
     /// Where the hand ends, from the joint at the bottom of the rib cage: the forearm then stands near upright under
     /// the elbow (NFPT one-arm row), or points along the cable at its low pulley.
     static let beside = V(-0.2, -0.1, 0.03)
-    static let besideCable = V(-0.2, -0.2, 0.18), cablePole = V(-0.15, 0.6, -1)
+    static let besideCable = V(-0.2, -0.15, 0.12), cablePole = V(-0.15, 0.6, -1)
 
     let body: Body3D
     let load: Load

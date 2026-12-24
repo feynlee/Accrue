@@ -117,12 +117,16 @@ or less to the little finger. A bend back of 20 to 30 degrees is normal for a gr
 | A free handle (dumbbell, ring, stirrup, strap, end of a rope) | `holdFree(..., most:, side:)`. The handle turns with the hand, up to `most` degrees from `across`. It returns the line of the handle: draw the handle on that line. Under a hard pull a stirrup stays near square to its cable: `most` 20 or less. |
 | A stirrup or a ring on a cable | `CableKit.ring` draws the ring square to the grip. |
 | A plate held by its rim | `LegLoad.holdPlate`. The hands stay at the left and the right of the rim, thumbs on top. The plate turns with the forearms. |
-| Bar on the front of the shoulders | `clasp`: the wrist bends back (25 to 80 degrees), never to the palm. The elbows are in front and high. |
+| Bar on the front of the shoulders | `clasp`: the wrist bends back, never to the palm. The elbows are in front, as high as the shoulders when the lifter stands. |
 
 `sideBend` measures the bend of a hand that is on its handle (more than 0: to the thumb).
 
 A handle that the body holds in several postures keeps one palm direction. Give `across` the same rule in all postures.
 A blend from the arm's own keyframes to a fixed line can turn the hand by more than 90 degrees.
+
+Look at the quick moves too: a straight blend between two correct postures can still be wrong. A hand that goes in a straight
+line past the shoulder bends a straight arm (a swing): move it on an arc about the shoulders. A hand that turns early on a
+long arm kinks its wrist: turn it when the elbow bends. Empty forearms that rise in front can cross: take the elbows out.
 
 ## Bands round the legs
 

@@ -393,10 +393,10 @@ enum LegLoad: Sendable, Equatable {
                 held = [at]
             case .front:
                 // The clean grip: the bar rests on the shoulders and lies loosely in the fingers of a wrist bent back,
-                // the elbows up in front.
+                // the elbows up in front, as high as the wrist lets them.
                 let dip: Double = Self.rackDip * .pi / 180
                 body.clasp(s, grip, at: at + V(-m * Self.frontGrip, 0, 0), across: V(-m, 0, 0),
-                           fingers: thorax * V(0, cos(dip), -sin(dip)), pole: thorax * V(-m * 0.5, -1, -0.15), &g, h)
+                           fingers: thorax * V(0, cos(dip), -sin(dip)), pole: thorax * V(-m * 0.5, -1, 0.05), &g, h)
                 held = [at]
             case .goblet(let kettlebell):
                 // A hand on each side, thumbs up, elbows tucked under.
@@ -971,7 +971,8 @@ struct SquatStaging: BodyStaging {
         // A box squat goes down until the hips touch the box or bench behind.
         if let seat = setup.seat, let deepest, var at = lifter.solve(deepest.pose).frame.heads["pelvis"] {
             if subtype == "front-box", seat == .bench { at[1] += 0.02 }
-            let top = at[2] - 0.105
+            // The skin of a seated squat's buttocks is 17.5 cm under the hip joints: they press 2.5 cm flat.
+            let top = at[2] - 0.15
             // Its front edge is behind the heels.
             let heel = (feet.map(\.ankle.y).max() ?? 0) + 0.09
             if seat == .bench {

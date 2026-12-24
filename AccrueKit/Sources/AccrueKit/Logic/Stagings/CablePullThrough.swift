@@ -46,6 +46,8 @@ struct CablePullThroughStaging: BodyStaging {
     static let kneelDown = 0.003
     /// How far under the hip joints the band passes the groin, and how far from the middle each strand is there.
     static let crotch = 0.135, strand = 0.012
+    /// How much further from the middle a strand may be for each metre under that.
+    static let opens = 0.35
 
     let body: Body3D
     let footing: CableKit.Footing
@@ -207,7 +209,7 @@ struct CablePullThroughStaging: BodyStaging {
     func frame(_ pose: JointPose) -> (body: BodyFrame, props: [PropPiece]) {
         let at = layout(pose)
         if band {
-            // Each end of the band from the post through its fist. Standing tall, the strands come
+            // Each end of the band from the post through its fist. Near the top the strands come
             // together under the groin and bend round it, as a band pulled back between the thighs does.
             var p: [PropPiece] = []
             let hips = ["femur.r", "femur.l"].compactMap { at.frame.heads[$0].map { V($0) } }
@@ -215,14 +217,14 @@ struct CablePullThroughStaging: BodyStaging {
             for s in ["r", "l"] {
                 guard let hand = at.hands[s], let run = at.run[s] else { continue }
                 let edge = hand - run * CableKit.fist
-                let under = joints - V(0, 0, Self.crotch), w = (joints.y - edge.y) / (pulley.y - edge.y)
-                if w > 0, edge.z + (pulley.z - edge.z) * w > under.z {
-                    let via = V(hand.x < 0 ? -Self.strand : Self.strand, under.y, under.z)
-                    p.append(Plan.rod(pulley, via, 0.007, .accent))
-                    p.append(Plan.rod(via, edge, 0.007, .accent))
-                } else {
-                    p.append(Plan.rod(pulley, edge, 0.007, .accent))
-                }
+                // The gap between the thighs opens downward from the groin.
+                let w = min(0.98, max(0.02, (joints.y - edge.y) / (pulley.y - edge.y)))
+                var via = mix(edge, pulley, w)
+                via.z = min(via.z, joints.z - Self.crotch)
+                let gap: Double = Self.strand + (joints.z - Self.crotch - via.z) * Self.opens
+                via.x = min(gap, max(-gap, via.x))
+                p.append(Plan.rod(pulley, via, 0.007, .accent))
+                p.append(Plan.rod(via, edge, 0.007, .accent))
                 p.append(Plan.rod(edge, hand + run * CableKit.fist, 0.007, .accent))
             }
             return (at.frame, p)

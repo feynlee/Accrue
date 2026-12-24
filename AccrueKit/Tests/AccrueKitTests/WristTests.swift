@@ -38,6 +38,18 @@ struct WristTests {
         }
     }
 
+    /// Nine pictures of the quick move into each posture with one of these names.
+    private func moves(_ id: String, into names: Set<String>) throws -> [(phase: String, frame: BodyFrame, props: [PropPiece])] {
+        let ex = try #require(catalog.exercises.first { $0.id == id }, "\(id)")
+        let guide = try #require(catalog.howTo(for: ex)).armsInTurn(), plan = PropPlan(guide: guide, body: body), all = KeyPoses(guide)
+        return all.shots.filter { names.contains($0.keyframe.phase ?? "") }.flatMap { shot in
+            (1...9).map { i in
+                let t: Double = shot.start + Double(i) / 10 * all.blend, made = plan.frame(all.pose(at: t), at: t)
+                return (shot.keyframe.phase ?? "", made.body, made.props)
+            }
+        }
+    }
+
     /// No shown row, squat or deadlift bends a wrist far to a side. The empty hand on the thigh of a one-arm row,
     /// and the hands cupped round a dumbbell's head or a landmine, may bend more to the little finger.
     @Test func noWristBendsFarToASide() throws {
@@ -54,7 +66,9 @@ struct WristTests {
 
     /// The most bend to the thumb and to the little finger of each corrected kind.
     @Test(arguments: [
-        ("dumbbell and cable rows", ["0292", "1236", "0541", "0189", "0214", "10668", "7564", "4147", "1212", "1080", "1071", "0808", "4379", "1318"], 24.0, 33.0),
+        ("dumbbell and cable rows", ["0292", "1236", "0541", "0214", "10668", "7564", "4147", "1212", "1080", "1071", "0808", "4379", "1318"], 24.0, 33.0),
+        // A little more to the thumb, so that the elbow ends above the back and the hand at the lower ribs.
+        ("low cable rows", ["0189"], 28, 33),
         ("lever rows", ["0571", "0588", "1235", "1313", "1350"], 35, 33),
         ("low bar", ["1434", "1435", "1868"], 33, 20),
         ("high bar", ["0043", "0026", "3593", "0102"], 23, 20),
@@ -86,10 +100,61 @@ struct WristTests {
             for (i, p) in try postures(id).enumerated() {
                 for s in ["r", "l"] {
                     let h = try hand(p.frame, s)
-                    #expect(h.back > 25 && h.back < 80, "\(id) \(p.phase) back \(h.back)")
+                    #expect(h.back > 0 && h.back < 60, "\(id) \(p.phase) back \(h.back)")
                     #expect(h.thumb < 30, "\(id) \(p.phase) side \(h.thumb)")
                     #expect(h.shoulder.y - h.elbow.y > 0.17, "\(id) \(p.phase) elbow ahead \(h.shoulder.y - h.elbow.y)")
-                    if i == 0, p.phase == "Top" { #expect(h.shoulder.z - h.elbow.z < 0.13, "\(id) elbow drop") }
+                    // Level with the shoulder at the top, little lower at the bottom.
+                    let drop = h.shoulder.z - h.elbow.z
+                    #expect(drop < (i == 0 && p.phase == "Top" ? 0.03 : 0.1), "\(id) \(p.phase) elbow drop \(drop)")
+                }
+            }
+        }
+    }
+
+    /// The bell swings on straight arms between the hike and the front, and no wrist bends far on the way to the chest.
+    @Test func swingKeepsTheArmsStraight() throws {
+        for id in ["5335", "7563"] {
+            for p in try moves(id, into: ["Hike", "Swing", "Clean"]) {
+                for s in ["r", "l"] {
+                    let h = try hand(p.frame, s), bend = acos(min(1, (h.elbow - h.shoulder).unit.dot((h.hand - h.elbow).unit))) * 180 / .pi
+                    #expect(abs(h.thumb) < 30, "\(id) \(p.phase) wrist \(h.thumb)")
+                    if p.phase != "Clean" { #expect(bend < 20, "\(id) \(p.phase) elbow \(bend)") }
+                }
+            }
+        }
+    }
+
+    /// The hands of the rotational cable row turn late: no kink on the way.
+    @Test func rotationalRowTurnsWithoutAKink() throws {
+        for p in try moves("1319", into: ["Pull", "Squeeze"]) {
+            for s in ["r", "l"] { #expect(abs(try hand(p.frame, s).thumb) < 32, "\(p.phase)") }
+        }
+    }
+
+    /// Empty hands pressed overhead stay on their own side.
+    @Test func emptyHandsDoNotCrossInAPress() throws {
+        for id in ["4499", "4703"] {
+            for p in try moves(id, into: ["Press", "Top"]) { #expect(try hand(p.frame, "r").hand.x < -0.1, "\(id) \(p.phase)") }
+        }
+    }
+
+    /// The feet and the hips of the deck squat stay over the floor as the body rolls.
+    @Test func deckSquatRollsOnTheFloor() throws {
+        for p in try moves("3579", into: ["Roll back", "Roll forward"]) {
+            #expect(try #require(p.frame.heads["femur.r"])[2] > 0.145, "\(p.phase)")
+            #expect(try #require(p.frame.heads["foot.r"])[2] > body.ankleHeight - 0.001, "\(p.phase)")
+        }
+    }
+
+    /// Between the thighs the strands of a pull-through's band stay near the middle.
+    @Test func pullThroughBandStaysBetweenTheThighs() throws {
+        for p in try moves("0991", into: ["Top", "Bottom"]) {
+            let g = p.frame.rotations.mapValues { M($0) }, h = p.frame.heads.mapValues { V($0) }
+            for piece in p.props where piece.finish == .accent && piece.shape == .cylinder && piece.size[0] < 0.02 {
+                let along: V = M(piece.rotation) * V(0, 0, 1), half: Double = piece.size[2] / 2
+                for k in stride(from: -1.0, through: 1, by: 0.1) {
+                    let at = V(piece.center) + along * (half * k)
+                    for s in ["r", "l"] { #expect((body.depthInThigh(at, s, g, h) ?? -1) < 0.01, "\(p.phase) \(s)") }
                 }
             }
         }

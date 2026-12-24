@@ -433,7 +433,10 @@ struct BentRowStaging: BodyStaging {
             case .over: line = V(-m, 0, 0)
             case .under: line = V(m, 0, 0)
             case .neutral: line = V(0, 1, 0)
-            case .turning: line = (V(-m, 0, 0) * (1 - u) + V(0, 1, 0) * u).unit
+            case .turning:
+                // On a cable the hands turn late, once the elbows bend: turned on long arms they kink the wrists.
+                let turned = drawn < 0 ? pow(u, 4) : u
+                line = (V(-m, 0, 0) * (1 - turned) + V(0, 1, 0) * turned).unit
             }
             across[s] = line
             guard let grip = lifter.grips[s], let at = hands[s] else { continue }

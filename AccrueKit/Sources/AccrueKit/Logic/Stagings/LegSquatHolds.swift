@@ -458,7 +458,7 @@ extension LegLoad {
             pose.scapula = nil
             if single {
                 // The free arm hangs a little out to the side.
-                pose.angles.merge(["shoulderFlexL": 0.9 * trunk, "shoulderAbdL": 18, "shoulderRotL": 0, "elbowFlexL": 12,
+                pose.angles.merge(["shoulderFlexL": 0.9 * trunk, "shoulderAbdL": 26, "shoulderRotL": 0, "elbowFlexL": 12,
                                    "forearmL": 0]) { $1 }
             }
         case .straps(let strap) where strap != .towel && strap != .pull:
@@ -471,6 +471,12 @@ extension LegLoad {
                 pose.angles.merge(["shoulderFlexL": 0.9 * trunk, "shoulderAbdL": 12, "shoulderRotL": 0, "elbowFlexL": 10,
                                    "forearmL": 0]) { $1 }
             }
+        case .keyframed(.empty):
+            // Empty hands pressed overhead go up beside the head: the elbows go out to the sides on the way, so the
+            // forearms do not cross in front of the face.
+            let k = min(1, max(0, pose.angles["path"] ?? 0)), way = 4 * k * (1 - k)
+            guard way > 0 else { break }
+            pose.angles["shoulderAbd"] = (pose.angles["shoulderAbd"] ?? 0) + 50 * way
         case .prisoner: pose.scapula = Scapula(protraction: -0.5, elevation: 0.1, upRot: 25)
         case .sandbag: pose.scapula = Scapula(protraction: 1, elevation: 0.1, upRot: 10)
         case .zercher, .plate, .band, .landmine, .hang, .trapBar, .safetyBar, .support, .path, .straps: pose.scapula = nil
@@ -626,7 +632,7 @@ extension LegLoad {
                         .hold(s, body, at: point, pole: V(m * 0.1, -0.7, -1), &g, h) else { continue }
                     held += [bell.grip.point, bell.grip.point + bell.grip.across, bell.grip.point + bell.toward]
                 } else {
-                    // The handle in front of the shoulder, its back head resting on the top of it,
+                    // The handle in front of the shoulder, its back head just above the top of it,
                     // the elbows ahead, the front head tipped up so that the wrist stays straight.
                     let point = shoulder + thorax * V(-m * 0.05, -0.08, 0.12)
                     let along = body.holdFree(s, grip, at: point, across: thorax * V(0, -1, 0), pole: thorax * V(-m * 0.28, -1, -0.12),
@@ -844,8 +850,6 @@ enum SquatGear {
     /// A BOSU, dome up: how high the soles are on the dome under the weight of the lifter, the
     /// height of the dome between the feet, and the radius of its platform.
     static let bosuTop = 0.2, bosuDome = 0.22, bosuRadius = 0.32
-    /// The length of a band from under the foot to the hand at which it starts to go slack.
-    static let bandRest = 1.25
     /// The small plates under raised heels: their thickness and radius.
     static let heelPlate = 0.025, heelPlateRadius = 0.06
     /// How far in front of the back of the heel the heel rests on its plate's front edge.
@@ -1025,20 +1029,9 @@ enum SquatGear {
                 let m = f.side == "r" ? 1.0 : -1.0
                 let under = f.ankle + f.toe * 0.06
                 let floor = V(under.x, under.y, (f.ankle.z - lifter.body.ankleHeight) + 0.005)
-                // Round the outside of a knee or a shin that is in its way.
-                let out = V(-m, 0, 0), parts = 16
-                var path = lifter.body.roundLeg(f.side, from: floor, to: hand, out: out, parts: parts, g, h)
-                // Low in the squat the band is shorter than its resting length and hangs slack
-                // from the knee to the hand, bowing out past the thigh.
-                let length = zip(path, path.dropFirst()).map { ($1 - $0).length }.reduce(0, +)
-                if length < Self.bandRest, let knee = h["shin.\(f.side)"] {
-                    let low = (0..<parts).min { (path[$0] - knee).length < (path[$1] - knee).length } ?? 0
-                    let d: Double = (hand - path[low]).length, sag: Double = (3 * d * (Self.bandRest - length) / 8).squareRoot()
-                    for i in low...parts {
-                        let t = Double(i - low) / Double(parts - low)
-                        path[i] = path[i] + V(-m, 0, -0.3).unit * (sag * 4 * t * (1 - t))
-                    }
-                }
+                // Round the outside of a knee or a shin that is in its way; the band stays tight at the bottom too.
+                let out = V(-m, 0, -0.5)
+                let path = lifter.body.roundLeg(f.side, from: floor, to: hand, out: out, parts: 32, clear: 0.025, g, h)
                 for (a, b) in zip(path, path.dropFirst()) { p.append(Plan.rod(a, b, 0.008, .accent)) }
             }
         }
