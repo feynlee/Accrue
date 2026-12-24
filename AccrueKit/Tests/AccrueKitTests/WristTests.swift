@@ -2,7 +2,7 @@ import Foundation
 import Testing
 @testable import AccrueKit
 
-/// The wrists of the row, squat and deadlift demos: near straight under a load (KEY-POSES.md, "Wrists and handles"),
+/// The wrists of the row, squat, deadlift, press, dip, pull-up and triceps demos: near straight under a load (KEY-POSES.md, "Wrists and handles"),
 /// and the tools that keep them so.
 struct WristTests {
     typealias V = Body3D.V
@@ -50,10 +50,35 @@ struct WristTests {
         }
     }
 
-    /// No shown row, squat or deadlift bends a wrist far to a side. The empty hand on the thigh of a one-arm row,
+    /// Each common mistake on the posture where the app shows it.
+    private func mistakes(_ id: String) throws -> [(phase: String, frame: BodyFrame, props: [PropPiece])] {
+        let ex = try #require(catalog.exercises.first { $0.id == id }, "\(id)")
+        let guide = try #require(catalog.howTo(for: ex)).armsInTurn(), plan = PropPlan(guide: guide, body: body), all = KeyPoses(guide)
+        return guide.steps.flatMap(\.mistakes).compactMap { m in
+            guard let change = m.pose else { return nil }
+            let t = guide.hold(of: m.phase)?.lowerBound ?? guide.middleHold
+            let made = plan.frame(Figure.applying(change, to: all.pose(at: t)), at: t)
+            return (m.phase ?? "", made.body, made.props)
+        }
+    }
+
+    /// The turns and the heads of a frame.
+    private func parts(_ f: BodyFrame) -> (g: [String: M], h: [String: V]) {
+        (f.rotations.mapValues { M($0) }, f.heads.mapValues { V($0) })
+    }
+
+    /// The lowest point of the skin of these bones.
+    private func low(_ bones: [String], _ f: BodyFrame) -> Double {
+        let (g, h) = parts(f)
+        return bones.flatMap { body.floorSkin($0, g, h) }.map(\.z).min() ?? .infinity
+    }
+
+    static let corrected: Set<String> = ["row", "squat", "deadlift", "bench-press", "dip", "pull-up", "triceps-extension", "overhead-press"]
+
+    /// No shown row, squat, deadlift, press, dip, pull-up or triceps extension bends a wrist far to a side. The empty hand on the thigh of a one-arm row,
     /// and the hands cupped round a dumbbell's head or a landmine, may bend more to the little finger.
     @Test func noWristBendsFarToASide() throws {
-        for ex in catalog.exercises where !ex.hidden && !ex.demoPending && ["row", "squat", "deadlift"].contains(ex.familyID ?? "") {
+        for ex in catalog.exercises where !ex.hidden && !ex.demoPending && Self.corrected.contains(ex.familyID ?? "") {
             for (i, p) in try postures(ex.id).enumerated() {
                 for s in ["r", "l"] {
                     let h = try hand(p.frame, s)
@@ -81,6 +106,18 @@ struct WristTests {
         ("lever squat", ["1039", "1875"], 22, 33),
         ("handles on a line", ["1003", "1717", "3770", "3786"], 27, 33),
         ("deadlift handles", ["0300", "0811", "4105", "4842", "1459", "3652", "4403", "1535", "1544"], 34, 25),
+        ("cable presses", ["0151", "2144", "11764", "4010"], 23, 20),
+        ("lever presses", ["1029", "1195", "1301"], 30, 25),
+        ("reverse grip presses", ["1214", "1624", "1626", "2187", "4836"], 26, 15),
+        ("decline hammer presses", ["0303", "1617"], 20, 20),
+        ("wide presses", ["0036", "0045", "0122", "1308", "1309"], 29, 20),
+        ("presses behind the neck", ["0086", "0747", "0772", "0788", "1457", "0587", "0590", "0603", "1454"], 24, 20),
+        ("free hand on the thigh", ["1231", "3737", "4120"], 26, 32),
+        ("dip bars", ["0251", "0814"], 20, 20),
+        ("bench dips", ["0129", "0812", "0813", "0830", "1753", "1754", "2346", "3387", "4360", "4728", "4729"], 20, 20),
+        ("chin-ups", ["0466", "4773", "4920"], 34, 20),
+        ("side to side", ["0720"], 39, 30),
+        ("triceps ropes", ["0194", "0200", "1724", "1725", "1726", "4353", "11436"], 24, 20),
     ] as [(String, [String], Double, Double)])
     func correctedKindsStayNearStraight(_ kind: String, _ ids: [String], _ thumb: Double, _ little: Double) throws {
         for id in ids {
@@ -182,6 +219,85 @@ struct WristTests {
                 for (key, value) in change.angles { pose.angles[key] = value }
                 let hips = try #require(plan.frame(pose, at: deepest.t).body.heads["pelvis"])[2]
                 #expect(hips > seat - 0.01, "\(id) hips \(hips), seat \(seat)")
+            }
+        }
+    }
+
+    /// The heel of a flat hand on a bench edge: the wrist bends back less than 90 degrees.
+    @Test func benchDipsDoNotFoldTheWrist() throws {
+        for id in ["0129", "0812", "0813", "0830", "1753", "1754", "2346", "3387", "4360", "4728", "4729"] {
+            for p in try postures(id) { #expect(try hand(p.frame, "r").back < 90, "\(id) \(p.phase)") }
+        }
+    }
+
+    /// The feet of the jumping pull-up stay on the floor in the moves and in the mistakes.
+    @Test func jumpingPullUpStaysOverTheFloor() throws {
+        let moves = try moves("1198", into: ["Dip", "Top", "Lower", "Hang"]), wrong = try mistakes("1198")
+        #expect(moves.count > 9 && !wrong.isEmpty)
+        for p in moves + wrong { #expect(low(FloorSkin.whole, p.frame) > -0.012, "\(p.phase) \(low(FloorSkin.whole, p.frame))") }
+    }
+
+    /// A mistake on a bench keeps the head and the back on the pad, not in it.
+    @Test func mistakesStayOnTheBench() throws {
+        for id in ["0025", "0151", "0343", "3695", "3545", "1289", "0047", "1260", "4544", "4070"] {
+            let right = try postures(id), head = try #require(right.map { low(["head"], $0.frame) }.min())
+            let back = try #require(right.map { low(["thorax"], $0.frame) }.min())
+            for p in try mistakes(id) {
+                #expect(low(["head"], p.frame) > head - 0.02, "\(id) \(p.phase) head \(low(["head"], p.frame) - head)")
+                #expect(low(["thorax"], p.frame) > back - 0.03, "\(id) \(p.phase) back \(low(["thorax"], p.frame) - back)")
+            }
+        }
+    }
+
+    /// The band of a banded press runs on the skin of the trunk, not through it.
+    @Test func pressBandsStayOutOfTheChest() throws {
+        for id in ["1254", "4544"] {
+            for p in try postures(id) {
+                let (g, h) = parts(p.frame)
+                for piece in p.props where piece.finish == .accent && piece.shape == .cylinder && piece.size[0] < 0.03 {
+                    let deep = body.depthInTrunk(V(piece.center), g, h) ?? -1
+                    #expect(deep < 0.012, "\(id) \(p.phase) \(deep)")
+                }
+            }
+        }
+    }
+
+    /// The body of a muscle-up rises evenly round the bar: no jump, and never down.
+    @Test func muscleUpRisesEvenly() throws {
+        for id in ["0631", "3286", "3312", "5801"] {
+            let way = try moves(id, into: ["Pull"]).map { try #require($0.frame.heads["pelvis"])[2] }
+            for (a, b) in zip(way, way.dropFirst()) { #expect(b - a > -0.005 && b - a < 0.22, "\(id) \(b - a)") }
+        }
+    }
+
+    /// The hand of the kneeling kickback lies on the bench, and both palms of a kettlebell skull crusher on the
+    /// ball, also in the mistake with wide elbows.
+    @Test func handsTouchWhatTheyHold() throws {
+        for p in try postures("7880") {
+            // The joint of the wrist is 2.7 cm over the surface when the palm lies on it.
+            let up = try #require(p.frame.heads["hand.l"])[2] - TricepsStaging.Rest.kneeBench
+            #expect(up > 0.02 && up < 0.035, "\(p.phase) \(up)")
+        }
+        for id in ["5860", "5861"] {
+            let right = try #require(postures(id).last), apart = try hand(right.frame, "r").hand.x
+            for p in try mistakes(id) { #expect(abs(try hand(p.frame, "r").hand.x - apart) < 0.06, "\(id) \(p.phase)") }
+        }
+    }
+
+    /// The hand of the floor rope extension does not roll over and back in the move.
+    @Test func floorRopeDoesNotRollTheHand() throws {
+        let way = try moves("1726", into: ["Top"]).map { try hand($0.frame, "r").palm }
+        for (a, b) in zip(way, way.dropFirst()) { #expect(a.dot(b) > 0.75, "\(a.dot(b))") }
+    }
+
+    /// The arched mistake of a handstand stays in front of its wall.
+    @Test func archedHandstandStaysOffTheWall() throws {
+        for id in ["5234", "6545"] {
+            for p in try mistakes(id) {
+                let wall = try #require(p.props.first { $0.finish == .pad && $0.size[2] > 2 })
+                let (g, h) = parts(p.frame), face = wall.center[1] - wall.size[1] / 2
+                let skin = ["thorax", "lumbar", "pelvis"].flatMap { body.floorSkin($0, g, h) }.map(\.y).max() ?? 1
+                #expect(skin < face + 0.02, "\(id) \(p.phase) \(skin - face)")
             }
         }
     }
