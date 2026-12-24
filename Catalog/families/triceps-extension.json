@@ -13852,7 +13852,7 @@
       "change": "Seated and bent forward, one arm works.",
       "setup": [
         "Sit on the end of a flat bench. Bend forward over your thighs with a straight back.",
-        "Hold one dumbbell, palm facing in. Rest your other hand on the side of your knee.",
+        "Hold one dumbbell, palm facing in. Put your other hand on your hip.",
         "Lift your upper arm level with your trunk."
       ],
       "steps": [
@@ -16963,10 +16963,10 @@
           "phase": "Start",
           "trunk": 80,
           "lumbar": 0,
-          "neck": -18,
+          "neck": -22,
           "hipFlex": 80,
           "kneeFlex": 90,
-          "shoulderFlex": 172,
+          "shoulderFlex": 160,
           "shoulderAbd": 0,
           "shoulderRot": 0,
           "elbowFlex": 105,
@@ -16988,10 +16988,10 @@
           "phase": "Straight",
           "trunk": 80,
           "lumbar": 0,
-          "neck": -18,
+          "neck": -22,
           "hipFlex": 80,
           "kneeFlex": 90,
-          "shoulderFlex": 172,
+          "shoulderFlex": 160,
           "shoulderAbd": 0,
           "shoulderRot": 0,
           "elbowFlex": 4,
@@ -17002,7 +17002,7 @@
             "elevation": 0.4,
             "upRot": 50
           },
-          "note": "Arms straight in front of the bench, about level. The upper arms stay on the bench.",
+          "note": "Arms straight in front of the bench, a little below level. The upper arms stay on the bench.",
           "refs": [
             "jefit-kneelingcable",
             "bb-kneelingcable"
@@ -17012,10 +17012,10 @@
           "t": 1.0,
           "trunk": 80,
           "lumbar": 0,
-          "neck": -18,
+          "neck": -22,
           "hipFlex": 80,
           "kneeFlex": 90,
-          "shoulderFlex": 172,
+          "shoulderFlex": 160,
           "shoulderAbd": 0,
           "shoulderRot": 0,
           "elbowFlex": 105,

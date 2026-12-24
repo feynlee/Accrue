@@ -432,7 +432,9 @@ struct TricepsStaging: BodyStaging {
             for s in ["r", "l"] {
                 guard let line = lines[s], let at = fists[s] else { continue }
                 // The fist holds the rope as nearly along it as the wrist allows.
-                out.across[s] = CableKit.keep((at - eye).unit, from: line.fore, within: 74...110)
+                let along = CableKit.keep((at - eye).unit, from: line.fore, within: 74...110)
+                // A cable almost in line with the forearm must not turn the palm out: the thumb stays on the side of the bend.
+                out.across[s] = along.dot(line.fold) > 0 ? line.fold * -1 : along
                 (out.fore[s], out.fold[s]) = (line.fore, line.fold)
             }
         }
@@ -505,13 +507,6 @@ struct TricepsStaging: BodyStaging {
         case .lap:
             guard let press = body.flatHand(s, curl: [14, 18, 12]), let hip = h["femur.\(s)"], let knee = h["shin.\(s)"] else { return }
             let along = (knee - hip).unit, up = (V(0, 0, 1) - along * along.z).unit
-            if Self.angle(pose, "trunk", s) > 40 {
-                // A trunk that is bent over the thighs leaves room only on the outer side of the knee.
-                let out = V(-m, 0, 0), normal = (out * 0.85 + up * 0.55).unit
-                body.press(s, press, at: mix(hip, knee, 0.93) + normal * 0.075, fingers: along - up * 0.5, normal: normal,
-                           pole: V(-m, 0.3, 0.1), &g, h)
-                return
-            }
             body.press(s, press, at: mix(hip, knee, 0.72) + up * 0.084, fingers: along + V(m * 0.25, 0, 0), normal: up,
                        pole: V(-m * 0.8, 0.6, -0.3), &g, h)
         case .belly:
@@ -520,7 +515,9 @@ struct TricepsStaging: BodyStaging {
         case .hip:
             guard let press = body.flatHand(s, curl: [10, 14, 10]), let pelvis = h["pelvis"], let rPelvis = body.head["pelvis"],
                   let turn = g["pelvis"] else { return }
-            let at = pelvis + turn * (V(-m * 0.158, -0.035, 0.955) - rPelvis)
+            // A thigh that is bent up takes the room at the front of the hip: the hand sits further out and back.
+            let bent = Self.angle(pose, "trunk", s) > 60
+            let at = pelvis + turn * (V(-m * (bent ? 0.192 : 0.158), bent ? 0.0 : -0.035, bent ? 0.985 : 0.955) - rPelvis)
             body.press(s, press, at: at, fingers: turn * V(m * 0.3, -1, -0.5), normal: turn * V(-m, -0.25, 0.25),
                        pole: turn * V(-m, 0.7, 0), &g, h)
         }

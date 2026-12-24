@@ -110,7 +110,7 @@ extension TricepsStaging {
         "kickback-bottle-one": Setup(base: .handOnThigh, load: .bottles, sides: ["r"]),
         "kickback-bottle-two": Setup(base: .stand, load: .bottles),
         "kickback-seated-two": Setup(base: .seat(back: false), load: .dumbbells),
-        "kickback-seated-one": Setup(base: .seat(back: false), load: .dumbbells, sides: ["r"], idle: .lap),
+        "kickback-seated-one": Setup(base: .seat(back: false), load: .dumbbells, sides: ["r"], idle: .hip),
         "kickback-incline": Setup(base: .prone(lean: 60), load: .dumbbells),
         "kickback-prone": Setup(base: .prone(lean: 90), load: .dumbbells),
         "kickback-ball": Setup(base: .bellyOnBall, load: .dumbbells),
