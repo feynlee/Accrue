@@ -95,7 +95,10 @@ struct BenchUprightStaging: BodyStaging {
         guard let first = guide.keyframes.first?.pose else { return nil }
         palms = guide.subtypeID?.hasPrefix("chair") == true
         let radius = load == .landmine ? 0.025 : load == .hands ? BenchStagings.openHand : BenchStagings.dumbbellHandle
-        guard let r = body.grip("r", radius: radius), let l = body.grip("l", radius: radius) else { return nil }
+        // The end of the landmine's bar lies square across the palms: the forearms come up to it from
+        // below, and a slant would bend the wrists to the thumb.
+        let square = load == .landmine ? 1.0 : 0
+        guard let r = body.grip("r", radius: radius, square: square), let l = body.grip("l", radius: radius, square: square) else { return nil }
         self.body = body
         grips = ["r": r, "l": l]
         if load == .hands {

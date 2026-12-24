@@ -26,7 +26,9 @@ struct CablePullThroughStaging: BodyStaging {
     /// How far in front of the hip joints the hands stay while they are as high as the groin.
     static let groin = 0.17
     /// The lowest the hands go between the knees of someone kneeling.
-    static let kneelLow = 0.2
+    static let kneelLow = 0.1
+    /// How far a kneeler's wrists bend to the thumb side as the cable draws the hands back, degrees.
+    static let kneelWrist = 20.0
     /// Kneeling, the groin is only some 45 cm up: the pulley is at the bottom of its mast and a
     /// little nearer, and the hands a little further forward, so the rope passes under the groin.
     /// The arms are drawn back less than when standing: the thighs are close together near the groin, and the
@@ -184,7 +186,7 @@ struct CablePullThroughStaging: BodyStaging {
             let out = LimbSkin.least(0.2, limit: -Self.onSkin) { out in
                 var t = g
                 _ = CableKit.holdRope(body, grips, hands: fists(out), poles: poles, pulley: pulley, side: V(0, 0, 1),
-                                      thumbsIn: false, &t, h, root: root)
+                                      thumbsIn: false, most: kneel ? Self.kneelWrist : 35, &t, h, root: root)
                 return max(body.forearmInTrunk("r", t, h), body.forearmInThigh("r", t, h))
             }
             // Standing up, they start forward before the hips come through, so they do not jump.
@@ -194,7 +196,7 @@ struct CablePullThroughStaging: BodyStaging {
         // Palms face each other; the rope comes up between the legs into the little-finger
         // side of each fist and its knobs stand out beyond the thumbs.
         let held = CableKit.holdRope(body, grips, hands: hands, poles: poles, pulley: pulley, side: V(0, 0, 1),
-                                     thumbsIn: false, &g, h, root: root)
+                                     thumbsIn: false, most: kneel ? Self.kneelWrist : 35, &g, h, root: root)
         h = body.place(g, root: root)
         guard kneel else { return Layout(frame: body.made(g, h, floor: 0), hands: hands, run: held.run, eye: held.eye, rim: held.rim) }
         let eye = held.eye - V(0, 0, Self.kneelPress)

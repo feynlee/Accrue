@@ -47,7 +47,7 @@ enum LegPath: Sendable, Equatable {
     /// with free weights).
     case behind(bar: Bool)
 
-    static let barHalf = 0.27, rowHalf = 0.12, bellHalf = 0.045, behindBar = 0.36
+    static let barHalf = 0.27, rowHalf = 0.18, bellHalf = 0.045, behindBar = 0.36
     /// The knee bends (degrees) between which a weight behind the legs goes from behind the thighs
     /// to under them.
     static let underFrom = 70.0, underAt = 112.0
@@ -328,22 +328,28 @@ enum LegPath: Sendable, Equatable {
             }
             return [at, at + V(0, -1, 0)]
         case .uprightRow:
+            // The hands turn a little on the bar as the elbows go out: the bar goes from square
+            // across the palm to a slant, and the wrists stay near straight.
+            let slant = 0.6 - 1.3 * min(1, max(0, u))
             for (s, m) in sides {
-                guard let grip = grips[s] else { continue }
+                guard let grip = body.grip(s, radius: LegWeights.barRadius, square: slant) else { continue }
                 // Elbows lead up and out as the bar rises.
                 let pole = mixV(V(-m * 0.4, 0.2, -1), V(-m, 0.1, 0.25), u)
                 body.hold(s, grip, at: at + V(-m * Self.rowHalf, 0, 0), across: V(-m, 0, 0), pole: pole, &g, h)
             }
             return [at]
         case .gobletCurl:
+            // The hands turn as the arms straighten: thumbs toward the face at the chest, and
+            // under the top head with the fingers down where the dumbbell hangs.
+            let tip = Body3D.M.x(90 * min(1, max(0, u))), across = tip * V(0, 0, -1), fingers = tip * V(0, -1, 0)
             for (s, m) in sides {
                 guard let grip = grips[s] else { continue }
                 // Elbows down at the chest, out to the sides as the arms straighten.
                 let way = mixV(V(-m * 0.45, 0.1, -1), V(-m, 0.3, -0.3), u)
                 let pole = body.clearPole(s, at: at, pole: way, from: -0.004, g, h) {
-                    body.clasp(s, grip, at: at, across: V(0, 0, -1), fingers: V(0, -1, 0), pole: $0, &$1, h)
+                    body.clasp(s, grip, at: at, across: across, fingers: fingers, pole: $0, &$1, h)
                 }
-                body.clasp(s, grip, at: at, across: V(0, 0, -1), fingers: V(0, -1, 0), pole: pole, &g, h)
+                body.clasp(s, grip, at: at, across: across, fingers: fingers, pole: pole, &g, h)
             }
             return [at]
         case .swingClean(let press):

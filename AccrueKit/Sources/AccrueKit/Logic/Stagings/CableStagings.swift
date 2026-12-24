@@ -418,11 +418,12 @@ enum CableKit {
     /// along the forearm, so the rope bends where it leaves the fist and the part in the hand
     /// lies as the wrist allows. `poles` say where the elbows go. `lean` tips the
     /// little-finger end of each fist that way: down for palms that face each other, nothing
-    /// for palms that face down. Returns the line of the rope in each hand from thumb to
+    /// for palms that face down. `most` is the furthest that a wrist bends to the thumb side, in
+    /// degrees. Returns the line of the rope in each hand from thumb to
     /// little finger, the way it runs through the fist toward its knob, the swivel, and where
     /// the cable leaves the wheel.
     static func holdRope(_ body: Body3D, _ grips: [String: HandGrip], hands: [String: V], poles: [String: V],
-                         pulley: V, side: V, thumbsIn: Bool = true, lean: V = V(0, 0, 0),
+                         pulley: V, side: V, thumbsIn: Bool = true, lean: V = V(0, 0, 0), most: Double = 35,
                          _ g: inout [String: M], _ h: [String: V], root: V)
         -> (across: [String: V], run: [String: V], eye: V, rim: V) {
         let all = ["r", "l"].compactMap { hands[$0] }
@@ -448,7 +449,7 @@ enum CableKit {
             guard let grip = grips[s], let line = across[s], let wrist = posed["hand.\(s)"],
                   let elbow = posed["ulna.\(s)"] else { continue }
             let rest = acos(min(1, max(-1, grip.across.dot(body.forearmAxis(s))))) * 180 / .pi
-            across[s] = keep(line, from: wrist - elbow, within: (rest - 35)...(rest + 30))
+            across[s] = keep(line, from: wrist - elbow, within: (rest - most)...(rest + 30))
         }
         hold()
         let run = across.mapValues { $0 * way }

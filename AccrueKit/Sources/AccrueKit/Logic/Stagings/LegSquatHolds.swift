@@ -656,7 +656,10 @@ extension LegLoad {
             let out = LimbSkin.least(0.16, limit: 0, from: 0.008) { out in
                 var t = g
                 close(carried(out), &t)
-                return max(body.armInBody("r", rest: 0.016, t, h), body.armInBody("l", rest: 0.016, t, h))
+                // A kettlebell's ball is wide, so its hands are in front of the thighs already: the forearms
+                // may touch the hips. A dumbbell or a bottle is thin, and its forearms stay off the skin.
+                let rest = kettlebell ? 0 : 0.016
+                return max(body.armInBody("r", rest: rest, t, h), body.armInBody("l", rest: rest, t, h))
             }
             top = carried(out)
             close(top, &g)
