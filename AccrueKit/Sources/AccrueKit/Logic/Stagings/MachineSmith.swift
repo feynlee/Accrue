@@ -22,6 +22,9 @@ struct MachineSmithStaging: LoopStaging {
     let railY: Double
     /// Each rail's distance from the middle.
     let railX: Double
+    /// A bench press: the lowest that the bar goes, on the chest. Bars brought down toward the neck with a
+    /// free bar go lower than the chest is under the rails.
+    let least: Double
     let grips: [String: HandGrip]
     /// A stiff-leg deadlift or a standing press: moved to the rails, the hips may also ride up, so
     /// that the knees keep the bend the free lift has instead of folding a little more.
@@ -65,6 +68,7 @@ struct MachineSmithStaging: LoopStaging {
                 : guide.familyID == "hip-thrust-bridge" ? (high.y + low.y) / 2
                 : BenchStagings.base(guide.subtypeID) == "jm" ? high.y + (low.y - high.y) * 0.5 : low.y
         }
+        least = guide.familyID == "bench-press" ? low.z : -.infinity
         // The rails run inside the plates.
         railX = min(max(0.56, (plates < 9 ? plates : half * 0.62) - 0.09), half - 0.2)
         let square = guide.familyID == "bench-press" && guide.exerciseName.contains("reverse") ? body.slant(BenchPressStaging.reverseSlant, from: 0.5)
@@ -201,7 +205,7 @@ struct MachineSmithStaging: LoopStaging {
         case .arms:
             // The body stays; the hands carry the bar on the rails' line, as high as the
             // arms then reach.
-            let line = V(0, railY, bar.center[2])
+            let line = V(0, railY, max(bar.center[2], least))
             var holds: [(s: String, x: Double, across: V, pole: V)] = []
             var top = line.z
             for (s, m) in [("r", 1.0), ("l", -1.0)] {
@@ -215,10 +219,13 @@ struct MachineSmithStaging: LoopStaging {
                 let up = (max(0, reach * reach - flat.dot(flat))).squareRoot()
                 if line.z > shoulder.z { top = min(top, shoulder.z + up) } else { top = max(top, shoulder.z - up) }
             }
-            move.z = top - line.z
+            move.z = top - bar.center[2]
             for hold in holds {
                 guard let grip = grips[hold.s] else { continue }
-                let pole = hold.pole.length > 0.02 ? hold.pole : V(0, 0.3, -1)
+                var pole = hold.pole.length > 0.02 ? hold.pole : V(0, 0.3, -1)
+                // A free bar would be at the neck: on the rails only the elbows show it, out to the sides.
+                // With the hands close they go out less, or the wrists would fold.
+                if line.z > bar.center[2] + 0.02 { pole = V(pole.x < 0 ? -1 : 1, 0, abs(hold.x) < 0.25 ? -1.3 : -0.55) }
                 body.hold(hold.s, grip, at: V(hold.x, railY, top), across: hold.across, pole: pole, &g, h)
             }
             h = body.place(g, root: root)

@@ -39,6 +39,8 @@ struct OverBarStaging: BodyStaging {
     private(set) var rises: [Rise] = []
     /// A pose is on the way of a `Rise` when no angle is further than this from it, degrees.
     static let onWay = 6.0
+    /// The postures of the mistakes. A pull that stops too low hangs under the bar: it is not on the way over.
+    private(set) var stops: [JointPose] = []
 
     init?(_ guide: HowToGuide, _ body: Body3D, band: BarHangStaging.Band? = nil) {
         guard let r = body.grip("r", radius: Self.barRadius, square: 0.6),
@@ -55,6 +57,8 @@ struct OverBarStaging: BodyStaging {
         }
         if low < BarHangStaging.toesClear { barHeight += BarHangStaging.toesClear - low }
         fixed = BarHoldKit.bar(z: barHeight)
+        let faults = guide.steps.flatMap(\.mistakes).compactMap(\.pose)
+        stops = guide.keyframes.flatMap { key in faults.map { Figure.applying($0, to: key.pose) } }
         for (one, two) in zip(guide.keyframes, guide.keyframes.dropFirst()) {
             let a = frame(one.pose).body, b = frame(two.pose).body
             guard let sa = a.heads["humerus.r"], let sb = b.heads["humerus.r"], let pa = a.heads["pelvis"], let pb = b.heads["pelvis"],
@@ -70,8 +74,10 @@ struct OverBarStaging: BodyStaging {
     /// Where the pelvis is on the way from under the bar to over it, and how far on that way the pose is (0 to
     /// 1). The arms' angles alone would leave the body under the bar and then throw it over in one step.
     func onTheWay(_ pose: JointPose) -> (root: V, share: Double)? {
+        func angle(_ p: JointPose, _ key: String) -> Double { p.angles[key] ?? 0 }
+        let arms = ["shoulderFlex", "elbowFlex", "trunk", "hipFlex", "shoulderAbd"]
+        if stops.contains(where: { stop in arms.allSatisfy { abs(angle(stop, $0) - angle(pose, $0)) < 1e-6 } }) { return nil }
         for rise in rises {
-            func angle(_ p: JointPose, _ key: String) -> Double { p.angles[key] ?? 0 }
             let a = angle(rise.low, "shoulderFlex"), b = angle(rise.high, "shoulderFlex")
             guard abs(a - b) > 20 else { continue }
             let share = (angle(pose, "shoulderFlex") - a) / (b - a)

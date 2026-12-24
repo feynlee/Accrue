@@ -40,6 +40,8 @@ struct CableHandlesStaging: BodyStaging {
     /// How far outside the shoulder joint the hands of a chest press are beside the chest, and
     /// how far with the arms straight.
     static let pressWide = 0.2, pressNarrow = -0.02
+    /// How far past the shoulders toward the head the hands of a chest press can be.
+    static let pressPast = 0.05
 
     let body: Body3D
     let grips: [String: HandGrip]
@@ -81,7 +83,7 @@ struct CableHandlesStaging: BodyStaging {
             let (g, h, _) = posture.settle(pose)
             for s in ["r", "l"] {
                 guard let own = Self.palm(s, g, h, grips) else { continue }
-                let at = chest ? pressed(own, s, h["humerus.\(s)"]) : own
+                let at = chest ? pressed(own, s, h) : own
                 wide = max(wide, abs(at.x))
                 depth += at.y
                 n += 1
@@ -131,9 +133,20 @@ struct CableHandlesStaging: BodyStaging {
 
     /// The hand of a chest press at `at`, as far from the shoulder as it is, but not wide of the
     /// shoulder when the arm is straight.
-    func pressed(_ at: V, _ s: String, _ shoulder: V?) -> V {
-        guard let shoulder, let grip = grips[s] else { return at }
-        let m: Double = shoulder.x < 0 ? -1 : 1, off = at - shoulder, whole = body.reach(s, grip, bend: 8)
+    func pressed(_ at: V, _ s: String, _ h: [String: V]) -> V {
+        guard let shoulder = h["humerus.\(s)"], let grip = grips[s] else { return at }
+        let m: Double = shoulder.x < 0 ? -1 : 1, whole = body.reach(s, grip, bend: 8)
+        var off = at - shoulder
+        // Elbows that flare take the hands level with the shoulders, not past them to the head.
+        if let neck = h["neck"], let pelvis = h["pelvis"] {
+            let up = (neck - pelvis).unit, past = off.dot(up) - Self.pressPast
+            if past > 0 {
+                let far = off.length
+                off = off - up * past
+                let side = V(m, 0, 0), front = off - up * off.dot(up) - side * off.dot(side)
+                if front.length > 0.01 { off = off + front.unit * max(0, (far * far - pow(off.length, 2) + front.dot(front)).squareRoot() - front.length) }
+            }
+        }
         let straight = min(1, max(0, 1 - (whole - off.length) / 0.13))
         let far = off.length + (whole - off.length) * straight
         let aside = min(off.x * m, Self.pressWide + (Self.pressNarrow - Self.pressWide) * straight)
@@ -166,7 +179,7 @@ struct CableHandlesStaging: BodyStaging {
         for s in ["r", "l"] {
             guard let grip = grips[s], let wheel = wheels[s], var at = Self.palm(s, g, h, grips), let hand = g["hand.\(s)"],
                   let shoulder = h["humerus.\(s)"], let elbow = h["ulna.\(s)"], let wrist = h["hand.\(s)"] else { continue }
-            if chest { at = pressed(at, s, shoulder) }
+            if chest { at = pressed(at, s, h) }
             // Each fist stays on its own side: hands the keyframes cross meet in the middle.
             let own: Double = wheel.x > 0 ? 1 : -1
             if at.x * own < Self.together { at.x = own * Self.together }

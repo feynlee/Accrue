@@ -522,7 +522,7 @@ struct BenchPressStaging: BodyStaging {
                 bells += KettlebellHold.bell(held.grip, toward: held.toward)
                 continue
             }
-            if free, reverse || neutral {
+            if free {
                 // A dumbbell or a handle turns a little with the hand, so the wrist stays straight.
                 holds[i].across = body.holdFree(s, grip, at: holds[i].at, across: holds[i].across, pole: pole, most: squeeze ? 6 : 20, &g, h)
             } else {

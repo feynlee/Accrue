@@ -428,6 +428,17 @@ struct MachinePressStaging: BodyStaging {
             let waits = apart ? max(0, 1 - (work.l - swing.far) / (swing.near - swing.far) * 5) : 1
             angle.l = min(work.l, lo) * (1 - waits) + lo * waits
         }
+        // At arms' length, shoulders that go forward (a mistake) take the handles further on their arc: the
+        // elbows stay straight.
+        if !setup.pull, !apart, !setup.single, abs(angle.r - swing.far) < 1e-6, let grip = grips["r"], let shoulder = h["humerus.r"],
+           (handle(1, angle.r).at - shoulder).length < body.reach("r", grip, bend: 12) {
+            let long = body.reach("r", grip, bend: 4)
+            for k in 1...80 {
+                let a = swing.far - Double(k) * 0.005 * (swing.near > swing.far ? 1 : -1)
+                angle = ArmSwing(r: a, l: a)
+                if (handle(1, a).at - shoulder).length >= long { break }
+            }
+        }
         // Elbows out as far as the keyframes flare them: under the hands for an overhead
         // press, behind them for a chest press.
         let flare = min(85, max(15, (pose.angles["shoulderAbd"] ?? 40) + (setup.flare ?? (setup.neutral ? -15 : 10)))) * .pi / 180

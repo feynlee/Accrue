@@ -77,7 +77,8 @@ struct BarHangStaging: BodyStaging {
             switch grip {
             case .neutral: return 1
             case .under: return halfGrip < 0.15 ? 1 : 0.3
-            case .over: return halfGrip > 0.15 ? 0.6 : 0.3
+            // Hands far out hold the bar at a slant in the palm, as in a wide press: the forearms lean out.
+            case .over: return halfGrip > 0.33 ? body.slant(FreeWeightPressStaging.wideSlant, from: 0.6) : halfGrip > 0.15 ? 0.6 : 0.3
             }
         }
         let leftGrip = left ?? grip
@@ -101,7 +102,8 @@ struct BarHangStaging: BodyStaging {
             held = nil
         }
         // A pull that never straightens the arms (a top-half rep) is measured from long arms.
-        bottom = min(progress.low, Self.longArms)
+        // Shoulder blades that pull down with long arms ("Set") are not a part of the pull: the elbows stay straight.
+        bottom = Self.longArms
         grips = ["r": r, "l": l]
         loaded = guide.equipment == "weighted" || guide.exerciseName.contains("weighted")
         // Hang the body from the pull-up's bar first; if its toes reach the floor at the lowest
@@ -267,7 +269,8 @@ struct BarHangStaging: BodyStaging {
             // elbow goes: out to the side for palms away, in front for palms toward the face.
             let across: V, pole: V
             switch s == "r" ? grip : leftGrip {
-            case .over: (across, pole) = (V(-m, 0, 0), thorax * V(-m * 0.5, -0.15, -1))
+            // Wide hands take the elbows out to the sides, under the hands.
+            case .over: (across, pole) = (V(-m, 0, 0), thorax * (halfGrip > 0.33 ? V(-m * 1.6, -0.15, -1) : V(-m * 0.5, -0.15, -1)))
             case .under: (across, pole) = (V(m, 0, 0), thorax * V(closeChin ? 0 : -m * 0.12, -0.7, -1))
             case .neutral: (across, pole) = (V(0, -1, 0), thorax * V(-m * 0.2, -0.5, -1))
             }

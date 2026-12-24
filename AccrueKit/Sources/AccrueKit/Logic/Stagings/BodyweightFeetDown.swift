@@ -89,7 +89,8 @@ struct FeetDownStaging: BodyStaging {
           lengthwise: Bool = false, rig: Rig = .bar) {
         // A close grip with the palms to the face lies square across the palm, as in a close chin-up,
         // and so does a ring: the forearm leans out from the hand.
-        let square = grip == .neutral ? (rig == .rings ? 0.6 : 0.0) : grip == .under ? (halfGrip < 0.15 ? 1 : 0.3) : halfGrip > 0.15 ? 0.6 : 0.3
+        let square = grip == .neutral ? (rig == .rings ? 0.6 : 0.0) : grip == .under ? (halfGrip < 0.15 ? body.slant(FreeWeightPressStaging.wideSlant, from: 1) : 0.3)
+            : halfGrip > 0.33 ? body.slant(FreeWeightPressStaging.wideSlant, from: 0.6) : halfGrip > 0.15 ? 0.6 : 0.3
         guard let r = body.grip("r", radius: Self.barRadius, square: square),
               let l = body.grip("l", radius: Self.barRadius, square: square),
               let first = guide.keyframes.min(by: { ($0.pose.angles["elbowFlex"] ?? 0) < ($1.pose.angles["elbowFlex"] ?? 0) })

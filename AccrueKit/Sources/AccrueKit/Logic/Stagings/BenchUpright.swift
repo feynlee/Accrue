@@ -444,8 +444,9 @@ struct BenchUprightStaging: BodyStaging {
                 held.wristBack = 0
                 for bone in ["f1a", "f1b", "f1c"] { held.turns["\(bone).\(s)"] = .identity }
             }
-            if under {
-                holds.append((at, body.holdFree(s, held, at: at, across: across, pole: pole, &g, h)))
+            if under || load == .straps {
+                // A strap's handle turns with the hand too, but its pull keeps it near square.
+                holds.append((at, body.holdFree(s, held, at: at, across: across, pole: pole, most: under ? 20 : 12, &g, h)))
                 continue
             }
             body.hold(s, held, at: at, across: across, pole: pole, &g, h)

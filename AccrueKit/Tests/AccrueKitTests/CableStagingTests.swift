@@ -239,7 +239,7 @@ struct CableStagingTests {
                 tangent(eye: ring, rim: rim, wheel: wheel, axis: V(0, 1, 0))
                 // The grip lies square across its cable. In a press it is level, or turns with the wrist by at
                 // most 20 degrees. The wheel is on the hand's own side.
-                #expect(staging.level ? abs(line.z) < sin(20.1 * .pi / 180) : abs(line.dot((ring - hand).unit)) < 1e-6)
+                #expect(staging.level ? abs(line.x) > cos(20.1 * .pi / 180) : abs(line.dot((ring - hand).unit)) < 1e-6)
                 #expect(wheel.x * hand.x > 0 && abs(hand.x) > 0.04 && abs(wheel.x) > abs(hand.x) + 0.15, "\(id) frame \(i)")
                 // The cable stays out of the trunk, the head and the legs.
                 let run = rim - ring
