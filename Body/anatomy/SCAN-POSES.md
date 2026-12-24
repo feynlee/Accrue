@@ -117,6 +117,7 @@ turns that plate level in its calculation, and then measures the foot as it meas
   when the skin of the foot is within 1.5 cm of it. Other feet are measured against the floor.
 - The slide is measured on the plate, so a sled that moves with the feet is not a slide. A foot that goes
   from one surface to another gives a note.
+- The rule for a kneeling foot does not apply on a plate: there the shin is often level.
 - `floor`, `prop_floor`, `into_foot` and `prop_prop` do not change.
 - `on.r` and `on.l` in the JSON give the number of the plate, or null for the floor.
 - `test_scan_poses.py` also runs seven saved cases: three correct ones, and heels that lift (two), knees
