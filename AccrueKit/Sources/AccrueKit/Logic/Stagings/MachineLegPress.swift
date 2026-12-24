@@ -46,8 +46,8 @@ struct MachineLegPressStaging: BodyStaging {
 
     static let plate = (wide: 0.7, tall: 0.52, thick: 0.03)
     /// On an upright squat machine, the ankle of the leg that rests, from the hip joint: the thigh
-    /// lies along the seat and the shin stands straight up from a step.
-    static let step = V(0.02, -0.4, -0.55)
+    /// lies along the seat, and the foot is on a step a little behind the knee, clear of the plate.
+    static let step = V(0.02, -0.32, -0.55)
     static let railX = 0.42, railDrop = 0.36, gripRadius = 0.015
 
     let body: Body3D
