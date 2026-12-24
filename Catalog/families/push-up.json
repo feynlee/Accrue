@@ -7862,7 +7862,7 @@
           "why": "The side of the trunk no longer holds you.",
           "phase": "Right arm up",
           "pose": {
-            "trunkSide": 22,
+            "trunkSide": 32,
             "hipAbd": 0
           },
           "detect": {
