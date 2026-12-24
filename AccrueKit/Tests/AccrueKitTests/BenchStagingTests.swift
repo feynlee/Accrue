@@ -259,12 +259,28 @@ struct BenchStagingTests {
                 // Both feet stay down; in a split stance the back heel is up, on the toes.
                 let toes = [try at(f, "toes.r").z, try at(f, "toes.l").z]
                 // On the balls of the feet in a suspension press (the toe joints a little higher);
-                // one foot lifted behind in the one-leg suspension press; kneeling, the toes lie on their backs.
-                let ground = staging.load == .straps ? 0.075 : staging.kneel ? 0.06 : 0.05
+                // one foot lifted behind in the one-leg suspension press.
+                let ground = staging.load == .straps ? 0.075 : 0.05
                 #expect(toes.min()! < ground && (staging.oneLeg || toes.max()! < 0.1), "\(id) toes \(toes)")
                 if let hold = holds.first { reach.append((hold.at - (try at(f, "humerus.r"))).length) }
             }
             #expect((reach.max() ?? 0) - (reach.min() ?? 0) > 0.2, "\(id) hands travel")
+        }
+    }
+
+    /// The kneeling press kneels tall: the knees on the floor under the hips, the toes tucked, the heels up.
+    @Test func kneelingPressTucksItsToes() throws {
+        let g = try guide("4684")
+        let staging = try #require(BenchUprightStaging(g, body))
+        for pose in poses(g, steps: 8) {
+            let f = staging.solve(pose).0
+            for s in ["r", "l"] {
+                let hip = try at(f, "femur.\(s)"), knee = try at(f, "shin.\(s)")
+                let ankle = try at(f, "foot.\(s)"), toes = try at(f, "toes.\(s)")
+                #expect(abs(knee.z - PostureStaging.kneePad) < 0.005, "\(s) knee \(knee.z)")
+                #expect(abs(knee.y - hip.y) < 0.02, "\(s) hips not over the knees")
+                #expect(ankle.z > 0.12 && toes.z < 0.03, "\(s) heel \(ankle.z), toes \(toes.z)")
+            }
         }
     }
 
