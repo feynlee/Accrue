@@ -114,7 +114,7 @@ struct TricepsStagingTests {
         }
     }
 
-    /// No cable and no band goes through the trunk, the neck or the head in a posture or between two.
+    /// No cable and no band goes through the trunk, the neck or the head: in a posture, between two, or in a mistake.
     @Test func cablesAndBandsStayOutOfTheBody() throws {
         for ex in shown {
             let g = try #require(catalog.howTo(for: ex))
@@ -125,12 +125,15 @@ struct TricepsStagingTests {
             case .band: band = true
             default: continue
             }
-            for (i, pose) in loop(g, 12).enumerated() {
+            let moves = loop(g, 12)
+            for (i, pose) in (moves + held(g)).enumerated() {
+                // The rods are thicker than the head. A mistake may graze them, but not go through the skin.
+                let limit = i < moves.count ? 0.02 : 0.055
                 let p = staging.pose(pose), rods = body.bulk(p.g, p.h, walls: false)
                 for piece in staging.frame(pose).props where piece.shape == .cylinder && (band ? piece.finish == .accent : piece.finish == .cable) {
                     let axis = V.axis(of: piece), c = V(piece.center)
                     let way = Body3D.wayOut(c, axis: axis, half: piece.size[2] / 2, radius: 0, of: rods, front: Body3D.forward)
-                    #expect((way?.length ?? 0) < 0.02, "\(ex.id) at \(i): \(way?.length ?? 0)")
+                    #expect((way?.length ?? 0) < limit, "\(ex.id) at \(i): \(way?.length ?? 0)")
                 }
             }
         }
@@ -270,8 +273,10 @@ struct TricepsStagingTests {
                         grip.x = 0
                         #expect(abs(grip.length - staging.strap) < 0.12, "\(id) \(i)")
                     } else if id == "1191" {
-                        // The palms roll round the edge.
-                        #expect((try at(f, "f3a.\(s)") - (try at(first, "f3a.\(s)"))).length < 0.07, "\(id) \(i) \(s)")
+                        // The palms roll round the round edge and stay on it.
+                        var knuckle = try at(f, "f3a.\(s)") - staging.hold
+                        knuckle.x = 0
+                        #expect(abs(knuckle.length - TricepsBodyweightStaging.edge - 0.02) < 0.02, "\(id) \(i) \(s) \(knuckle.length)")
                     } else {
                         #expect((try at(f, "hand.\(s)") - (try at(first, "hand.\(s)"))).length < (staging.setup.knees || id == "0137" ? 0.006 : 0.12), "\(id) \(i) \(s)")
                     }
@@ -389,6 +394,14 @@ struct TricepsStagingTests {
             let tie = try #require(staging.ties["r"])
             #expect(try abs(tie.x - at(f, "toes.r").x) < 0.03, "\(id)")
             #expect(try at(f, "hand.r").y > at(f, "humerus.r").y - 0.01, "\(id)")
+            // The band goes past the wrist and the elbow, not through the forearm.
+            for pose in loop(g, 12) {
+                let (f, props) = staging.frame(pose)
+                let elbow = try at(f, "ulna.r"), wrist = try at(f, "hand.r"), fore = wrist - elbow
+                let ring = V(try #require(props.first { $0.shape == .sphere && $0.finish == .metal }).center)
+                let off = ring - elbow - fore * ((ring - elbow).dot(fore) / fore.dot(fore))
+                #expect((ring - elbow).dot(fore.unit) > fore.length || off.length > 0.045, "\(id) \(off.length)")
+            }
         }
     }
 

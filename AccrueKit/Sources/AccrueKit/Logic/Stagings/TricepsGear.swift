@@ -150,11 +150,21 @@ extension TricepsStaging {
             }
         }
 
+        /// How far the ring of a band's handle stays from the middle of the forearm.
+        static let ringClear = 0.05
+
         /// A band's handle in the hand and the band to its tie, round the body on the side `away`.
-        static func band(_ fist: V, _ line: V, tie: V, rods: [BulkRod], away: V) -> [PropPiece] {
+        /// Where the band pulls back along the forearm, its ring goes past the wrist on that side.
+        static func band(_ fist: V, _ line: V, tie: V, elbow: V, wrist: V, rods: [BulkRod], away: V) -> [PropPiece] {
             var way = tie - fist
             way = way - line * way.dot(line)
-            let eye = fist + way.unit * 0.11
+            var eye = fist + way.unit * 0.11
+            let fore = (elbow - wrist).unit, along = (eye - wrist).dot(fore)
+            if along > -0.02 {
+                let off = eye - (wrist + fore * along), across = away - fore * away.dot(fore)
+                let side = across.length > 0.3 ? across.unit : off.unit
+                if off.length < ringClear { eye = eye + side * (ringClear - off.dot(side)) }
+            }
             let a = fist - line * 0.06, b = fist + line * 0.06
             return [Plan.rod(a, b, 0.016, .dark), Plan.rod(a, eye, 0.005, .accent), Plan.rod(b, eye, 0.005, .accent),
                     Plan.ball(eye, 0.009, .metal)] + BandKit.pieces(BandKit.route(from: eye, to: tie, round: rods, out: away))

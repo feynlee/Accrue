@@ -102,6 +102,7 @@ import Testing
             "pull-up",
             "row",
             "squat",
+            "triceps-extension",
         ])
     }
 

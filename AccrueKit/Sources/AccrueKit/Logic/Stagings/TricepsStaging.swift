@@ -603,8 +603,9 @@ struct TricepsStaging: BodyStaging {
         case .band:
             let rods = body.bulk(p.g, p.h, walls: false)
             for s in setup.sides {
-                guard let fist = p.fists[s], let line = p.across[s], let tie = ties[s] else { continue }
-                pieces += Gear.band(fist, line, tie: tie, rods: rods, away: setup.base == .supine(tilt: 0) ? V(s == "r" ? -1 : 1, 0, 0.3) : V(0, 1, 0))
+                guard let fist = p.fists[s], let line = p.across[s], let tie = ties[s], let elbow = p.h["ulna.\(s)"], let wrist = p.h["hand.\(s)"] else { continue }
+                pieces += Gear.band(fist, line, tie: tie, elbow: elbow, wrist: wrist, rods: rods,
+                                    away: setup.base == .supine(tilt: 0) ? V(s == "r" ? -1 : 1, 0, 0.3) : V(0, 1, 0))
             }
         case .lever:
             if let r = p.fists["r"], let l = p.fists["l"], let axle { pieces += Gear.lever((r + l) * 0.5, axle: axle, down: setup.pads) }

@@ -52,7 +52,7 @@
     },
     {
       "joint": "long head",
-      "cue": "Keep your upper arm at your sides.",
+      "cue": "Keep your upper arm at your side.",
       "why": "With the arm down, the long head gives the most force of the three heads.",
       "refs": [
         "kholinne2018"
@@ -104,9 +104,9 @@
       "fix": "Stay tall with a small lean only. Use less weight.",
       "why": "Your body weight moves the load and not the triceps.",
       "pose": {
-        "trunk": 28,
-        "hipFlex": 22,
-        "shoulderFlex": 12
+        "trunk": 20,
+        "hipFlex": 16,
+        "shoulderFlex": 30
       },
       "phase": "Straight",
       "detect": {
@@ -201,7 +201,7 @@
         },
         {
           "joint": "long head",
-          "cue": "Keep your upper arm at your sides.",
+          "cue": "Keep your upper arm at your side.",
           "why": "With the arm down, the long head gives the most force of the three heads.",
           "refs": [
             "kholinne2018"
@@ -246,9 +246,9 @@
           "fix": "Stay tall with a small lean only. Use less weight.",
           "why": "Your body weight moves the load and not the triceps.",
           "pose": {
-            "trunk": 28,
-            "hipFlex": 22,
-            "shoulderFlex": 12
+            "trunk": 20,
+            "hipFlex": 16,
+            "shoulderFlex": 30
           },
           "phase": "Straight",
           "detect": {
@@ -392,7 +392,7 @@
         },
         {
           "joint": "long head",
-          "cue": "Keep your upper arm at your sides.",
+          "cue": "Keep your upper arm at your side.",
           "why": "With the arm down, the long head gives the most force of the three heads.",
           "refs": [
             "kholinne2018"
@@ -437,9 +437,9 @@
           "fix": "Stay tall with a small lean only. Use less weight.",
           "why": "Your body weight moves the load and not the triceps.",
           "pose": {
-            "trunk": 28,
-            "hipFlex": 22,
-            "shoulderFlex": 12
+            "trunk": 20,
+            "hipFlex": 16,
+            "shoulderFlex": 30
           },
           "phase": "Straight",
           "detect": {
@@ -583,7 +583,7 @@
         },
         {
           "joint": "long head",
-          "cue": "Keep your upper arm at your sides.",
+          "cue": "Keep your upper arm at your side.",
           "why": "With the arm down, the long head gives the most force of the three heads.",
           "refs": [
             "kholinne2018"
@@ -628,9 +628,9 @@
           "fix": "Stay tall with a small lean only. Use less weight.",
           "why": "Your body weight moves the load and not the triceps.",
           "pose": {
-            "trunk": 28,
-            "hipFlex": 22,
-            "shoulderFlex": 12
+            "trunk": 20,
+            "hipFlex": 16,
+            "shoulderFlex": 30
           },
           "phase": "Straight",
           "detect": {
@@ -774,7 +774,7 @@
         },
         {
           "joint": "long head",
-          "cue": "Keep your upper arm at your sides.",
+          "cue": "Keep your upper arm at your side.",
           "why": "With the arm down, the long head gives the most force of the three heads.",
           "refs": [
             "kholinne2018"
@@ -819,9 +819,9 @@
           "fix": "Stay tall with a small lean only. Use less weight.",
           "why": "Your body weight moves the load and not the triceps.",
           "pose": {
-            "trunk": 28,
-            "hipFlex": 22,
-            "shoulderFlex": 12
+            "trunk": 20,
+            "hipFlex": 16,
+            "shoulderFlex": 30
           },
           "phase": "Straight",
           "detect": {
@@ -965,7 +965,7 @@
         },
         {
           "joint": "long head",
-          "cue": "Keep your upper arm at your sides.",
+          "cue": "Keep your upper arm at your side.",
           "why": "With the arm down, the long head gives the most force of the three heads.",
           "refs": [
             "kholinne2018"
@@ -1010,9 +1010,9 @@
           "fix": "Stay tall with a small lean only. Use less weight.",
           "why": "Your body weight moves the load and not the triceps.",
           "pose": {
-            "trunk": 28,
-            "hipFlex": 22,
-            "shoulderFlex": 12
+            "trunk": 20,
+            "hipFlex": 16,
+            "shoulderFlex": 30
           },
           "phase": "Straight",
           "detect": {
@@ -1156,7 +1156,7 @@
         },
         {
           "joint": "long head",
-          "cue": "Keep your upper arm at your sides.",
+          "cue": "Keep your upper arm at your side.",
           "why": "With the arm down, the long head gives the most force of the three heads.",
           "refs": [
             "kholinne2018"
@@ -1201,9 +1201,9 @@
           "fix": "Stay tall with a small lean only. Use less weight.",
           "why": "Your body weight moves the load and not the triceps.",
           "pose": {
-            "trunk": 28,
-            "hipFlex": 22,
-            "shoulderFlex": 12
+            "trunk": 20,
+            "hipFlex": 16,
+            "shoulderFlex": 30
           },
           "phase": "Straight",
           "detect": {
@@ -1354,7 +1354,7 @@
         },
         {
           "joint": "long head",
-          "cue": "Keep your upper arm at your sides.",
+          "cue": "Keep your upper arm at your side.",
           "why": "With the arm down, the long head gives the most force of the three heads.",
           "refs": [
             "kholinne2018"
@@ -1387,9 +1387,9 @@
           "fix": "Stay tall with a small lean only. Use less weight.",
           "why": "Your body weight moves the load and not the triceps.",
           "pose": {
-            "trunk": 28,
-            "hipFlex": 22,
-            "shoulderFlex": 12
+            "trunk": 20,
+            "hipFlex": 16,
+            "shoulderFlex": 30
           },
           "phase": "Straight",
           "detect": {
@@ -1536,7 +1536,7 @@
         },
         {
           "joint": "long head",
-          "cue": "Keep your upper arm at your sides.",
+          "cue": "Keep your upper arm at your side.",
           "why": "With the arm down, the long head gives the most force of the three heads.",
           "refs": [
             "kholinne2018"
@@ -1569,9 +1569,9 @@
           "fix": "Stay tall with a small lean only. Use less weight.",
           "why": "Your body weight moves the load and not the triceps.",
           "pose": {
-            "trunk": 28,
-            "hipFlex": 22,
-            "shoulderFlex": 12
+            "trunk": 20,
+            "hipFlex": 16,
+            "shoulderFlex": 30
           },
           "phase": "Straight",
           "detect": {
@@ -1711,7 +1711,7 @@
         },
         {
           "joint": "long head",
-          "cue": "Keep your upper arm at your sides.",
+          "cue": "Keep your upper arm at your side.",
           "why": "With the arm down, the long head gives the most force of the three heads.",
           "refs": [
             "kholinne2018"
@@ -1756,9 +1756,9 @@
           "fix": "Stay tall with a small lean only. Use less weight.",
           "why": "Your body weight moves the load and not the triceps.",
           "pose": {
-            "trunk": 28,
-            "hipFlex": 22,
-            "shoulderFlex": 12
+            "trunk": 20,
+            "hipFlex": 16,
+            "shoulderFlex": 30
           },
           "phase": "Straight",
           "detect": {
@@ -1902,7 +1902,7 @@
         },
         {
           "joint": "long head",
-          "cue": "Keep your upper arm at your sides.",
+          "cue": "Keep your upper arm at your side.",
           "why": "With the arm down, the long head gives the most force of the three heads.",
           "refs": [
             "kholinne2018"
@@ -1947,9 +1947,9 @@
           "fix": "Stay tall with a small lean only. Use less weight.",
           "why": "Your body weight moves the load and not the triceps.",
           "pose": {
-            "trunk": 28,
-            "hipFlex": 22,
-            "shoulderFlex": 12
+            "trunk": 20,
+            "hipFlex": 16,
+            "shoulderFlex": 30
           },
           "phase": "Straight",
           "detect": {
@@ -2093,7 +2093,7 @@
         },
         {
           "joint": "long head",
-          "cue": "Keep your upper arm at your sides.",
+          "cue": "Keep your upper arm at your side.",
           "why": "With the arm down, the long head gives the most force of the three heads.",
           "refs": [
             "kholinne2018"
@@ -2138,9 +2138,9 @@
           "fix": "Stay tall with a small lean only. Use less weight.",
           "why": "Your body weight moves the load and not the triceps.",
           "pose": {
-            "trunk": 28,
-            "hipFlex": 22,
-            "shoulderFlex": 12
+            "trunk": 20,
+            "hipFlex": 16,
+            "shoulderFlex": 30
           },
           "phase": "Straight",
           "detect": {
@@ -5867,10 +5867,10 @@
       "id": "overhead-plate-seated",
       "name": "Seated plate overhead extension",
       "match": "^(weighted seated triceps extension)$",
-      "change": "Both hands hold one plate by its rim.",
+      "change": "Both hands hold one plate by its lower edge.",
       "setup": [
         "Sit on a bench with a low back. Put your feet flat on the floor.",
-        "Hold one weight plate by its rim, one hand on each side.",
+        "Hold one weight plate by its lower edge with both hands, the fingers on the back and the thumbs on the front.",
         "Lift it over your head. Point your elbows up."
       ],
       "steps": [
@@ -6010,7 +6010,7 @@
             "elevation": 0.4,
             "upRot": 50
           },
-          "note": "Arms straight overhead. The hands hold the plate at its sides.",
+          "note": "Arms straight overhead. The hands hold the lower edge of the plate, the thumbs on its front.",
           "refs": [
             "fitwill-4092",
             "wtguide-seatedoverhead"
@@ -7123,7 +7123,8 @@
           "fix": "Keep your upper arms level.",
           "why": "The shoulders and the lats then move the weight.",
           "pose": {
-            "shoulderFlex": -40
+            "shoulderFlex": -18,
+            "neck": 36
           },
           "phase": "Straight",
           "detect": {
@@ -7295,7 +7296,8 @@
           "fix": "Keep your upper arms level.",
           "why": "The shoulders and the lats then move the weight.",
           "pose": {
-            "shoulderFlex": -40
+            "shoulderFlex": -18,
+            "neck": 36
           },
           "phase": "Straight",
           "detect": {
@@ -7467,7 +7469,8 @@
           "fix": "Keep your upper arm level.",
           "why": "The shoulders and the lats then move the weight.",
           "pose": {
-            "shoulderFlex": -40
+            "shoulderFlex": -18,
+            "neck": 36
           },
           "phase": "Straight",
           "detect": {
@@ -7606,7 +7609,7 @@
         },
         {
           "joint": "long head",
-          "cue": "Keep your upper arm at your sides.",
+          "cue": "Keep your upper arm at your side.",
           "why": "With the arm down, the long head gives the most force of the three heads.",
           "refs": [
             "kholinne2018"
@@ -7639,8 +7642,9 @@
           "fix": "Stand tall. Use less weight.",
           "why": "Your body weight moves the load and not the triceps.",
           "pose": {
-            "trunk": 26,
-            "hipFlex": 20
+            "trunk": 22,
+            "hipFlex": 18,
+            "shoulderFlex": 30
           },
           "phase": "Straight",
           "detect": {
@@ -12866,7 +12870,7 @@
         },
         {
           "joint": "long head",
-          "cue": "Keep your upper arm at your sides.",
+          "cue": "Keep your upper arm at your side.",
           "why": "With the arm down, the long head gives the most force of the three heads.",
           "refs": [
             "kholinne2018"
@@ -13038,7 +13042,7 @@
         },
         {
           "joint": "long head",
-          "cue": "Keep your upper arm at your sides.",
+          "cue": "Keep your upper arm at your side.",
           "why": "With the arm down, the long head gives the most force of the three heads.",
           "refs": [
             "kholinne2018"
@@ -13192,7 +13196,7 @@
         },
         {
           "joint": "long head",
-          "cue": "Keep your upper arm at your sides.",
+          "cue": "Keep your upper arm at your side.",
           "why": "With the arm down, the long head gives the most force of the three heads.",
           "refs": [
             "kholinne2018"
@@ -13370,7 +13374,7 @@
         },
         {
           "joint": "long head",
-          "cue": "Keep your upper arm at your sides.",
+          "cue": "Keep your upper arm at your side.",
           "why": "With the arm down, the long head gives the most force of the three heads.",
           "refs": [
             "kholinne2018"
@@ -13542,7 +13546,7 @@
         },
         {
           "joint": "long head",
-          "cue": "Keep your upper arm at your sides.",
+          "cue": "Keep your upper arm at your side.",
           "why": "With the arm down, the long head gives the most force of the three heads.",
           "refs": [
             "kholinne2018"
@@ -13722,7 +13726,7 @@
         },
         {
           "joint": "long head",
-          "cue": "Keep your upper arm at your sides.",
+          "cue": "Keep your upper arm at your side.",
           "why": "With the arm down, the long head gives the most force of the three heads.",
           "refs": [
             "kholinne2018"
@@ -13882,7 +13886,7 @@
         },
         {
           "joint": "long head",
-          "cue": "Keep your upper arm at your sides.",
+          "cue": "Keep your upper arm at your side.",
           "why": "With the arm down, the long head gives the most force of the three heads.",
           "refs": [
             "kholinne2018"
@@ -14009,12 +14013,12 @@
       "setup": [
         "Set the bench back to about 40°. Lie on it face down. Put the balls of your feet on the floor.",
         "Hold one dumbbell in each hand, palms facing in.",
-        "Lift your upper arms in line with your trunk."
+        "Lift your upper arms behind you, close to your sides."
       ],
       "steps": [
         {
           "phase": "Start",
-          "text": "Lift your upper arms in line with your trunk. Bend your elbows to 90°."
+          "text": "Lift your upper arms behind you, close to your sides. Bend your elbows to 90°."
         },
         {
           "phase": "Straight",
@@ -14032,9 +14036,9 @@
           ]
         },
         {
-          "joint": "trunk",
-          "cue": "Keep your trunk low and still.",
-          "why": "The forearm is then level at the end, where the triceps work hardest.",
+          "joint": "chest",
+          "cue": "Keep your chest on the bench.",
+          "why": "The bench then holds your trunk still, so only the elbows move the weight.",
           "refs": [
             "gymgeek-kickback",
             "fitwill-7879"
@@ -14042,7 +14046,7 @@
         },
         {
           "joint": "long head",
-          "cue": "Keep your upper arm at your sides.",
+          "cue": "Keep your upper arm at your side.",
           "why": "With the arm down, the long head gives the most force of the three heads.",
           "refs": [
             "kholinne2018"
@@ -14109,7 +14113,7 @@
             "elevation": -0.1,
             "upRot": 0
           },
-          "note": "Upper arms in line with the trunk, elbows bent about 90°.",
+          "note": "Upper arms lifted close to the sides of the trunk, elbows bent about 90°.",
           "refs": [
             "gymgeek-kickback",
             "fitwill-7879"
@@ -14134,7 +14138,7 @@
             "elevation": -0.1,
             "upRot": 0
           },
-          "note": "Arms straight behind you, in line with the trunk. The upper arms did not move.",
+          "note": "Arms straight behind you. The upper arms did not move and the chest is on the bench.",
           "refs": [
             "gymgeek-kickback",
             "fitwill-7879"
@@ -14200,7 +14204,7 @@
         },
         {
           "joint": "long head",
-          "cue": "Keep your upper arm at your sides.",
+          "cue": "Keep your upper arm at your side.",
           "why": "With the arm down, the long head gives the most force of the three heads.",
           "refs": [
             "kholinne2018"
@@ -14354,7 +14358,7 @@
         },
         {
           "joint": "long head",
-          "cue": "Keep your upper arm at your sides.",
+          "cue": "Keep your upper arm at your side.",
           "why": "With the arm down, the long head gives the most force of the three heads.",
           "refs": [
             "kholinne2018"
@@ -14508,7 +14512,7 @@
         },
         {
           "joint": "long head",
-          "cue": "Keep your upper arm at your sides.",
+          "cue": "Keep your upper arm at your side.",
           "why": "With the arm down, the long head gives the most force of the three heads.",
           "refs": [
             "kholinne2018"
@@ -14689,7 +14693,7 @@
         },
         {
           "joint": "long head",
-          "cue": "Keep your upper arm at your sides.",
+          "cue": "Keep your upper arm at your side.",
           "why": "With the arm down, the long head gives the most force of the three heads.",
           "refs": [
             "kholinne2018"
@@ -14861,7 +14865,7 @@
         },
         {
           "joint": "long head",
-          "cue": "Keep your upper arm at your sides.",
+          "cue": "Keep your upper arm at your side.",
           "why": "With the arm down, the long head gives the most force of the three heads.",
           "refs": [
             "kholinne2018"
@@ -15033,7 +15037,7 @@
         },
         {
           "joint": "long head",
-          "cue": "Keep your upper arm at your sides.",
+          "cue": "Keep your upper arm at your side.",
           "why": "With the arm down, the long head gives the most force of the three heads.",
           "refs": [
             "kholinne2018"
@@ -15215,7 +15219,7 @@
         },
         {
           "joint": "long head",
-          "cue": "Keep your upper arm at your sides.",
+          "cue": "Keep your upper arm at your side.",
           "why": "With the arm down, the long head gives the most force of the three heads.",
           "refs": [
             "kholinne2018"
@@ -15467,7 +15471,7 @@
         },
         {
           "joint": "long head",
-          "cue": "Keep your upper arm at your sides.",
+          "cue": "Keep your upper arm at your side.",
           "why": "With the arm down, the long head gives the most force of the three heads.",
           "refs": [
             "kholinne2018"
@@ -16352,7 +16356,7 @@
         },
         {
           "joint": "long head",
-          "cue": "Keep your upper arm at your sides.",
+          "cue": "Keep your upper arm at your side.",
           "why": "With the arm down, the long head gives the most force of the three heads.",
           "refs": [
             "kholinne2018"
@@ -16395,9 +16399,9 @@
           "fix": "Stay tall with a small lean only. Use less weight.",
           "why": "Your body weight moves the load and not the triceps.",
           "pose": {
-            "trunk": 28,
-            "hipFlex": 22,
-            "shoulderFlex": 12
+            "trunk": 20,
+            "hipFlex": 16,
+            "shoulderFlex": 30
           },
           "phase": "Straight",
           "detect": {
@@ -16704,7 +16708,7 @@
         },
         {
           "joint": "long head",
-          "cue": "Keep your upper arm at your sides.",
+          "cue": "Keep your upper arm at your side.",
           "why": "With the arm down, the long head gives the most force of the three heads.",
           "refs": [
             "kholinne2018"
@@ -17167,14 +17171,14 @@
           "shoulderAbd": 2,
           "shoulderRot": 0,
           "elbowFlex": 4,
-          "forearm": 0,
+          "forearm": 90,
           "wristExt": 0,
           "scapula": {
             "protraction": 0.1,
             "elevation": 0.4,
             "upRot": 50
           },
-          "note": "Arms straight overhead. The band is longest and hardest here.",
+          "note": "Arms straight overhead, palms forward. The band is longest and hardest here.",
           "refs": [
             "workoutlabs-bandoverhead",
             "wtguide-seatedoverhead"
@@ -17193,7 +17197,7 @@
           "shoulderAbd": 2,
           "shoulderRot": 0,
           "elbowFlex": 122,
-          "forearm": 0,
+          "forearm": 90,
           "wristExt": 0,
           "scapula": {
             "protraction": 0.1,
@@ -17218,7 +17222,7 @@
           "shoulderAbd": 2,
           "shoulderRot": 0,
           "elbowFlex": 4,
-          "forearm": 0,
+          "forearm": 90,
           "wristExt": 0,
           "scapula": {
             "protraction": 0.1,
@@ -17370,14 +17374,14 @@
           "shoulderAbd": 2,
           "shoulderRot": 0,
           "elbowFlex": 4,
-          "forearm": 0,
+          "forearm": 90,
           "wristExt": 0,
           "scapula": {
             "protraction": 0.1,
             "elevation": 0.4,
             "upRot": 50
           },
-          "note": "Right arm straight overhead. The band is longest and hardest here.",
+          "note": "Right arm straight overhead, palm forward. The band is longest and hardest here.",
           "refs": [
             "setforset-bandtriceps",
             "workoutlabs-bandoverhead"
@@ -17396,7 +17400,7 @@
           "shoulderAbd": 2,
           "shoulderRot": 0,
           "elbowFlex": 122,
-          "forearm": 0,
+          "forearm": 90,
           "wristExt": 0,
           "scapula": {
             "protraction": 0.1,
@@ -17421,7 +17425,7 @@
           "shoulderAbd": 2,
           "shoulderRot": 0,
           "elbowFlex": 4,
-          "forearm": 0,
+          "forearm": 90,
           "wristExt": 0,
           "scapula": {
             "protraction": 0.1,
@@ -17472,7 +17476,7 @@
         },
         {
           "joint": "long head",
-          "cue": "Keep your upper arm at your sides.",
+          "cue": "Keep your upper arm at your side.",
           "why": "With the arm down, the long head gives the most force of the three heads.",
           "refs": [
             "kholinne2018"
@@ -18436,8 +18440,8 @@
           "fix": "Tighten your abs and your glutes. Keep one straight line.",
           "why": "The lower back takes the load that your trunk muscles must hold.",
           "pose": {
-            "hipFlex": -20,
-            "lumbar": -14
+            "hipFlex": -14,
+            "lumbar": -10
           },
           "phase": "Straight",
           "detect": {
