@@ -6803,7 +6803,7 @@
           "wristExtL": 88,
           "forearm": -70,
           "footUpL": 1,
-          "hipFlexL": -13,
+          "hipFlexL": -5,
           "kneeFlexL": 0,
           "ankleDorsiL": -20,
           "ankleDorsi": -25,
@@ -6865,7 +6865,7 @@
             "nike-planks"
           ],
           "trunk": 75,
-          "hipFlex": -13,
+          "hipFlex": -5,
           "lumbar": 4,
           "neck": 3,
           "shoulderFlex": 72,
@@ -6982,7 +6982,7 @@
         },
         {
           "joint": "leg",
-          "cue": "Lift the foot only a few centimetres.",
+          "cue": "Lift the foot only a little, about 10 cm.",
           "why": "A high leg makes the lower back arch.",
           "refs": [
             "nike-planks"
@@ -8707,7 +8707,7 @@
           "elbowFlexL": 2,
           "forearmL": 0,
           "footUpL": 1,
-          "hipFlexL": -13,
+          "hipFlexL": -5,
           "kneeFlexL": 0,
           "ankleDorsiL": -20,
           "ankleDorsi": -25,
@@ -8767,7 +8767,7 @@
             "fitnessvolt-high-birddog"
           ],
           "trunk": 75,
-          "hipFlex": -13,
+          "hipFlex": -5,
           "lumbar": 4,
           "neck": 3,
           "shoulderFlex": 72,
