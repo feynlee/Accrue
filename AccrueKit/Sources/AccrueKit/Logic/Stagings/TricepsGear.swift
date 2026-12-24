@@ -246,8 +246,13 @@ extension TricepsStaging {
             for m in [-1.0, 1.0] {
                 let inner = m * (end.x - 0.04), outer = m * (end.x + 0.08)
                 p.append(Plan.box(at((inner + outer) / 2, end.y, end.z), (0.12, 0.008, 2 * half), x: turn * V(1, 0, 0), z: arm, .metal))
-                let a: V = at(m * 0.062, front, z), b: V = at(inner, end.y, end.z), way: V = b - a
-                p.append(Plan.box((a + b) * 0.5, (way.length + 0.006, 0.008, 2 * half), x: way.unit, z: (up + arm).unit, .metal))
+                // Between them the plate bends and twists in small steps.
+                let a: V = at(m * 0.064, front, z), b: V = at(inner, end.y, end.z), steps = 5
+                for i in 0..<steps {
+                    let from: V = mix(a, b, Double(i) / Double(steps)), to: V = mix(a, b, Double(i + 1) / Double(steps))
+                    let tilt: V = mix(up, arm, (Double(i) + 0.5) / Double(steps)).unit
+                    p.append(Plan.box((from + to) * 0.5, ((to - from).length + 0.003, 0.008, 2 * half), x: (to - from).unit, z: tilt, .metal))
+                }
             }
             // The strap goes up the chest and round the back of the neck.
             for m in [-1.0, 1.0] {
