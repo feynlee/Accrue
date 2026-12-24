@@ -18,6 +18,9 @@ struct BenchUprightStaging: BodyStaging {
     static let behind = 0.32, out = 0.9
     /// A landmine bar's length from its pivot to the end of the sleeve, and the plate on it.
     static let mineLength = 2.0, minePlate = 0.15
+    /// How far each hand is from the middle of the sleeve, how far in front of the chest the hands hold it, and
+    /// how much further out the elbows point than the pose says (radians).
+    static let mineHalf = 0.045, mineOut = 0.12, mineFlare = 20.0 * .pi / 180
     /// A band's anchor post: how far out to each side and behind the shoulders it stands.
     static let postOut = 0.9, postBehind = 0.32
     /// The suspension straps' anchors: behind the shoulders, their height, and how far out to
@@ -92,7 +95,10 @@ struct BenchUprightStaging: BodyStaging {
         guard let first = guide.keyframes.first?.pose else { return nil }
         palms = guide.subtypeID?.hasPrefix("chair") == true
         let radius = load == .landmine ? 0.025 : load == .hands ? BenchStagings.openHand : BenchStagings.dumbbellHandle
-        guard let r = body.grip("r", radius: radius), let l = body.grip("l", radius: radius) else { return nil }
+        // The end of the landmine's bar lies square across the palms: the forearms come up to it from
+        // below, and a slant would bend the wrists to the thumb.
+        let square = load == .landmine ? 1.0 : 0
+        guard let r = body.grip("r", radius: radius, square: square), let l = body.grip("l", radius: radius, square: square) else { return nil }
         self.body = body
         grips = ["r": r, "l": l]
         if load == .hands {
@@ -251,10 +257,11 @@ struct BenchUprightStaging: BodyStaging {
             }
         }
         if kneel {
-            // Tall kneeling: thighs upright, shins and toes on the floor.
-            for (key, value) in [("hipFlex", 0.0), ("kneeFlex", 95), ("hipFlexL", 0), ("kneeFlexL", 95), ("ankleDorsi", -30)] {
-                pose.angles[key] = value
-            }
+            // Tall kneeling: the thighs upright, the trunk only a little into the press.
+            for key in ["hipFlex", "hipFlexL"] { pose.angles[key] = 0 }
+            pose.angles["trunk"] = (pose.angles["trunk"] ?? 0) - Self.taller
+            let (g, root) = onKnees(body.rotations(pose))
+            return (g, body.place(g, root: root))
         }
         if oneLeg {
             // The left foot lifted off the floor behind.
@@ -265,7 +272,7 @@ struct BenchUprightStaging: BodyStaging {
             let (g, h, _) = chair.sit(pose)
             return (g, h)
         }
-        let contacts = kneel ? ["knees", "toes"] : load == .straps ? [oneLeg ? "right toes" : "toes"] : ["feet"]
+        let contacts = load == .straps ? [oneLeg ? "right toes" : "toes"] : ["feet"]
         let p = body.posed(pose, contacts: contacts)
         if load == .straps {
             // The toes stay in one place on the floor, and the body pivots on them as it leans.
@@ -283,13 +290,36 @@ struct BenchUprightStaging: BodyStaging {
         return (p.g, p.h.mapValues { $0 + shift })
     }
 
+    /// How high the middle of the knee is, and the ankle above the tucked toes; how far the foot is tipped
+    /// onto its ball (degrees). The toes lie flat, bent back under it.
+    static let kneeUp = PostureStaging.kneePad + 0.003, tuckedAnkle = 0.142, tucked = 62.0
+    /// How much less a kneeling trunk leans than one that stands in the same press (degrees).
+    static let taller = 8.0
+
+    /// Tall kneeling: the hips over the knees, the skin of the knees on the floor, the toes tucked, the heels up.
+    func onKnees(_ turns: [String: M]) -> (g: [String: M], root: V) {
+        var g = turns
+        let rel = body.place(g, root: V(0, 0, 0))
+        guard let rHip = body.head["femur.r"], let rKnee = body.head["shin.r"], let rAnkle = body.head["foot.r"],
+              let hip = rel["femur.r"] else { return (g, V(0, 0, 0)) }
+        let thigh = (rKnee - rHip).length, shin = (rAnkle - rKnee).length, rise = Self.tuckedAnkle - Self.kneeUp
+        let root = V(0, 0, Self.kneeUp + thigh - hip.z), h = rel.mapValues { $0 + root }
+        for s in ["r", "l"] {
+            guard let hip = h["femur.\(s)"] else { continue }
+            let knee = hip - V(0, 0, thigh), ankle = knee + V(0, (shin * shin - rise * rise).squareRoot(), rise)
+            body.plant(s, ankle: ankle, foot: M.x(Self.tucked), pole: (knee - (hip + ankle) * 0.5).unit, &g, h)
+            g["toes.\(s)"] = .identity
+        }
+        return (g, root)
+    }
+
     /// Side `s`'s hand beside the chest and at arms' length, on the press's line.
     func line(_ h: [String: V], _ s: String, _ m: Double) -> (inside: V, outside: V) {
         guard let shoulder = h["humerus.\(s)"], let grip = grips[s] else { return (V(0, 0, 0), V(0, 0, 0)) }
         let t = tilt * .pi / 180
         let dir = V(0, -cos(t), sin(t))
         // Suspension handles a little outside the shoulders, so the straps clear them.
-        let x = close ? -m * 0.05 : load == .landmine ? -m * 0.04 : across ? m * 0.12 : load == .straps ? shoulder.x * 1.6 : shoulder.x
+        let x = close ? -m * 0.05 : load == .landmine ? -m * Self.mineHalf : across ? m * 0.12 : load == .straps ? shoulder.x * 1.6 : shoulder.x
         let reach = body.reach(s, grip, bend: 8)
         let aside = x - shoulder.x
         var outside = V(x, shoulder.y, shoulder.z) + dir * max(0.05, reach * reach - aside * aside).squareRoot()
@@ -297,7 +327,7 @@ struct BenchUprightStaging: BodyStaging {
         // A high-to-low band press starts at mid-chest height, so the hands travel down a little.
         let z = high ? shoulder.z - 0.06 : shoulder.z - 0.1 + sin(t) * 0.08
         let front = CableKit.front(h, at: z)
-        let inside = V(close || load == .landmine ? x : shoulder.x * (load == .straps ? 2.2 : 1.15), min(front, shoulder.y) - (close ? 0.1 : 0.07), z)
+        let inside = V(close || load == .landmine ? x : shoulder.x * (load == .straps ? 2.2 : 1.15), min(front, shoulder.y) - (close ? 0.1 : load == .landmine ? Self.mineOut : 0.07), z)
         return (inside, outside)
     }
 
@@ -378,7 +408,10 @@ struct BenchUprightStaging: BodyStaging {
             } else {
                 across = V(under ? m : -m, 0, 0)
             }
-            let pole = thorax * V(-m * sin(flare(s)), 0.25, -cos(flare(s)))
+            // The elbows of the landmine press stay in front of the ribs, a little out: the forearms then
+            // come up to the chest from in front of it and do not cross it.
+            let pole = load == .landmine ? thorax * V(-m * sin(flare(s) + Self.mineFlare), -0.2, -cos(flare(s) + Self.mineFlare))
+                : thorax * V(-m * sin(flare(s)), 0.25, -cos(flare(s)))
             if palms, let p = pressPalm(h, s, m, own) {
                 // The wrist bends back as far as keeps the fingers pointing along the press
                 // (and tipped up by the chest), so the two palms stay flat against each other.

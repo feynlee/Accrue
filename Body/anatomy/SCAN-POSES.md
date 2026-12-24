@@ -73,7 +73,7 @@ They are in `LIMITS` at the top of `scan_poses.py`. They are working limits, not
 | balance_pct: body and load along the feet | outside 25-75 % | outside 10-90 % |
 | slide: planted foot moves between postures (8 cm and more is noted as a step) | 1 cm | 2.5 cm |
 | float: nothing touches floor or equipment | 1.5 | 3 |
-| heel: heel up, toes down (off when a note says so) | 1.5 | 3 |
+| heel: heel up, toes down (off when a note says so, and for a kneeling foot that lies on its instep) | 1.5 | 3 |
 | cave: knee inside its foot, knee bent over 40 | 4 | 8 |
 | knee_out: knee outside its foot | 10 | 20 |
 | ankle: shin forward over a planted sole | 45 deg | 50 deg |
@@ -107,6 +107,21 @@ The finding names the frame: `Squeeze`, `mistake at Squeeze`, `move into Squeeze
 - `limbs` in the JSON holds the depth for each frame, also when it is negative (outside, up to 6 cm).
   `more` holds the mistake pictures and the moves.
 - `test_scan_poses.py` runs the check on eight saved postures (four faults, four correct).
+
+## Feet on a plate (`heel`, `cave`, `knee_out`, `ankle`, `slide`)
+
+A foot of a machine exercise can stand on a tilted plate: a sled, a lever press, a hack squat. The scan
+turns that plate level in its calculation, and then measures the foot as it measures a foot on the floor.
+
+- It does this only for the prop kind `machine`, for a thin box that tilts 10 degrees or more, and only
+  when the skin of the foot is within 1.5 cm of it. Other feet are measured against the floor.
+- The slide is measured on the plate, so a sled that moves with the feet is not a slide. A foot that goes
+  from one surface to another gives a note.
+- The rule for a kneeling foot does not apply on a plate: there the shin is often level.
+- `floor`, `prop_floor`, `into_foot` and `prop_prop` do not change.
+- `on.r` and `on.l` in the JSON give the number of the plate, or null for the floor.
+- `test_scan_poses.py` also runs seven saved cases: three correct ones, and heels that lift (two), knees
+  that fall in and a foot that slides on the plate.
 
 ## What to check by eye
 

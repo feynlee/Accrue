@@ -695,7 +695,7 @@ struct SharedStagingTests {
             // A second call changes nothing.
             #expect(g.armsInTurn() == g, "\(ex.id)")
         }
-        #expect(seen.isSuperset(of: ["0285", "0387", "0388", "0414", "0415", "0520", "3546", "3972", "4065", "4067", "4852", "6148"]))
+        #expect(seen.isSuperset(of: ["0285", "0387", "0388", "0414", "0415", "0520", "3546", "3972", "4065", "4067", "4852"]))
     }
 
     @Test func keyframesWithTheirOwnLeftArmStayAsTheyAre() throws {

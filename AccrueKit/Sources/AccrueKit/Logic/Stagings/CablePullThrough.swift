@@ -26,14 +26,24 @@ struct CablePullThroughStaging: BodyStaging {
     /// How far in front of the hip joints the hands stay while they are as high as the groin.
     static let groin = 0.17
     /// The lowest the hands go between the knees of someone kneeling.
-    static let kneelLow = 0.2
+    static let kneelLow = 0.1
+    /// How far a kneeler's wrists bend to the thumb side as the cable draws the hands back, degrees.
+    static let kneelWrist = 20.0
     /// Kneeling, the groin is only some 45 cm up: the pulley is at the bottom of its mast and a
     /// little nearer, and the hands a little further forward, so the rope passes under the groin.
-    static let kneelBehind = 0.85, kneelPulley = 0.09, kneelGroin = 0.21, kneelDrawn = 32.0
-    /// How much higher than the shared kneeling posture the shins lie, so their skin is on the floor.
-    static let shinUp = 0.034
+    /// The arms are drawn back less than when standing: the thighs are close together near the groin, and the
+    /// fists, thumb to thumb, have room between them only nearer the knees.
+    static let kneelBehind = 0.85, kneelPulley = 0.09, kneelGroin = 0.21, kneelDrawn = 22.0, kneelSpread = 0.038
+    /// The bend of the long arms, in degrees, and how far outside the skin of the hips the middle line of
+    /// each forearm stays (metres): the arm touches the front of the hips and does not go into it.
+    static let soft = 9.0, onSkin = 0.012
+    /// How far forward of the groin's room the hands are, standing tall (metres).
+    static let lead = 0.08
     /// How much the groin presses the kneeling lifter's rope down, at its swivel.
     static let kneelPress = 0.04
+    /// How much lower than the shared kneeling posture the knees and the insteps lie (metres): the hips turn out
+    /// here, which rolls the skin of the knee a little off the floor.
+    static let kneelDown = 0.003
     /// How far under the hip joints the band passes the groin, and how far from the middle each strand is there.
     static let crotch = 0.135, strand = 0.012
 
@@ -115,14 +125,18 @@ struct CablePullThroughStaging: BodyStaging {
         guard let kr = rel["shin.r"], let kl = rel["shin.l"], let rKnee = body.head["shin.r"],
               let rAnkle = body.head["foot.r"] else { return footing.settle(body, pose) }
         let knees = (kr + kl) * 0.5
-        let root = V(0, 0, PostureStaging.kneePad + Self.shinUp) - knees
+        let sat = ((rel["femur.r"] ?? knees) + (rel["femur.l"] ?? knees)) * 0.5 - knees
+        let pad: Double = PostureStaging.kneeHeight(back: sat.y) - Self.kneelDown, instep: Double = PostureStaging.instep - Self.kneelDown
+        let root = V(0, 0, pad) - knees
         let h = body.place(g, root: root)
         let shin = (rAnkle - rKnee).length
-        let back = max(0.05, shin * shin - pow(PostureStaging.kneePad - PostureStaging.instep, 2)).squareRoot()
+        let reach: Double = max(0.05, shin * shin - pow(pad - instep, 2)).squareRoot()
         for s in ["r", "l"] {
             guard let knee = h["shin.\(s)"] else { continue }
-            let ankle = V(knee.x, knee.y + back, PostureStaging.instep + Self.shinUp)
-            body.plant(s, ankle: ankle, foot: M.x(PostureStaging.footOver), pole: V(0, -1, -1), &g, h)
+            let ankle = V(knee.x, knee.y + reach, instep)
+            // The knee stays on its place while the hips sit back: it does not slide in or sink.
+            let hip = h["femur.\(s)"] ?? knee
+            body.plant(s, ankle: ankle, foot: M.x(PostureStaging.footOver), pole: (knee - (hip + ankle) * 0.5).unit, &g, h)
         }
         return (g, body.place(g, root: root), root)
     }
@@ -144,27 +158,45 @@ struct CablePullThroughStaging: BodyStaging {
         if let rs = h["humerus.r"], let ls = h["humerus.l"], let hr = h["femur.r"], let hl = h["femur.l"],
            let r = grips["r"], let l = grips["l"] {
             let shoulders = (rs + ls) * 0.5, joints = (hr + hl) * 0.5
-            let reach = (body.reach("r", r, bend: 6) + body.reach("l", l, bend: 6)) / 2
+            let reach = (body.reach("r", r, bend: Self.soft) + body.reach("l", l, bend: Self.soft)) / 2
             let a = (kneel ? Self.kneelDrawn : Self.drawn) * depth * .pi / 180
-            var mid = shoulders + V(0, sin(a), -cos(a)) * reach
+            let spread = kneel ? Self.kneelSpread : Self.spread
             // On the knees the thighs slope down and forward from the hips as they sit back, so
             // the hands may pass under the groin as the hips go back; they stop short of the
             // floor between the knees.
             let groin = kneel ? Self.kneelGroin * (1 - depth) : Self.groin
-            // Fully in front of it from 15 cm under the hip joints up, fading out over the 10 cm below.
-            let w = min(1, max(0, (mid.z - (joints.z - 0.25)) / 0.1))
-            mid.y = min(mid.y, mid.y + (joints.y - groin - mid.y) * w)
-            if kneel { mid.z = max(mid.z, Self.kneelLow) }
-            for (s, m) in [("r", 1.0), ("l", -1.0)] {
-                guard let shoulder = h["humerus.\(s)"], let grip = grips[s] else { continue }
-                hands[s] = CableKit.within(body, s, grip, shoulder: shoulder, mid + V(-m * Self.spread, 0, 0))
-                poles[s] = V(-m * 0.5, 1, 0)
+            /// The hands with the arms `out` further forward than the groin needs.
+            func fists(_ out: Double) -> [String: V] {
+                var mid = shoulders + V(0, sin(a), -cos(a)) * reach
+                // Fully in front of it from 15 cm under the hip joints up, fading out over the 10 cm below.
+                let w = min(1, max(0, (mid.z - (joints.z - 0.25)) / 0.1))
+                mid.y = min(mid.y, mid.y + (joints.y - groin - mid.y) * w) - out
+                if kneel { mid.z = max(mid.z, Self.kneelLow) }
+                var at: [String: V] = [:]
+                for (s, m) in [("r", 1.0), ("l", -1.0)] {
+                    guard let shoulder = h["humerus.\(s)"], let grip = grips[s] else { continue }
+                    at[s] = CableKit.within(body, s, grip, shoulder: shoulder, mid + V(-m * spread, 0, 0), bend: Self.soft)
+                }
+                return at
             }
+            // The elbows point out to the sides at the top, so the forearms pass in front of the hip
+            // bones; at the bottom they point back.
+            for (s, m) in [("r", 1.0), ("l", -1.0)] { poles[s] = V(-m, 0.3 + 1.2 * depth, 0) }
+            // The forearms lie on the front of the hips, not in it: the hands go as far forward as that takes.
+            let out = LimbSkin.least(0.2, limit: -Self.onSkin) { out in
+                var t = g
+                _ = CableKit.holdRope(body, grips, hands: fists(out), poles: poles, pulley: pulley, side: V(0, 0, 1),
+                                      thumbsIn: false, most: kneel ? Self.kneelWrist : 35, &t, h, root: root)
+                return max(body.forearmInTrunk("r", t, h), body.forearmInThigh("r", t, h))
+            }
+            // Standing up, they start forward before the hips come through, so they do not jump.
+            let k: Double = kneel ? 0 : min(1, max(0, (0.6 - depth) / 0.3))
+            hands = fists(max(out, Self.lead * k * k * (3 - 2 * k)))
         }
         // Palms face each other; the rope comes up between the legs into the little-finger
         // side of each fist and its knobs stand out beyond the thumbs.
         let held = CableKit.holdRope(body, grips, hands: hands, poles: poles, pulley: pulley, side: V(0, 0, 1),
-                                     thumbsIn: false, &g, h, root: root)
+                                     thumbsIn: false, most: kneel ? Self.kneelWrist : 35, &g, h, root: root)
         h = body.place(g, root: root)
         guard kneel else { return Layout(frame: body.made(g, h, floor: 0), hands: hands, run: held.run, eye: held.eye, rim: held.rim) }
         let eye = held.eye - V(0, 0, Self.kneelPress)

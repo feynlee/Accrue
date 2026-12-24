@@ -1,6 +1,6 @@
 import Foundation
 
-/// A curl or a triceps extension in a lever machine: seated, the upper arms lying on two
+/// A curl in a lever machine: seated, the upper arms lying on two
 /// sloping pads in front of the chest, the elbows on the lever's axle, both hands on its
 /// handle. Only the forearms move: they turn about the elbows and the lever turns with them.
 struct MachineArmLeverStaging: BodyStaging {
@@ -17,7 +17,7 @@ struct MachineArmLeverStaging: BodyStaging {
     let grips: [String: HandGrip]
     /// Handles that stand up from the lever's bar, for palms that face each other.
     let upright: Bool
-    /// Palms down on the bar: a triceps extension or a reverse curl.
+    /// Palms down on the bar: a reverse curl.
     let over: Bool
     let elbows: [String: V]
     /// The way the upper arms lie, and the under side of them.
@@ -29,17 +29,12 @@ struct MachineArmLeverStaging: BodyStaging {
 
     init?(_ guide: HowToGuide, _ body: Body3D) {
         let words = MachineStagings.words(guide)
-        let extend = guide.familyID == "triceps-extension"
-        guard guide.equipment == "machine" else { return nil }
-        if extend {
-            guard guide.subtypeID == "machine", words.isSubset(of: ["lever", "triceps", "extension", "v", "2", "3"]) else { return nil }
-        } else {
-            guard guide.familyID == "biceps-curl", guide.subtypeID == nil || guide.subtypeID == "preacher", words.contains("curl"),
-                  words.isSubset(of: ["lever", "bicep", "biceps", "curl", "preacher", "v", "2", "plate", "loaded", "hammer",
-                                      "grip", "reverse"]) else { return nil }
-        }
+        guard guide.equipment == "machine", guide.familyID == "biceps-curl", guide.subtypeID == nil || guide.subtypeID == "preacher",
+              words.contains("curl"),
+              words.isSubset(of: ["lever", "bicep", "biceps", "curl", "preacher", "v", "2", "plate", "loaded", "hammer",
+                                  "grip", "reverse"]) else { return nil }
         upright = words.contains("hammer")
-        over = extend || words.contains("reverse")
+        over = words.contains("reverse")
         guard let chair = MachineChair(body, lean: -6),
               let r = body.grip("r", radius: Self.gripRadius, square: upright ? 0 : 0.5),
               let l = body.grip("l", radius: Self.gripRadius, square: upright ? 0 : 0.5),

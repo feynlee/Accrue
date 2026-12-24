@@ -109,7 +109,8 @@ struct OneArmRowStaging: BodyStaging {
     typealias M = Body3D.M
     typealias Plan = PropPlan
 
-    static let kneePad = 0.055, padThick = 0.07
+    /// The knee on the bench is as high above the pad as a kneeling knee above the floor.
+    static let kneePad = PostureStaging.kneePad + 0.002, padThick = 0.07
     /// Where the dumbbell's handle ends at the squeeze, from the joint at the bottom of the rib
     /// cage in the rib cage's axes: beside the lower ribs, a little toward the hip.
     static let besideRibs = V(-0.2, -0.04, -0.08)
@@ -212,7 +213,7 @@ struct OneArmRowStaging: BodyStaging {
         let root = knee + V(0, 0, thigh) - (rel["femur.l"] ?? V(0, 0, 0))
         var h = body.place(g, root: root)
         // The left shin along the bench, the right foot flat on the floor.
-        body.plant("l", ankle: knee + V(0, shin * 0.995, 0.01), foot: kneelFoot, pole: V(0, -1, -1), &g, h)
+        body.plant("l", ankle: knee + V(0, shin * 0.995, -0.007), foot: kneelFoot, pole: V(0, -1, -1), &g, h)
         body.plant("r", ankle: ankle, foot: footTurn, pole: V(-0.3, -1, 0.2), &g, h)
         h = body.place(g, root: root)
         let thorax = g["thorax"] ?? .identity

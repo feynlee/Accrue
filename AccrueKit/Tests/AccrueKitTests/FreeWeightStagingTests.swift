@@ -1174,8 +1174,8 @@ struct FreeWeightStagingTests {
     }
 
     @Test func oneArmVersionsMoveOneArmAndHoldOneWeight() throws {
-        // Standing and seated; the last one says it is the left arm's.
-        for (id, side) in [("1670", "r"), ("0361", "r"), ("0355", "r"), ("0363", "r"), ("1669", "r"), ("6158", "r"), ("6159", "l")] {
+        // Standing and seated. TricepsStagingTests checks the triceps versions, also the one for the left arm.
+        for (id, side) in [("1670", "r"), ("0361", "r"), ("0355", "r"), ("0363", "r"), ("1669", "r")] {
             let plan = try staged(id)
             #expect(plan.staging is FreeWeightArmsStaging, "\(id)")
             let idle = side == "r" ? "l" : "r"
@@ -1203,7 +1203,7 @@ struct FreeWeightStagingTests {
             #expect(travelled > 0.2, "\(id) working arm moves \(travelled)")
         }
         // Lying, bent over and padded versions, and the plain exercises, are left alone.
-        for id in ["0362", "4343", "10043", "0354", "1663", "0294", "0334"] {
+        for id in ["10043", "1663", "0294", "0334"] {
             #expect(FreeWeightStagings.make(try guide(id), body) == nil, "\(id)")
         }
     }
@@ -1270,8 +1270,9 @@ struct FreeWeightStagingTests {
     // MARK: EZ bar
 
     @Test func ezBarIsBentAndTheHandsHoldItsSlopes() throws {
-        // Underhand, overhand and an upright row; the overhead press is FreeWeightPressStaging's.
-        for id in ["0447", "0451", "1749", "7114"] {
+        // Underhand, overhand and an upright row; the overhead press is FreeWeightPressStaging's, and
+        // TricepsStagingTests checks the overhead extension.
+        for id in ["0447", "0451", "7114"] {
             let plan = try staged(id)
             let staging = try #require(plan.staging as? FreeWeightEZStaging, "\(id)")
             #expect(plan.kinds.contains(.ezBar))
