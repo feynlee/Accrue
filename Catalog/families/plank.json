@@ -919,37 +919,6 @@
       "keyframes": [
         {
           "t": 0,
-          "phase": "Set up",
-          "note": "Forearms on the ball, elbows under the shoulders, knees on the floor.",
-          "refs": [
-            "lehman2005"
-          ],
-          "trunk": 62,
-          "hipFlex": 5,
-          "lumbar": 4,
-          "neck": 3,
-          "shoulderFlex": 85,
-          "shoulderAbd": 6,
-          "elbowFlex": 90,
-          "wristExt": 0,
-          "fore": 1,
-          "elbowX": 14,
-          "elbowAhead": 0,
-          "foreIn": 18,
-          "handX": 18,
-          "handAhead": 0,
-          "footX": 14,
-          "ref": 0,
-          "elbowUp": -100,
-          "elbowDown": 20,
-          "scapula": {
-            "protraction": 0.35,
-            "upRot": 14
-          },
-          "kneeDown": 1
-        },
-        {
-          "t": 0.22,
           "phase": "Hold",
           "note": "Forearms on the top of the ball, elbows under the shoulders; head, hips and heels in one line.",
           "refs": [
@@ -977,13 +946,18 @@
           "scapula": {
             "protraction": 0.35,
             "upRot": 14
-          },
-          "kneeDown": 0
+          }
         },
         {
-          "t": 1.0,
-          "trunk": 62,
-          "hipFlex": 5,
+          "t": 0.5,
+          "phase": "Hold",
+          "note": "Forearms on the top of the ball, elbows under the shoulders; head, hips and heels in one line.",
+          "refs": [
+            "lehman2005",
+            "nasm-plank-blog"
+          ],
+          "trunk": 64,
+          "hipFlex": 2,
           "lumbar": 4,
           "neck": 3,
           "shoulderFlex": 85,
@@ -1003,8 +977,32 @@
           "scapula": {
             "protraction": 0.35,
             "upRot": 14
-          },
-          "kneeDown": 1
+          }
+        },
+        {
+          "t": 1.0,
+          "trunk": 64,
+          "hipFlex": 2,
+          "lumbar": 4,
+          "neck": 3,
+          "shoulderFlex": 85,
+          "shoulderAbd": 6,
+          "elbowFlex": 90,
+          "wristExt": 0,
+          "fore": 1,
+          "elbowX": 14,
+          "elbowAhead": 0,
+          "foreIn": 18,
+          "handX": 18,
+          "handAhead": 0,
+          "footX": 14,
+          "ref": 1,
+          "elbowUp": -100,
+          "elbowDown": 20,
+          "scapula": {
+            "protraction": 0.35,
+            "upRot": 14
+          }
         }
       ],
       "variations": [],
@@ -1028,12 +1026,8 @@
       ],
       "steps": [
         {
-          "phase": "Set up",
-          "text": "Kneel with your forearms on the ball, elbows under your shoulders."
-        },
-        {
           "phase": "Hold",
-          "text": "Lift your knees. Hold one straight line and keep the ball still."
+          "text": "Hold one straight line and keep the ball still. Then put your knees down."
         }
       ],
       "cues": [
@@ -5759,8 +5753,8 @@
           "why": "The exercise trains you to stop this turn. A hip that turns takes that work away.",
           "phase": "Tap right",
           "pose": {
-            "roll": 15,
-            "trunkRot": 12.75
+            "roll": 12.5,
+            "trunkRot": 10.625
           },
           "detect": {
             "metric": "hipRoll",
@@ -9057,11 +9051,12 @@
             "protraction": 0.35,
             "upRot": 14
           },
-          "loadX": 36,
+          "loadX": 32,
           "ref": 1,
           "sway": 0,
           "toLoad": 0,
-          "toLoadL": 0
+          "toLoadL": 0,
+          "trunkRot": 0
         },
         {
           "t": 0.14,
@@ -9088,10 +9083,11 @@
             "protraction": 0.35,
             "upRot": 14
           },
-          "loadX": 36,
+          "loadX": 32,
           "toLoad": 1,
           "toLoadL": 0,
           "sway": -5,
+          "trunkRot": -16,
           "ref": 0
         },
         {
@@ -9119,11 +9115,12 @@
             "protraction": 0.35,
             "upRot": 14
           },
-          "loadX": -36,
+          "loadX": -32,
           "toLoad": 1,
           "toLoadL": 0,
           "sway": -5,
-          "ref": 0
+          "ref": 0,
+          "trunkRot": 0
         },
         {
           "t": 0.5,
@@ -9150,11 +9147,12 @@
             "protraction": 0.35,
             "upRot": 14
           },
-          "loadX": -36,
+          "loadX": -32,
           "ref": 0,
           "sway": 0,
           "toLoad": 0,
-          "toLoadL": 0
+          "toLoadL": 0,
+          "trunkRot": 0
         },
         {
           "t": 0.64,
@@ -9181,10 +9179,11 @@
             "protraction": 0.35,
             "upRot": 14
           },
-          "loadX": -36,
+          "loadX": -32,
           "toLoad": 0,
           "toLoadL": 1,
           "sway": 5,
+          "trunkRot": 16,
           "ref": 0
         },
         {
@@ -9212,11 +9211,12 @@
             "protraction": 0.35,
             "upRot": 14
           },
-          "loadX": 36,
+          "loadX": 32,
           "toLoad": 0,
           "toLoadL": 1,
           "sway": 5,
-          "ref": 0
+          "ref": 0,
+          "trunkRot": 0
         },
         {
           "t": 1.0,
@@ -9237,11 +9237,12 @@
             "protraction": 0.35,
             "upRot": 14
           },
-          "loadX": 36,
+          "loadX": 32,
           "ref": 1,
           "sway": 0,
           "toLoad": 0,
-          "toLoadL": 0
+          "toLoadL": 0,
+          "trunkRot": 0
         }
       ],
       "variations": [],
@@ -9325,8 +9326,8 @@
           "why": "The exercise trains you to stop this turn. A hip that turns takes that work away.",
           "phase": "Right hand reaches",
           "pose": {
-            "roll": 26,
-            "trunkRot": 22.099999999999998
+            "roll": -18,
+            "trunkRot": -15.299999999999999
           },
           "detect": {
             "metric": "hipRoll",
@@ -9419,11 +9420,12 @@
             "protraction": 0.35,
             "upRot": 14
           },
-          "loadX": 36,
+          "loadX": 32,
           "ref": 1,
           "sway": 0,
           "toLoad": 0,
-          "toLoadL": 0
+          "toLoadL": 0,
+          "trunkRot": 0
         },
         {
           "t": 0.14,
@@ -9450,10 +9452,11 @@
             "protraction": 0.35,
             "upRot": 14
           },
-          "loadX": 36,
+          "loadX": 32,
           "toLoad": 1,
           "toLoadL": 0,
           "sway": -5,
+          "trunkRot": -16,
           "ref": 0
         },
         {
@@ -9481,11 +9484,12 @@
             "protraction": 0.35,
             "upRot": 14
           },
-          "loadX": -36,
+          "loadX": -32,
           "toLoad": 1,
           "toLoadL": 0,
           "sway": -5,
-          "ref": 0
+          "ref": 0,
+          "trunkRot": 0
         },
         {
           "t": 0.5,
@@ -9512,11 +9516,12 @@
             "protraction": 0.35,
             "upRot": 14
           },
-          "loadX": -36,
+          "loadX": -32,
           "ref": 0,
           "sway": 0,
           "toLoad": 0,
-          "toLoadL": 0
+          "toLoadL": 0,
+          "trunkRot": 0
         },
         {
           "t": 0.64,
@@ -9543,10 +9548,11 @@
             "protraction": 0.35,
             "upRot": 14
           },
-          "loadX": -36,
+          "loadX": -32,
           "toLoad": 0,
           "toLoadL": 1,
           "sway": 5,
+          "trunkRot": 16,
           "ref": 0
         },
         {
@@ -9574,11 +9580,12 @@
             "protraction": 0.35,
             "upRot": 14
           },
-          "loadX": 36,
+          "loadX": 32,
           "toLoad": 0,
           "toLoadL": 1,
           "sway": 5,
-          "ref": 0
+          "ref": 0,
+          "trunkRot": 0
         },
         {
           "t": 1.0,
@@ -9599,11 +9606,12 @@
             "protraction": 0.35,
             "upRot": 14
           },
-          "loadX": 36,
+          "loadX": 32,
           "ref": 1,
           "sway": 0,
           "toLoad": 0,
-          "toLoadL": 0
+          "toLoadL": 0,
+          "trunkRot": 0
         }
       ],
       "variations": [],
@@ -9687,8 +9695,8 @@
           "why": "The exercise trains you to stop this turn. A hip that turns takes that work away.",
           "phase": "Right hand reaches",
           "pose": {
-            "roll": 26,
-            "trunkRot": 22.099999999999998
+            "roll": -18,
+            "trunkRot": -15.299999999999999
           },
           "detect": {
             "metric": "hipRoll",
@@ -11330,7 +11338,7 @@
           ],
           "trunk": 75,
           "hipFlex": 118,
-          "lumbar": 4,
+          "lumbar": 12,
           "neck": 3,
           "shoulderFlex": 72,
           "shoulderAbd": 20,
@@ -11348,10 +11356,10 @@
           "footUp": 1,
           "footUpL": 0,
           "hipFlexL": 2,
-          "kneeFlex": 140,
+          "kneeFlex": 146,
           "kneeFlexL": 0,
-          "ankleDorsi": 0,
-          "ankleDorsiL": 0,
+          "ankleDorsi": 15,
+          "ankleDorsiL": 15,
           "ref": 0
         },
         {
@@ -11398,7 +11406,7 @@
           ],
           "trunk": 75,
           "hipFlex": 2,
-          "lumbar": 4,
+          "lumbar": 12,
           "neck": 3,
           "shoulderFlex": 72,
           "shoulderAbd": 20,
@@ -11417,8 +11425,8 @@
           "footUpL": 1,
           "hipFlexL": 118,
           "kneeFlex": 0,
-          "kneeFlexL": 140,
-          "ankleDorsiL": 0,
+          "kneeFlexL": 146,
+          "ankleDorsiL": 15,
           "ankleDorsi": -25,
           "ref": 0
         },
@@ -11528,10 +11536,11 @@
           "looks": "The body makes a roof, with the hips highest.",
           "fix": "Lower your hips until shoulders, hips and heels are in one line.",
           "why": "High hips take the load off the abdominals.",
-          "phase": "Knee right",
+          "phase": "Plank",
           "pose": {
-            "hipFlexL": 26,
-            "trunk": 10
+            "hipFlex": 32,
+            "trunk": 10,
+            "hipFlexL": 32
           },
           "detect": {
             "metric": "hipLine",
@@ -11571,8 +11580,8 @@
           "why": "The band gives load only when it gets longer.",
           "phase": "Knee right",
           "pose": {
-            "hipFlex": -55,
-            "kneeFlex": -45
+            "hipFlex": -82,
+            "kneeFlex": -64
           },
           "detect": {
             "metric": "hipFlex",
@@ -11612,8 +11621,8 @@
           "hipFlex": 2,
           "lumbar": 4,
           "neck": 3,
-          "shoulderFlex": 170,
-          "shoulderAbd": 18,
+          "shoulderFlex": 0,
+          "shoulderAbd": 164,
           "elbowFlex": -8,
           "wristExt": 0,
           "fore": 1,
@@ -11636,7 +11645,7 @@
           "shoulderFlexL": 85,
           "elbowFlexL": 90,
           "wristExtL": 0,
-          "forearm": 0
+          "forearm": 60
         },
         {
           "t": 0.45,
@@ -11651,7 +11660,7 @@
           "lumbar": 4,
           "neck": 3,
           "shoulderFlex": -8,
-          "shoulderAbd": 14,
+          "shoulderAbd": 26,
           "elbowFlex": -8,
           "wristExt": 0,
           "fore": 1,
@@ -11674,7 +11683,7 @@
           "shoulderFlexL": 85,
           "elbowFlexL": 90,
           "wristExtL": 0,
-          "forearm": 0
+          "forearm": 60
         },
         {
           "t": 1.0,
@@ -11682,8 +11691,8 @@
           "hipFlex": 2,
           "lumbar": 4,
           "neck": 3,
-          "shoulderFlex": 170,
-          "shoulderAbd": 18,
+          "shoulderFlex": 0,
+          "shoulderAbd": 164,
           "elbowFlex": -8,
           "wristExt": 0,
           "fore": 1,
@@ -11706,7 +11715,7 @@
           "shoulderFlexL": 85,
           "elbowFlexL": 90,
           "wristExtL": 0,
-          "forearm": 0
+          "forearm": 60
         }
       ],
       "variations": [],
@@ -11865,8 +11874,8 @@
           "hipFlex": 2,
           "lumbar": 4,
           "neck": 3,
-          "shoulderFlex": 170,
-          "shoulderAbd": 18,
+          "shoulderFlex": 0,
+          "shoulderAbd": 164,
           "elbowFlex": -8,
           "wristExt": 0,
           "handX": 20,
@@ -11885,7 +11894,7 @@
           "shoulderFlexL": 72,
           "elbowFlexL": 2,
           "wristExtL": 88,
-          "forearm": 0
+          "forearm": 60
         },
         {
           "t": 0.45,
@@ -11900,7 +11909,7 @@
           "lumbar": 4,
           "neck": 3,
           "shoulderFlex": -8,
-          "shoulderAbd": 14,
+          "shoulderAbd": 26,
           "elbowFlex": -8,
           "wristExt": 0,
           "handX": 20,
@@ -11919,7 +11928,7 @@
           "shoulderFlexL": 72,
           "elbowFlexL": 2,
           "wristExtL": 88,
-          "forearm": 0
+          "forearm": 60
         },
         {
           "t": 1.0,
@@ -11927,8 +11936,8 @@
           "hipFlex": 2,
           "lumbar": 4,
           "neck": 3,
-          "shoulderFlex": 170,
-          "shoulderAbd": 18,
+          "shoulderFlex": 0,
+          "shoulderAbd": 164,
           "elbowFlex": -8,
           "wristExt": 0,
           "handX": 20,
@@ -11947,7 +11956,7 @@
           "shoulderFlexL": 72,
           "elbowFlexL": 2,
           "wristExtL": 88,
-          "forearm": 0
+          "forearm": 60
         }
       ],
       "variations": [],
@@ -12603,8 +12612,8 @@
             "healthline-reverse",
             "masterclass-reverse"
           ],
-          "trunk": -26,
-          "hipFlex": 64,
+          "trunk": -48,
+          "hipFlex": 42,
           "kneeFlex": 0,
           "neck": 0,
           "lumbar": 0,
@@ -12621,7 +12630,8 @@
           "scapula": {
             "protraction": -0.4,
             "upRot": 0
-          }
+          },
+          "seat": 1
         },
         {
           "t": 0.22,
@@ -12649,12 +12659,13 @@
           "scapula": {
             "protraction": -0.4,
             "upRot": 0
-          }
+          },
+          "seat": 0
         },
         {
           "t": 1.0,
-          "trunk": -26,
-          "hipFlex": 64,
+          "trunk": -48,
+          "hipFlex": 42,
           "kneeFlex": 0,
           "neck": 0,
           "lumbar": 0,
@@ -12671,7 +12682,8 @@
           "scapula": {
             "protraction": -0.4,
             "upRot": 0
-          }
+          },
+          "seat": 1
         }
       ],
       "variations": [],
@@ -12750,7 +12762,7 @@
           "phase": "Hold",
           "pose": {
             "hipFlex": 26,
-            "trunk": 16
+            "trunk": 15.6
           },
           "detect": {
             "metric": "hipLine",
@@ -12797,7 +12809,7 @@
         {
           "t": 0,
           "phase": "Set up",
-          "note": "Sit back on your forearms with straight legs, elbows under the shoulders.",
+          "note": "Sit back on your forearms, hips on the floor, legs straight; elbows under the shoulders.",
           "refs": [
             "hinge-reverse",
             "masterclass-reverse"
@@ -12820,7 +12832,8 @@
           "scapula": {
             "protraction": -0.4,
             "upRot": 0
-          }
+          },
+          "seat": 1
         },
         {
           "t": 0.22,
@@ -12848,7 +12861,8 @@
           "scapula": {
             "protraction": -0.4,
             "upRot": 0
-          }
+          },
+          "seat": 0
         },
         {
           "t": 1.0,
@@ -12870,7 +12884,8 @@
           "scapula": {
             "protraction": -0.4,
             "upRot": 0
-          }
+          },
+          "seat": 1
         }
       ],
       "variations": [],
@@ -12940,8 +12955,8 @@
           "why": "The back of the body no longer holds the line.",
           "phase": "Hold",
           "pose": {
-            "hipFlex": 26,
-            "trunk": 16
+            "hipFlex": 15,
+            "trunk": 9.0
           },
           "detect": {
             "metric": "hipLine",
@@ -13404,7 +13419,7 @@
           "phase": "Hold",
           "pose": {
             "hipFlex": 26,
-            "trunk": 16
+            "trunk": 15.6
           },
           "detect": {
             "metric": "hipLine",
@@ -13602,7 +13617,7 @@
           "phase": "Hold",
           "pose": {
             "hipFlex": 26,
-            "trunk": 16
+            "trunk": 15.6
           },
           "detect": {
             "metric": "hipLine",

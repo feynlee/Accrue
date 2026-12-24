@@ -20,9 +20,9 @@ extension PlankLineStaging {
                 p.append(Plan.box(V(0, wallY - 0.05, 1.1), (1.9, 0.1, 2.2), .pad))
             case .pullBand:
                 let y = shoulderRef.y - Self.postAhead
-                p.append(Plan.box(V(0, y - 0.03, 0.55), (0.06, 0.06, 1.1), .metal))
-                p.append(Plan.box(V(0, y - 0.03, 0.01), (0.5, 0.4, 0.02), .dark))
-                p.append(Plan.ball(V(0, y + 0.005, Self.postHeight), 0.02, .metal))
+                p.append(Plan.box(V(Self.postSide, y - 0.03, 0.55), (0.06, 0.06, 1.1), .metal))
+                p.append(Plan.box(V(Self.postSide, y - 0.03, 0.01), (0.5, 0.4, 0.02), .dark))
+                p.append(Plan.ball(V(Self.postSide, y + 0.005, Self.postHeight), 0.02, .metal))
             case .footStraps(let post):
                 let y = 0.02
                 p += [Plan.rod(V(-0.6, y, Self.beam), V(post + 0.03, y, Self.beam), 0.03, .metal),
@@ -48,9 +48,9 @@ extension PlankLineStaging {
                     p += Self.cradle(mix(ankle, ball, 0.5), turn, V(-m * 0.1, 0.02, Self.beam))
                 }
             case .passDumbbell:
-                p += PushUpStaging.dumbbell(load(pose), along: V(0, 1, 0))
+                p += PushUpStaging.dumbbell(load(pose), along: loadAxis(pose))
             case .passKettlebell:
-                p += Plan.kettlebell(handle: load(pose), across: V(0, 1, 0), half: 0.075, toward: V(0, 0, -1))
+                p += Plan.kettlebell(handle: load(pose), across: loadAxis(pose), half: 0.075, toward: V(0, 0, -1))
             case .footLoop:
                 p += BandKit.pieces(footLoop(g, h))
             case .kneeLoop:
@@ -59,12 +59,11 @@ extension PlankLineStaging {
             case .pullBand:
                 for s in ["r", "l"] where share(pose, "free", s) > 0.5 {
                     guard let grip = inner.grips[s], let wrist = h["hand.\(s)"], let hand = g["hand.\(s)"] else { continue }
+                    // The fist holds the band itself.
                     let at = wrist + hand * grip.centre, axis = (hand * grip.across).unit
-                    p.append(Plan.rod(at - axis * 0.06, at + axis * 0.06, PushUpStaging.gripRadius, .dark))
-                    let tie = V(0, shoulderRef.y - Self.postAhead + 0.01, Self.postHeight)
-                    let away = at + (tie - at).unit * 0.13
-                    for m in [-1.0, 1.0] { p.append(Plan.rod(at + axis * (m * 0.06), away, 0.005, .dark)) }
-                    p += BandKit.pieces([away, tie])
+                    let tie = V(Self.postSide, shoulderRef.y - Self.postAhead + 0.01, Self.postHeight)
+                    let m = axis.dot(tie - at) < 0 ? -1.0 : 1.0
+                    p += BandKit.pieces([at - axis * (m * 0.07), at + axis * (m * 0.05), tie])
                 }
             case .platform, .foreBall, .foreWall:
                 break

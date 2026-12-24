@@ -42,9 +42,10 @@ struct PlankLineStaging: BodyStaging {
     /// The beam that carries the foot straps. A foot in a strap is this high.
     static let beam = PushUpStaging.beam, strapHeight = 0.3
     /// How far the weight is behind the hands, toward the feet, and how high its handle is.
-    static let loadBack = 0.17, dumbbellUp = PushUpStaging.dumbbellHeight, bellUp = PushUpStaging.bellHeight
+    static let loadBack = 0.18, dumbbellUp = PushUpStaging.dumbbellHeight, bellUp = PushUpStaging.bellHeight
     /// How far in front of the shoulders the low post of the band is, and the height of the band on it.
-    static let postAhead = 1.35, postHeight = 0.12
+    /// The post stands in front of the right shoulder, so the band goes past the arm and the head.
+    static let postAhead = 1.35, postHeight = 0.12, postSide = -0.34
 
     let body: Body3D
     let inner: PushUpStaging
@@ -147,6 +148,13 @@ struct PlankLineStaging: BodyStaging {
         return V((pose.angles["loadX"] ?? 0) / 100, inner.handsAt + handShift + Self.loadBack, bell ? Self.bellUp : Self.dumbbellUp)
     }
 
+    /// The handle of that weight, from its head end to its feet end. The head end points out a little, so
+    /// the wrist of the arm that crosses under the chest stays straight.
+    func loadAxis(_ pose: JointPose) -> V {
+        let a = max(-1, min(1, (pose.angles["loadX"] ?? 0) / 32)) * 26 * .pi / 180
+        return V(-sin(a), cos(a), 0)
+    }
+
     // MARK: A frame
 
     func frame(_ pose: JointPose) -> (body: BodyFrame, props: [PropPiece]) {
@@ -240,6 +248,7 @@ struct PlankLineStaging: BodyStaging {
         level.angles["roll"] = 0
         if flat > 0 { stand(pose, flat, at.z, &g, h) } else { inner.legs(level, planted, yaw, &g, h) }
         knees(pose, &g, h)
+        lift(planted, &g, h)
         h = body.place(g, root: root)
         for s in sides { arm(s, spots[s]!, elbows[s]!, pose, &g, h) }
         h = body.place(g, root: root)
@@ -269,6 +278,18 @@ struct PlankLineStaging: BodyStaging {
             let at = V(-m * value(pose, "footX", s, PushUpStaging.stance * 100) / 100, 0, toeHeight)
             body.plant(s, ankle: at - turn * (rToe - rAnkle), foot: turn, pole: (g["femur.\(s)"] ?? .identity) * Body3D.forward, &g, h)
             g["toes.\(s)"] = M.x(ProneLine.toesTip * (1 - flat))
+        }
+    }
+
+    /// A foot on its way through the air that would touch the floor: the knee bends more.
+    func lift(_ planted: [String: Double], _ g: inout [String: M], _ h: [String: V]) {
+        guard setup.base == .toes, let root = h["pelvis"] else { return }
+        for (s, down) in planted where down > 0 && down < 1 {
+            for _ in 0..<12 {
+                let now = body.place(g, root: root)
+                guard let toe = now["toes.\(s)"], let tip = body.tip("toes.\(s)", g, now), min(toe.z - 0.03, tip.z - 0.005) < 0 else { break }
+                for bone in body.floorBranch("shin.\(s)") { g[bone] = g[bone].map { M.x(3) * $0 } }
+            }
         }
     }
 
@@ -373,8 +394,9 @@ struct PlankLineStaging: BodyStaging {
         }
         if load > 0 {
             var out = start
-            body.hold(s, grip, at: self.load(pose), across: V(0, 1, 0), pole: thorax * V(m * 0.2, -1, 0.4), &out, h)
+            body.hold(s, grip, at: self.load(pose), across: loadAxis(pose), pole: thorax * V(-m * 0.4, -0.3, -1), &out, h)
             now = between(s, now, out, load, 0.05, start, h, quick: true)
+            if load < 1 { clear(s, &now, h) }
         } else if free + toe + hip + tap > 0, !onWall {
             clear(s, &now, h)
         }
@@ -413,8 +435,13 @@ struct PlankLineStaging: BodyStaging {
               let ea = ha["ulna.\(s)"], let eb = hb["ulna.\(s)"] else { return a }
         var out = start
         let part = quick ? 1 - pow(1 - t, 2.5) : t
-        let turn = body.part(from: ta, to: tb, share: part)
+        var turn = body.part(from: ta, to: tb, share: part)
         body.arm(s, wrist: mix(wa, wb, t) + V(0, 0, lift * sin(.pi * t)), hand: turn, pole: mix(ea, eb, t) - shoulder, &out, h)
+        if let ra = a["radius.\(s)"], let rb = b["radius.\(s)"], let now = out["radius.\(s)"] {
+            // The wrist bends from its one angle to the other, and never past them.
+            turn = now * body.part(from: ra.t * ta, to: rb.t * tb, share: part)
+            out["hand.\(s)"] = turn
+        }
         for f in 1...5 {
             // Each finger bone turns against the bone before it, so a fist closes and does not fold back.
             var (now, wasA, wasB) = (turn, ta, tb)

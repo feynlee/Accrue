@@ -8,6 +8,7 @@ import Foundation
 /// - `ref`: 1 in the posture that sets where the hands and the elbows are; the first one when missing.
 /// - `handX`, `elbowX`: how far they are from the middle line. `handBack`: how far the wrist or the
 ///   elbow is behind the shoulder, toward the head, in the `ref` posture.
+/// - `seat`: 1 when the hips rest on the floor; the arms then bend as much as they must.
 /// - `footUp`: 1 when the leg is off the floor and takes the angles of the keyframe.
 struct PlankSupineStaging: BodyStaging {
     typealias V = Body3D.V
@@ -86,7 +87,7 @@ struct PlankSupineStaging: BodyStaging {
     }
 
     func place(_ pose: JointPose) -> (g: [String: M], h: [String: V]) {
-        let rise: Double
+        var rise: Double
         if arms == .back {
             // The upper back lies on the bench.
             rise = PushUpStaging.root(near: 0) { deg in
@@ -101,6 +102,14 @@ struct PlankSupineStaging: BodyStaging {
                 return p.z < to.z ? -(far + to.z - p.z) : (p - to).length - far
             }
         }
+        let seat = min(1, max(0, pose.angles["seat"] ?? 0))
+        if seat > 0 {
+            let down = PushUpStaging.root(near: 0) { deg in
+                let (g, h) = turned(pose, deg)
+                return body.floorLow(["pelvis"], g, h) + Self.sink
+            }
+            rise += (down - rise) * seat
+        }
         var (g, h) = turned(pose, rise)
         let root = h["pelvis"] ?? V(0, 0, 0)
         guard arms != .back else { return (g, h) }
@@ -109,8 +118,13 @@ struct PlankSupineStaging: BodyStaging {
             let to = target(s, pose), fingers = Body3D.forward, up = Body3D.up
             let flat = body.pressWrist(press, at: V(0, 0, 0), fingers: fingers, normal: up)
             let wrist = arms == .hands ? to : to + (fingers * cos(dip) - up * sin(dip)) * fore
-            let pole = arms == .hands ? V(-m * 0.15, 1, 0.2) : to - mix(shoulder, wrist, 0.5)
-            body.press(s, press, at: V(wrist.x - flat.x, wrist.y - flat.y, 0), fingers: fingers, pole: pole, &g, h)
+            var pole = arms == .hands ? V(-m * 0.15, 1, 0.2) : to - mix(shoulder, wrist, 0.5)
+            for _ in 0..<12 {
+                body.press(s, press, at: V(wrist.x - flat.x, wrist.y - flat.y, 0), fingers: fingers, pole: pole, &g, h)
+                // A shoulder that comes down pushes the elbow out and not into the floor.
+                guard arms == .forearms, let elbow = body.place(g, root: root)["ulna.\(s)"], elbow.z < to.z - 0.004 else { break }
+                pole = pole + V(-m * 0.04, 0, 0.02)
+            }
         }
         h = body.place(g, root: root)
         return (g, h)
