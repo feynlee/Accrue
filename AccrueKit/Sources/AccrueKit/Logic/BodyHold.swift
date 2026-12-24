@@ -1258,6 +1258,9 @@ struct PlainStance: Sendable {
     /// The working side of a one-arm exercise, and where the other hand goes.
     private(set) var oneArm: String?
     private(set) var free = Free.hang
+    /// How far (degrees) the fingers of a hand on the lap turn in from the line of the thigh. The elbow is
+    /// out to the side, so a hand in line with the thigh bends far to the little finger.
+    private(set) var lapTurn = 0.0
     /// The staggered feet of a one-arm exercise done bent over, from where the feet stood.
     private(set) var stagger: [String: V] = [:]
     /// Where the ankles of a balanced body stand flat at the start: feet that lift off the
@@ -1270,6 +1273,7 @@ struct PlainStance: Sendable {
     init(body: Body3D, guide: HowToGuide, kinds: [PropKind], lift: Double) {
         self.lift = lift
         idle = body.flatHand(Self.freeSide(guide) ?? "l", spread: 1.0)
+        if guide.familyID == "overhead-press" { lapTurn = 24 }
         open = body.grip("l", radius: BenchStagings.openHand)
         let keys = guide.keyframes
         guard !keys.isEmpty else { return }
@@ -1617,7 +1621,8 @@ struct PlainStance: Sendable {
                 let top = V(0, 0, 1) - axis * axis.z
                 let up = top.length > 1e-6 ? top.unit : V(0, 0, 1)
                 let at = hip + (knee - hip) * 0.6 + up * Self.lapSkin
-                body.press(other, idle, at: at, fingers: axis, normal: up, pole: outward + V(0, 0, -0.3), &g, h)
+                let turn = lapTurn * .pi / 180, fingers = lapTurn == 0 ? axis : axis * cos(turn) - outward * sin(turn)
+                body.press(other, idle, at: at, fingers: fingers, normal: up, pole: outward + V(0, 0, -0.3), &g, h)
             }
         case .bench(let at):
             body.press(other, idle, at: at, fingers: forward, normal: V(0, 0, 1), pole: outward + forward * -0.3, &g, h)

@@ -200,7 +200,7 @@ extension TricepsStaging {
             for s in ["r", "l"] {
                 guard let shoulder = h["humerus.\(s)"], let elbow = h["ulna.\(s)"] else { return [] }
                 let along = (elbow - shoulder).unit, under = (V(0, 0, -1) + along * along.z).unit
-                let pad = mix(shoulder, elbow, 0.82) + under * 0.1 + V(s == "r" ? -0.02 : 0.02, 0, 0), beam = elbow + along * 0.02 + under * 0.17
+                let pad = mix(shoulder, elbow, 0.88) + under * 0.1 + V(s == "r" ? -0.02 : 0.02, 0, 0), beam = elbow + along * 0.02 + under * 0.17
                 p.append(Plan.box(pad, (0.12, 0.12, 0.05), z: under, .pad))
                 p.append(Plan.rod(pad + along * 0.03 + under * 0.03, beam, 0.015, .metal))
                 mid = mid + beam * 0.5

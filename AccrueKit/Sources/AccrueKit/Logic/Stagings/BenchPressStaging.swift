@@ -139,7 +139,8 @@ struct BenchPressStaging: BodyStaging {
         let radius = free ? BenchStagings.dumbbellHandle : Self.barRadius
         // With the palms to the face and the elbows wider than the hands, a bar lies at more of a
         // slant in the palm, or the wrist bends to the thumb.
-        let square = free ? (has("reverse") && has("squeeze") ? body.slant(Self.reverseSlant, from: 0) : 0) : has("reverse") ? body.slant(Self.reverseSlant, from: 0.5) : 0.5
+        let square = free ? (has("reverse") && has("squeeze") ? body.slant(Self.reverseSlant, from: 0) : 0) : has("reverse") ? body.slant(Self.reverseSlant, from: 0.5)
+            : has("wide") || has("guillotine") ? body.slant(FreeWeightPressStaging.wideSlant, from: 0.5) : 0.5
         guard let r = body.grip("r", radius: radius, square: square), let l = body.grip("l", radius: radius, square: square),
               let shoulder = body.head["humerus.l"] else { return nil }
         self.body = body
