@@ -21055,7 +21055,7 @@
           "why": "It moves the load to the lower back and takes the chest out of the press.",
           "pose": {
             "lumbar": -20,
-            "trunk": 6
+            "trunk": 12
           },
           "refs": [
             "ace-seatedchest"
@@ -21225,7 +21225,7 @@
           "why": "It moves the load to the lower back and takes the chest out of the press.",
           "pose": {
             "lumbar": -20,
-            "trunk": 6
+            "trunk": 12
           },
           "refs": [
             "ace-seatedchest"
@@ -21403,7 +21403,7 @@
           "why": "It moves the load to the lower back and takes the chest out of the press.",
           "pose": {
             "lumbar": -20,
-            "trunk": 6
+            "trunk": 12
           },
           "refs": [
             "ace-seatedchest"
@@ -21572,7 +21572,7 @@
           "why": "It moves the load to the lower back and takes the chest out of the press.",
           "pose": {
             "lumbar": -20,
-            "trunk": 6
+            "trunk": 12
           },
           "refs": [
             "ace-seatedchest"
@@ -21739,7 +21739,7 @@
           "why": "It moves the load to the lower back and takes the chest out of the press.",
           "pose": {
             "lumbar": -20,
-            "trunk": 6
+            "trunk": 12
           },
           "refs": [
             "ace-seatedchest"
@@ -21909,7 +21909,7 @@
           "why": "It moves the load to the lower back and takes the chest out of the press.",
           "pose": {
             "lumbar": -20,
-            "trunk": 6
+            "trunk": 12
           },
           "refs": [
             "ace-seatedchest"
@@ -22087,7 +22087,7 @@
           "why": "It moves the load to the lower back and takes the chest out of the press.",
           "pose": {
             "lumbar": -20,
-            "trunk": 6
+            "trunk": 12
           },
           "refs": [
             "ace-seatedchest"
@@ -22257,7 +22257,7 @@
           "why": "It moves the load to the lower back and takes the chest out of the press.",
           "pose": {
             "lumbar": -20,
-            "trunk": 6
+            "trunk": 12
           },
           "refs": [
             "ace-seatedchest"
@@ -22863,7 +22863,7 @@
           },
           "ankleDorsi": 10,
           "ankleDorsiL": -25,
-          "note": "Right hand beside the lower chest, palm up, elbow about 45° from the side; the trunk stays square.",
+          "note": "Right hand beside the lower chest, palm up, elbow about 45-60° from the side; the trunk stays square.",
           "refs": [
             "santana2007",
             "faigenbaum2009"
@@ -22917,7 +22917,7 @@
         },
         {
           "joint": "elbows",
-          "cue": "Elbow about 45° from your side, a little below the hand.",
+          "cue": "Elbow about 45-60° from your side, a little below the hand.",
           "why": "Less abduction lowers the load on the front of the shoulder and the rotator cuff.",
           "refs": [
             "noteboom2024"
@@ -22945,7 +22945,7 @@
           "id": "flare",
           "name": "Elbow flares out",
           "looks": "The elbow goes straight out to the side, level with the shoulder, with the hand at the chest.",
-          "fix": "Keep the elbow about 45° from the side, a little below the hand.",
+          "fix": "Keep the elbow about 45-60° from the side, a little below the hand.",
           "why": "Wide elbows load the front of the shoulder and the AC joint.",
           "pose": {
             "shoulderAbd": 65
@@ -26880,7 +26880,7 @@
           "why": "It moves the load to the lower back and takes the chest out of the press.",
           "pose": {
             "lumbar": -20,
-            "trunk": 6
+            "trunk": 12
           },
           "refs": [
             "ace-seatedchest"
@@ -27051,7 +27051,7 @@
           "why": "It moves the load to the lower back and takes the chest out of the press.",
           "pose": {
             "lumbar": -20,
-            "trunk": 6
+            "trunk": 12
           },
           "refs": [
             "ace-seatedchest"
@@ -30083,7 +30083,7 @@
           "why": "It moves the load to the lower back and takes the chest out of the press.",
           "pose": {
             "lumbar": -20,
-            "trunk": 6
+            "trunk": 12
           },
           "refs": [
             "ace-seatedchest"
@@ -30254,7 +30254,7 @@
           "why": "It moves the load to the lower back and takes the chest out of the press.",
           "pose": {
             "lumbar": -20,
-            "trunk": 6
+            "trunk": 12
           },
           "refs": [
             "ace-seatedchest"

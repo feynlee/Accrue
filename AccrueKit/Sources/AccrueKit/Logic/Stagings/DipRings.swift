@@ -24,6 +24,9 @@ struct DipRingStaging: BodyStaging {
     static let lowest = 0.1
     /// How far a ring or a handle's webbing leans off the arm, outward from the strap's line, in degrees.
     static let lean = 9.0
+    /// How much further a ring leans out when a forearm that tips back pushes it aside, and from which tip on
+    /// (sine of the angle). The forearms of the correct postures stay below it.
+    static let pushed = 16.0, tipped = 0.18
     /// Feet flat on the floor: they carry weight too, so the shoulders come further over the
     /// hands as the elbows bend. How far the ankles are in front of the hands.
     static let feetAhead = 0.02
@@ -102,7 +105,12 @@ struct DipRingStaging: BodyStaging {
             body.hold(s, grip, at: hold(s), across: across, pole: DipKit.pole(s, pose), &g, h)
             // The strap runs straight from the handle to the beam.
             let anchor = V(-m * Self.halfBeam, 0, Self.beam)
-            let up = M.y(-m * Self.lean) * (anchor - hold(s)).unit
+            var aside = Self.lean
+            let now = handles == .rings ? body.place(g, root: root) : [:]
+            if let elbow = now["ulna.\(s)"], let wrist = now["hand.\(s)"] {
+                aside += Self.pushed * max(0, min(1, ((elbow - wrist).unit.y - Self.tipped) / 0.08))
+            }
+            let up = M.y(-m * aside) * (anchor - hold(s)).unit
             let top: V
             switch handles {
             case .rings:

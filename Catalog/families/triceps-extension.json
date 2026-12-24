@@ -13057,7 +13057,7 @@
           "fix": "Keep your upper arm level beside your trunk.",
           "why": "The shoulder then swings the dumbbell and the triceps work less.",
           "pose": {
-            "shoulderFlex": 42
+            "shoulderFlex": 58
           },
           "phase": "Straight",
           "detect": {
@@ -13075,7 +13075,8 @@
           "fix": "Straighten your arm fully and stop for a moment.",
           "why": "The triceps work hardest in this last part.",
           "pose": {
-            "elbowFlex": 45
+            "elbowFlex": 45,
+            "shoulderAbd": 14
           },
           "phase": "Straight",
           "detect": {

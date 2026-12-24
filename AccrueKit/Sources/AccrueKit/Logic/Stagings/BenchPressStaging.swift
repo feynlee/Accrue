@@ -382,6 +382,9 @@ struct BenchPressStaging: BodyStaging {
         recline.restHead(&g, &h)
     }
 
+    /// How far hips that lift on a decline would pull the knees off their roller, in metres.
+    static let hookedShift = 0.035
+
     /// How far down the left arm is in an alternating press: its own elbow bend when the
     /// posture gives one, else it holds its weight up.
     func leftTravel(_ pose: JointPose) -> Double {
@@ -408,6 +411,10 @@ struct BenchPressStaging: BodyStaging {
             : roll != 0 ? recline.settle(pose, lift: 11 * rise) : recline.settleOnSkin(pose, lift: 11 * rise)
         if roll != 0 { rollOver(&g, &h, by: roll * Self.hipShare) }
         if let ballCentre { restHeadOnBall(&g, &h, centre: ballCentre) }
+        if recline.kind == .decline, rise > 0 {
+            // The knees stay hooked over the roller: the body goes with them when the hips lift.
+            for (bone, p) in h { h[bone] = p - recline.along * (Self.hookedShift * rise) }
+        }
         let root = h["pelvis"] ?? V(0, 0, 0)
         recline.plant(&g, h)
         let thorax = g["thorax"] ?? .identity

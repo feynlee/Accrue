@@ -3915,7 +3915,7 @@
       "id": "wide",
       "name": "Wide-grip pull-up",
       "match": "^wide grip pull",
-      "change": "Palms away, hands about 72 cm apart (about twice the width between the shoulder joints). The lats get more of the work, but the shoulder blades move less. Use it only without shoulder pain.",
+      "change": "Palms away, hands about 68 cm apart (almost twice the width between the shoulder joints). The lats get more of the work, but the shoulder blades move less. Use it only without shoulder pain.",
       "keyframes": [
         {
           "t": 0.0,
@@ -4095,7 +4095,7 @@
         }
       ],
       "setup": [
-        "Hands on the bar clearly wider than your shoulders, about 72 cm apart, palms away.",
+        "Hands on the bar clearly wider than your shoulders, about 68 cm apart, palms away.",
         "Hang with straight arms, legs straight and together.",
         "Pull your shoulders down before you bend your arms."
       ],
