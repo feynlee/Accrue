@@ -251,8 +251,8 @@ struct BenchUprightStaging: BodyStaging {
             }
         }
         if kneel {
-            // Tall kneeling: thighs upright, shins and toes on the floor.
-            for (key, value) in [("hipFlex", 0.0), ("kneeFlex", 95), ("hipFlexL", 0), ("kneeFlexL", 95), ("ankleDorsi", -30)] {
+            // Tall kneeling: thighs upright.
+            for (key, value) in [("hipFlex", 0.0), ("kneeFlex", 90), ("hipFlexL", 0), ("kneeFlexL", 90)] {
                 pose.angles[key] = value
             }
         }
@@ -280,7 +280,28 @@ struct BenchUprightStaging: BodyStaging {
         // Stand over the middle of the floor.
         guard let pelvis = p.h["pelvis"] else { return (p.g, p.h) }
         let shift = V(-pelvis.x, -pelvis.y, -(p.floor ?? 0))
+        if kneel {
+            let (g, root) = onKnees(p.g, p.h.mapValues { $0 + shift })
+            return (g, body.place(g, root: root))
+        }
         return (p.g, p.h.mapValues { $0 + shift })
+    }
+
+    /// The shared kneeling posture: the skin of the knees on the floor, the shins and insteps along it.
+    func onKnees(_ turns: [String: M], _ h: [String: V]) -> (g: [String: M], root: V) {
+        var g = turns
+        let root = h["pelvis"] ?? V(0, 0, 0)
+        guard let knee = h["shin.r"], let rKnee = body.head["shin.r"], let rAnkle = body.head["foot.r"] else { return (g, root) }
+        let pad = PostureStaging.kneePad + 0.005
+        let up = V(0, 0, pad - knee.z), placed = h.mapValues { $0 + up }
+        let shin = (rAnkle - rKnee).length, drop = pad - PostureStaging.instep
+        let back = V(0, (shin * shin - drop * drop).squareRoot(), -drop)
+        for s in ["r", "l"] {
+            guard let hip = placed["femur.\(s)"], let knee = placed["shin.\(s)"] else { continue }
+            let ankle = knee + back
+            body.plant(s, ankle: ankle, foot: M.x(PostureStaging.footOver), pole: (knee - (hip + ankle) * 0.5).unit, &g, placed)
+        }
+        return (g, root + up)
     }
 
     /// Side `s`'s hand beside the chest and at arms' length, on the press's line.

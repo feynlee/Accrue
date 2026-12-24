@@ -15,7 +15,7 @@ struct MachineAssistStaging: BodyStaging {
     static let tilt = 18.0
     /// How high the middle of a knee is above the pad it kneels on, and the ankle of the foot
     /// lying behind it on its instep; and how far that foot is turned over (degrees).
-    static let kneePad = 0.055, instep = 0.05, footOver = 172.0
+    static let kneePad = 0.076, instep = 0.071, footOver = 144.0
     /// The stack stands behind the body, where it does not hide it from the front.
     static let stackY = 0.95, stackHeight = 1.9
 

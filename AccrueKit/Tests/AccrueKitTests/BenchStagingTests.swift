@@ -259,8 +259,8 @@ struct BenchStagingTests {
                 // Both feet stay down; in a split stance the back heel is up, on the toes.
                 let toes = [try at(f, "toes.r").z, try at(f, "toes.l").z]
                 // On the balls of the feet in a suspension press (the toe joints a little higher);
-                // one foot lifted behind in the one-leg suspension press.
-                let ground = staging.load == .straps ? 0.075 : 0.05
+                // one foot lifted behind in the one-leg suspension press; kneeling, the toes lie on their backs.
+                let ground = staging.load == .straps ? 0.075 : staging.kneel ? 0.06 : 0.05
                 #expect(toes.min()! < ground && (staging.oneLeg || toes.max()! < 0.1), "\(id) toes \(toes)")
                 if let hold = holds.first { reach.append((hold.at - (try at(f, "humerus.r"))).length) }
             }

@@ -144,22 +144,30 @@ extension SquatStaging.Lifter {
         let u = pose.angles["path"] ?? 0
         if case .path(let path) = carry { carried = (path.point(u, body, grips, g, rel), path.mass) }
         var stood = g
-        let kneels = LegMoves.value(pose, "kneelR") > 0 || LegMoves.value(pose, "kneelL") > 0
-        let knee = min(kneels ? 120 : 180, pose.angles["kneeFlex"] ?? 0)
+        let down = LegMoves.value(pose, "kneelR") > 0 || LegMoves.value(pose, "kneelL") > 0
+        let knee = min(down ? 120 : 180, pose.angles["kneeFlex"] ?? 0)
         let rootS = body.stand(&stood, on: prints, knee: knee, kneeTurn: turnout, load: carried, sitBack: sitBack)["pelvis"] ?? V(0, 0, 0)
 
         let shin = (body.head["foot.r"].flatMap { a in body.head["shin.r"].map { (a - $0).length } }) ?? 0.42
-        // The skin under a kneeling shin is a little below the shared measures on this model.
-        let pad = PostureStaging.kneePad + 0.022, instep = PostureStaging.instep + 0.025
+        let instep = PostureStaging.instep
+        /// How far a side kneels, 0 to 1.
+        func kneels(_ side: String) -> Double { min(1, max(0, LegMoves.value(pose, side == "r" ? "kneelR" : "kneelL"))) }
+        let most = max(kneels("r"), kneels("l"))
+        // How far the hips sit back behind a knee that is down.
+        var sat = 0.0
+        for s in ["r", "l"] where kneels(s) >= 0.999 {
+            if let hip = rel["femur.\(s)"], let knee = rel["shin.\(s)"] { sat = max(sat, hip.y - knee.y) }
+        }
+        let pad = PostureStaging.kneeHeight(back: sat)
         let back = max(0.05, shin * shin - pow(pad - instep, 2)).squareRoot()
-        // The hips over the kneeling knees, as far as the legs kneel.
-        var sum = V(0, 0, 0), weight = 0.0, most = 0.0
+        // The hips over the kneeling knees, as far as the legs kneel. A knee on its way up or down hardly
+        // counts beside one that is down, so that one stays on the floor.
+        var sum = V(0, 0, 0), weight = 0.0
         for f in prints {
-            let k = min(1, max(0, LegMoves.value(pose, f.side == "r" ? "kneelR" : "kneelL")))
+            let k = max(0, kneels(f.side) - 0.8 * most)
             guard k > 0, let kneeRel = rel["shin.\(f.side)"] else { continue }
             sum = sum + (V(f.ankle.x, f.ankle.y, pad) - kneeRel) * k
             weight += k
-            most = max(most, k)
         }
         var root = rootS
         if weight > 0 { root = rootS + (sum * (1 / weight) - rootS) * most }
@@ -184,7 +192,7 @@ extension SquatStaging.Lifter {
         for f in prints {
             // Rolled all the way back, the legs stay as the angles hold them, the feet in the air.
             if roll >= 0.999 { continue }
-            let k = min(1, max(0, LegMoves.value(pose, f.side == "r" ? "kneelR" : "kneelL")))
+            let k = kneels(f.side)
             let m = f.side == "r" ? 1.0 : -1.0, a = (turnout + LegMoves.sitKnees * sit + LegMoves.halfKneel * most * (1 - k) + inward) * .pi / 180
             let stand = f.ankle + V(0, 0, lift[f.side] ?? 0)
             let kneel = V(f.ankle.x, f.ankle.y + back, instep)
@@ -193,7 +201,10 @@ extension SquatStaging.Lifter {
             if roll > 0, let free = h["foot.\(f.side)"] { ankle = ankle + (free - ankle) * roll }
             let foot = M.x(PostureStaging.footOver * k) * f.turn
             // Sitting with the feet flat and close, the knees point up more than out.
-            let pole = V(-m * sin(a) * (1 - k), -cos(a) * (1 - k) - k, LegMoves.sitUp * sit - k).unit
+            let swing = V(-m * sin(a) * (1 - k), -cos(a) * (1 - k) - k, LegMoves.sitUp * sit - k).unit
+            // A knee that kneels stays on its place while the hips sit back: it does not slide in or sink.
+            let down = ((h["shin.\(f.side)"] ?? ankle) - ((h["femur.\(f.side)"] ?? ankle) + ankle) * 0.5).unit
+            let pole = (swing * (1 - k * k) + down * (k * k)).unit
             body.plant(f.side, ankle: ankle, foot: foot, pole: pole, &g, h)
             g["toes.\(f.side)"] = foot
         }
