@@ -237,7 +237,7 @@ struct CalfToesStaging: BodyStaging {
                 if let hand = g["hand.\(s)"] { for (bone, _) in grip.turns { g[bone] = hand } }
             }
             h = body.place(g, root: root)
-            if let r = h["toes.r"], let l = h["toes.l"], let ankle = h["foot.r"], let turn = g["foot.r"] {
+            if let r = h["toes.r"], let l = h["toes.l"], let turn = g["foot.r"] {
                 // The plate lies on the front of both feet and turns with them.
                 let ball = (r + l) * 0.5, sole = turn * V(0, 0, 1)
                 // The top of the foot slopes down to the toes.
