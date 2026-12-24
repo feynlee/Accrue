@@ -2,7 +2,7 @@ import Foundation
 import Testing
 @testable import AccrueKit
 
-/// The wrists of the row, squat, deadlift, press, dip, pull-up and triceps demos: near straight under a load (KEY-POSES.md, "Wrists and handles"),
+/// The wrists of the row, squat, deadlift, press, dip, pull-up and triceps and calf raise demos: near straight under a load (KEY-POSES.md, "Wrists and handles"),
 /// and the tools that keep them so.
 struct WristTests {
     typealias V = Body3D.V
@@ -73,9 +73,9 @@ struct WristTests {
         return bones.flatMap { body.floorSkin($0, g, h) }.map(\.z).min() ?? .infinity
     }
 
-    static let corrected: Set<String> = ["row", "squat", "deadlift", "bench-press", "dip", "pull-up", "triceps-extension", "overhead-press"]
+    static let corrected: Set<String> = ["row", "squat", "deadlift", "bench-press", "dip", "pull-up", "triceps-extension", "overhead-press", "calf-raise"]
 
-    /// No shown row, squat, deadlift, press, dip, pull-up or triceps extension bends a wrist far to a side. The empty hand on the thigh of a one-arm row,
+    /// No shown row, squat, deadlift, press, dip, pull-up, triceps extension or calf raise bends a wrist far to a side. The empty hand on the thigh of a one-arm row,
     /// and the hands cupped round a dumbbell's head or a landmine, may bend more to the little finger.
     @Test func noWristBendsFarToASide() throws {
         for ex in catalog.exercises where !ex.hidden && !ex.demoPending && Self.corrected.contains(ex.familyID ?? "") {
@@ -105,6 +105,7 @@ struct WristTests {
         ("dumbbell front rack", ["2966", "9690"], 20, 20),
         ("lever squat", ["1039", "1875"], 22, 33),
         ("handles on a line", ["1003", "1717", "3770", "3786"], 27, 33),
+        ("calf raise weights", ["0605", "0400", "1379", "1380", "1381", "0417", "0108"], 30, 33),
         ("deadlift handles", ["0300", "0811", "4105", "4842", "1459", "3652", "4403", "1535", "1544"], 34, 25),
         ("cable presses", ["0151", "2144", "11764", "4010"], 23, 20),
         ("lever presses", ["1029", "1195", "1301"], 30, 25),
@@ -364,7 +365,7 @@ struct WristTests {
 
     /// The band of the band squats and deadlifts is clear of the thigh in every posture.
     @Test func bandsStayOutOfTheThighs() throws {
-        for id in ["0784", "1004", "4186", "7203", "6558", "4618", "3771"] {
+        for id in ["0784", "1004", "4186", "7203", "6558", "4618", "3771", "0894", "0973", "0999"] {
             for p in try postures(id) {
                 let g = p.frame.rotations.mapValues { M($0) }, h = p.frame.heads.mapValues { V($0) }
                 for piece in p.props where piece.finish == .accent && piece.shape == .cylinder && piece.size[0] < 0.02 {

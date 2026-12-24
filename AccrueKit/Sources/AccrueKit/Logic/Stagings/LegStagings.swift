@@ -8,7 +8,7 @@ enum LegStagings {
         switch guide.familyID {
         case "squat" where WallSitStaging.subtypes.contains(SquatSetup.base(guide.subtypeID) ?? ""): return WallSitStaging(guide, body)
         case "squat", "back-extension": return SquatStaging(guide, body)
-        case "calf-raise": return guide.subtypeID == "seated" ? SeatedCalfRaiseStaging(guide, body) : CalfRaiseStaging(guide, body)
+        case "calf-raise": return CalfStagings.make(guide, body)
         case "lunge-split-squat": return LungeStaging(guide, body)
         case "step-up": return guide.subtypeID == "lateral" ? SideStepUpStaging(guide, body) : StepUpStaging(guide, body)
         case "single-leg-squat": return SingleLegSquatStaging(guide, body)
@@ -1251,96 +1251,6 @@ struct WallSitStaging: BodyStaging {
             for i in ring.indices { props.append(PropPlan.rod(ring[i], ring[(i + 1) % ring.count], 0.009, .accent)) }
         }
         return (body.made(g, h, floor: 0), props)
-    }
-}
-
-// MARK: - Standing calf raise
-
-/// A standing calf raise: the balls of the feet on the edge of a low step (or on the floor),
-/// the heels dropping below it and rising as far as the keyframes point the ankles. The body
-/// stays long and goes straight up and down over the balls of the feet. On one leg it is the
-/// right foot that stands, under the middle of the body, with the left held up behind.
-struct CalfRaiseStaging: BodyStaging {
-    typealias V = Body3D.V
-    typealias M = Body3D.M
-
-    static let stepHeight = 0.1
-
-    let body: Body3D
-    let carry: LegLoad
-    let feet: [LegFootprint]
-    let grips: [String: HandGrip]
-    /// With no step under the toes the heels stop at the floor.
-    let onFloor: Bool
-    /// On the right leg alone.
-    let single: Bool
-    let kinds: [PropKind]
-    let fixed: [PropPiece]
-
-    init?(_ guide: HowToGuide, _ body: Body3D) {
-        guard guide.subtypeID == nil, let carry = Self.carry(for: guide), let grips = carry.grips(body),
-              let hip = body.head["femur.l"] else { return nil }
-        self.body = body
-        self.carry = carry
-        self.grips = grips
-        onFloor = guide.exerciseName.contains("floor")
-        single = !LegLoad.words(guide).isDisjoint(with: ["single", "one"])
-        let top = onFloor ? 0 : Self.stepHeight
-        feet = single ? [body.footprint("r", x: -0.035, y: 0, turnout: 6, floor: top)].compactMap { $0 }
-            : [("r", -1.0), ("l", 1.0)].compactMap { body.footprint($0.0, x: $0.1 * (hip.x + 0.015), y: 0, turnout: 8, floor: top) }
-        guard feet.count == (single ? 1 : 2) else { return nil }
-        var pieces: [PropPiece] = []
-        if !onFloor {
-            // The step's edge is just behind the balls of the feet, so the heels hang free.
-            let edge = feet.map(\.ball.y).reduce(0, +) / Double(feet.count) + 0.035
-            pieces.append(PropPlan.box(V(0, edge - 0.15, top / 2), (0.6, 0.3, top), .wood))
-        }
-        fixed = pieces
-        kinds = carry.kinds + (onFloor ? [] : [.step])
-    }
-
-    static func carry(for guide: HowToGuide) -> LegLoad? {
-        let words = LegLoad.words(guide)
-        var plain: Set<String> = ["standing", "calf", "calves", "raise", "raises", "v", "2", "pulse"]
-        func only(_ more: String...) -> Bool { words.isSubset(of: plain.union(more)) }
-        // "single leg" or "one leg", off a step or on the floor.
-        if words.isSuperset(of: ["single", "leg"]) || words.isSuperset(of: ["one", "leg"]) {
-            guard guide.equipment != "barbell" else { return nil }
-            plain.formUnion(["single", "one", "leg", "off", "step"])
-        }
-        switch guide.equipment {
-        case nil: return only("bodyweight", "elevated", "on", "a", "staircase", "floor") ? .free : nil
-        case "dumbbell": return only("dumbbell") ? .sides : nil
-        case "barbell": return only("barbell", "leg", "floor") ? .back : nil
-        default: return nil
-        }
-    }
-
-    /// The body, and where its weights are.
-    func solve(_ pose: JointPose) -> (frame: BodyFrame, held: [V]) {
-        var pose = pose
-        carry.ready(&pose)
-        // The leg that does not stand is folded up behind.
-        if single { pose.angles.merge(["kneeFlexL": 75, "hipFlexL": 0, "ankleDorsiL": -10]) { $1 } }
-        var g = body.rotations(pose)
-        let carried = carry.load(g, body.place(g, root: V(0, 0, 0)))
-        // The keyframes' ankle angle tips the foot about its ball: heel under the step's level
-        // at the stretch, high above it at the top.
-        let point = -(pose.angles["ankleDorsi"] ?? 0)
-        // The weight stays over the front of the feet, a little further forward as the ankles
-        // come up over the toes, so the body rises straight instead of rocking.
-        let over = feet.map(\.ball.y).reduce(0, +) / Double(feet.count) + 0.03 - 0.05 * min(1, max(0, (point + 15) / 55))
-        var h = body.stand(&g, on: feet, knee: pose.angles["kneeFlex"] ?? 0, kneeTurn: 8,
-                           heel: onFloor ? max(0, point) : point, load: carried, over: over)
-        let root = h["pelvis"] ?? V(0, 0, 0)
-        let held = carry.take(body, grips, at: carried.map { root + $0.at }, &g, h)
-        h = body.place(g, root: root)
-        return (body.made(g, h, floor: 0), held)
-    }
-
-    func frame(_ pose: JointPose) -> (body: BodyFrame, props: [PropPiece]) {
-        let (frame, held) = solve(pose)
-        return (frame, carry.props(held))
     }
 }
 

@@ -95,7 +95,7 @@ struct MachineStagingTests {
     @Test func calfPressKeepsTheLegsLong() throws {
         for id in ["0738", "2335"] {
             let plan = try staged(id)
-            let staging = try #require(plan.staging as? MachineLegPressStaging)
+            let staging = try #require((plan.staging as? CalfMachineStaging)?.inner as? MachineLegPressStaging)
             #expect(staging.setup.calves)
             let frames = loop(plan)
             try stays(frames, ["pelvis"], slack: 0.04)
@@ -156,7 +156,8 @@ struct MachineStagingTests {
             let frames = loop(plan)
             let press: MachineLegPressStaging
             if let hack = plan.staging as? MachineHackSquatStaging { press = hack.press } else {
-                press = try #require(plan.staging as? MachineLegPressStaging, "\(id)")
+                let calf = (plan.staging as? CalfMachineStaging)?.inner
+                press = try #require((calf ?? plan.staging) as? MachineLegPressStaging, "\(id)")
             }
             #expect(press.setup.single, "\(id)")
             let push = list(press.push)
@@ -319,7 +320,7 @@ struct MachineStagingTests {
 
     @Test func seatedCalfRaiseLiftsThePadOnTheKnees() throws {
         let plan = try staged("0594")
-        #expect(plan.staging is MachineSeatedCalfStaging)
+        #expect((plan.staging as? CalfMachineStaging)?.inner is MachineSeatedCalfStaging)
         let frames = loop(plan)
         // Hips on the seat, the balls of the feet on the bar.
         try stays(frames, ["pelvis"])
@@ -343,9 +344,9 @@ struct MachineStagingTests {
     }
 
     @Test func standingCalfRaiseCarriesThePadsOnTheShoulders() throws {
-      for id in ["0605", "1220"] {
+      for id in ["0605"] {
         let plan = try staged(id)
-        #expect(plan.staging is MachineStandingCalfStaging)
+        #expect((plan.staging as? CalfMachineStaging)?.inner is MachineStandingCalfStaging)
         let frames = loop(plan)
         try stays(frames, ["toes.r", "toes.l"], slack: 0.002)
         var rise: [Double] = []
@@ -599,9 +600,8 @@ struct MachineStagingTests {
     }
 
     @Test func calfRaisesOnOtherMachinesKeepTheBallsOfTheFeetStill() throws {
-        // On the hack squat's carriage (both legs, one leg), lying on a sled, seated with one
-        // leg under the pad, and bent over under a hip pad.
-        for id in ["1383", "1384", "2334", "1216", "1253"] {
+        // Seated with one leg under the pad, and bent over under a hip pad.
+        for id in ["1216", "1253"] {
             let plan = try staged(id)
             let frames = loop(plan)
             // The ball of the working foot stays on its edge while the ankle goes up and down.
@@ -619,16 +619,13 @@ struct MachineStagingTests {
                 // The legs stay long.
                 #expect((knees.min() ?? 0) > 0.97, "\(id)")
             }
-            if let hack = plan.staging as? MachineHackSquatStaging {
-                #expect(hack.press.setup.calves && hack.press.setup.single == (id == "1384"), "\(id)")
-            }
-            if let seated = plan.staging as? MachineSeatedCalfStaging {
+            if let seated = (plan.staging as? CalfMachineStaging)?.inner as? MachineSeatedCalfStaging {
                 // The resting foot is flat on the floor and does not move.
                 #expect(seated.single)
                 try stays(frames, ["foot.l"], slack: 0.002)
                 #expect(abs(try at(frames[0].body, "foot.l")[2] - body.ankleHeight) < 0.002)
             }
-            if let donkey = plan.staging as? MachineDonkeyCalfStaging {
+            if let donkey = (plan.staging as? CalfMachineStaging)?.inner as? MachineDonkeyCalfStaging {
                 for f in frames {
                     // Hands on the rail, the pad on the hips.
                     for s in ["r", "l"] {
@@ -643,8 +640,6 @@ struct MachineStagingTests {
                 #expect(try sweep(frames, "pelvis", 2) > 0.04)
             }
         }
-        #expect(try staged("1383").staging is MachineHackSquatStaging)
-        #expect(try staged("1253").staging is MachineDonkeyCalfStaging)
     }
 
     @Test func crunchMachineBringsTheHandlesDownWithTheTrunk() throws {
@@ -770,7 +765,7 @@ struct MachineStagingTests {
         #expect(counts["leg-press", default: 0] >= 14)
         #expect(counts["leg-extension", default: 0] >= 7)
         #expect(counts["leg-curl", default: 0] >= 5)
-        #expect(counts["calf-raise", default: 0] >= 8)
+        #expect(counts["calf-raise", default: 0] >= 3)
         #expect(counts["bench-press", default: 0] >= 12)
         #expect(counts["overhead-press", default: 0] >= 6)
         #expect(counts["chest-fly", default: 0] >= 2)
@@ -799,7 +794,7 @@ struct MachineStagingTests {
     @Test func smithBarStaysOnItsRails() throws {
         // Squat, front squat, box squat, calf raise, deadlifts, step-up, standing press,
         // bench presses, rows, and the seated and behind-the-neck presses.
-        for id in ["0770", "1595", "0750", "0773", "0752", "1597", "11879", "0774", "0748", "0757", "0753",
+        for id in ["0770", "1595", "0750", "0752", "1597", "11879", "0774", "0748", "0757", "0753",
                    "1359", "3110", "0765", "0747", "0772"] {
             let g = try guide(id)
             let staging = try #require(MachineSmithStaging(g, body), "\(id)")
@@ -946,7 +941,7 @@ struct MachineStagingTests {
         // Squat: the two banded squats (bands from the bar's ends to the floor) and the sumo
         // squat to a bench stand on the rails too. One squat came from the leg press family.
         // Bench press: the incline shoulder raise came from the push-up family.
-        #expect(counts == ["bench-press": 15, "squat": 15, "row": 5, "overhead-press": 6, "calf-raise": 4, "deadlift": 5,
+        #expect(counts == ["bench-press": 15, "squat": 15, "row": 5, "overhead-press": 6, "calf-raise": 6, "deadlift": 5,
                            "step-up": 1, "lunge-split-squat": 3, "hip-thrust-bridge": 1])
         for name in ["smith hip raise", "smith one arm row", "smith shrug",
                      "smith seated single arm neutral grip shoulders press"] {

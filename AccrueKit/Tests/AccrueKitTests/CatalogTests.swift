@@ -96,6 +96,7 @@ import Testing
         let shown = Set(Self.catalog.exercises.filter { !$0.demoPending }.compactMap(\.familyID))
         #expect(shown == [
             "bench-press",
+            "calf-raise",
             "deadlift",
             "dip",
             "face-pull",

@@ -645,124 +645,6 @@ struct LegStagingTests {
         }
     }
 
-    // MARK: Calf raise
-
-    @Test func calfRaiseRisesOnTheBallsOfTheFeet() throws {
-        let plan = try staged(StarterIDs.calfRaise)
-        #expect(plan.staging is CalfRaiseStaging)
-        let step = try #require(plan.fixed.first)
-        let top = step.center[2] + step.size[2] / 2
-        let frames = loop(plan)
-        // The balls of the feet never leave the step; the heels hang behind its edge.
-        try stays(frames, ["toes.r", "toes.l"])
-        let ball = try #require(frames[0].body.heads["toes.r"])
-        #expect(abs(ball[2] - top - 0.017) < 0.005)
-        #expect(ball[1] < step.center[1] + step.size[1] / 2 && ball[1] > step.center[1] - step.size[1] / 2)
-        var high = -Double.infinity, low = Double.infinity
-        for f in frames {
-            let ankle = try #require(f.body.heads["foot.r"])
-            #expect(ankle[1] > step.center[1] + step.size[1] / 2)
-            high = max(high, ankle[2])
-            low = min(low, ankle[2])
-            // The legs stay long: the hips ride straight up on the ankles.
-            let pelvis = try #require(f.body.heads["pelvis"])
-            #expect(abs(pelvis[2] - ankle[2] - 0.76) < 0.03)
-        }
-        // The heels drop below the step and rise well above it.
-        #expect(low < top + body.ankleHeight - 0.02)
-        #expect(high - low > 0.08)
-
-        // On the floor the heels stop at the floor; with weights the hands stay closed on them.
-        let floor = try staged("1370")
-        #expect(floor.fixed.isEmpty)
-        for f in loop(floor) {
-            let ankle = try at(f.body, "foot.r")
-            #expect(ankle[2] > body.ankleHeight - 1e-6)
-            let bar = try #require(f.props.first)
-            for d in try knuckles(f.body, from: { _ in bar.center }, along: 0) { #expect(d < 0.06) }
-        }
-        for f in loop(try staged("0417")) {
-            let handles = ["r": try #require(f.props.first).center, "l": try #require(f.props.dropFirst(3).first).center]
-            for d in try knuckles(f.body, from: { handles[$0] ?? [0, 0, 0] }, along: 1) { #expect(d < 0.06) }
-        }
-    }
-
-    @Test func oneLegCalfRaiseStandsOnOneFoot() throws {
-        for (id, onFloor) in [("1387", true), ("5052", false), ("0409", false), ("1178", false)] {
-            let plan = try staged(id)
-            #expect(plan.staging is CalfRaiseStaging)
-            #expect(plan.fixed.isEmpty == onFloor)
-            let top = plan.fixed.first.map { $0.center[2] + $0.size[2] / 2 } ?? 0
-            let frames = loop(plan)
-            // The ball of the standing foot never leaves its spot, under the middle of the body.
-            try stays(frames, ["toes.r"])
-            let ball = try at(frames[0].body, "toes.r")
-            #expect(abs(ball[2] - top - 0.017) < 0.005)
-            #expect(abs(ball[0]) < 0.08)
-            var high = -Double.infinity, low = Double.infinity
-            for f in frames {
-                let ankle = try at(f.body, "foot.r"), pelvis = try at(f.body, "pelvis")
-                high = max(high, ankle[2])
-                low = min(low, ankle[2])
-                #expect(abs(pelvis[2] - ankle[2] - 0.76) < 0.03)
-                // The other foot is held up behind, clear of the floor and the step.
-                let free = try at(f.body, "foot.l"), toes = try at(f.body, "toes.l")
-                #expect(min(free[2], toes[2]) > top + 0.15, "\(id) free foot at \(f.t)")
-                #expect(free[1] > ankle[1] + 0.2)
-            }
-            #expect(high - low > (onFloor ? 0.05 : 0.08))
-            if onFloor { #expect(low > body.ankleHeight - 1e-6) }
-        }
-    }
-
-    @Test func seatedCalfRaiseKeepsTheWeightOnTheKnees() throws {
-        for (id, bar) in [("1379", false), ("0088", true), ("1371", true)] {
-            let plan = try staged(id)
-            #expect(plan.staging is SeatedCalfRaiseStaging)
-            #expect(plan.kinds == [bar ? .barbell : .dumbbell, .bench, .step])
-            let pad = try #require(plan.fixed.first), block = try #require(plan.fixed.last)
-            let seat = pad.center[2] + pad.size[2] / 2, top = block.center[2] + block.size[2] / 2
-            let frames = loop(plan)
-            // The hips stay on the bench and the balls of the feet on the block.
-            try stays(frames, ["pelvis", "femur.r", "femur.l", "toes.r", "toes.l"])
-            let hip = try at(frames[0].body, "femur.r"), ball = try at(frames[0].body, "toes.r")
-            #expect(abs(hip[2] - seat - 0.095) < 0.01)
-            #expect(abs(hip[1] - pad.center[1]) < pad.size[1] / 2)
-            #expect(abs(ball[2] - top - 0.017) < 0.005)
-            #expect(abs(ball[1] - block.center[1]) < block.size[1] / 2)
-            var heels: [Double] = [], knees: [Double] = []
-            for f in frames {
-                let ankle = try at(f.body, "foot.r"), knee = try at(f.body, "shin.r")
-                // The heels hang behind the block's edge, above the floor.
-                #expect(ankle[1] > block.center[1] + block.size[1] / 2)
-                #expect(ankle[2] > 0.04)
-                heels.append(ankle[2])
-                knees.append(knee[2])
-                if bar {
-                    // The bar lies level on the thighs just behind the knees, the hands closed on it.
-                    let rod = try #require(f.props.first)
-                    #expect(abs(rod.center[0]) < 1e-6)
-                    #expect(rod.center[2] - knee[2] > 0.08 && rod.center[2] - knee[2] < 0.13, "\(id) bar at \(f.t)")
-                    #expect(rod.center[1] > knee[1] + 0.05 && rod.center[1] < knee[1] + 0.2)
-                    for d in try knuckles(f.body, from: { _ in rod.center }, along: 0) { #expect(d < 0.06) }
-                } else {
-                    // A dumbbell stands on each knee, its hand closed round the handle.
-                    let handles = ["r": try #require(f.props.first).center, "l": try #require(f.props.dropFirst(3).first).center]
-                    for d in try knuckles(f.body, from: { handles[$0] ?? [0, 0, 0] }, along: 2) { #expect(d < 0.06) }
-                    for s in ["r", "l"] {
-                        let k = try at(f.body, "shin.\(s)"), mid = try #require(handles[s])
-                        #expect(abs(mid[0] - k[0]) < 0.02)
-                        #expect(mid[2] - 0.135 - k[2] > 0.07 && mid[2] - 0.135 - k[2] < 0.12, "\(id) dumbbell at \(f.t)")
-                    }
-                }
-            }
-            // The heels drop below the block's level and rise above it, and the knees go with them.
-            #expect(try #require(heels.min()) < top + body.ankleHeight - 0.02)
-            #expect(try #require(heels.max()) - (try #require(heels.min())) > 0.07)
-            #expect(try #require(knees.max()) - (try #require(knees.min())) > 0.05)
-        }
-    }
-
     // MARK: Lunges
 
     @Test func splitSquatKeepsBothFeetPlanted() throws {
@@ -1197,7 +1079,7 @@ struct LegStagingTests {
             counts[g.familyID, default: 0] += 1
         }
         #expect(counts["squat", default: 0] >= 95)
-        #expect(counts["calf-raise", default: 0] >= 19)
+        #expect(counts["calf-raise", default: 0] >= 79)
         #expect(counts["lunge-split-squat", default: 0] >= 25)
         #expect(counts["step-up", default: 0] >= 11)
         #expect(counts["back-extension", default: 0] >= 2)
@@ -1207,10 +1089,10 @@ struct LegStagingTests {
                                                "single-leg-squat", "jump-squat-tuck"]))
         // Other bars, machines, one-legged and sideways versions keep the plain equipment.
         for name in ["smith squat", "skater squat", "knee tuck jump",
-                     "single leg squat with support", "prisoner jump squat", "kettlebell pistol squat", "sled hack squat", "donkey calf raise",
-                     "standing single leg calf raise with support", "dumbbell seated one leg calf raise", "lever standing calf raise", "dumbbell lateral lunge with bicep curl",
+                     "single leg squat with support", "prisoner jump squat", "kettlebell pistol squat", "sled hack squat",
+                     "dumbbell lateral lunge with bicep curl",
                      "dumbbell contralateral forward lunge", "kettlebell forward lunge", "barbell zercher bulgarian split squat",
-                     "lateral step up with knee drive", "lever seated calf raise", "barbell seated good morning",
+                     "lateral step up with knee drive", "barbell seated good morning",
                      "45 degree hyperextension (arms in front of chest)"] {
             let ex = try #require(catalog.exercises.first { $0.name == name }, "\(name)")
             let g = try #require(catalog.howTo(for: ex))

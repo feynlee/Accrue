@@ -606,7 +606,7 @@
  "0088": {
   "family": "calf-raise",
   "name": "barbell seated calf raise",
-  "subtype": "seated",
+  "subtype": "seated-barbell",
   "equipment": "barbell",
   "mods": {
    "position": "seated"
@@ -773,7 +773,8 @@
   "equipment": "barbell",
   "mods": {
    "position": "standing"
-  }
+  },
+  "subtype": "barbell"
  },
  "0109": {
   "family": "triceps-extension",
@@ -800,7 +801,8 @@
   "equipment": "barbell",
   "mods": {
    "position": "standing"
-  }
+  },
+  "subtype": "rocking"
  },
  "0112": {
   "family": "woodchop-rotation",
@@ -2798,7 +2800,7 @@
  "0400": {
   "family": "calf-raise",
   "name": "dumbbell seated one leg calf raise",
-  "subtype": "seated",
+  "subtype": "seated-dumbbell-single",
   "equipment": "dumbbell",
   "mods": {
    "position": "seated",
@@ -2875,7 +2877,8 @@
   "equipment": "dumbbell",
   "mods": {
    "side": "single"
-  }
+  },
+  "subtype": "dumbbell-single"
  },
  "0410": {
   "family": "lunge-split-squat",
@@ -2938,7 +2941,8 @@
   "equipment": "dumbbell",
   "mods": {
    "position": "standing"
-  }
+  },
+  "subtype": "dumbbell"
  },
  "0418": {
   "family": "biceps-curl",
@@ -4016,7 +4020,7 @@
  "0594": {
   "family": "calf-raise",
   "name": "lever seated calf raise",
-  "subtype": "seated",
+  "subtype": "seated-machine",
   "equipment": "machine",
   "mods": {
    "position": "seated"
@@ -4109,7 +4113,8 @@
   "equipment": "machine",
   "mods": {
    "position": "standing"
-  }
+  },
+  "subtype": "standing-machine"
  },
  "0606": {
   "family": "row",
@@ -4781,7 +4786,8 @@
   "equipment": "dumbbell",
   "mods": {
    "side": "single"
-  }
+  },
+  "subtype": "on-dumbbell"
  },
  "0728": {
   "family": "leg-extension",
@@ -4832,7 +4838,8 @@
  "0738": {
   "family": "calf-raise",
   "name": "sled 45° calf press",
-  "equipment": "machine"
+  "equipment": "machine",
+  "subtype": "press-sled"
  },
  "0739": {
   "family": "leg-press",
@@ -5002,7 +5009,7 @@
  "0763": {
   "family": "calf-raise",
   "name": "smith reverse calf raises",
-  "subtype": "tibialis",
+  "subtype": "tibialis-smith",
   "equipment": "smith-machine"
  },
  "0764": {
@@ -5073,7 +5080,8 @@
   "equipment": "smith-machine",
   "mods": {
    "position": "standing"
-  }
+  },
+  "subtype": "smith"
  },
  "0774": {
   "family": "overhead-press",
@@ -5369,7 +5377,7 @@
  "0833": {
   "family": "calf-raise",
   "name": "weighted donkey calf raise",
-  "subtype": "donkey",
+  "subtype": "donkey-weighted",
   "equipment": "weighted"
  },
  "0834": {
@@ -5715,7 +5723,8 @@
  "0894": {
   "family": "calf-raise",
   "name": "band calf raise",
-  "equipment": "band"
+  "equipment": "band",
+  "subtype": "band"
  },
  "0897": {
   "family": "biceps-curl",
@@ -6079,7 +6088,8 @@
  "0973": {
   "family": "calf-raise",
   "name": "band calf raise v. 2",
-  "equipment": "band"
+  "equipment": "band",
+  "subtype": "band-step"
  },
  "0974": {
   "family": "lat-pulldown",
@@ -6275,7 +6285,8 @@
   "equipment": "band",
   "mods": {
    "side": "single"
-  }
+  },
+  "subtype": "band-single"
  },
  "1000": {
   "family": "calf-raise",
@@ -7046,7 +7057,7 @@
  "10366": {
   "family": "calf-raise",
   "name": "resistance band sitting floor tibialis press",
-  "subtype": "seated",
+  "subtype": "tibialis-band",
   "equipment": "band",
   "mods": {
    "position": "seated"
@@ -7055,7 +7066,7 @@
  "10367": {
   "family": "calf-raise",
   "name": "kettlebell sitting tibialis press",
-  "subtype": "seated",
+  "subtype": "tibialis-kettlebell",
   "equipment": "kettlebell",
   "mods": {
    "position": "seated"
@@ -7259,7 +7270,8 @@
  "1050": {
   "family": "calf-raise",
   "name": "smith calf raise (with block)",
-  "equipment": "smith-machine"
+  "equipment": "smith-machine",
+  "subtype": "smith"
  },
  "10503": {
   "family": "lat-pulldown",
@@ -8272,7 +8284,8 @@
   "mods": {
    "side": "single",
    "stance": "split"
-  }
+  },
+  "subtype": "split-stance"
  },
  "1082": {
   "family": "lying-leg-raise",
@@ -9881,7 +9894,8 @@
  "1154": {
   "family": "calf-raise",
   "name": "suspender calf raise",
-  "equipment": "suspension"
+  "equipment": "suspension",
+  "subtype": "suspension"
  },
  "1155": {
   "family": "single-leg-rdl",
@@ -9990,7 +10004,8 @@
  "1164": {
   "family": "calf-raise",
   "name": "smith calf raise v. 2",
-  "equipment": "smith-machine"
+  "equipment": "smith-machine",
+  "subtype": "smith"
  },
  "11644": {
   "family": "hip-abduction",
@@ -10047,7 +10062,7 @@
  "11650": {
   "family": "calf-raise",
   "name": "seated single leg calf raise on a chair",
-  "subtype": "seated",
+  "subtype": "seated-chair-single",
   "mods": {
    "position": "seated",
    "side": "single"
@@ -10250,7 +10265,8 @@
   "mods": {
    "position": "standing",
    "side": "single"
-  }
+  },
+  "subtype": "dumbbell-single"
  },
  "11781": {
   "family": "box-jump",
@@ -10712,7 +10728,7 @@
  "1216": {
   "family": "calf-raise",
   "name": "lever seated one leg calf raise",
-  "subtype": "seated",
+  "subtype": "seated-machine-single",
   "equipment": "machine",
   "mods": {
    "position": "seated",
@@ -10938,7 +10954,7 @@
  "1253": {
   "family": "calf-raise",
   "name": "lever donkey calf raise",
-  "subtype": "donkey",
+  "subtype": "donkey-machine",
   "equipment": "machine"
  },
  "1254": {
@@ -11813,17 +11829,19 @@
  "1369": {
   "family": "calf-raise",
   "name": "band two legs calf raise - (band under both legs) v. 2",
-  "equipment": "band"
+  "equipment": "band",
+  "subtype": "band"
  },
  "1370": {
   "family": "calf-raise",
   "name": "barbell floor calf raise",
-  "equipment": "barbell"
+  "equipment": "barbell",
+  "subtype": "barbell-floor"
  },
  "1371": {
   "family": "calf-raise",
   "name": "barbell seated calf raise",
-  "subtype": "seated",
+  "subtype": "seated-barbell",
   "equipment": "barbell",
   "mods": {
    "position": "seated"
@@ -11835,7 +11853,8 @@
   "equipment": "barbell",
   "mods": {
    "position": "standing"
-  }
+  },
+  "subtype": "barbell"
  },
  "1373": {
   "family": "calf-raise",
@@ -11859,7 +11878,8 @@
   "equipment": "cable-stack",
   "mods": {
    "position": "standing"
-  }
+  },
+  "subtype": "cable"
  },
  "1376": {
   "family": "calf-raise",
@@ -11868,7 +11888,8 @@
   "mods": {
    "position": "standing",
    "side": "single"
-  }
+  },
+  "subtype": "cable-single"
  },
  "1377": {
   "family": "stretch-calf",
@@ -11883,7 +11904,7 @@
  "1379": {
   "family": "calf-raise",
   "name": "dumbbell seated calf raise",
-  "subtype": "seated",
+  "subtype": "seated-dumbbell",
   "equipment": "dumbbell",
   "mods": {
    "position": "seated"
@@ -11892,7 +11913,7 @@
  "1380": {
   "family": "calf-raise",
   "name": "dumbbell seated one leg calf raise - hammer grip",
-  "subtype": "seated",
+  "subtype": "seated-dumbbell-hammer",
   "equipment": "dumbbell",
   "mods": {
    "position": "seated",
@@ -11903,7 +11924,7 @@
  "1381": {
   "family": "calf-raise",
   "name": "dumbbell seated one leg calf raise - palm up",
-  "subtype": "seated",
+  "subtype": "seated-dumbbell-palm-up",
   "equipment": "dumbbell",
   "mods": {
    "position": "seated",
@@ -11918,7 +11939,8 @@
  "1383": {
   "family": "calf-raise",
   "name": "hack calf raise",
-  "equipment": "machine"
+  "equipment": "machine",
+  "subtype": "hack"
  },
  "1384": {
   "family": "calf-raise",
@@ -11926,7 +11948,8 @@
   "equipment": "machine",
   "mods": {
    "side": "single"
-  }
+  },
+  "subtype": "hack-single"
  },
  "1385": {
   "family": "calf-raise",
@@ -11940,7 +11963,7 @@
  "1386": {
   "family": "calf-raise",
   "name": "one leg donkey calf raise",
-  "subtype": "donkey",
+  "subtype": "donkey-single",
   "mods": {
    "side": "single"
   }
@@ -11950,7 +11973,8 @@
   "name": "one leg floor calf raise",
   "mods": {
    "side": "single"
-  }
+  },
+  "subtype": "single-floor"
  },
  "1388": {
   "family": "ankle-foot",
@@ -11975,7 +11999,8 @@
  "1391": {
   "family": "calf-raise",
   "name": "sled calf press on leg press",
-  "equipment": "machine"
+  "equipment": "machine",
+  "subtype": "press-sled"
  },
  "1392": {
   "family": "calf-raise",
@@ -11983,7 +12008,8 @@
   "equipment": "machine",
   "mods": {
    "side": "single"
-  }
+  },
+  "subtype": "press-sled-single"
  },
  "1393": {
   "family": "calf-raise",
@@ -11991,18 +12017,19 @@
   "equipment": "smith-machine",
   "mods": {
    "side": "single"
-  }
+  },
+  "subtype": "smith-single"
  },
  "1394": {
   "family": "calf-raise",
   "name": "smith reverse calf raises",
-  "subtype": "tibialis",
+  "subtype": "tibialis-smith",
   "equipment": "smith-machine"
  },
  "1395": {
   "family": "calf-raise",
   "name": "smith seated one leg calf raise",
-  "subtype": "seated",
+  "subtype": "seated-smith-single",
   "equipment": "smith-machine",
   "mods": {
    "position": "seated",
@@ -12598,7 +12625,8 @@
   "name": "standing calf raise (on a staircase)",
   "mods": {
    "position": "standing"
-  }
+  },
+  "subtype": "stairs"
  },
  "1491": {
   "family": "yoga-pose",
@@ -12687,7 +12715,8 @@
  "1505": {
   "family": "calf-raise",
   "name": "band calf raise v. 3",
-  "equipment": "band"
+  "equipment": "band",
+  "subtype": "band"
  },
  "1506": {
   "family": "biceps-curl",
@@ -16787,7 +16816,8 @@
  "2289": {
   "family": "calf-raise",
   "name": "lever calf press",
-  "equipment": "machine"
+  "equipment": "machine",
+  "subtype": "press-seated"
  },
  "2290": {
   "family": "lunge-split-squat",
@@ -16920,7 +16950,8 @@
  "2315": {
   "family": "calf-raise",
   "name": "lever rotary calf",
-  "equipment": "machine"
+  "equipment": "machine",
+  "subtype": "rotary"
  },
  "2317": {
   "family": "lateral-raise",
@@ -17029,7 +17060,7 @@
  "2335": {
   "family": "calf-raise",
   "name": "lever seated calf press",
-  "subtype": "seated",
+  "subtype": "press-seated",
   "equipment": "machine",
   "mods": {
    "position": "seated"
@@ -17440,7 +17471,8 @@
  "2425": {
   "family": "calf-raise",
   "name": "resistance band calf raise",
-  "equipment": "band"
+  "equipment": "band",
+  "subtype": "band"
  },
  "2429": {
   "family": "crunch-sit-up",
@@ -17837,7 +17869,7 @@
  "2666": {
   "family": "calf-raise",
   "name": "lever seated calf raise (plate loaded) v. 2",
-  "subtype": "seated",
+  "subtype": "seated-machine",
   "equipment": "machine",
   "mods": {
    "position": "seated"
@@ -19701,7 +19733,8 @@
   "name": "standing calf raise with support",
   "mods": {
    "position": "standing"
-  }
+  },
+  "subtype": "support"
  },
  "3121": {
   "family": "row",
@@ -21060,7 +21093,7 @@
  "3390": {
   "family": "calf-raise",
   "name": "calf raise from deficit with chair supported",
-  "subtype": "seated"
+  "subtype": "chair"
  },
  "3391": {
   "family": "stretch-spine",
@@ -21818,7 +21851,8 @@
   "name": "bodyweight standing pulse calf raise",
   "mods": {
    "position": "standing"
-  }
+  },
+  "subtype": "pulse"
  },
  "3535": {
   "family": "squat",
@@ -22807,7 +22841,8 @@
   "mods": {
    "position": "standing",
    "side": "single"
-  }
+  },
+  "subtype": "single"
  },
  "3713": {
   "family": "calf-raise",
@@ -22816,7 +22851,8 @@
   "mods": {
    "position": "standing",
    "side": "single"
-  }
+  },
+  "subtype": "dumbbell-single"
  },
  "3714": {
   "family": "balance",
@@ -23691,7 +23727,8 @@
  },
  "3872": {
   "family": "calf-raise",
-  "name": "heel drops"
+  "name": "heel drops",
+  "subtype": "heel-drop"
  },
  "3873": {
   "family": "hip-thrust-bridge",
@@ -24214,7 +24251,8 @@
   "equipment": "dumbbell",
   "mods": {
    "side": "single"
-  }
+  },
+  "subtype": "dumbbell-single"
  },
  "3977": {
   "family": "push-up",
@@ -25462,7 +25500,7 @@
  "4155": {
   "family": "calf-raise",
   "name": "weighted seated calf raise",
-  "subtype": "seated",
+  "subtype": "seated-plate",
   "equipment": "weighted",
   "mods": {
    "position": "seated"
@@ -25498,7 +25536,8 @@
   "name": "squat hold calf raise",
   "mods": {
    "tempo": "isometric"
-  }
+  },
+  "subtype": "squat-hold"
  },
  "4161": {
   "family": "lunge-split-squat",
@@ -26621,7 +26660,7 @@
  "4370": {
   "family": "calf-raise",
   "name": "smith seated calf raise",
-  "subtype": "seated",
+  "subtype": "seated-smith",
   "equipment": "smith-machine",
   "mods": {
    "position": "seated"
@@ -27706,7 +27745,8 @@
   "equipment": "dumbbell",
   "mods": {
    "tempo": "isometric"
-  }
+  },
+  "subtype": "squat-hold-dumbbell"
  },
  "4564": {
   "family": "jump-squat-tuck",
@@ -28755,7 +28795,8 @@
   "mods": {
    "position": "standing",
    "side": "single"
-  }
+  },
+  "subtype": "single"
  },
  "4762": {
   "family": "back-extension",
@@ -29000,7 +29041,8 @@
   "mods": {
    "position": "standing",
    "side": "single"
-  }
+  },
+  "subtype": "single-balance"
  },
  "4797": {
   "family": "squat",
@@ -29031,7 +29073,8 @@
  },
  "4802": {
   "family": "calf-raise",
-  "name": "toe walk"
+  "name": "toe walk",
+  "subtype": "toe-walk"
  },
  "4803": {
   "family": "triceps-extension",
@@ -30149,7 +30192,8 @@
   "mods": {
    "position": "standing",
    "side": "single"
-  }
+  },
+  "subtype": "stairs-single"
  },
  "5004": {
   "family": "squat",
@@ -30439,7 +30483,8 @@
   "name": "single leg calf raise off step",
   "mods": {
    "side": "single"
-  }
+  },
+  "subtype": "single"
  },
  "5054": {
   "family": "yoga-pose",
@@ -32056,7 +32101,7 @@
  "5483": {
   "family": "calf-raise",
   "name": "weighted seated calf raise v. 2",
-  "subtype": "seated",
+  "subtype": "seated-plate",
   "equipment": "weighted",
   "mods": {
    "position": "seated"
@@ -32065,7 +32110,7 @@
  "5484": {
   "family": "calf-raise",
   "name": "weighted seated single calf raise v. 2",
-  "subtype": "seated",
+  "subtype": "seated-plate-single",
   "equipment": "weighted",
   "mods": {
    "position": "seated",
@@ -32525,7 +32570,8 @@
  "5698": {
   "family": "calf-raise",
   "name": "dumbbell walking calf raise",
-  "equipment": "dumbbell"
+  "equipment": "dumbbell",
+  "subtype": "walking-dumbbell"
  },
  "5699": {
   "family": "side-bend",
@@ -32533,7 +32579,8 @@
  },
  "5700": {
   "family": "calf-raise",
-  "name": "bodyweight walking calf raise"
+  "name": "bodyweight walking calf raise",
+  "subtype": "walking"
  },
  "5701": {
   "family": "squat",
@@ -32780,7 +32827,8 @@
   "equipment": "kettlebell",
   "mods": {
    "position": "standing"
-  }
+  },
+  "subtype": "kettlebell"
  },
  "5855": {
   "family": "clean",
@@ -32902,7 +32950,8 @@
  "5880": {
   "family": "calf-raise",
   "name": "kettlebell calf raise and front squat",
-  "equipment": "kettlebell"
+  "equipment": "kettlebell",
+  "subtype": "kettlebell-squat"
  },
  "5881": {
   "family": "mobility-flow",
@@ -34758,7 +34807,7 @@
  "6559": {
   "family": "calf-raise",
   "name": "weighted plate tibialis anterior curl",
-  "subtype": "tibialis",
+  "subtype": "tibialis-plate",
   "equipment": "plate"
  },
  "6560": {
@@ -35557,7 +35606,7 @@
  "7176": {
   "family": "calf-raise",
   "name": "lever seated calf press v. 2",
-  "subtype": "seated",
+  "subtype": "press-seated",
   "equipment": "machine",
   "mods": {
    "position": "seated"
@@ -35566,7 +35615,7 @@
  "7177": {
   "family": "calf-raise",
   "name": "lever seated single calf press",
-  "subtype": "seated",
+  "subtype": "press-seated-single",
   "equipment": "machine",
   "mods": {
    "position": "seated",
@@ -36017,7 +36066,8 @@
  "7469": {
   "family": "calf-raise",
   "name": "dumbbell goblet squat with calf raise",
-  "equipment": "dumbbell"
+  "equipment": "dumbbell",
+  "subtype": "goblet-squat"
  },
  "7499": {
   "family": "jumping-jack",
@@ -37708,7 +37758,8 @@
   "mods": {
    "position": "standing",
    "tempo": "isometric"
-  }
+  },
+  "subtype": "hold"
  },
  "9311": {
   "family": "push-up",
@@ -37872,7 +37923,7 @@
  "9409": {
   "family": "calf-raise",
   "name": "standing bent knee calf raise with a chair support",
-  "subtype": "seated",
+  "subtype": "bent-knee",
   "mods": {
    "position": "kneeling"
   }
@@ -37883,12 +37934,13 @@
   "equipment": "barbell",
   "mods": {
    "position": "kneeling"
-  }
+  },
+  "subtype": "bent-knee-barbell"
  },
  "9411": {
   "family": "calf-raise",
   "name": "standing bent knee alternating calf raise with a chair support",
-  "subtype": "seated",
+  "subtype": "bent-knee-alternate",
   "mods": {
    "position": "kneeling",
    "side": "alternating"
@@ -37986,7 +38038,7 @@
  "9509": {
   "family": "calf-raise",
   "name": "lever sitting toe raise",
-  "subtype": "seated",
+  "subtype": "tibialis-machine",
   "equipment": "machine",
   "mods": {
    "position": "seated"

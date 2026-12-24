@@ -164,7 +164,8 @@ struct MachineSeatedCalfStaging: BodyStaging {
         for m in [-1.0, 1.0] {
             let end = pad + V(m * Self.armX, 0, 0), hinge = pivot + V(m * Self.armX, 0, 0)
             p.append(Plan.rod(pad + V(m * 0.21, 0, 0), pad + V(m * 0.295, 0, 0), Self.gripRadius, .dark))
-            p.append(Plan.rod(end, hinge, 0.018, .metal))
+            // The arm keeps its length; the pad lies on the thighs a little nearer to or farther from its end.
+            p.append(Plan.rod(hinge + (end - hinge).unit * 0.66, hinge, 0.018, .metal))
             p.append(Plan.ball(end, 0.018, .metal))
         }
         // The weight: plates on a peg between the lever's arms, out in front of the knees.
@@ -260,7 +261,7 @@ struct MachineStandingCalfStaging: BodyStaging {
         var g = body.rotations(pose)
         var h = Self.stand(body, toes, pose, &g)
         let root = h["pelvis"] ?? V(0, 0, 1)
-        let p = Self.yoke(body, grips, hinge: hinge, &g, h)
+        let p = Self.yoke(body, grips, hinge: hinge, drop: V(0, -0.06, -0.12), &g, h)
         h = body.place(g, root: root)
         return (body.made(g, h, floor: 0), p)
     }
