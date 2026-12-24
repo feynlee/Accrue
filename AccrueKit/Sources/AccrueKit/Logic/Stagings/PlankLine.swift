@@ -18,6 +18,7 @@ import Foundation
 /// - `loadX`: how far the weight on the floor is to the left of the middle line.
 /// - `flat`: 1 when the whole foot is on the floor (a body that stands or folds over its feet).
 /// - `swing`: how far the straight body has turned to its left about the shoulders (degrees).
+/// - `shift`: how far the body moves to its left while its hands and its feet stay (its weight goes over them).
 struct PlankLineStaging: BodyStaging {
     typealias V = Body3D.V
     typealias M = Body3D.M
@@ -184,6 +185,9 @@ struct PlankLineStaging: BodyStaging {
             let half = PushUpStaging.stance * 100
             at.x = (value(pose, "footX", "l", half) * l - value(pose, "footX", "r", half) * r) / 100 / max(1e-6, r + l)
         }
+        // One foot leaves the floor: the hips stay where they are, and do not jump over the other foot.
+        if setup.base == .toes, r == 0 || l == 0 { at.x = shape.pivot.x }
+        at.x += (pose.angles["shift"] ?? 0) / 100
         if flat > 0, let toe = body.head["toes.r"] { at.z += (toe.z - at.z) * flat }
         let swing = pose.angles["swing"] ?? 0
         if swing != 0 {
@@ -208,8 +212,17 @@ struct PlankLineStaging: BodyStaging {
         let long = max(0.3, (shape.shoulder("r") - shape.pivot).length)
         let yaw = M.z(-asin(max(-0.6, min(0.6, sway / long))) * 180 / .pi)
         func turned(_ deg: Double) -> M { yaw * M.x(deg) }
+        /// The feet go round and the shoulders stay over the hands: the turn of the body, and its turning point.
+        func swung(_ whole: M) -> (turn: M, at: V) {
+            guard swing != 0 else { return (whole, at) }
+            let middle = (shape.shoulder("r") + shape.shoulder("l")) * 0.5 - shape.pivot
+            var was = at + whole * middle
+            was.x = 0
+            let now = M.z(swing) * whole, off = was - (at + now * middle)
+            return (now, at + V(off.x, off.y, 0))
+        }
         func miss(_ deg: Double) -> Double {
-            let turn = turned(deg)
+            let (turn, at) = swung(turned(deg))
             var out = 0.0
             for s in sides {
                 let p = at + turn * (shape.shoulder(s) - shape.pivot)
@@ -232,17 +245,12 @@ struct PlankLineStaging: BodyStaging {
             }
             if short(turn) > 0.001 { turn = PushUpStaging.root(near: turn, short) }
         }
+        // Hands that only just leave the floor, or come to it, do not yet hold the body: it goes to them step by step.
+        let held = 1 - min(share(pose, "free", "r"), share(pose, "free", "l"))
+        turn = trunk + (turn - trunk) * pow(held, 3)
 
-        var whole = turned(turn)
-        if swing != 0 {
-            // The feet go round, the shoulders stay over the hands.
-            let middle = (shape.shoulder("r") + shape.shoulder("l")) * 0.5 - shape.pivot
-            var was = at + whole * middle
-            was.x = 0
-            whole = M.z(swing) * whole
-            let shift = was - (at + whole * middle)
-            at = at + V(shift.x, shift.y, 0)
-        }
+        let whole: M
+        (whole, at) = swung(turned(turn))
         var g = shape.g.mapValues { whole * $0 }
         var h = shape.h.mapValues { at + whole * ($0 - shape.pivot) }
         let root = h["pelvis"] ?? at
@@ -421,7 +429,7 @@ struct PlankLineStaging: BodyStaging {
                 if let tip = body.tip("f\(f)c.\(s)", g, now) { low = min(low, tip.z - 0.01) }
                 if let knuckle = now["f\(f)a.\(s)"] { low = min(low, knuckle.z - 0.02) }
             }
-            let sunk = elbow.z < 0.06
+            let sunk = elbow.z < Self.elbowPad - 0.008
             guard low < 0.004 || sunk else { return }
             let fingers = g.filter { $0.key.hasPrefix("f") && $0.key.hasSuffix("." + s) && !$0.key.hasPrefix("fe") && !$0.key.hasPrefix("foo") && !$0.key.hasPrefix("fore") }
             body.arm(s, wrist: wrist + V(0, 0, max(0, 0.008 - low)), hand: hand,

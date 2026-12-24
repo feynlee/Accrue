@@ -138,7 +138,7 @@
     {
       "id": "head",
       "name": "Head drops",
-      "looks": "The head hangs and the chin goes to the chest.",
+      "looks": "The head hangs and the chin goes toward the chest.",
       "fix": "Look at the floor just ahead of your hands.",
       "why": "The head must stay in line with the spine.",
       "phase": "Hold",
@@ -208,8 +208,8 @@
           "phase": "Set up",
           "note": "Forearms and knees on the floor. A helper puts the plate on your upper back.",
           "refs": [
-            "ace-plank",
-            "nasm-plank"
+            "marathon-weighted-plank",
+            "strengthlog-weighted-plank"
           ],
           "trunk": 84,
           "hipFlex": 5,
@@ -242,7 +242,8 @@
           "refs": [
             "schoenfeld2014",
             "lehman2005",
-            "nasm-plank-blog"
+            "marathon-weighted-plank",
+            "strengthlog-weighted-plank"
           ],
           "trunk": 84,
           "hipFlex": 2,
@@ -355,10 +356,11 @@
         },
         {
           "joint": "plate",
-          "cue": "Plate high, between the shoulder blades, not on the lower back.",
-          "why": "A plate on the lower back pushes the spine into an arch.",
+          "cue": "Plate high, on the upper back.",
+          "why": "There it loads the plank and stays flat. A helper puts it on and takes it off.",
           "refs": [
-            "nasm-plank-blog"
+            "marathon-weighted-plank",
+            "strengthlog-weighted-plank"
           ]
         }
       ],
@@ -406,7 +408,7 @@
         {
           "id": "head",
           "name": "Head drops",
-          "looks": "The head hangs and the chin goes to the chest.",
+          "looks": "The head hangs and the chin goes toward the chest.",
           "fix": "Look at the floor just ahead of your hands.",
           "why": "The head must stay in line with the spine.",
           "phase": "Hold",
@@ -632,7 +634,7 @@
         {
           "id": "head",
           "name": "Head drops",
-          "looks": "The head hangs and the chin goes to the chest.",
+          "looks": "The head hangs and the chin goes toward the chest.",
           "fix": "Look at the floor just ahead of your hands.",
           "why": "The head must stay in line with the spine.",
           "phase": "Hold",
@@ -864,7 +866,7 @@
         {
           "id": "head",
           "name": "Head drops",
-          "looks": "The head hangs and the chin goes to the chest.",
+          "looks": "The head hangs and the chin goes toward the chest.",
           "fix": "Look at the floor just ahead of your hands.",
           "why": "The head must stay in line with the spine.",
           "phase": "Hold",
@@ -1088,7 +1090,7 @@
         {
           "id": "head",
           "name": "Head drops",
-          "looks": "The head hangs and the chin goes to the chest.",
+          "looks": "The head hangs and the chin goes toward the chest.",
           "fix": "Look at the floor just ahead of your hands.",
           "why": "The head must stay in line with the spine.",
           "phase": "Hold",
@@ -1524,7 +1526,7 @@
         {
           "id": "head",
           "name": "Head drops",
-          "looks": "The head hangs and the chin goes to the chest.",
+          "looks": "The head hangs and the chin goes toward the chest.",
           "fix": "Look at the floor just ahead of your hands.",
           "why": "The head must stay in line with the spine.",
           "phase": "Hold",
@@ -1586,7 +1588,7 @@
             "upRot": 14
           },
           "footUpL": 1,
-          "hipFlexL": -6,
+          "hipFlexL": 1,
           "hipAbdL": 6,
           "kneeFlexL": 2,
           "ankleDorsiL": -20,
@@ -1627,7 +1629,7 @@
             "upRot": 14
           },
           "footUpL": 1,
-          "hipFlexL": -6,
+          "hipFlexL": 1,
           "hipAbdL": 6,
           "kneeFlexL": 2,
           "ankleDorsiL": -20,
@@ -1661,7 +1663,7 @@
             "upRot": 14
           },
           "footUpL": 1,
-          "hipFlexL": -6,
+          "hipFlexL": 1,
           "hipAbdL": 6,
           "kneeFlexL": 2,
           "ankleDorsiL": -20,
@@ -1758,7 +1760,7 @@
           "id": "rock",
           "name": "Hips rock",
           "looks": "The hips turn and one side of the pelvis goes up.",
-          "fix": "Put your feet wider, squeeze your glutes, and move more slowly.",
+          "fix": "Squeeze your glutes, pull your belly in, and make the set shorter.",
           "why": "The exercise trains you to stop this turn. A hip that turns takes that work away.",
           "phase": "Hold",
           "pose": {
@@ -1776,7 +1778,7 @@
         {
           "id": "head",
           "name": "Head drops",
-          "looks": "The head hangs and the chin goes to the chest.",
+          "looks": "The head hangs and the chin goes toward the chest.",
           "fix": "Look at the floor just ahead of your hands.",
           "why": "The head must stay in line with the spine.",
           "phase": "Hold",
@@ -1833,7 +1835,7 @@
           },
           "ref": 1,
           "footUpL": 1,
-          "hipFlexL": -6,
+          "hipFlexL": 1,
           "hipAbdL": 6,
           "kneeFlexL": 2,
           "ankleDorsiL": -20,
@@ -1869,7 +1871,7 @@
           },
           "ref": 0,
           "footUpL": 1,
-          "hipFlexL": -6,
+          "hipFlexL": 1,
           "hipAbdL": 6,
           "kneeFlexL": 2,
           "ankleDorsiL": -20,
@@ -1899,7 +1901,7 @@
           },
           "ref": 1,
           "footUpL": 1,
-          "hipFlexL": -6,
+          "hipFlexL": 1,
           "hipAbdL": 6,
           "kneeFlexL": 2,
           "ankleDorsiL": -20,
@@ -1993,7 +1995,7 @@
           "id": "rock",
           "name": "Hips rock",
           "looks": "The hips turn and one side of the pelvis goes up.",
-          "fix": "Put your feet wider, squeeze your glutes, and move more slowly.",
+          "fix": "Squeeze your glutes, pull your belly in, and make the set shorter.",
           "why": "The exercise trains you to stop this turn. A hip that turns takes that work away.",
           "phase": "Hold",
           "pose": {
@@ -2011,7 +2013,7 @@
         {
           "id": "head",
           "name": "Head drops",
-          "looks": "The head hangs and the chin goes to the chest.",
+          "looks": "The head hangs and the chin goes toward the chest.",
           "fix": "Look at the floor just ahead of your hands.",
           "why": "The head must stay in line with the spine.",
           "phase": "Hold",
@@ -2288,7 +2290,7 @@
           "looks": "The body makes a roof, with the hips highest.",
           "fix": "Lower your hips until shoulders, hips and heels are in one line.",
           "why": "High hips take the load off the abdominals.",
-          "phase": "Swing right",
+          "phase": "Plank",
           "pose": {
             "hipFlex": 32,
             "trunk": 10
@@ -2305,7 +2307,7 @@
         {
           "id": "head",
           "name": "Head drops",
-          "looks": "The head hangs and the chin goes to the chest.",
+          "looks": "The head hangs and the chin goes toward the chest.",
           "fix": "Look at the floor just ahead of your hands.",
           "why": "The head must stay in line with the spine.",
           "phase": "Plank",
@@ -2384,7 +2386,7 @@
             "nasm-plank-blog"
           ],
           "trunk": 84,
-          "hipFlex": -13,
+          "hipFlex": -6,
           "lumbar": 4,
           "neck": 3,
           "shoulderFlex": 85,
@@ -2482,7 +2484,7 @@
             "upRot": 14
           },
           "footUpL": 1,
-          "hipFlexL": -13,
+          "hipFlexL": -6,
           "kneeFlexL": 0,
           "ankleDorsiL": -20,
           "ankleDorsi": -25,
@@ -2695,7 +2697,7 @@
           "foreIn": 0,
           "handX": 18,
           "handAhead": 0,
-          "footX": 16,
+          "footX": 20,
           "ref": 1,
           "elbowUp": -100,
           "elbowDown": 20,
@@ -2709,7 +2711,8 @@
           "free": 0,
           "freeL": 0,
           "shoulderAbdL": 6,
-          "shoulderFlexL": 85
+          "shoulderFlexL": 85,
+          "sway": 0
         },
         {
           "t": 0.2,
@@ -2733,7 +2736,7 @@
           "foreIn": 0,
           "handX": 18,
           "handAhead": 0,
-          "footX": 16,
+          "footX": 20,
           "ref": 0,
           "elbowUp": -100,
           "elbowDown": 20,
@@ -2747,7 +2750,8 @@
           "shoulderAbdL": 6,
           "elbowFlexL": 90,
           "forearm": -70,
-          "forearmL": 0
+          "forearmL": 0,
+          "sway": -5
         },
         {
           "t": 0.5,
@@ -2771,7 +2775,7 @@
           "foreIn": 0,
           "handX": 18,
           "handAhead": 0,
-          "footX": 16,
+          "footX": 20,
           "ref": 0,
           "elbowUp": -100,
           "elbowDown": 20,
@@ -2785,7 +2789,8 @@
           "free": 0,
           "freeL": 0,
           "shoulderAbdL": 6,
-          "shoulderFlexL": 85
+          "shoulderFlexL": 85,
+          "sway": 0
         },
         {
           "t": 0.7,
@@ -2809,7 +2814,7 @@
           "foreIn": 0,
           "handX": 18,
           "handAhead": 0,
-          "footX": 16,
+          "footX": 20,
           "ref": 0,
           "elbowUp": -100,
           "elbowDown": 20,
@@ -2823,7 +2828,8 @@
           "shoulderAbdL": 8,
           "elbowFlexL": -10,
           "forearmL": -70,
-          "forearm": 0
+          "forearm": 0,
+          "sway": 5
         },
         {
           "t": 1.0,
@@ -2841,7 +2847,7 @@
           "foreIn": 0,
           "handX": 18,
           "handAhead": 0,
-          "footX": 16,
+          "footX": 20,
           "ref": 1,
           "elbowUp": -100,
           "elbowDown": 20,
@@ -2855,7 +2861,8 @@
           "free": 0,
           "freeL": 0,
           "shoulderAbdL": 6,
-          "shoulderFlexL": 85
+          "shoulderFlexL": 85,
+          "sway": 0
         }
       ],
       "variations": [],
@@ -2971,7 +2978,7 @@
         {
           "id": "head",
           "name": "Head drops",
-          "looks": "The head hangs and the chin goes to the chest.",
+          "looks": "The head hangs and the chin goes toward the chest.",
           "fix": "Look at the floor just ahead of your hands.",
           "why": "The head must stay in line with the spine.",
           "phase": "Plank",
@@ -3276,7 +3283,7 @@
         {
           "id": "head",
           "name": "Head drops",
-          "looks": "The head hangs and the chin goes to the chest.",
+          "looks": "The head hangs and the chin goes toward the chest.",
           "fix": "Look at the floor just ahead of your hands.",
           "why": "The head must stay in line with the spine.",
           "phase": "Plank",
@@ -3347,8 +3354,9 @@
           "phase": "Roll right",
           "note": "The hips roll a few centimetres to the right; shoulders level, elbows and toes in place.",
           "refs": [
-            "fitwill-hip-roll",
-            "tomsguide-twist"
+            "sweat-plank-dips",
+            "tomsguide-twist",
+            "fitwill-hip-roll"
           ],
           "trunk": 84,
           "hipFlex": 2,
@@ -3413,8 +3421,9 @@
           "phase": "Roll left",
           "note": "The hips roll a few centimetres to the left; shoulders level, elbows and toes in place.",
           "refs": [
-            "fitwill-hip-roll",
-            "tomsguide-twist"
+            "sweat-plank-dips",
+            "tomsguide-twist",
+            "fitwill-hip-roll"
           ],
           "trunk": 84,
           "hipFlex": 2,
@@ -3507,8 +3516,9 @@
           "cue": "A small roll: a few centimetres.",
           "why": "A small range lets you keep the shoulders level and the back straight.",
           "refs": [
-            "fitwill-hip-roll",
-            "tomsguide-twist"
+            "sweat-plank-dips",
+            "tomsguide-twist",
+            "fitwill-hip-roll"
           ]
         },
         {
@@ -3547,8 +3557,9 @@
             "bad": "< -8"
           },
           "refs": [
-            "fitwill-hip-roll",
-            "tomsguide-twist"
+            "sweat-plank-dips",
+            "tomsguide-twist",
+            "fitwill-hip-roll"
           ]
         },
         {
@@ -3566,8 +3577,9 @@
             "bad": "> 12"
           },
           "refs": [
-            "fitwill-hip-roll",
-            "tomsguide-twist"
+            "sweat-plank-dips",
+            "tomsguide-twist",
+            "fitwill-hip-roll"
           ]
         },
         {
@@ -3586,8 +3598,9 @@
             "bad": "> 12"
           },
           "refs": [
-            "fitwill-hip-roll",
-            "tomsguide-twist"
+            "sweat-plank-dips",
+            "tomsguide-twist",
+            "fitwill-hip-roll"
           ]
         }
       ],
@@ -4107,7 +4120,7 @@
         {
           "id": "head",
           "name": "Head drops",
-          "looks": "The head hangs and the chin goes to the chest.",
+          "looks": "The head hangs and the chin goes toward the chest.",
           "fix": "Look at the floor just ahead of your hands.",
           "why": "The head must stay in line with the spine.",
           "phase": "Plank",
@@ -4419,7 +4432,7 @@
         {
           "id": "head",
           "name": "Head drops",
-          "looks": "The head hangs and the chin goes to the chest.",
+          "looks": "The head hangs and the chin goes toward the chest.",
           "fix": "Look at the floor just ahead of your hands.",
           "why": "The head must stay in line with the spine.",
           "phase": "Plank",
@@ -5156,7 +5169,7 @@
         {
           "id": "head",
           "name": "Head drops",
-          "looks": "The head hangs and the chin goes to the chest.",
+          "looks": "The head hangs and the chin goes toward the chest.",
           "fix": "Look at the floor just ahead of your hands.",
           "why": "The head must stay in line with the spine.",
           "phase": "Hold",
@@ -5204,9 +5217,9 @@
           "shoulderAbd": 20,
           "elbowFlex": 2,
           "wristExt": 88,
-          "handX": 20,
+          "handX": 18,
           "handAhead": 0,
-          "footX": 16,
+          "footX": 20,
           "elbowUp": 60,
           "elbowDown": 100,
           "scapula": {
@@ -5235,9 +5248,9 @@
           "shoulderAbd": 20,
           "elbowFlex": 2,
           "wristExt": 88,
-          "handX": 20,
+          "handX": 18,
           "handAhead": 0,
-          "footX": 16,
+          "footX": 20,
           "elbowUp": 60,
           "elbowDown": 100,
           "scapula": {
@@ -5266,9 +5279,9 @@
           "shoulderAbd": 20,
           "elbowFlex": 2,
           "wristExt": 88,
-          "handX": 20,
+          "handX": 18,
           "handAhead": 0,
-          "footX": 16,
+          "footX": 20,
           "elbowUp": 60,
           "elbowDown": 100,
           "scapula": {
@@ -5297,9 +5310,9 @@
           "shoulderAbd": 20,
           "elbowFlex": 2,
           "wristExt": 88,
-          "handX": 20,
+          "handX": 18,
           "handAhead": 0,
-          "footX": 16,
+          "footX": 20,
           "elbowUp": 60,
           "elbowDown": 100,
           "scapula": {
@@ -5321,9 +5334,9 @@
           "shoulderAbd": 20,
           "elbowFlex": 2,
           "wristExt": 88,
-          "handX": 20,
+          "handX": 18,
           "handAhead": 0,
-          "footX": 16,
+          "footX": 20,
           "elbowUp": 60,
           "elbowDown": 100,
           "scapula": {
@@ -5491,8 +5504,8 @@
           "phase": "Plank",
           "note": "Hands under the shoulders, knees on the floor; head, hips and knees in one line.",
           "refs": [
-            "peloton-shoulder-taps",
-            "rs-shoulder-taps"
+            "rs-shoulder-taps",
+            "nasm-plank-blog"
           ],
           "trunk": 68,
           "hipFlex": 2,
@@ -5553,8 +5566,8 @@
           "phase": "Plank",
           "note": "Hands under the shoulders, knees on the floor; head, hips and knees in one line.",
           "refs": [
-            "peloton-shoulder-taps",
-            "rs-shoulder-taps"
+            "rs-shoulder-taps",
+            "nasm-plank-blog"
           ],
           "trunk": 68,
           "hipFlex": 2,
@@ -5681,7 +5694,7 @@
         },
         {
           "joint": "feet",
-          "cue": "Feet wide, hands close: more balance.",
+          "cue": "Knees wide, hands close: more balance.",
           "why": "A wide base makes it easier to keep the hips still.",
           "refs": [
             "rs-shoulder-taps"
@@ -5710,7 +5723,7 @@
           "id": "rock",
           "name": "Hips rock",
           "looks": "The hips turn and one side of the pelvis goes up.",
-          "fix": "Put your feet wider, squeeze your glutes, and move more slowly.",
+          "fix": "Put your knees wider, squeeze your glutes, and move more slowly.",
           "why": "The exercise trains you to stop this turn. A hip that turns takes that work away.",
           "phase": "Tap right",
           "pose": {
@@ -5803,9 +5816,9 @@
           "shoulderAbd": 20,
           "elbowFlex": 2,
           "wristExt": 88,
-          "handX": 20,
+          "handX": 18,
           "handAhead": 0,
-          "footX": 16,
+          "footX": 20,
           "elbowUp": 60,
           "elbowDown": 100,
           "scapula": {
@@ -5834,9 +5847,9 @@
           "shoulderAbd": 20,
           "elbowFlex": 2,
           "wristExt": 88,
-          "handX": 20,
+          "handX": 18,
           "handAhead": 0,
-          "footX": 16,
+          "footX": 20,
           "elbowUp": 60,
           "elbowDown": 100,
           "scapula": {
@@ -5865,9 +5878,9 @@
           "shoulderAbd": 20,
           "elbowFlex": 2,
           "wristExt": 88,
-          "handX": 20,
+          "handX": 18,
           "handAhead": 0,
-          "footX": 16,
+          "footX": 20,
           "elbowUp": 60,
           "elbowDown": 100,
           "scapula": {
@@ -5896,9 +5909,9 @@
           "shoulderAbd": 20,
           "elbowFlex": 2,
           "wristExt": 88,
-          "handX": 20,
+          "handX": 18,
           "handAhead": 0,
-          "footX": 16,
+          "footX": 20,
           "elbowUp": 60,
           "elbowDown": 100,
           "scapula": {
@@ -5920,9 +5933,9 @@
           "shoulderAbd": 20,
           "elbowFlex": 2,
           "wristExt": 88,
-          "handX": 20,
+          "handX": 18,
           "handAhead": 0,
-          "footX": 16,
+          "footX": 20,
           "elbowUp": 60,
           "elbowDown": 100,
           "scapula": {
@@ -6110,9 +6123,9 @@
           "shoulderAbd": 20,
           "elbowFlex": 2,
           "wristExt": 88,
-          "handX": 20,
+          "handX": 18,
           "handAhead": 0,
-          "footX": 16,
+          "footX": 20,
           "elbowUp": 60,
           "elbowDown": 100,
           "scapula": {
@@ -6140,9 +6153,9 @@
           "shoulderAbd": 20,
           "elbowFlex": 2,
           "wristExt": 88,
-          "handX": 20,
+          "handX": 18,
           "handAhead": 0,
-          "footX": 16,
+          "footX": 20,
           "elbowUp": 60,
           "elbowDown": 100,
           "scapula": {
@@ -6170,9 +6183,9 @@
           "shoulderAbd": 20,
           "elbowFlex": 2,
           "wristExt": 88,
-          "handX": 20,
+          "handX": 18,
           "handAhead": 0,
-          "footX": 16,
+          "footX": 20,
           "elbowUp": 60,
           "elbowDown": 100,
           "scapula": {
@@ -6200,9 +6213,9 @@
           "shoulderAbd": 20,
           "elbowFlex": 2,
           "wristExt": 88,
-          "handX": 20,
+          "handX": 18,
           "handAhead": 0,
-          "footX": 16,
+          "footX": 20,
           "elbowUp": 60,
           "elbowDown": 100,
           "scapula": {
@@ -6224,9 +6237,9 @@
           "shoulderAbd": 20,
           "elbowFlex": 2,
           "wristExt": 88,
-          "handX": 20,
+          "handX": 18,
           "handAhead": 0,
-          "footX": 16,
+          "footX": 20,
           "elbowUp": 60,
           "elbowDown": 100,
           "scapula": {
@@ -6414,9 +6427,9 @@
           "shoulderAbd": 20,
           "elbowFlex": 2,
           "wristExt": 88,
-          "handX": 20,
+          "handX": 18,
           "handAhead": 0,
-          "footX": 16,
+          "footX": 20,
           "elbowUp": 60,
           "elbowDown": 100,
           "scapula": {
@@ -6451,9 +6464,9 @@
           "shoulderAbd": 8,
           "elbowFlex": -10,
           "wristExt": 0,
-          "handX": 20,
+          "handX": 18,
           "handAhead": 0,
-          "footX": 16,
+          "footX": 20,
           "elbowUp": 60,
           "elbowDown": 100,
           "scapula": {
@@ -6488,9 +6501,9 @@
           "shoulderAbd": 20,
           "elbowFlex": 2,
           "wristExt": 88,
-          "handX": 20,
+          "handX": 18,
           "handAhead": 0,
-          "footX": 16,
+          "footX": 20,
           "elbowUp": 60,
           "elbowDown": 100,
           "scapula": {
@@ -6525,9 +6538,9 @@
           "shoulderAbd": 20,
           "elbowFlex": 2,
           "wristExt": 88,
-          "handX": 20,
+          "handX": 18,
           "handAhead": 0,
-          "footX": 16,
+          "footX": 20,
           "elbowUp": 60,
           "elbowDown": 100,
           "scapula": {
@@ -6555,9 +6568,9 @@
           "shoulderAbd": 20,
           "elbowFlex": 2,
           "wristExt": 88,
-          "handX": 20,
+          "handX": 18,
           "handAhead": 0,
-          "footX": 16,
+          "footX": 20,
           "elbowUp": 60,
           "elbowDown": 100,
           "scapula": {
@@ -6743,7 +6756,7 @@
           "shoulderAbd": 20,
           "elbowFlex": 2,
           "wristExt": 88,
-          "handX": 20,
+          "handX": 18,
           "handAhead": 0,
           "footX": 16,
           "elbowUp": 60,
@@ -6768,7 +6781,8 @@
           "shoulderAbdL": 20,
           "shoulderFlexL": 72,
           "sway": 0,
-          "wristExtL": 88
+          "wristExtL": 88,
+          "shift": 0
         },
         {
           "t": 0.2,
@@ -6786,7 +6800,7 @@
           "shoulderAbd": 8,
           "elbowFlex": -10,
           "wristExt": 0,
-          "handX": 20,
+          "handX": 18,
           "handAhead": 0,
           "footX": 16,
           "elbowUp": 60,
@@ -6797,7 +6811,7 @@
           },
           "free": 1,
           "freeL": 0,
-          "sway": -5,
+          "sway": -6,
           "shoulderFlexL": 72,
           "elbowFlexL": 2,
           "wristExtL": 88,
@@ -6811,7 +6825,8 @@
           "forearmL": -70,
           "kneeFlex": 0,
           "ref": 0,
-          "shoulderAbdL": 8
+          "shoulderAbdL": 8,
+          "shift": 5
         },
         {
           "t": 0.5,
@@ -6829,7 +6844,7 @@
           "shoulderAbd": 20,
           "elbowFlex": 2,
           "wristExt": 88,
-          "handX": 20,
+          "handX": 18,
           "handAhead": 0,
           "footX": 16,
           "elbowUp": 60,
@@ -6854,7 +6869,8 @@
           "shoulderAbdL": 20,
           "shoulderFlexL": 72,
           "sway": 0,
-          "wristExtL": 88
+          "wristExtL": 88,
+          "shift": 0
         },
         {
           "t": 0.7,
@@ -6872,7 +6888,7 @@
           "shoulderAbd": 20,
           "elbowFlex": 2,
           "wristExt": 88,
-          "handX": 20,
+          "handX": 18,
           "handAhead": 0,
           "footX": 16,
           "elbowUp": 60,
@@ -6883,7 +6899,7 @@
           },
           "free": 0,
           "freeL": 1,
-          "sway": 5,
+          "sway": 6,
           "shoulderFlexL": 168,
           "shoulderAbdL": 8,
           "elbowFlexL": -10,
@@ -6897,7 +6913,8 @@
           "ankleDorsiL": -20,
           "forearm": 0,
           "kneeFlexL": 0,
-          "ref": 0
+          "ref": 0,
+          "shift": -5
         },
         {
           "t": 1.0,
@@ -6909,7 +6926,7 @@
           "shoulderAbd": 20,
           "elbowFlex": 2,
           "wristExt": 88,
-          "handX": 20,
+          "handX": 18,
           "handAhead": 0,
           "footX": 16,
           "elbowUp": 60,
@@ -6934,7 +6951,8 @@
           "shoulderAbdL": 20,
           "shoulderFlexL": 72,
           "sway": 0,
-          "wristExtL": 88
+          "wristExtL": 88,
+          "shift": 0
         }
       ],
       "variations": [],
@@ -7129,7 +7147,7 @@
             "fitwill-leg-extension"
           ],
           "trunk": 75,
-          "hipFlex": -13,
+          "hipFlex": -9,
           "lumbar": 4,
           "neck": 3,
           "shoulderFlex": 72,
@@ -7214,7 +7232,7 @@
             "upRot": 14
           },
           "footUpL": 1,
-          "hipFlexL": -13,
+          "hipFlexL": -9,
           "kneeFlexL": 0,
           "ankleDorsiL": -20,
           "ankleDorsi": -25,
@@ -7707,9 +7725,9 @@
           "shoulderAbd": 20,
           "elbowFlex": 2,
           "wristExt": 88,
-          "handX": 20,
+          "handX": 18,
           "handAhead": 0,
-          "footX": 16,
+          "footX": 20,
           "elbowUp": 60,
           "elbowDown": 100,
           "scapula": {
@@ -7724,7 +7742,8 @@
           "shoulderAbdL": 20,
           "shoulderFlexL": 72,
           "sway": 0,
-          "wristExtL": 88
+          "wristExtL": 88,
+          "shift": 0
         },
         {
           "t": 0.2,
@@ -7742,9 +7761,9 @@
           "shoulderAbd": 88,
           "elbowFlex": 5,
           "wristExt": 0,
-          "handX": 20,
+          "handX": 18,
           "handAhead": 0,
-          "footX": 16,
+          "footX": 20,
           "elbowUp": 60,
           "elbowDown": 100,
           "scapula": {
@@ -7753,13 +7772,14 @@
           },
           "free": 1,
           "freeL": 0,
-          "sway": -5,
+          "sway": -6,
           "shoulderFlexL": 72,
           "shoulderAbdL": 20,
           "elbowFlexL": 2,
           "wristExtL": 88,
           "forearm": 0,
-          "ref": 0
+          "ref": 0,
+          "shift": 1
         },
         {
           "t": 0.5,
@@ -7777,9 +7797,9 @@
           "shoulderAbd": 20,
           "elbowFlex": 2,
           "wristExt": 88,
-          "handX": 20,
+          "handX": 18,
           "handAhead": 0,
-          "footX": 16,
+          "footX": 20,
           "elbowUp": 60,
           "elbowDown": 100,
           "scapula": {
@@ -7794,7 +7814,8 @@
           "shoulderAbdL": 20,
           "shoulderFlexL": 72,
           "sway": 0,
-          "wristExtL": 88
+          "wristExtL": 88,
+          "shift": 0
         },
         {
           "t": 0.7,
@@ -7812,9 +7833,9 @@
           "shoulderAbd": 20,
           "elbowFlex": 2,
           "wristExt": 88,
-          "handX": 20,
+          "handX": 18,
           "handAhead": 0,
-          "footX": 16,
+          "footX": 20,
           "elbowUp": 60,
           "elbowDown": 100,
           "scapula": {
@@ -7823,13 +7844,14 @@
           },
           "free": 0,
           "freeL": 1,
-          "sway": 5,
+          "sway": 6,
           "shoulderFlexL": 0,
           "shoulderAbdL": 88,
           "elbowFlexL": 5,
           "wristExtL": 0,
           "forearm": 0,
-          "ref": 0
+          "ref": 0,
+          "shift": -1
         },
         {
           "t": 1.0,
@@ -7841,9 +7863,9 @@
           "shoulderAbd": 20,
           "elbowFlex": 2,
           "wristExt": 88,
-          "handX": 20,
+          "handX": 18,
           "handAhead": 0,
-          "footX": 16,
+          "footX": 20,
           "elbowUp": 60,
           "elbowDown": 100,
           "scapula": {
@@ -7858,7 +7880,8 @@
           "shoulderAbdL": 20,
           "shoulderFlexL": 72,
           "sway": 0,
-          "wristExtL": 88
+          "wristExtL": 88,
+          "shift": 0
         }
       ],
       "variations": [],
@@ -8024,9 +8047,9 @@
           "shoulderAbd": 20,
           "elbowFlex": 2,
           "wristExt": 0,
-          "handX": 20,
+          "handX": 18,
           "handAhead": 0,
-          "footX": 20,
+          "footX": 22,
           "elbowUp": 35,
           "elbowDown": 100,
           "scapula": {
@@ -8041,7 +8064,8 @@
           "shoulderAbdL": 20,
           "shoulderFlexL": 72,
           "sway": 0,
-          "wristExtL": 0
+          "wristExtL": 0,
+          "shift": 0
         },
         {
           "t": 0.2,
@@ -8059,9 +8083,9 @@
           "shoulderAbd": 88,
           "elbowFlex": 5,
           "wristExt": 0,
-          "handX": 20,
+          "handX": 18,
           "handAhead": 0,
-          "footX": 20,
+          "footX": 22,
           "elbowUp": 35,
           "elbowDown": 100,
           "scapula": {
@@ -8071,12 +8095,13 @@
           "forearm": 0,
           "free": 1,
           "freeL": 0,
-          "sway": -5,
+          "sway": -8,
           "shoulderFlexL": 72,
           "shoulderAbdL": 20,
           "elbowFlexL": 2,
           "wristExtL": 0,
-          "ref": 0
+          "ref": 0,
+          "shift": 5
         },
         {
           "t": 0.5,
@@ -8094,9 +8119,9 @@
           "shoulderAbd": 20,
           "elbowFlex": 2,
           "wristExt": 0,
-          "handX": 20,
+          "handX": 18,
           "handAhead": 0,
-          "footX": 20,
+          "footX": 22,
           "elbowUp": 35,
           "elbowDown": 100,
           "scapula": {
@@ -8111,7 +8136,8 @@
           "shoulderAbdL": 20,
           "shoulderFlexL": 72,
           "sway": 0,
-          "wristExtL": 0
+          "wristExtL": 0,
+          "shift": 0
         },
         {
           "t": 0.7,
@@ -8129,9 +8155,9 @@
           "shoulderAbd": 20,
           "elbowFlex": 2,
           "wristExt": 0,
-          "handX": 20,
+          "handX": 18,
           "handAhead": 0,
-          "footX": 20,
+          "footX": 22,
           "elbowUp": 35,
           "elbowDown": 100,
           "scapula": {
@@ -8141,12 +8167,13 @@
           "forearm": 0,
           "free": 0,
           "freeL": 1,
-          "sway": 5,
+          "sway": 8,
           "shoulderFlexL": 0,
           "shoulderAbdL": 88,
           "elbowFlexL": 5,
           "wristExtL": 0,
-          "ref": 0
+          "ref": 0,
+          "shift": -5
         },
         {
           "t": 1.0,
@@ -8158,9 +8185,9 @@
           "shoulderAbd": 20,
           "elbowFlex": 2,
           "wristExt": 0,
-          "handX": 20,
+          "handX": 18,
           "handAhead": 0,
-          "footX": 20,
+          "footX": 22,
           "elbowUp": 35,
           "elbowDown": 100,
           "scapula": {
@@ -8175,7 +8202,8 @@
           "shoulderAbdL": 20,
           "shoulderFlexL": 72,
           "sway": 0,
-          "wristExtL": 0
+          "wristExtL": 0,
+          "shift": 0
         }
       ],
       "variations": [],
@@ -8329,8 +8357,9 @@
           "phase": "Plank",
           "note": "Hands on the dumbbells under the shoulders, feet wide; one straight line.",
           "refs": [
-            "fitwill-db-arm",
-            "ucalgary-arm-lifts"
+            "caliverse-arm-raise",
+            "ucalgary-arm-lifts",
+            "fitwill-db-arm"
           ],
           "trunk": 75,
           "hipFlex": 2,
@@ -8340,9 +8369,9 @@
           "shoulderAbd": 20,
           "elbowFlex": 2,
           "wristExt": 0,
-          "handX": 20,
+          "handX": 18,
           "handAhead": 0,
-          "footX": 20,
+          "footX": 22,
           "elbowUp": 35,
           "elbowDown": 100,
           "scapula": {
@@ -8357,15 +8386,17 @@
           "freeL": 0,
           "shoulderAbdL": 20,
           "shoulderFlexL": 72,
-          "sway": 0
+          "sway": 0,
+          "shift": 0
         },
         {
           "t": 0.2,
           "phase": "Lift right",
           "note": "The right dumbbell is straight in front of the shoulder, elbow almost straight; hips level.",
           "refs": [
-            "fitwill-db-arm",
-            "ucalgary-arm-lifts"
+            "caliverse-arm-raise",
+            "ucalgary-arm-lifts",
+            "fitwill-db-arm"
           ],
           "trunk": 75,
           "hipFlex": 2,
@@ -8375,9 +8406,9 @@
           "shoulderAbd": 8,
           "elbowFlex": 4,
           "wristExt": 0,
-          "handX": 20,
+          "handX": 18,
           "handAhead": 0,
-          "footX": 20,
+          "footX": 22,
           "elbowUp": 35,
           "elbowDown": 100,
           "scapula": {
@@ -8387,20 +8418,22 @@
           "forearm": -60,
           "free": 1,
           "freeL": 0,
-          "sway": -5,
+          "sway": -8,
           "shoulderFlexL": 72,
           "elbowFlexL": 2,
           "forearmL": 0,
           "ref": 0,
-          "shoulderAbdL": 8
+          "shoulderAbdL": 8,
+          "shift": 3
         },
         {
           "t": 0.5,
           "phase": "Plank",
           "note": "Hands on the dumbbells under the shoulders, feet wide; one straight line.",
           "refs": [
-            "fitwill-db-arm",
-            "ucalgary-arm-lifts"
+            "caliverse-arm-raise",
+            "ucalgary-arm-lifts",
+            "fitwill-db-arm"
           ],
           "trunk": 75,
           "hipFlex": 2,
@@ -8410,9 +8443,9 @@
           "shoulderAbd": 20,
           "elbowFlex": 2,
           "wristExt": 0,
-          "handX": 20,
+          "handX": 18,
           "handAhead": 0,
-          "footX": 20,
+          "footX": 22,
           "elbowUp": 35,
           "elbowDown": 100,
           "scapula": {
@@ -8427,15 +8460,17 @@
           "ref": 0,
           "shoulderAbdL": 20,
           "shoulderFlexL": 72,
-          "sway": 0
+          "sway": 0,
+          "shift": 0
         },
         {
           "t": 0.7,
           "phase": "Lift left",
           "note": "The left dumbbell is straight in front of the shoulder, elbow almost straight; hips level.",
           "refs": [
-            "fitwill-db-arm",
-            "ucalgary-arm-lifts"
+            "caliverse-arm-raise",
+            "ucalgary-arm-lifts",
+            "fitwill-db-arm"
           ],
           "trunk": 75,
           "hipFlex": 2,
@@ -8445,9 +8480,9 @@
           "shoulderAbd": 20,
           "elbowFlex": 2,
           "wristExt": 0,
-          "handX": 20,
+          "handX": 18,
           "handAhead": 0,
-          "footX": 20,
+          "footX": 22,
           "elbowUp": 35,
           "elbowDown": 100,
           "scapula": {
@@ -8457,12 +8492,13 @@
           "forearm": 0,
           "free": 0,
           "freeL": 1,
-          "sway": 5,
+          "sway": 8,
           "shoulderFlexL": 160,
           "shoulderAbdL": 8,
           "elbowFlexL": 4,
           "forearmL": -60,
-          "ref": 0
+          "ref": 0,
+          "shift": -3
         },
         {
           "t": 1.0,
@@ -8474,9 +8510,9 @@
           "shoulderAbd": 20,
           "elbowFlex": 2,
           "wristExt": 0,
-          "handX": 20,
+          "handX": 18,
           "handAhead": 0,
-          "footX": 20,
+          "footX": 22,
           "elbowUp": 35,
           "elbowDown": 100,
           "scapula": {
@@ -8491,7 +8527,8 @@
           "freeL": 0,
           "shoulderAbdL": 20,
           "shoulderFlexL": 72,
-          "sway": 0
+          "sway": 0,
+          "shift": 0
         }
       ],
       "variations": [],
@@ -8533,8 +8570,9 @@
           "cue": "Keep your hips level and quiet.",
           "why": "With one support less, the trunk must stop the body from turning. That is the exercise.",
           "refs": [
-            "fitwill-db-arm",
-            "ucalgary-arm-lifts"
+            "caliverse-arm-raise",
+            "ucalgary-arm-lifts",
+            "fitwill-db-arm"
           ]
         },
         {
@@ -8542,6 +8580,7 @@
           "cue": "Light weight, elbow almost straight.",
           "why": "A long arm makes a light dumbbell heavy.",
           "refs": [
+            "caliverse-arm-raise",
             "fitwill-db-arm"
           ]
         },
@@ -8571,8 +8610,9 @@
             "bad": "> 12"
           },
           "refs": [
-            "fitwill-db-arm",
-            "ucalgary-arm-lifts"
+            "caliverse-arm-raise",
+            "ucalgary-arm-lifts",
+            "fitwill-db-arm"
           ]
         },
         {
@@ -8591,8 +8631,9 @@
             "bad": "< -8"
           },
           "refs": [
-            "fitwill-db-arm",
-            "ucalgary-arm-lifts"
+            "caliverse-arm-raise",
+            "ucalgary-arm-lifts",
+            "fitwill-db-arm"
           ]
         },
         {
@@ -8611,8 +8652,9 @@
             "bad": "> 12"
           },
           "refs": [
-            "fitwill-db-arm",
-            "ucalgary-arm-lifts"
+            "caliverse-arm-raise",
+            "ucalgary-arm-lifts",
+            "fitwill-db-arm"
           ]
         }
       ],
@@ -8648,7 +8690,7 @@
           "shoulderAbd": 20,
           "elbowFlex": 2,
           "wristExt": 0,
-          "handX": 20,
+          "handX": 18,
           "handAhead": 0,
           "footX": 20,
           "elbowUp": 35,
@@ -8672,7 +8714,8 @@
           "kneeFlexL": 0,
           "shoulderAbdL": 20,
           "shoulderFlexL": 72,
-          "sway": 0
+          "sway": 0,
+          "shift": 0
         },
         {
           "t": 0.2,
@@ -8690,7 +8733,7 @@
           "shoulderAbd": 8,
           "elbowFlex": 4,
           "wristExt": 0,
-          "handX": 20,
+          "handX": 18,
           "handAhead": 0,
           "footX": 20,
           "elbowUp": 35,
@@ -8702,7 +8745,7 @@
           "forearm": -60,
           "free": 1,
           "freeL": 0,
-          "sway": -5,
+          "sway": -7,
           "shoulderFlexL": 72,
           "elbowFlexL": 2,
           "forearmL": 0,
@@ -8714,7 +8757,8 @@
           "footUp": 0,
           "kneeFlex": 0,
           "ref": 0,
-          "shoulderAbdL": 8
+          "shoulderAbdL": 8,
+          "shift": 7
         },
         {
           "t": 0.5,
@@ -8732,7 +8776,7 @@
           "shoulderAbd": 20,
           "elbowFlex": 2,
           "wristExt": 0,
-          "handX": 20,
+          "handX": 18,
           "handAhead": 0,
           "footX": 20,
           "elbowUp": 35,
@@ -8756,7 +8800,8 @@
           "ref": 0,
           "shoulderAbdL": 20,
           "shoulderFlexL": 72,
-          "sway": 0
+          "sway": 0,
+          "shift": 0
         },
         {
           "t": 0.7,
@@ -8774,7 +8819,7 @@
           "shoulderAbd": 20,
           "elbowFlex": 2,
           "wristExt": 0,
-          "handX": 20,
+          "handX": 18,
           "handAhead": 0,
           "footX": 20,
           "elbowUp": 35,
@@ -8786,7 +8831,7 @@
           "forearm": 0,
           "free": 0,
           "freeL": 1,
-          "sway": 5,
+          "sway": 7,
           "shoulderFlexL": 160,
           "shoulderAbdL": 8,
           "elbowFlexL": 4,
@@ -8798,7 +8843,8 @@
           "ankleDorsi": -20,
           "ankleDorsiL": -20,
           "kneeFlexL": 0,
-          "ref": 0
+          "ref": 0,
+          "shift": -7
         },
         {
           "t": 1.0,
@@ -8810,7 +8856,7 @@
           "shoulderAbd": 20,
           "elbowFlex": 2,
           "wristExt": 0,
-          "handX": 20,
+          "handX": 18,
           "handAhead": 0,
           "footX": 20,
           "elbowUp": 35,
@@ -8834,7 +8880,8 @@
           "kneeFlexL": 0,
           "shoulderAbdL": 20,
           "shoulderFlexL": 72,
-          "sway": 0
+          "sway": 0,
+          "shift": 0
         }
       ],
       "variations": [],
@@ -10064,7 +10111,7 @@
           "wristExt": 88,
           "handX": 20,
           "handAhead": -6,
-          "footX": 10,
+          "footX": 13,
           "elbowUp": 60,
           "elbowDown": 100,
           "scapula": {
@@ -10097,7 +10144,7 @@
           "wristExt": 88,
           "handX": 20,
           "handAhead": -6,
-          "footX": 10,
+          "footX": 13,
           "elbowUp": 60,
           "elbowDown": 100,
           "scapula": {
@@ -10130,7 +10177,7 @@
           "wristExt": 88,
           "handX": 20,
           "handAhead": -6,
-          "footX": 10,
+          "footX": 13,
           "elbowUp": 60,
           "elbowDown": 100,
           "scapula": {
@@ -10163,7 +10210,7 @@
           "wristExt": 88,
           "handX": 20,
           "handAhead": -6,
-          "footX": 10,
+          "footX": 13,
           "elbowUp": 60,
           "elbowDown": 100,
           "scapula": {
@@ -10190,7 +10237,7 @@
           "wristExt": 88,
           "handX": 20,
           "handAhead": -6,
-          "footX": 10,
+          "footX": 13,
           "elbowUp": 60,
           "elbowDown": 100,
           "scapula": {
@@ -11018,7 +11065,7 @@
         {
           "id": "head",
           "name": "Head drops",
-          "looks": "The head hangs and the chin goes to the chest.",
+          "looks": "The head hangs and the chin goes toward the chest.",
           "fix": "Look at the floor just ahead of your hands.",
           "why": "The head must stay in line with the spine.",
           "phase": "Hold",
@@ -11719,7 +11766,7 @@
           "foreIn": 0,
           "handX": 18,
           "handAhead": 0,
-          "footX": 18,
+          "footX": 22,
           "ref": 1,
           "elbowUp": -100,
           "elbowDown": 20,
@@ -11729,7 +11776,7 @@
           },
           "free": 1,
           "freeL": 0,
-          "sway": 0,
+          "sway": -5,
           "shoulderFlexL": 85,
           "elbowFlexL": 90,
           "wristExtL": 0,
@@ -11757,7 +11804,7 @@
           "foreIn": 0,
           "handX": 18,
           "handAhead": 0,
-          "footX": 18,
+          "footX": 22,
           "ref": 0,
           "elbowUp": -100,
           "elbowDown": 20,
@@ -11767,7 +11814,7 @@
           },
           "free": 1,
           "freeL": 0,
-          "sway": 0,
+          "sway": -5,
           "shoulderFlexL": 85,
           "elbowFlexL": 90,
           "wristExtL": 0,
@@ -11789,7 +11836,7 @@
           "foreIn": 0,
           "handX": 18,
           "handAhead": 0,
-          "footX": 18,
+          "footX": 22,
           "ref": 1,
           "elbowUp": -100,
           "elbowDown": 20,
@@ -11799,7 +11846,7 @@
           },
           "free": 1,
           "freeL": 0,
-          "sway": 0,
+          "sway": -5,
           "shoulderFlexL": 85,
           "elbowFlexL": 90,
           "wristExtL": 0,
@@ -11965,9 +12012,9 @@
           "shoulderAbd": 164,
           "elbowFlex": -8,
           "wristExt": 0,
-          "handX": 20,
+          "handX": 18,
           "handAhead": 0,
-          "footX": 18,
+          "footX": 22,
           "elbowUp": 60,
           "elbowDown": 100,
           "scapula": {
@@ -11977,7 +12024,7 @@
           "ref": 1,
           "free": 1,
           "freeL": 0,
-          "sway": -4,
+          "sway": -6,
           "shoulderFlexL": 72,
           "elbowFlexL": 2,
           "wristExtL": 88,
@@ -11999,9 +12046,9 @@
           "shoulderAbd": 26,
           "elbowFlex": -8,
           "wristExt": 0,
-          "handX": 20,
+          "handX": 18,
           "handAhead": 0,
-          "footX": 18,
+          "footX": 22,
           "elbowUp": 60,
           "elbowDown": 100,
           "scapula": {
@@ -12011,7 +12058,7 @@
           "ref": 0,
           "free": 1,
           "freeL": 0,
-          "sway": -4,
+          "sway": -6,
           "shoulderFlexL": 72,
           "elbowFlexL": 2,
           "wristExtL": 88,
@@ -12027,9 +12074,9 @@
           "shoulderAbd": 164,
           "elbowFlex": -8,
           "wristExt": 0,
-          "handX": 20,
+          "handX": 18,
           "handAhead": 0,
-          "footX": 18,
+          "footX": 22,
           "elbowUp": 60,
           "elbowDown": 100,
           "scapula": {
@@ -12039,7 +12086,7 @@
           "ref": 1,
           "free": 1,
           "freeL": 0,
-          "sway": -4,
+          "sway": -6,
           "shoulderFlexL": 72,
           "elbowFlexL": 2,
           "wristExtL": 88,
@@ -12693,7 +12740,7 @@
           "phase": "Set up",
           "note": "Sit with straight legs, hands on the floor behind the hips, fingers to the feet.",
           "refs": [
-            "healthline-reverse",
+            "healthline-reverse-plank",
             "masterclass-reverse"
           ],
           "trunk": -48,
@@ -12722,7 +12769,7 @@
           "phase": "Hold",
           "note": "Hands under the shoulders, fingers to the feet, arms straight; shoulders, hips and ankles in one line.",
           "refs": [
-            "healthline-reverse",
+            "healthline-reverse-plank",
             "masterclass-reverse"
           ],
           "trunk": -68,
@@ -12805,7 +12852,7 @@
           "cue": "One straight line from shoulders to ankles.",
           "why": "The glutes, the hamstrings and the back muscles hold the hips up.",
           "refs": [
-            "healthline-reverse",
+            "healthline-reverse-plank",
             "masterclass-reverse"
           ]
         },
@@ -12814,7 +12861,7 @@
           "cue": "Hands under your shoulders, fingers toward your feet.",
           "why": "The arms stand upright and carry the body.",
           "refs": [
-            "healthline-reverse",
+            "healthline-reverse-plank",
             "masterclass-reverse"
           ]
         },
@@ -12852,7 +12899,7 @@
             "bad": "> 12"
           },
           "refs": [
-            "healthline-reverse",
+            "healthline-reverse-plank",
             "masterclass-reverse"
           ]
         },
@@ -12871,7 +12918,7 @@
             "bad": "< -20"
           },
           "refs": [
-            "healthline-reverse"
+            "healthline-reverse-plank"
           ]
         }
       ],
@@ -13087,7 +13134,7 @@
           "phase": "Plank",
           "note": "Hands under the shoulders, arms straight; shoulders, hips and ankles in one line.",
           "refs": [
-            "healthline-reverse",
+            "healthline-reverse-plank",
             "masterclass-reverse"
           ],
           "trunk": -68,
@@ -13149,7 +13196,7 @@
           "phase": "Plank",
           "note": "Hands under the shoulders, arms straight; shoulders, hips and ankles in one line.",
           "refs": [
-            "healthline-reverse",
+            "healthline-reverse-plank",
             "masterclass-reverse"
           ],
           "trunk": -68,
@@ -13280,7 +13327,7 @@
           "cue": "Hands under your shoulders, fingers toward your feet.",
           "why": "The arms stand upright and carry the body.",
           "refs": [
-            "healthline-reverse",
+            "healthline-reverse-plank",
             "masterclass-reverse"
           ]
         },
@@ -13329,7 +13376,7 @@
             "bad": "< -20"
           },
           "refs": [
-            "healthline-reverse"
+            "healthline-reverse-plank"
           ]
         }
       ],
@@ -13355,7 +13402,7 @@
           "note": "Heels in the loops, hands under the shoulders, arms straight; shoulders, hips and heels in one line.",
           "refs": [
             "fitbod-trx-reverse",
-            "healthline-reverse"
+            "healthline-reverse-plank"
           ],
           "trunk": -78,
           "hipFlex": 0,
@@ -13383,7 +13430,7 @@
           "note": "Heels in the loops, hands under the shoulders, arms straight; shoulders, hips and heels in one line.",
           "refs": [
             "fitbod-trx-reverse",
-            "healthline-reverse"
+            "healthline-reverse-plank"
           ],
           "trunk": -78,
           "hipFlex": 0,
@@ -13476,7 +13523,7 @@
           "cue": "Hands under your shoulders, fingers toward your feet.",
           "why": "The arms stand upright and carry the body.",
           "refs": [
-            "healthline-reverse",
+            "healthline-reverse-plank",
             "masterclass-reverse"
           ]
         },
@@ -13507,7 +13554,7 @@
           },
           "refs": [
             "fitbod-trx-reverse",
-            "healthline-reverse"
+            "healthline-reverse-plank"
           ]
         },
         {
@@ -13525,7 +13572,7 @@
             "bad": "< -20"
           },
           "refs": [
-            "healthline-reverse"
+            "healthline-reverse-plank"
           ]
         }
       ],
@@ -14130,8 +14177,9 @@
           "phase": "Set up",
           "note": "Hang with straight arms, hands shoulder width, palms forward, legs down.",
           "refs": [
-            "fitwill-hang-hollow",
-            "bullbar-hollow"
+            "el-hollow",
+            "bullbar-hollow",
+            "fitwill-hang-hollow"
           ],
           "trunk": 0,
           "lumbar": 0,
@@ -14155,8 +14203,9 @@
           "phase": "Hold",
           "note": "Straight arms, shoulders pulled a little down; ribs down, pelvis tucked; straight legs together, a little in front.",
           "refs": [
-            "fitwill-hang-hollow",
-            "bullbar-hollow"
+            "el-hollow",
+            "bullbar-hollow",
+            "fitwill-hang-hollow"
           ],
           "trunk": -6,
           "lumbar": 16,
@@ -14230,8 +14279,9 @@
           "cue": "Tuck your pelvis, ribs down.",
           "why": "The belly pulls the front of the body short, so the back does not arch.",
           "refs": [
-            "fitwill-hang-hollow",
-            "bullbar-hollow"
+            "el-hollow",
+            "bullbar-hollow",
+            "fitwill-hang-hollow"
           ]
         },
         {
@@ -14239,8 +14289,9 @@
           "cue": "Legs together, a little in front.",
           "why": "Legs that hang behind you pull the back into an arch.",
           "refs": [
-            "fitwill-hang-hollow",
-            "bullbar-hollow"
+            "el-hollow",
+            "bullbar-hollow",
+            "fitwill-hang-hollow"
           ]
         },
         {
@@ -14248,6 +14299,7 @@
           "cue": "Shoulders a little down from your ears.",
           "why": "This makes the hang active and steady.",
           "refs": [
+            "el-hollow",
             "fitwill-hang-hollow"
           ]
         },
@@ -14278,8 +14330,9 @@
             "bad": "< -10"
           },
           "refs": [
-            "fitwill-hang-hollow",
-            "bullbar-hollow"
+            "el-hollow",
+            "bullbar-hollow",
+            "fitwill-hang-hollow"
           ]
         },
         {
@@ -14297,8 +14350,9 @@
             "bad": "> 40"
           },
           "refs": [
-            "fitwill-hang-hollow",
-            "bullbar-hollow"
+            "el-hollow",
+            "bullbar-hollow",
+            "fitwill-hang-hollow"
           ]
         }
       ],
@@ -14661,8 +14715,8 @@
     },
     {
       "key": "calatayud2017",
-      "cite": "Calatayud J, Casana J, Martin F, et al. Progression of core stability exercises based on the extent of muscle activity. Am J Phys Med Rehabil. 2017;96(10):694-699.",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/28157133/"
+      "cite": "Calatayud J, Casana J, Martin F, Jakobsen MD, Colado JC, Andersen LL. Progression of core stability exercises based on the extent of muscle activity. Am J Phys Med Rehabil. 2017;96(10):694-699.",
+      "url": "https://doi.org/10.1097/PHM.0000000000000713"
     },
     {
       "key": "mcgill1999",
@@ -14691,7 +14745,7 @@
     },
     {
       "key": "ace-trx-planks",
-      "cite": "American Council on Exercise. 7 TRX plank variations for a stronger core. Accessed 2026-12-24.",
+      "cite": "Andrews E. 7 TRX plank variations for a stronger core. American Council on Exercise. Accessed 2026-12-24.",
       "url": "https://www.acefitness.org/resources/pros/expert-articles/5693/7-trx-plank-variations-for-a-stronger-core/?topicScope=article"
     },
     {
@@ -14701,12 +14755,12 @@
     },
     {
       "key": "barbend-hollow",
-      "cite": "BarBend. Hollow body position. Accessed 2026-12-24.",
+      "cite": "BarBend. The hollow body position: why it's so important for fitness athletes. Accessed 2026-12-24.",
       "url": "https://barbend.com/hollow-body-position-fitness/"
     },
     {
       "key": "bodi-spiderman",
-      "cite": "BODi. Spiderman plank. Accessed 2026-12-24.",
+      "cite": "BODi. How to do the Spiderman plank for superheroic strength. Accessed 2026-12-24.",
       "url": "https://www.bodi.com/blog/spiderman-plank"
     },
     {
@@ -14721,13 +14775,13 @@
     },
     {
       "key": "bullbar-hollow",
-      "cite": "BullBar. Why your pull-ups are not building your core (and how to fix that). Accessed 2026-12-24.",
+      "cite": "BullBar. Why your pull-ups aren't building your core (and how to fix that). Accessed 2026-12-24.",
       "url": "https://bullbarfit.com/blogs/updates/why-your-pull-ups-arent-building-your-core-and-how-to-fix-that"
     },
     {
       "key": "byrne2014",
       "cite": "Byrne JM, Bishop NS, Caines AM, Crane KA, Feaver AM, Pearcey GEP. Effect of using a suspension training system on muscle activation during the performance of a front plank exercise. J Strength Cond Res. 2014;28(11):3049-3055.",
-      "url": "https://data.zhenzhi.com/details/1/910409046"
+      "url": "https://doi.org/10.1519/JSC.0000000000000510"
     },
     {
       "key": "catalyst-hollow",
@@ -14736,12 +14790,12 @@
     },
     {
       "key": "classpass-plank-pushup",
-      "cite": "ClassPass. Plank to push-up. Accessed 2026-12-24.",
+      "cite": "ClassPass. How to do a plank to push-up. Accessed 2026-12-24.",
       "url": "https://classpass.com/movements/plank-to-push-up"
     },
     {
       "key": "cleveland-suspension",
-      "cite": "Cleveland Clinic. How a suspension trainer can make your core workout more challenging. Accessed 2026-12-24.",
+      "cite": "Cleveland Clinic. How best to use suspension trainers for your TRX workout. Accessed 2026-12-24.",
       "url": "https://health.clevelandclinic.org/how-a-suspension-trainer-can-make-your-core-workout-more-challenging"
     },
     {
@@ -14761,7 +14815,7 @@
     },
     {
       "key": "el-hollow",
-      "cite": "Experience Life. Break it down: the hollow-body hold. Accessed 2026-12-24.",
+      "cite": "Experience Life. How to do the hollow-body hold. Accessed 2026-12-24.",
       "url": "https://experiencelife.lifetime.life/article/break-it-down-the-hollow-body-hold/"
     },
     {
@@ -14776,7 +14830,7 @@
     },
     {
       "key": "fitbod-trx-reverse",
-      "cite": "Fitbod. TRX reverse plank. Accessed 2026-12-24.",
+      "cite": "Fitbod. TRX reverse plank: form, muscles worked, target reps and variations. Accessed 2026-12-24.",
       "url": "https://fitbod.me/exercises/trx-reverse-plank"
     },
     {
@@ -14791,7 +14845,7 @@
     },
     {
       "key": "fitnessvolt-high-birddog",
-      "cite": "Fitness Volt. High bird dog plank. Accessed 2026-12-24.",
+      "cite": "Fitness Volt. High bird dog plank: strengthen your core and glutes effectively. Accessed 2026-12-24.",
       "url": "https://fitnessvolt.com/24525/high-bird-dog-plank"
     },
     {
@@ -14846,22 +14900,22 @@
     },
     {
       "key": "gi-pass",
-      "cite": "Generation Iron. Plank pull through exercise guide. Accessed 2026-12-24.",
+      "cite": "Generation Iron. How to do the plank pull through exercise. Accessed 2026-12-24.",
       "url": "https://generationiron.com/plank-pull-through-exercise-guide/"
     },
     {
       "key": "gmb-hollow",
-      "cite": "GMB Fitness. Hollow body. Accessed 2026-12-24.",
+      "cite": "GMB Fitness. Hollow body holds for a strong and functional core. Accessed 2026-12-24.",
       "url": "https://gmb.io/hollow-body/"
     },
     {
-      "key": "healthline-reverse",
+      "key": "healthline-reverse-plank",
       "cite": "Healthline. Reverse planks: how to. Accessed 2026-12-24.",
       "url": "https://www.healthline.com/healthy/reverse-planks-how-to/"
     },
     {
       "key": "hinge-reverse",
-      "cite": "Hinge Health. Reverse plank. Accessed 2026-12-24.",
+      "cite": "Hinge Health. How to do a reverse plank: a Hinge Health guide. Accessed 2026-12-24.",
       "url": "https://www.hingehealth.com/gb/en/resources/articles/reverse-plank/"
     },
     {
@@ -14891,12 +14945,12 @@
     },
     {
       "key": "masterclass-reverse",
-      "cite": "MasterClass. Reverse plank exercise guide. Accessed 2026-12-24.",
+      "cite": "MasterClass. Reverse plank exercise guide: how to master reverse planks. Accessed 2026-12-24.",
       "url": "https://www.masterclass.com/articles/reverse-plank-exercise-guide"
     },
     {
       "key": "mbg-knee-taps",
-      "cite": "mindbodygreen. How to do a plank with knee taps. Accessed 2026-12-24.",
+      "cite": "Quadrini A. Take your plank to the next level with knee taps. mindbodygreen. 2025. Accessed 2026-12-24.",
       "url": "https://www.mindbodygreen.com/articles/how-to-do-a-plank-with-knee-taps"
     },
     {
@@ -14921,17 +14975,17 @@
     },
     {
       "key": "nike-planks",
-      "cite": "Nike. Plank variations. Accessed 2026-12-24.",
+      "cite": "Nike. 7 trainer-approved plank variations. Accessed 2026-12-24.",
       "url": "https://www.nike.com/a/plank-variations"
     },
     {
       "key": "peloton-bear",
-      "cite": "Peloton. Bear plank. The Output. Accessed 2026-12-24.",
+      "cite": "Peloton. How to do a bear plank for a stronger core. Accessed 2026-12-24.",
       "url": "https://www.onepeloton.com/blog/bear-plank"
     },
     {
       "key": "peloton-shoulder-taps",
-      "cite": "Peloton. Shoulder taps. The Output. Accessed 2026-12-24.",
+      "cite": "Peloton. How to master shoulder taps. Accessed 2026-12-24.",
       "url": "https://www.onepeloton.com/en-GB/blog/shoulder-taps"
     },
     {
@@ -14986,12 +15040,12 @@
     },
     {
       "key": "puregym-knee-elbow",
-      "cite": "PureGym. Plank knee to elbow. Accessed 2026-12-24.",
+      "cite": "PureGym. How to do plank knee to elbows. Accessed 2026-12-24.",
       "url": "https://www.puregym.com/exercises/abs/plank-knee-to-elbow/"
     },
     {
       "key": "rs-shoulder-taps",
-      "cite": "Redefining Strength. Plank with shoulder taps. Accessed 2026-12-24.",
+      "cite": "Redefining Strength. How to do a plank with shoulder taps: proper form and tips. Accessed 2026-12-24.",
       "url": "https://redefiningstrength.com/plank-with-shoulder-taps/"
     },
     {
@@ -15001,7 +15055,7 @@
     },
     {
       "key": "supineplank2017",
-      "cite": "Trunk muscle activity during different variations of the supine plank exercise. Musculoskelet Sci Pract. 2017;28:54-58.",
+      "cite": "Calatayud J, Casana J, Martin F, Jakobsen MD, Colado JC, Gargallo P, Juesas A, Munoz V, Andersen LL. Trunk muscle activity during different variations of the supine plank exercise. Musculoskelet Sci Pract. 2017;28:54-58.",
       "url": "https://pubmed.ncbi.nlm.nih.gov/28171779/"
     },
     {
@@ -15011,7 +15065,7 @@
     },
     {
       "key": "sweat-plank-dips",
-      "cite": "SWEAT. Plank dips. Accessed 2026-12-24.",
+      "cite": "SWEAT. Plank dips: how to do it, muscles worked and benefits. Accessed 2026-12-24.",
       "url": "https://www.sweat.com/exercises/plank-dips"
     },
     {
@@ -15021,22 +15075,22 @@
     },
     {
       "key": "t3-pass",
-      "cite": "T3. I swapped my standard plank for a plank pass through. Accessed 2026-12-24.",
+      "cite": "T3. I swapped my standard plank for a plank pass-through - here's 6 reasons why you should too. Accessed 2026-12-24.",
       "url": "https://www.t3.com/active/workouts/i-swapped-my-standard-plank-for-a-plank-pass-through-heres-6-reasons-why-you-should-too"
     },
     {
       "key": "tomsguide-chinese",
-      "cite": "Tom's Guide. Chinese plank: how to do it. Accessed 2026-12-24.",
+      "cite": "Tom's Guide. Chinese plank: how to do them and 3 benefits for chiseling your core muscles. Accessed 2026-12-24.",
       "url": "https://www.tomsguide.com/features/chinese-plank-how-to-do-it-and-3-benefits-for-chiseling-your-core"
     },
     {
       "key": "tomsguide-dolphin",
-      "cite": "Tom's Guide. Dolphin planks: how to do them and 3 variations. Accessed 2026-12-24.",
+      "cite": "Tom's Guide. Dolphin planks: how to do them and 3 variations to build steel core muscles. Accessed 2026-12-24.",
       "url": "https://www.tomsguide.com/how-to/dolphin-planks-how-to-do-them-and-3-variations-to-build-steel-core-muscles"
     },
     {
       "key": "tomsguide-one-arm-plank",
-      "cite": "Tom's Guide. One arm plank. Accessed 2026-12-24.",
+      "cite": "Tom's Guide. Personal trainer recommends the one arm plank as the perfect way to upgrade your core workouts - I gave it a try. Accessed 2026-12-24.",
       "url": "https://www.tomsguide.com/wellness/workouts/personal-trainer-recommends-the-one-arm-plank-as-the-perfect-way-to-upgrade-your-core-workouts-i-gave-it-a-try"
     },
     {
@@ -15046,17 +15100,17 @@
     },
     {
       "key": "tomsguide-twist",
-      "cite": "Tom's Guide. Plank twist: how to do it. Accessed 2026-12-24.",
+      "cite": "Tom's Guide. Plank twist: how to do it and the benefits for sculpting a strong core. Accessed 2026-12-24.",
       "url": "https://www.tomsguide.com/features/plank-twist-how-to-do-it-and-the-benefits-for-sculpting-a-strong-core"
     },
     {
       "key": "tomsguide-xplank",
-      "cite": "Tom's Guide. X planks: how to do the core exercise. Accessed 2026-12-24.",
+      "cite": "Tom's Guide. X planks: how to do them, and the benefits of sculpting your abs and shoulders. Accessed 2026-12-24.",
       "url": "https://tomsguide.com/wellness/fitness/x-planks-how-to-do-the-core-exercise-and-strengthen-your-abs-and-shoulders"
     },
     {
       "key": "trainwell-toe-touch",
-      "cite": "Trainwell. Push-up position toe touch. Accessed 2026-12-24.",
+      "cite": "Trainwell. Push up position toe touch. Accessed 2026-12-24.",
       "url": "https://www.trainwell.net/exercises/push-up-position-toe-touch"
     },
     {
@@ -15066,7 +15120,7 @@
     },
     {
       "key": "ucalgary-arm-lifts",
-      "cite": "University of Calgary, SHRed Injuries. Front plank with arm lifts. Accessed 2026-12-24.",
+      "cite": "University of Calgary, SHRed Injuries. Front plank: arm lifts. Accessed 2026-12-24.",
       "url": "https://www.ucalgary.ca/shred-injuries/all-sports/volleyball/front-plank-arm-lifts"
     },
     {
@@ -15096,8 +15150,23 @@
     },
     {
       "key": "wtg-iron-cross",
-      "cite": "Weight Training Guide. Iron cross plank. Accessed 2026-12-24.",
+      "cite": "Weight Training Guide. Iron cross plank exercise instructions and video. Accessed 2026-12-24.",
       "url": "https://weighttraining.guide/exercises/iron-cross-plank"
+    },
+    {
+      "key": "marathon-weighted-plank",
+      "cite": "Marathon Handbook. Weighted planks: how to, benefits and 7 tips to perform a weighted plank. Accessed 2026-12-24.",
+      "url": "https://marathonhandbook.com/weighted-plank/"
+    },
+    {
+      "key": "strengthlog-weighted-plank",
+      "cite": "StrengthLog. How to do weighted plank: muscles worked and proper form. Accessed 2026-12-24.",
+      "url": "https://www.strengthlog.com/weighted-plank/"
+    },
+    {
+      "key": "caliverse-arm-raise",
+      "cite": "Caliverse. Plank with arm front raise. Accessed 2026-12-24.",
+      "url": "https://www.caliverse.app/exercises/plank-with-arm-front-raise-1143"
     }
   ],
   "confidence": "high"

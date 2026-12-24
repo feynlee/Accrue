@@ -10,7 +10,7 @@ extension PlankLineStaging {
         for extra in extras {
             switch extra {
             case .platform(let high):
-                // A vibration plate: a base, a rubber top and a post with a panel in front of the head.
+                // A vibration plate: a base and a rubber top. The post with the panel is not drawn: it hides the head.
                 let c = V(0, middle.y, 0)
                 p.append(Plan.box(c + V(0, 0, (high - 0.03) / 2), (0.7, 0.62, high - 0.03), .dark))
                 p.append(Plan.box(c + V(0, 0, high - 0.015), (0.66, 0.58, 0.03), .rubber))
