@@ -54,6 +54,8 @@ ARM = re.compile(r"^(humerus|elbow1|ulna|radius|fore\d|hand|f\d[abc])\.")
 # Middle lines: name -> (from joint, to joint, first part of it to look at)
 LIMBS = {"upper arm": ("humerus", "ulna", 1 / 3), "forearm": ("ulna", "hand", 0.12), "fist": ("hand", "f3b", 0.2),
          "shin": ("shin", "foot", 0.12), "foot": ("foot", "toes", 0.0)}
+# A tilted foot plate of a machine: thinnest side at most, other sides at least (m), tilt at least (degrees)
+FOOT_PLATE = {"thick": 0.06, "side": 0.12, "tilt": 10}
 MACHINE = {"machine", "smith", "cable", "band", "suspension", "landmine", "sled", "lever"}
 HELD = {"barbell", "ezBar", "trapBar", "dumbbell", "kettlebell", "plate", "medicineBall", "sandbag"}
 HEEL_UP = re.compile(r"tip ?toe|heels? (\w+ ){0,2}(up|lifted|raised|high|off)|balls? of|on (the|your) toes", re.I)
@@ -155,6 +157,29 @@ def measure():
             q = np.stack([np.hypot(L[:, 0], L[:, 1]) - min(h[0], h[1]), np.abs(L[:, 2]) - h[2]], 1)
             return -(np.linalg.norm(np.maximum(q, 0), axis=1) + np.minimum(q.max(1), 0))
         return h.min() - np.linalg.norm(L, axis=1)
+
+    def foot_plate(props, D, foot, ankle):
+        """The tilted plate of a machine under this foot: (its number, turn, a point of its face). The turn makes the
+        plate level, with the ankle above it, so that a foot on it is measured as a foot on the floor is."""
+        best = (0, None)
+        for i, p in enumerate(props):
+            size = sorted(p["size"])
+            if p["shape"] != "box" or p["finish"] in SOFT | STRETCHY or size[0] > FOOT_PLATE["thick"] or size[1] < FOOT_PLATE["side"]:
+                continue
+            n = int((D[i][foot] > -LIMITS["planted"] / 100).sum())
+            if n > best[0]:
+                best = (n, i)
+        if best[1] is None:
+            return None
+        c, R, h = frame_of(props[best[1]])
+        thin = int(h.argmin())
+        up = R[:, thin] * (1 if (ankle - c) @ R[:, thin] > 0 else -1)
+        if up[2] > math.cos(math.radians(FOOT_PLATE["tilt"])):
+            return None
+        a = math.atan2(up[1], up[2])                          # first about the left-right axis, then the small rest
+        T = np.array([[1, 0, 0], [0, math.cos(a), -math.sin(a)], [0, math.sin(a), math.cos(a)]])
+        T = np.array(Vector(T @ up).rotation_difference(Vector((0, 0, 1))).to_matrix()) @ T
+        return best[1], T, c + up * h[thin]
 
     def lattice(p):
         """Points through the prop, at most 2.5 cm apart along it (coarser across big ones)."""
@@ -261,17 +286,24 @@ def measure():
                 r["thigh." + s] = round(math.degrees(math.asin(max(-1, min(1, -thigh[2] / np.linalg.norm(thigh))))))
                 r["shin." + s] = round(ang(-shin, z))
                 r["elbow." + s] = round(ang(h["ulna." + s] - h["humerus." + s], h["hand." + s] - h["ulna." + s]))
-                at, toe = h["foot." + s], h["toes." + s]
+                at, toe, knee = h["foot." + s], h["toes." + s], h["shin." + s]
+                foot = np.isin(label, ["foot." + s, "toes." + s, "toe." + s])
+                on = foot_plate(props, D, foot, at) if "machine" in e["kinds"] else None
+                r["on." + s] = on[0] if on else None          # the plate this foot is measured against, else the floor
+                world = fv = X[foot]
+                if on:
+                    _, turn, face = on
+                    at, toe, knee, thigh, fv = turn @ (at - face), turn @ (toe - face), turn @ (knee - face), turn @ thigh, (fv - face) @ turn.T
                 ax = np.array([toe[0] - at[0], toe[1] - at[1], 0])
                 flat = np.linalg.norm(ax) > 0.04
                 ax = ax / max(np.linalg.norm(ax), 1e-9)
-                fv = X[np.isin(label, ["foot." + s, "toes." + s, "toe." + s])]
                 along = (fv - at) @ ax
-                heel, ball = fv[along < along.min() + 0.05], fv[along > along.max() - 0.06]
+                at_heel, at_ball = along < along.min() + 0.05, along > along.max() - 0.06
+                heel, ball = fv[at_heel], fv[at_ball]
                 length = float(along.max() - along.min())
                 gap = {}                                      # sole to the floor or to whatever is under it
-                for nm, part in (("heel", heel), ("ball", ball)):
-                    g = part[:, 2].min()
+                for nm, part in (("heel", at_heel), ("ball", at_ball)):
+                    g, part = fv[part][:, 2].min(), world[part]
                     for p in props:
                         if p["finish"] not in STRETCHY:
                             g = min(g, max(0.0, float(-depth(p, part).max())))
@@ -279,7 +311,8 @@ def measure():
                 r["heel_gap." + s], r["ball_gap." + s] = r1(gap["heel"]), r1(gap["ball"])
                 # Kneeling, the foot lies on its instep: the toes point away from the knee, as the shin does. It
                 # does not stand, so the checks of a planted foot do not apply. The floor check still does.
-                lies = r["shin." + s] > 60 and float((toe - at)[:2] @ shin[:2]) > 0
+                # A foot on a machine plate stands, also when the shin is level.
+                lies = not on and r["shin." + s] > 60 and float((toe - at)[:2] @ shin[:2]) > 0
                 planted = not lies and flat and r1(gap["heel"]) < 10 and r1(gap["ball"]) <= LIMITS["planted"] and abs(toe[2] - at[2]) < 0.12 and at[2] - fv[:, 2].min() > 0.04
                 r["planted." + s] = bool(planted)
                 mid = at + ax * (along.max() + along.min()) / 2
@@ -288,13 +321,13 @@ def measure():
                 lat = np.array([-ax[1], ax[0], 0])
                 if lat[0] * sg < 0:
                     lat = -lat
-                kn = h["shin." + s] - at
+                kn = knee - at
                 r["knee_side." + s] = r1(kn @ lat)            # + outside, - inside the foot line
                 r["knee_dir." + s] = (round(math.degrees(math.atan2(thigh[0] * sg, -thigh[1])))
                                       if np.linalg.norm(thigh[:2]) > 0.15 else None)
                 pitch = math.degrees(math.asin(max(-1, min(1, (heel[:, 2].min() - ball[:, 2].min()) / max(length, 0.1)))))
                 r["ankle." + s] = round(math.degrees(math.atan2(kn @ ax, kn[2])) - pitch) if planted else None
-                if planted:
+                if planted and not on:
                     soles.append((ax, fv))
             # Balance: body and load along the feet, 0 at the heels and 100 at the toes
             r["body_pct"] = r["load_pct"] = r["balance_pct"] = None
@@ -436,7 +469,9 @@ def judge(e):
                     if f["ankle." + s] is not None and f["ankle." + s] < 75:
                         flag("ankle", f["ankle." + s], f, f"{s} shin {f['ankle.' + s]} deg forward over the sole")
             g = F[n - 1] if n else None
-            if g and f["planted." + s] and g["planted." + s]:
+            if g and f["planted." + s] and g["planted." + s] and f["on." + s] != g["on." + s]:
+                out.append(["note", "slide", f["phase"] or "-", f"{s} foot goes from one surface to another (a step)", 0])
+            elif g and f["planted." + s] and g["planted." + s]:
                 a, b = f["foot." + s], g["foot." + s]
                 d = round(math.dist(a[:2], b[:2]), 1)
                 if d >= LIMITS["step"]:

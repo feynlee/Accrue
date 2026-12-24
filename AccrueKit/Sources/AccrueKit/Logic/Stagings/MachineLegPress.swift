@@ -131,11 +131,6 @@ struct MachineLegPressStaging: BodyStaging {
         var setup = Setup()
         let known: Set<String>
         switch guide.familyID {
-        case "leg-press":
-            guard guide.subtypeID == nil, words.contains("press") else { return nil }
-            known = ["sled", "lever", "45", "degrees", "angled", "leg", "press", "side", "back", "pov", "seated",
-                     "horizontal", "wide", "narrow", "stance", "glute", "dominant", "v", "2",
-                     "one", "single", "alternate", "alternating", "negative", "outdoor", "vertical"]
         case "calf-raise":
             guard guide.subtypeID == nil || guide.subtypeID == "seated", words.contains("press") else { return nil }
             known = ["sled", "lever", "45", "degrees", "calf", "press", "on", "leg", "seated", "v", "2",

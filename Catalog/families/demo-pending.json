@@ -262,5 +262,19 @@
  "6392": "lat-pulldown: mag grip; no source gives the width and the shape of the handle (Li)",
  "6437": "lat-pulldown: band shoulder adduction, one straight arm from the side to the hip; needs its own staging and an opened source",
  "6881": "lat-pulldown: lever cross pulldown; no source defines the name (Li)",
- "11253": "lat-pulldown: kneeling pulldown with both hands (hidden copy); not checked"
+ "11253": "lat-pulldown: kneeling pulldown with both hands (hidden copy); not checked",
+ "0755": "squat: moved here from leg-press; not checked in this family yet",
+ "1027": "leg-press: 'assisted' is not clear: the only page of this name shows standing, pressing a machine's platform down with one leg; no second source (Li)",
+ "2749": "leg-press: 'assisted' is not clear: the only page of this name shows standing on one leg at a machine with handles; no second source (Li)",
+ "2950": "squat: moved here from leg-press; not checked in this family yet",
+ "4681": "leg-press: alternate band press: sources disagree on the set-up (band tied to a fixed bar with both feet in it, or held in the hands round one foot, the other foot on the floor) (Li)",
+ "4951": "squat: moved here from leg-press; not checked in this family yet",
+ "5516": "squat: moved here from leg-press; not checked in this family yet",
+ "5628": "squat: moved here from leg-press; not checked in this family yet",
+ "5784": "squat: moved here from leg-press; not checked in this family yet",
+ "6354": "leg-press: outdoor leg press: sources disagree on what moves (the foot rests, or the seat with the body) (Li)",
+ "6523": "squat: moved here from leg-press; not checked in this family yet",
+ "8660": "leg-press: side leg press: sources disagree on the body position (trunk upright and sideways, or on one hip with the foot turned 45 degrees) (Li)",
+ "9493": "squat: moved here from leg-press; not checked in this family yet",
+ "9929": "squat: moved here from leg-press; not checked in this family yet"
 }
