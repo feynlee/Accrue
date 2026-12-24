@@ -50,12 +50,12 @@ struct WristTests {
         }
     }
 
-    /// Each common mistake on the posture where the app shows it.
-    private func mistakes(_ id: String) throws -> [(phase: String, frame: BodyFrame, props: [PropPiece])] {
+    /// Each common mistake (or only the ones with this name) on the posture where the app shows it.
+    private func mistakes(_ id: String, _ name: String? = nil) throws -> [(phase: String, frame: BodyFrame, props: [PropPiece])] {
         let ex = try #require(catalog.exercises.first { $0.id == id }, "\(id)")
         let guide = try #require(catalog.howTo(for: ex)).armsInTurn(), plan = PropPlan(guide: guide, body: body), all = KeyPoses(guide)
         return guide.steps.flatMap(\.mistakes).compactMap { m in
-            guard let change = m.pose else { return nil }
+            guard let change = m.pose, name == nil || m.name == name else { return nil }
             let t = guide.hold(of: m.phase)?.lowerBound ?? guide.middleHold
             let made = plan.frame(Figure.applying(change, to: all.pose(at: t)), at: t)
             return (m.phase ?? "", made.body, made.props)
@@ -116,8 +116,10 @@ struct WristTests {
         ("free hand on the thigh", ["1231", "3737", "4120"], 26, 32),
         ("dip bars", ["0251", "0814"], 20, 20),
         ("bench dips", ["0129", "0812", "0813", "0830", "1753", "1754", "2346", "3387", "4360", "4728", "4729"], 20, 20),
-        ("chin-ups", ["0466", "4773", "4920"], 34, 20),
-        ("side to side", ["0720"], 39, 30),
+        ("chin-ups", ["0466", "4920"], 30, 20),
+        ("seated pull-ups", ["4773", "4806"], 24, 20),
+        ("side to side", ["0720"], 26, 31),
+        ("wide pull-ups", ["1429", "1866"], 23, 19),
         ("triceps ropes", ["0194", "0200", "1724", "1725", "1726", "4353", "11436"], 24, 20),
     ] as [(String, [String], Double, Double)])
     func correctedKindsStayNearStraight(_ kind: String, _ ids: [String], _ thumb: Double, _ little: Double) throws {
@@ -299,6 +301,95 @@ struct WristTests {
                 let (g, h) = parts(p.frame), face = wall.center[1] - wall.size[1] / 2
                 let skin = ["thorax", "lumbar", "pelvis"].flatMap { body.floorSkin($0, g, h) }.map(\.y).max() ?? 1
                 #expect(skin < face + 0.02, "\(id) \(p.phase) \(skin - face)")
+            }
+        }
+    }
+
+    // MARK: The common mistakes
+
+    private func bend(_ h: Hand) -> Double { acos(max(-1, min(1, (h.elbow - h.shoulder).unit.dot((h.hand - h.elbow).unit)))) * 180 / .pi }
+
+    /// The bar of a Smith press stops on the chest when the elbows flare out.
+    @Test func smithBarStopsOnTheChestInAMistake() throws {
+        for id in ["0748", "0751", "0753", "0754", "1308", "1309", "1625", "1626"] {
+            let wrong = try mistakes(id, "Elbows flare out")
+            #expect(wrong.count == 1, "\(id)")
+            for p in wrong {
+                let bar = try #require(p.props.first { $0.finish == .metal && $0.shape == .cylinder && $0.size[2] > 1.5 && abs((M($0.rotation) * V(0, 0, 1)).x) > 0.9 })
+                let (g, h) = parts(p.frame), deep = body.depthInTrunk(V(0, bar.center[1], bar.center[2]), g, h) ?? -1
+                #expect(deep < 0.02, "\(id) \(deep)")
+            }
+        }
+    }
+
+    /// The arms stay long when the shoulders shrug in a lever press: only the shoulders move.
+    @Test func shrugOfALeverPressKeepsTheArmsLong() throws {
+        for id in ["1195", "4213", "1301", "1029", "0576", "0577", "10669", "10671", "1299", "2659", "6355"] {
+            let wrong = try mistakes(id, "Shoulders shrug up"), long = try #require(postures(id).map { try bend(hand($0.frame, "r")) }.min())
+            #expect(wrong.count == 1, "\(id)")
+            for p in wrong {
+                let now = bend(try hand(p.frame, "r"))
+                #expect(now < long + 8, "\(id) \(now) \(long)")
+            }
+        }
+    }
+
+    /// The wide pull-up starts on straight arms, and at the top the elbows are out to the sides.
+    @Test func widePullUpKeepsItsArms() throws {
+        for id in ["1429", "1866"] {
+            for p in try postures(id) {
+                let h = try hand(p.frame, "r")
+                if ["Hang", "Set"].contains(p.phase) { #expect(bend(h) < 6, "\(id) \(p.phase) \(bend(h))") }
+                if p.phase == "Top" { #expect(h.shoulder.x - h.elbow.x > 0.12, "\(id) \(h.shoulder.x - h.elbow.x)") }
+            }
+        }
+    }
+
+    /// Hips that drop in a pike push-up, and the turn of a rotation push-up, do not fold the hand on the floor.
+    @Test func pushUpsDoNotFoldTheWrist() throws {
+        for id in ["1296", "2831", "2921"] {
+            let wrong = try mistakes(id, "Hips drop")
+            #expect(wrong.count == 1, "\(id)")
+            for p in wrong {
+                let h = try hand(p.frame, "r")
+                #expect(h.back < 90, "\(id) \(h.back)")
+            }
+        }
+        for id in ["0681", "3492", "3553"] {
+            let ex = try #require(catalog.exercises.first { $0.id == id }), phases = try #require(catalog.howTo(for: ex)).keyframes.compactMap(\.phase)
+            for p in try moves(id, into: Set(phases)) {
+                for s in ["r", "l"] {
+                    let h = try hand(p.frame, s)
+                    if h.hand.z < 0.08 { #expect(h.back < 100, "\(id) \(p.phase) \(s) \(h.back)") }
+                }
+            }
+        }
+    }
+
+    /// Hips that lift on a decline bench leave the knees on their roller.
+    @Test func declineKneesStayOnTheRoller() throws {
+        for id in ["0033", "0301", "1309", "5097"] {
+            let first = try postures(id)[0].frame, knee = V(try #require(first.heads["shin.r"])), hips = try #require(first.heads["pelvis"])[2]
+            let wrong = try mistakes(id, "Butt lifts off the bench")
+            #expect(wrong.count == 1, "\(id)")
+            for p in wrong {
+                let now = V(try #require(p.frame.heads["shin.r"]))
+                #expect((now - knee).length < 0.025, "\(id) \((now - knee).length)")
+                #expect(try #require(p.frame.heads["pelvis"])[2] > hips + 0.05, "\(id)")
+            }
+        }
+    }
+
+    /// The plate of an arm blaster stays out of the trunk, also when the elbows leave it.
+    @Test func armBlasterStaysOutOfTheTrunk() throws {
+        for id in ["2405", "2406"] {
+            let all = try postures(id) + mistakes(id)
+            #expect(all.count > 3)
+            for p in all {
+                let (g, h) = parts(p.frame)
+                for piece in p.props where piece.shape == .box && piece.finish != .pad && (0.9...1.4).contains(piece.center[2]) && piece.center[1] > -0.4 {
+                    #expect((body.depthInTrunk(V(piece.center), g, h) ?? -1) < 0.012, "\(id) \(p.phase)")
+                }
             }
         }
     }
