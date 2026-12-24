@@ -147,10 +147,11 @@ struct BodyweightStagingTests {
             var high = -Double.infinity, low = Double.infinity
             for f in all {
                 for s in ["r", "l"] {
-                    // The middle knuckle sits on the bench's front edge, the wrist behind it on the pad.
+                    // The heel of the hand is on the pad behind the edge, and the middle knuckle is over the
+                    // edge and lower, so that the wrist does not bend back more than it can.
                     let k = try point(f, "f3a.\(s)"), w = try point(f, "hand.\(s)")
-                    #expect(abs(k[1] + 0.012) < 0.02 && abs(k[2] - BenchDipStaging.top - 0.019) < 0.02, "\(id) knuckle \(k)")
-                    #expect(w[1] > 0.03 && abs(w[2] - BenchDipStaging.top - 0.027) < 0.02, "\(id) wrist \(w)")
+                    #expect(abs(k[1] + 0.052) < 0.01 && abs(k[2] - BenchDipStaging.top + 0.006) < 0.015, "\(id) knuckle \(k)")
+                    #expect(w[1] > 0.02 && w[1] < 0.05 && abs(w[2] - BenchDipStaging.top - 0.03) < 0.015, "\(id) wrist \(w)")
                     // The fingers hang over the edge.
                     #expect(try point(f, "f3c.\(s)")[2] < BenchDipStaging.top)
                     // The feet do not slide, and the elbows bend back, not out.

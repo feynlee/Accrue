@@ -451,6 +451,8 @@ struct BenchPressStaging: BodyStaging {
                     let from = V(0, bar.y, bar.z) - lever.pivot
                     bar = lever.pivot + from.unit * lever.radius
                 }
+                // Hips that lift bring the chin to the chest: the bar stays clear of the face.
+                if rise > 0, lever == nil { bar.z += faceRoom(bar, g, h) }
                 for m in [1.0, -1.0] {
                     holds.append((bar + V(-m * halfGrip, 0, 0), V(reverse ? m : -m, 0, 0)))
                 }
@@ -614,6 +616,19 @@ struct BenchPressStaging: BodyStaging {
             if solve(pose, depth: mid).elbow < Self.elbowRoom { long = mid } else { short = mid }
         }
         return short
+    }
+
+    /// How far a bar at `bar` must go up to be 3.6 cm clear of the face and the skull.
+    private func faceRoom(_ bar: V, _ g: [String: M], _ h: [String: V]) -> Double {
+        guard let neck = h["neck"], let base = h["head"], let turn = g["head"], let rest = body.head["head"] else { return 0 }
+        var points: [V] = PullUpStaging.face.map { neck + turn * V(0, -$0.0, $0.1) }
+        points += BenchStagings.Skin.skull.map { base + turn * (V(0, $0.0, $0.1) - rest) }
+        let clear = 0.036
+        return points.map { p -> Double in
+            let aside = p.y - bar.y
+            guard abs(aside) < clear, p.z > bar.z - clear else { return 0 }
+            return max(0, p.z + (clear * clear - aside * aside).squareRoot() - bar.z)
+        }.max() ?? 0
     }
 
     /// The pose as it is shown: on the floor, a mistake that drops the elbows stops higher.

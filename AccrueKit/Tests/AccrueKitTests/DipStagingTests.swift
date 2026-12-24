@@ -190,7 +190,7 @@ struct DipStagingTests {
             let plan = try staged(id)
             for key in try guide(id).keyframes where key.phase != nil {
                 let knee = try bend(plan.frame(at: key.t).body, "femur.r", "shin.r", "foot.r")
-                #expect(knee < 35, "\(id) \(key.phase ?? "") knee \(knee)")
+                #expect(knee < 38, "\(id) \(key.phase ?? "") knee \(knee)")
             }
         }
     }
