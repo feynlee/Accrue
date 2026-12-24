@@ -91,6 +91,7 @@ They are in `LIMITS` at the top of `scan_poses.py`. They are working limits, not
 | turn: hand turns on the same handle between two postures | 40 deg | 70 deg |
 | spin: extra turn in a quick move, and back | 35 deg | 60 deg |
 | wrist: see the table below | | |
+| fingers: see "Fingers" below | | |
 | palm: flat hand floats over the surface that it leans on | 1 | 2 |
 | off_plate: foot in the air over a tilted machine plate that it stands on in other postures | 1.5 | 3 |
 | over_edge: sole over the edge of a tilted machine plate | 2 | 5 |
@@ -171,6 +172,24 @@ A mistake or a move gives a WARN from the FAIL value, and a FAIL 20 deg above it
   front squat needs more bend back than the back squat ([Torokhtiy](https://store.torokhtiy.com/blogs/guides/front-squat-wrist-pain)).
   So a hand that bends to the palm there is a fault.
 
+## Fingers (`fingers`)
+
+The turn of fingers 2 to 5 at each joint, from the open hand at rest: the first bone against the hand, and each next bone
+against the one before it. The value is that of the worst finger. The thumb is not judged.
+
+| The turn | WARN | FAIL |
+|---|---|---|
+| a joint bends back | 30 | 45 |
+| a joint bends to the palm | 100 | 115 |
+| a finger bends to the side at its knuckle | 30 | 45 |
+| a finger turns about its length at its knuckle | 40 | 60 |
+| a middle or end joint bends to the side or turns (it is a hinge) | 20 | 35 |
+
+These are working limits. The 12 finished families (1467 exercises) have at most 24, 80, 27, 25 and 13 deg, with these exceptions, which
+give a WARN: a crossed-arm front squat and a rope climb (38-41 to the side), a racked kettlebell (44 about the length) and a finger push-up (33
+back). The donkey calf raise had 51 back and 88 about the length: a maker turned the hand and not its fingers. `into_body` and
+`wrist` do not see that. The JSON has the seven values under `hands` / `fingers`.
+
 ## Hand on a support (`palm`)
 
 A palm that faces a floor, bench or ball at 5 cm or less, and holds nothing, leans on it. It must touch it.
@@ -218,8 +237,8 @@ turns that plate level in its calculation, and then measures the foot as it meas
 - `test_scan_poses.py` also runs seven saved cases: three correct ones, and heels that lift (two), knees
   that fall in and a foot that slides on the plate.
 
-`test_scan_poses.py` also runs 26 saved cases of `floor`, `pad`, `turn`, `wrist`, `palm`, `line`, `let_go` and `off_plate`: 11 real faults and
-15 correct holds. A new limit must keep them all right.
+`test_scan_poses.py` also runs 28 saved cases of `floor`, `pad`, `turn`, `wrist`, `fingers`, `palm`, `line`, `let_go` and `off_plate`: 12 real faults and
+16 correct holds. A new limit must keep them all right.
 
 ## What to check by eye
 
@@ -235,4 +254,4 @@ turns that plate level in its calculation, and then measures the foot as it meas
   drawn between the thighs often does too. Look before you change a pose.
 - **A step** under 8 cm looks like a slide.
 - **Not covered**: depth against the text, the side the rack stands on, whether name and
-  motion match. In mistake poses and in the moves between postures only these are checked: floor, limb, pad, line, wrist, palm, and for moves spin.
+  motion match. In mistake poses and in the moves between postures only these are checked: floor, limb, pad, line, wrist, fingers, palm, and for moves spin.

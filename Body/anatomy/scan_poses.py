@@ -51,6 +51,12 @@ LIMITS = {
     "line": (0.5, 1.5),                     # middle line of a cable, band or strap inside the skin
     "turn": (40, 70),                       # forearm and palm turn between two postures on the same handle
     "spin": (35, 60),                       # the same, extra turn during the quick move
+    # Fingers 2 to 5 against the hand, and each finger bone against the one before it, from the open hand at rest.
+    "finger_back": (30, 45),                # a joint bent back
+    "finger_palm": (100, 115),              # a joint bent to the palm
+    "finger_side": (30, 45),                # a finger bent to the side at its knuckle
+    "finger_turn": (40, 60),                # a finger turned about its length at its knuckle
+    "finger_hinge": (20, 35),               # a middle or end joint bent to the side or turned: it is a hinge
     # Wrist, (WARN, FAIL) in degrees: bend back, bend to the palm, side bend to the thumb, to the little finger.
     "wrist_free": ((70, 80), (75, 85), (35, 45), (35, 45)),
     "wrist_load": ((35, 45), (15, 30), (35, 45), (35, 45)),
@@ -299,6 +305,42 @@ def measure():
         fore = fore / np.linalg.norm(fore)
         return [round(math.degrees(math.atan2(fore @ palm, fore @ long))), round(-math.degrees(math.asin(max(-1, min(1, fore @ thumb)))))], palm
 
+    # The long, thumb and palm axes of each hand at rest. The long axis of finger 3 stands for all four.
+    at = lambda b: np.array(rest[b].translation)
+    axes = {}
+    for s in "rl":
+        L = at("f3b_" + s) - at("f3a_" + s)
+        L = L / np.linalg.norm(L)
+        T = at("f2a_" + s) - at("f5a_" + s)
+        T = T - L * (T @ L)
+        T = T / np.linalg.norm(T)
+        axes[s] = L, T, np.cross(T, L) * (1 if s == "r" else -1)
+
+    def fingers(s):
+        """How far the four fingers are turned at each joint, from the open hand at rest. The worst finger, in degrees:
+        [knuckle bent back, bent to the palm, to the side, turned about its length, middle or end joint bent back,
+        bent to the palm, bent to the side or turned]."""
+        now = lambda b: np.array(arm.pose.bones[b].matrix.to_3x3() @ rest[b].to_3x3().inverted())
+        L, T, P = axes[s]
+        worst = [0.0] * 7
+        for n in "2345":
+            up = now("hand_" + s)
+            for j in "abc":
+                own = now(f"f{n}{j}_{s}")
+                R = up.T @ own                                # the turn at this joint, in the axes of the hand at rest
+                up = own
+                d, t = R @ L, R @ T
+                flex = math.degrees(math.atan2(d @ P, d @ L))
+                side = abs(math.degrees(math.asin(max(-1, min(1, d @ T)))))
+                # The thumb side of the finger, seen along the finger, against the thumb side of the hand.
+                flat = T - d * (T @ d)
+                turn = ang(flat, t) if np.linalg.norm(flat) > 0.2 else 90.0
+                new = [-flex, flex, side, turn] if j == "a" else [-flex, flex, max(side, turn)]
+                k = 0 if j == "a" else 4
+                for i, v in enumerate(new):
+                    worst[k + i] = max(worst[k + i], v)
+        return [round(v) for v in worst]
+
     def hands(props, X, h):
         """Turn and bend of each hand, and what it does: holds these props, or lies flat on a surface."""
         out = {}
@@ -330,7 +372,7 @@ def measure():
                 elif d < 0.01:
                     holds.append(i)
             flat = off < (0.01 if holds else PALM_NEAR)
-            out[s] = {"turn": arm_turn(s), "bend": bend, "palm": [round(float(x), 2) for x in palm], "holds": holds, "flat": flat, "off": r1(off), "gap": r1(gap),
+            out[s] = {"turn": arm_turn(s), "bend": bend, "fingers": fingers(s), "palm": [round(float(x), 2) for x in palm], "holds": holds, "flat": flat, "off": r1(off), "gap": r1(gap),
                       "round": any(sorted(props[i]["size"])[1] > HUG and props[i]["finish"] != "plate" for i in holds),
                       "at": [r1(float(x)) for x in h["hand." + s]],
                       "to_shoulder": r1(np.linalg.norm(h["hand." + s] - h["humerus." + s]))}
@@ -799,6 +841,11 @@ def judge(e):
                 if "kind" in f:                               # a mistake or a move: the hand is not held up as an example
                     l = (l[1], l[1] + 20)
                 flag("wrist", v, {"phase": where}, f"{s} wrist bent {v} deg {way} ({words})", l)
+            back_, palm_, side_, turn_, back2, palm2, hinge = H["fingers"]
+            for v, way, l in ((max(back_, back2), "bent back", "finger_back"), (max(palm_, palm2), "bent to the palm", "finger_palm"),
+                              (side_, "bent to the side", "finger_side"), (turn_, "turned about its length", "finger_turn"),
+                              (hinge, "bent to the side or turned at a middle or end joint", "finger_hinge")):
+                flag("fingers", v, {"phase": where}, f"{s} finger {way} by {v} deg against its hand", LIMITS[l])
     # A hand that holds a handle in the posture must not leave it in the mistake or on the way.
     for m in e["more"]:
         if m["kind"] == "mistake":
