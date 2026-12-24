@@ -205,197 +205,6 @@
   ],
   "subtypes": [
     {
-      "id": "floor",
-      "name": "Calf raise on the floor",
-      "match": "^(-)$",
-      "change": "The heels start and end on the floor.",
-      "refs": [
-        "hinge-calf",
-        "aaos-footankle"
-      ],
-      "seconds": 4,
-      "setup": [
-        "Stand with your feet flat, hip width apart, toes forward.",
-        "Stand tall with your arms at your sides."
-      ],
-      "steps": [
-        {
-          "phase": "Bottom",
-          "text": "Stand with your feet flat and your knees straight."
-        },
-        {
-          "phase": "Top",
-          "text": "Push through the big toes. Rise as high as you can and pause for a moment."
-        },
-        {
-          "phase": "Lower",
-          "text": "Lower your heels slowly until they touch the floor."
-        }
-      ],
-      "cues": [
-        {
-          "joint": "range",
-          "cue": "Heels as high as you can on each rep.",
-          "why": "The floor stops the heels, so the top is the part of the range that you can win.",
-          "refs": [
-            "hinge-calf",
-            "jeong2021heel"
-          ]
-        },
-        {
-          "joint": "knees",
-          "cue": "Keep the knees straight, but do not lock them back.",
-          "why": "In a 12-week study, raises with straight knees grew the big two-headed calf muscle much more than raises with bent knees.",
-          "refs": [
-            "kinoshita2023"
-          ]
-        },
-        {
-          "joint": "big toe",
-          "cue": "Push through the big toe. Keep the ankles straight above the feet.",
-          "why": "The push goes through the ball of the foot and the ankle does not tip outward.",
-          "refs": [
-            "bodylastics-calf"
-          ]
-        },
-        {
-          "joint": "tempo",
-          "cue": "Up in 2 seconds, down in 2 seconds. No bounce at the bottom.",
-          "why": "This is the pace of the study in which the calf grew.",
-          "refs": [
-            "kinoshita2023"
-          ]
-        }
-      ],
-      "mistakes": [
-        {
-          "id": "short",
-          "name": "Heels not high enough",
-          "looks": "The heels stop halfway up.",
-          "fix": "Go up until the heels cannot rise more. Do fewer reps.",
-          "why": "A small rise leaves out most of the movement.",
-          "phase": "Top",
-          "pose": {
-            "heelUp": -20,
-            "ankleDorsi": 20
-          },
-          "detect": {
-            "metric": "heelRise",
-            "bad": "< 6 cm at the top"
-          },
-          "refs": [
-            "hinge-calf",
-            "jeong2021heel"
-          ]
-        },
-        {
-          "id": "kneebend",
-          "name": "Knees bend to help",
-          "looks": "The knees bend and push the body up.",
-          "fix": "Keep the knees straight and still. Only the ankles move.",
-          "why": "A bent knee takes work away from the big calf muscle.",
-          "phase": "Top",
-          "pose": {
-            "kneeFlex": 32
-          },
-          "detect": {
-            "metric": "kneeFlex",
-            "bad": "> 15"
-          },
-          "refs": [
-            "kinoshita2023",
-            "heelrise-pmc4022004"
-          ]
-        },
-        {
-          "id": "rollout",
-          "name": "Ankles roll outward",
-          "looks": "The weight goes to the little toes and the soles turn to face each other.",
-          "fix": "Push through the big toe. Keep the heel straight above the ball of the foot.",
-          "why": "The push must go through the big toe side of the foot.",
-          "phase": "Top",
-          "pose": {
-            "ankleEv": -22
-          },
-          "detect": {
-            "metric": "ankleRoll",
-            "bad": "> 10"
-          },
-          "refs": [
-            "bodylastics-calf"
-          ]
-        },
-        {
-          "id": "lean",
-          "name": "Body bends forward",
-          "looks": "The chest drops and the hips go back.",
-          "fix": "Stand tall. Move straight up and down.",
-          "why": "The body must go straight up, so the calves lift all of it.",
-          "phase": "Top",
-          "pose": {
-            "trunk": 28
-          },
-          "detect": {
-            "metric": "trunk",
-            "bad": "> 15"
-          },
-          "refs": [
-            "mayo-calf"
-          ]
-        }
-      ],
-      "keyframes": [
-        {
-          "t": 0.0,
-          "phase": "Bottom",
-          "ankleDorsi": 3,
-          "heelUp": 0,
-          "trunk": 2,
-          "hipFlex": 0,
-          "kneeFlex": 3,
-          "note": "Feet flat, hip width apart. Knees straight, body tall.",
-          "refs": [
-            "hinge-calf"
-          ]
-        },
-        {
-          "t": 0.35,
-          "phase": "Top",
-          "ankleDorsi": -39,
-          "heelUp": 43,
-          "trunk": 2,
-          "hipFlex": 0,
-          "kneeFlex": 3,
-          "note": "Heels as high as they go. Weight on the ball of the foot and the big toe, ankles straight, body tall.",
-          "refs": [
-            "jeong2021heel",
-            "hinge-calf"
-          ]
-        },
-        {
-          "t": 0.7,
-          "phase": "Lower",
-          "ankleDorsi": -12,
-          "heelUp": 16,
-          "trunk": 2,
-          "hipFlex": 0,
-          "kneeFlex": 3,
-          "note": "Halfway down. The heels come down slowly and touch the floor softly.",
-          "refs": [
-            "hinge-calf"
-          ]
-        },
-        {
-          "t": 1.0,
-          "ankleDorsi": 3,
-          "heelUp": 0,
-          "trunk": 2,
-          "hipFlex": 0,
-          "kneeFlex": 3
-        }
-      ]
-    },
-    {
       "id": "support",
       "name": "Calf raise with a rail",
       "match": "^(standing calf raise with support)$",
@@ -1494,7 +1303,7 @@
         {
           "t": 0.0,
           "phase": "Bottom",
-          "ankleDorsi": 3,
+          "ankleDorsi": 9,
           "heelUp": 0,
           "trunk": 2,
           "hipFlex": 0,
@@ -1508,7 +1317,7 @@
         {
           "t": 0.35,
           "phase": "Top",
-          "ankleDorsi": -31,
+          "ankleDorsi": -25,
           "heelUp": 35,
           "trunk": 2,
           "hipFlex": 0,
@@ -1523,7 +1332,7 @@
         {
           "t": 0.7,
           "phase": "Lower",
-          "ankleDorsi": -12,
+          "ankleDorsi": -4,
           "heelUp": 16,
           "trunk": 2,
           "hipFlex": 0,
@@ -1536,7 +1345,7 @@
         },
         {
           "t": 1.0,
-          "ankleDorsi": 3,
+          "ankleDorsi": 9,
           "heelUp": 0,
           "trunk": 2,
           "hipFlex": 0,
@@ -1689,7 +1498,7 @@
         {
           "t": 0.0,
           "phase": "Bottom",
-          "ankleDorsi": 3,
+          "ankleDorsi": 9,
           "heelUp": 0,
           "trunk": 2,
           "hipFlex": 0,
@@ -1703,7 +1512,7 @@
         {
           "t": 0.35,
           "phase": "Top",
-          "ankleDorsi": -31,
+          "ankleDorsi": -25,
           "heelUp": 35,
           "trunk": 2,
           "hipFlex": 0,
@@ -1718,7 +1527,7 @@
         {
           "t": 0.7,
           "phase": "Lower",
-          "ankleDorsi": -12,
+          "ankleDorsi": -4,
           "heelUp": 16,
           "trunk": 2,
           "hipFlex": 0,
@@ -1731,7 +1540,7 @@
         },
         {
           "t": 1.0,
-          "ankleDorsi": 3,
+          "ankleDorsi": 9,
           "heelUp": 0,
           "trunk": 2,
           "hipFlex": 0,
@@ -2073,7 +1882,7 @@
         {
           "t": 0.0,
           "phase": "Bottom",
-          "ankleDorsi": 3,
+          "ankleDorsi": 10,
           "heelUp": 0,
           "trunk": 2,
           "hipFlex": 0,
@@ -2087,7 +1896,7 @@
         {
           "t": 0.35,
           "phase": "Top",
-          "ankleDorsi": -39,
+          "ankleDorsi": -32,
           "heelUp": 43,
           "trunk": 2,
           "hipFlex": 0,
@@ -2102,7 +1911,7 @@
         {
           "t": 0.7,
           "phase": "Lower",
-          "ankleDorsi": -12,
+          "ankleDorsi": -2,
           "heelUp": 16,
           "trunk": 2,
           "hipFlex": 0,
@@ -2115,7 +1924,7 @@
         },
         {
           "t": 1.0,
-          "ankleDorsi": 3,
+          "ankleDorsi": 10,
           "heelUp": 0,
           "trunk": 2,
           "hipFlex": 0,
@@ -3391,7 +3200,7 @@
         {
           "t": 0.0,
           "phase": "Bottom",
-          "ankleDorsi": 3,
+          "ankleDorsi": 8,
           "heelUp": 0,
           "trunk": 2,
           "hipFlex": 0,
@@ -3404,7 +3213,7 @@
         {
           "t": 0.35,
           "phase": "Top",
-          "ankleDorsi": -39,
+          "ankleDorsi": -35,
           "heelUp": 43,
           "trunk": 2,
           "hipFlex": 0,
@@ -3418,7 +3227,7 @@
         {
           "t": 0.7,
           "phase": "Lower",
-          "ankleDorsi": -12,
+          "ankleDorsi": -5,
           "heelUp": 16,
           "trunk": 2,
           "hipFlex": 0,
@@ -3430,7 +3239,7 @@
         },
         {
           "t": 1.0,
-          "ankleDorsi": 3,
+          "ankleDorsi": 8,
           "heelUp": 0,
           "trunk": 2,
           "hipFlex": 0,
@@ -3771,7 +3580,7 @@
         {
           "t": 0.0,
           "phase": "Bottom",
-          "ankleDorsi": 3,
+          "ankleDorsi": 9,
           "heelUp": 0,
           "trunk": 2,
           "hipFlex": 0,
@@ -3785,7 +3594,7 @@
         {
           "t": 0.35,
           "phase": "Top",
-          "ankleDorsi": -31,
+          "ankleDorsi": -25,
           "heelUp": 35,
           "trunk": 2,
           "hipFlex": 0,
@@ -3800,7 +3609,7 @@
         {
           "t": 0.7,
           "phase": "Lower",
-          "ankleDorsi": -12,
+          "ankleDorsi": -4,
           "heelUp": 16,
           "trunk": 2,
           "hipFlex": 0,
@@ -3813,7 +3622,7 @@
         },
         {
           "t": 1.0,
-          "ankleDorsi": 3,
+          "ankleDorsi": 9,
           "heelUp": 0,
           "trunk": 2,
           "hipFlex": 0,
@@ -4136,7 +3945,7 @@
         {
           "t": 0.0,
           "phase": "Bottom",
-          "ankleDorsi": 3,
+          "ankleDorsi": 15,
           "heelUp": 0,
           "trunk": 2,
           "hipFlex": 0,
@@ -4150,7 +3959,7 @@
         {
           "t": 0.35,
           "phase": "Top",
-          "ankleDorsi": -31,
+          "ankleDorsi": -24,
           "heelUp": 35,
           "trunk": 2,
           "hipFlex": 0,
@@ -4165,7 +3974,7 @@
         {
           "t": 0.7,
           "phase": "Lower",
-          "ankleDorsi": -12,
+          "ankleDorsi": -2,
           "heelUp": 16,
           "trunk": 2,
           "hipFlex": 0,
@@ -4178,7 +3987,7 @@
         },
         {
           "t": 1.0,
-          "ankleDorsi": 3,
+          "ankleDorsi": 15,
           "heelUp": 0,
           "trunk": 2,
           "hipFlex": 0,
@@ -4996,7 +4805,7 @@
           "trunk": 2,
           "hipFlex": 0,
           "kneeFlex": 3,
-          "ankleDorsi": -32,
+          "ankleDorsi": -27,
           "heelUp": 36,
           "note": "Heels as high as they go. Weight on the big toe, knees straight.",
           "refs": [
@@ -5010,7 +4819,7 @@
           "trunk": 2,
           "hipFlex": 0,
           "kneeFlex": 3,
-          "ankleDorsi": -17,
+          "ankleDorsi": -10,
           "heelUp": 21,
           "note": "The heels go down only a few centimetres and stay off the floor.",
           "refs": [
@@ -5022,7 +4831,7 @@
           "trunk": 2,
           "hipFlex": 0,
           "kneeFlex": 3,
-          "ankleDorsi": -32,
+          "ankleDorsi": -27,
           "heelUp": 36
         }
       ]
@@ -5501,7 +5310,7 @@
           "trunk": 0,
           "hipFlex": 90,
           "kneeFlex": 90,
-          "ankleDorsi": 0,
+          "ankleDorsi": 1,
           "heelUp": 0,
           "note": "Both feet flat on the floor. Knees bent about 90 degrees, trunk tall.",
           "refs": [
@@ -5514,7 +5323,7 @@
           "trunk": 0,
           "hipFlex": 90,
           "kneeFlex": 90,
-          "ankleDorsi": -38,
+          "ankleDorsi": -44,
           "heelUp": 36,
           "note": "One heel as high as it goes, weight on the ball of the foot. The other foot stays flat.",
           "refs": [
@@ -5527,7 +5336,7 @@
           "trunk": 0,
           "hipFlex": 90,
           "kneeFlex": 90,
-          "ankleDorsi": -17,
+          "ankleDorsi": -19,
           "heelUp": 16,
           "note": "Halfway down. The heel comes down slowly and touches the floor softly.",
           "refs": [
@@ -5539,7 +5348,7 @@
           "trunk": 0,
           "hipFlex": 90,
           "kneeFlex": 90,
-          "ankleDorsi": 0,
+          "ankleDorsi": 1,
           "heelUp": 0
         }
       ]
@@ -10580,7 +10389,7 @@
         {
           "t": 0.0,
           "phase": "Bottom",
-          "ankleDorsi": 3,
+          "ankleDorsi": 15,
           "heelUp": 0,
           "trunk": 2,
           "hipFlex": 0,
@@ -10594,7 +10403,7 @@
         {
           "t": 0.35,
           "phase": "Top",
-          "ankleDorsi": -39,
+          "ankleDorsi": -27,
           "heelUp": 43,
           "trunk": 2,
           "hipFlex": 0,
@@ -10609,7 +10418,7 @@
         {
           "t": 0.7,
           "phase": "Lower",
-          "ankleDorsi": -12,
+          "ankleDorsi": 3,
           "heelUp": 16,
           "trunk": 2,
           "hipFlex": 0,
@@ -10622,7 +10431,7 @@
         },
         {
           "t": 1.0,
-          "ankleDorsi": 3,
+          "ankleDorsi": 15,
           "heelUp": 0,
           "trunk": 2,
           "hipFlex": 0,
@@ -10770,7 +10579,8 @@
           "refs": [
             "bb-rocking",
             "jefit-rocking"
-          ]
+          ],
+          "ankleDorsi": 10
         },
         {
           "t": 0.25,
@@ -10785,7 +10595,8 @@
             "bb-rocking",
             "jefit-rocking",
             "jeong2021heel"
-          ]
+          ],
+          "ankleDorsi": -32
         },
         {
           "t": 0.5,
@@ -10799,7 +10610,8 @@
           "refs": [
             "bb-rocking",
             "jefit-rocking"
-          ]
+          ],
+          "ankleDorsi": 10
         },
         {
           "t": 0.75,
@@ -10813,7 +10625,8 @@
           "refs": [
             "bb-rocking",
             "jefit-rocking"
-          ]
+          ],
+          "ankleDorsi": 22
         },
         {
           "t": 1.0,
@@ -10821,7 +10634,8 @@
           "hipFlex": 0,
           "kneeFlex": 3,
           "heelUp": 0,
-          "toesUp": 0
+          "toesUp": 0,
+          "ankleDorsi": 10
         }
       ]
     },
@@ -10902,13 +10716,13 @@
           "why": "The exercise is then no longer a hold for the thighs.",
           "phase": "Right heel up",
           "pose": {
-            "kneeFlex": -40,
-            "kneeFlexL": -40,
-            "trunk": -12
+            "kneeFlex": -27,
+            "kneeFlexL": -27,
+            "trunk": -10
           },
           "detect": {
             "metric": "kneeFlex",
-            "bad": "< 60"
+            "bad": "< 70"
           },
           "refs": [
             "darebee-squatcalf"
@@ -10946,7 +10760,9 @@
           "note": "Feet wide, toes a little out, whole feet down. Hips low and still.",
           "refs": [
             "darebee-squatcalf"
-          ]
+          ],
+          "ankleDorsi": 33,
+          "ankleDorsiL": 33
         },
         {
           "t": 0.25,
@@ -10960,7 +10776,9 @@
           "note": "The right heel goes up onto the ball of the foot. The hips stay at the same height.",
           "refs": [
             "darebee-squatcalf"
-          ]
+          ],
+          "ankleDorsi": 2,
+          "ankleDorsiL": 33
         },
         {
           "t": 0.5,
@@ -10974,7 +10792,9 @@
           "note": "The right heel is down again before the left heel starts.",
           "refs": [
             "darebee-squatcalf"
-          ]
+          ],
+          "ankleDorsi": 33,
+          "ankleDorsiL": 33
         },
         {
           "t": 0.75,
@@ -10988,7 +10808,9 @@
           "note": "The left heel goes up onto the ball of the foot. The hips stay at the same height.",
           "refs": [
             "darebee-squatcalf"
-          ]
+          ],
+          "ankleDorsi": 33,
+          "ankleDorsiL": 2
         },
         {
           "t": 1.0,
@@ -10997,7 +10819,9 @@
           "kneeFlex": 85,
           "toeOut": 20,
           "heelUp": 0,
-          "heelUpL": 0
+          "heelUpL": 0,
+          "ankleDorsi": 33,
+          "ankleDorsiL": 33
         }
       ]
     },
@@ -11080,13 +10904,13 @@
           "why": "The exercise is then no longer a hold for the thighs.",
           "phase": "Right heel up",
           "pose": {
-            "kneeFlex": -40,
-            "kneeFlexL": -40,
-            "trunk": -12
+            "kneeFlex": -27,
+            "kneeFlexL": -27,
+            "trunk": -10
           },
           "detect": {
             "metric": "kneeFlex",
-            "bad": "< 60"
+            "bad": "< 70"
           },
           "refs": [
             "darebee-squatcalf"
@@ -11124,7 +10948,9 @@
           "note": "Feet wide, toes a little out, whole feet down. Hips low and still.",
           "refs": [
             "darebee-squatcalf"
-          ]
+          ],
+          "ankleDorsi": 26,
+          "ankleDorsiL": 26
         },
         {
           "t": 0.25,
@@ -11138,7 +10964,9 @@
           "note": "The right heel goes up onto the ball of the foot. The hips stay at the same height.",
           "refs": [
             "darebee-squatcalf"
-          ]
+          ],
+          "ankleDorsi": -7,
+          "ankleDorsiL": 26
         },
         {
           "t": 0.5,
@@ -11152,7 +10980,9 @@
           "note": "The right heel is down again before the left heel starts.",
           "refs": [
             "darebee-squatcalf"
-          ]
+          ],
+          "ankleDorsi": 26,
+          "ankleDorsiL": 26
         },
         {
           "t": 0.75,
@@ -11166,7 +10996,9 @@
           "note": "The left heel goes up onto the ball of the foot. The hips stay at the same height.",
           "refs": [
             "darebee-squatcalf"
-          ]
+          ],
+          "ankleDorsi": 26,
+          "ankleDorsiL": -7
         },
         {
           "t": 1.0,
@@ -11175,7 +11007,9 @@
           "kneeFlex": 85,
           "toeOut": 20,
           "heelUp": 0,
-          "heelUpL": 0
+          "heelUpL": 0,
+          "ankleDorsi": 26,
+          "ankleDorsiL": 26
         }
       ]
     },
@@ -11319,7 +11153,8 @@
           "note": "Dumbbell upright at the chest, feet about shoulder width, whole feet down.",
           "refs": [
             "sweat-gobletcalf"
-          ]
+          ],
+          "ankleDorsi": 1
         },
         {
           "t": 0.3,
@@ -11332,7 +11167,8 @@
           "note": "Thighs about level with the floor. Chest up, knees over the toes, heels down.",
           "refs": [
             "sweat-gobletcalf"
-          ]
+          ],
+          "ankleDorsi": 40
         },
         {
           "t": 0.52,
@@ -11345,7 +11181,8 @@
           "note": "Push through the whole foot. Hips and knees straighten together.",
           "refs": [
             "sweat-gobletcalf"
-          ]
+          ],
+          "ankleDorsi": 25
         },
         {
           "t": 0.75,
@@ -11358,7 +11195,8 @@
           "note": "Stand up fully, then rise onto the balls of the feet. The heels are about 7 cm up.",
           "refs": [
             "sweat-gobletcalf"
-          ]
+          ],
+          "ankleDorsi": -23
         },
         {
           "t": 1.0,
@@ -11366,7 +11204,8 @@
           "hipFlex": 0,
           "kneeFlex": 3,
           "heelUp": 0,
-          "toeOut": 15
+          "toeOut": 15,
+          "ankleDorsi": 1
         }
       ]
     },
@@ -11511,7 +11350,8 @@
           "note": "Kettlebells at the front of the shoulders, toes a little out, whole feet down.",
           "refs": [
             "fitwill-5880"
-          ]
+          ],
+          "ankleDorsi": 3
         },
         {
           "t": 0.2,
@@ -11524,7 +11364,8 @@
           "note": "First the calf raise: up onto the balls of the feet, heels high, body straight.",
           "refs": [
             "fitwill-5880"
-          ]
+          ],
+          "ankleDorsi": -35
         },
         {
           "t": 0.4,
@@ -11537,7 +11378,8 @@
           "note": "The heels are back on the floor before the knees bend.",
           "refs": [
             "fitwill-5880"
-          ]
+          ],
+          "ankleDorsi": 3
         },
         {
           "t": 0.7,
@@ -11550,7 +11392,8 @@
           "note": "Hips and knees bend together. Knees over the toes, heels down, chest up.",
           "refs": [
             "fitwill-5880"
-          ]
+          ],
+          "ankleDorsi": 43
         },
         {
           "t": 1.0,
@@ -11558,7 +11401,8 @@
           "hipFlex": 0,
           "kneeFlex": 3,
           "heelUp": 0,
-          "toeOut": 15
+          "toeOut": 15,
+          "ankleDorsi": 3
         }
       ]
     },
@@ -11696,7 +11540,8 @@
           "refs": [
             "fitwill-10819",
             "sic-lungeheel"
-          ]
+          ],
+          "ankleDorsi": 4
         },
         {
           "t": 0.35,
@@ -11709,7 +11554,8 @@
           "refs": [
             "fitwill-10819",
             "rehabhero-splitcalf"
-          ]
+          ],
+          "ankleDorsi": -36
         },
         {
           "t": 0.7,
@@ -11722,14 +11568,16 @@
           "refs": [
             "fitwill-10819",
             "rehabhero-splitcalf"
-          ]
+          ],
+          "ankleDorsi": -13
         },
         {
           "t": 1.0,
           "trunk": 3,
           "hipFlex": 80,
           "kneeFlex": 90,
-          "heelUp": 0
+          "heelUp": 0,
+          "ankleDorsi": 4
         }
       ]
     },
@@ -11851,7 +11699,9 @@
           "refs": [
             "runna-toewalks",
             "fitbod-toewalk"
-          ]
+          ],
+          "ankleDorsi": -28,
+          "ankleDorsiL": -23
         },
         {
           "t": 0.25,
@@ -11870,7 +11720,9 @@
           "refs": [
             "runna-toewalks",
             "fitbod-toewalk"
-          ]
+          ],
+          "ankleDorsi": -27,
+          "ankleDorsiL": -7
         },
         {
           "t": 0.5,
@@ -11889,7 +11741,9 @@
           "refs": [
             "runna-toewalks",
             "fitbod-toewalk"
-          ]
+          ],
+          "ankleDorsi": -23,
+          "ankleDorsiL": -29
         },
         {
           "t": 0.75,
@@ -11908,7 +11762,9 @@
           "refs": [
             "runna-toewalks",
             "fitbod-toewalk"
-          ]
+          ],
+          "ankleDorsi": -7,
+          "ankleDorsiL": -27
         },
         {
           "t": 1.0,
@@ -11921,7 +11777,9 @@
           "stepL": -11,
           "liftL": 0,
           "heelUpL": 40,
-          "kneeFlexL": 8
+          "kneeFlexL": 8,
+          "ankleDorsi": -28,
+          "ankleDorsiL": -23
         }
       ]
     },
@@ -12050,7 +11908,9 @@
           "refs": [
             "runna-walkcalf",
             "musclewiki-walkcalf"
-          ]
+          ],
+          "ankleDorsi": 3,
+          "ankleDorsiL": 0
         },
         {
           "t": 0.17,
@@ -12069,7 +11929,9 @@
           "refs": [
             "runna-walkcalf",
             "musclewiki-walkcalf"
-          ]
+          ],
+          "ankleDorsi": -31,
+          "ankleDorsiL": 7
         },
         {
           "t": 0.34,
@@ -12088,7 +11950,9 @@
           "refs": [
             "runna-walkcalf",
             "musclewiki-walkcalf"
-          ]
+          ],
+          "ankleDorsi": 15,
+          "ankleDorsiL": 28
         },
         {
           "t": 0.5,
@@ -12107,7 +11971,9 @@
           "refs": [
             "runna-walkcalf",
             "musclewiki-walkcalf"
-          ]
+          ],
+          "ankleDorsi": 0,
+          "ankleDorsiL": 3
         },
         {
           "t": 0.67,
@@ -12126,7 +11992,9 @@
           "refs": [
             "runna-walkcalf",
             "musclewiki-walkcalf"
-          ]
+          ],
+          "ankleDorsi": 7,
+          "ankleDorsiL": -30
         },
         {
           "t": 0.84,
@@ -12145,7 +12013,9 @@
           "refs": [
             "runna-walkcalf",
             "musclewiki-walkcalf"
-          ]
+          ],
+          "ankleDorsi": 28,
+          "ankleDorsiL": 15
         },
         {
           "t": 1.0,
@@ -12158,7 +12028,9 @@
           "stepL": -12,
           "liftL": 0,
           "heelUpL": 30,
-          "kneeFlexL": 5
+          "kneeFlexL": 5,
+          "ankleDorsi": 3,
+          "ankleDorsiL": 0
         }
       ]
     },
@@ -12288,7 +12160,9 @@
           "refs": [
             "runna-walkcalf",
             "musclewiki-walkcalf"
-          ]
+          ],
+          "ankleDorsi": 3,
+          "ankleDorsiL": 0
         },
         {
           "t": 0.17,
@@ -12307,7 +12181,9 @@
           "refs": [
             "runna-walkcalf",
             "musclewiki-walkcalf"
-          ]
+          ],
+          "ankleDorsi": -31,
+          "ankleDorsiL": 7
         },
         {
           "t": 0.34,
@@ -12326,7 +12202,9 @@
           "refs": [
             "runna-walkcalf",
             "musclewiki-walkcalf"
-          ]
+          ],
+          "ankleDorsi": 15,
+          "ankleDorsiL": 28
         },
         {
           "t": 0.5,
@@ -12345,7 +12223,9 @@
           "refs": [
             "runna-walkcalf",
             "musclewiki-walkcalf"
-          ]
+          ],
+          "ankleDorsi": 0,
+          "ankleDorsiL": 3
         },
         {
           "t": 0.67,
@@ -12364,7 +12244,9 @@
           "refs": [
             "runna-walkcalf",
             "musclewiki-walkcalf"
-          ]
+          ],
+          "ankleDorsi": 7,
+          "ankleDorsiL": -30
         },
         {
           "t": 0.84,
@@ -12383,7 +12265,9 @@
           "refs": [
             "runna-walkcalf",
             "musclewiki-walkcalf"
-          ]
+          ],
+          "ankleDorsi": 28,
+          "ankleDorsiL": 15
         },
         {
           "t": 1.0,
@@ -12396,7 +12280,9 @@
           "stepL": -12,
           "liftL": 0,
           "heelUpL": 30,
-          "kneeFlexL": 5
+          "kneeFlexL": 5,
+          "ankleDorsi": 3,
+          "ankleDorsiL": 0
         }
       ]
     },
@@ -12790,7 +12676,7 @@
           {
             "t": 0.0,
             "phase": "Bottom",
-            "ankleDorsi": 3,
+            "ankleDorsi": 8,
             "heelUp": 0,
             "trunk": 2,
             "hipFlex": 0,
@@ -12803,7 +12689,7 @@
           {
             "t": 0.35,
             "phase": "Top",
-            "ankleDorsi": -39,
+            "ankleDorsi": -34,
             "heelUp": 43,
             "trunk": 2,
             "hipFlex": 0,
@@ -12817,7 +12703,7 @@
           {
             "t": 0.7,
             "phase": "Lower",
-            "ankleDorsi": -12,
+            "ankleDorsi": -4,
             "heelUp": 16,
             "trunk": 2,
             "hipFlex": 0,
@@ -12829,7 +12715,7 @@
           },
           {
             "t": 1.0,
-            "ankleDorsi": 3,
+            "ankleDorsi": 8,
             "heelUp": 0,
             "trunk": 2,
             "hipFlex": 0,

@@ -163,14 +163,11 @@ enum CalfGear {
         [Plan.box(V(0, ball + edge - depth / 2, top / 2), (width, depth, top), .wood)]
     }
 
-    /// A rail across at `at`, on a post at each end.
+    /// A rail across at `at`, on one post in its middle, so that no post stands in front of a leg.
     static func rail(_ at: V, half: Double = 0.42) -> [PropPiece] {
-        var p = [Plan.rod(at - V(half, 0, 0), at + V(half, 0, 0), railRadius, .metal)]
-        for x in [-half, half] {
-            p.append(Plan.rod(V(at.x + x, at.y, 0.03), V(at.x + x, at.y, at.z), 0.022, .metal))
-            p.append(Plan.box(V(at.x + x, at.y, 0.015), (0.07, 0.4, 0.03), .dark))
-        }
-        return p
+        [Plan.rod(at - V(half, 0, 0), at + V(half, 0, 0), railRadius, .metal),
+         Plan.rod(V(at.x, at.y, 0.03), at, 0.025, .metal),
+         Plan.box(V(at.x, at.y - 0.05, 0.015), (0.5, 0.4, 0.03), .dark)]
     }
 
     /// An upright post to hold with one hand.

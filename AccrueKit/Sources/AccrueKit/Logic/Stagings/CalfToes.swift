@@ -62,7 +62,7 @@ struct CalfToesStaging: BodyStaging {
             let ankle: Double = -Body3D.span(thigh, shin, bend: 8)
             guard let flat = body.footprint("r", x: -hip.x, y: ankle, turnout: 4) else { return nil }
             prints = [flat]
-            pieces = [Plan.box(V(-hip.x, ankle - 1.0, 0.3), (0.07, 0.07, 0.6), .metal), Plan.box(V(-hip.x, ankle - 1.0, 0.015), (0.5, 0.4, 0.03), .dark)]
+            pieces = [Plan.box(V(-hip.x, ankle - 0.75, 0.3), (0.07, 0.07, 0.6), .metal), Plan.box(V(-hip.x, ankle - 0.75, 0.015), (0.5, 0.4, 0.03), .dark)]
             kinds = [.band]
         case .kettlebell:
             place = V(0, 0, Self.seatHigh + MachineFit.seat)
@@ -188,7 +188,7 @@ struct CalfToesStaging: BodyStaging {
             if let ball = h["toes.r"], let turn = g["foot.r"] {
                 // The band goes over the top of the foot, near the toes, to the post in front.
                 let up = turn * V(0, 0, 1), over = ball + up * 0.036
-                let post = V(ball.x, (feet.first?.ankle.y ?? 0) - 0.965, 0.2)
+                let post = V(ball.x, (feet.first?.ankle.y ?? 0) - 0.715, 0.2)
                 for x in [-0.05, 0.05] {
                     p.append(Plan.rod(over + V(x, 0, 0), post, 0.006, .accent))
                     p.append(Plan.ball(over + V(x, 0, 0), 0.007, .accent))

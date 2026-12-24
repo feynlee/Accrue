@@ -24,6 +24,8 @@ struct CalfSetup: Sendable {
     var smith = false
     /// How much wider than the hips each foot stands.
     var wide = 0.0
+    /// How much farther than normal the chair stands.
+    var away = 0.0
 
     static let all: [String: CalfSetup] = [
         "step": CalfSetup(),
@@ -48,8 +50,8 @@ struct CalfSetup: Sendable {
         "band-single": CalfSetup(surface: .floor, load: .squat(.band), single: true),
         "smith": CalfSetup(load: .squat(.back), smith: true),
         "smith-single": CalfSetup(surface: .floor, load: .squat(.back), single: true, smith: true),
-        "bent-knee": CalfSetup(support: .chair),
-        "bent-knee-alternate": CalfSetup(support: .chair),
+        "bent-knee": CalfSetup(support: .chair, away: 0.1),
+        "bent-knee-alternate": CalfSetup(support: .chair, away: 0.1),
         "bent-knee-barbell": CalfSetup(load: .squat(.back)),
         "hold": CalfSetup(support: .rail),
         "pulse": CalfSetup(surface: .floor),
@@ -76,7 +78,8 @@ struct CalfStandStaging: BodyStaging {
     /// Where the hands find each support, from the balls of the feet and the surface.
     static let railAt = V(0, -0.36, 1.07), postAt = V(0.3, -0.3, 1.1)
     /// The top of a chair back: closer when a step makes the lifter taller.
-    static func chairAt(_ top: Double) -> V { top > 0 ? V(0, -0.23, 1.03) : V(0, -0.34, 0.95) }
+    /// The chair back: a little farther away where the knees bend and go forward.
+    static func chairAt(_ top: Double, away: Double = 0) -> V { (top > 0 ? V(0, -0.23, 1.03) : V(0, -0.34, 0.95)) - V(0, away, 0) }
     static let handRailAt = V(0.4, -0.22, 0.98)
     static let pulleyAt = V(0, -0.5, 0.14)
     /// How far the middle of a flat foot is behind its ball.
@@ -138,7 +141,7 @@ struct CalfStandStaging: BodyStaging {
             pieces += CalfGear.rail(square + Self.railAt)
             radius = CalfGear.railRadius
         case .chair:
-            pieces += CalfGear.chair(Self.chairAt(top))
+            pieces += CalfGear.chair(Self.chairAt(top, away: setup.away))
             radius = CalfGear.railRadius
         case .handRail:
             pieces += CalfGear.handRail(square + Self.handRailAt)
@@ -297,7 +300,7 @@ struct CalfStandStaging: BodyStaging {
         switch setup.support {
         case .none: break
         case .rail, .chair:
-            let at = setup.support == .rail ? base + Self.railAt : Self.chairAt(top)
+            let at = setup.support == .rail ? base + Self.railAt : Self.chairAt(top, away: setup.away)
             let half = setup.support == .rail ? 0.22 : 0.15
             for (s, m) in [("r", 1.0), ("l", -1.0)] {
                 guard let grip = grips[s] else { continue }
