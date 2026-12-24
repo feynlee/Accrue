@@ -221,7 +221,7 @@ struct CalfStandStaging: BodyStaging {
         if case .squat(let load) = setup.load { load.ready(&pose) }
         if setup.load != .squat(.free) || setup.support != .none { pose.scapula = pose.scapula ?? nil }
         // The leg that does not stand is bent, its foot up behind.
-        if setup.single { pose.angles.merge(["kneeFlexL": 70, "hipFlexL": 4, "ankleDorsiL": -10]) { $1 } }
+        if setup.single { pose.angles.merge(["kneeFlexL": 70, "hipFlexL": setup.load == .squat(.band) ? -14 : 4, "ankleDorsiL": -10]) { $1 } }
         var g = body.rotations(pose)
         let rel = body.place(g, root: V(0, 0, 0))
         var carried: (at: V, mass: Double)?
@@ -346,7 +346,7 @@ struct CalfStandStaging: BodyStaging {
                     p.append(Plan.rod(V(m * Self.railX, bar.y, bar.z - 0.07), V(m * Self.railX, bar.y, bar.z + 0.07), 0.032, .dark))
                 }
             }
-            if load == .band { p += band(to: held) }
+            if load == .band { p += band(to: held, frame) }
             if setup.support == .straps {
                 for m in [1.0, -1.0] {
                     guard let r = frame.heads["humerus.r"], let l = frame.heads["humerus.l"] else { continue }
@@ -368,18 +368,63 @@ struct CalfStandStaging: BodyStaging {
             p = [Plan.rod(mid - V(0.27, 0, 0), mid + V(0.27, 0, 0), LegWeights.barRadius, .metal),
                  Plan.ball(eye, 0.016, .metal), Plan.rod(mid, eye, 0.008, .metal), Plan.rod(eye, Self.pulleyAt, 0.005, .cable)]
         case .lowBand:
-            p = held.map { Plan.rod($0 - V(0, 0.06, 0), $0 + V(0, 0.06, 0), 0.014, .dark) } + band(to: held)
+            p = held.map { Plan.rod($0 - V(0, 0.06, 0), $0 + V(0, 0.06, 0), 0.014, .dark) } + band(to: held, frame)
         }
         return (frame, p)
     }
 
-    /// The band: flat under the balls of the feet, then straight from the outside of each foot to
-    /// the hand on that side.
-    private func band(to held: [V]) -> [PropPiece] {
+    /// The band: flat under the balls of the feet, then from the outside of each foot to the hand on that side.
+    /// It is tight, but it goes round the outside of the leg and not through it.
+    private func band(to held: [V], _ frame: BodyFrame) -> [PropPiece] {
         guard held.count == 2, let a = feet.first?.ball.x, let b = feet.last?.ball.x else { return [] }
         let z = top + Self.bandRadius
         let r = V(min(a, b) - 0.055, 0, z), l = V(max(a, b) + 0.055, 0, z)
-        return [Plan.rod(r, l, Self.bandRadius, .accent), Plan.rod(r, held[0], Self.bandRadius, .accent),
-                Plan.rod(l, held[1], Self.bandRadius, .accent), Plan.ball(r, Self.bandRadius, .accent), Plan.ball(l, Self.bandRadius, .accent)]
+        var pieces = [Plan.rod(r, l, Self.bandRadius, .accent)]
+        for (s, m, foot, hand) in [("r", 1.0, r, held[0]), ("l", -1.0, l, held[1])] {
+            let path: [V] = Self.outside(s, m, from: foot, to: hand, frame)
+            pieces += path.dropLast().map { Plan.ball($0, Self.bandRadius, .accent) }
+            pieces += zip(path, path.dropFirst()).map { Plan.rod($0, $1, Self.bandRadius, .accent) }
+        }
+        return pieces
+    }
+
+    /// The corners of the shortest line from `a` to `b` that stays outside the leg of side `s`.
+    private static func outside(_ s: String, _ m: Double, from a: V, to b: V, _ frame: BodyFrame) -> [V] {
+        guard let f = frame.heads["femur.\(s)"], let k = frame.heads["shin.\(s)"], let t = frame.heads["foot.\(s)"] else { return [a, b] }
+        let hip = V(f), knee = V(k), ankle = V(t)
+        // The radius of the skin at the hip, the knee and the ankle, with the band. The calf is thicker.
+        let parts: [(V, V, Double, Double, Double)] = [(hip, knee, 0.125, 0.115, 0.085), (knee, ankle, 0.085, 0.075, 0.05)]
+        let count = 16
+        var points: [V] = []
+        for i in 0...count {
+            let share: Double = Double(i) / Double(count)
+            let p: V = a + (b - a) * share
+            var out = 0.0
+            for (from, to, r0, r1, r2) in parts where i > 0 && i < count {
+                let d: V = to - from
+                for step in 0...20 {
+                    let u: Double = Double(step) / 20
+                    let radius: Double = u < 0.5 ? r0 + (r1 - r0) * u * 2 : r1 + (r2 - r1) * (u * 2 - 1)
+                    let c: V = from + d * u
+                    let dy: Double = p.y - c.y, dz: Double = p.z - c.z
+                    let left: Double = radius * radius - dy * dy - dz * dz
+                    if left > 0 { out = max(out, m * (p.x - c.x) + left.squareRoot()) }
+                }
+            }
+            points.append(p + V(-m * out, 0, 0))
+        }
+        // Tight: only the corners that hold the band out stay.
+        func far(_ p: V) -> Double { -m * p.x }
+        var path: [V] = []
+        for p in points {
+            while path.count > 1 {
+                let u = path[path.count - 2], v = path[path.count - 1]
+                let share: Double = (v.z - u.z) / max(1e-6, p.z - u.z)
+                guard far(v) <= far(u) + (far(p) - far(u)) * share + 1e-6 else { break }
+                path.removeLast()
+            }
+            path.append(p)
+        }
+        return path
     }
 }
