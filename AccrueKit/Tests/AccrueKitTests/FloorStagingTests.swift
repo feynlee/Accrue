@@ -60,7 +60,7 @@ struct FloorStagingTests {
             return Stagings.make(try #require(catalog.howTo(for: ex)), body)
         }
         for name in ["crunch floor", "sit up", "half sit-up (male)", "lying leg raise", "reverse crunch", "flutter kicks",
-                     "v up", "glute bridge two legs on floor", "hamstring bridge", "dead bug", "hollow hold",
+                     "v up", "glute bridge two legs on floor", "hamstring bridge", "dead bug",
                      "crunch (arms on chest)", "sit-up with arms on chest", "single leg bridge", "glute bridge march",
                      "single leg hip bridge (straight leg)", "flutter kicks (hands under hips head up)"] {
             #expect(try kind(name) is FloorLyingStaging, "\(name)")
@@ -75,18 +75,14 @@ struct FloorStagingTests {
             let made = try kind(name)
             #expect(!(made is FloorLyingStaging) && !(made is FloorSidePlankStaging), "\(name)")
         }
-        for name in ["plank on hands", "shoulder tap", "kneeling shoulder tap", "bear plank", "bird dog", "mountain climber"] {
+        for name in ["bird dog", "mountain climber"] {
             #expect(try kind(name) is FloorProneStaging, "\(name)")
         }
-        #expect(try kind("reverse plank") is FloorReversePlankStaging)
-        // The forearm plank is the bodyweight group's; the names that check its hips get the same picture.
-        #expect(try kind("front plank") is PlankStaging)
-        #expect(try kind("plank butt (form check)") is PlankStaging)
-        // A plank on a ball, on one arm, walking or with a leg lifted is none of these.
-        for name in ["front plank with arm lift", "plank walk up", "decline shoulder tap", "bear plank kickback",
-                     "reverse plank with leg lift", "spider mountain climber", "mountain climber cross kick", "sliding leg bird dog"] {
+        // The planks have their own stagings (PlankStagingTests).
+        for name in ["plank on hands", "bear plank", "reverse plank", "spider mountain climber", "mountain climber cross kick",
+                     "sliding leg bird dog"] {
             let made = try kind(name)
-            #expect(!(made is FloorProneStaging) && !(made is FloorReversePlankStaging) && !(made is PlankStaging), "\(name)")
+            #expect(!(made is FloorProneStaging), "\(name)")
         }
         // Poses that only need laying on the floor, and the cat and the cow on hands and knees.
         for name in ["hundred", "teaser", "swimming", "boat yoga pose", "bow yoga pose", "corpse pose savasana", "child pose",
@@ -129,7 +125,7 @@ struct FloorStagingTests {
             if made is FloorLyingStaging || made is FloorSidePlankStaging { count += 1 }
             if made is FloorRestStaging { resting += 1 }
         }
-        #expect(count >= 55)
+        #expect(count >= 53)
         #expect(resting >= 90)
     }
 
@@ -220,60 +216,6 @@ struct FloorStagingTests {
                 #expect(wrist.z > 0.015 && wrist.z < 0.045, "\(id) frame \(i): wrist at \(wrist.z)")
                 #expect(try point(f, "pelvis").z > 0.2, "\(id) frame \(i)")
             }
-        }
-    }
-
-    @Test func planksOnHandsKeepHandsAndFeetWhereTheyAre() throws {
-        // Held on straight arms, face down on the toes or face up on the heels.
-        for (id, feet) in [("5159", ["toes.r", "toes.l"]), ("4170", ["toes.r", "toes.l"]), ("0867", ["foot.r", "foot.l"])] {
-            let plan = try staged(id)
-            let all = try frames(plan, id)
-            // Toes tucked under press into the floor as far as the bodyweight planks' do.
-            staysAbove(all, id, toes: -0.02)
-            let loop = try frames(plan, id, mistakes: false)
-            for bone in feet + ["hand.r", "hand.l"] { #expect(try drift(loop, bone) < 0.005, "\(id) \(bone)") }
-            for s in ["r", "l"] { #expect(try drift(all, "hand.\(s)") < 0.005, "\(id) hand \(s) with mistakes") }
-            for f in loop {
-                // The shoulders are an arm's length up, over the wrists.
-                let shoulder = try point(f, "humerus.r"), wrist = try point(f, "hand.r")
-                #expect(shoulder.z > 0.5 && wrist.z < 0.05, "\(id)")
-                #expect(abs(shoulder.y - wrist.y) < 0.08, "\(id)")
-            }
-        }
-        // A bear plank's knees are off the floor, under the hips.
-        let bear = try frames(try staged("4170"), "4170", mistakes: false)
-        for f in bear {
-            let knee = try point(f, "shin.r"), hip = try point(f, "femur.r")
-            #expect(low(f, ["femur.r", "femur.l", "shin.r", "shin.l"]) > 0.03)
-            #expect(knee.z < 0.2 && abs(knee.y - hip.y) < 0.03)
-        }
-        // A reverse plank faces up with the hips lifted.
-        let reverse = try frames(try staged("0867"), "0867", mistakes: false)
-        #expect(try point(reverse[0], "pelvis").z > 0.25)
-        #expect(try point(reverse[0], "head").y > (try point(reverse[0], "pelvis").y))
-        #expect(abs(low(reverse[0], FloorReversePlankStaging.feet) + FloorReversePlankStaging.sink) < 0.002)
-    }
-
-    @Test func shoulderTapsLiftOneHandAtATime() throws {
-        for (id, feet) in [("3699", ["toes.r", "toes.l"]), ("4506", ["shin.r", "shin.l"])] {
-            let plan = try staged(id)
-            staysAbove(try frames(plan, id), id, toes: -0.02)
-            let loop = try frames(plan, id, mistakes: false)
-            for bone in feet + ["pelvis"] { #expect(try drift(loop, bone) < 0.005, "\(id) \(bone)") }
-            let start = try ["r", "l"].map { try point(loop[0], "hand.\($0)") }
-            var reached = [0.0, 0.0]
-            for f in loop {
-                let now = try ["r", "l"].map { try point(f, "hand.\($0)") }
-                let moved = [(now[0] - start[0]).length, (now[1] - start[1]).length]
-                // One hand at least stays planted, and a hand that moves goes up, not along the floor.
-                #expect(min(moved[0], moved[1]) < 0.005, "\(id)")
-                for i in 0..<2 where moved[i] > 0.03 { #expect(now[i].z > start[i].z + 0.01, "\(id)") }
-                reached = [max(reached[0], moved[0]), max(reached[1], moved[1])]
-            }
-            #expect(reached[0] > 0.35 && reached[1] > 0.35, "\(id): both hands tap")
-            // At the tap the hand is on the other shoulder.
-            let tap = plan.frame(at: 0.35).body
-            #expect((try point(tap, "hand.l") - (try point(tap, "humerus.r"))).length < 0.2, "\(id)")
         }
     }
 

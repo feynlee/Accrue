@@ -984,11 +984,13 @@
  },
  "0142": {
   "family": "plank",
-  "name": "bridge (on knees)"
+  "name": "bridge (on knees)",
+  "subtype": "knees"
  },
  "0143": {
   "family": "plank",
-  "name": "bridge (straight arm)"
+  "name": "bridge (straight arm)",
+  "subtype": "high"
  },
  "0145": {
   "family": "hip-thrust-bridge",
@@ -3247,7 +3249,8 @@
  },
  "0464": {
   "family": "plank",
-  "name": "front plank with twist"
+  "name": "front plank with twist",
+  "subtype": "hip-twist"
  },
  "0466": {
   "family": "pull-up",
@@ -5620,7 +5623,8 @@
  },
  "0870": {
   "family": "plank",
-  "name": "butt-ups"
+  "name": "butt-ups",
+  "subtype": "hips-up"
  },
  "0871": {
   "family": "lying-leg-raise",
@@ -7453,7 +7457,6 @@
  "10554": {
   "family": "plank",
   "name": "plank alternating hit the ball",
-  "subtype": "high-plank",
   "equipment": "medicine-ball",
   "mods": {
    "side": "alternating"
@@ -9729,7 +9732,8 @@
   "equipment": "suspension",
   "mods": {
    "side": "single"
-  }
+  },
+  "subtype": "suspension-one-leg-high"
  },
  "1135": {
   "family": "plank",
@@ -9737,7 +9741,8 @@
   "equipment": "suspension",
   "mods": {
    "side": "single"
-  }
+  },
+  "subtype": "suspension-one-leg"
  },
  "1136": {
   "family": "single-leg-squat",
@@ -9851,11 +9856,11 @@
  "1148": {
   "family": "plank",
   "name": "suspender supine plank",
-  "subtype": "reverse",
   "equipment": "suspension",
   "mods": {
    "position": "lying"
-  }
+  },
+  "subtype": "suspension-supine"
  },
  "1149": {
   "family": "triceps-extension",
@@ -9908,7 +9913,8 @@
  "1156": {
   "family": "plank",
   "name": "suspender pendulum",
-  "equipment": "suspension"
+  "equipment": "suspension",
+  "subtype": "suspension-pendulum"
  },
  "11567": {
   "family": "leg-curl",
@@ -10544,7 +10550,8 @@
  },
  "1193": {
   "family": "plank",
-  "name": "iron cross plank"
+  "name": "iron cross plank",
+  "subtype": "wide-hands"
  },
  "1194": {
   "family": "row",
@@ -10925,10 +10932,10 @@
  "1246": {
   "family": "plank",
   "name": "hollow hold",
-  "subtype": "hollow",
   "mods": {
    "tempo": "isometric"
-  }
+  },
+  "subtype": "hollow"
  },
  "1247": {
   "family": "woodchop-rotation",
@@ -12318,7 +12325,8 @@
  },
  "1440": {
   "family": "plank",
-  "name": "plank arm lifts"
+  "name": "plank arm lifts",
+  "subtype": "arm-lift"
  },
  "1441": {
   "family": "wrist-forearm",
@@ -14150,7 +14158,8 @@
  "1706": {
   "family": "plank",
   "name": "stability ball front plank",
-  "equipment": "stability-ball"
+  "equipment": "stability-ball",
+  "subtype": "ball"
  },
  "1707": {
   "family": "woodchop-rotation",
@@ -16342,7 +16351,8 @@
  "2135": {
   "family": "plank",
   "name": "weighted front plank",
-  "equipment": "weighted"
+  "equipment": "weighted",
+  "subtype": "weighted"
  },
  "2136": {
   "family": "overhead-press",
@@ -16442,7 +16452,8 @@
  "2152": {
   "family": "plank",
   "name": "resistance band front plank with kicked leg",
-  "equipment": "band"
+  "equipment": "band",
+  "subtype": "band-leg-lift"
  },
  "2153": {
   "family": "squat",
@@ -16502,7 +16513,8 @@
  "2162": {
   "family": "plank",
   "name": "resistance band plank march",
-  "equipment": "band"
+  "equipment": "band",
+  "subtype": "band-march"
  },
  "2163": {
   "family": "back-extension",
@@ -17673,7 +17685,8 @@
  "2526": {
   "family": "plank",
   "name": "vibrate plate plank",
-  "equipment": "weighted"
+  "equipment": "weighted",
+  "subtype": "platform"
  },
  "2527": {
   "family": "lunge-split-squat",
@@ -18401,7 +18414,7 @@
  "2793": {
   "family": "plank",
   "name": "plank walk up",
-  "subtype": "high-plank"
+  "subtype": "up-down"
  },
  "2795": {
   "family": "step-up",
@@ -18831,7 +18844,7 @@
  "2890": {
   "family": "plank",
   "name": "front plank to push up",
-  "subtype": "high-plank"
+  "subtype": "up-down"
  },
  "2891": {
   "family": "lying-leg-raise",
@@ -18845,17 +18858,18 @@
  },
  "2894": {
   "family": "plank",
-  "name": "front plank with arm lift"
+  "name": "front plank with arm lift",
+  "subtype": "arm-lift"
  },
  "2895": {
   "family": "plank",
   "name": "front plank with arm lift (push up position)",
-  "subtype": "high-plank"
+  "subtype": "arm-lift-high"
  },
  "2897": {
   "family": "plank",
   "name": "front plank with arm and leg lift (push up position)",
-  "subtype": "high-plank"
+  "subtype": "arm-leg-lift"
  },
  "2899": {
   "family": "side-plank",
@@ -19318,7 +19332,7 @@
  "2978": {
   "family": "plank",
   "name": "elbow up and down dynamic plank",
-  "subtype": "high-plank"
+  "subtype": "up-down"
  },
  "2980": {
   "family": "row",
@@ -20246,15 +20260,16 @@
   "name": "kneeling plank",
   "mods": {
    "position": "kneeling"
-  }
+  },
+  "subtype": "knees"
  },
  "3239": {
   "family": "plank",
   "name": "kneeling plank tap shoulder (male)",
-  "subtype": "high-plank",
   "mods": {
    "position": "kneeling"
-  }
+  },
+  "subtype": "shoulder-tap-knees"
  },
  "3240": {
   "family": "calf-raise",
@@ -20806,10 +20821,10 @@
  "3348": {
   "family": "plank",
   "name": "incline shoulder tap",
-  "subtype": "high-plank",
   "mods": {
    "position": "incline"
-  }
+  },
+  "subtype": "shoulder-tap-incline"
  },
  "3349": {
   "family": "squat",
@@ -21665,7 +21680,8 @@
  },
  "3501": {
   "family": "plank",
-  "name": "front plank with leg lift"
+  "name": "front plank with leg lift",
+  "subtype": "leg-lift"
  },
  "3502": {
   "family": "mobility-flow",
@@ -22488,7 +22504,7 @@
  "3663": {
   "family": "plank",
   "name": "reverse plank with leg lift",
-  "subtype": "reverse"
+  "subtype": "reverse-leg-lift"
  },
  "3664": {
   "family": "side-plank",
@@ -22759,7 +22775,7 @@
  "3699": {
   "family": "plank",
   "name": "shoulder tap",
-  "subtype": "high-plank"
+  "subtype": "shoulder-tap"
  },
  "3700": {
   "family": "jump-squat-tuck",
@@ -23250,11 +23266,11 @@
  "3777": {
   "family": "plank",
   "name": "band front plank with single arm pulldown",
-  "subtype": "high-plank",
   "equipment": "band",
   "mods": {
    "side": "single"
-  }
+  },
+  "subtype": "band-pulldown"
  },
  "3778": {
   "family": "crunch-sit-up",
@@ -23363,11 +23379,11 @@
  "3791": {
   "family": "plank",
   "name": "resistance band front plank with single arm pulldown",
-  "subtype": "high-plank",
   "equipment": "band",
   "mods": {
    "side": "single"
-  }
+  },
+  "subtype": "band-pulldown-high"
  },
  "3792": {
   "family": "crunch-sit-up",
@@ -23445,7 +23461,7 @@
  "3814": {
   "family": "plank",
   "name": "front plank toe tap",
-  "subtype": "high-plank"
+  "subtype": "toe-tap"
  },
  "3821": {
   "family": "crunch-sit-up",
@@ -23459,10 +23475,10 @@
  "3823": {
   "family": "plank",
   "name": "decline shoulder tap",
-  "subtype": "high-plank",
   "mods": {
    "position": "decline"
-  }
+  },
+  "subtype": "shoulder-tap-decline"
  },
  "3824": {
   "family": "push-up",
@@ -23596,7 +23612,8 @@
  },
  "3852": {
   "family": "plank",
-  "name": "plank lateral raise"
+  "name": "plank lateral raise",
+  "subtype": "lateral-raise"
  },
  "3853": {
   "family": "hip-abduction",
@@ -23610,7 +23627,7 @@
  "3854": {
   "family": "plank",
   "name": "front plank walkout",
-  "subtype": "high-plank"
+  "subtype": "walkout"
  },
  "3855": {
   "family": "mobility-flow",
@@ -24158,7 +24175,8 @@
  },
  "3958": {
   "family": "plank",
-  "name": "side step front plank"
+  "name": "side step front plank",
+  "subtype": "leg-abduction"
  },
  "3959": {
   "family": "plank",
@@ -24292,7 +24310,8 @@
   "name": "one arm front plank",
   "mods": {
    "side": "single"
-  }
+  },
+  "subtype": "one-arm"
  },
  "3984": {
   "family": "push-up",
@@ -24545,7 +24564,7 @@
  "4023": {
   "family": "plank",
   "name": "front plank to toe tap",
-  "subtype": "high-plank"
+  "subtype": "toe-tap"
  },
  "4024": {
   "family": "mobility-flow",
@@ -26760,11 +26779,13 @@
  },
  "4385": {
   "family": "plank",
-  "name": "hip roll plank"
+  "name": "hip roll plank",
+  "subtype": "hip-roll"
  },
  "4386": {
   "family": "plank",
-  "name": "leg extension plank"
+  "name": "leg extension plank",
+  "subtype": "leg-lift-high"
  },
  "4387": {
   "family": "yoga-pose",
@@ -27471,10 +27492,10 @@
  "4506": {
   "family": "plank",
   "name": "kneeling shoulder tap",
-  "subtype": "high-plank",
   "mods": {
    "position": "kneeling"
-  }
+  },
+  "subtype": "shoulder-tap-knees"
  },
  "4509": {
   "family": "neck",
@@ -28102,7 +28123,8 @@
  "4622": {
   "family": "plank",
   "name": "dumbbell front plank arm raise",
-  "equipment": "dumbbell"
+  "equipment": "dumbbell",
+  "subtype": "arm-raise-dumbbell"
  },
  "4623": {
   "family": "lying-leg-raise",
@@ -28139,7 +28161,8 @@
  "4627": {
   "family": "plank",
   "name": "dumbbell front plank arm leg raise",
-  "equipment": "dumbbell"
+  "equipment": "dumbbell",
+  "subtype": "arm-leg-raise-dumbbell"
  },
  "4628": {
   "family": "crunch-sit-up",
@@ -30445,7 +30468,7 @@
  "5045": {
   "family": "plank",
   "name": "reverse plank on elbows",
-  "subtype": "reverse"
+  "subtype": "reverse-elbows"
  },
  "5046": {
   "family": "lying-leg-raise",
@@ -31029,7 +31052,7 @@
  "5159": {
   "family": "plank",
   "name": "plank on hands",
-  "subtype": "high-plank"
+  "subtype": "high"
  },
  "5160": {
   "family": "push-up",
@@ -32126,8 +32149,8 @@
  "5497": {
   "family": "plank",
   "name": "dumbbell plank pass through",
-  "subtype": "high-plank",
-  "equipment": "dumbbell"
+  "equipment": "dumbbell",
+  "subtype": "pass-dumbbell"
  },
  "5498": {
   "family": "hip-flexion",
@@ -32421,7 +32444,7 @@
  "5649": {
   "family": "plank",
   "name": "hollow rock",
-  "subtype": "hollow"
+  "subtype": "hollow-rock"
  },
  "5656": {
   "family": "face-pull",
@@ -33715,7 +33738,8 @@
  },
  "6092": {
   "family": "plank",
-  "name": "spider plank"
+  "name": "spider plank",
+  "subtype": "knee-to-elbow"
  },
  "6094": {
   "family": "lying-leg-raise",
@@ -34546,7 +34570,7 @@
  "6442": {
   "family": "plank",
   "name": "bear plank kickback",
-  "subtype": "bear"
+  "subtype": "bear-kickback"
  },
  "6443": {
   "family": "mobility-flow",
@@ -34738,11 +34762,11 @@
  "6547": {
   "family": "plank",
   "name": "hanging hollow hold",
-  "subtype": "hollow",
   "mods": {
    "position": "hanging",
    "tempo": "isometric"
-  }
+  },
+  "subtype": "hollow-hang"
  },
  "6548": {
   "family": "lying-leg-raise",
@@ -35329,7 +35353,6 @@
  "6804": {
   "family": "plank",
   "name": "plank alternate anti gravity pull up",
-  "subtype": "high-plank",
   "mods": {
    "side": "alternating"
   }
@@ -35764,8 +35787,8 @@
  "7229": {
   "family": "plank",
   "name": "kettlebell plank pass through",
-  "subtype": "high-plank",
-  "equipment": "kettlebell"
+  "equipment": "kettlebell",
+  "subtype": "pass-kettlebell"
  },
  "7230": {
   "family": "row",
@@ -35860,7 +35883,8 @@
  "7275": {
   "family": "plank",
   "name": "suspension trainer front plank",
-  "equipment": "suspension"
+  "equipment": "suspension",
+  "subtype": "suspension"
  },
  "7276": {
   "family": "row",
@@ -35958,7 +35982,6 @@
  "7342": {
   "family": "plank",
   "name": "wide plank side tap",
-  "subtype": "high-plank",
   "mods": {
    "grip": "wide"
   }
@@ -35987,7 +36010,8 @@
  },
  "7389": {
   "family": "plank",
-  "name": "wall plank"
+  "name": "wall plank",
+  "subtype": "wall"
  },
  "7411": {
   "family": "squat",
@@ -36803,7 +36827,8 @@
  "8221": {
   "family": "plank",
   "name": "dumbbell lateral raise plank",
-  "equipment": "dumbbell"
+  "equipment": "dumbbell",
+  "subtype": "lateral-raise-dumbbell"
  },
  "8222": {
   "family": "row",
@@ -36988,8 +37013,7 @@
  },
  "8399": {
   "family": "plank",
-  "name": "side floor tap plank",
-  "subtype": "high-plank"
+  "name": "side floor tap plank"
  },
  "8423": {
   "family": "crunch-sit-up",
@@ -37100,7 +37124,7 @@
  "8610": {
   "family": "plank",
   "name": "chinese plank",
-  "subtype": "reverse"
+  "subtype": "benches"
  },
  "8611": {
   "family": "ankle-foot",
@@ -37216,7 +37240,6 @@
  "8652": {
   "family": "plank",
   "name": "seated shoulder tap on a chair",
-  "subtype": "high-plank",
   "mods": {
    "position": "seated"
   }
@@ -37555,7 +37578,8 @@
  },
  "9002": {
   "family": "plank",
-  "name": "bird dog plank"
+  "name": "bird dog plank",
+  "subtype": "arm-leg-lift"
  },
  "9009": {
   "family": "back-extension",
@@ -37969,10 +37993,10 @@
  "9486": {
   "family": "plank",
   "name": "dish hold",
-  "subtype": "hollow",
   "mods": {
    "tempo": "isometric"
-  }
+  },
+  "subtype": "hollow"
  },
  "9487": {
   "family": "lying-leg-raise",
@@ -38657,9 +38681,9 @@
  "9999": {
   "family": "plank",
   "name": "plank knee tap",
-  "subtype": "high-plank",
   "mods": {
    "position": "kneeling"
-  }
+  },
+  "subtype": "knee-tap"
  }
 }

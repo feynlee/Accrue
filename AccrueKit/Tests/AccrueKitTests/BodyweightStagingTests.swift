@@ -53,7 +53,7 @@ struct BodyweightStagingTests {
         #expect(try kind("push up (on knees)") is PushUpStaging)
         #expect(try kind("incline push-up") is PushUpStaging)
         #expect(try kind("decline push-up") is PushUpStaging)
-        #expect(try kind("front plank") is PlankStaging)
+        #expect(try kind("front plank") is PlankLineStaging)
         #expect(try kind("chin-up") is BarHangStaging)
         #expect(try kind("wide grip pull-up") is BarHangStaging)
         #expect(try kind("pull up (neutral grip)") is BarHangStaging)
@@ -219,31 +219,6 @@ struct BodyweightStagingTests {
             #expect(high - low > 0.25, "\(id) travels \(high - low)")
             let lowest = "\(id) lowest neck \(low)"
             if setup.handHeight == 0 { #expect(lowest.isEmpty || low < 0.32, "\(lowest)") }
-        }
-    }
-
-    @Test func plankRestsOnForearmsAndToes() throws {
-        for id in ["0463", "3238", "2135"] {
-            let plan = try staged(id)
-            let knees = id == "3238"
-            for f in try frames(plan, id) {
-                for s in ["r", "l"] {
-                    // The forearm lies on the floor, the elbow under the shoulder, the palm down.
-                    let elbow = try point(f, "ulna.\(s)"), wrist = try point(f, "hand.\(s)"), shoulder = try point(f, "humerus.\(s)")
-                    #expect(abs(elbow[2] - PlankStaging.elbowPad) < 0.012, "\(id) elbow \(elbow)")
-                    #expect(abs(wrist[2] - 0.027) < 0.01, "\(id) wrist \(wrist)")
-                    #expect(abs(elbow[1] - shoulder[1]) < 0.05 && abs(elbow[0] - shoulder[0]) < 0.05)
-                    #expect(wrist[1] < elbow[1] - 0.2)
-                    #expect(try point(f, "f3c.\(s)")[2] < 0.03)
-                    let rest = try point(f, knees ? "shin.\(s)" : "toes.\(s)")
-                    // A knee rests at the kneeling height that all stagings share.
-                    if knees { #expect(abs(rest[2] - PostureStaging.kneePad) < 0.012, "\(id) knee \(rest)") }
-                    else { #expect(rest[2] < 0.06 && rest[2] > 0.01, "\(id) toes \(rest)") }
-                }
-                #expect(f.heads.allSatisfy { $0.value[2] > 0.005 })
-            }
-            // Held in a line when nothing is wrong.
-            #expect(try hipBreak(plan.frame(at: 0).body) < 8)
         }
     }
 

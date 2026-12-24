@@ -15,11 +15,7 @@ enum BodyweightStagings {
         case "push-up":
             return PushUpStagings.make(guide, body)
         case "plank":
-            // The forearm plank held still; the moving and one-limb planks are other pictures.
-            guard plain, guide.subtypeID == nil else { return nil }
-            let said = words(name)
-            guard said.isSubset(of: ["front", "plank", "weighted", "kneeling"]) else { return nil }
-            return PlankStaging(guide, body, onKnees: said.contains("kneeling"), plate: said.contains("weighted"))
+            return PlankStagings.make(guide, body)
         case "pull-up":
             // Both hands on one fixed bar (or two rings), pulling straight up: the grips a name
             // can ask for, and nothing else (no ropes, machines, one arm, swinging or jumping).

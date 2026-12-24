@@ -4403,5 +4403,337 @@
  "soucie2011rom": {
   "cite": "Soucie JM, Wang C, Forsyth A et al. Range of motion measurements: reference values and a database for comparison studies. Haemophilia. 2011;17(3):500-507. Table on the CDC page.",
   "url": "https://archive.cdc.gov/www_cdc_gov/ncbddd/jointrom/index.html"
+ },
+ "commonspirit-wall-plank": {
+  "cite": "CommonSpirit Health. Standing plank on wall. Accessed 2026-12-24.",
+  "url": "https://commonspirit.org/conditions-treatments/standing-plank-on-wall"
+ },
+ "sweat-decline-tap": {
+  "cite": "SWEAT. Decline shoulder tap. Accessed 2026-12-24.",
+  "url": "https://sweat.com/exercises/decline-shoulder-tap"
+ },
+ "bodybuilding-walkout": {
+  "cite": "Bodybuilding.com. Plank walk-out. Accessed 2026-12-24.",
+  "url": "https://bodybuilding.com/exercises/fyr-plank-walk-out"
+ },
+ "galpottyondy2023": {
+  "cite": "Gal-Pottyondy A, Petro B, Czetenyi A, Negyesi J, Nagatomi R, Kiss RM. Collection and advice on the forearm plank. BMC Sports Sci Med Rehabil. 2023;15:57.",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10103397"
+ },
+ "darebee-step-outs": {
+  "cite": "DAREBEE. Plank step-outs. Accessed 2026-12-24.",
+  "url": "https://darebee.com/exercises/plank-step-outs.html"
+ },
+ "fitwill-db-arm": {
+  "cite": "FitWill. Dumbbell front plank arm raise. Accessed 2026-12-24.",
+  "url": "https://fitwill.app/exercise/4622/dumbbell-front-plank-arm-raise/"
+ },
+ "ace-single-arm-plank": {
+  "cite": "American Council on Exercise. Single arm plank, exercise library no. 321. Accessed 2026-12-24.",
+  "url": "https://acefitness.org/resources/everyone/exercise-library/321/single-arm-plank"
+ },
+ "sweat-plank-dips": {
+  "cite": "SWEAT. Plank dips. Accessed 2026-12-24.",
+  "url": "https://www.sweat.com/exercises/plank-dips"
+ },
+ "classpass-plank-pushup": {
+  "cite": "ClassPass. Plank to push-up. Accessed 2026-12-24.",
+  "url": "https://classpass.com/movements/plank-to-push-up"
+ },
+ "ucalgary-arm-lifts": {
+  "cite": "University of Calgary, SHRed Injuries. Front plank with arm lifts. Accessed 2026-12-24.",
+  "url": "https://www.ucalgary.ca/shred-injuries/all-sports/volleyball/front-plank-arm-lifts"
+ },
+ "tomsguide-twist": {
+  "cite": "Tom's Guide. Plank twist: how to do it. Accessed 2026-12-24.",
+  "url": "https://www.tomsguide.com/features/plank-twist-how-to-do-it-and-the-benefits-for-sculpting-a-strong-core"
+ },
+ "nasm-plank": {
+  "cite": "National Academy of Sports Medicine. Plank, exercise library. Accessed 2026-12-24.",
+  "url": "https://www.nasm.org/resource-center/exercise-library/plank"
+ },
+ "cleveland-suspension": {
+  "cite": "Cleveland Clinic. How a suspension trainer can make your core workout more challenging. Accessed 2026-12-24.",
+  "url": "https://health.clevelandclinic.org/how-a-suspension-trainer-can-make-your-core-workout-more-challenging"
+ },
+ "tomsguide-dolphin": {
+  "cite": "Tom's Guide. Dolphin planks: how to do them and 3 variations. Accessed 2026-12-24.",
+  "url": "https://www.tomsguide.com/how-to/dolphin-planks-how-to-do-them-and-3-variations-to-build-steel-core-muscles"
+ },
+ "fitnessdrum-chinese": {
+  "cite": "Fitness Drum. Chinese plank exercise. Accessed 2026-12-24.",
+  "url": "https://fitnessdrum.com/chinese-plank-exercise/"
+ },
+ "prehab-tall-pulldown": {
+  "cite": "The Prehab Guys. Tall plank lat pull-down. Accessed 2026-12-24.",
+  "url": "https://theprehabguys.com/vimeo-video/tall-plank-lat-pull-down-2/"
+ },
+ "tomsguide-xplank": {
+  "cite": "Tom's Guide. X planks: how to do the core exercise. Accessed 2026-12-24.",
+  "url": "https://tomsguide.com/wellness/fitness/x-planks-how-to-do-the-core-exercise-and-strengthen-your-abs-and-shoulders"
+ },
+ "fitwill-walkout": {
+  "cite": "FitWill. Front plank walkout. Accessed 2026-12-24.",
+  "url": "https://fitwill.app/exercise/3854/front-plank-walkout/"
+ },
+ "prehab-psoas-march": {
+  "cite": "The Prehab Guys. Plank psoas march, band. Accessed 2026-12-24.",
+  "url": "https://theprehabguys.com/vimeo-video/plank-psoas-march-band/"
+ },
+ "crossfit-hollow": {
+  "cite": "CrossFit. The hollow rock. Accessed 2026-12-24.",
+  "url": "https://crossfit.com/essentials/the-hollow-rock"
+ },
+ "loadmuscle-bear-kick": {
+  "cite": "LoadMuscle. Bear plank kickback. Accessed 2026-12-24.",
+  "url": "https://loadmuscle.com/exercises/bear-plank-kickback"
+ },
+ "ucalgary-hand-taps": {
+  "cite": "University of Calgary, SHRed Injuries. Front plank with hand taps. Accessed 2026-12-24.",
+  "url": "https://ucalgary.ca/shred-injuries/all-sports/ringette/front-plank-hand-taps"
+ },
+ "planfit-lateral": {
+  "cite": "Planfit. Plank lateral raise. Accessed 2026-12-24.",
+  "url": "https://planfit.ai/exercise/plank-lateral-raise"
+ },
+ "gi-pass": {
+  "cite": "Generation Iron. Plank pull through exercise guide. Accessed 2026-12-24.",
+  "url": "https://generationiron.com/plank-pull-through-exercise-guide/"
+ },
+ "prehab-leg-lift-band": {
+  "cite": "The Prehab Guys. Plank leg lift, band. Accessed 2026-12-24.",
+  "url": "https://theprehabguys.com/vimeo-video/plank-leg-lift-band/"
+ },
+ "barbend-hollow": {
+  "cite": "BarBend. Hollow body position. Accessed 2026-12-24.",
+  "url": "https://barbend.com/hollow-body-position-fitness/"
+ },
+ "ace-plank": {
+  "cite": "American Council on Exercise. Front plank, exercise library no. 32. Accessed 2026-12-24.",
+  "url": "https://www.acefitness.org/resources/everyone/exercise-library/32/front-plank"
+ },
+ "prehab-bear-kick": {
+  "cite": "The Prehab Guys. Donkey kicks, bear position, alternating. Accessed 2026-12-24.",
+  "url": "https://theprehabguys.com/vimeo-video/donkey-kicks-bear-position-alternating/"
+ },
+ "loadmuscle-march": {
+  "cite": "LoadMuscle. Resistance band plank march. Accessed 2026-12-24.",
+  "url": "https://loadmuscle.com/exercises/resistance-band-plank-march"
+ },
+ "ucla-core": {
+  "cite": "UCLA Health. Core and abs exercise technique. Accessed 2026-12-24.",
+  "url": "https://uclahealth.org/programs/sports-performance/resources/stay-home-resources/movement-series/core-and-abs-exercise-technique"
+ },
+ "el-hollow": {
+  "cite": "Experience Life. Break it down: the hollow-body hold. Accessed 2026-12-24.",
+  "url": "https://experiencelife.lifetime.life/article/break-it-down-the-hollow-body-hold/"
+ },
+ "fitwill-leg-extension": {
+  "cite": "FitWill. Leg extension plank. Accessed 2026-12-24.",
+  "url": "https://fitwill.app/exercise/4386/leg-extension-plank/"
+ },
+ "nasm-plank-walkup": {
+  "cite": "National Academy of Sports Medicine. Plank walkup, exercise library. Accessed 2026-12-24.",
+  "url": "https://www.nasm.org/resource-center/exercise-library/plank-walkup"
+ },
+ "physitrack-vibration": {
+  "cite": "Physitrack. Whole body vibration platform, forearm plank. Accessed 2026-12-24.",
+  "url": "https://au.physitrack.com/home-exercise-video/whole-body-vibration-platform-%25e2%2580%2593-forearm-plank"
+ },
+ "el-vibration": {
+  "cite": "Experience Life. 6 beginner moves using vibration plate training. Accessed 2026-12-24.",
+  "url": "https://experiencelife.lifetime.life/article/6-beginner-moves-using-vibration-plate-training/"
+ },
+ "physitrack-knee-taps": {
+  "cite": "Physitrack. Forearm plank, alternating knee taps. Accessed 2026-12-24.",
+  "url": "https://us.physitrack.com/home-exercise-video/forearm-plank---alternating-knee-taps"
+ },
+ "mbg-knee-taps": {
+  "cite": "mindbodygreen. How to do a plank with knee taps. Accessed 2026-12-24.",
+  "url": "https://www.mindbodygreen.com/articles/how-to-do-a-plank-with-knee-taps"
+ },
+ "ace-trx-pushup": {
+  "cite": "American Council on Exercise. TRX suspended push-up, exercise library no. 89. Accessed 2026-12-24.",
+  "url": "https://www.acefitness.org/education-and-resources/lifestyle/exercise-library/89/trx-reg-suspended-push-up/"
+ },
+ "prehab-lat-pulldown": {
+  "cite": "The Prehab Guys. Plank lat pull-down. Accessed 2026-12-24.",
+  "url": "https://theprehabguys.com/vimeo-video/plank-lat-pull-down/"
+ },
+ "peloton-shoulder-taps": {
+  "cite": "Peloton. Shoulder taps. The Output. Accessed 2026-12-24.",
+  "url": "https://www.onepeloton.com/en-GB/blog/shoulder-taps"
+ },
+ "nasm-plank-blog": {
+  "cite": "National Academy of Sports Medicine. The plank: coaching, progressions and variations for every client. Accessed 2026-12-24.",
+  "url": "https://www.nasm.org/resource-center/blog/training/the-plank-coaching-progressions-and-variations-for-every-client"
+ },
+ "catalyst-hollow": {
+  "cite": "Catalyst Athletics. Hollow rock, exercise library. Accessed 2026-12-24.",
+  "url": "https://catalystathletics.com/exercise/470/Hollow-Rock"
+ },
+ "tomsguide-toe-taps": {
+  "cite": "Tom's Guide. I did 90 plank toe taps every day for a week. Accessed 2026-12-24.",
+  "url": "https://www.tomsguide.com/news/i-did-90-plank-toe-taps-every-day-for-a-week-heres-what-happened"
+ },
+ "fitwill-side-step": {
+  "cite": "FitWill. Side step front plank. Accessed 2026-12-24.",
+  "url": "https://fitwill.app/exercise/3958/side-step-front-plank/"
+ },
+ "wtg-iron-cross": {
+  "cite": "Weight Training Guide. Iron cross plank. Accessed 2026-12-24.",
+  "url": "https://weighttraining.guide/exercises/iron-cross-plank"
+ },
+ "peloton-bear": {
+  "cite": "Peloton. Bear plank. The Output. Accessed 2026-12-24.",
+  "url": "https://www.onepeloton.com/blog/bear-plank"
+ },
+ "masterclass-reverse": {
+  "cite": "MasterClass. Reverse plank exercise guide. Accessed 2026-12-24.",
+  "url": "https://www.masterclass.com/articles/reverse-plank-exercise-guide"
+ },
+ "byrne2014": {
+  "cite": "Byrne JM, Bishop NS, Caines AM, Crane KA, Feaver AM, Pearcey GEP. Effect of using a suspension training system on muscle activation during the performance of a front plank exercise. J Strength Cond Res. 2014;28(11):3049-3055.",
+  "url": "https://data.zhenzhi.com/details/1/910409046"
+ },
+ "bodybuilding-buttups": {
+  "cite": "Bodybuilding.com. Butt-ups. Accessed 2026-12-24.",
+  "url": "https://bodybuilding.com/exercises/butt-ups"
+ },
+ "lehman2005": {
+  "cite": "Lehman GJ, Hoda W, Oliver S. Trunk muscle activity during bridging exercises on and off a Swissball. Chiropr Osteopat. 2005;13:14.",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1187901"
+ },
+ "bodi-spiderman": {
+  "cite": "BODi. Spiderman plank. Accessed 2026-12-24.",
+  "url": "https://www.bodi.com/blog/spiderman-plank"
+ },
+ "puregym-knee-elbow": {
+  "cite": "PureGym. Plank knee to elbow. Accessed 2026-12-24.",
+  "url": "https://www.puregym.com/exercises/abs/plank-knee-to-elbow/"
+ },
+ "sweat-walkout": {
+  "cite": "SWEAT. Plank walkout. Accessed 2026-12-24.",
+  "url": "https://www.sweat.com/exercises/plank-walkout"
+ },
+ "tomsguide-chinese": {
+  "cite": "Tom's Guide. Chinese plank: how to do it. Accessed 2026-12-24.",
+  "url": "https://www.tomsguide.com/features/chinese-plank-how-to-do-it-and-3-benefits-for-chiseling-your-core"
+ },
+ "hinge-reverse": {
+  "cite": "Hinge Health. Reverse plank. Accessed 2026-12-24.",
+  "url": "https://www.hingehealth.com/gb/en/resources/articles/reverse-plank/"
+ },
+ "wales-dish": {
+  "cite": "Sport Wales. Dish shape. Core skill card. Accessed 2026-12-24.",
+  "url": "https://citbag.sport.wales/en/core-skill/dish-shape"
+ },
+ "truman-trx": {
+  "cite": "Truman State University Recreation. TRX six procedures (PDF). Accessed 2026-12-24.",
+  "url": "https://recreation.truman.edu/files/2020/02/TRX-Six-Procedures-PDF.pdf"
+ },
+ "trainwell-toe-touch": {
+  "cite": "Trainwell. Push-up position toe touch. Accessed 2026-12-24.",
+  "url": "https://www.trainwell.net/exercises/push-up-position-toe-touch"
+ },
+ "workoutlabs-incline-tap": {
+  "cite": "WorkoutLabs. Incline plank shoulder taps. Accessed 2026-12-24.",
+  "url": "https://workoutlabs.com/exercise-guide/incline-plank-shoulder-taps/"
+ },
+ "loadmuscle-db-arm-leg": {
+  "cite": "LoadMuscle. Dumbbell front plank arm leg raise. Accessed 2026-12-24.",
+  "url": "https://loadmuscle.com/exercises/dumbbell-front-plank-arm-leg-raise"
+ },
+ "physitrack-high-leg-lift": {
+  "cite": "Physitrack. Plank (high) with alternate leg lift. Accessed 2026-12-24.",
+  "url": "https://uk.physitrack.com/home-exercise-video/plank-%2528high%2529-with-alternate-leg-lift"
+ },
+ "t3-pass": {
+  "cite": "T3. I swapped my standard plank for a plank pass through. Accessed 2026-12-24.",
+  "url": "https://www.t3.com/active/workouts/i-swapped-my-standard-plank-for-a-plank-pass-through-heres-6-reasons-why-you-should-too"
+ },
+ "fitnessvolt-high-birddog": {
+  "cite": "Fitness Volt. High bird dog plank. Accessed 2026-12-24.",
+  "url": "https://fitnessvolt.com/24525/high-bird-dog-plank"
+ },
+ "fitwill-db-lateral": {
+  "cite": "FitWill. Dumbbell lateral raise plank. Accessed 2026-12-24.",
+  "url": "https://fitwill.app/exercise/8221/dumbbell-lateral-raise-plank/"
+ },
+ "ace-trx-planks": {
+  "cite": "American Council on Exercise. 7 TRX plank variations for a stronger core. Accessed 2026-12-24.",
+  "url": "https://www.acefitness.org/resources/pros/expert-articles/5693/7-trx-plank-variations-for-a-stronger-core/?topicScope=article"
+ },
+ "fitnessvolt-chinese": {
+  "cite": "Fitness Volt. Chinese plank. Accessed 2026-12-24.",
+  "url": "https://fitnessvolt.com/chinese-plank/"
+ },
+ "sportplan-dish": {
+  "cite": "Sportplan. Dish shape, gymnastics body conditioning. Accessed 2026-12-24.",
+  "url": "https://www.sportplan.net/drills/Gymnastics/Key-1-Body-Conditioning/Dish-Shape-gymk9.jsp"
+ },
+ "physitrack-lateral": {
+  "cite": "Physitrack. Straight arm plank with arm lift to side. Accessed 2026-12-24.",
+  "url": "https://au.physitrack.com/home-exercise-video/straight-arm-plank-with-arm-lift-to-side"
+ },
+ "gmb-hollow": {
+  "cite": "GMB Fitness. Hollow body. Accessed 2026-12-24.",
+  "url": "https://gmb.io/hollow-body/"
+ },
+ "rs-shoulder-taps": {
+  "cite": "Redefining Strength. Plank with shoulder taps. Accessed 2026-12-24.",
+  "url": "https://redefiningstrength.com/plank-with-shoulder-taps/"
+ },
+ "tomsguide-one-arm-plank": {
+  "cite": "Tom's Guide. One arm plank. Accessed 2026-12-24.",
+  "url": "https://www.tomsguide.com/wellness/workouts/personal-trainer-recommends-the-one-arm-plank-as-the-perfect-way-to-upgrade-your-core-workouts-i-gave-it-a-try"
+ },
+ "bullbar-hollow": {
+  "cite": "BullBar. Why your pull-ups are not building your core (and how to fix that). Accessed 2026-12-24.",
+  "url": "https://bullbarfit.com/blogs/updates/why-your-pull-ups-arent-building-your-core-and-how-to-fix-that"
+ },
+ "fitwill-hip-roll": {
+  "cite": "FitWill. Hip roll plank. Accessed 2026-12-24.",
+  "url": "https://fitwill.app/exercise/4385/hip-roll-plank/"
+ },
+ "ucalgary-leg-lifts": {
+  "cite": "University of Calgary, SHRed Injuries. Front plank with leg lifts. Accessed 2026-12-24.",
+  "url": "https://ucalgary.ca/shred-injuries/all-sports/soccer/front-plank-leg-lifts"
+ },
+ "nike-planks": {
+  "cite": "Nike. Plank variations. Accessed 2026-12-24.",
+  "url": "https://www.nike.com/a/plank-variations"
+ },
+ "fitwill-band-pulldown-high": {
+  "cite": "FitWill. Resistance band front plank with single arm pulldown. Accessed 2026-12-24.",
+  "url": "https://fitwill.app/exercise/3791/resistance-band-front-plank-with-single-arm-pulldown"
+ },
+ "garciajaen2020": {
+  "cite": "Garcia-Jaen M, Cortell-Tormo JM, Hernandez-Sanchez S, Tortosa-Martinez J. Influence of abdominal hollowing maneuver on the core musculature activation during the prone plank exercise. Int J Environ Res Public Health. 2020;17(20):7410.",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7600276"
+ },
+ "illinois-wall-plank": {
+  "cite": "University of Illinois Extension. Wall plank on elbows. Eat.Move.Save. Accessed 2026-12-24.",
+  "url": "https://eat-move-save.extension.illinois.edu/move/exercise/wall-plank-elbows"
+ },
+ "fitwill-hang-hollow": {
+  "cite": "FitWill. Hanging hollow hold. Accessed 2026-12-24.",
+  "url": "https://fitwill.app/exercise/6547/hanging-hollow-hold/"
+ },
+ "fitbod-trx-reverse": {
+  "cite": "Fitbod. TRX reverse plank. Accessed 2026-12-24.",
+  "url": "https://fitbod.me/exercises/trx-reverse-plank"
+ },
+ "motra-pendulum": {
+  "cite": "Motra. TRX pendulum swings. Accessed 2026-12-24.",
+  "url": "https://www.motra.com/exercises/trxPendulumSwings"
+ },
+ "supineplank2017": {
+  "cite": "Trunk muscle activity during different variations of the supine plank exercise. Musculoskelet Sci Pract. 2017;28:54-58.",
+  "url": "https://pubmed.ncbi.nlm.nih.gov/28171779/"
+ },
+ "exercisecom-pendulum": {
+  "cite": "Exercise.com. TRX suspended pendulum. Accessed 2026-12-24.",
+  "url": "https://exercise.com/exercises/trx-suspended-pendulum"
  }
 }
