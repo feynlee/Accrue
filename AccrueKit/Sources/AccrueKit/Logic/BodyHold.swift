@@ -793,7 +793,7 @@ struct Handhold: Sendable {
             let at = neck + thorax * LegLoad.onFront
             for (s, m) in Self.sides {
                 guard let grip = seatGrips[s] else { continue }
-                body.clasp(s, grip, at: at + V(-m * LegLoad.frontGrip, 0, 0), across: V(-m, 0, 0),
+                body.clasp(s, grip, at: at + V(-m * 0.3, 0, 0), across: V(-m, 0, 0),
                            fingers: thorax * V(0, 0.5, 0.866), pole: thorax * Self.highElbow(m), &g, h)
             }
             h = body.place(g, root: root)

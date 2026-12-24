@@ -272,7 +272,9 @@ enum LegLoad: Sendable, Equatable {
     /// the back it lies on the trapezius just under the bone that sticks out at the bottom of
     /// the neck; in front it lies in the hollow between the shoulders and the throat.
     static let onBack = V(0, 0.079, 0.004), onFront = V(0, -0.105, -0.012)
-    static let backGrip = 0.37, frontGrip = 0.3
+    static let backGrip = 0.37, frontGrip = 0.36
+    /// In the front rack the fingers point back over the shoulders and this far down (degrees), under the bar.
+    static let rackDip = 18.0
     /// Between the hands of a goblet hold: the middle of a kettlebell's handle, or of a
     /// dumbbell's upper head.
     static let atChest = V(0, -0.28, -0.105), headAtChest = V(0, -0.24, -0.085)
@@ -296,7 +298,10 @@ enum LegLoad: Sendable, Equatable {
     func grips(_ body: Body3D) -> [String: HandGrip]? {
         let radius: Double, square: Double
         switch self {
-        case .back, .front, .overhead(.bar): (radius, square) = (LegWeights.barRadius, 0.6)
+        case .back: (radius, square) = (LegWeights.barRadius, 1.5)
+        // Only the fingers are round a front squat's bar, so it lies at a slant to a hand that points a little out.
+        case .front: (radius, square) = (LegWeights.barRadius, 3.2)
+        case .overhead(.bar): (radius, square) = (LegWeights.barRadius, 1.6)
         case .goblet(let kettlebell): (radius, square) = (kettlebell ? Self.hornRadius : Self.headRadius, 0)
         case .sides, .free, .overhead: (radius, square) = (LegWeights.dumbbellGrip, 0)
         default: (radius, square) = squatGrip
@@ -387,9 +392,11 @@ enum LegLoad: Sendable, Equatable {
                           pole: thorax * V(-m * 0.2, 0.35, -1), &g, h)
                 held = [at]
             case .front:
-                // The clean grip: the bar lies in the palm of a wrist bent back, elbows up in front.
+                // The clean grip: the bar rests on the shoulders and lies loosely in the fingers of a wrist bent back,
+                // the elbows up in front.
+                let dip: Double = Self.rackDip * .pi / 180
                 body.clasp(s, grip, at: at + V(-m * Self.frontGrip, 0, 0), across: V(-m, 0, 0),
-                           fingers: thorax * V(0, 0.5, 0.866), pole: thorax * V(-m * 0.7, -1, -0.4), &g, h)
+                           fingers: thorax * V(0, cos(dip), -sin(dip)), pole: thorax * V(-m * 0.5, -1, -0.15), &g, h)
                 held = [at]
             case .goblet(let kettlebell):
                 // A hand on each side, thumbs up, elbows tucked under.
@@ -524,7 +531,7 @@ struct SquatStaging: BodyStaging {
         /// rib cage's axes (Glassbrook et al. 2017: on the rear deltoids, about 5 cm under the high bar).
         static let lowBack = V(0, 0.087, -0.055)
         /// Half the distance between the hands on a low bar: wider than a high bar's grip.
-        static let lowGrip = 0.43
+        static let lowGrip = 0.4
 
         /// How far outside the line of its foot (from the ankle through the ball) each knee is,
         /// in metres, on average.
@@ -809,12 +816,12 @@ struct SquatStaging: BodyStaging {
             if case .path(let path) = carry {
                 held = path.take(body, grips, at: at ?? root, u: u, &g, h)
             } else if lowBar, carry == .back, let at {
-                // Hands wider than for a high bar, wrists straight, elbows back and up behind the bar.
+                // Hands wider than for a high bar, wrists straight, elbows down and a little out behind the bar.
                 let thorax = g["thorax"] ?? .identity
                 for (s, m) in [("r", 1.0), ("l", -1.0)] {
                     guard let grip = grips[s] else { continue }
                     body.hold(s, grip, at: at + V(-m * Self.lowGrip, 0, 0), across: V(-m, 0, 0),
-                              pole: thorax * V(-m * 0.3, 0.6, -1), &g, h)
+                              pole: thorax * V(-m, 0.4, -1), &g, h)
                 }
                 held = [at]
             } else {
@@ -916,7 +923,7 @@ struct SquatStaging: BodyStaging {
             var grip = SquatGear.supportGrip
             if subtype == "hold" { grip.z = SquatGear.lowGrip }
             lifter.support = grip
-            lifter.leanBack = 0.15
+            lifter.leanBack = 0.13
             lifter.leanWithDepth = true
         }
         // On tiptoe: the heels high off the floor all the way down and up.
@@ -953,13 +960,17 @@ struct SquatStaging: BodyStaging {
         }
         if subtype == "landmine-press" { lifter.landminePress = true }
         if subtype == "low-bar", carry == .back { lifter.lowBar = true }
+        // Hips that go too low, in a mistake, still stop on the box or the bench.
+        if setup.seat != nil, lifter.seated == nil, let deepest, let at = lifter.solve(deepest.pose).frame.heads["pelvis"] {
+            lifter.seated = at[2] - 0.004
+        }
         self.lifter = lifter
 
         var kinds = carry.kinds
         var pieces: [PropPiece] = []
         // A box squat goes down until the hips touch the box or bench behind.
         if let seat = setup.seat, let deepest, var at = lifter.solve(deepest.pose).frame.heads["pelvis"] {
-            if lifter.seated != nil { at[1] += 0.02 }
+            if subtype == "front-box", seat == .bench { at[1] += 0.02 }
             let top = at[2] - 0.105
             // Its front edge is behind the heels.
             let heel = (feet.map(\.ankle.y).max() ?? 0) + 0.09
@@ -1234,11 +1245,8 @@ struct WallSitStaging: BodyStaging {
             // pelvis and the lower ribs), rolling with it.
             props.append(PropPlan.ball(V(0, face - ball, pelvis.z + 0.45 * (chest.z - pelvis.z)), ball, .accent))
         }
-        if band, let r = h["shin.r"], let l = h["shin.l"], let fr = h["femur.r"], let fl = h["femur.l"] {
-            // A loop pulled tight round both thighs: over the top, down the outsides and under.
-            let a = r + (fr - r).unit * 0.1, b = l + (fl - l).unit * 0.1, out = (a - b).unit * 0.095
-            let along = (fr - r).unit, top = (V(0, 0, 1) - along * along.z).unit * 0.083
-            let ring = [a + out * 0.7 + top, b - out * 0.7 + top, b - out, b - out * 0.7 - top, a + out * 0.7 - top, a + out]
+        if band {
+            let ring = body.thighLoop(g, h)
             for i in ring.indices { props.append(PropPlan.rod(ring[i], ring[(i + 1) % ring.count], 0.009, .accent)) }
         }
         return (body.made(g, h, floor: 0), props)

@@ -363,7 +363,8 @@ struct FreeWeightDeadliftStaging: BodyStaging {
 
     init?(_ guide: HowToGuide, _ body: Body3D) {
         guard let plan = Self.plan(for: guide, body),
-              let lifter = FreeWeightLifter(body, plan.tool, stance: plan.stance, turnout: plan.turnout, grip: plan.grip),
+              let lifter = FreeWeightLifter(body, plan.tool, stance: plan.stance, turnout: plan.turnout, grip: plan.grip,
+                                            square: plan.tool == .dumbbells ? 0.5 : plan.grip > 0.35 ? 1 : nil),
               let lockout = guide.keyframes.min(by: { ($0.pose.angles["hipFlex"] ?? 0) < ($1.pose.angles["hipFlex"] ?? 0) })
         else { return nil }
         kinds = plan.tool.kinds
@@ -553,14 +554,15 @@ struct FreeWeightHingeStaging: BodyStaging {
         let trapBar = guide.equipment == "trap-bar"
         guard let tool = Self.tool(for: guide), let knee = body.head["shin.l"],
               let lifter = FreeWeightLifter(body, tool, stance: stance, turnout: turnout,
-                                            grip: trapBar ? CarryStaging.trapHalf : tool == .barbell ? (sumo ? 0.17 : wide ? 0.42 : 0.26) : 0.2),
+                                            grip: trapBar ? CarryStaging.trapHalf : tool == .barbell ? (sumo ? 0.17 : wide ? 0.42 : 0.26) : 0.2,
+                                            square: tool == .dumbbells ? 0.5 : wide ? 1 : nil),
               let bottom = guide.keyframes.max(by: { ($0.pose.angles["hipFlex"] ?? 0) < ($1.pose.angles["hipFlex"] ?? 0) })?.pose
         else { return nil }
         self.lifter = lifter
         press = tool == .dumbbells && guide.deadliftForm == "romanian" ? Self.closer : Self.skin
         toed = press == Self.closer ? Self.toed : 0
         if trapBar {
-            guard let r = body.grip("r", radius: 0.015), let l = body.grip("l", radius: 0.015) else { return nil }
+            guard let r = body.grip("r", radius: 0.015, square: 0.8), let l = body.grip("l", radius: 0.015, square: 0.8) else { return nil }
             trap = ["r": r, "l": l]
         } else {
             trap = nil
@@ -811,7 +813,7 @@ struct FreeWeightTrapBarStaging: BodyStaging {
         }
         guard let hip = body.head["femur.l"],
               let lifter = FreeWeightLifter(body, .barbell, stance: hip.x + 0.015, turnout: 10, grip: half),
-              let r = body.grip("r", radius: 0.015), let l = body.grip("l", radius: 0.015)
+              let r = body.grip("r", radius: 0.015, square: 0.8), let l = body.grip("l", radius: 0.015, square: 0.8)
         else { return nil }
         self.lifter = lifter
         grips = ["r": r, "l": l]
@@ -934,6 +936,7 @@ struct DeadliftStandInStaging: BodyStaging {
     static let bagHalf = 0.3, bagRadius = 0.1, bagDrop = 0.08
 
     let inner: any BodyStaging
+    let body: Body3D
     let look: Look
     let kinds: [PropKind]
     private(set) var fixed: [PropPiece] = []
@@ -988,6 +991,7 @@ struct DeadliftStandInStaging: BodyStaging {
         guard let inner = FreeWeightDeadliftStaging(free, body).map({ $0 as any BodyStaging })
                 ?? FreeWeightHingeStaging(free, body).map({ $0 as any BodyStaging }) else { return nil }
         self.inner = inner
+        self.body = body
         self.look = look
         switch look {
         case .band: kinds = [.band]
@@ -1029,11 +1033,17 @@ struct DeadliftStandInStaging: BodyStaging {
         var p: [PropPiece] = []
         switch look {
         case .band:
+            let g = made.body.rotations.mapValues { Body3D.M($0) }, h = made.body.heads.mapValues { V($0) }
             // A handle in each fist; the band runs from each end of it down under the foot.
             for c in Self.handles(made.props) {
                 p.append(Plan.rod(c - V(0.065, 0, 0), c + V(0.065, 0, 0), LegWeights.dumbbellGrip, .dark))
                 guard let foot = feet.min(by: { abs($0.x - c.x) < abs($1.x - c.x) }) else { continue }
-                for e in [-0.055, 0.055] { p.append(Plan.rod(c + V(e, 0, 0), foot + V(e * 0.4, 0, 0), 0.007, .accent)) }
+                // Round the outside of a knee or a shin that is in its way.
+                let s = c.x < 0 ? "r" : "l", out = V(c.x < 0 ? -1 : 1, 0, 0)
+                for e in [-0.055, 0.055] {
+                    let path = body.roundLeg(s, from: foot + V(e * 0.4, 0, 0), to: c + V(e, 0, 0), out: out, g, h)
+                    for (a, b) in zip(path, path.dropFirst()) { p.append(Plan.rod(a, b, 0.007, .accent)) }
+                }
             }
         case .jugs:
             // A jug under each fist: its handle is what the hand closes on.
@@ -1164,7 +1174,8 @@ struct DeadliftBellStaging: BodyStaging {
             (stance, turnout) = (sumoStance, sumoTurn)
         default: return nil
         }
-        guard let lifter = FreeWeightLifter(body, .dumbbells, stance: stance, turnout: turnout, grip: pair ? Self.pairHalf : Self.hands),
+        guard let lifter = FreeWeightLifter(body, .dumbbells, stance: stance, turnout: turnout, grip: pair ? Self.pairHalf : Self.hands,
+                                           square: pair ? 0.6 : nil),
               let bottom = guide.keyframes.max(by: { ($0.pose.angles["hipFlex"] ?? 0) < ($1.pose.angles["hipFlex"] ?? 0) })?.pose
         else { return nil }
         self.lifter = lifter

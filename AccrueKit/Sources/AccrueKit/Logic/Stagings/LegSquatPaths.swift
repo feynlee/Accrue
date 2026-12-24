@@ -88,11 +88,12 @@ enum LegPath: Sendable, Equatable {
     var grip: (radius: Double, square: Double) {
         switch self {
         case .barPress, .uprightRow, .behind(bar: true): return (LegWeights.barRadius, 0.6)
-        case .behind(bar: false): return (LegWeights.dumbbellGrip, 0)
-        case .platePress, .plateSide: return (0.02, 0)
+        case .behind(bar: false): return (LegWeights.dumbbellGrip, 1)
+        case .platePress, .plateSide: return (0.02, 1)
         case .gobletCurl: return (LegLoad.headRadius, 0)
-        case .swingClean, .bellBehind, .deck: return (LegLoad.hornRadius, 0)
-        case .mace: return (0.016, 0)
+        case .bellBehind: return (LegLoad.hornRadius, 1)
+        case .swingClean, .deck: return (LegLoad.hornRadius, 0)
+        case .mace: return (0.016, 1)
         }
     }
 
@@ -142,7 +143,7 @@ enum LegPath: Sendable, Equatable {
         case .plateSide:
             let half = LegLoad.plateRadius, m = u < 0 ? -1.0 : 1.0
             let (up, r) = Self.reach(body, grips, (rs, ls), out: half, bend: 5)
-            var low = V(shoulders.x, shoulders.y, shoulders.z - up)
+            var low = V(shoulders.x, shoulders.y - 0.1, shoulders.z - up)
             // Standing tall it hangs just in front of the thighs, not in them.
             if let hr = h["femur.r"], let hl = h["femur.l"] {
                 let clear = (hr.y + hl.y) / 2 - 0.15
@@ -156,11 +157,11 @@ enum LegPath: Sendable, Equatable {
             // Never further than both arms reach.
             func held(_ p: V) -> V {
                 var share = 1.0
-                for _ in 0..<20 {
+                for _ in 0..<60 {
                     let q = shoulders + (p - shoulders) * share
                     let far = max((q + V(-half, 0, 0) - rs).length, (q + V(half, 0, 0) - ls).length)
                     if far <= r { break }
-                    share *= 0.98
+                    share *= 0.995
                 }
                 return shoulders + (p - shoulders) * share
             }
@@ -311,22 +312,16 @@ enum LegPath: Sendable, Equatable {
             }
             return [at]
         case .platePress:
-            for (s, m) in sides {
-                guard let grip = grips[s] else { continue }
-                let pole = mixV(thorax * V(-m * 0.5, 0.2, -1), V(-m, 0.5, -0.3), u)
-                body.hold(s, grip, at: at + V(-m * LegLoad.plateRadius, 0, 0), across: V(0, 0, 1), pole: pole, &g, h)
+            // Elbows down at the chest, out to the sides overhead, where the plate lies flat above the head.
+            let face = LegLoad.holdPlate(body, grips, at: at, .identity, back: 90, out: 0, &g, h) { m in
+                mixV(thorax * V(-m * 0.8, 0.2, -1), V(-m, 0.5, -0.3), u)
             }
-            return [at, at + V(0, -1, 0)]
+            return [at, at + face]
         case .plateSide:
-            for (s, m) in sides {
-                guard let grip = grips[s] else { continue }
-                let point = at + V(-m * LegLoad.plateRadius, 0, 0)
-                let pole = body.clearPole(s, at: point, pole: mixV(V(-m, 0.4, -0.2), V(-m, 0.2, -0.6), abs(u)), g, h) {
-                    body.hold(s, grip, at: point, across: V(0, 0, 1), pole: $0, &$1, h)
-                }
-                body.hold(s, grip, at: point, across: V(0, 0, 1), pole: pole, &g, h)
+            let face = LegLoad.holdPlate(body, grips, at: at, .identity, back: 90, out: 65, &g, h) { m in
+                mixV(V(-m, 0.4, -0.2), V(-m, 0.2, -0.6), abs(u))
             }
-            return [at, at + V(0, -1, 0)]
+            return [at, at + face]
         case .uprightRow:
             // The hands turn a little on the bar as the elbows go out: the bar goes from square
             // across the palm to a slant, and the wrists stay near straight.
@@ -415,8 +410,9 @@ enum LegPath: Sendable, Equatable {
         switch self {
         case .barPress, .uprightRow: return LegWeights.barbell(at)
         case .platePress, .plateSide:
-            return [PropPlan.disc(at, axis: V(0, -1, 0), radius: LegLoad.plateRadius, thickness: 0.03, .plate),
-                    PropPlan.disc(at, axis: V(0, -1, 0), radius: 0.03, thickness: 0.04, .metal)]
+            let axis = held.count > 1 ? held[1] - at : V(0, -1, 0)
+            return [PropPlan.disc(at, axis: axis, radius: LegLoad.plateRadius, thickness: 0.03, .plate),
+                    PropPlan.disc(at, axis: axis, radius: 0.03, thickness: 0.04, .metal)]
         case .gobletCurl: return LegWeights.dumbbell(at - V(0, 0, 0.1), along: V(0, 0, 1))
         case .swingClean:
             guard held.count > 1 else { return [] }
@@ -466,7 +462,7 @@ extension LegLoad {
     /// hand and the anchor are on one line. `taut` (0...1) blends from where the keyframes hold
     /// the arms to that line. `apart` is half the space between two hands.
     static func alongLine(_ body: Body3D, _ grips: [String: HandGrip], to anchor: V, taut: Double, apart: Double, sides: [String],
-                          across: V? = nil, _ g: inout [String: M], _ h: [String: V]) {
+                          _ g: inout [String: M], _ h: [String: V]) {
         for s in sides {
             guard let grip = grips[s], let shoulder = h["humerus.\(s)"], let elbow = h["ulna.\(s)"],
                   let wrist = h["hand.\(s)"], let hand = g["hand.\(s)"] else { continue }
@@ -479,8 +475,9 @@ extension LegLoad {
             let point = now + (long - now) * taut
             let bent = elbow - (shoulder + wrist) * 0.5
             let pole = (bent.length > 0.02 ? bent.unit : V(0, 0.3, -1)) * (1 - taut) + V(-m * 0.3, 0.2, -1) * taut
-            // The palm keeps facing in, square to the forearm.
-            body.hold(s, grip, at: point, across: across ?? hand * grip.across, pole: pole, &g, h)
+            // The palm keeps facing in and the thumb stays on top: the hand does not turn on the handle.
+            let line: V = mix(hand * grip.across, V(0, 0, -1), min(1, 4 * taut))
+            body.hold(s, grip, at: point, across: line, pole: pole, &g, h)
         }
     }
 
@@ -540,8 +537,9 @@ extension LegLoad {
             let point = at + V(-m * half, 0, 0)
             // Palms facing each other on the handles, elbows down; overhead, out to the sides.
             let pole = what == .overhead ? V(-m, 0.3, -0.2) : V(-m * 0.3, 0.3, -1)
-            body.hold(s, grip, at: point, across: V(0, 0, -1), pole: pole, &g, h)
-            held.append(point)
+            // The handle hangs free on its strap, and a towel's end is soft: each turns a little with the hand.
+            let line = body.holdFree(s, grip, at: point, across: V(0, 0, -1), pole: pole, most: 25, &g, h)
+            held += [point, point + line]
         }
         return held
     }
@@ -549,16 +547,20 @@ extension LegLoad {
     func strapProps(_ what: LegStrap, _ held: [V]) -> [PropPiece] {
         let anchor = what.anchor.at
         var p: [PropPiece] = []
+        // For each hand: where it holds, and a point along the handle.
+        let hands: [(at: V, line: V)] = stride(from: 0, to: held.count - 1, by: 2).map { (i: Int) -> (at: V, line: V) in
+            (at: held[i], line: held[i + 1] - held[i])
+        }
         if what == .towel {
             // A towel round the post, an end in each hand.
-            for hand in held { p.append(PropPlan.rod(anchor, hand, 0.018, .accent)) }
+            for (hand, _) in hands { p.append(PropPlan.rod(anchor, hand, 0.018, .accent)) }
             return p
         }
-        for hand in held {
+        for (hand, line) in hands {
             // The strap to just above the handle, and the handle across the palm.
             let top = hand + (anchor - hand).unit * 0.08
             p.append(PropPlan.rod(anchor, top, 0.012, .dark))
-            p.append(PropPlan.rod(hand + V(0, 0, 0.07), hand - V(0, 0, 0.07), 0.016, .dark))
+            p.append(PropPlan.rod(hand + line * 0.07, hand - line * 0.07, 0.016, .dark))
         }
         return p
     }

@@ -343,7 +343,7 @@ extension LegLoad {
 
     /// Where a zercher bar lies, and where the hands are clasped, from the joint at the base of
     /// the neck in the rib cage's axes: the bar low in front of the ribs, the fists at the chest.
-    static let zercherBar = V(0, -0.27, -0.36), zercherFists = V(0, -0.33, -0.08)
+    static let zercherBar = V(0, -0.27, -0.36), zercherFists = V(0, -0.39, -0.08)
     /// A sandbag hugged upright against the chest: its middle from the base of the neck in the rib
     /// cage's axes, its radius and half its length.
     static let bagAtChest = V(0, -0.275, -0.2), bagRadius = 0.115, bagHalf = 0.27
@@ -364,7 +364,7 @@ extension LegLoad {
         let mid = Self.onBack
         var p = [PropPlan.rod(at(mid - V(ssbYoke, 0, 0)), at(mid + V(ssbYoke, 0, 0)), LegWeights.barRadius + 0.003, .metal),
                  // The pad over the yoke, round the back of the neck.
-                 PropPlan.rod(at(mid + V(-0.13, 0.01, 0.02)), at(mid + V(0.13, 0.01, 0.02)), 0.05, .pad)]
+                 PropPlan.rod(at(mid + V(-0.13, 0.03, 0.02)), at(mid + V(0.13, 0.03, 0.02)), 0.05, .pad)]
         for m in [1.0, -1.0] {
             let corner = mid + V(-m * ssbYoke, 0, 0), sleeve = corner + ssbDrop + V(-m * 0.05, 0, 0)
             p.append(PropPlan.rod(at(corner), at(sleeve), LegWeights.barRadius + 0.003, .metal))
@@ -431,12 +431,14 @@ extension LegLoad {
         case .hang(let kettlebell): return (kettlebell ? LegLoad.hornRadius : LegLoad.headRadius, 0)
         case .racked(let kettlebell, _): return (kettlebell ? LegLoad.hornRadius : LegWeights.dumbbellGrip, 0)
         case .landmine: return (0.025, 0)
-        case .safetyBar: return (0.017, 0)
-        case .support: return (SquatGear.postRadius, 0)
+        case .safetyBar: return (0.017, 1.5)
+        case .support: return (SquatGear.postRadius, 1.2)
         case .path(let path): return path.grip
-        case .keyframed(.handles), .keyframed(.rope), .straps: return (0.016, 0)
+        case .keyframed(.handles), .keyframed(.rope): return (0.016, 0.6)
+        case .straps: return (0.016, 0)
         case .keyframed(.bottles): return (Self.bottleRadius * 0.75, 0)
         case .trapBar: return (0.015, 0)
+        case .plate: return (0.02, 1)
         default: return (LegWeights.dumbbellGrip, 0)
         }
     }
@@ -504,6 +506,35 @@ extension LegLoad {
     /// The bend of the elbows that carry a weight in front of the hips, both hands round its top end.
     static let softElbow = 12.0
 
+    /// Both hands on the rim of a plate, at its left and right, the palms facing each other and the thumbs on top. The hands
+    /// stay at these two places. The plate turns with the forearms about the line between the hands: its top edge
+    /// goes back by up to `back` degrees as the arms go up, and forward by up to `out` degrees as they hang. `frame` is the
+    /// upright plate's own. Returns the way its front face points.
+    static func holdPlate(_ body: Body3D, _ grips: [String: HandGrip], at mid: V, _ frame: M, back: Double, out: Double,
+                          _ g: inout [String: M], _ h: [String: V], pole: (Double) -> V) -> V {
+        let line: V = frame * V(1, 0, 0)
+        var turned = 0.0
+        for _ in 0..<8 {
+            let across: V = M.axis(line, turned) * (frame * V(0, 0, -1))
+            var bend = 0.0
+            for (s, m) in [("r", 1.0), ("l", -1.0)] {
+                guard let grip = grips[s] else { continue }
+                let point: V = mid - line * (m * plateRadius)
+                let way = body.clearPole(s, at: point, pole: pole(m), g, h) {
+                    body.hold(s, grip, at: point, across: across, pole: $0, &$1, h)
+                }
+                body.hold(s, grip, at: point, across: across, pole: way, &g, h)
+                bend += body.sideBend(s, grip, at: point, g, h).degrees / 2
+            }
+            let next = min(out, max(-back, turned + bend - min(plateBend.upperBound, max(plateBend.lowerBound, bend))))
+            guard abs(next - turned) > 0.05 else { break }
+            turned = next
+        }
+        return M.axis(line, turned) * (frame * V(0, -1, 0))
+    }
+    /// The side bend (degrees) that the wrists keep on a plate's rim.
+    static let plateBend: ClosedRange<Double> = -18...18
+
     /// Fits the hands to a squat-only hold and returns where its weight is, or nil for the
     /// holds `take` fits itself.
     func squatTake(_ body: Body3D, _ grips: [String: HandGrip], at: V, _ g: inout [String: M], _ h: [String: V]) -> [V]? {
@@ -521,8 +552,8 @@ extension LegLoad {
                 // Elbows that would go into the thighs (a trunk that folds over, a mistake) go out past them, and
                 // the fists a little up.
                 func close(_ k: Double, _ g: inout [String: M]) {
-                    body.hold(s, grip, at: neck + thorax * (Self.zercherFists + V(-m * 0.05, 0, 0)) + V(0, 0, 0.05 * k), across: thorax * V(0, 0, 1),
-                              pole: mix(thorax * V(-m * 0.2, -0.3, -1), V(-m, -0.3, -1), k), &g, h)
+                    body.holdFree(s, grip, at: neck + thorax * (Self.zercherFists + V(-m * 0.05, 0, 0)) + V(0, 0, 0.05 * k), across: thorax * V(0, -1, 0),
+                              pole: mix(thorax * V(-m * 0.2, -0.3, -1), V(-m, -0.3, -1), k), most: 90, &g, h)
                 }
                 var trial = g
                 close(0, &trial)
@@ -565,7 +596,7 @@ extension LegLoad {
             // A hand round each side of the frame, thumbs up, elbows down and a little out.
             for (s, m) in sides {
                 guard let grip = grips[s] else { continue }
-                body.hold(s, grip, at: at + V(-m * SquatGear.frameHalf, 0, 0), across: V(0, 0, -1), pole: V(-m * 0.5, 0.2, -1), &g, h)
+                body.hold(s, grip, at: at + V(-m * SquatGear.frameHalf, 0, 0), across: V(0, 0, -1), pole: V(-m, 0.2, -1), &g, h)
             }
             return []
         case .safetyBar:
@@ -574,7 +605,7 @@ extension LegLoad {
             for (s, m) in sides {
                 guard let grip = grips[s] else { continue }
                 let (_, end) = Self.ssbHandle(neck, thorax, m)
-                body.hold(s, grip, at: end, across: thorax * Self.ssbHandleAlong(m), pole: thorax * V(-m * 0.25, 0.1, -1), &g, h)
+                body.hold(s, grip, at: end, across: thorax * Self.ssbHandleAlong(m), pole: thorax * V(-m * 0.6, 0, -1), &g, h)
             }
             return [neck, thorax * V(1, 0, 0), thorax * V(0, 1, 0), thorax * V(0, 0, 1)]
         case .racked(let kettlebell, let single):
@@ -596,10 +627,10 @@ extension LegLoad {
                     held += [bell.grip.point, bell.grip.point + bell.grip.across, bell.grip.point + bell.toward]
                 } else {
                     // The handle in front of the shoulder, its back head resting on the top of it,
-                    // the elbows pointing ahead at about shoulder height.
-                    let point = shoulder + thorax * V(m * 0.015, -0.11, 0.1)
-                    let along = thorax * V(0, -1, 0)
-                    body.hold(s, grip, at: point, across: along, pole: thorax * V(m * 0.15, -1, 0.05), &g, h)
+                    // the elbows ahead, the front head tipped up so that the wrist stays straight.
+                    let point = shoulder + thorax * V(-m * 0.05, -0.08, 0.12)
+                    let along = body.holdFree(s, grip, at: point, across: thorax * V(0, -1, 0), pole: thorax * V(-m * 0.28, -1, -0.12),
+                                              most: 45, &g, h)
                     held += [point, point + along]
                 }
             }
@@ -665,7 +696,7 @@ extension LegLoad {
             close(top, &g)
             return [top]
         case .plate(let reach):
-            let mid: V, across: V
+            let mid: V
             if reach {
                 // Held out level with straight arms, the plate standing on edge.
                 var far = Double.infinity
@@ -675,17 +706,13 @@ extension LegLoad {
                     far = min(far, max(0.04, r * r - dx * dx - 0.04 * 0.04).squareRoot())
                 }
                 mid = shoulders + V(0, -far, -0.04)
-                across = V(0, 0, 1)
             } else {
                 mid = neck + thorax * Self.plateAtChest
-                across = thorax * V(0, 0, 1)
             }
-            // A hand on each side of the rim; the plate faces forward.
-            let face = reach ? V(0, -1, 0) : thorax * V(0, -1, 0), left = reach ? V(1, 0, 0) : thorax * V(1, 0, 0)
-            for (s, m) in sides {
-                guard let grip = grips[s] else { continue }
-                body.hold(s, grip, at: mid - left * (m * Self.plateRadius), across: across,
-                          pole: reach ? V(-m, 0.2, -0.5) : thorax * V(-m * 0.5, 0.2, -1), &g, h)
+            // A hand on each side of the rim, thumbs up; the plate faces forward.
+            let frame: M = reach ? .identity : thorax
+            let face = Self.holdPlate(body, grips, at: mid, frame, back: 0, out: 0, &g, h) { m in
+                reach ? V(-m, 0.2, -0.5) : thorax * V(-m * 0.8, 0.2, -1)
             }
             return [mid, mid + face]
         case .band:
@@ -800,7 +827,7 @@ enum SquatGear {
     /// half the gap between them, their radius, and the middle between the hands on them, at
     /// about chest height (Liftosaur; Hinge Health), an arm's length in front of the feet.
     /// A deep squat held still holds them lower, at the height of its chest.
-    static let frameHalf = 0.3, postRadius = 0.025, supportGrip = V(0, -0.5, 1.0), lowGrip = 0.8
+    static let frameHalf = 0.3, postRadius = 0.025, supportGrip = V(0, -0.56, 1.04), lowGrip = 0.7
     /// The foot's tilt on tiptoe, in degrees.
     static let tiptoe = 32.0
     /// Where the hands hold the two ends of a towel looped round a post in front, from the
@@ -963,15 +990,11 @@ enum SquatGear {
                 p.append(Plan.rod(pulley, at, setup.bandTied ? 0.008 : 0.005, setup.bandTied ? .accent : .cable))
             }
         }
-        if setup.kneeBand, let r = frame.heads["shin.r"], let l = frame.heads["shin.l"],
-           let fr = frame.heads["femur.r"], let fl = frame.heads["femur.l"] {
+        let g = frame.rotations.mapValues { Body3D.M($0) }, h = frame.heads.mapValues { V($0) }
+        if setup.kneeBand {
             // A loop band round both thighs a hand's width above the knees.
-            func above(_ knee: [Double], _ hip: [Double]) -> V {
-                let k = V(knee[0], knee[1], knee[2]), h = V(hip[0], hip[1], hip[2])
-                return k + (h - k).unit * 0.08
-            }
-            let a = above(r, fr), b = above(l, fl), out = (a - b).unit * 0.065
-            p.append(Plan.rod(a + out, b - out, 0.01, .accent))
+            let ring = lifter.body.thighLoop(g, h)
+            for i in ring.indices { p.append(Plan.rod(ring[i], ring[(i + 1) % ring.count], 0.009, .accent)) }
         }
         if setup.bellBand, let handle = held.first {
             // A band from under the middle of each foot up to the bell's handle.
@@ -981,11 +1004,13 @@ enum SquatGear {
             }
         }
         if setup.bandUnder {
-            // A band from under each foot straight up to the hand above it.
+            // A band from under each foot up to the hand above it, round the outside of a leg that is in its way.
             for f in lifter.feet {
                 guard let hand = frame.heads["hand.\(f.side)"] else { continue }
                 let under = f.ankle + f.toe * 0.06
-                p.append(Plan.rod(V(under.x, under.y, f.ankle.z - lifter.body.ankleHeight + 0.005), V(hand[0], hand[1], hand[2]), 0.008, .accent))
+                let low = V(under.x, under.y, f.ankle.z - lifter.body.ankleHeight + 0.005), out = V(f.side == "r" ? -1 : 1, 0, 0)
+                let path = lifter.body.roundLeg(f.side, from: low, to: V(hand[0], hand[1], hand[2]), out: out, g, h)
+                for (a, b) in zip(path, path.dropFirst()) { p.append(Plan.rod(a, b, 0.008, .accent)) }
             }
         }
         if lifter.carry == .landmine, let pivot = lifter.pivot, let end = held.first {
@@ -1000,18 +1025,19 @@ enum SquatGear {
                 let m = f.side == "r" ? 1.0 : -1.0
                 let under = f.ankle + f.toe * 0.06
                 let floor = V(under.x, under.y, (f.ankle.z - lifter.body.ankleHeight) + 0.005)
-                var path = [floor]
-                if let k = frame.heads["shin.\(f.side)"] {
-                    let knee = V(k[0], k[1], k[2])
-                    path.append(knee + V(-m * 0.1, 0, 0))
-                }
-                path.append(hand)
+                // Round the outside of a knee or a shin that is in its way.
+                let out = V(-m, 0, 0), parts = 16
+                var path = lifter.body.roundLeg(f.side, from: floor, to: hand, out: out, parts: parts, g, h)
                 // Low in the squat the band is shorter than its resting length and hangs slack
-                // from the knee to the hand, bowing out and down.
+                // from the knee to the hand, bowing out past the thigh.
                 let length = zip(path, path.dropFirst()).map { ($1 - $0).length }.reduce(0, +)
-                if let a = path.dropLast().last, length < Self.bandRest {
-                    let d = (hand - a).length, sag = (3 * d * (Self.bandRest - length) / 8).squareRoot()
-                    path.insert((a + hand) * 0.5 + V(-m * 0.6, 0, -0.8).unit * sag, at: path.count - 1)
+                if length < Self.bandRest, let knee = h["shin.\(f.side)"] {
+                    let low = (0..<parts).min { (path[$0] - knee).length < (path[$1] - knee).length } ?? 0
+                    let d: Double = (hand - path[low]).length, sag: Double = (3 * d * (Self.bandRest - length) / 8).squareRoot()
+                    for i in low...parts {
+                        let t = Double(i - low) / Double(parts - low)
+                        path[i] = path[i] + V(-m, 0, -0.3).unit * (sag * 4 * t * (1 - t))
+                    }
                 }
                 for (a, b) in zip(path, path.dropFirst()) { p.append(Plan.rod(a, b, 0.008, .accent)) }
             }
