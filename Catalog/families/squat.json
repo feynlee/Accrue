@@ -1746,7 +1746,7 @@
           "hipFlex": 137,
           "hipAbd": 30,
           "hipRot": 0,
-          "kneeFlex": 130,
+          "kneeFlex": 104,
           "ankleDorsi": 33,
           "shoulderAbd": 70,
           "shoulderRot": 60,
@@ -12423,7 +12423,7 @@
           "hipFlex": 137,
           "hipAbd": 30,
           "hipRot": 0,
-          "kneeFlex": 130,
+          "kneeFlex": 104,
           "ankleDorsi": 33,
           "shoulderAbd": 70,
           "shoulderRot": 60,
@@ -12585,7 +12585,7 @@
       "id": "lever-seated-single",
       "name": "One-leg seated squat machine",
       "match": "^(lever\\ seated\\ one\\ leg\\ wide\\ squat)$",
-      "change": "The seated squat machine one leg at a time: the right foot pushes its own plate, set wide, while the left foot hangs off the other plate.",
+      "change": "The seated squat machine one leg at a time: the right foot pushes its own plate, set wide, while the left foot rests on a step.",
       "refs": [
         "fitwill-seatedsquat",
         "puregym-seatedlegpress",
@@ -12610,7 +12610,7 @@
             "protraction": -0.6,
             "elevation": -0.2
           },
-          "note": "Back and both hips flat on the pad, one foot wide on its own plate, knee softly bent; the other foot hangs off its plate.",
+          "note": "Back and both hips flat on the pad, one foot wide on its own plate, knee softly bent; the other foot rests on a step.",
           "refs": [
             "fitwill-seatedsquat",
             "puregym-seatedlegpress",
@@ -12650,7 +12650,7 @@
           "hipFlex": 137,
           "hipAbd": 30,
           "hipRot": 0,
-          "kneeFlex": 130,
+          "kneeFlex": 104,
           "ankleDorsi": 33,
           "shoulderAbd": 70,
           "shoulderRot": 60,
@@ -12711,7 +12711,7 @@
       ],
       "setup": [
         "Sit with your back and hips flat on the pad, one foot out wide on its own plate, toes turned out about 30 degrees.",
-        "Keep the other foot off its plate, that leg relaxed.",
+        "Rest the other foot on the step, that leg relaxed.",
         "Set the seat so the working knee bends at least 90 degrees at the bottom. Use about half the weight or less."
       ],
       "steps": [
