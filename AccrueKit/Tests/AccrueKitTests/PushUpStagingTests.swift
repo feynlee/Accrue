@@ -32,7 +32,7 @@ struct PushUpStagingTests {
     // MARK: Names
 
     @Test func eachShownMemberHasAStagingThatKnowsItsName() throws {
-        #expect(Self.shown.count >= 75)
+        #expect(Self.shown.count >= 80)
         for ex in Self.members where !ex.demoPending {
             let g = try guide(ex.id)
             #expect(PushUpStagings.make(g, body) != nil, "\(ex.id) \(ex.name): a word that the staging does not know")
@@ -45,7 +45,7 @@ struct PushUpStagingTests {
             ("wide", ["wide"]), ("close", ["close", "medicine-ball", "chair"]), ("narrow", ["close"]), ("diamond", ["diamond"]),
             ("knees", ["knee"]), ("kneeling", ["knee"]), ("incline", ["incline"]), ("decline", ["decline", "ball-feet"]),
             ("wall", ["wall", "chair"]), ("archer", ["archer"]), ("clap", ["clap"]), ("plyo", ["plyo"]), ("explosive", ["plyo"]),
-            ("pike", ["pike", "dive"]), ("handstand", ["handstand"]), ("planche", ["planche"]), ("scapula", ["scapular"]),
+            ("pike", ["pike", "dive"]), ("rotate", ["rotation"]), ("supported", ["one-arm-wall"]), ("handstand", ["handstand"]), ("planche", ["planche"]), ("scapula", ["scapular"]),
             ("scapular", ["scapular"]), ("tap", ["tap"]), ("single", ["one-", "arm-raise"]), ("isometric", ["hold"]),
             ("negative", ["negative"]), ("knuckle", ["knuckle"]), ("finger", ["fingertip"]), ("band", ["band"]),
             ("suspended", ["suspension"]), ("suspender", ["suspension"]), ("bosu", ["bosu"]), ("staggered", ["staggered"]),
@@ -106,7 +106,7 @@ struct PushUpStagingTests {
     /// Hands and toes that stay on the floor do not slide, also between the postures.
     @Test func handsAndToesDoNotSlide() throws {
         for id in ["0662", "1311", "0259", "0283", "3021", "3145", "5556", "3294", "4153", "3824", "2921", "2831",
-                   "0471", "4192", "3981", "1486", "6910", "0653", "0655", "0278", "9312", "0915"] {
+                   "0471", "4192", "3981", "1486", "6910", "0653", "0655", "0278", "9312", "0915", "3491", "1296", "8076", "5866"] {
             let g = try guide(id), (plan, staging) = try plan(g)
             let first = plan.frame(at: 0).body
             for i in 0...48 {
@@ -114,7 +114,7 @@ struct PushUpStagingTests {
                 for s in ["r", "l"] {
                     let hand = (try point(f, "f3a.\(s)") - (try point(first, "f3a.\(s)"))).length
                     #expect(hand < 0.02, "\(id) hand \(s) moves \(hand) at \(i)/48")
-                    guard staging.setup.base == .toes else { continue }
+                    guard staging.setup.base == .toes || staging.setup.base == .wallSoles else { continue }
                     let toe = (try point(f, "toes.\(s)") - (try point(first, "toes.\(s)"))).length
                     #expect(toe < 0.02, "\(id) toes \(s) move \(toe) at \(i)/48")
                 }
@@ -139,13 +139,61 @@ struct PushUpStagingTests {
         #expect(hand.y - shoulder.y < 0.2)
     }
 
+    /// In a pike the elbows go back at about 45° and not out to the sides, and the forearms stay near upright.
+    @Test func thePikeElbowsPointBack() throws {
+        for id in ["2921", "2831", "1296"] {
+            let g = try guide(id), (plan, _) = try plan(g)
+            let k = try #require(g.keyframes.first { $0.phase == "Bottom" })
+            let f = plan.frame(k.pose, at: k.t).body
+            let shoulder = try point(f, "humerus.r"), elbow = try point(f, "ulna.r"), hand = try point(f, "hand.r")
+            let line = (hand - shoulder).unit, off = elbow - shoulder
+            let to = off - line * off.dot(line)
+            let out = atan2(-to.x, to.y) * 180 / .pi
+            #expect(out > 30 && out < 60, "\(id): \(out)")
+            #expect(acos((elbow - hand).unit.z) * 180 / .pi < 32, "\(id)")
+        }
+    }
+
+    /// The head and the trunk stay out of the floor, and a hand that carries no weight has a straight wrist.
+    @Test func theHeadIsClearAndTheFreeWristIsStraight() throws {
+        for ex in Self.shown {
+            let g = try guide(ex.id), (plan, _) = try plan(g)
+            for k in g.keyframes where (k.pose.angles["lie"] ?? 0) == 0 {
+                let f = plan.frame(k.pose, at: k.t).body
+                #expect(try point(f, "head").z > 0.13, "\(ex.id) \(k.phase ?? "")")
+                for (s, suffix) in [("r", ""), ("l", "L")] where (k.pose.angles["free" + suffix] ?? 0) == 1 {
+                    let fore = (try point(f, "hand.\(s)") - (try point(f, "ulna.\(s)"))).unit
+                    let hand = (try point(f, "f3a.\(s)") - (try point(f, "hand.\(s)"))).unit
+                    #expect(acos(min(1, fore.dot(hand))) * 180 / .pi < 60, "\(ex.id) \(k.phase ?? "") \(s)")
+                }
+            }
+        }
+    }
+
+    /// The soles stay flat on the wall behind the body.
+    @Test func theSolesStayOnTheWall() throws {
+        let g = try guide("3491"), (plan, _) = try plan(g)
+        let wall = try #require(plan.frame(at: 0).props.first)
+        let face = wall.center[1] - wall.size[1] / 2
+        for i in 0...24 {
+            let f = plan.frame(at: Double(i) / 24).body
+            for s in ["r", "l"] {
+                let toe = try point(f, "toes.\(s)"), ankle = try point(f, "foot.\(s)")
+                #expect(face - toe.y > 0 && face - toe.y < 0.05)
+                #expect(ankle.z > toe.z + 0.08 && face - ankle.y > 0.04 && face - ankle.y < 0.12)
+            }
+        }
+    }
+
     // MARK: Left and right
 
     /// A member that works one side at a time does the same on the left as on the right.
     @Test func theLeftRepMirrorsTheRight() throws {
         var pairs = 0
         for ex in Self.shown {
-            let g = try guide(ex.id), (plan, _) = try plan(g)
+            let g = try guide(ex.id), (plan, staging) = try plan(g)
+            // A picture with a wall is turned as a whole: look at it from the front again.
+            let front = staging.scene.t
             for k in g.keyframes {
                 guard let name = k.phase, name.contains("ight"), g.subtypeID != "archer-one-side" else { continue }
                 let other = name.replacingOccurrences(of: "Right", with: "#").replacingOccurrences(of: "right", with: "%")
@@ -155,7 +203,7 @@ struct PushUpStagingTests {
                 pairs += 1
                 let a = plan.frame(k.pose, at: k.t).body, b = plan.frame(l.pose, at: l.t).body
                 for bone in ["ulna", "hand", "shin", "foot", "humerus"] {
-                    let p = try point(a, bone + ".r"), q = try point(b, bone + ".l")
+                    let p = front * (try point(a, bone + ".r")), q = front * (try point(b, bone + ".l"))
                     let d = (V(-p.x, p.y, p.z) - q).length
                     #expect(d < 0.04, "\(ex.id) \(name): \(bone) is \(d) away from the mirror")
                 }

@@ -29,6 +29,9 @@ extension PushUpStaging {
                 p.append(Plan.box(V(0, wallY - 0.05, 1.1), (1.9, 0.1, 2.2), .pad))
             case .heelWall:
                 p.append(Plan.box(V(0, wallY - 0.05, 1.2), (1.5, 0.1, 2.4), .pad))
+            case .footWall:
+                // The sole is as far from the root of the toes as it is when the body stands.
+                p.append(Plan.box(V(0, (body.head["toes.r"]?.z ?? 0.03) + 0.05, 0.6), (1.5, 0.1, 1.2), .pad))
             case .bar, .smithBar:
                 p += Self.fixedBar(middle, smith: gear == .smithBar)
             case .ball(let radius):
@@ -41,10 +44,10 @@ extension PushUpStaging {
                 p.append(Plan.ball(c, a, .accent, squash: PlainStance.domeHeight / a))
                 p.append(Plan.disc(c + V(0, 0, 0.015), axis: V(0, 0, 1), radius: a + 0.01, thickness: 0.03, .dark))
             case .handles:
-                for one in [r, l] { p += Self.handle(one.at, along: Self.gripAxis(one)) }
+                for one in [r, l] { p += Self.handle(one.at, along: one.axis) }
             case .kettlebells:
                 for one in [r, l] {
-                    p += Plan.kettlebell(handle: one.at, across: Self.gripAxis(one), half: 0.075, toward: V(0, 0, -1))
+                    p += Plan.kettlebell(handle: one.at, across: one.axis, half: 0.075, toward: V(0, 0, -1))
                 }
             case .lowBars:
                 for one in [r, l] {
@@ -71,9 +74,6 @@ extension PushUpStaging {
         }
         return p
     }
-
-    /// The line of a closed hand's grip.
-    static func gripAxis(_ spot: Spot) -> V { spot.hand == .across ? V(1, 0, 0) : V(0, 1, 0) }
 
     static func dumbbell(_ c: V, along a: V) -> [PropPiece] {
         [Plan.rod(c - a * 0.065, c + a * 0.065, gripRadius, .metal)] + [-1.0, 1.0].map { (m: Double) -> PropPiece in
@@ -137,7 +137,7 @@ extension PushUpStaging {
         for one in spots {
             let m = one.at.x < 0 ? -1.0 : 1.0
             let anchor = V(one.at.x + m * Self.strapOut, y, Self.beam)
-            let up = (anchor - one.at).unit, axis = Self.gripAxis(one)
+            let up = (anchor - one.at).unit, axis = one.axis
             if rings {
                 let radius = 0.104
                 let centre = one.at + up * radius
@@ -172,7 +172,7 @@ extension PushUpStaging {
                 for s in ["r", "l"] {
                     let one = spot(s, pose)
                     if value(pose, "free", s, 0) < 0.001 {
-                        p += Self.dumbbell(one.at, along: Self.gripAxis(one))
+                        p += Self.dumbbell(one.at, along: one.axis)
                     } else if let hold = grips[s], let wrist = h["hand.\(s)"], let hand = g["hand.\(s)"] {
                         p += Self.dumbbell(wrist + hand * hold.centre, along: (hand * hold.across).unit)
                     }
@@ -198,14 +198,14 @@ extension PushUpStaging {
             let palm = mix(wrist, knuckle, 0.55) + V(-m * 0.035, 0, 0)
             let start = V(palm.x, palm.y, max(0.008, palm.z - 0.02))
             let behind = turn * V(0, 1, 0), aside = turn * V(-m, 0, 0)
-            let end = shoulder + behind * 0.068 + aside * -0.02 + turn * V(0, 0, -0.045)
+            let end = shoulder + behind * 0.098 + aside * -0.02 + turn * V(0, 0, -0.045)
             let rods = [BulkRod(a: wrist, b: elbow, ra: 0.03, rb: 0.047), BulkRod(a: elbow, b: shoulder, ra: 0.05, rb: 0.06)]
             return BandKit.route(from: start, to: end, round: rods, out: aside + behind)
         }
         let r = half("r"), l = half("l")
         guard !r.isEmpty, !l.isEmpty else { return [] }
         way += r
-        for x in [-0.09, 0.0, 0.09] { way.append(chest + turn * V(x, x == 0 ? 0.108 : 0.112, 0.17)) }
+        for x in [-0.09, 0.0, 0.09] { way.append(chest + turn * V(x, x == 0 ? 0.110 : 0.122, 0.17)) }
         way += l.reversed()
         return BandKit.pieces(way) + [r[0], l[0]].map { Plan.ball($0, BandKit.radius, .accent) }
     }

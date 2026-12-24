@@ -15,8 +15,8 @@ struct ProneLine: Sendable {
     /// How high the surface under the body is at a point (a bench under the hands or the feet).
     let surface: @Sendable (V) -> Double
 
-    /// How far the middle of the knee sits above the floor it kneels on.
-    static let kneePad = 0.055
+    /// How far the middle of the knee sits above the floor it kneels on: the same as in each kneeling posture.
+    static let kneePad = PostureStaging.kneePad
     /// The toes rest on their tips, their roots a little off the floor, and the ankle is let
     /// out so the toes are not folded square under the foot (degrees).
     static let toesTip = 12.0, ankleOut = 18.0

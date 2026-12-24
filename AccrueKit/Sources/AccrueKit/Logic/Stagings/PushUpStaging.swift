@@ -29,6 +29,8 @@ struct PushUpStaging: BodyStaging {
         case toes, knees, flat
         /// The tops of the feet on a ball.
         case insteps
+        /// The whole soles on a wall behind the body.
+        case wallSoles
         /// Nothing: only the hands carry the body.
         case hands
         /// Only the hands, with the heels on a wall.
@@ -49,7 +51,7 @@ struct PushUpStaging: BodyStaging {
     }
 
     enum Gear: Sendable, Equatable {
-        case handBench, footBench, handBox, chair, wall, heelWall, bar, smithBar
+        case handBench, footBench, handBox, chair, wall, heelWall, footWall, bar, smithBar
         case ball(Double), footBall(Double), rollingBall(Double), dome
         case handles, dumbbells, kettlebells, lowBars, sideBenches
         case straps, rings, band, plate
@@ -69,11 +71,14 @@ struct PushUpStaging: BodyStaging {
     }
 
     static let benchTop = 0.44, benchDepth = 0.3
-    /// The middle of the knee above the floor it kneels on.
-    static let kneePad = 0.09
+    /// The middle of the knee above the floor it kneels on. The hips are far in front of the knees, so
+    /// the knee rests on its front. The skin there is thicker than under a knee with the hips above it.
+    static let kneePad = PostureStaging.kneePad + 0.016
     /// Half the usual distance between the feet, metres.
     static let stance = 0.09
     static let gripRadius = 0.016
+    /// A foot with its sole on a wall behind the body, toes down.
+    static let onWall = M.x(90)
     /// The beam that carries the straps.
     static let beam = 2.3
 
@@ -115,6 +120,7 @@ struct PushUpStaging: BodyStaging {
         case .knees: up = Self.kneePad
         case .flat: up = body.ankleHeight
         case .insteps: up = 0.045
+        case .wallSoles: up = 0
         case .hands, .wallHeels: up = 0
         }
         let pivot = V(0, 0, setup.feetHeight + up)
@@ -189,15 +195,20 @@ struct PushUpStaging: BodyStaging {
                     pose.angles["ankleDorsi" + side] = ankle * (1 - up(side)) + free * up(side)
                 case .knees:
                     // Lower legs up behind, or long on the floor for a knee that stays bent.
-                    if pose.angles["kneeFlex" + side] == nil { pose.angles["kneeFlex" + side] = 65 }
+                    if pose.angles["kneeFlex" + side] == nil { pose.angles["kneeFlex" + side] = pose.angles["kneeFlex"] ?? 65 }
                     pose.angles["ankleDorsi" + side] = -25
                 case .insteps: pose.angles["ankleDorsi" + side] = -50
+                case .wallSoles:
+                    // The sole is upright on the wall, whatever the slope of the leg is.
+                    let hip = pose.angles["hipFlex" + side] ?? pose.angles["hipFlex"] ?? 0
+                    let knee = pose.angles["kneeFlex" + side] ?? pose.angles["kneeFlex"] ?? 0
+                    pose.angles["ankleDorsi" + side] = trunk - hip + knee - 93
                 case .flat, .hands, .wallHeels: break
                 }
             }
             g = body.rotations(pose)
             h = body.heads(g)
-            let hinge = setup.base == .knees ? "shin" : setup.base == .toes ? "toes" : "foot"
+            let hinge = setup.base == .knees ? "shin" : setup.base == .toes || setup.base == .wallSoles ? "toes" : "foot"
             let r = 1 - up(""), l = 1 - up("L"), sum = max(1e-6, r + l)
             let a = h["\(hinge).r"] ?? V(0, 0, 0), b = h["\(hinge).l"] ?? V(0, 0, 0)
             pivot = (a * r + b * l) * (1 / sum)
@@ -242,7 +253,15 @@ struct PushUpStaging: BodyStaging {
         var normal: V
         /// Where the wrist is (the grip's middle for a closed hand), to measure the arm to.
         var target: V
+        /// Along the grip of a closed hand, from the thumb side to the little finger.
+        var axis = V(0, 1, 0)
     }
+
+    /// How far the outer end of a strap's handle is up. The handle turns with the forearm, which leans
+    /// out at the top and in at the bottom.
+    static let handleTilt = 0.18
+    /// The line of a fist on the floor. The first two knuckles carry the load, and the wrist is straight.
+    static let fistLine = V(0, 0.17, -1).unit
 
     func value(_ pose: JointPose, _ key: String, _ s: String, _ other: Double) -> Double {
         (s == "l" ? pose.angles[key + "L"] : nil) ?? pose.angles[key] ?? other
@@ -272,12 +291,14 @@ struct PushUpStaging: BodyStaging {
             let clap = min(1, max(0, value(pose, "clap", s, 0)))
             return flat(V(x, y, z), fingers, clap > 0 ? (up * (1 - clap) + V(-m, 0, 0) * clap).unit : up)
         case .fist:
-            let turn = Self.frameMap(grip, along: V(0, 0, -1), across: V(0, 1, 0))
+            let turn = Self.frameMap(grip, along: Self.fistLine, across: V(0, 1, 0))
             let wrist = V(x, y, z + 0.02) - turn * press.knuckle
             let at = V(x, y, wrist.z)
             return Spot(hand: hand, at: at, fingers: V(0, 0, -1), normal: up, target: at)
         case .across, .along:
-            return Spot(hand: hand, at: V(x, y, z), fingers: fingers, normal: up, target: V(x, y, z))
+            let straps = setup.gear.contains(.straps)
+            return Spot(hand: hand, at: V(x, y, z), fingers: fingers, normal: up, target: V(x, y, z),
+                        axis: hand == .along ? V(0, 1, 0) : V(-m, 0, straps ? Self.handleTilt : 0).unit)
         case .ball(let radius, let tilt):
             let a = tilt * .pi / 180
             let n = V(-m * sin(a), 0, cos(a))
@@ -333,7 +354,7 @@ struct PushUpStaging: BodyStaging {
 
     /// The front of the body is in the floor.
     func sunk(_ g: [String: M], _ h: [String: V]) -> Bool {
-        guard setup.base == .toes || setup.base == .knees || setup.base == .insteps else { return false }
+        guard setup.base != .flat, setup.base != .hands, setup.base != .wallHeels else { return false }
         let line = ProneLine(body: body, onKnees: setup.base == .knees)
         return line.clearance(g, h, gap: 0.0) < -0.008
     }
@@ -353,7 +374,7 @@ struct PushUpStaging: BodyStaging {
         let planted = ["r": 1 - min(1, max(0, key("footUp"))), "l": 1 - min(1, max(0, key("footUp", "l")))]
         let sum = max(1e-6, planted["r"]! + planted["l"]!)
         var at = pivot
-        if setup.base == .toes || setup.base == .flat || setup.base == .knees {
+        if [.toes, .flat, .knees, .wallSoles].contains(setup.base) {
             at = (foot("r") * planted["r"]! + foot("l") * planted["l"]!) * (1 / sum)
             // A body that has rolled to its side stands on the edge of its foot.
             at.z += 0.035 * abs(sin((pose.angles["roll"] ?? 0) * .pi / 180))
@@ -449,7 +470,7 @@ struct PushUpStaging: BodyStaging {
     /// Puts each planted foot on its own spot. A body that has rolled on its side keeps the
     /// foot as the keyframe has it.
     func legs(_ pose: JointPose, _ planted: [String: Double], _ yaw: M, _ g: inout [String: M], _ h: [String: V]) {
-        guard setup.base == .toes || setup.base == .flat else { return }
+        guard [.toes, .flat, .wallSoles].contains(setup.base) else { return }
         let roll = min(1, abs(pose.angles["roll"] ?? 0) / 40)
         for (s, m) in [("r", 1.0), ("l", -1.0)] {
             let share = (planted[s] ?? 1) * (1 - roll)
@@ -462,6 +483,9 @@ struct PushUpStaging: BodyStaging {
             if setup.base == .flat {
                 turn = M.z(-m * 8)
                 want = V(x, 0, pivot.z)
+            } else if setup.base == .wallSoles {
+                turn = Self.onWall
+                want = V(x, 0, pivot.z) - turn * (rToe - rAnkle)
             } else {
                 // The foot stands upright on its toes: no lean to the side.
                 want = V(x, 0, pivot.z) - turn * (rToe - rAnkle)
@@ -489,6 +513,7 @@ struct PushUpStaging: BodyStaging {
             let front = (g["femur.\(s)"] ?? .identity) * Body3D.forward
             let old = g["toes.\(s)"] ?? turn
             body.plant(s, ankle: want, foot: turn, pole: out.length > 0.02 ? out.unit + front * 0.2 : front, &g, h)
+            if setup.base == .wallSoles { g["toes.\(s)"] = Self.onWall }
             if setup.base == .toes {
                 g["toes.\(s)"] = body.part(from: old, to: M.x(ProneLine.toesTip), share: share)
             }
@@ -512,11 +537,11 @@ struct PushUpStaging: BodyStaging {
         func down(_ g: inout [String: M]) {
             switch spot.hand {
             case .fist:
-                let turn = Self.frameMap(grip, along: V(0, 0, -1), across: V(0, 1, 0))
+                let turn = Self.frameMap(grip, along: Self.fistLine, across: V(0, 1, 0))
                 body.arm(s, wrist: spot.at, hand: turn, pole: pole, &g, h)
                 for (bone, t) in grip.turns { g[bone] = turn * t }
             case .across, .along:
-                body.hold(s, grip, at: spot.at, across: spot.hand == .across ? V(-m, 0, 0) : V(0, 1, 0), pole: pole, &g, h)
+                body.hold(s, grip, at: spot.at, across: spot.axis, pole: pole, &g, h)
             default:
                 body.press(s, press, at: spot.at, fingers: spot.fingers, normal: spot.normal, pole: pole, &g, h)
             }

@@ -48,11 +48,11 @@ enum PushUpStagings {
             (s.feetHeight, s.gear, s.kinds) = (PushUpStaging.benchTop, [.footBench], [.bench])
             return (s, ["decline", "diamond"])
         case "knee", "knee-close", "knee-wide", "knee-diamond", "staggered-knee", "scapular-knee", "one-arm-knee",
-             "shoulder-tap-knee", "plyo-knee":
+             "shoulder-tap-knee", "plyo-knee", "rotation-knee":
             guard plain else { return nil }
             knees()
             return (s, ["on", "knees", "kneeling", "close", "grip", "wide", "hand", "diamond", "staggered", "scapular", "single",
-                        "arm", "shoulder", "tap", "plyo"])
+                        "arm", "shoulder", "tap", "plyo", "rotational", "rotate"])
         case "incline", "incline-close", "scapular-incline":
             guard plain else { return nil }
             bench()
@@ -68,10 +68,14 @@ enum PushUpStagings {
             s.gear = [said.contains("smith") ? .smithBar : .bar]
             s.kinds = said.contains("smith") ? [.smith] : []
             return (s, ["incline", "high", "bar", "on", "a", "smith"])
-        case "wall", "wall-wide":
+        case "decline-wall":
+            guard plain else { return nil }
+            (s.base, s.feetHeight, s.gear) = (.wallSoles, 0.42, [.footWall])
+            return (s, ["decline", "against", "wall"])
+        case "wall", "wall-wide", "one-arm-wall":
             guard plain else { return nil }
             (s.base, s.hand, s.gear) = (.flat, .wall, [.wall])
-            return (s, ["wall", "wide"])
+            return (s, guide.subtypeID == "one-arm-wall" ? ["single", "arm", "wall", "supported"] : ["wall", "wide"])
         case "scapular", "archer", "archer-one-side", "one-arm", "clap", "plyo", "rotation", "shoulder-tap", "one-leg",
              "arm-raise", "bird-dog", "spiderman", "knee-drive", "superman", "dive-bomber", "pseudo-planche",
              "hand-release", "forearm", "pike", "lateral-walk":
@@ -95,11 +99,17 @@ enum PushUpStagings {
             s.hand = .ball(radius: PushUpStaging.handBallRadius, tilt: guide.subtypeID == "ball-hands" ? 36 : 22)
             (s.gear, s.kinds) = ([.ball(PushUpStaging.handBallRadius)], [.stabilityBall])
             return (s, ["on", "stability", "ball", "narrow", "exercise"])
-        case "ball-feet", "pike-ball":
+        case "pike-ball":
+            guard gear == "stability-ball" else { return nil }
+            // The toes are on the top of the ball.
+            s.feetHeight = 2 * PushUpStaging.footBallRadius - 0.012
+            (s.gear, s.kinds) = ([.footBall(PushUpStaging.footBallRadius)], [.stabilityBall])
+            return (s, ["exercise", "ball", "pike"])
+        case "ball-feet":
             guard gear == "stability-ball" else { return nil }
             (s.base, s.feetHeight) = (.insteps, 2 * PushUpStaging.footBallRadius)
             (s.gear, s.kinds) = ([.footBall(PushUpStaging.footBallRadius)], [.stabilityBall])
-            return (s, ["decline", "on", "stability", "ball", "exercise", "pike"])
+            return (s, ["decline", "on", "stability", "ball"])
         case "bosu":
             guard gear == "bosu" else { return nil }
             (s.hand, s.gear, s.kinds) = (.dome, [.dome], [.bosu])

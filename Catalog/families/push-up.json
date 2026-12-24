@@ -3539,7 +3539,7 @@
           "neck": 3,
           "shoulderFlex": -20,
           "shoulderAbd": 18,
-          "elbowFlex": 108,
+          "elbowFlex": 100,
           "wristExt": 88,
           "handX": 15,
           "handAhead": 2,
@@ -9973,7 +9973,7 @@
           "elbowFlex": 0,
           "wristExt": 90,
           "handX": 27,
-          "handAhead": 0,
+          "handAhead": 5,
           "scapula": {
             "protraction": 0.3,
             "upRot": 14
@@ -9996,7 +9996,7 @@
           "elbowFlex": 102,
           "wristExt": 88,
           "handX": 27,
-          "handAhead": 0,
+          "handAhead": 5,
           "scapula": {
             "protraction": -0.6,
             "upRot": 20
@@ -10013,7 +10013,7 @@
           "elbowFlex": 0,
           "wristExt": 90,
           "handX": 27,
-          "handAhead": 0,
+          "handAhead": 5,
           "scapula": {
             "protraction": 0.3,
             "upRot": 14
@@ -10365,7 +10365,7 @@
           "neck": 3,
           "shoulderFlex": -20,
           "shoulderAbd": 40,
-          "elbowFlex": 112,
+          "elbowFlex": 101,
           "wristExt": 88,
           "handX": 27,
           "handAhead": 14,
@@ -12316,7 +12316,9 @@
             "upRot": 50,
             "elevation": 0.4
           },
-          "footX": 10
+          "footX": 10,
+          "elbowUp": -100,
+          "elbowDown": 0
         },
         {
           "t": 0.45,
@@ -12327,11 +12329,11 @@
             "garagegym-pike"
           ],
           "trunk": 160,
-          "hipFlex": 84,
+          "hipFlex": 70,
           "neck": -14,
           "shoulderFlex": 165,
           "shoulderAbd": 45,
-          "elbowFlex": 106,
+          "elbowFlex": 112,
           "wristExt": 90,
           "handX": 26,
           "handAhead": 6,
@@ -12340,7 +12342,9 @@
             "upRot": 40,
             "elevation": 0.2
           },
-          "footX": 10
+          "footX": 10,
+          "elbowUp": -80,
+          "elbowDown": 60
         },
         {
           "t": 1.0,
@@ -12358,7 +12362,9 @@
             "upRot": 50,
             "elevation": 0.4
           },
-          "footX": 10
+          "footX": 10,
+          "elbowUp": -100,
+          "elbowDown": 0
         }
       ],
       "variations": [],
@@ -12491,7 +12497,9 @@
             "upRot": 50,
             "elevation": 0.4
           },
-          "footX": 10
+          "footX": 10,
+          "elbowUp": -100,
+          "elbowDown": 0
         },
         {
           "t": 0.45,
@@ -12502,7 +12510,7 @@
             "sfs-pushups"
           ],
           "trunk": 142,
-          "hipFlex": 92,
+          "hipFlex": 87,
           "neck": -14,
           "shoulderFlex": 165,
           "shoulderAbd": 45,
@@ -12515,7 +12523,9 @@
             "upRot": 40,
             "elevation": 0.2
           },
-          "footX": 10
+          "footX": 10,
+          "elbowUp": -66,
+          "elbowDown": 75
         },
         {
           "t": 1.0,
@@ -12533,7 +12543,9 @@
             "upRot": 50,
             "elevation": 0.4
           },
-          "footX": 10
+          "footX": 10,
+          "elbowUp": -100,
+          "elbowDown": 0
         }
       ],
       "variations": [],
@@ -12919,11 +12931,11 @@
           "ankleDorsi": -10,
           "shoulderFlex": 180,
           "shoulderAbd": 30,
-          "elbowFlex": 112,
+          "elbowFlex": 107,
           "wristExt": 90,
           "handX": 26,
           "handAhead": 0,
-          "lean": 9,
+          "lean": 16,
           "elbowUp": -100,
           "elbowDown": 0,
           "footX": 8,
@@ -14727,6 +14739,1124 @@
         "up": 2,
         "note": "2 seconds down, 2 seconds up."
       }
+    },
+    {
+      "id": "decline-wall",
+      "name": "Decline push-up with the feet on a wall",
+      "match": "^(decline push up against wall)$",
+      "change": "The soles press on a wall behind you, hands on the floor.",
+      "keyframes": [
+        {
+          "t": 0,
+          "phase": "Top",
+          "note": "Soles flat on the wall, hands on the floor, arms straight; body in one line, hips a little above the shoulders.",
+          "refs": [
+            "weighttraining-decline-wall",
+            "hk-decline-wall"
+          ],
+          "trunk": 92,
+          "hipFlex": 2,
+          "neck": 3,
+          "shoulderFlex": 72,
+          "shoulderAbd": 45,
+          "elbowFlex": 0,
+          "wristExt": 90,
+          "handX": 27,
+          "handAhead": -10,
+          "scapula": {
+            "protraction": 0.3,
+            "upRot": 14
+          },
+          "footX": 8
+        },
+        {
+          "t": 0.45,
+          "phase": "Bottom",
+          "note": "Chest just above the floor; the feet still press into the wall and the hips do not sag.",
+          "refs": [
+            "weighttraining-decline-wall",
+            "hk-decline-wall"
+          ],
+          "trunk": 105,
+          "hipFlex": 2,
+          "neck": 3,
+          "shoulderFlex": -20,
+          "shoulderAbd": 45,
+          "elbowFlex": 110,
+          "wristExt": 88,
+          "handX": 27,
+          "handAhead": -10,
+          "scapula": {
+            "protraction": -0.6,
+            "upRot": 20
+          },
+          "footX": 8
+        },
+        {
+          "t": 1.0,
+          "trunk": 92,
+          "hipFlex": 2,
+          "neck": 3,
+          "shoulderFlex": 72,
+          "shoulderAbd": 45,
+          "elbowFlex": 0,
+          "wristExt": 90,
+          "handX": 27,
+          "handAhead": -10,
+          "scapula": {
+            "protraction": 0.3,
+            "upRot": 14
+          },
+          "footX": 8
+        }
+      ],
+      "variations": [],
+      "muscles": {
+        "primary": [
+          "upper-chest",
+          "front-delts",
+          "triceps"
+        ],
+        "secondary": [
+          "chest",
+          "serratus-anterior",
+          "abs",
+          "deep-core"
+        ]
+      },
+      "setup": [
+        "Go on your hands and knees with a wall behind you.",
+        "Walk your feet up the wall until your hips are higher than your shoulders. Press your soles into the wall.",
+        "Brace: head, hips and heels in one line."
+      ],
+      "steps": [
+        {
+          "phase": "Top",
+          "text": "Start on straight arms, your body in one line."
+        },
+        {
+          "phase": "Bottom",
+          "text": "Lower your chest until it is just above the floor, then press back up."
+        }
+      ],
+      "cues": [
+        {
+          "joint": "feet",
+          "cue": "Press your soles into the wall the whole time.",
+          "why": "Only this pressure holds your feet up.",
+          "refs": [
+            "fitwill-decline-wall"
+          ]
+        },
+        {
+          "joint": "height",
+          "cue": "Put your feet only as high as you can control.",
+          "why": "The higher the feet, the more weight is on your arms.",
+          "refs": [
+            "hk-decline-wall",
+            "nasm-decline-pushup"
+          ]
+        },
+        {
+          "joint": "body",
+          "cue": "One straight line from head to heels.",
+          "why": "The abdominals give most of the stiffness that stops the lower back sagging.",
+          "refs": [
+            "howarth2008"
+          ]
+        }
+      ],
+      "mistakes": [
+        {
+          "id": "sag",
+          "name": "Hips sag",
+          "looks": "The lower back arches and the hips drop below the line.",
+          "fix": "Squeeze your glutes and brace, body like a plank.",
+          "why": "The trunk no longer holds the spine straight. Choose an easier version until you can hold the line.",
+          "phase": "Top",
+          "pose": {
+            "hipFlex": -16,
+            "lumbar": -18
+          },
+          "detect": {
+            "metric": "hipLine",
+            "bad": "< -8"
+          },
+          "refs": [
+            "weighttraining-decline-wall",
+            "fitwill-decline-wall"
+          ]
+        },
+        {
+          "id": "hips-up",
+          "name": "Hips go up",
+          "looks": "The hips rise above the line and the body makes a roof.",
+          "fix": "Lower your hips until shoulders, hips and heels are in one line.",
+          "why": "High hips take load off the chest and arms.",
+          "phase": "Top",
+          "pose": {
+            "hipFlex": 30,
+            "trunk": 8
+          },
+          "detect": {
+            "metric": "hipLine",
+            "bad": "> 8"
+          },
+          "refs": [
+            "weighttraining-decline-wall"
+          ]
+        },
+        {
+          "id": "head",
+          "name": "Head drops",
+          "looks": "The head hangs and the chin goes to the floor first.",
+          "fix": "Look at the floor just ahead of your hands.",
+          "why": "The head must stay in line with the spine.",
+          "phase": "Bottom",
+          "pose": {
+            "neck": 45
+          },
+          "detect": {
+            "metric": "neck",
+            "bad": "> 20"
+          },
+          "refs": [
+            "ace-pushup"
+          ]
+        }
+      ],
+      "breathing": "Breathe in on the way down, out as you push up.",
+      "tempo": {
+        "down": 2,
+        "pause": 0,
+        "up": 1,
+        "note": "Lower for about 2 seconds, press in 1 to 2."
+      }
+    },
+    {
+      "id": "rotation-knee",
+      "name": "Knee rotational (T) push-up",
+      "match": "^(kneeling rotational push up|rotate push up \\(on knees\\))$",
+      "change": "On the knees: do a push-up, then turn onto one hand and lift the other arm to the ceiling. Change sides.",
+      "keyframes": [
+        {
+          "t": 0,
+          "phase": "Top",
+          "note": "Straight arms, knees on the floor; one line from head to knees.",
+          "refs": [
+            "rs-t-pushup",
+            "boxrox-t-pushup",
+            "masterclass-t-pushup"
+          ],
+          "trunk": 70,
+          "hipFlex": 2,
+          "neck": 3,
+          "shoulderFlex": 72,
+          "shoulderAbd": 45,
+          "elbowFlex": 0,
+          "wristExt": 90,
+          "handX": 27,
+          "handAhead": -3,
+          "scapula": {
+            "protraction": 0.3,
+            "upRot": 14
+          },
+          "kneeFlex": 70,
+          "footX": 9,
+          "free": 0,
+          "freeL": 0,
+          "roll": 0,
+          "hipAbd": 0,
+          "footUp": 0,
+          "footUpL": 0,
+          "kneeFlexL": 70,
+          "hipRot": 0,
+          "elbowFlexL": 0,
+          "hipFlexL": 2,
+          "hipRotL": 0,
+          "shoulderAbdL": 45,
+          "shoulderFlexL": 72,
+          "sway": 0,
+          "wristExtL": 90
+        },
+        {
+          "t": 0.1,
+          "phase": "Bottom",
+          "note": "A knee push-up: chest just above the floor.",
+          "refs": [
+            "rs-t-pushup",
+            "boxrox-t-pushup",
+            "masterclass-t-pushup"
+          ],
+          "trunk": 82,
+          "hipFlex": 2,
+          "neck": 3,
+          "shoulderFlex": -20,
+          "shoulderAbd": 45,
+          "elbowFlex": 102,
+          "wristExt": 88,
+          "handX": 27,
+          "handAhead": -3,
+          "scapula": {
+            "protraction": -0.6,
+            "upRot": 20
+          },
+          "kneeFlex": 70,
+          "footX": 9,
+          "free": 0,
+          "freeL": 0,
+          "roll": 0,
+          "hipAbd": 0,
+          "footUp": 0,
+          "footUpL": 0,
+          "kneeFlexL": 70,
+          "hipRot": 0,
+          "elbowFlexL": 102,
+          "hipFlexL": 2,
+          "hipRotL": 0,
+          "shoulderAbdL": 45,
+          "shoulderFlexL": -20,
+          "sway": 0,
+          "wristExtL": 88
+        },
+        {
+          "t": 0.24,
+          "phase": "Up",
+          "note": "Back on straight arms.",
+          "refs": [
+            "rs-t-pushup",
+            "boxrox-t-pushup",
+            "masterclass-t-pushup"
+          ],
+          "trunk": 70,
+          "hipFlex": 2,
+          "neck": 3,
+          "shoulderFlex": 72,
+          "shoulderAbd": 45,
+          "elbowFlex": 0,
+          "wristExt": 90,
+          "handX": 27,
+          "handAhead": -3,
+          "scapula": {
+            "protraction": 0.3,
+            "upRot": 14
+          },
+          "kneeFlex": 70,
+          "footX": 9,
+          "free": 0,
+          "freeL": 0,
+          "roll": 0,
+          "hipAbd": 0,
+          "footUp": 0,
+          "footUpL": 0,
+          "kneeFlexL": 70,
+          "hipRot": 0,
+          "elbowFlexL": 0,
+          "hipFlexL": 2,
+          "hipRotL": 0,
+          "shoulderAbdL": 45,
+          "shoulderFlexL": 72,
+          "sway": 0,
+          "wristExtL": 90
+        },
+        {
+          "t": 0.32,
+          "phase": "Right arm up",
+          "note": "Turned onto the left hand and left knee, right arm to the ceiling: shoulders one above the other.",
+          "refs": [
+            "rs-t-pushup",
+            "boxrox-t-pushup",
+            "masterclass-t-pushup"
+          ],
+          "trunk": 70,
+          "hipFlex": 0,
+          "neck": 0,
+          "shoulderFlex": 0,
+          "shoulderAbd": 112,
+          "elbowFlex": -14,
+          "wristExt": 0,
+          "handX": 27,
+          "handAhead": -3,
+          "scapula": {
+            "protraction": 0.3,
+            "upRot": 14
+          },
+          "kneeFlex": 70,
+          "footX": 9,
+          "free": 1,
+          "freeL": 0,
+          "roll": -88,
+          "hipAbd": 0,
+          "footUp": 1,
+          "footUpL": 0,
+          "kneeFlexL": 70,
+          "shoulderFlexL": 0,
+          "shoulderAbdL": 90,
+          "elbowFlexL": 0,
+          "wristExtL": 90,
+          "sway": -24,
+          "hipFlexL": 0,
+          "hipRot": 0,
+          "hipRotL": 14
+        },
+        {
+          "t": 0.5,
+          "phase": "Down",
+          "note": "The right hand is back on the floor.",
+          "refs": [
+            "rs-t-pushup",
+            "boxrox-t-pushup",
+            "masterclass-t-pushup"
+          ],
+          "trunk": 70,
+          "hipFlex": 2,
+          "neck": 3,
+          "shoulderFlex": 72,
+          "shoulderAbd": 45,
+          "elbowFlex": 0,
+          "wristExt": 90,
+          "handX": 27,
+          "handAhead": -3,
+          "scapula": {
+            "protraction": 0.3,
+            "upRot": 14
+          },
+          "kneeFlex": 70,
+          "footX": 9,
+          "free": 0,
+          "freeL": 0,
+          "roll": 0,
+          "hipAbd": 0,
+          "footUp": 0,
+          "footUpL": 0,
+          "kneeFlexL": 70,
+          "hipRot": 0,
+          "elbowFlexL": 0,
+          "hipFlexL": 2,
+          "hipRotL": 0,
+          "shoulderAbdL": 45,
+          "shoulderFlexL": 72,
+          "sway": 0,
+          "wristExtL": 90
+        },
+        {
+          "t": 0.6,
+          "phase": "Bottom again",
+          "note": "The next push-up.",
+          "refs": [
+            "rs-t-pushup",
+            "boxrox-t-pushup",
+            "masterclass-t-pushup"
+          ],
+          "trunk": 82,
+          "hipFlex": 2,
+          "neck": 3,
+          "shoulderFlex": -20,
+          "shoulderAbd": 45,
+          "elbowFlex": 102,
+          "wristExt": 88,
+          "handX": 27,
+          "handAhead": -3,
+          "scapula": {
+            "protraction": -0.6,
+            "upRot": 20
+          },
+          "kneeFlex": 70,
+          "footX": 9,
+          "free": 0,
+          "freeL": 0,
+          "roll": 0,
+          "hipAbd": 0,
+          "footUp": 0,
+          "footUpL": 0,
+          "kneeFlexL": 70,
+          "hipRot": 0,
+          "elbowFlexL": 102,
+          "hipFlexL": 2,
+          "hipRotL": 0,
+          "shoulderAbdL": 45,
+          "shoulderFlexL": -20,
+          "sway": 0,
+          "wristExtL": 88
+        },
+        {
+          "t": 0.74,
+          "phase": "Up again",
+          "note": "Back on straight arms.",
+          "refs": [
+            "rs-t-pushup",
+            "boxrox-t-pushup",
+            "masterclass-t-pushup"
+          ],
+          "trunk": 70,
+          "hipFlex": 2,
+          "neck": 3,
+          "shoulderFlex": 72,
+          "shoulderAbd": 45,
+          "elbowFlex": 0,
+          "wristExt": 90,
+          "handX": 27,
+          "handAhead": -3,
+          "scapula": {
+            "protraction": 0.3,
+            "upRot": 14
+          },
+          "kneeFlex": 70,
+          "footX": 9,
+          "free": 0,
+          "freeL": 0,
+          "roll": 0,
+          "hipAbd": 0,
+          "footUp": 0,
+          "footUpL": 0,
+          "kneeFlexL": 70,
+          "hipRot": 0,
+          "elbowFlexL": 0,
+          "hipFlexL": 2,
+          "hipRotL": 0,
+          "shoulderAbdL": 45,
+          "shoulderFlexL": 72,
+          "sway": 0,
+          "wristExtL": 90
+        },
+        {
+          "t": 0.82,
+          "phase": "Left arm up",
+          "note": "The same turn to the other side, left arm to the ceiling.",
+          "refs": [
+            "rs-t-pushup",
+            "boxrox-t-pushup",
+            "masterclass-t-pushup"
+          ],
+          "trunk": 70,
+          "hipFlexL": 0,
+          "neck": 0,
+          "shoulderFlexL": 0,
+          "shoulderAbdL": 112,
+          "elbowFlexL": -14,
+          "wristExtL": 0,
+          "handX": 27,
+          "handAhead": -3,
+          "scapula": {
+            "protraction": 0.3,
+            "upRot": 14
+          },
+          "kneeFlexL": 70,
+          "footX": 9,
+          "freeL": 1,
+          "free": 0,
+          "roll": 88,
+          "hipAbd": 0,
+          "footUpL": 1,
+          "footUp": 0,
+          "kneeFlex": 70,
+          "shoulderFlex": 0,
+          "shoulderAbd": 90,
+          "elbowFlex": 0,
+          "wristExt": 90,
+          "sway": 24,
+          "hipFlex": 0,
+          "hipRotL": 0,
+          "hipRot": 14
+        },
+        {
+          "t": 1.0,
+          "trunk": 70,
+          "hipFlex": 2,
+          "neck": 3,
+          "shoulderFlex": 72,
+          "shoulderAbd": 45,
+          "elbowFlex": 0,
+          "wristExt": 90,
+          "handX": 27,
+          "handAhead": -3,
+          "scapula": {
+            "protraction": 0.3,
+            "upRot": 14
+          },
+          "kneeFlex": 70,
+          "footX": 9,
+          "free": 0,
+          "freeL": 0,
+          "roll": 0,
+          "hipAbd": 0,
+          "footUp": 0,
+          "footUpL": 0,
+          "kneeFlexL": 70,
+          "hipRot": 0,
+          "elbowFlexL": 0,
+          "hipFlexL": 2,
+          "hipRotL": 0,
+          "shoulderAbdL": 45,
+          "shoulderFlexL": 72,
+          "sway": 0,
+          "wristExtL": 90
+        }
+      ],
+      "variations": [],
+      "muscles": {
+        "primary": [
+          "chest",
+          "triceps"
+        ],
+        "secondary": [
+          "front-delts",
+          "serratus-anterior",
+          "abs",
+          "obliques",
+          "deep-core",
+          "glutes"
+        ]
+      },
+      "setup": [
+        "Hands under your shoulders, a little wider, fingers forward.",
+        "Knees on a soft mat, hips open: one line from head to knees.",
+        "Brace: your trunk turns as one piece."
+      ],
+      "steps": [
+        {
+          "phase": "Top",
+          "text": "Start on straight arms."
+        },
+        {
+          "phase": "Bottom",
+          "text": "Do one knee push-up."
+        },
+        {
+          "phase": "Right arm up",
+          "text": "Turn onto your left hand and lift your right arm to the ceiling."
+        },
+        {
+          "phase": "Bottom again",
+          "text": "Come back and do the next push-up."
+        },
+        {
+          "phase": "Left arm up",
+          "text": "Turn onto your right hand and lift your left arm."
+        }
+      ],
+      "cues": [
+        {
+          "joint": "trunk",
+          "cue": "Turn your chest and hips together.",
+          "why": "The body stays one straight piece, so the lower back does not twist.",
+          "refs": [
+            "peloton-t-pushup"
+          ]
+        },
+        {
+          "joint": "shoulder",
+          "cue": "Lower hand under your shoulder, arms in one line.",
+          "why": "The arm then carries you like a post.",
+          "refs": [
+            "peloton-t-pushup",
+            "masterclass-t-pushup"
+          ]
+        },
+        {
+          "joint": "body",
+          "cue": "One straight line from head to knees.",
+          "why": "The hips stay open, so the trunk works as in a full push-up.",
+          "refs": [
+            "nasm-knee-pushup",
+            "peloton-pushups"
+          ]
+        }
+      ],
+      "mistakes": [
+        {
+          "id": "hips-drop",
+          "name": "Hips drop in the turn",
+          "looks": "The hips hang below the line from head to knees.",
+          "fix": "Lift your hips until your body is straight.",
+          "why": "The side of the trunk no longer holds you.",
+          "phase": "Right arm up",
+          "pose": {
+            "trunkSide": 32,
+            "hipAbd": 0
+          },
+          "detect": {
+            "metric": "hipLine",
+            "bad": "< -8"
+          },
+          "refs": [
+            "peloton-t-pushup"
+          ]
+        },
+        {
+          "id": "bent-hips",
+          "name": "Hips stay back",
+          "looks": "The hips bend and the weight stays over the knees.",
+          "fix": "Bring your hips forward until they are in line with your shoulders and knees.",
+          "why": "Bent hips take the weight off your arms.",
+          "phase": "Top",
+          "pose": {
+            "hipFlex": 45,
+            "trunk": 12,
+            "hipFlexL": 45
+          },
+          "detect": {
+            "metric": "hipLine",
+            "bad": "> 10"
+          },
+          "refs": [
+            "nasm-knee-pushup",
+            "peloton-pushups"
+          ]
+        }
+      ],
+      "breathing": "Breathe in on the way down, out as you push up.",
+      "tempo": {
+        "down": 2,
+        "pause": 0,
+        "up": 1,
+        "note": "Lower for about 2 seconds, press in 1 to 2."
+      },
+      "seconds": 8.0
+    },
+    {
+      "id": "pike-ball",
+      "name": "Pike push-up on a stability ball",
+      "match": "^(exercise ball pike push up)$",
+      "change": "Toes on a stability ball, hips high: a pike push-up on a support that can roll.",
+      "keyframes": [
+        {
+          "t": 0,
+          "phase": "Top",
+          "note": "Toes on top of the ball, hips high over the shoulders, arms straight, head between the arms.",
+          "refs": [
+            "jefit-ball-pike-pushup",
+            "motra-ball-pike-pushup"
+          ],
+          "trunk": 160,
+          "hipFlex": 104,
+          "neck": 0,
+          "shoulderFlex": 165,
+          "shoulderAbd": 45,
+          "elbowFlex": 0,
+          "wristExt": 90,
+          "handX": 26,
+          "handAhead": 6,
+          "scapula": {
+            "protraction": 0.1,
+            "upRot": 50,
+            "elevation": 0.4
+          },
+          "footX": 6,
+          "elbowUp": -100,
+          "elbowDown": 0
+        },
+        {
+          "t": 0.45,
+          "phase": "Bottom",
+          "note": "The head nearly touches the floor in front of the hands; hips stay high and the ball stays still.",
+          "refs": [
+            "jefit-ball-pike-pushup",
+            "motra-ball-pike-pushup"
+          ],
+          "trunk": 162,
+          "hipFlex": 76,
+          "neck": -14,
+          "shoulderFlex": 165,
+          "shoulderAbd": 45,
+          "elbowFlex": 112,
+          "wristExt": 90,
+          "handX": 26,
+          "handAhead": 6,
+          "scapula": {
+            "protraction": 0,
+            "upRot": 40,
+            "elevation": 0.2
+          },
+          "footX": 6,
+          "elbowUp": -80,
+          "elbowDown": 60
+        },
+        {
+          "t": 1.0,
+          "trunk": 160,
+          "hipFlex": 104,
+          "neck": 0,
+          "shoulderFlex": 165,
+          "shoulderAbd": 45,
+          "elbowFlex": 0,
+          "wristExt": 90,
+          "handX": 26,
+          "handAhead": 6,
+          "scapula": {
+            "protraction": 0.1,
+            "upRot": 50,
+            "elevation": 0.4
+          },
+          "footX": 6,
+          "elbowUp": -100,
+          "elbowDown": 0
+        }
+      ],
+      "variations": [],
+      "muscles": {
+        "primary": [
+          "front-delts",
+          "triceps"
+        ],
+        "secondary": [
+          "upper-chest",
+          "side-delts",
+          "serratus-anterior",
+          "upper-traps",
+          "abs"
+        ]
+      },
+      "setup": [
+        "Lie on the ball and walk your hands forward until only your feet are on it.",
+        "Keep your legs straight and lift your hips. The ball rolls toward your hands until your toes are on top of it.",
+        "Hold the ball still, arms straight, head between your arms."
+      ],
+      "steps": [
+        {
+          "phase": "Top",
+          "text": "Start with high hips, straight arms and straight legs, your head between your arms."
+        },
+        {
+          "phase": "Bottom",
+          "text": "Bend your elbows and lower the top of your head to the floor in front of your hands, then press back up."
+        }
+      ],
+      "cues": [
+        {
+          "joint": "hips",
+          "cue": "Keep your hips high the whole time.",
+          "why": "The body then presses up and down, like an overhead press, and the shoulders do the work.",
+          "refs": [
+            "nasm-pike-pushup"
+          ]
+        },
+        {
+          "joint": "elbows",
+          "cue": "Elbows back at about 45°, not out to the sides.",
+          "why": "The shoulder has more room in this position.",
+          "refs": [
+            "nasm-pike-pushup"
+          ]
+        },
+        {
+          "joint": "head",
+          "cue": "Head goes to the floor in front of your hands.",
+          "why": "Head and hands make a triangle, so the forearms stay upright.",
+          "refs": [
+            "crossfit-hspu"
+          ]
+        }
+      ],
+      "mistakes": [
+        {
+          "id": "hips-low",
+          "name": "Hips drop",
+          "looks": "The hips come down and the body makes a flat line.",
+          "fix": "Push your hips up and back to the ceiling.",
+          "why": "It becomes a normal push-up and the shoulders do less work.",
+          "phase": "Top",
+          "pose": {
+            "hipFlex": -45,
+            "trunk": -22
+          },
+          "detect": {
+            "metric": "hipFlex",
+            "bad": "< 60"
+          },
+          "refs": [
+            "nasm-pike-pushup"
+          ]
+        },
+        {
+          "id": "flare",
+          "name": "Elbows flare out",
+          "looks": "The elbows point straight out to the sides.",
+          "fix": "Point your elbows back at about 45°.",
+          "why": "Wide elbows leave less room in the shoulder.",
+          "phase": "Bottom",
+          "pose": {
+            "shoulderAbd": 38
+          },
+          "detect": {
+            "metric": "elbowFlare",
+            "bad": "> 70"
+          },
+          "refs": [
+            "nasm-pike-pushup"
+          ]
+        }
+      ],
+      "breathing": "Breathe in on the way down, out as you push up.",
+      "tempo": {
+        "down": 2,
+        "pause": 0,
+        "up": 1,
+        "note": "Lower for about 2 seconds, press in 1 to 2."
+      }
+    },
+    {
+      "id": "one-arm-wall",
+      "name": "One-arm wall push-up",
+      "match": "^(single arm push up \\(wall supported\\))$",
+      "change": "One hand on the wall. Do all reps, then change hands.",
+      "keyframes": [
+        {
+          "t": 0,
+          "phase": "Right top",
+          "note": "Right palm on the wall at shoulder height, arm straight; body in one line, shoulders square to the wall.",
+          "refs": [
+            "fitnessvolt-onearm-progression",
+            "fitwill-onearm-wall"
+          ],
+          "trunk": 17,
+          "hipFlex": 0,
+          "neck": 3,
+          "shoulderFlex": 75,
+          "shoulderAbd": 30,
+          "elbowFlex": 2,
+          "wristExt": 90,
+          "handX": 16,
+          "handAhead": -6,
+          "footX": 16,
+          "scapula": {
+            "protraction": 0.3,
+            "upRot": 14
+          },
+          "free": 0,
+          "freeL": 1,
+          "shoulderFlexL": -8,
+          "shoulderAbdL": 14,
+          "elbowFlexL": 12,
+          "forearmL": 0,
+          "wristExtL": 0,
+          "forearm": 0
+        },
+        {
+          "t": 0.2,
+          "phase": "Right bottom",
+          "note": "Elbow bent about 90°, close to the side; chest near the wall and shoulders still square to it.",
+          "refs": [
+            "fitnessvolt-onearm-progression",
+            "fitwill-onearm-wall",
+            "workoutlabs-onearm-wall"
+          ],
+          "trunk": 30,
+          "hipFlex": 0,
+          "neck": 3,
+          "shoulderFlex": 75,
+          "shoulderAbd": 30,
+          "elbowFlex": 95,
+          "wristExt": 90,
+          "handX": 16,
+          "handAhead": -6,
+          "footX": 16,
+          "scapula": {
+            "protraction": -0.5,
+            "upRot": 18
+          },
+          "free": 0,
+          "freeL": 1,
+          "shoulderFlexL": -8,
+          "shoulderAbdL": 14,
+          "elbowFlexL": 12,
+          "forearmL": 0,
+          "wristExtL": 0,
+          "forearm": 0
+        },
+        {
+          "t": 0.5,
+          "phase": "Left top",
+          "note": "Change hands: left palm on the wall, arm straight.",
+          "refs": [
+            "fitnessvolt-onearm-progression",
+            "fitwill-onearm-wall"
+          ],
+          "trunk": 17,
+          "hipFlex": 0,
+          "neck": 3,
+          "shoulderFlexL": 75,
+          "shoulderAbdL": 30,
+          "elbowFlexL": 2,
+          "wristExtL": 90,
+          "handX": 16,
+          "handAhead": -6,
+          "footX": 16,
+          "scapula": {
+            "protraction": 0.3,
+            "upRot": 14
+          },
+          "freeL": 0,
+          "free": 1,
+          "shoulderFlex": -8,
+          "shoulderAbd": 14,
+          "elbowFlex": 12,
+          "forearm": 0,
+          "wristExt": 0,
+          "forearmL": 0
+        },
+        {
+          "t": 0.7,
+          "phase": "Left bottom",
+          "note": "The same depth on the left: elbow bent about 90°, shoulders square to the wall.",
+          "refs": [
+            "fitnessvolt-onearm-progression",
+            "fitwill-onearm-wall",
+            "workoutlabs-onearm-wall"
+          ],
+          "trunk": 30,
+          "hipFlex": 0,
+          "neck": 3,
+          "shoulderFlexL": 75,
+          "shoulderAbdL": 30,
+          "elbowFlexL": 95,
+          "wristExtL": 90,
+          "handX": 16,
+          "handAhead": -6,
+          "footX": 16,
+          "scapula": {
+            "protraction": -0.5,
+            "upRot": 18
+          },
+          "freeL": 0,
+          "free": 1,
+          "shoulderFlex": -8,
+          "shoulderAbd": 14,
+          "elbowFlex": 12,
+          "forearm": 0,
+          "wristExt": 0,
+          "forearmL": 0
+        },
+        {
+          "t": 1.0,
+          "trunk": 17,
+          "hipFlex": 0,
+          "neck": 3,
+          "shoulderFlex": 75,
+          "shoulderAbd": 30,
+          "elbowFlex": 2,
+          "wristExt": 90,
+          "handX": 16,
+          "handAhead": -6,
+          "footX": 16,
+          "scapula": {
+            "protraction": 0.3,
+            "upRot": 14
+          },
+          "free": 0,
+          "freeL": 1,
+          "shoulderFlexL": -8,
+          "shoulderAbdL": 14,
+          "elbowFlexL": 12,
+          "forearmL": 0,
+          "wristExtL": 0,
+          "forearm": 0
+        }
+      ],
+      "variations": [],
+      "muscles": {
+        "primary": [
+          "chest",
+          "triceps"
+        ],
+        "secondary": [
+          "front-delts",
+          "serratus-anterior",
+          "abs",
+          "obliques",
+          "deep-core",
+          "glutes"
+        ]
+      },
+      "setup": [
+        "Stand in front of a wall, about an arm's length away, feet wide.",
+        "Put one palm on the wall at shoulder height, fingers up. The other arm is by your side.",
+        "Lean in with your whole body straight."
+      ],
+      "steps": [
+        {
+          "phase": "Right top",
+          "text": "Start on your straight right arm."
+        },
+        {
+          "phase": "Right bottom",
+          "text": "Bend your elbow until your chest is near the wall, then push back. Do all reps."
+        },
+        {
+          "phase": "Left top",
+          "text": "Change to your left hand."
+        },
+        {
+          "phase": "Left bottom",
+          "text": "Do the same number of reps on the left."
+        }
+      ],
+      "cues": [
+        {
+          "joint": "trunk",
+          "cue": "Keep both shoulders square to the wall.",
+          "why": "One hand carries you, so the trunk must stop the turn.",
+          "refs": [
+            "fitwill-onearm-wall"
+          ]
+        },
+        {
+          "joint": "feet",
+          "cue": "Do not stand too close to the wall.",
+          "why": "You lose your balance when you push back.",
+          "refs": [
+            "fitnessvolt-onearm-progression"
+          ]
+        }
+      ],
+      "mistakes": [
+        {
+          "id": "twist",
+          "name": "Trunk turns",
+          "looks": "The free shoulder turns away and the chest faces the side.",
+          "fix": "Keep both shoulders at the same distance from the wall.",
+          "why": "The turn takes the load off the working arm.",
+          "phase": "Right bottom",
+          "pose": {
+            "trunkRot": -40
+          },
+          "detect": {
+            "metric": "trunkRot",
+            "bad": "> 15"
+          },
+          "refs": [
+            "fitwill-onearm-wall"
+          ]
+        },
+        {
+          "id": "bent-hips",
+          "name": "Hips stay behind",
+          "looks": "The body bends at the hips and only the head goes to the wall.",
+          "fix": "Move your hips with your chest.",
+          "why": "The body must stay straight from head to heels.",
+          "phase": "Right bottom",
+          "pose": {
+            "hipFlex": 30,
+            "hipFlexL": 30,
+            "trunk": 14
+          },
+          "detect": {
+            "metric": "hipLine",
+            "bad": "> 10"
+          },
+          "refs": [
+            "fitwill-onearm-wall"
+          ]
+        }
+      ],
+      "breathing": "Breathe in on the way down, out as you push up.",
+      "tempo": {
+        "down": 2,
+        "pause": 0,
+        "up": 1,
+        "note": "Lower for about 2 seconds, press in 1 to 2."
+      },
+      "seconds": 6.0
     }
   ],
   "easier": [
@@ -15563,6 +16693,61 @@
       "key": "sfs-band-pushup",
       "cite": "SET FOR SET. Resistance band push-ups. Accessed 2026-12-23.",
       "url": "https://www.setforset.com/blogs/news/resistance-band-push-ups"
+    },
+    {
+      "key": "boxrox-t-pushup",
+      "cite": "BOXROX. T push-up: technique, benefits, muscles worked, variations. Accessed 2026-12-24.",
+      "url": "https://www.boxrox.com/t-push-up-technique-benefits-muscles-variations/"
+    },
+    {
+      "key": "fitnessvolt-onearm-progression",
+      "cite": "Fitness Volt. One-arm push-up progression. Accessed 2026-12-24.",
+      "url": "https://fitnessvolt.com/ONE-ARM-PUSHUP-PROGRESSION/"
+    },
+    {
+      "key": "fitwill-decline-wall",
+      "cite": "FitWill. Wall-assisted decline push-up. Accessed 2026-12-24.",
+      "url": "https://fitwill.app/exercise/3491/wall-assisted-decline-push-up/"
+    },
+    {
+      "key": "fitwill-onearm-wall",
+      "cite": "FitWill. Single arm push-up supported wall. Accessed 2026-12-24.",
+      "url": "https://fitwill.app/exercise/4617/single-arm-push-up-supported-wall/"
+    },
+    {
+      "key": "hk-decline-wall",
+      "cite": "Human Kinetics. Decline wall push-up. Excerpt. Accessed 2026-12-24.",
+      "url": "https://us.humankinetics.com/blogs/excerpt/decline-wall-push-up"
+    },
+    {
+      "key": "jefit-ball-pike-pushup",
+      "cite": "Jefit. Stability ball pike push-up. Accessed 2026-12-24.",
+      "url": "https://www.jefit.com/exercises/651/Stability-Ball-Pike-Push-Up-"
+    },
+    {
+      "key": "masterclass-t-pushup",
+      "cite": "MasterClass. T push-up exercise guide. Accessed 2026-12-24.",
+      "url": "https://www.masterclass.com/articles/t-push-up-guide"
+    },
+    {
+      "key": "motra-ball-pike-pushup",
+      "cite": "Motra. Stability ball pike push-up. Accessed 2026-12-24.",
+      "url": "https://motra.com/exercises/stabilityBallPikePushUp"
+    },
+    {
+      "key": "rs-t-pushup",
+      "cite": "Redefining Strength. T push-ups. Accessed 2026-12-24.",
+      "url": "https://redefiningstrength.com/t-push-ups/"
+    },
+    {
+      "key": "weighttraining-decline-wall",
+      "cite": "Weight Training Guide. Decline push-up against a wall. Accessed 2026-12-24.",
+      "url": "https://weighttraining.guide/exercises/decline-push-up-against-a-wall"
+    },
+    {
+      "key": "workoutlabs-onearm-wall",
+      "cite": "WorkoutLabs. Single arm wall push-ups. Accessed 2026-12-24.",
+      "url": "https://workoutlabs.com/exercise-guide/single-arm-wall-push-ups/"
     }
   ],
   "confidence": "high"
