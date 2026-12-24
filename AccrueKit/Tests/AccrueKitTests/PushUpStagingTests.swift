@@ -154,6 +154,20 @@ struct PushUpStagingTests {
         }
     }
 
+    /// At the bottom the upper arm stays at an angle to the trunk that does not flare the elbow. Wide hands are wider by name.
+    @Test func theElbowsDoNotFlare() throws {
+        let limits = ["0662": 50.0, "0279": 60, "0278": 60, "3491": 60, "0659": 65, "2740": 70, "1311": 60, "0493": 50]
+        for (id, limit) in limits {
+            let g = try guide(id), (plan, _) = try plan(g)
+            let k = try #require(g.keyframes.first { $0.phase == "Bottom" })
+            let f = plan.frame(k.pose, at: k.t).body
+            let arm = (try point(f, "ulna.r") - (try point(f, "humerus.r"))).unit
+            let down = (try point(f, "thorax") - (try point(f, "neck"))).unit
+            let angle = acos(max(-1, min(1, arm.dot(down)))) * 180 / .pi
+            #expect(angle < limit, "\(id): \(angle)")
+        }
+    }
+
     /// The head and the trunk stay out of the floor, and a hand that carries no weight has a straight wrist.
     @Test func theHeadIsClearAndTheFreeWristIsStraight() throws {
         for ex in Self.shown {
