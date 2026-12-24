@@ -7446,7 +7446,7 @@
       "mistakes": [
         {
           "id": "elbows-out",
-          "name": "Elbow point out",
+          "name": "Elbow points out",
           "looks": "The elbow opens wide to the side.",
           "fix": "Keep your elbow near your head.",
           "why": "When the elbow opens, the triceps do less of the work.",
@@ -7483,7 +7483,7 @@
         },
         {
           "id": "partial",
-          "name": "Elbow stay bent",
+          "name": "Elbow stays bent",
           "looks": "You stop before your arm is straight.",
           "fix": "Push until your arm is straight.",
           "why": "You leave out the last part of the movement.",
