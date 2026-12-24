@@ -16,7 +16,7 @@ struct CalfToesStaging: BodyStaging {
     static let block = 0.1, railX = 0.62, barY = 0.075, lowFoot = 0.09, seatHigh = 0.72
     static let handleRadius = 0.012
     /// Sitting on a flat bench with long legs and a weight plate on the front of the feet.
-    static let bench = 0.45, plateRadius = 0.13, plateThick = 0.03, feetApart = 0.05, instep = 22.0
+    static let bench = 0.42, plateRadius = 0.13, plateThick = 0.03, feetApart = 0.05, instep = 22.0, overBench = 0.125
 
     let body: Body3D
     let form: Form
@@ -68,7 +68,8 @@ struct CalfToesStaging: BodyStaging {
             kinds = [.band]
         case .plate:
             // The bench lies across. The heels are on the floor as far in front as the legs reach.
-            place = V(0, 0, Self.bench + MachineFit.seat + 0.004)
+            // The thighs slope down, so the skin of the seat is lower under the hip joints than on a machine seat.
+            place = V(0, 0, Self.bench + Self.overBench)
             let long = Body3D.span(thigh, shin, bend: guide.keyframes.first?.pose.angles["kneeFlex"] ?? 12)
             let drop: Double = place.z - Self.heelHigh, aside: Double = hip.x - Self.feetApart
             prints = two(-(long * long - drop * drop - aside * aside).squareRoot(), half: Self.feetApart)
@@ -233,7 +234,7 @@ struct CalfToesStaging: BodyStaging {
             for (s, m) in [("r", 1.0), ("l", -1.0)] {
                 // The open hands on the bench beside the hips.
                 guard let grip = grips[s] else { continue }
-                body.clasp(s, grip, at: V(-m * 0.25, 0.07, Self.bench - 0.003), across: V(-m, 0, 0), fingers: V(-m * 0.3, -1, 0).unit, pole: V(-m * 0.4, 1, 0.2), &g, h)
+                body.clasp(s, grip, at: V(-m * 0.22, 0.14, Self.bench - 0.003), across: V(-m, 0, 0), fingers: V(-m * 0.3, -1, 0).unit, pole: V(-m * 0.4, 1, 0.2), &g, h)
                 if let hand = g["hand.\(s)"] { for (bone, _) in grip.turns { g[bone] = hand } }
             }
             h = body.place(g, root: root)

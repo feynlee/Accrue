@@ -9990,7 +9990,7 @@
       "setup": [
         "Sit on a flat bench with your legs long in front of you and your heels on the floor.",
         "Put a light plate on the front of both feet.",
-        "Put your hands on the bench beside your hips."
+        "Lean back a little and put your hands on the bench beside your hips."
       ],
       "steps": [
         {
@@ -10071,11 +10071,11 @@
           "why": "The swing then lifts the plate and not the shins.",
           "phase": "Top",
           "pose": {
-            "trunk": -26
+            "trunk": -38
           },
           "detect": {
             "metric": "trunk",
-            "bad": "< -20"
+            "bad": "< -30"
           },
           "refs": [
             "fitwill-6559"
@@ -10087,7 +10087,7 @@
           "t": 0,
           "phase": "Bottom",
           "ankleDorsi": -28,
-          "trunk": -13,
+          "trunk": -22,
           "hipFlex": 62,
           "kneeFlex": 12,
           "note": "Toes low, plate on the front of the feet. Heels on the floor, knees almost straight.",
@@ -10100,7 +10100,7 @@
           "t": 0.35,
           "phase": "Top",
           "ankleDorsi": 5,
-          "trunk": -13,
+          "trunk": -22,
           "hipFlex": 62,
           "kneeFlex": 12,
           "note": "The feet pull the plate toward the shins as far as they can. The heels stay down.",
@@ -10114,7 +10114,7 @@
           "t": 0.7,
           "phase": "Lower",
           "ankleDorsi": -11,
-          "trunk": -13,
+          "trunk": -22,
           "hipFlex": 62,
           "kneeFlex": 12,
           "note": "Halfway back. The plate goes down slowly.",
@@ -10126,7 +10126,7 @@
         {
           "t": 1.0,
           "ankleDorsi": -28,
-          "trunk": -13,
+          "trunk": -22,
           "hipFlex": 62,
           "kneeFlex": 12
         }
